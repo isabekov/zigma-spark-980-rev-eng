@@ -1,0 +1,457 @@
+digraph G { rankdir=LR; nodesep=0.12; ranksep=1.2; margin=0.2; labelloc=t; labeljust=l;
+label="demo_rplidar (hoslam vendor code) - calls between source files (5548 functions, 79 files)
+Edge = direct calls (distinct caller->callee function pairs), only edges with >= 3 calls; numbers shown for >= 10.  Grey = vendor -> vendor, blue = vendor -> library.  Not drawn: calls into the logging/utility hubs, into libc/libstdc++, and virtual/function-pointer calls.  \"~name [region]\" = anchor-free region, name inferred from strings/classes.";
+node [shape=box style=filled fontname="Courier" fontsize=12 margin="0.12,0.06"]; edge [fontsize=11 arrowsize=0.6];
+graph [fontname="Helvetica-Bold" fontsize=16];
+"GVD/create_voronoi.cpp" [label="GVD/
+create_voronoi.cpp
+92 fn" fillcolor="#ffe6cc"];
+"GVD/voronoi_graph.cpp" [label="GVD/
+voronoi_graph.cpp
+16 fn" fillcolor="#ffe6cc"];
+"adebug/adebug_helper.cpp" [label="adebug/
+adebug_helper.cpp
+38 fn" fillcolor="#e8ffd6"];
+"adebug/comm/communication.cpp" [label="adebug/
+comm/
+communication.cpp
+27 fn" fillcolor="#f5d6ff"];
+"amicro/compressed_utils.cc" [label="amicro/
+compressed_utils.cc
+1 fn" fillcolor="#fff0c8"];
+"bump_dir_cacl.cc" [label="bump_dir_cacl.cc
+9 fn" fillcolor="#d6e6ff"];
+"comm_vslam.cpp" [label="comm_vslam.cpp
+450 fn" fillcolor="#d6e6ff"];
+"config_partition.cc" [label="config_partition.cc
+6 fn" fillcolor="#d6e6ff"];
+"dock_avoid/dock_avoid.cpp" [label="dock_avoid/
+dock_avoid.cpp
+8 fn" fillcolor="#d6fff4"];
+"evade/evade_vfh.cpp" [label="evade/
+evade_vfh.cpp
+16 fn" fillcolor="#ffd6d6"];
+"findpath_testcase.cc" [label="findpath_testcase.cc
+4 fn" fillcolor="#d6e6ff"];
+"hoslam_sdk_main.cc" [label="hoslam_sdk_main.cc
+309 fn" fillcolor="#d6e6ff"];
+"hough_match/HoughMatch.cpp" [label="hough_match/
+HoughMatch.cpp
+27 fn" fillcolor="#ececf8"];
+"hough_match/MapSimilarity.cpp" [label="hough_match/
+MapSimilarity.cpp
+2 fn" fillcolor="#ececf8"];
+"laser_*.cc" [label="laser_*.cc
+89 fn in 15 files" fillcolor="#d6e6ff"];
+"lidar_dock/lidar_dock_estimator.cc" [label="lidar_dock/
+lidar_dock_estimator.cc
+23 fn" fillcolor="#f2f2e0"];
+"lidar_dock/myRDP.cc" [label="lidar_dock/
+myRDP.cc
+6 fn" fillcolor="#f2f2e0"];
+"local_planning/dwa_planning.cpp" [label="local_planning/
+dwa_planning.cpp
+43 fn" fillcolor="#e6f2f2"];
+"log_manager/simple_log.cc" [label="log_manager/
+simple_log.cc
+17 fn
+[called from 3 files, not drawn]" fillcolor="#ffe0f0"];
+"log_manager/ulog.cc" [label="log_manager/
+ulog.cc
+6 fn
+[called from 1 files, not drawn]" fillcolor="#ffe0f0"];
+"log_manager/zlog.cc" [label="log_manager/
+zlog.cc
+68 fn
+[called from 17 files, not drawn]" fillcolor="#ffe0f0"];
+"map_appserver_writer.cc" [label="map_appserver_writer.cc
+13 fn" fillcolor="#d6e6ff"];
+"map_file/map_file.cc" [label="map_file/
+map_file.cc
+8 fn" fillcolor="#d6f5ff"];
+"map_file/maps_file.cc" [label="map_file/
+maps_file.cc
+5 fn" fillcolor="#d6f5ff"];
+"map_file/multiple_maps.cc" [label="map_file/
+multiple_maps.cc
+38 fn" fillcolor="#d6f5ff"];
+"mini_eslam/control/turn-motion.cpp" [label="mini_eslam/
+control/
+turn-motion.cpp
+1 fn" fillcolor="#f0e6d6"];
+"mini_eslam/hoslam/rpc_interface.cpp" [label="mini_eslam/
+hoslam/
+rpc_interface.cpp
+102 fn" fillcolor="#e0f0ff"];
+"mini_eslam/sensor/rebound-arbiter.cpp" [label="mini_eslam/
+sensor/
+rebound-arbiter.cpp
+2 fn" fillcolor="#d6ffe8"];
+"noise_filter.cc" [label="noise_filter.cc
+10 fn" fillcolor="#d6e6ff"];
+"over_lay/overLay_interface.cpp" [label="over_lay/
+overLay_interface.cpp
+4 fn" fillcolor="#f8ecec"];
+"parallel_calculator.cc" [label="parallel_calculator.cc
+24 fn" fillcolor="#d6e6ff"];
+"parameters.cc" [label="parameters.cc
+3 fn" fillcolor="#d6e6ff"];
+"protobufc-rpc/comm_interface.cpp" [label="protobufc-rpc/
+comm_interface.cpp
+16 fn" fillcolor="#ecf8ec"];
+"region_cleanning/region_cleaning.cpp" [label="region_cleanning/
+region_cleaning.cpp
+49 fn" fillcolor="#e6e6e6"];
+"region_cleanning/region_graph.cpp" [label="region_cleanning/
+region_graph.cpp
+20 fn" fillcolor="#e6e6e6"];
+"region_cleanning/region_strategy_factory.cpp" [label="region_cleanning/
+region_strategy_factory.cpp
+6 fn" fillcolor="#e6e6e6"];
+"relocation.cc" [label="relocation.cc
+246 fn" fillcolor="#d6e6ff"];
+"robot_config.cc" [label="robot_config.cc
+13 fn" fillcolor="#d6e6ff"];
+"room_segmentation/room_cleaning.cpp" [label="room_segmentation/
+room_cleaning.cpp
+250 fn" fillcolor="#d6e6ff"];
+"room_segmentation/room_dynamic_segmentation_factory.cpp" [label="room_segmentation/
+room_dynamic_segmentation_factory.cpp
+25 fn" fillcolor="#d6e6ff"];
+"room_segmentation/room_full_segmentation_factory.cpp" [label="room_segmentation/
+room_full_segmentation_factory.cpp
+32 fn" fillcolor="#d6e6ff"];
+"room_topology/RoomTopology.cpp" [label="room_topology/
+RoomTopology.cpp
+28 fn" fillcolor="#ffe6cc"];
+"rrt/new_rrt_filter.cpp" [label="rrt/
+new_rrt_filter.cpp
+22 fn" fillcolor="#e8ffd6"];
+"rrt/rrt_exploration.cpp" [label="rrt/
+rrt_exploration.cpp
+2 fn" fillcolor="#e8ffd6"];
+"rrt/rrt_global_detect_frontier.cpp" [label="rrt/
+rrt_global_detect_frontier.cpp
+22 fn" fillcolor="#e8ffd6"];
+"rrt/rrt_local_detect_frontier.cpp" [label="rrt/
+rrt_local_detect_frontier.cpp
+10 fn" fillcolor="#e8ffd6"];
+"sensor_fusion/pose_pre_byacc.cpp" [label="sensor_fusion/
+pose_pre_byacc.cpp
+113 fn" fillcolor="#f5d6ff"];
+"sensor_fusion/pose_predictor.cpp" [label="sensor_fusion/
+pose_predictor.cpp
+3 fn" fillcolor="#f5d6ff"];
+"serial/src/impl/unix.cc" [label="serial/
+src/
+impl/
+unix.cc
+33 fn" fillcolor="#fff0c8"];
+"spot_clean_cacl_clean_point.cc" [label="spot_clean_cacl_clean_point.cc
+118 fn" fillcolor="#d6e6ff"];
+"spot_wf_loop.cc" [label="spot_wf_loop.cc
+23 fn" fillcolor="#d6e6ff"];
+"state_control.cc" [label="state_control.cc
+13 fn" fillcolor="#d6e6ff"];
+"testing/testing_utils.cpp" [label="testing/
+testing_utils.cpp
+14 fn" fillcolor="#d6fff4"];
+"unattributed/01a338_crt_startup" [label="~crt_startup
+[region 0x01a338]
+4 fn" fillcolor="#ececf8"];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" [label="~adapters_gpc_lua_debughooks
+[region 0x01bd98]
+328 fn" fillcolor="#ececf8"];
+"unattributed/0f2e48_serialization_datalog" [label="~serialization_datalog
+[region 0x0f2e48]
+398 fn" fillcolor="#ececf8"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" [label="~gpc_opengm_room_segmentation
+[region 0x19a98c]
+996 fn" fillcolor="#ececf8"];
+"unattributed/1e6c0c_mini_eslam_control" [label="~mini_eslam_control
+[region 0x1e6c0c]
+222 fn" fillcolor="#ececf8"];
+"unattributed/1eb47c_mini_eslam_rpc_fusion_bump" [label="~mini_eslam_rpc_fusion_bump
+[region 0x1eb47c]
+703 fn" fillcolor="#ececf8"];
+"unattributed/1f5974_mini_eslam_dock_spot" [label="~mini_eslam_dock_spot
+[region 0x1f5974]
+232 fn" fillcolor="#ececf8"];
+"unattributed/1fbff4_cartographer_config_resolver" [label="~cartographer_config_resolver
+[region 0x1fbff4]
+9 fn" fillcolor="#ececf8"];
+"utilities.cc" [label="utilities.cc
+53 fn
+[called from 37 files, not drawn]" fillcolor="#d6e6ff"];
+"virtual_wall/eslam_virtual_wall.cpp" [label="virtual_wall/
+eslam_virtual_wall.cpp
+16 fn" fillcolor="#ffd6d6"];
+"virtual_wall/virtual_wall.cpp" [label="virtual_wall/
+virtual_wall.cpp
+57 fn" fillcolor="#ffd6d6"];
+"vrep_serial_adapter.cc" [label="vrep_serial_adapter.cc
+5 fn" fillcolor="#d6e6ff"];
+subgraph "cluster_libraries" { label="statically linked libraries"; rank=sink;
+"lib:boost_filesystem" [label="boost_filesystem" fillcolor="#ffffff"];
+"lib:cartographer" [label="cartographer" fillcolor="#ffffff"];
+"lib:ceres" [label="ceres" fillcolor="#ffffff"];
+"lib:glog" [label="glog" fillcolor="#ffffff"];
+"lib:libbacktrace_libstdcxx" [label="libbacktrace_libstdcxx" fillcolor="#ffffff"];
+"lib:opencv" [label="opencv" fillcolor="#ffffff"];
+}
+"room_segmentation/room_cleaning.cpp" -> "robot_config.cc" [penwidth=2.10 label="18"];
+"room_segmentation/room_cleaning.cpp" -> "unattributed/0f2e48_serialization_datalog" [penwidth=5.60 label="103"];
+"room_segmentation/room_cleaning.cpp" -> "hoslam_sdk_main.cc" [penwidth=5.60 label="105"];
+"room_segmentation/room_cleaning.cpp" -> "virtual_wall/eslam_virtual_wall.cpp" [penwidth=2.02 label="17"];
+"room_segmentation/room_cleaning.cpp" -> "comm_vslam.cpp" [penwidth=5.60 label="71"];
+"room_segmentation/room_cleaning.cpp" -> "spot_clean_cacl_clean_point.cc" [penwidth=1.27];
+"room_segmentation/room_cleaning.cpp" -> "room_segmentation/room_full_segmentation_factory.cpp" [penwidth=0.85];
+"room_segmentation/room_cleaning.cpp" -> "relocation.cc" [penwidth=4.43 label="46"];
+"room_segmentation/room_cleaning.cpp" -> "virtual_wall/virtual_wall.cpp" [penwidth=1.27];
+"room_segmentation/room_cleaning.cpp" -> "dock_avoid/dock_avoid.cpp" [penwidth=1.93 label="16"];
+"room_segmentation/room_cleaning.cpp" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=1.77 label="14"];
+"room_segmentation/room_dynamic_segmentation_factory.cpp" -> "comm_vslam.cpp" [penwidth=1.27];
+"room_segmentation/room_dynamic_segmentation_factory.cpp" -> "spot_clean_cacl_clean_point.cc" [penwidth=1.52 label="11"];
+"room_segmentation/room_dynamic_segmentation_factory.cpp" -> "hoslam_sdk_main.cc" [penwidth=0.85];
+"room_segmentation/room_full_segmentation_factory.cpp" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=1.60 label="12"];
+"room_segmentation/room_full_segmentation_factory.cpp" -> "spot_clean_cacl_clean_point.cc" [penwidth=1.85 label="15"];
+"room_segmentation/room_full_segmentation_factory.cpp" -> "comm_vslam.cpp" [penwidth=1.60 label="12"];
+"room_segmentation/room_full_segmentation_factory.cpp" -> "room_segmentation/room_dynamic_segmentation_factory.cpp" [penwidth=1.27];
+"room_segmentation/room_full_segmentation_factory.cpp" -> "room_segmentation/room_cleaning.cpp" [penwidth=1.18];
+"room_segmentation/room_full_segmentation_factory.cpp" -> "hoslam_sdk_main.cc" [penwidth=1.27];
+"hough_match/HoughMatch.cpp" -> "spot_clean_cacl_clean_point.cc" [penwidth=1.02];
+"lidar_dock/lidar_dock_estimator.cc" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=0.85];
+"noise_filter.cc" -> "unattributed/0f2e48_serialization_datalog" [penwidth=2.35 label="21"];
+"room_topology/RoomTopology.cpp" -> "hoslam_sdk_main.cc" [penwidth=1.02];
+"virtual_wall/eslam_virtual_wall.cpp" -> "virtual_wall/virtual_wall.cpp" [penwidth=1.85 label="15"];
+"virtual_wall/eslam_virtual_wall.cpp" -> "comm_vslam.cpp" [penwidth=0.85];
+"virtual_wall/eslam_virtual_wall.cpp" -> "robot_config.cc" [penwidth=0.85];
+"laser_*.cc" -> "hoslam_sdk_main.cc" [penwidth=1.93 label="16"];
+"laser_*.cc" -> "region_cleanning/region_cleaning.cpp" [penwidth=5.27 label="56"];
+"laser_*.cc" -> "comm_vslam.cpp" [penwidth=1.10];
+"vrep_serial_adapter.cc" -> "region_cleanning/region_cleaning.cpp" [penwidth=0.85];
+"map_file/map_file.cc" -> "room_segmentation/room_cleaning.cpp" [penwidth=1.77 label="14"];
+"map_file/map_file.cc" -> "virtual_wall/virtual_wall.cpp" [penwidth=1.10];
+"map_file/multiple_maps.cc" -> "map_file/maps_file.cc" [penwidth=1.27];
+"map_file/multiple_maps.cc" -> "map_file/map_file.cc" [penwidth=1.43 label="10"];
+"map_file/multiple_maps.cc" -> "room_segmentation/room_cleaning.cpp" [penwidth=0.93];
+"testing/testing_utils.cpp" -> "comm_vslam.cpp" [penwidth=1.68 label="13"];
+"rrt/new_rrt_filter.cpp" -> "relocation.cc" [penwidth=0.93];
+"rrt/new_rrt_filter.cpp" -> "rrt/rrt_global_detect_frontier.cpp" [penwidth=1.10];
+"rrt/new_rrt_filter.cpp" -> "rrt/rrt_local_detect_frontier.cpp" [penwidth=0.93];
+"rrt/rrt_global_detect_frontier.cpp" -> "rrt/new_rrt_filter.cpp" [penwidth=1.10];
+"rrt/rrt_global_detect_frontier.cpp" -> "rrt/rrt_local_detect_frontier.cpp" [penwidth=0.85];
+"rrt/rrt_local_detect_frontier.cpp" -> "rrt/rrt_global_detect_frontier.cpp" [penwidth=1.02];
+"GVD/create_voronoi.cpp" -> "room_segmentation/room_dynamic_segmentation_factory.cpp" [penwidth=2.77 label="26"];
+"GVD/create_voronoi.cpp" -> "spot_clean_cacl_clean_point.cc" [penwidth=3.27 label="32"];
+"GVD/create_voronoi.cpp" -> "relocation.cc" [penwidth=2.35 label="21"];
+"GVD/create_voronoi.cpp" -> "comm_vslam.cpp" [penwidth=1.43 label="10"];
+"GVD/create_voronoi.cpp" -> "room_topology/RoomTopology.cpp" [penwidth=1.35];
+"GVD/create_voronoi.cpp" -> "GVD/voronoi_graph.cpp" [penwidth=1.10];
+"GVD/voronoi_graph.cpp" -> "GVD/create_voronoi.cpp" [penwidth=1.02];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "spot_clean_cacl_clean_point.cc" [penwidth=2.10 label="18"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "unattributed/0f2e48_serialization_datalog" [penwidth=3.93 label="40"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "protobufc-rpc/comm_interface.cpp" [penwidth=0.85];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "unattributed/01bd98_adapters_gpc_lua_debughooks" [penwidth=1.10];
+"unattributed/01a338_crt_startup" -> "hoslam_sdk_main.cc" [penwidth=1.02];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "relocation.cc" [penwidth=1.10];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "hoslam_sdk_main.cc" [penwidth=4.35 label="45"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "GVD/create_voronoi.cpp" [penwidth=0.85];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "room_segmentation/room_dynamic_segmentation_factory.cpp" [penwidth=1.52 label="11"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "comm_vslam.cpp" [penwidth=0.93];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "noise_filter.cc" [penwidth=0.93];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "room_segmentation/room_cleaning.cpp" [penwidth=1.02];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=5.60 label="117"];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" -> "hoslam_sdk_main.cc" [penwidth=1.77 label="14"];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" -> "robot_config.cc" [penwidth=1.02];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "mini_eslam/hoslam/rpc_interface.cpp" [penwidth=5.60 label="123"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "unattributed/1e6c0c_mini_eslam_control" [penwidth=5.60 label="129"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "unattributed/1f5974_mini_eslam_dock_spot" [penwidth=5.60 label="142"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "unattributed/1eb47c_mini_eslam_rpc_fusion_bump" [penwidth=5.60 label="141"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "robot_config.cc" [penwidth=4.10 label="42"];
+"unattributed/1e6c0c_mini_eslam_control" -> "mini_eslam/hoslam/rpc_interface.cpp" [penwidth=3.10 label="30"];
+"unattributed/1e6c0c_mini_eslam_control" -> "robot_config.cc" [penwidth=0.93];
+"unattributed/1e6c0c_mini_eslam_control" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=2.35 label="21"];
+"unattributed/1e6c0c_mini_eslam_control" -> "unattributed/1eb47c_mini_eslam_rpc_fusion_bump" [penwidth=2.52 label="23"];
+"unattributed/1e6c0c_mini_eslam_control" -> "unattributed/1f5974_mini_eslam_dock_spot" [penwidth=1.02];
+"unattributed/1e6c0c_mini_eslam_control" -> "hoslam_sdk_main.cc" [penwidth=1.02];
+"mini_eslam/hoslam/rpc_interface.cpp" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=1.10];
+"mini_eslam/hoslam/rpc_interface.cpp" -> "unattributed/1e6c0c_mini_eslam_control" [penwidth=2.18 label="19"];
+"mini_eslam/hoslam/rpc_interface.cpp" -> "unattributed/1eb47c_mini_eslam_rpc_fusion_bump" [penwidth=1.27];
+"mini_eslam/hoslam/rpc_interface.cpp" -> "unattributed/1f5974_mini_eslam_dock_spot" [penwidth=1.02];
+"mini_eslam/hoslam/rpc_interface.cpp" -> "hoslam_sdk_main.cc" [penwidth=5.60 label="84"];
+"mini_eslam/hoslam/rpc_interface.cpp" -> "comm_vslam.cpp" [penwidth=5.60 label="71"];
+"unattributed/1eb47c_mini_eslam_rpc_fusion_bump" -> "hoslam_sdk_main.cc" [penwidth=2.35 label="21"];
+"unattributed/1eb47c_mini_eslam_rpc_fusion_bump" -> "comm_vslam.cpp" [penwidth=1.68 label="13"];
+"unattributed/1eb47c_mini_eslam_rpc_fusion_bump" -> "unattributed/1e6c0c_mini_eslam_control" [penwidth=5.60 label="122"];
+"unattributed/1eb47c_mini_eslam_rpc_fusion_bump" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=4.18 label="43"];
+"unattributed/1eb47c_mini_eslam_rpc_fusion_bump" -> "mini_eslam/hoslam/rpc_interface.cpp" [penwidth=2.02 label="17"];
+"unattributed/1eb47c_mini_eslam_rpc_fusion_bump" -> "unattributed/1f5974_mini_eslam_dock_spot" [penwidth=1.93 label="16"];
+"unattributed/1eb47c_mini_eslam_rpc_fusion_bump" -> "robot_config.cc" [penwidth=1.85 label="15"];
+"unattributed/1f5974_mini_eslam_dock_spot" -> "unattributed/1e6c0c_mini_eslam_control" [penwidth=1.60 label="12"];
+"unattributed/1f5974_mini_eslam_dock_spot" -> "mini_eslam/hoslam/rpc_interface.cpp" [penwidth=1.93 label="16"];
+"unattributed/1f5974_mini_eslam_dock_spot" -> "robot_config.cc" [penwidth=1.68 label="13"];
+"unattributed/1f5974_mini_eslam_dock_spot" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=4.10 label="42"];
+"unattributed/1f5974_mini_eslam_dock_spot" -> "unattributed/1eb47c_mini_eslam_rpc_fusion_bump" [penwidth=2.35 label="21"];
+"unattributed/1f5974_mini_eslam_dock_spot" -> "hoslam_sdk_main.cc" [penwidth=1.02];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" -> "unattributed/1f5974_mini_eslam_dock_spot" [penwidth=3.68 label="37"];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" -> "unattributed/1e6c0c_mini_eslam_control" [penwidth=3.85 label="39"];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" -> "mini_eslam/hoslam/rpc_interface.cpp" [penwidth=5.02 label="53"];
+"hoslam_sdk_main.cc" -> "adebug/adebug_helper.cpp" [penwidth=2.60 label="24"];
+"hoslam_sdk_main.cc" -> "unattributed/01bd98_adapters_gpc_lua_debughooks" [penwidth=3.68 label="37"];
+"hoslam_sdk_main.cc" -> "room_segmentation/room_cleaning.cpp" [penwidth=2.60 label="24"];
+"hoslam_sdk_main.cc" -> "comm_vslam.cpp" [penwidth=3.52 label="35"];
+"hoslam_sdk_main.cc" -> "virtual_wall/virtual_wall.cpp" [penwidth=1.27];
+"hoslam_sdk_main.cc" -> "robot_config.cc" [penwidth=1.35];
+"hoslam_sdk_main.cc" -> "spot_clean_cacl_clean_point.cc" [penwidth=1.18];
+"hoslam_sdk_main.cc" -> "sensor_fusion/pose_predictor.cpp" [penwidth=0.93];
+"hoslam_sdk_main.cc" -> "sensor_fusion/pose_pre_byacc.cpp" [penwidth=1.27];
+"hoslam_sdk_main.cc" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=1.43 label="10"];
+"hoslam_sdk_main.cc" -> "state_control.cc" [penwidth=1.68 label="13"];
+"hoslam_sdk_main.cc" -> "mini_eslam/hoslam/rpc_interface.cpp" [penwidth=0.85];
+"hoslam_sdk_main.cc" -> "unattributed/1eb47c_mini_eslam_rpc_fusion_bump" [penwidth=0.85];
+"hoslam_sdk_main.cc" -> "relocation.cc" [penwidth=5.02 label="53"];
+"hoslam_sdk_main.cc" -> "parameters.cc" [penwidth=1.10];
+"hoslam_sdk_main.cc" -> "rrt/rrt_global_detect_frontier.cpp" [penwidth=0.85];
+"hoslam_sdk_main.cc" -> "adebug/comm/communication.cpp" [penwidth=0.93];
+"hoslam_sdk_main.cc" -> "room_topology/RoomTopology.cpp" [penwidth=0.93];
+"hoslam_sdk_main.cc" -> "laser_*.cc" [penwidth=1.85 label="15"];
+"hoslam_sdk_main.cc" -> "region_cleanning/region_cleaning.cpp" [penwidth=1.02];
+"map_appserver_writer.cc" -> "comm_vslam.cpp" [penwidth=1.77 label="14"];
+"spot_clean_cacl_clean_point.cc" -> "comm_vslam.cpp" [penwidth=0.85];
+"spot_clean_cacl_clean_point.cc" -> "robot_config.cc" [penwidth=1.35];
+"spot_clean_cacl_clean_point.cc" -> "hoslam_sdk_main.cc" [penwidth=2.10 label="18"];
+"comm_vslam.cpp" -> "unattributed/1e6c0c_mini_eslam_control" [penwidth=2.18 label="19"];
+"comm_vslam.cpp" -> "unattributed/1f5974_mini_eslam_dock_spot" [penwidth=1.35];
+"comm_vslam.cpp" -> "hoslam_sdk_main.cc" [penwidth=5.60 label="234"];
+"comm_vslam.cpp" -> "protobufc-rpc/comm_interface.cpp" [penwidth=4.27 label="44"];
+"comm_vslam.cpp" -> "mini_eslam/hoslam/rpc_interface.cpp" [penwidth=1.18];
+"comm_vslam.cpp" -> "spot_wf_loop.cc" [penwidth=1.43 label="10"];
+"comm_vslam.cpp" -> "map_file/multiple_maps.cc" [penwidth=2.10 label="18"];
+"comm_vslam.cpp" -> "config_partition.cc" [penwidth=1.43 label="10"];
+"comm_vslam.cpp" -> "virtual_wall/virtual_wall.cpp" [penwidth=2.85 label="27"];
+"comm_vslam.cpp" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=1.60 label="12"];
+"comm_vslam.cpp" -> "sensor_fusion/pose_pre_byacc.cpp" [penwidth=5.10 label="54"];
+"comm_vslam.cpp" -> "state_control.cc" [penwidth=2.10 label="18"];
+"comm_vslam.cpp" -> "parameters.cc" [penwidth=1.18];
+"comm_vslam.cpp" -> "robot_config.cc" [penwidth=2.60 label="24"];
+"comm_vslam.cpp" -> "room_segmentation/room_cleaning.cpp" [penwidth=5.60 label="153"];
+"comm_vslam.cpp" -> "dock_avoid/dock_avoid.cpp" [penwidth=1.18];
+"comm_vslam.cpp" -> "spot_clean_cacl_clean_point.cc" [penwidth=3.35 label="33"];
+"comm_vslam.cpp" -> "region_cleanning/region_cleaning.cpp" [penwidth=1.77 label="14"];
+"comm_vslam.cpp" -> "local_planning/dwa_planning.cpp" [penwidth=0.93];
+"comm_vslam.cpp" -> "map_file/map_file.cc" [penwidth=1.52 label="11"];
+"comm_vslam.cpp" -> "relocation.cc" [penwidth=5.60 label="82"];
+"comm_vslam.cpp" -> "unattributed/0f2e48_serialization_datalog" [penwidth=1.02];
+"comm_vslam.cpp" -> "room_topology/RoomTopology.cpp" [penwidth=1.10];
+"comm_vslam.cpp" -> "unattributed/1eb47c_mini_eslam_rpc_fusion_bump" [penwidth=1.27];
+"comm_vslam.cpp" -> "bump_dir_cacl.cc" [penwidth=1.02];
+"comm_vslam.cpp" -> "rrt/rrt_global_detect_frontier.cpp" [penwidth=0.93];
+"comm_vslam.cpp" -> "evade/evade_vfh.cpp" [penwidth=1.02];
+"comm_vslam.cpp" -> "adebug/adebug_helper.cpp" [penwidth=1.52 label="11"];
+"comm_vslam.cpp" -> "virtual_wall/eslam_virtual_wall.cpp" [penwidth=2.35 label="21"];
+"state_control.cc" -> "comm_vslam.cpp" [penwidth=1.02];
+"state_control.cc" -> "virtual_wall/virtual_wall.cpp" [penwidth=0.93];
+"state_control.cc" -> "hoslam_sdk_main.cc" [penwidth=1.10];
+"state_control.cc" -> "protobufc-rpc/comm_interface.cpp" [penwidth=0.85];
+"evade/evade_vfh.cpp" -> "adebug/adebug_helper.cpp" [penwidth=0.85];
+"evade/evade_vfh.cpp" -> "robot_config.cc" [penwidth=0.85];
+"evade/evade_vfh.cpp" -> "parameters.cc" [penwidth=0.85];
+"evade/evade_vfh.cpp" -> "hoslam_sdk_main.cc" [penwidth=1.18];
+"evade/evade_vfh.cpp" -> "spot_clean_cacl_clean_point.cc" [penwidth=0.85];
+"bump_dir_cacl.cc" -> "robot_config.cc" [penwidth=1.02];
+"bump_dir_cacl.cc" -> "parameters.cc" [penwidth=0.93];
+"bump_dir_cacl.cc" -> "unattributed/1f5974_mini_eslam_dock_spot" [penwidth=0.93];
+"virtual_wall/virtual_wall.cpp" -> "robot_config.cc" [penwidth=0.93];
+"virtual_wall/virtual_wall.cpp" -> "hoslam_sdk_main.cc" [penwidth=0.85];
+"spot_wf_loop.cc" -> "virtual_wall/virtual_wall.cpp" [penwidth=0.85];
+"spot_wf_loop.cc" -> "unattributed/1f5974_mini_eslam_dock_spot" [penwidth=1.35];
+"spot_wf_loop.cc" -> "robot_config.cc" [penwidth=1.02];
+"findpath_testcase.cc" -> "virtual_wall/virtual_wall.cpp" [penwidth=0.85];
+"relocation.cc" -> "hoslam_sdk_main.cc" [penwidth=5.60 label="147"];
+"relocation.cc" -> "unattributed/1f5974_mini_eslam_dock_spot" [penwidth=1.10];
+"relocation.cc" -> "map_file/multiple_maps.cc" [penwidth=3.52 label="35"];
+"relocation.cc" -> "comm_vslam.cpp" [penwidth=5.43 label="58"];
+"relocation.cc" -> "room_segmentation/room_cleaning.cpp" [penwidth=2.77 label="26"];
+"relocation.cc" -> "spot_wf_loop.cc" [penwidth=1.02];
+"relocation.cc" -> "virtual_wall/virtual_wall.cpp" [penwidth=1.68 label="13"];
+"relocation.cc" -> "robot_config.cc" [penwidth=0.85];
+"relocation.cc" -> "spot_clean_cacl_clean_point.cc" [penwidth=1.10];
+"relocation.cc" -> "map_file/map_file.cc" [penwidth=3.85 label="39"];
+"relocation.cc" -> "map_file/maps_file.cc" [penwidth=1.27];
+"relocation.cc" -> "room_topology/RoomTopology.cpp" [penwidth=1.27];
+"relocation.cc" -> "hough_match/HoughMatch.cpp" [penwidth=1.35];
+"local_planning/dwa_planning.cpp" -> "comm_vslam.cpp" [penwidth=1.77 label="14"];
+"local_planning/dwa_planning.cpp" -> "robot_config.cc" [penwidth=1.35];
+"region_cleanning/region_cleaning.cpp" -> "serial/src/impl/unix.cc" [penwidth=1.43 label="10"];
+"region_cleanning/region_cleaning.cpp" -> "adebug/adebug_helper.cpp" [penwidth=1.10];
+"region_cleanning/region_cleaning.cpp" -> "region_cleanning/region_graph.cpp" [penwidth=0.93];
+"region_cleanning/region_strategy_factory.cpp" -> "hoslam_sdk_main.cc" [penwidth=0.93];
+"protobufc-rpc/comm_interface.cpp" -> "region_cleanning/region_cleaning.cpp" [penwidth=0.85];
+"protobufc-rpc/comm_interface.cpp" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=1.10];
+"sensor_fusion/pose_predictor.cpp" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=0.93];
+"sensor_fusion/pose_predictor.cpp" -> "robot_config.cc" [penwidth=0.85];
+"adebug/adebug_helper.cpp" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=1.10];
+"adebug/adebug_helper.cpp" -> "unattributed/0f2e48_serialization_datalog" [penwidth=3.68 label="37"];
+"adebug/adebug_helper.cpp" -> "adebug/comm/communication.cpp" [penwidth=0.93];
+"adebug/comm/communication.cpp" -> "unattributed/0f2e48_serialization_datalog" [penwidth=4.18 label="43"];
+"unattributed/0f2e48_serialization_datalog" -> "unattributed/19a98c_gpc_opengm_room_segmentation" [penwidth=1.77 label="14"];
+"unattributed/0f2e48_serialization_datalog" -> "adebug/comm/communication.cpp" [penwidth=0.85];
+"unattributed/0f2e48_serialization_datalog" -> "hoslam_sdk_main.cc" [penwidth=1.10];
+"unattributed/0f2e48_serialization_datalog" -> "comm_vslam.cpp" [penwidth=0.85];
+"room_segmentation/room_cleaning.cpp" -> "lib:opencv" [color="#6a9fd8" penwidth=1.10];
+"room_segmentation/room_cleaning.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=5.60 label="75" fontcolor="#1f5fbf"];
+"room_segmentation/room_dynamic_segmentation_factory.cpp" -> "lib:opencv" [color="#6a9fd8" penwidth=1.60 label="12" fontcolor="#1f5fbf"];
+"room_segmentation/room_dynamic_segmentation_factory.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=0.93];
+"room_segmentation/room_full_segmentation_factory.cpp" -> "lib:opencv" [color="#6a9fd8" penwidth=1.43 label="10" fontcolor="#1f5fbf"];
+"room_segmentation/room_full_segmentation_factory.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=0.85];
+"hough_match/HoughMatch.cpp" -> "lib:opencv" [color="#6a9fd8" penwidth=1.27];
+"hough_match/HoughMatch.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.52 label="11" fontcolor="#1f5fbf"];
+"lidar_dock/lidar_dock_estimator.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=0.93];
+"room_topology/RoomTopology.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.35];
+"room_topology/RoomTopology.cpp" -> "lib:opencv" [color="#6a9fd8" penwidth=0.85];
+"laser_*.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=4.35 label="45" fontcolor="#1f5fbf"];
+"vrep_serial_adapter.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=0.85];
+"map_file/map_file.cc" -> "lib:cartographer" [color="#6a9fd8" penwidth=1.10];
+"map_file/multiple_maps.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=1.68 label="13" fontcolor="#1f5fbf"];
+"rrt/new_rrt_filter.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.02];
+"rrt/rrt_global_detect_frontier.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=0.85];
+"rrt/rrt_local_detect_frontier.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=0.85];
+"GVD/create_voronoi.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.68 label="13" fontcolor="#1f5fbf"];
+"GVD/create_voronoi.cpp" -> "lib:opencv" [color="#6a9fd8" penwidth=2.35 label="21" fontcolor="#1f5fbf"];
+"GVD/voronoi_graph.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.27];
+"log_manager/simple_log.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=1.02];
+"log_manager/zlog.cc" -> "lib:libbacktrace_libstdcxx" [color="#6a9fd8" penwidth=1.43 label="10" fontcolor="#1f5fbf"];
+"log_manager/zlog.cc" -> "lib:cartographer" [color="#6a9fd8" penwidth=0.85];
+"log_manager/zlog.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=1.60 label="12" fontcolor="#1f5fbf"];
+"unattributed/19a98c_gpc_opengm_room_segmentation" -> "lib:opencv" [color="#6a9fd8" penwidth=2.02 label="17" fontcolor="#1f5fbf"];
+"region_cleanning/region_graph.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.18];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" -> "lib:boost_filesystem" [color="#6a9fd8" penwidth=0.93];
+"mini_eslam/hoslam/rpc_interface.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.02];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" -> "lib:cartographer" [color="#6a9fd8" penwidth=0.85];
+"unattributed/01bd98_adapters_gpc_lua_debughooks" -> "lib:opencv" [color="#6a9fd8" penwidth=1.02];
+"hoslam_sdk_main.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=3.43 label="34" fontcolor="#1f5fbf"];
+"hoslam_sdk_main.cc" -> "lib:cartographer" [color="#6a9fd8" penwidth=1.43 label="10" fontcolor="#1f5fbf"];
+"hoslam_sdk_main.cc" -> "lib:glog" [color="#6a9fd8" penwidth=1.18];
+"map_appserver_writer.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=1.27];
+"utilities.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=1.52 label="11" fontcolor="#1f5fbf"];
+"utilities.cc" -> "lib:libbacktrace_libstdcxx" [color="#6a9fd8" penwidth=1.10];
+"spot_clean_cacl_clean_point.cc" -> "lib:cartographer" [color="#6a9fd8" penwidth=0.85];
+"spot_clean_cacl_clean_point.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=0.93];
+"comm_vslam.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=5.60 label="117" fontcolor="#1f5fbf"];
+"comm_vslam.cpp" -> "lib:opencv" [color="#6a9fd8" penwidth=1.18];
+"comm_vslam.cpp" -> "lib:cartographer" [color="#6a9fd8" penwidth=0.85];
+"parallel_calculator.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=1.35];
+"state_control.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=1.02];
+"evade/evade_vfh.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=0.93];
+"virtual_wall/virtual_wall.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.93 label="16" fontcolor="#1f5fbf"];
+"spot_wf_loop.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=1.02];
+"relocation.cc" -> "lib:ceres" [color="#6a9fd8" penwidth=5.60 label="84" fontcolor="#1f5fbf"];
+"relocation.cc" -> "lib:cartographer" [color="#6a9fd8" penwidth=2.77 label="26" fontcolor="#1f5fbf"];
+"relocation.cc" -> "lib:opencv" [color="#6a9fd8" penwidth=0.93];
+"relocation.cc" -> "lib:glog" [color="#6a9fd8" penwidth=0.93];
+"local_planning/dwa_planning.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.27];
+"region_cleanning/region_cleaning.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.18];
+"protobufc-rpc/comm_interface.cpp" -> "lib:ceres" [color="#6a9fd8" penwidth=1.60 label="12" fontcolor="#1f5fbf"];
+"adebug/adebug_helper.cpp" -> "lib:glog" [color="#6a9fd8" penwidth=0.85];
+}

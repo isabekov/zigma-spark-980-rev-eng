@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="39cm" height="27cm" viewBox="-1 -58 780 521" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs/>
+  <g id="Background"/>
+  <g id="Files">
+    <rect style="fill: #d6e6ff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke-linejoin: round; stroke: #666666" x="112.18" y="5.64" width="271.64" height="82.56" rx="10" ry="10"/>
+    <text font-size="8" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="118.18" y="19.64">
+      <tspan x="118.18" y="19.64">hoslam_sdk_main.cc</tspan>
+    </text>
+    <rect style="fill: #ececf8; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke-linejoin: round; stroke: #666666" x="0" y="221.54" width="198.26" height="57.14" rx="10" ry="10"/>
+    <text font-size="8" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="6" y="235.54">
+      <tspan x="6" y="235.54">~01bd98_adapters_gpc_lua_debughooks</tspan>
+    </text>
+    <rect style="fill: #ececf8; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke-linejoin: round; stroke: #666666" x="244.12" y="380.3" width="211.66" height="82.54" rx="10" ry="10"/>
+    <text font-size="8" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="250.12" y="394.3">
+      <tspan x="250.12" y="394.3">~19a98c_gpc_opengm_room_segmentation</tspan>
+    </text>
+    <rect style="fill: #ececf8; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke-linejoin: round; stroke: #666666" x="270.94" y="119.94" width="158.04" height="260.36" rx="10" ry="10"/>
+    <text font-size="8" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="276.94" y="133.94">
+      <tspan x="276.94" y="133.94">~1f5974_mini_eslam_dock_spot</tspan>
+    </text>
+    <rect style="fill: #d6e6ff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke-linejoin: round; stroke: #666666" x="316.08" y="88.2" width="67.74" height="31.74" rx="10" ry="10"/>
+    <text font-size="8" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="322.08" y="102.2">
+      <tspan x="322.08" y="102.2">utilities.cc</tspan>
+    </text>
+  </g>
+  <g id="Calls">
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 29.64 C 215.28,29.64 271.14,29.64 309.83,29.64"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.83,32.14 315.83,29.64 309.83,27.14 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 62.8 C 186.18,63.74 192.46,65.62 198.26,67.74 C 219.6,75.52 222.64,82.92 244.12,90.32 C 265,97.5 289.06,102.72 309.959,107.036"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.454,109.484 315.835,108.249 310.465,104.588 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 249.42 C 186.74,250.72 193.18,253.68 198.26,258.24 C 242.12,297.44 199.54,344.02 244.12,382.42 C 261.82,397.66 287.4,403.22 309.834,404.049"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.742,406.547 315.83,404.271 309.927,401.551 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 146.06 237.78 C 166.14,219.68 202.3,175.82 244.12,156.64 C 264.14,147.46 288.44,144.08 309.83,143.972"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.843,146.472 315.83,143.941 309.817,141.472 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 162.98 237.78 C 171.9,223.78 208.08,195.14 244.12,182.04 C 264.66,174.56 288.8,171.28 309.846,169.783"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="310.023,172.277 315.831,169.358 309.668,167.29 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 162.98 237.78 C 181.86,228.96 214.56,214.88 244.12,207.44 C 265.16,202.14 289.14,199.02 309.907,195.721"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="310.3,198.19 315.833,194.779 309.515,193.252 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 241.66 C 198.88,238.62 222.8,235.5 244.12,232.84 C 265.4,230.16 289.1,227.28 309.875,224.77"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="310.175,227.252 315.832,224.05 309.575,222.288 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 245.54 C 215.28,245.54 271.14,245.54 309.83,245.54"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.83,248.04 315.83,245.54 309.83,243.04 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 249.42 C 198.88,252.44 222.8,255.56 244.12,258.24 C 265.4,260.9 289.1,263.78 309.876,266.306"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.574,268.787 315.832,267.03 310.177,263.824 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 253.3 C 186.26,254.04 192.52,255.98 198.26,258.24 C 219.94,266.74 221.96,276.46 244.12,283.64 C 264.84,290.34 288.9,293.56 309.862,295.704"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.608,298.191 315.831,296.315 310.117,293.217 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 249.42 C 186.38,252.48 192.72,254.92 198.26,258.24 C 224.36,273.84 217.12,295.04 244.12,309.04 C 263.82,319.24 288.3,322.66 309.833,321.947"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.916,324.446 315.83,321.748 309.751,319.448 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 249.42 C 186.52,251.58 192.92,254.3 198.26,258.24 C 230.08,281.7 210.94,312.94 244.12,334.44 C 263.04,346.68 287.94,350.12 309.833,350.82"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.753,353.319 315.83,351.012 309.913,348.321 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 179.92 249.42 C 186.68,251.06 193.1,253.92 198.26,258.24 C 236.34,289.94 204.2,330.5 244.12,359.84 C 262.42,373.26 287.5,376.7 309.83,376.481"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.855,378.981 315.83,376.422 309.806,373.981 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 41.98 237.78 C 45.42,203.94 56.62,100.18 112.18,42.34 C 112.3,42.22 112.4,42.1 112.472,43.6432"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="114.969,43.5263 112.192,37.6497 109.975,43.7601 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 41.98 237.78 C 47.54,206.76 62.38,117.46 112.18,67.74 C 112.36,67.56 112.52,67.4 112.641,69.033"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="115.134,68.8487 112.198,63.0493 110.148,69.2173 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 54.16 237.78 C 67.2,208.28 116.9,126.96 142.303,93.1944"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="144.3,94.6974 145.91,88.3998 140.305,91.6915 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 66.32 248.36 C 77.94,247.38 91.98,247 105.946,245.991"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="106.126,248.484 111.931,245.558 105.766,243.497 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 66.32 253.64 C 78,256.12 92.1,259.22 106.048,261.971"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="105.564,264.423 111.935,263.132 106.532,259.518 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 54.16 258.94 C 72.92,292.66 150.48,397.9 244.12,442.38 C 264.08,451.86 288.48,455.24 309.83,455.116"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.845,457.616 315.83,455.081 309.816,452.616 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 54.16 237.78 C 85.06,212.62 165.14,149.72 244.12,122.76 C 264.76,115.72 288.92,112.94 309.832,112.355"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.902,114.854 315.83,112.187 309.763,109.856 "/>
+    </g>
+    <g>
+      <path style="fill: none; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" d="M 146.06 278.7 C 165.58,306.76 215.96,399.66 244.12,416.98 C 263.24,428.74 288.04,432.18 309.838,433.253"/>
+      <polygon style="fill: #404040; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.5; stroke: #404040" fill-rule="evenodd" points="309.715,435.75 315.83,433.548 309.96,430.756 "/>
+    </g>
+  </g>
+  <g id="Functions">
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="21.88" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="31.59">
+        <tspan x="349.95" y="31.59">FUN_00026d74</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="112.18" y="21.88" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="146.05" y="31.59">
+        <tspan x="146.05" y="31.59">FUN_0002bab0</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="112.18" y="47.28" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="146.05" y="56.99">
+        <tspan x="146.05" y="56.99">FUN_0002bb44</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="112.18" y="72.68" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="146.05" y="82.39">
+        <tspan x="146.05" y="82.39">FUN_0002bb80</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="112.18" y="237.78" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="146.05" y="247.49">
+        <tspan x="146.05" y="247.49">FUN_0001f8b4</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffe08a; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="17.64" y="237.78" width="48.68" height="21.16" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:700" x="41.98" y="246.31">
+        <tspan x="41.98" y="246.31">main</tspan>
+        <tspan x="41.98" y="254.31">@0x1f960</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="112.18" y="263.18" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="146.05" y="272.89">
+        <tspan x="146.05" y="272.89">FUN_00025334</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="421.92" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="431.63">
+        <tspan x="349.95" y="431.63">FUN_001c9a70</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="447.32" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="457.03">
+        <tspan x="349.95" y="457.03">FUN_001cf170</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="396.52" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="406.23">
+        <tspan x="349.95" y="406.23">FUN_001cf4b4</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="136.18" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="145.89">
+        <tspan x="349.95" y="145.89">FUN_001f9238</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="161.58" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="171.29">
+        <tspan x="349.95" y="171.29">FUN_001f925c</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="186.98" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="196.69">
+        <tspan x="349.95" y="196.69">FUN_001f9280</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="212.38" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="222.09">
+        <tspan x="349.95" y="222.09">FUN_001f92a4</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="237.78" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="247.49">
+        <tspan x="349.95" y="247.49">FUN_001f92c8</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="263.18" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="272.89">
+        <tspan x="349.95" y="272.89">FUN_001f92ec</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="288.58" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="298.29">
+        <tspan x="349.95" y="298.29">FUN_001f9310</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="313.98" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="323.69">
+        <tspan x="349.95" y="323.69">FUN_001f9334</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="339.38" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="349.09">
+        <tspan x="349.95" y="349.09">FUN_001f94ac</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="364.78" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="374.49">
+        <tspan x="349.95" y="374.49">FUN_001f9d3c</tspan>
+      </text>
+    </g>
+    <g>
+      <rect style="fill: #ffffff; fill-opacity: 1; stroke-opacity: 1; stroke-width: 0.8; stroke: #333333" x="316.08" y="104.42" width="67.74" height="15.52" rx="0" ry="0"/>
+      <text font-size="6.4" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:middle;font-family:monospace;font-style:normal;font-weight:normal" x="349.95" y="114.13">
+        <tspan x="349.95" y="114.13">FUN_0004be64</tspan>
+      </text>
+    </g>
+  </g>
+  <g id="Legend">
+    <text font-size="16" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="0" y="-40">
+      <tspan x="0" y="-40">demo_rplidar - functions reachable from main() by direct calls (21 functions)</tspan>
+    </text>
+    <text font-size="8" style="fill: #000000; fill-opacity: 1; stroke: none;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:normal" x="0" y="-16">
+      <tspan x="0" y="-16">main @0x1f960 is the function entry @0x1f7b8 passes to __libc_start_main.  The rest of the program runs from threads and virtual methods started here, which a direct-call graph cannot follow.  ⟲ = recursive.</tspan>
+    </text>
+  </g>
+</svg>
