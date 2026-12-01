@@ -1,0 +1,103 @@
+
+int FUN_00054ff8(int param_1,int *param_2)
+
+{
+  bool bVar1;
+  _Rb_tree_node_base *p_Var2;
+  _Rb_tree_node_base *p_Var3;
+  void *pvVar4;
+  int iVar5;
+  int iVar6;
+  _Rb_tree_node_base *p_Var7;
+  _Rb_tree_node_base *p_Var8;
+  _Rb_tree_node_base *p_Var9;
+  _Rb_tree_node_base *p_Var10;
+  _Rb_tree_node_base *p_Var11;
+  
+  p_Var11 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(param_1 + 8));
+  p_Var10 = (_Rb_tree_node_base *)((_Rb_tree_node_base *)(param_1 + 4));
+  if (p_Var11 != (_Rb_tree_node_base *)0x0) {
+    iVar5 = *param_2;
+    p_Var2 = (_Rb_tree_node_base *)(p_Var11);
+    p_Var8 = (_Rb_tree_node_base *)(p_Var10);
+LAB_00055010:
+    do {
+      p_Var9 = (_Rb_tree_node_base *)(p_Var2);
+      if (iVar5 <= *(int *)(p_Var9 + 0x10)) {
+        if (iVar5 < *(int *)(p_Var9 + 0x10)) goto code_r0x00055052;
+        p_Var2 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(p_Var9 + 8));
+        p_Var7 = (_Rb_tree_node_base *)(p_Var9);
+        while (p_Var3 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(p_Var9 + 0xc)), p_Var2 != (_Rb_tree_node_base *)0x0)
+        {
+          if (*(int *)(p_Var2 + 0x10) < iVar5) {
+            p_Var2 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(p_Var2 + 0xc));
+          }
+          else {
+            p_Var2 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(p_Var2 + 8));
+            p_Var7 = (_Rb_tree_node_base *)(p_Var2);
+          }
+        }
+        while (p_Var3 != (_Rb_tree_node_base *)0x0) {
+          if (iVar5 < *(int *)(p_Var3 + 0x10)) {
+            p_Var3 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(p_Var3 + 8));
+            p_Var8 = (_Rb_tree_node_base *)(p_Var3);
+          }
+          else {
+            p_Var3 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(p_Var3 + 0xc));
+          }
+        }
+        iVar5 = *(int *)(param_1 + 0x14);
+        if (*(_Rb_tree_node_base **)(param_1 + 0xc) != p_Var7 || p_Var10 != p_Var8) {
+          if (p_Var8 == p_Var7) {
+            return 0;
+          }
+          do {
+            p_Var11 = (_Rb_tree_node_base *)((_Rb_tree_node_base *)std___Rb_tree_increment(p_Var7));
+            pvVar4 = (void *)((void *)std___Rb_tree_rebalance_for_erase(p_Var7,p_Var10));
+            if (*(void **)((int)pvVar4 + 0x14) != (void *)0x0) {
+              operator_delete(*(void **)((int)pvVar4 + 0x14));
+            }
+            operator_delete(pvVar4);
+            iVar6 = *(int *)(param_1 + 0x14) + -1;
+            *(int *)(param_1 + 0x14) = iVar6;
+            p_Var7 = (_Rb_tree_node_base *)(p_Var11);
+          } while (p_Var11 != p_Var8);
+          return iVar5 - iVar6;
+        }
+        goto LAB_00055038;
+      }
+      p_Var7 = (_Rb_tree_node_base *)(p_Var9 + 0xc);
+      p_Var2 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)p_Var7);
+      p_Var9 = (_Rb_tree_node_base *)(p_Var8);
+    } while (*(_Rb_tree_node_base **)p_Var7 != (_Rb_tree_node_base *)0x0);
+    goto LAB_0005501c;
+  }
+  bVar1 = true;
+  p_Var9 = (_Rb_tree_node_base *)(p_Var10);
+LAB_00055024:
+  iVar5 = *(int *)(param_1 + 0x14);
+  if (*(_Rb_tree_node_base **)(param_1 + 0xc) != p_Var9) {
+    bVar1 = false;
+  }
+  if (bVar1) {
+LAB_00055038:
+    FUN_00054ea0((undefined4)(param_1),(void *)(p_Var11));
+    *(_Rb_tree_node_base **)(param_1 + 0xc) = (_Rb_tree_node_base *)(p_Var10);
+    *(_Rb_tree_node_base **)(param_1 + 0x10) = (_Rb_tree_node_base *)(p_Var10);
+    *(undefined4 *)(param_1 + 8) = 0;
+    *(undefined4 *)(param_1 + 0x14) = 0;
+  }
+  else {
+    iVar5 = 0;
+  }
+  return iVar5;
+code_r0x00055052:
+  p_Var2 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(p_Var9 + 8));
+  p_Var8 = (_Rb_tree_node_base *)(p_Var9);
+  if (*(_Rb_tree_node_base **)(p_Var9 + 8) == (_Rb_tree_node_base *)0x0) goto LAB_0005501c;
+  goto LAB_00055010;
+LAB_0005501c:
+  bVar1 = p_Var10 == p_Var9;
+  goto LAB_00055024;
+}
+

@@ -1,0 +1,15 @@
+
+uint Serializable_vf03(undefined4 param_1,undefined4 *param_2)
+
+{
+  uint uVar1;
+  
+  if (*(code **)*param_2 == (code *)&LAB_000f4144_1) {
+    return (uint)*(byte *)(param_2 + 2);
+  }
+                    /* WARNING: Could not recover jumptable at 0x000f5006. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  uVar1 = (**(code **)*param_2)(param_2);
+  return uVar1;
+}
+

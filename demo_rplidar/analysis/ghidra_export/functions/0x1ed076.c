@@ -1,0 +1,8 @@
+
+undefined4 FUN_001ed076(undefined4 param_1,undefined4 param_2)
+
+{
+  FUN_001edaf8((undefined4)(param_1));
+  return param_1;
+}
+

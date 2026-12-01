@@ -1,0 +1,44 @@
+
+void FUN_0007a2b8(undefined4 *param_1,undefined4 *param_2)
+
+{
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  piVar2 = (int *)((int *)param_1[1]);
+  if (piVar2 == (int *)param_1[2]) {
+    FUN_0007a164((undefined4 *)(param_1),(undefined4 *)(param_2));
+    return;
+  }
+  iVar3 = 0;
+  if (piVar2 != (int *)0x0) {
+    *piVar2 = (int)(piVar2 + 2);
+    piVar1 = (int *)(param_2 + 2);
+    if ((int *)*param_2 == piVar1) {
+      iVar5 = param_2[3];
+      iVar4 = param_2[4];
+      iVar3 = param_2[5];
+      piVar2[2] = *piVar1;
+      piVar2[3] = iVar5;
+      piVar2[4] = iVar4;
+      piVar2[5] = iVar3;
+    }
+    else {
+      *piVar2 = (int)*param_2;
+      piVar2[2] = param_2[2];
+    }
+    iVar3 = param_2[6];
+    piVar2[1] = param_2[1];
+    *(undefined1 *)(param_2 + 2) = 0;
+    *param_2 = piVar1;
+    param_2[1] = 0;
+    piVar2[6] = iVar3;
+    iVar3 = param_1[1];
+  }
+  param_1[1] = iVar3 + 0x1c;
+  return;
+}
+

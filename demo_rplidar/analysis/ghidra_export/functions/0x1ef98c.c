@@ -1,0 +1,10 @@
+
+undefined4 FUN_001ef98c(int param_1)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = FUN_001efc8a((undefined4)(param_1),(undefined4)(*(undefined4 *)(param_1 + 4)));
+  return uVar1;
+}
+

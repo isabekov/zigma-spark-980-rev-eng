@@ -1,0 +1,45 @@
+// rea decompile_all
+// name: FUN_001a706c
+// address: 0x1a706c
+// body: available
+// range: 0x1a706c-0x1a70eb inclusive
+// non_contiguous: false
+// provider: Ghidra 12.2 (ghidra)
+// analysis_profile: ad9e7ef5f2cb88995c43854426726b67fdc4ededefade504ed4e556a8dc03888
+// limitations: This session opens a caller-selected existing Ghidra project through a private copy, without import, auto-analysis or repair scripts. Original analysis completeness and settings are unknown.; The original project is never opened by Ghidra or modified. The private copy is read-only to bridge operations and deleted on close; original executable bytes are never written.; The analysis profile records the selected project content fingerprint and program name. The imported program SHA-256 must match the admitted target; the project may contain caller annotations or earlier edits, which are not fresh REA discoveries.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+int * FUN_001a706c(int *param_1,int param_2,int *param_3)
+
+{
+  _Rb_tree_node_base *p_Var1;
+  bool bVar2;
+  int iVar3;
+  int local_28;
+  _Rb_tree_node_base *p_Stack_24;
+  
+  FUN_001a6fe8(&local_28);
+  if (p_Stack_24 == (_Rb_tree_node_base *)0x0) {
+    *param_1 = local_28;
+    *(undefined1 *)(param_1 + 1) = 0;
+    return param_1;
+  }
+  if ((((local_28 != 0) || (p_Stack_24 == (_Rb_tree_node_base *)(param_2 + 4))) ||
+      (param_3[1] < *(int *)(p_Stack_24 + 0x14))) ||
+     ((bVar2 = false, param_3[1] == *(int *)(p_Stack_24 + 0x14) &&
+      (*param_3 < *(int *)(p_Stack_24 + 0x10))))) {
+    bVar2 = true;
+  }
+  p_Var1 = operator_new(0x18);
+  iVar3 = param_3[1];
+  *(int *)(p_Var1 + 0x10) = *param_3;
+  *(int *)(p_Var1 + 0x14) = iVar3;
+  std::_Rb_tree_insert_and_rebalance(bVar2,p_Var1,p_Stack_24,(_Rb_tree_node_base *)(param_2 + 4));
+  iVar3 = *(int *)(param_2 + 0x14);
+  *param_1 = (int)p_Var1;
+  *(undefined1 *)(param_1 + 1) = 1;
+  *(int *)(param_2 + 0x14) = iVar3 + 1;
+  return param_1;
+}
+

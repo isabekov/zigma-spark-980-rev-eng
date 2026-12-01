@@ -1,0 +1,129 @@
+
+void FUN_000542d8(undefined4 *param_1,undefined4 *param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  uint uVar8;
+  undefined4 uVar9;
+  undefined4 *puVar10;
+  uint uVar11;
+  undefined4 *puVar12;
+  undefined4 *puVar13;
+  undefined4 *local_2c;
+  
+  puVar12 = (undefined4 *)((undefined4 *)*param_1);
+  puVar10 = (undefined4 *)((undefined4 *)param_1[1]);
+  iVar5 = (int)puVar10 - (int)puVar12;
+  iVar3 = iVar5 >> 2;
+  uVar8 = iVar3 * -0x55555555;
+  if (uVar8 == 0) {
+    uVar8 = 0xc;
+  }
+  else if ((CARRY4(uVar8,uVar8)) || (0x15555555 < (uint)(iVar3 * 0x55555556))) {
+    uVar8 = 0xfffffffc;
+  }
+  else {
+    if (iVar3 * 0x55555556 == 0) {
+      uVar8 = 0;
+      local_2c = (undefined4 *)((undefined4 *)0x0);
+      goto LAB_0005432e;
+    }
+    uVar8 = iVar3 << 3;
+  }
+  local_2c = (undefined4 *)(operator_new(uVar8));
+  puVar12 = (undefined4 *)((undefined4 *)*param_1);
+  puVar10 = (undefined4 *)((undefined4 *)param_1[1]);
+  iVar5 = (int)puVar10 - (int)puVar12;
+LAB_0005432e:
+  puVar7 = (undefined4 *)((undefined4 *)((int)local_2c + iVar5));
+  if (puVar7 != (undefined4 *)0x0) {
+    puVar2 = (undefined4 *)((undefined4 *)param_2[1]);
+    puVar13 = (undefined4 *)((undefined4 *)*param_2);
+    *(undefined4 *)((int)local_2c + iVar5) = 0;
+    puVar7[1] = 0;
+    uVar11 = (int)puVar2 - (int)puVar13;
+    puVar7[2] = 0;
+    puVar1 = (undefined4 *)((undefined4 *)0x0);
+    if ((int)uVar11 >> 3 != 0) {
+      if (0x1fffffff < (uint)((int)uVar11 >> 3)) {
+                    /* WARNING: Subroutine does not return */
+        std____throw_bad_alloc();
+      }
+      puVar1 = (undefined4 *)(operator_new(uVar11));
+      puVar13 = (undefined4 *)((undefined4 *)*param_2);
+      puVar2 = (undefined4 *)((undefined4 *)param_2[1]);
+      puVar12 = (undefined4 *)((undefined4 *)*param_1);
+      puVar10 = (undefined4 *)((undefined4 *)param_1[1]);
+    }
+    *puVar7 = puVar1;
+    puVar7[2] = (int)puVar1 + uVar11;
+    puVar7[1] = puVar1;
+    if (puVar13 != puVar2) {
+      puVar4 = (undefined4 *)(puVar1);
+      puVar6 = (undefined4 *)(puVar13);
+      do {
+        if (puVar4 != (undefined4 *)0x0) {
+          *puVar4 = *puVar6;
+          puVar4[1] = puVar6[1];
+        }
+        puVar6 = (undefined4 *)(puVar6 + 2);
+        puVar4 = (undefined4 *)(puVar4 + 2);
+      } while (puVar6 != puVar2);
+      puVar1 = (undefined4 *)((undefined4 *)((int)puVar1 + ((int)puVar6 - (int)(puVar13 + 2) & 0xfffffff8U) + 8));
+    }
+    puVar7[1] = puVar1;
+  }
+  if (puVar12 == puVar10) {
+    puVar7 = (undefined4 *)(local_2c + 3);
+  }
+  else {
+    puVar13 = (undefined4 *)(puVar12 + 3);
+    uVar11 = ((uint)((int)puVar10 - (int)puVar13) >> 2) * 0x2aaaaaab & 0x3fffffff;
+    puVar1 = (undefined4 *)(local_2c);
+    puVar2 = (undefined4 *)(puVar13);
+    puVar7 = (undefined4 *)(local_2c);
+    do {
+      if (puVar1 != (undefined4 *)0x0) {
+        puVar7[1] = 0;
+        puVar7[2] = 0;
+        *puVar7 = 0;
+        *puVar7 = puVar2[-3];
+        puVar2[-3] = 0;
+        uVar9 = puVar7[1];
+        puVar7[1] = puVar2[-2];
+        puVar2[-2] = uVar9;
+        uVar9 = puVar7[2];
+        puVar7[2] = puVar2[-1];
+        puVar2[-1] = uVar9;
+      }
+      puVar1 = (undefined4 *)(puVar1 + 3);
+      puVar2 = (undefined4 *)(puVar2 + 3);
+      puVar7 = (undefined4 *)(puVar7 + 3);
+    } while (local_2c + (uVar11 + 1) * 3 != puVar1);
+    puVar7 = (undefined4 *)(local_2c + uVar11 * 3 + 6);
+    while( true ) {
+      puVar1 = (undefined4 *)(puVar13);
+      if ((void *)*puVar12 != (void *)0x0) {
+        operator_delete((void *)*puVar12);
+      }
+      if (puVar1 == puVar10) break;
+      puVar13 = (undefined4 *)(puVar1 + 3);
+      puVar12 = (undefined4 *)(puVar1);
+    }
+    puVar10 = (undefined4 *)((undefined4 *)*param_1);
+  }
+  if (puVar10 != (undefined4 *)0x0) {
+    operator_delete(puVar10);
+  }
+  param_1[1] = puVar7;
+  *param_1 = local_2c;
+  param_1[2] = (int)local_2c + uVar8;
+  return;
+}
+

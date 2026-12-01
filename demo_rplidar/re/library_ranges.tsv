@@ -1,0 +1,12 @@
+# Statically linked third-party code in .text (link order; boundaries from
+# embedded source paths and characteristic strings). start	end	library
+0x1fc390	0x249100	cartographer
+0x249100	0x2508b8	ceres
+0x2508b8	0x259000	glog
+0x259000	0x27d920	lua
+0x27d920	0x38e2bc	opencv
+0x38e2bc	0x3a0000	opencv_highgui_libpng
+0x3a0000	0x3b0000	libpng
+0x3b0000	0x3b8000	zlib
+0x3b8000	0x3c0000	boost_filesystem
+0x3c0000	0x3c8dc0	libbacktrace_libstdcxx

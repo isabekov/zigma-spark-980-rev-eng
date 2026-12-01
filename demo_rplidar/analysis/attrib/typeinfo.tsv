@@ -1,0 +1,14 @@
+std::thread::_State	typeinfo	0x474b34
+std::system_error	typeinfo	0x474b3c
+std::ofstream	typeinfo	0x474b74
+std::filebuf	typeinfo	0x474b84
+std::ostream	typeinfo	0x474c24
+std::__future_base::_Result_base	typeinfo	0x474c3c
+std::streambuf	typeinfo	0x474c44
+std::exception	typeinfo	0x474c4c
+std::runtime_error	typeinfo	0x474c54
+char_const*	typeinfo	0x5751f4
+std::future_error	typeinfo	0x5752c0
+__cxxabiv1::__forced_unwind	typeinfo	0x57535c
+std::bad_alloc	typeinfo	0x57553c
+std::invalid_argument	typeinfo	0x5757c0

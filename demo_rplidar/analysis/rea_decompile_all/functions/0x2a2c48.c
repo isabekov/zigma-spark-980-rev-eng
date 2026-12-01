@@ -1,0 +1,60 @@
+// rea decompile_all
+// name: FUN_002a2c48
+// address: 0x2a2c48
+// body: available
+// range: 0x2a2c48-0x2a2cfb inclusive
+// non_contiguous: false
+// provider: Ghidra 12.2 (ghidra)
+// analysis_profile: ad9e7ef5f2cb88995c43854426726b67fdc4ededefade504ed4e556a8dc03888
+// limitations: This session opens a caller-selected existing Ghidra project through a private copy, without import, auto-analysis or repair scripts. Original analysis completeness and settings are unknown.; The original project is never opened by Ghidra or modified. The private copy is read-only to bridge operations and deleted on close; original executable bytes are never written.; The analysis profile records the selected project content fingerprint and program name. The imported program SHA-256 must match the admitted target; the project may contain caller annotations or earlier edits, which are not fresh REA discoveries.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+void FUN_002a2c48(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                 undefined4 param_5)
+
+{
+  undefined1 auStack_138 [32];
+  undefined4 local_118;
+  undefined4 local_114;
+  undefined1 auStack_110 [56];
+  undefined1 auStack_d8 [56];
+  undefined1 auStack_a0 [56];
+  undefined4 local_68;
+  undefined4 uStack_64;
+  undefined4 local_60;
+  undefined4 uStack_5c;
+  undefined4 local_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 local_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  
+  memset(auStack_138,0,0x20);
+  FUN_002a02cc(&local_118,&DAT_004e68a4,param_2,param_3,param_4,param_5,auStack_138);
+  *param_1 = local_118;
+  param_1[1] = local_114;
+  FUN_0012aa90(param_1 + 2,auStack_110);
+  FUN_0012aa90(param_1 + 0x10,auStack_d8);
+  FUN_0012aa90(param_1 + 0x1e,auStack_a0);
+  param_1[0x2c] = local_68;
+  param_1[0x2d] = uStack_64;
+  param_1[0x2e] = local_60;
+  param_1[0x2f] = uStack_5c;
+  param_1[0x30] = local_58;
+  param_1[0x31] = uStack_54;
+  param_1[0x32] = uStack_50;
+  param_1[0x33] = uStack_4c;
+  param_1[0x34] = local_48;
+  param_1[0x35] = uStack_44;
+  param_1[0x36] = uStack_40;
+  param_1[0x37] = uStack_3c;
+  FUN_00050150(auStack_a0);
+  FUN_00050150(auStack_d8);
+  FUN_00050150(auStack_110);
+  return;
+}
+

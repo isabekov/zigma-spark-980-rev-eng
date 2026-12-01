@@ -1,0 +1,11 @@
+# Labels for anchor-free regions (no embedded source path). Inferred from
+# strings and RTTI classes in the region; NOT original file names.
+# region (as produced by attribute.py)	label
+unattributed/region_01a338	unattributed/01a338_crt_startup
+unattributed/region_01bd98	unattributed/01bd98_adapters_gpc_lua_debughooks
+unattributed/region_0f2e48	unattributed/0f2e48_serialization_datalog
+unattributed/region_19a98c	unattributed/19a98c_gpc_opengm_room_segmentation
+unattributed/region_1e6c0c	unattributed/1e6c0c_mini_eslam_control
+unattributed/region_1eb47c	unattributed/1eb47c_mini_eslam_rpc_fusion_bump
+unattributed/region_1f5974	unattributed/1f5974_mini_eslam_dock_spot
+unattributed/region_1fbff4	unattributed/1fbff4_cartographer_config_resolver
