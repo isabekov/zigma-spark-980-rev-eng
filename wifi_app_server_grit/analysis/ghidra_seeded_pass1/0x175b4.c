@@ -1,0 +1,18 @@
+
+undefined4 sys_sem_delete(int param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  
+  iVar1 = semctl(param_1,0,0);
+  if (iVar1 == -1) {
+    perror("semctl");
+    uVar2 = 0xffffffff;
+  }
+  else {
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+

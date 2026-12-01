@@ -1,0 +1,188 @@
+#!/bin/sh
+# configure - hand-written configure script for the recovered wifi_app_server_grit.
+# Produces config.mk (used by Makefile) and include/config.h.
+
+set -u
+
+srcdir=$(cd "$(dirname "$0")" && pwd)
+DEFAULT_TOOLCHAIN="$HOME/Downloads/Distributive/ZigmaSpark980_Hacking/zigma-spark-980-free/src/robot/build/toolchain/armv5-eabi--musl--stable-2026.08-1"
+DEFAULT_HOST=arm-buildroot-linux-musleabi
+
+host=""
+toolchain="${ZIGMA_TOOLCHAIN:-}"
+prefix=/usr/local
+bindir=""
+static=auto
+debug=no
+cc_override="${CC:-}"
+user_cflags="${CFLAGS:-}"
+user_ldflags="${LDFLAGS:-}"
+
+usage() {
+    cat <<EOF
+Usage: ./configure [OPTION]... [VAR=VALUE]...
+
+Options:
+  --host=TRIPLET          cross-compile with TRIPLET-gcc (default with a toolchain:
+                          $DEFAULT_HOST)
+  --with-toolchain=DIR    use the Buildroot SDK in DIR (DIR/bin/TRIPLET-gcc).
+                          Default: \$ZIGMA_TOOLCHAIN, else
+                          $DEFAULT_TOOLCHAIN
+  --without-toolchain     do not look for the SDK; use \$CC or --host only
+  --prefix=DIR            install prefix [/usr/local]
+  --bindir=DIR            install directory for the program [PREFIX/bin]
+  --enable-static         link statically (default when cross-compiling)
+  --disable-static        link dynamically
+  --enable-debug          build with -O0 -g
+  -h, --help              show this help
+
+Variables:
+  CC, CFLAGS, LDFLAGS     override compiler and flags
+
+The decompiled code assumes a 32-bit little-endian target; configure fails
+for other targets (for example a 64-bit host compiler).
+EOF
+}
+
+no_toolchain=no
+for arg in "$@"; do
+    case "$arg" in
+        --host=*) host=${arg#*=} ;;
+        --with-toolchain=*) toolchain=${arg#*=} ;;
+        --without-toolchain) no_toolchain=yes ;;
+        --prefix=*) prefix=${arg#*=} ;;
+        --bindir=*) bindir=${arg#*=} ;;
+        --enable-static) static=yes ;;
+        --disable-static) static=no ;;
+        --enable-debug) debug=yes ;;
+        -h|--help) usage; exit 0 ;;
+        CC=*) cc_override=${arg#*=} ;;
+        CFLAGS=*) user_cflags=${arg#*=} ;;
+        LDFLAGS=*) user_ldflags=${arg#*=} ;;
+        *) echo "configure: unknown option: $arg" >&2; usage >&2; exit 1 ;;
+    esac
+done
+[ -n "$bindir" ] || bindir="$prefix/bin"
+
+msg() { printf '%s\n' "$*"; }
+die() { printf 'configure: error: %s\n' "$*" >&2; exit 1; }
+
+# ---------------------------------------------------------------- compiler
+if [ "$no_toolchain" = no ] && [ -z "$toolchain" ] && [ -z "$cc_override" ] && [ -z "$host" ] \
+   && [ -d "$DEFAULT_TOOLCHAIN" ]; then
+    toolchain=$DEFAULT_TOOLCHAIN
+fi
+if [ -n "$toolchain" ] && [ "$no_toolchain" = no ]; then
+    [ -d "$toolchain/bin" ] || die "toolchain directory not found: $toolchain"
+    toolchain=$(cd "$toolchain" && pwd)
+    [ -n "$host" ] || host=$DEFAULT_HOST
+    CROSS="$toolchain/bin/$host-"
+elif [ -n "$host" ]; then
+    CROSS="$host-"
+else
+    CROSS=""
+fi
+CC=${cc_override:-${CROSS}gcc}
+STRIP=${CROSS}strip
+READELF=${CROSS}readelf
+
+printf 'checking for C compiler... '
+command -v "$CC" >/dev/null 2>&1 || [ -x "$CC" ] || { echo no; die "compiler not found: $CC"; }
+echo "$CC"
+
+tmpdir=$(mktemp -d "${TMPDIR:-/tmp}/conftest.XXXXXX") || die "cannot create temp dir"
+trap 'rm -rf "$tmpdir"' EXIT INT TERM
+
+try_compile() { # $1=source $2=extra flags
+    printf '%s\n' "$1" > "$tmpdir/t.c"
+    # shellcheck disable=SC2086
+    "$CC" $2 -c "$tmpdir/t.c" -o "$tmpdir/t.o" >/dev/null 2>&1
+}
+try_link() {
+    printf '%s\n' "$1" > "$tmpdir/t.c"
+    # shellcheck disable=SC2086
+    "$CC" $2 "$tmpdir/t.c" -o "$tmpdir/t" >/dev/null 2>&1
+}
+
+printf 'checking whether the C compiler works... '
+try_link 'int main(void){return 0;}' "" || { echo no; die "cannot link a trivial program with $CC"; }
+echo yes
+
+printf 'checking for a 32-bit little-endian target... '
+try_compile '_Static_assert(sizeof(void*)==4,"ptr"); _Static_assert(__BYTE_ORDER__==__ORDER_LITTLE_ENDIAN__,"le"); int x;' "" \
+    || { echo no; die "target must be 32-bit little-endian (use the ARM toolchain or CC='gcc -m32')"; }
+echo yes
+
+printf 'checking for C library... '
+if try_compile '#include <features.h>
+#ifndef __GLIBC__
+#error no
+#endif
+int x;' ""; then libc=glibc; else libc=other; fi
+echo "$libc"
+
+printf 'checking whether %s accepts -fpermissive for C... ' "$CC"
+if try_compile 'int *p = 1; int x;' "-std=gnu17 -fpermissive -w"; then permissive="-fpermissive"; echo yes
+else permissive=""; echo no; fi
+
+printf 'checking for execinfo.h/backtrace... '
+if try_link '#include <execinfo.h>
+int main(void){void *b[4]; return backtrace(b,4) < 0;}' ""; then have_execinfo=1; echo yes
+else have_execinfo=0; echo no; fi
+
+printf 'checking for -lpthread -lrt -lm... '
+libs="-lpthread -lrt -lm"
+try_link '#include <pthread.h>
+#include <time.h>
+#include <math.h>
+int main(void){ timer_t t; (void)t; return (int)sqrt(4.0) + (int)pthread_self() * 0; }' "$libs" \
+    || { echo no; die "cannot link with $libs"; }
+echo yes
+
+is_cross=no
+[ -n "$CROSS" ] && is_cross=yes
+if [ "$static" = auto ]; then static=$is_cross; fi
+if [ "$static" = yes ]; then
+    printf 'checking whether static linking works... '
+    try_link 'int main(void){return 0;}' "-static" || { echo no; die "static linking failed (try --disable-static)"; }
+    echo yes
+fi
+
+if [ "$debug" = yes ]; then opt="-O0 -g"; else opt="-O2"; fi
+cflags="${user_cflags:-$opt}"
+ldflags="$user_ldflags"
+[ "$static" = yes ] && ldflags="$ldflags -static"
+
+# ---------------------------------------------------------------- outputs
+cat > "$srcdir/config.mk" <<EOF
+# Generated by configure - do not edit
+CC = $CC
+STRIP = $STRIP
+READELF = $READELF
+CFLAGS = $cflags
+LDFLAGS = $ldflags
+LIBS = $libs
+PERMISSIVE = $permissive
+PREFIX = $prefix
+BINDIR = $bindir
+STATIC = $static
+EOF
+
+cat > "$srcdir/include/config.h" <<EOF
+/* Generated by configure - do not edit */
+#ifndef CONFIG_H
+#define CONFIG_H
+$( [ "$have_execinfo" = 1 ] && echo '#define HAVE_EXECINFO_H 1' || echo '/* #undef HAVE_EXECINFO_H */' )
+#define WIFI_APP_SERVER_LIBC "$libc"
+#endif
+EOF
+
+msg ""
+msg "Configuration:"
+msg "  compiler       $CC"
+msg "  C library      $libc"
+msg "  static link    $static"
+msg "  CFLAGS         $cflags"
+msg "  install to     $bindir"
+msg ""
+msg "Now run 'make'."

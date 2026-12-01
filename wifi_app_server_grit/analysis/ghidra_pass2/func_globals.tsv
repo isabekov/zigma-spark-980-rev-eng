@@ -1,0 +1,461 @@
+0x15568	wifi_app_firmware_upgrade_backup_check	0x1ac04	undefined	1	DefaultDataType
+0x15568	thread_recv_hoslam_msg	0x1ac08	undefined	1	DefaultDataType
+0x15568	thread_recv_wifi_msg	0x1aec8	undefined	1	DefaultDataType
+0x15568	thread_recv_upgrade_msg	0x1af60	undefined	1	DefaultDataType
+0x15568	DAT_0003f604	0x3f604	int	4	IntegerDataType
+0x15568	DAT_00049d84	0x49d84	int	4	IntegerDataType
+0x15568	DAT_00049d88	0x49d88	undefined4	4	Undefined4DataType
+0x15568	wifi_app_voice_mgr	0x1b7bc	undefined	1	DefaultDataType
+0x15568	DAT_00049d8c	0x49d8c	undefined4	4	Undefined4DataType
+0x15568	room_mode_flag	0x4abac	undefined1	1	Undefined1DataType
+0x15568	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x15568	tf_card	0x4abad	undefined1	1	Undefined1DataType
+0x15568	thread_recv_hoslam_map	0x1aca0	undefined	1	DefaultDataType
+0x15568	exception_signal_handler	0x1aff8	undefined	1	DefaultDataType
+0x15a04	DAT_0003f630	0x3f630	char	1	CharDataType
+0x15a1c	DAT_0003f2c0	0x3f2c0	undefined4	4	Undefined4DataType
+0x161bc	DAT_0003f5ac	0x3f5ac	undefined	1	DefaultDataType
+0x162f8	DAT_0003f638	0x3f638	void *	4	PointerDataType
+0x162f8	DAT_0003f640	0x3f640	size_t	4	TypedefDB
+0x162f8	DAT_0003f63c	0x3f63c	size_t	4	TypedefDB
+0x162f8	DAT_00027f3e	0x27f3e	undefined	1	DefaultDataType
+0x1642c	DAT_0003f638	0x3f638	int	4	IntegerDataType
+0x1647c	DAT_00027f3e	0x27f3e	undefined	1	DefaultDataType
+0x169b8	DAT_0003f644	0x3f644	int	4	IntegerDataType
+0x169b8	DAT_0003f648	0x3f648	undefined4	4	Undefined4DataType
+0x16ab0	DAT_0003f64c	0x3f64c	undefined1	1	Undefined1DataType
+0x16ab0	DAT_0003f758	0x3f758	undefined4	4	Undefined4DataType
+0x16ab0	DAT_0003f75c	0x3f75c	int	4	IntegerDataType
+0x16ab0	DAT_0003f750	0x3f750	undefined4	4	Undefined4DataType
+0x16ab0	DAT_0003f754	0x3f754	int	4	IntegerDataType
+0x16ab0	DAT_0003f768	0x3f768	undefined4	4	Undefined4DataType
+0x16ab0	DAT_0003f76c	0x3f76c	int	4	IntegerDataType
+0x16ab0	DAT_0003f770	0x3f770	undefined4	4	Undefined4DataType
+0x16ab0	DAT_0003f774	0x3f774	int	4	IntegerDataType
+0x16ab0	DAT_0003f7e0	0x3f7e0	uint	4	UnsignedIntegerDataType
+0x16ab0	DAT_0003f7e4	0x3f7e4	int	4	IntegerDataType
+0x16ab0	DAT_0003f760	0x3f760	undefined4	4	Undefined4DataType
+0x16ab0	DAT_0003f764	0x3f764	int	4	IntegerDataType
+0x16ab0	DAT_0003f778	0x3f778	undefined4	4	Undefined4DataType
+0x16ab0	DAT_0003f77c	0x3f77c	int	4	IntegerDataType
+0x16ab0	DAT_0003f780	0x3f780	undefined4	4	Undefined4DataType
+0x16ab0	DAT_0003f784	0x3f784	int	4	IntegerDataType
+0x16ab0	DAT_0003f788	0x3f788	undefined4	4	Undefined4DataType
+0x16ab0	DAT_0003f78c	0x3f78c	int	4	IntegerDataType
+0x16ab0	DAT_0003f790	0x3f790	uint	4	UnsignedIntegerDataType
+0x16ab0	DAT_0003f794	0x3f794	int	4	IntegerDataType
+0x16ab0	DAT_0003f798	0x3f798	int	4	IntegerDataType
+0x16ab0	DAT_0003f79c	0x3f79c	int	4	IntegerDataType
+0x16ab0	DAT_0003f7b8	0x3f7b8	uint	4	UnsignedIntegerDataType
+0x16ab0	DAT_0003f7bc	0x3f7bc	int	4	IntegerDataType
+0x16ab0	DAT_0003f7a0	0x3f7a0	undefined	1	DefaultDataType
+0x16ea4	DAT_0003f5ec	0x3f5ec	int	4	IntegerDataType
+0x16ea4	DAT_0003f7f0	0x3f7f0	undefined4	4	Undefined4DataType
+0x170b4	DAT_0003f7f4	0x3f7f4	FILE *	4	PointerDataType
+0x17158	DAT_0003f7f4	0x3f7f4	FILE *	4	PointerDataType
+0x17158	DAT_0003f9f8	0x3f9f8	undefined1	1	Undefined1DataType
+0x17158	tf_card	0x4abad	undefined1	1	Undefined1DataType
+0x17158	DAT_0003f7f8	0x3f7f8	undefined	1	DefaultDataType
+0x17664	sys_timer_notify	0x17658	undefined	1	DefaultDataType
+0x17d44	DAT_000499f8	0x499f8	sys_timer_t *	4	PointerDataType
+0x17d44	DAT_000499fc	0x499fc	int	4	IntegerDataType
+0x17db4	DAT_00049a04	0x49a04	int	4	IntegerDataType
+0x17de4	DAT_00049a04	0x49a04	int	4	IntegerDataType
+0x17e10	DAT_00049a08	0x49a08	sys_timer_t *	4	PointerDataType
+0x17e10	DAT_00049a00	0x49a00	int	4	IntegerDataType
+0x17e84	DAT_00049a0c	0x49a0c	uchar	1	UnsignedCharDataType
+0x17e90	DAT_00049a0c	0x49a0c	uchar	1	UnsignedCharDataType
+0x17e9c	DAT_00049a0d	0x49a0d	uchar	1	UnsignedCharDataType
+0x17ea8	DAT_00049a0d	0x49a0d	uchar	1	UnsignedCharDataType
+0x17ec4	DAT_00049a10	0x49a10	undefined	1	DefaultDataType
+0x17ed0	DAT_00049a10	0x49a10	undefined	1	DefaultDataType
+0x17edc	DAT_00049a28	0x49a28	int	4	IntegerDataType
+0x17edc	DAT_00049a30	0x49a30	int	4	IntegerDataType
+0x17edc	DAT_00049a2c	0x49a2c	undefined4	4	Undefined4DataType
+0x17edc	robot_remote_control_tick	0x17fcc	undefined	1	DefaultDataType
+0x17edc	DAT_00049a38	0x49a38	sys_timer_t *	4	PointerDataType
+0x17edc	DAT_00049a34	0x49a34	int	4	IntegerDataType
+0x17f58	DAT_00049a40	0x49a40	undefined1	1	Undefined1DataType
+0x17f58	DAT_00049a41	0x49a41	char	1	CharDataType
+0x17f58	DAT_00049a42	0x49a42	uchar	1	UnsignedCharDataType
+0x17f58	DAT_00049a3c	0x49a3c	undefined1	1	Undefined1DataType
+0x17f58	DAT_00049a3d	0x49a3d	undefined1	1	Undefined1DataType
+0x17f58	DAT_00049a3e	0x49a3e	undefined1	1	Undefined1DataType
+0x17f58	DAT_00049a3f	0x49a3f	undefined1	1	Undefined1DataType
+0x17f58	DAT_00049a43	0x49a43	undefined	1	DefaultDataType
+0x17fcc	DAT_00049a30	0x49a30	int	4	IntegerDataType
+0x17fcc	DAT_00049a38	0x49a38	sys_timer_t *	4	PointerDataType
+0x17fcc	DAT_00049a28	0x49a28	undefined4	4	Undefined4DataType
+0x17fcc	DAT_00049a2c	0x49a2c	int	4	IntegerDataType
+0x17fcc	DAT_00049a34	0x49a34	int	4	IntegerDataType
+0x18118	DAT_00049c3c	0x49c3c	int	4	IntegerDataType
+0x18208	DAT_00049a00	0x49a00	int	4	IntegerDataType
+0x1821c	DAT_00049c40	0x49c40	sys_timer_t *	4	PointerDataType
+0x1821c	DAT_000499f8	0x499f8	sys_timer_t *	4	PointerDataType
+0x1821c	FUN_00017d44	0x17d44	undefined	1	DefaultDataType
+0x182fc	DAT_00049c44	0x49c44	undefined4	4	Undefined4DataType
+0x182fc	system_info_init	0x4ab5c	undefined4	4	Undefined4DataType
+0x18328	DAT_00049ca8	0x49ca8	undefined1	1	Undefined1DataType
+0x183b4	DAT_00049ca8	0x49ca8	undefined1	1	Undefined1DataType
+0x183b4	DAT_00049c78	0x49c78	undefined	1	DefaultDataType
+0x183d8	DAT_00049c50	0x49c50	int	4	IntegerDataType
+0x183d8	DAT_00049c44	0x49c44	int	4	IntegerDataType
+0x1846c	DAT_00049c44	0x49c44	int	4	IntegerDataType
+0x18494	DAT_00049c44	0x49c44	undefined4	4	Undefined4DataType
+0x184a0	DAT_00049c44	0x49c44	undefined4	4	Undefined4DataType
+0x184b0	DAT_00049cea	0x49cea	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049ceb	0x49ceb	undefined1	1	Undefined1DataType
+0x184b0	robot_work_state	0x49ccc	undefined4	4	Undefined4DataType
+0x184b0	system_info_init	0x4ab5c	undefined4	4	Undefined4DataType
+0x184b0	send_choice_clean_flag	0x4a294	undefined4	4	Undefined4DataType
+0x184b0	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x184b0	DAT_00049a10	0x49a10	undefined	1	DefaultDataType
+0x184b0	DAT_00049a28	0x49a28	undefined4	4	Undefined4DataType
+0x184b0	DAT_00049cd8	0x49cd8	undefined	1	DefaultDataType
+0x184b0	DAT_00049cd9	0x49cd9	undefined	1	DefaultDataType
+0x184b0	room_mode_flag	0x4abac	undefined1	1	Undefined1DataType
+0x184b0	map_id_info	0x4ab50	undefined1[12]	12	ArrayDB
+0x184b0	DAT_00049a0c	0x49a0c	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049cc8	0x49cc8	float	4	FloatDataType
+0x184b0	DAT_00049a0d	0x49a0d	char	1	CharDataType
+0x184b0	DAT_00049ca8	0x49ca8	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049cd0	0x49cd0	char	1	CharDataType
+0x184b0	DAT_00049c44	0x49c44	undefined4	4	Undefined4DataType
+0x184b0	DAT_00049c5c	0x49c5c	int	4	IntegerDataType
+0x184b0	DAT_00049a00	0x49a00	uint	4	UnsignedIntegerDataType
+0x184b0	DAT_00049cd4	0x49cd4	int	4	IntegerDataType
+0x184b0	DAT_00049c3c	0x49c3c	undefined4	4	Undefined4DataType
+0x184b0	DAT_00049ce1	0x49ce1	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049ce4	0x49ce4	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049ce2	0x49ce2	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049ce3	0x49ce3	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049ce8	0x49ce8	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049ce5	0x49ce5	undefined1	1	Undefined1DataType
+0x184b0	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049cec	0x49cec	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049ce6	0x49ce6	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049ce7	0x49ce7	undefined1	1	Undefined1DataType
+0x184b0	DAT_00049ce9	0x49ce9	undefined1	1	Undefined1DataType
+0x19208	DAT_00028621	0x28621	undefined	1	DefaultDataType
+0x19220	DAT_00049a04	0x49a04	int	4	IntegerDataType
+0x19220	DAT_00049a08	0x49a08	sys_timer_t *	4	PointerDataType
+0x19220	DAT_00049a00	0x49a00	int	4	IntegerDataType
+0x19220	FUN_00017e10	0x17e10	undefined	1	DefaultDataType
+0x1928c	DAT_000499fc	0x499fc	int	4	IntegerDataType
+0x19528	DAT_00029ad0	0x29ad0	undefined	1	DefaultDataType
+0x19b20	DAT_00049cf4	0x49cf4	undefined	1	DefaultDataType
+0x19b20	DAT_00049cf0	0x49cf0	undefined4	4	Undefined4DataType
+0x1a3fc	upgrade_success_wait	0x4aba4	undefined4	4	Undefined4DataType
+0x1a3fc	DAT_00049cf0	0x49cf0	int	4	IntegerDataType
+0x1a3fc	system_info_init	0x4ab5c	undefined4	4	Undefined4DataType
+0x1a3fc	DAT_00049cf4	0x49cf4	undefined	1	DefaultDataType
+0x1a564	upgrade_success_wait	0x4aba4	undefined4	4	Undefined4DataType
+0x1a564	DAT_00049cf4	0x49cf4	undefined	1	DefaultDataType
+0x1a564	DAT_00049cf0	0x49cf0	int	4	IntegerDataType
+0x1aa48	shmfifo_test	0x4aba8	undefined4	4	Undefined4DataType
+0x1b09c	DAT_0003f5f0	0x3f5f0	int	4	IntegerDataType
+0x1b154	DAT_0003f5f4	0x3f5f4	char *	4	PointerDataType
+0x1b154	DAT_0003f5f8	0x3f5f8	int	4	IntegerDataType
+0x1b250	DAT_0003f5fc	0x3f5fc	int	4	IntegerDataType
+0x1b314	DAT_00049d74	0x49d74	void *	4	PointerDataType
+0x1b314	DAT_00049d78	0x49d78	int	4	IntegerDataType
+0x1b408	DAT_00049d7c	0x49d7c	void *	4	PointerDataType
+0x1b408	DAT_00049d80	0x49d80	int	4	IntegerDataType
+0x1b4f0	DAT_0003f600	0x3f600	int	4	IntegerDataType
+0x1b5b4	DAT_0003f608	0x3f608	int	4	IntegerDataType
+0x1b5b4	DAT_00049d93	0x49d93	undefined1	1	Undefined1DataType
+0x1b5b4	DAT_0003f60c	0x3f60c	int	4	IntegerDataType
+0x1b608	DAT_00049d93	0x49d93	undefined1	1	Undefined1DataType
+0x1b608	DAT_0003f608	0x3f608	int	4	IntegerDataType
+0x1b608	DAT_00049d96	0x49d96	undefined2	2	Undefined2DataType
+0x1b640	DAT_00049dcc	0x49dcc	int	4	IntegerDataType
+0x1b6fc	DAT_00049dd4	0x49dd4	undefined	1	DefaultDataType
+0x1b6fc	DAT_00049dd0	0x49dd0	sys_queue_t *	4	PointerDataType
+0x1b6fc	DAT_00049d93	0x49d93	char	1	CharDataType
+0x1b7bc	alphasort	0x15470	undefined	1	DefaultDataType
+0x1b7bc	DAT_00049dd0	0x49dd0	sys_queue_t *	4	PointerDataType
+0x1b7bc	DAT_0003f60c	0x3f60c	int	4	IntegerDataType
+0x1b7bc	DAT_0003f608	0x3f608	undefined4	4	Undefined4DataType
+0x1b7bc	DAT_00049d94	0x49d94	undefined	1	DefaultDataType
+0x1b7bc	DAT_00049d90	0x49d90	char	1	CharDataType
+0x1b7bc	DAT_00049d93	0x49d93	char	1	CharDataType
+0x1b7bc	DAT_00049d98	0x49d98	undefined	1	DefaultDataType
+0x1b7bc	DAT_00049d91	0x49d91	undefined1	1	Undefined1DataType
+0x1b7bc	FUN_0001b640	0x1b640	undefined	1	DefaultDataType
+0x1b7bc	DAT_00049da8	0x49da8	undefined	1	DefaultDataType
+0x1b7bc	DAT_00049d92	0x49d92	byte	1	ByteDataType
+0x1b7bc	DAT_00049dd4	0x49dd4	undefined	1	DefaultDataType
+0x1b7bc	DAT_00049dcc	0x49dcc	uint	4	UnsignedIntegerDataType
+0x1baa0	DAT_00049d98	0x49d98	undefined	1	DefaultDataType
+0x1bab0	DAT_00049da8	0x49da8	undefined	1	DefaultDataType
+0x1bac0	DAT_00049d92	0x49d92	undefined1	1	Undefined1DataType
+0x1bacc	DAT_00049d90	0x49d90	undefined1	1	Undefined1DataType
+0x1bad8	DAT_00049d90	0x49d90	uchar	1	UnsignedCharDataType
+0x1baf4	DAT_00049d90	0x49d90	char	1	CharDataType
+0x1baf4	DAT_00049d91	0x49d91	undefined1	1	Undefined1DataType
+0x1baf4	DAT_00049d92	0x49d92	undefined1	1	Undefined1DataType
+0x1bb84	DAT_00049d90	0x49d90	undefined1	1	Undefined1DataType
+0x1bb94	DAT_00049d98	0x49d98	undefined	1	DefaultDataType
+0x1bb94	DAT_00049da8	0x49da8	undefined	1	DefaultDataType
+0x1bd28	write_log_ptx	0x4abb0	undefined1[24]	24	ArrayDB
+0x1bd34	file_flag	0x4abc8	undefined1	1	Undefined1DataType
+0x1bd34	filepath	0x4abc9	undefined1[64]	64	ArrayDB
+0x1bd34	write_log_ptx	0x4abb0	undefined1[24]	24	ArrayDB
+0x1bda0	file_flag	0x4abc8	undefined1	1	Undefined1DataType
+0x1bda0	filepath	0x4abc9	undefined1[64]	64	ArrayDB
+0x1bda0	write_log_ptx	0x4abb0	undefined1[24]	24	ArrayDB
+0x1bda0	tf_card	0x4abad	undefined1	1	Undefined1DataType
+0x1bf20	DAT_00049dec	0x49dec	uint	4	UnsignedIntegerDataType
+0x1bf20	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x1c1bc	DAT_00049df0	0x49df0	int	4	IntegerDataType
+0x1c1bc	DAT_00049df4	0x49df4	int	4	IntegerDataType
+0x1c2f0	DAT_00049df8	0x49df8	int	4	IntegerDataType
+0x1c2f0	DAT_00049dfc	0x49dfc	uint	4	UnsignedIntegerDataType
+0x1c2f0	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x1c458	DAT_00049e00	0x49e00	int	4	IntegerDataType
+0x1d218	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1d254	DAT_0003f610	0x3f610	undefined *	4	PointerDataType
+0x1d254	DAT_0003f614	0x3f614	undefined *	4	PointerDataType
+0x1d254	DAT_0003f618	0x3f618	undefined *	4	PointerDataType
+0x1d2ec	DAT_0003f610	0x3f610	undefined *	4	PointerDataType
+0x1d318	DAT_0003f614	0x3f614	undefined *	4	PointerDataType
+0x1d368	DAT_00049e04	0x49e04	int	4	IntegerDataType
+0x1d368	DAT_00049e08	0x49e08	int	4	IntegerDataType
+0x1d374	DAT_00049e0c	0x49e0c	undefined	1	DefaultDataType
+0x1d394	malloc	0x1527c	undefined	1	DefaultDataType
+0x1d394	DAT_0003f610	0x3f610	undefined *	4	PointerDataType
+0x1d394	DAT_0003f614	0x3f614	undefined *	4	PointerDataType
+0x1d394	DAT_0003f618	0x3f618	undefined *	4	PointerDataType
+0x1d394	realloc	0x15168	undefined	1	DefaultDataType
+0x1d394	free	0x15090	undefined	1	DefaultDataType
+0x1d3d8	DAT_0003f614	0x3f614	undefined *	4	PointerDataType
+0x1d750	DAT_00049e04	0x49e04	char *	4	PointerDataType
+0x1d750	DAT_00049e08	0x49e08	uint	4	UnsignedIntegerDataType
+0x1d750	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1d750	DAT_0003f614	0x3f614	undefined4	4	Undefined4DataType
+0x1d750	DAT_0003f618	0x3f618	undefined4	4	Undefined4DataType
+0x1d750	DAT_0002b66f	0x2b66f	undefined	1	DefaultDataType
+0x1d844	DAT_0003f610	0x3f610	undefined *	4	PointerDataType
+0x1d844	DAT_0003f614	0x3f614	undefined *	4	PointerDataType
+0x1d844	DAT_0003f618	0x3f618	undefined4	4	Undefined4DataType
+0x1d8a0	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1d8a0	DAT_0003f614	0x3f614	undefined4	4	Undefined4DataType
+0x1d8a0	DAT_0003f618	0x3f618	undefined4	4	Undefined4DataType
+0x1da8c	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1dacc	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1db0c	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1db4c	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1db98	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1dc2c	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1dc88	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1dca4	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1dcc0	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1dcdc	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1dd38	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1dd78	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1df08	DAT_0003f610	0x3f610	undefined4	4	Undefined4DataType
+0x1e250	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x1eaa4	LAB_0002b9bc	0x2b9bc	undefined	1	DefaultDataType
+0x1eac8	LAB_0002ba44	0x2ba44	undefined	1	DefaultDataType
+0x1eaec	LAB_0002bacc	0x2bacc	undefined	1	DefaultDataType
+0x1eb10	DAT_0002bb74	0x2bb74	undefined	1	DefaultDataType
+0x1eb34	DAT_0002bc4c	0x2bc4c	undefined	1	DefaultDataType
+0x1eb58	DAT_0002bc64	0x2bc64	undefined	1	DefaultDataType
+0x1eb7c	DAT_0002bc8c	0x2bc8c	undefined	1	DefaultDataType
+0x1eba0	DAT_0002bcc4	0x2bcc4	undefined	1	DefaultDataType
+0x1ebc4	DAT_0002bccc	0x2bccc	undefined	1	DefaultDataType
+0x1ebe8	DAT_0002bccc	0x2bccc	undefined	1	DefaultDataType
+0x1ec0c	DAT_0002bcf4	0x2bcf4	undefined	1	DefaultDataType
+0x1ec30	DAT_0002bcf4	0x2bcf4	undefined	1	DefaultDataType
+0x1ec74	DAT_00049e40	0x49e40	undefined4	4	Undefined4DataType
+0x1ec74	DAT_00049e20	0x49e20	undefined4	4	Undefined4DataType
+0x1ec74	DAT_00049e44	0x49e44	undefined4	4	Undefined4DataType
+0x1ec74	DAT_00049e1c	0x49e1c	undefined4	4	Undefined4DataType
+0x1ec74	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x1ec74	DAT_00049e24	0x49e24	undefined	1	DefaultDataType
+0x1ec74	DAT_00049e25	0x49e25	undefined1	1	Undefined1DataType
+0x1ec74	DAT_00049e26	0x49e26	undefined1	1	Undefined1DataType
+0x1ec74	DAT_00049e27	0x49e27	undefined1	1	Undefined1DataType
+0x1ec74	DAT_00049e28	0x49e28	undefined4	4	Undefined4DataType
+0x1ec74	DAT_00049e2c	0x49e2c	undefined4	4	Undefined4DataType
+0x1ec74	DAT_00049e30	0x49e30	undefined4	4	Undefined4DataType
+0x1ec74	DAT_00049e34	0x49e34	undefined4	4	Undefined4DataType
+0x1ec74	DAT_00049e38	0x49e38	undefined4	4	Undefined4DataType
+0x1ec74	DAT_00049e3c	0x49e3c	undefined4	4	Undefined4DataType
+0x1fb84	DAT_00049e25	0x49e25	undefined1	1	Undefined1DataType
+0x1fb84	DAT_00049e26	0x49e26	undefined1	1	Undefined1DataType
+0x1fb84	DAT_00049e27	0x49e27	undefined1	1	Undefined1DataType
+0x1fb84	DAT_00049e28	0x49e28	undefined4	4	Undefined4DataType
+0x1fb84	DAT_00049e2c	0x49e2c	undefined4	4	Undefined4DataType
+0x1fb84	DAT_00049e30	0x49e30	undefined4	4	Undefined4DataType
+0x1fb84	DAT_00049e34	0x49e34	undefined4	4	Undefined4DataType
+0x1fb84	DAT_00049e20	0x49e20	undefined4	4	Undefined4DataType
+0x1fb84	DAT_00049e1c	0x49e1c	undefined4	4	Undefined4DataType
+0x1fb84	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x1fb84	DAT_00049e24	0x49e24	undefined	1	DefaultDataType
+0x1fd80	DAT_00049e1c	0x49e1c	undefined4	4	Undefined4DataType
+0x1fd80	DAT_00049e20	0x49e20	undefined4	4	Undefined4DataType
+0x1fd80	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x201c4	edit_rooms_flag	0x4ac30	undefined1	1	Undefined1DataType
+0x20458	DAT_00049e1c	0x49e1c	undefined4	4	Undefined4DataType
+0x20458	DAT_00049e20	0x49e20	int	4	IntegerDataType
+0x20458	DAT_00049e24	0x49e24	undefined	1	DefaultDataType
+0x20458	DAT_00049e2c	0x49e2c	float	4	FloatDataType
+0x20458	DAT_00049e28	0x49e28	float	4	FloatDataType
+0x20458	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x20458	DAT_00049e30	0x49e30	float	4	FloatDataType
+0x20dec	del_id	0x4ac10	undefined1[32]	32	ArrayDB
+0x20dec	DAT_00049e24	0x49e24	undefined	1	DefaultDataType
+0x20dec	del_count	0x4ac0c	undefined1	1	Undefined1DataType
+0x20dec	DAT_00049e1c	0x49e1c	undefined4	4	Undefined4DataType
+0x20dec	DAT_00049e20	0x49e20	int	4	IntegerDataType
+0x21074	room_mode_flag	0x4abac	undefined1	1	Undefined1DataType
+0x21354	DAT_0004a21c	0x4a21c	int	4	IntegerDataType
+0x2140c	DAT_00049e1c	0x49e1c	undefined4	4	Undefined4DataType
+0x2140c	DAT_00049e2c	0x49e2c	undefined4	4	Undefined4DataType
+0x2140c	DAT_0004a245	0x4a245	undefined1	1	Undefined1DataType
+0x2140c	DAT_00049e30	0x49e30	undefined4	4	Undefined4DataType
+0x2140c	DAT_0004a240	0x4a240	int	4	IntegerDataType
+0x2140c	DAT_0004a220	0x4a220	undefined	1	DefaultDataType
+0x2140c	DAT_00049e25	0x49e25	undefined1	1	Undefined1DataType
+0x2140c	DAT_00049e26	0x49e26	undefined1	1	Undefined1DataType
+0x2140c	DAT_00049e20	0x49e20	undefined4	4	Undefined4DataType
+0x2140c	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x2140c	DAT_00049e27	0x49e27	undefined1	1	Undefined1DataType
+0x2140c	DAT_00049e28	0x49e28	undefined4	4	Undefined4DataType
+0x2140c	DAT_0004a244	0x4a244	undefined1	1	Undefined1DataType
+0x2140c	DAT_00049e24	0x49e24	undefined	1	DefaultDataType
+0x21ef8	DAT_0004a21c	0x4a21c	undefined4	4	Undefined4DataType
+0x220c0	DAT_0004a245	0x4a245	undefined1	1	Undefined1DataType
+0x220cc	DAT_0004a245	0x4a245	undefined1	1	Undefined1DataType
+0x220d8	DAT_0004a244	0x4a244	undefined1	1	Undefined1DataType
+0x220e4	DAT_0004a244	0x4a244	undefined1	1	Undefined1DataType
+0x220f0	DAT_0004a244	0x4a244	undefined1	1	Undefined1DataType
+0x220f0	DAT_0004a245	0x4a245	undefined1	1	Undefined1DataType
+0x22274	DAT_0002c1ac	0x2c1ac	undefined	1	DefaultDataType
+0x22274	DAT_0002c1b0	0x2c1b0	undefined	1	DefaultDataType
+0x222ec	DAT_0004a21c	0x4a21c	undefined4	4	Undefined4DataType
+0x223c4	DAT_0004a250	0x4a250	int	4	IntegerDataType
+0x223c4	DAT_0004a254	0x4a254	undefined	1	DefaultDataType
+0x22574	DAT_0003f61c	0x3f61c	float	4	FloatDataType
+0x22574	DAT_0004a26c	0x4a26c	cJSON *	4	PointerDataType
+0x22574	DAT_0004a270	0x4a270	cJSON *	4	PointerDataType
+0x22574	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x22664	DAT_0004a278	0x4a278	sys_timer_t *	4	PointerDataType
+0x2268c	DAT_0004a27c	0x4a27c	int	4	IntegerDataType
+0x2268c	DAT_0004a280	0x4a280	int	4	IntegerDataType
+0x2271c	DAT_0004a250	0x4a250	int	4	IntegerDataType
+0x2271c	DAT_0004a254	0x4a254	undefined	1	DefaultDataType
+0x22750	DAT_0004a290	0x4a290	int	4	IntegerDataType
+0x22750	DAT_0004a274	0x4a274	cJSON *	4	PointerDataType
+0x22750	DAT_0004a248	0x4a248	cJSON *	4	PointerDataType
+0x22750	send_choice_clean_flag	0x4a294	undefined4	4	Undefined4DataType
+0x22750	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x22750	DAT_0004a284	0x4a284	char	1	CharDataType
+0x22750	DAT_0004a288	0x4a288	float	4	FloatDataType
+0x22750	DAT_0003f61c	0x3f61c	int	4	IntegerDataType
+0x22750	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x22750	DAT_0004a28c	0x4a28c	float	4	FloatDataType
+0x22be0	send_wifi_config_cloud	0x22318	undefined	1	DefaultDataType
+0x22c24	edit_rooms_flag	0x4ac30	undefined1	1	Undefined1DataType
+0x22ea0	DAT_0004a290	0x4a290	undefined4	4	Undefined4DataType
+0x22eac	DAT_0004a26c	0x4a26c	cJSON *	4	PointerDataType
+0x22eac	DAT_0004a270	0x4a270	cJSON *	4	PointerDataType
+0x22ee0	room_mode_flag	0x4abac	undefined1	1	Undefined1DataType
+0x22f1c	DAT_0002d1f0	0x2d1f0	undefined4	4	Undefined4DataType
+0x22f1c	DAT_0002d1f4	0x2d1f4	undefined4	4	Undefined4DataType
+0x22f4c	DAT_0004a298	0x4a298	undefined4	4	Undefined4DataType
+0x22f58	DAT_0003f620	0x3f620	undefined4	4	Undefined4DataType
+0x22f74	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x230a4	DAT_0003f620	0x3f620	int	4	IntegerDataType
+0x230a4	DAT_0004a2b0	0x4a2b0	uint	4	UnsignedIntegerDataType
+0x230a4	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x230a4	DAT_0004a2b4	0x4a2b4	uint	4	UnsignedIntegerDataType
+0x230a4	DAT_0004a2b8	0x4a2b8	uint	4	UnsignedIntegerDataType
+0x230a4	DAT_0004a2bc	0x4a2bc	uint	4	UnsignedIntegerDataType
+0x230a4	DAT_0004a304	0x4a304	int	4	IntegerDataType
+0x230a4	DAT_0004a314	0x4a314	uint	4	UnsignedIntegerDataType
+0x230a4	DAT_0004a310	0x4a310	uint	4	UnsignedIntegerDataType
+0x230a4	DAT_0004a30c	0x4a30c	int	4	IntegerDataType
+0x230a4	DAT_0004a308	0x4a308	int	4	IntegerDataType
+0x230a4	DAT_0004a248	0x4a248	cJSON *	4	PointerDataType
+0x230a4	DAT_0004a278	0x4a278	sys_timer_t *	4	PointerDataType
+0x230a4	room_mode_flag	0x4abac	undefined1	1	Undefined1DataType
+0x230a4	DAT_0004a29c	0x4a29c	undefined4	4	Undefined4DataType
+0x230a4	DAT_0004a26c	0x4a26c	cJSON *	4	PointerDataType
+0x230a4	DAT_0004a270	0x4a270	cJSON *	4	PointerDataType
+0x230a4	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x230a4	DAT_0004a300	0x4a300	uint	4	UnsignedIntegerDataType
+0x230a4	FUN_00022664	0x22664	undefined	1	DefaultDataType
+0x23bdc	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x23e34	DAT_0004a248	0x4a248	cJSON *	4	PointerDataType
+0x23e34	DAT_0004a26c	0x4a26c	cJSON *	4	PointerDataType
+0x23e34	DAT_0004a270	0x4a270	cJSON *	4	PointerDataType
+0x23e34	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x23e34	DAT_0004a274	0x4a274	cJSON *	4	PointerDataType
+0x23ff8	DAT_0004a248	0x4a248	cJSON *	4	PointerDataType
+0x23ff8	DAT_0004a298	0x4a298	int	4	IntegerDataType
+0x23ff8	DAT_0003f61c	0x3f61c	float	4	FloatDataType
+0x23ff8	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x24250	DAT_0003f624	0x3f624	int	4	IntegerDataType
+0x24250	DAT_0004a298	0x4a298	int	4	IntegerDataType
+0x24250	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x242a4	DAT_0004a318	0x4a318	int	4	IntegerDataType
+0x242a4	DAT_0004a31c	0x4a31c	undefined4	4	Undefined4DataType
+0x242a4	DAT_0004a320	0x4a320	undefined4	4	Undefined4DataType
+0x242a4	DAT_0004a324	0x4a324	undefined4	4	Undefined4DataType
+0x242d4	DAT_0004a318	0x4a318	int	4	IntegerDataType
+0x242d4	DAT_0004a31c	0x4a31c	int	4	IntegerDataType
+0x242d4	DAT_0004a320	0x4a320	int	4	IntegerDataType
+0x242d4	DAT_0004a324	0x4a324	int	4	IntegerDataType
+0x242d4	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x246a0	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x247ec	DAT_0004a290	0x4a290	int	4	IntegerDataType
+0x24850	DAT_0003f628	0x3f628	char	1	CharDataType
+0x24998	del_id	0x4ac10	undefined1[32]	32	ArrayDB
+0x24998	del_count	0x4ac0c	undefined1	1	Undefined1DataType
+0x24998	DAT_0004a328	0x4a328	byte	1	ByteDataType
+0x24b5c	DAT_0004a32c	0x4a32c	cJSON *	4	PointerDataType
+0x24b8c	edit_rooms_flag	0x4ac30	undefined1	1	Undefined1DataType
+0x24b8c	wait_read_policy_file	0x22c24	undefined	1	DefaultDataType
+0x24b8c	DAT_0004a32c	0x4a32c	cJSON *	4	PointerDataType
+0x24e48	DAT_0004a27c	0x4a27c	cJSON *	4	PointerDataType
+0x24e48	DAT_0004a280	0x4a280	cJSON *	4	PointerDataType
+0x24ea0	DAT_0004a290	0x4a290	int	4	IntegerDataType
+0x24ea0	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x24ea0	DAT_0003f61c	0x3f61c	float	4	FloatDataType
+0x25224	DAT_0004a274	0x4a274	cJSON *	4	PointerDataType
+0x25250	DAT_0003f61c	0x3f61c	float	4	FloatDataType
+0x25250	DAT_0004a274	0x4a274	cJSON *	4	PointerDataType
+0x25490	DAT_0003f61c	0x3f61c	float	4	FloatDataType
+0x2575c	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x2575c	DAT_0003f61c	0x3f61c	float	4	FloatDataType
+0x2575c	DAT_0004a274	0x4a274	cJSON *	4	PointerDataType
+0x25b50	edit_rooms_flag	0x4ac30	undefined1	1	Undefined1DataType
+0x25b50	DAT_0004a330	0x4a330	char	1	CharDataType
+0x25b50	DAT_0003f61c	0x3f61c	float	4	FloatDataType
+0x25b50	u_log_flag	0x4abae	undefined1	1	Undefined1DataType
+0x25b50	DAT_0004a290	0x4a290	int	4	IntegerDataType
+0x25b50	robot_config	0x4ab60	undefined1[68]	68	ArrayDB
+0x26050	DAT_0004a334	0x4a334	undefined4	4	Undefined4DataType
+0x2605c	DAT_0004a338	0x4a338	undefined4	4	Undefined4DataType
+0x26068	DAT_0004a338	0x4a338	undefined4	4	Undefined4DataType
+0x26074	shmfifo_test	0x4aba8	undefined4	4	Undefined4DataType
+0x26074	DAT_0004a33c	0x4a33c	uint	4	UnsignedIntegerDataType
+0x26074	DAT_0004a334	0x4a334	uint	4	UnsignedIntegerDataType
+0x2618c	DAT_0004a340	0x4a340	int	4	IntegerDataType
+0x2618c	DAT_0004a344	0x4a344	undefined1	1	Undefined1DataType
+0x2618c	DAT_0004a345	0x4a345	undefined1	1	Undefined1DataType
+0x2618c	DAT_0004a346	0x4a346	undefined1	1	Undefined1DataType
+0x2618c	DAT_0004a347	0x4a347	undefined	1	DefaultDataType
+0x26274	DAT_0004ab44	0x4ab44	int	4	IntegerDataType
+0x26274	DAT_0004a340	0x4a340	int	4	IntegerDataType
+0x262d0	DAT_0004ab48	0x4ab48	int	4	IntegerDataType
+0x262d0	DAT_0004a340	0x4a340	int	4	IntegerDataType
+0x26330	DAT_0004ab4c	0x4ab4c	int	4	IntegerDataType
+0x26330	DAT_0004a340	0x4a340	int	4	IntegerDataType
+0x26a38	UNK_00026a70	0x26a70	undefined	1	DefaultDataType
+0x26cb0	UNK_00026cf8	0x26cf8	undefined	1	DefaultDataType
+0x26cb6	UNK_00026cf8	0x26cf8	undefined	1	DefaultDataType
+0x270b4	__DT_INIT_ARRAY	0x3f2b8	pointer	4	PointerDB
+0x270f8	LAB_000152a4	0x152a4	undefined	1	DefaultDataType

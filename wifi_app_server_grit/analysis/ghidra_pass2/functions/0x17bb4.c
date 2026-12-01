@@ -1,0 +1,76 @@
+/* REVIEW(float-cast): pcode has 0 int->float and 1 float->int reinterpret casts; rewrote 0 and 0 */
+
+undefined4 FUN_00017bb4(int *param_1,uint param_2)
+
+{
+  int iVar1;
+  char *pcVar2;
+  int *__name;
+  int *__name_00;
+  float local_11c;
+  float local_118;
+  float local_114;
+  char acStack_110 [128];
+  char acStack_90 [128];
+  
+  read_cli_para_float_value(&local_11c,&local_118,&local_114);
+  sys_log(1,"gryo = %f, laser = %f, tof = %f",SUB84((double)local_11c,0),
+          (int)((ulonglong)(double)local_11c >> 0x20),(double)local_118,(double)local_114);
+  if (param_2 < 0x104) {
+    sys_log(3,"ERROR len: %d",param_2);
+  }
+  else {
+    if (*param_1 - 1U < 2) {
+      __name_00 = param_1 + 1;
+      __name = param_1 + 0x21;
+      sys_log(1,"recv hoslam log: %d %s %s",*param_1,__name_00,__name);
+      iVar1 = sys_log_get(acStack_110,0x80);
+      if ((iVar1 == 0) && (iVar1 = access(acStack_110,4), iVar1 == 0)) {
+        sys_log(1,"get app server log: %s",acStack_110);
+        iVar1 = sys_kmsg_get(acStack_90,0x80);
+        if ((iVar1 == 0) && (iVar1 = access(acStack_90,4), iVar1 == 0)) {
+          sys_log(1,"get kernel msg: %s",acStack_90);
+          iVar1 = access("/tmp/hoslam_log",4);
+          if (iVar1 == 0) {
+            pcVar2 = "rm -rf /tmp/hoslam_log/*";
+          }
+          else {
+            pcVar2 = "mkdir /tmp/hoslam_log";
+          }
+          sys_shell(pcVar2);
+          sys_shell("mv %s /tmp/hoslam_log",acStack_110);
+          sys_shell("mv %s /tmp/hoslam_log",acStack_90);
+          iVar1 = access((char *)__name_00,4);
+          if (iVar1 == 0) {
+            sys_shell("mv %s /tmp/hoslam_log",__name_00);
+          }
+          iVar1 = access((char *)__name,4);
+          if (iVar1 == 0) {
+            sys_shell("mv %s /tmp/hoslam_log",__name);
+          }
+          sys_shell("tar -c -C /tmp -f /tmp/hoslam_log.tar hoslam_log");
+          sys_shell("rm -rf /tmp/hoslam_log");
+          sys_shell("gzip /tmp/hoslam_log.tar");
+          strcpy(acStack_110,"/tmp/hoslam_log.tar.gz");
+          iVar1 = access(acStack_110,4);
+          if (iVar1 == 0) {
+            wifi_app_msg_send(0xf6,(void *)0x80,acStack_110);
+            sys_log(1,"report hoslam log");
+            return 0;
+          }
+          return 0;
+        }
+        pcVar2 = "get kernel msg ERROR";
+      }
+      else {
+        pcVar2 = "get log file ERROR";
+      }
+    }
+    else {
+      pcVar2 = "ERROR count";
+    }
+    sys_log(3,pcVar2);
+  }
+  return 0xffffffff;
+}
+

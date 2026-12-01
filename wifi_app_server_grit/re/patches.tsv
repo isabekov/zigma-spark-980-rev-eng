@@ -1,0 +1,4 @@
+# address<TAB>exact text in Ghidra output<TAB>replacement  (applied after generic transforms)
+0x2140c	sys_log(1,"%s: [%.2f, %.2f]",pcVar2->string);	sys_log(1,"%s: [%.2f, %.2f]",pcVar2->string,(double)fVar14,(double)fVar13); /* doubles passed on stack (0x219bc-0x219cc) */
+0x22750	__ptr[2] = (int)(fVar13 - DAT_0004a288);	__ptr[2] = BITCAST(int, fVar13 - DAT_0004a288); /* vstr s14 (0x22882): raw float store */
+0x22750	__ptr[3] = (int)(fVar15 - DAT_0004a28c);	__ptr[3] = BITCAST(int, fVar15 - DAT_0004a28c); /* vstr s15 (0x2288e) */
