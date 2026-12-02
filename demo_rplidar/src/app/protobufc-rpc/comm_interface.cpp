@@ -3,23 +3,23 @@
 // Address range 0xdf350-0xe0c18, 16 functions; attribution evidence: anchor 12, between 4
 #include "decomp.hpp"
 
-// ---- FUN_000df350 @ 0xdf350 [anchor]
+// ---- comm_console_reader_thread @ 0xdf350 [anchor]
 /* WARNING: Removing unreachable block (ram,0x000df490) */
 /* WARNING: Removing unreachable block (ram,0x000df498) */
 
-void FUN_000df350(void)
+void comm_console_reader_thread(void)
 
 {
   __time_t _Var1;
   int iVar2;
-  ostream *poVar3;
-  size_t sVar4;
+  ostream *log_stream;
+  size_t len;
   int *piVar5;
   uint uVar6;
   longlong lVar7;
   uint local_1c8;
   int iStack_1c4;
-  timespec local_1c0;
+  timespec log_msg;
   char acStack_1b8 [404];
   
   prctl(0xf,"console_r",0,0,0);
@@ -35,31 +35,31 @@ LAB_000df378:
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a5798);
     }
     else {
-      iVar2 = FUN_000d3934((int)(DAT_004a58e8),(undefined4)(acStack_1b8),(undefined4)(399));
+      iVar2 = Serial_read((int)(DAT_004a58e8),(undefined4)(acStack_1b8),(undefined4)(399));
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a5798);
       if (iVar2 < 399) {
         if (iVar2 < 1) goto LAB_000df41c;
       }
       else {
-        ceres_24f8a8((undefined4 *)(&local_1c0.tv_sec),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg.tv_sec),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                      ,(undefined4)(0x393));
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_1c0)));
-        std____ostream_insert_char_std__char_traits_char(poVar3,"uart buffer overflow",0x14);
-        ceres_24ff84((undefined4 *)(&local_1c0.tv_sec));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+        std____ostream_insert_char_std__char_traits_char(log_stream,"uart buffer overflow",0x14);
+        glog_LogMessage_dtor((undefined4 *)(&log_msg.tv_sec));
       }
       if (acStack_1b8[iVar2 + -1] != '\0') {
         acStack_1b8[iVar2] = '\0';
       }
-      FUN_0004ca48((undefined4 *)(&local_1c0.tv_sec),
+      SimpleLog_new_message((undefined4 *)(&log_msg.tv_sec),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                    ,(undefined4)(0x387),(int)(2));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)(local_1c0.tv_sec)));
-      sVar4 = strlen(acStack_1b8);
-      std____ostream_insert_char_std__char_traits_char(poVar3,acStack_1b8,sVar4);
-      _Var1 = local_1c0.tv_sec;
-      if ((undefined4 *)local_1c0.tv_sec != (undefined4 *)0x0) {
-        ceres_24ff84((undefined4 *)((undefined4 *)local_1c0.tv_sec));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)(log_msg.tv_sec)));
+      len = strlen(acStack_1b8);
+      std____ostream_insert_char_std__char_traits_char(log_stream,acStack_1b8,len);
+      _Var1 = log_msg.tv_sec;
+      if ((undefined4 *)log_msg.tv_sec != (undefined4 *)0x0) {
+        glog_LogMessage_dtor((undefined4 *)((undefined4 *)log_msg.tv_sec));
         operator_delete_ov2((void *)_Var1,8);
       }
     }
@@ -72,10 +72,10 @@ LAB_000df41c:
     goto LAB_000df378;
     iVar2 = (iVar2 - iStack_1c4) - (uint)(uVar6 < local_1c8);
     lVar7 = __aeabi_ldivmod(CONCAT44(iVar2,uVar6 - local_1c8),1000000000);
-    local_1c0.tv_sec = (__time_t)lVar7;
+    log_msg.tv_sec = (__time_t)lVar7;
     __aeabi_ldivmod(CONCAT44(iVar2,uVar6 - local_1c8),1000000000);
     do {
-      iVar2 = nanosleep(&local_1c0,&local_1c0);
+      iVar2 = nanosleep(&log_msg,&log_msg);
       if (iVar2 != -1) goto LAB_000df378;
       piVar5 = (__typeof__(piVar5))(__errno_location());
     } while (*piVar5 == 4);
@@ -83,14 +83,14 @@ LAB_000df41c:
   } while( true );
 }
 
-// ---- FUN_000df534 @ 0xdf534 [anchor]
-void FUN_000df534(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+// ---- comm_log_spi_irq_wakeup @ 0xdf534 [anchor]
+void comm_log_spi_irq_wakeup(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  int iVar1;
-  ostream *poVar2;
-  size_t sVar3;
-  undefined4 auStack_30 [3];
+  int lock_ret;
+  ostream *log_stream;
+  size_t len;
+  undefined4 log_msg [3];
   undefined4 uStack_c;
   undefined4 uStack_8;
   undefined4 uStack_4;
@@ -98,19 +98,19 @@ void FUN_000df534(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   uStack_c = param_2;
   uStack_8 = param_3;
   uStack_4 = param_4;
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f7c);
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f7c);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
   vsnprintf(&DAT_004a57c0,0x100,"++ spi irq wake up\n",&uStack_c);
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x6e));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
-  sVar3 = strlen(&DAT_004a57c0);
-  std____ostream_insert_char_std__char_traits_char(poVar2,&DAT_004a57c0,sVar3);
-  ceres_24ff84((undefined4 *)(auStack_30));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  len = strlen(&DAT_004a57c0);
+  std____ostream_insert_char_std__char_traits_char(log_stream,&DAT_004a57c0,len);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a4f7c);
   return;
 }
@@ -119,13 +119,13 @@ void FUN_000df534(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 void comm_interface_log_df5e8(char *fmt,...)
 
 {
-  int iVar1;
-  ostream *poVar2;
-  size_t sVar3;
+  int lock_ret;
+  ostream *log_stream;
+  size_t len;
   undefined4 in_r1 = 0; /* register value undefined in the original */
   undefined4 in_r2 = 0; /* register value undefined in the original */
   undefined4 in_r3 = 0; /* register value undefined in the original */
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   undefined4 uStack_c;
   undefined4 uStack_8;
   undefined4 uStack_4;
@@ -133,27 +133,27 @@ void comm_interface_log_df5e8(char *fmt,...)
   uStack_c = in_r1;
   uStack_8 = in_r2;
   uStack_4 = in_r3;
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f7c);
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f7c);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
   vsnprintf(&DAT_004a57c0,0x100,fmt,&uStack_c);
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x6e));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
-  sVar3 = strlen(&DAT_004a57c0);
-  std____ostream_insert_char_std__char_traits_char(poVar2,&DAT_004a57c0,sVar3);
-  ceres_24ff84((undefined4 *)(auStack_30));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  len = strlen(&DAT_004a57c0);
+  std____ostream_insert_char_std__char_traits_char(log_stream,&DAT_004a57c0,len);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a4f7c);
   return;
 }
 
-// ---- FUN_000df698 @ 0xdf698 [anchor]
+// ---- comm_reader_thread @ 0xdf698 [anchor]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void FUN_000df698(void)
+void comm_reader_thread(void)
 
 {
   int va1;
@@ -179,45 +179,45 @@ void FUN_000df698(void)
   uint local_260;
   int iStack_25c;
   int local_254;
-  timespec local_250;
+  timespec log_msg_2;
   timespec *local_248;
   undefined4 local_244;
   int local_240;
   char *local_23c;
   undefined2 local_238;
   undefined1 local_236;
-  timespec local_228 [64];
+  timespec log_msg [64];
   
   prctl(0xf,"comm_reader",0,0,0);
   local_254 = 0;
-  local_250.tv_sec = 99;
+  log_msg_2.tv_sec = 99;
   __target_thread = pthread_self();
-  pthread_setschedparam(__target_thread,2,(sched_param *)&local_250);
-  local_250.tv_sec = 0;
-  pthread_getschedparam(__target_thread,&local_254,(sched_param *)&local_250);
-  ceres_24f8a8((undefined4 *)(&local_228[0].tv_sec),
+  pthread_setschedparam(__target_thread,2,(sched_param *)&log_msg_2);
+  log_msg_2.tv_sec = 0;
+  pthread_getschedparam(__target_thread,&local_254,(sched_param *)&log_msg_2);
+  glog_LogMessage_ctor((undefined4 *)(&log_msg[0].tv_sec),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x2cb));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_228)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"rpc policy=",0xb);
   poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,local_254));
   std____ostream_insert_char_std__char_traits_char(poVar1,",priority=",10);
-  std__ostream__operator(poVar1,local_250.tv_sec);
-  ceres_24ff84((undefined4 *)(&local_228[0].tv_sec));
-  PARTIAL2(local_228[0].tv_sec,0) = 0;
-  PARTIAL2(local_228[0].tv_sec,2) = 0;
-  PARTIAL2(local_228[0].tv_nsec,0) = 0xe100;
-  PARTIAL2(local_228[0].tv_nsec,2) = 0x5f5;
+  std__ostream__operator(poVar1,log_msg_2.tv_sec);
+  glog_LogMessage_dtor((undefined4 *)(&log_msg[0].tv_sec));
+  PARTIAL2(log_msg[0].tv_sec,0) = 0;
+  PARTIAL2(log_msg[0].tv_sec,2) = 0;
+  PARTIAL2(log_msg[0].tv_nsec,0) = 0xe100;
+  PARTIAL2(log_msg[0].tv_nsec,2) = 0x5f5;
   do {
-    iVar2 = nanosleep(local_228,local_228);
+    iVar2 = nanosleep(log_msg,log_msg);
     if (iVar2 != -1) break;
     piVar4 = (__typeof__(piVar4))(__errno_location());
   } while (*piVar4 == 4);
   DAT_004a57b0 = '\0';
-  DAT_004a5794 = '\0';
+  g_comm_use_mu = '\0';
   do {
     sVar5 = 0;
-    if (DAT_00468ca0 == 3) {
+    if (g_comm_sleep_state == 3) {
       DAT_004a58d8 = -1;
       local_254 = 0;
       DAT_004a58e0 = 0x200;
@@ -226,32 +226,32 @@ void FUN_000df698(void)
       DAT_004a58dc = sVar5;
       iVar2 = ioctl(DAT_00468ca8,0x80286d0a,&DAT_004a58c0);
       if (iVar2 < 0) {
-        if (DAT_004a5794 == '\0') {
-          ceres_24f8a8((undefined4 *)(&local_250.tv_sec),
+        if (g_comm_use_mu == '\0') {
+          glog_LogMessage_ctor((undefined4 *)(&log_msg_2.tv_sec),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                        ,(undefined4)(0x44f));
-          poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_250)));
+          poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_2)));
           std____ostream_insert_char_std__char_traits_char(poVar1,"mu recv error",0xd);
-          ceres_24ff84((undefined4 *)(&local_250.tv_sec));
+          glog_LogMessage_dtor((undefined4 *)(&log_msg_2.tv_sec));
         }
 LAB_000dfa4a:
         DAT_004a58c4 = 0;
       }
       else {
         if ((DAT_004a58d8 < 0) || (DAT_004a58c4 == 0)) goto LAB_000dfa4a;
-        memcpy(local_228,(void *)(DAT_00468cac + DAT_004a58d8 * 0x200),DAT_004a58c4);
+        memcpy(log_msg,(void *)(DAT_00468cac + DAT_004a58d8 * 0x200),DAT_004a58c4);
         ioctl(DAT_00468ca8,0x40286d0b,&DAT_004a58d8);
       }
       sVar10 = DAT_004a58c4;
       DAT_004a58f0 = 2;
-      iVar2 = FUN_0019d340((undefined4 *)(&local_254));
+      iVar2 = comm_reader_thread_helper((undefined4 *)(&local_254));
       DAT_004a58f0 = 3;
       if (iVar2 != 0) {
-        if (DAT_004a5794 == '\0') {
-          local_250.tv_sec = 0;
-          local_250.tv_nsec = local_254;
+        if (g_comm_use_mu == '\0') {
+          log_msg_2.tv_sec = 0;
+          log_msg_2.tv_nsec = local_254;
           local_240 = iVar2;
-          iVar3 = ioctl(DAT_00468ca8,0x40286d03,&local_250);
+          iVar3 = ioctl(DAT_00468ca8,0x40286d03,&log_msg_2);
           if (iVar3 < 0) {
             piVar4 = (__typeof__(piVar4))(__errno_location());
             va1 = DAT_00468ca8;
@@ -260,23 +260,23 @@ LAB_000dfa4a:
           }
         }
         DAT_004a58f0 = 4;
-        FUN_0019d3ec((int)(iVar2));
+        sem_post_thunk_19d3ec((int)(iVar2));
       }
       DAT_004a58f0 = 5;
     }
     else {
       DAT_004a58f0 = 1;
-      iVar2 = FUN_0019d340((undefined4 *)(&local_254));
+      iVar2 = comm_reader_thread_helper((undefined4 *)(&local_254));
       DAT_004a58f0 = 2;
       local_23c = (__typeof__(local_23c))("nter.y - 1.6f) < 0.00001f");
-      local_250.tv_nsec = 0;
+      log_msg_2.tv_nsec = 0;
       local_244 = 0;
       local_238 = 0;
       local_240 = 0x200;
       local_236 = 8;
-      local_250.tv_sec = iVar2;
-      local_248 = (__typeof__(local_248))(local_228);
-      iVar3 = ioctl(DAT_00468c9c,0x40206b00,&local_250);
+      log_msg_2.tv_sec = iVar2;
+      local_248 = (__typeof__(local_248))(log_msg);
+      iVar3 = ioctl(DAT_00468c9c,0x40206b00,&log_msg_2);
       sVar10 = 0x200;
       if (iVar3 == -1) {
         puts("spi trans error");
@@ -284,12 +284,12 @@ LAB_000dfa4a:
       }
       DAT_004a58f0 = 3;
       if (iVar2 != 0) {
-        FUN_0019d3ec((int)(iVar2));
+        sem_post_thunk_19d3ec((int)(iVar2));
       }
       DAT_004a58f0 = 4;
     }
     std__chrono___V2__steady_clock__now();
-    if (((int)sVar10 < 1) || ((short)local_228[0].tv_sec != 0x55aa)) {
+    if (((int)sVar10 < 1) || ((short)log_msg[0].tv_sec != 0x55aa)) {
 LAB_000df99a:
       iVar2 = iStack_25c + (uint)(0xff77097f < local_260);
       std__chrono___V2__steady_clock__now();
@@ -300,22 +300,22 @@ LAB_000df93c:
         iVar3 = (local_260 + 0x88f680) - local_260;
         iVar2 = (iVar2 - iStack_25c) - (uint)(local_260 + 0x88f680 < local_260);
         lVar16 = __aeabi_ldivmod(CONCAT44(iVar2,iVar3),1000000000);
-        local_250.tv_sec = (__time_t)lVar16;
+        log_msg_2.tv_sec = (__time_t)lVar16;
         __aeabi_ldivmod(CONCAT44(iVar2,iVar3),1000000000);
-        local_250.tv_nsec = extraout_r2;
+        log_msg_2.tv_nsec = extraout_r2;
         do {
-          iVar2 = nanosleep(&local_250,&local_250);
+          iVar2 = nanosleep(&log_msg_2,&log_msg_2);
           if (iVar2 != -1) break;
           piVar4 = (__typeof__(piVar4))(__errno_location());
         } while (*piVar4 == 4);
       }
     }
     else {
-      sVar5 = CONCAT22((undefined2)local_228[0].tv_nsec,PARTIAL2(local_228[0].tv_sec,2));
+      sVar5 = CONCAT22((undefined2)log_msg[0].tv_nsec,PARTIAL2(log_msg[0].tv_sec,2));
       uVar9 = sVar5 + 0x1e;
       if (uVar9 <= sVar10) {
         uVar7 = 0;
-        ptVar8 = (__typeof__(ptVar8))(local_228);
+        ptVar8 = (__typeof__(ptVar8))(log_msg);
         do {
           uVar6 = 0;
           if (sVar5 != 0xffffffe4) {
@@ -373,9 +373,9 @@ LAB_000df93c:
           iVar2 = iVar2 >> 2;
           uVar7 = iVar2 * 4;
           if ((sVar10 <= uVar7) ||
-             (ptVar8 = (timespec *)((timespec *)(&local_228[0].tv_sec + iVar2)),
-             (short)(&local_228[0].tv_sec)[iVar2] != 0x55aa)) goto LAB_000df99a;
-          sVar5 = *(size_t *)((int)&local_228[0].tv_sec + uVar7 + 2);
+             (ptVar8 = (timespec *)((timespec *)(&log_msg[0].tv_sec + iVar2)),
+             (short)(&log_msg[0].tv_sec)[iVar2] != 0x55aa)) goto LAB_000df99a;
+          sVar5 = *(size_t *)((int)&log_msg[0].tv_sec + uVar7 + 2);
           uVar9 = sVar5 + 0x1e;
         } while (uVar9 <= sVar10 + iVar2 * -4);
       }
@@ -389,19 +389,19 @@ LAB_000df916:
       goto LAB_000df93c;
     }
     while (DAT_004a57b0 != '\0') {
-      FUN_0004be64((int)(10));
+      sleep_ms((int)(10));
     }
   } while( true );
 }
 
-// ---- FUN_000dfc0c @ 0xdfc0c [anchor]
-void FUN_000dfc0c(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+// ---- comm_log_spi_irq_enter @ 0xdfc0c [anchor]
+void comm_log_spi_irq_enter(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  int iVar1;
-  ostream *poVar2;
-  size_t sVar3;
-  undefined4 auStack_30 [3];
+  int lock_ret;
+  ostream *log_stream;
+  size_t len;
+  undefined4 log_msg [3];
   undefined4 uStack_c;
   undefined4 uStack_8;
   undefined4 uStack_4;
@@ -409,28 +409,28 @@ void FUN_000dfc0c(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   uStack_c = param_2;
   uStack_8 = param_3;
   uStack_4 = param_4;
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f7c);
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f7c);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
   vsnprintf(&DAT_004a57c0,0x100,"++ spi irq enter\n",&uStack_c);
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x6e));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
-  sVar3 = strlen(&DAT_004a57c0);
-  std____ostream_insert_char_std__char_traits_char(poVar2,&DAT_004a57c0,sVar3);
-  ceres_24ff84((undefined4 *)(auStack_30));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  len = strlen(&DAT_004a57c0);
+  std____ostream_insert_char_std__char_traits_char(log_stream,&DAT_004a57c0,len);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a4f7c);
   return;
 }
 
-// ---- FUN_000dfcc0 @ 0xdfcc0 [anchor]
-void FUN_000dfcc0(void)
+// ---- comm_spi_irq_thread @ 0xdfcc0 [anchor]
+void comm_spi_irq_thread(void)
 
 {
-  int __fd;
+  int fd;
   int iVar1;
   ostream *poVar2;
   int *piVar3;
@@ -440,17 +440,17 @@ void FUN_000dfcc0(void)
   int *piVar5;
   uint uVar6;
   bool bVar7;
-  longlong lVar8;
-  longlong lVar9;
+  longlong t_start;
+  longlong t_end;
   undefined1 auStack_44 [4];
   uint local_40;
   uint local_3c;
   uint local_38;
   uint local_34;
-  timespec local_30;
+  timespec log_msg;
   
-  __fd = open("/dev/spi_irq",2);
-  if (__fd < 0) {
+  fd = open("/dev/spi_irq",2);
+  if (fd < 0) {
     comm_interface_log_df5e8((char *)("Cann\'t open %s\n"),"/dev/spi_irq");
     return;
   }
@@ -459,21 +459,21 @@ void FUN_000dfcc0(void)
   do {
     while (local_40 = (uint)(*(byte *)&DAT_004a57b0), local_40 != 0) {
       local_40 = uVar6;
-      lVar8 = FUN_0004be44();
-      FUN_000dfc0c((undefined4)("++ spi irq enter\n"),(undefined4)((int)((ulonglong)lVar8 >> 0x20)),(undefined4)(extraout_r2),(undefined4)(extraout_r3));
-      iVar1 = ioctl(__fd,0x80016b06,auStack_44);
+      t_start = now_ms();
+      comm_log_spi_irq_enter((undefined4)("++ spi irq enter\n"),(undefined4)((int)((ulonglong)t_start >> 0x20)),(undefined4)(extraout_r2),(undefined4)(extraout_r3));
+      iVar1 = ioctl(fd,0x80016b06,auStack_44);
       if (iVar1 == -1) {
         printf("can\'t get slave irq");
       }
-      lVar9 = FUN_0004be44();
-      iVar1 = (int)((ulonglong)(lVar9 - lVar8) >> 0x20);
+      t_end = now_ms();
+      iVar1 = (int)((ulonglong)(t_end - t_start) >> 0x20);
       bVar7 = iVar1 == 0;
       if (iVar1 == 0) {
-        bVar7 = (uint)(lVar9 - lVar8) < 51000;
+        bVar7 = (uint)(t_end - t_start) < 51000;
       }
       uVar6 = local_40;
       if (!bVar7) {
-        FUN_000df534((undefined4)("++ spi irq wake up\n"),(undefined4)(iVar1),(undefined4)(50999),(undefined4)(0));
+        comm_log_spi_irq_wakeup((undefined4)("++ spi irq wake up\n"),(undefined4)(iVar1),(undefined4)(50999),(undefined4)(0));
         DataMemoryBarrier(0x1b);
         uVar6 = DAT_0048e548 & 1;
         if (((DAT_0048e548 & 1) == 0) && (iVar1 = __cxa_guard_acquire(&DAT_0048e548), iVar1 != 0)) {
@@ -494,7 +494,7 @@ void FUN_000dfcc0(void)
           __cxa_guard_release(&DAT_0048e548);
           __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
         }
-        FUN_0009bd90((char *)(&DAT_0048e54c),(int)(9));
+        StateControl_command((char *)(&DAT_0048e54c),(int)(9));
         uVar6 = local_40;
       }
     }
@@ -503,13 +503,13 @@ void FUN_000dfcc0(void)
       local_3c = local_40;
       local_38 = local_40;
       local_34 = local_40;
-      FUN_00062d2c((undefined4 *)(&local_40));
-      iVar1 = FUN_0019d0d0((int *)((int *)&local_3c),(undefined4 *)(&local_38),(undefined4 *)(&local_34));
+      CommVSLAM_field_accessor_62d2c((undefined4 *)(&local_40));
+      iVar1 = comm_spi_irq_thread_helper((int *)((int *)&local_3c),(undefined4 *)(&local_38),(undefined4 *)(&local_34));
       printf("spi:%d,flag:%d\n",DAT_004a58ec,iVar1);
-      ceres_24f8a8((undefined4 *)(&local_30.tv_sec),
+      glog_LogMessage_ctor((undefined4 *)(&log_msg.tv_sec),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                    ,(undefined4)(0x292));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_30)));
+      poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar2,"spi:",4);
       poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,DAT_004a58ec));
       std____ostream_insert_char_std__char_traits_char(poVar2," rf:",4);
@@ -537,16 +537,16 @@ void FUN_000dfcc0(void)
       }
       std__ostream__put((char)piVar3);
       std__ostream__flush();
-      ceres_24ff84((undefined4 *)(&local_30.tv_sec));
+      glog_LogMessage_dtor((undefined4 *)(&log_msg.tv_sec));
       uVar4 = 0;
       DAT_004a58ec = 0;
       uVar6 = local_40;
     }
     local_40 = uVar6;
-    local_30.tv_nsec = 100000000;
-    local_30.tv_sec = 0;
+    log_msg.tv_nsec = 100000000;
+    log_msg.tv_sec = 0;
     do {
-      iVar1 = nanosleep(&local_30,&local_30);
+      iVar1 = nanosleep(&log_msg,&log_msg);
       uVar6 = local_40;
       if (iVar1 != -1) break;
       piVar3 = (__typeof__(piVar3))(__errno_location());
@@ -555,23 +555,23 @@ void FUN_000dfcc0(void)
   } while( true );
 }
 
-// ---- FUN_000dffa8 @ 0xdffa8 [anchor]
+// ---- comm_open_console_serial @ 0xdffa8 [anchor]
 /* WARNING: Removing unreachable block (ram,0x000e011c) */
 /* WARNING: Removing unreachable block (ram,0x000e007a) */
 /* WARNING: Removing unreachable block (ram,0x000e011e) */
 
-undefined4 FUN_000dffa8(void)
+undefined4 comm_open_console_serial(void)
 
 {
   char cVar1;
-  char *__s;
-  ostream *poVar2;
-  int iVar3;
-  undefined4 *puVar4;
+  char *env_value;
+  ostream *log_stream;
+  int lock_ret;
+  undefined4 *new_obj;
   undefined4 uVar5;
-  undefined4 auStack_5c [4];
-  undefined4 auStack_4c [2];
-  undefined4 local_44;
+  undefined4 log_msg [4];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3;
   undefined4 local_40;
   undefined4 local_3c;
   undefined4 local_38;
@@ -583,41 +583,41 @@ undefined4 FUN_000dffa8(void)
   local_2c = (__typeof__(local_2c))(&SUB_0000000a);
   builtin_strncpy(local_28,"/dev/ttyS0",0xb);
   local_30 = (__typeof__(local_30))(local_28);
-  __s = (__typeof__(__s))(getenv("DEV_HOSLAM_380_LOG"));
-  if (__s != (char *)0x0) {
-    strlen(__s);
-    std____cxx11__string___M_replace((uint)&local_30,0,local_2c,(uint)__s);
+  env_value = (__typeof__(env_value))(getenv("DEV_HOSLAM_380_LOG"));
+  if (env_value != (char *)0x0) {
+    strlen(env_value);
+    std____cxx11__string___M_replace((uint)&local_30,0,local_2c,(uint)env_value);
   }
-  ceres_24f8a8((undefined4 *)(auStack_5c),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x3a7));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_5c)));
-  std____ostream_insert_char_std__char_traits_char(poVar2,"DEV_HOSLAM_380_LOG=",0x13);
-  std____ostream_insert_char_std__char_traits_char(poVar2,local_30,(int)local_2c);
-  ceres_24ff84((undefined4 *)(auStack_5c));
-  iVar3 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a5798);
-  if (iVar3 != 0) {
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"DEV_HOSLAM_380_LOG=",0x13);
+  std____ostream_insert_char_std__char_traits_char(log_stream,local_30,(int)local_2c);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a5798);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar3);
+    std____throw_system_error(lock_ret);
   }
   if ((*(undefined4 **)&DAT_004a58e8) == (undefined4 *)0x0) {
-    local_44 = 0xffffffff;
+    log_msg_3 = 0xffffffff;
     local_40 = 0x14;
     local_38 = 0x14;
     local_3c = 0;
     local_34 = 0;
-    puVar4 = (__typeof__(puVar4))(operator_new(8));
-    FUN_000d38bc((undefined4 *)(puVar4),(undefined4)(&local_30),(undefined4)(0x1c200),(undefined4)(local_44));
-    (*(undefined4 **)&DAT_004a58e8) = (undefined4 *)(puVar4);
-    cVar1 = FUN_000d392c((int)((int)puVar4));
+    new_obj = (__typeof__(new_obj))(operator_new(8));
+    Serial_open((undefined4 *)(new_obj),(undefined4)(&local_30),(undefined4)(0x1c200),(undefined4)(log_msg_3));
+    (*(undefined4 **)&DAT_004a58e8) = (undefined4 *)(new_obj);
+    cVar1 = Serial_is_open((int)((int)new_obj));
     if (cVar1 == '\0') {
-      ceres_24f8a8((undefined4 *)(auStack_4c),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                    ,(undefined4)(0x3b4));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_4c)));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
       std____ostream_insert_char_std__char_traits_char
-                (poVar2,"console serial port open fail",0x1d);
-      ceres_24ff84((undefined4 *)(auStack_4c));
+                (log_stream,"console serial port open fail",0x1d);
+      glog_LogMessage_dtor((undefined4 *)(log_msg_2));
       (*(undefined4 **)&DAT_004a58e8) = (undefined4 *)((undefined4 *)0x0);
       uVar5 = 0xffffffff;
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a5798);
@@ -625,13 +625,13 @@ undefined4 FUN_000dffa8(void)
     }
   }
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a5798);
-  ceres_24f8a8((undefined4 *)(&local_44),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x3ba));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_44)));
-  std____ostream_insert_char_std__char_traits_char(poVar2,"console serial open success",0x1b);
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"console serial open success",0x1b);
   uVar5 = 0;
-  ceres_24ff84((undefined4 *)(&local_44));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
 LAB_000e0068:
   if (local_30 != local_28) {
     operator_delete(local_30);
@@ -639,15 +639,15 @@ LAB_000e0068:
   return uVar5;
 }
 
-// ---- FUN_000e0208 @ 0xe0208 [between]
-undefined1 FUN_000e0208(void)
+// ---- comm_is_ready @ 0xe0208 [between]
+undefined1 comm_is_ready(void)
 
 {
-  return DAT_004a57b8;
+  return g_comm_ready;
 }
 
-// ---- FUN_000e0214 @ 0xe0214 [between]
-uint FUN_000e0214(undefined4 param_1,undefined4 param_2,uint param_3,int param_4,uint param_5,
+// ---- comm_send_rpc @ 0xe0214 [between]
+uint comm_send_rpc(undefined4 param_1,undefined4 param_2,uint param_3,int param_4,uint param_5,
                  undefined4 param_6)
 
 {
@@ -660,7 +660,7 @@ uint FUN_000e0214(undefined4 param_1,undefined4 param_2,uint param_3,int param_4
   uint uVar7;
   size_t __n;
   
-  if ((*(char *)&DAT_004a57b8) == '\0') {
+  if ((*(char *)&g_comm_ready) == '\0') {
     param_5 = 0xffffffff;
   }
   else {
@@ -674,7 +674,7 @@ uint FUN_000e0214(undefined4 param_1,undefined4 param_2,uint param_3,int param_4
         iVar6 = 0x200;
         __n = 0x1e2;
       }
-      pbVar1 = (__typeof__(pbVar1))(FUN_0019d11c((int)(iVar6)));
+      pbVar1 = (__typeof__(pbVar1))(comm_send_rpc_helper((int)(iVar6)));
       if (pbVar1 == (byte *)0x0) {
         printf("skip msgid:%x l:%d\n",param_3,param_5);
         return 0xfffffffe;
@@ -699,14 +699,14 @@ uint FUN_000e0214(undefined4 param_1,undefined4 param_2,uint param_3,int param_4
       } while (pbVar2 != pbVar1 + __n + 0x1c);
       *pbVar2 = (byte)uVar5;
       pbVar1[__n + 0x1d] = (byte)(uVar4 >> 8);
-      FUN_0019d308((undefined4)(pbVar1),(int)(iVar6));
+      comm_send_rpc_helper_2((undefined4)(pbVar1),(int)(iVar6));
     } while ((param_5 != 0) && (uVar7 = uVar7 + __n, uVar7 < param_5 || param_5 == 0));
   }
   return param_5;
 }
 
-// ---- FUN_000e030c @ 0xe030c [anchor]
-void FUN_000e030c(void)
+// ---- comm_check_sleep_mode @ 0xe030c [anchor]
+void comm_check_sleep_mode(void)
 
 {
   int iVar1;
@@ -714,15 +714,15 @@ void FUN_000e030c(void)
   int *piVar3;
   uint uVar4;
   int local_24;
-  undefined4 auStack_20 [2];
+  undefined4 log_msg [2];
   
   if (DAT_004a57b0 != '\0') {
     local_24 = 0;
-    iVar1 = FUN_00062d2c((undefined4 *)(&local_24));
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    iVar1 = CommVSLAM_field_accessor_62d2c((undefined4 *)(&local_24));
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                  ,(undefined4)(0x2a1));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar2,"check_sleep_mode r:",0x13);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
     std____ostream_insert_char_std__char_traits_char(poVar2," lower:",7);
@@ -740,7 +740,7 @@ void FUN_000e030c(void)
     }
     std__ostream__put((char)poVar2);
     std__ostream__flush();
-    ceres_24ff84((undefined4 *)(auStack_20));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     if (iVar1 != local_24) {
       DataMemoryBarrier(0x1b);
       uVar4 = DAT_0048e548 & 1;
@@ -762,33 +762,33 @@ void FUN_000e030c(void)
         __cxa_guard_release(&DAT_0048e548);
         __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
       }
-      FUN_0009bd90((char *)(&DAT_0048e54c),(int)(9));
+      StateControl_command((char *)(&DAT_0048e54c),(int)(9));
       return;
     }
   }
   return;
 }
 
-// ---- FUN_000e045c @ 0xe045c [between]
-bool FUN_000e045c(void)
+// ---- comm_is_sleeping @ 0xe045c [between]
+bool comm_is_sleeping(void)
 
 {
-  return DAT_00468ca0 == 3;
+  return g_comm_sleep_state == 3;
 }
 
-// ---- FUN_000e0474 @ 0xe0474 [anchor]
-void FUN_000e0474(undefined1 param_1)
+// ---- comm_set_spi_off @ 0xe0474 [anchor]
+void comm_set_spi_off(undefined1 param_1)
 
 {
   ostream *poVar1;
   int *piVar2;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
   (*(undefined1 *)&DAT_004a57b0) = param_1;
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x2ae));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"spi:off ",8);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_bool(SUB41(poVar1,0)));
   piVar2 = (__typeof__(piVar2))(*(int **)(poVar1 + *(int *)(*(int *)poVar1 + -0xc) + 0x7c));
@@ -804,23 +804,23 @@ void FUN_000e0474(undefined1 param_1)
   }
   std__ostream__put((char)poVar1);
   std__ostream__flush();
-  ceres_24ff84((undefined4 *)(auStack_20));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_000e0520 @ 0xe0520 [anchor]
-void FUN_000e0520(byte param_1)
+// ---- comm_set_mu_off @ 0xe0520 [anchor]
+void comm_set_mu_off(byte param_1)
 
 {
   ostream *poVar1;
   int *piVar2;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
-  (*(byte *)&DAT_004a5794) = param_1;
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  (*(byte *)&g_comm_use_mu) = param_1;
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x2b3));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"mu:off ",7);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_bool(SUB41(poVar1,0)));
   piVar2 = (__typeof__(piVar2))(*(int **)(poVar1 + *(int *)(*(int *)poVar1 + -0xc) + 0x7c));
@@ -836,26 +836,26 @@ void FUN_000e0520(byte param_1)
   }
   std__ostream__put((char)poVar1);
   std__ostream__flush();
-  ceres_24ff84((undefined4 *)(auStack_20));
-  printf("mu:off %d\r\n",(uint)(*(byte *)&DAT_004a5794));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  printf("mu:off %d\r\n",(uint)(*(byte *)&g_comm_use_mu));
   return;
 }
 
-// ---- FUN_000e05e4 @ 0xe05e4 [between]
-undefined1 FUN_000e05e4(void)
+// ---- comm_use_mu @ 0xe05e4 [between]
+undefined1 comm_use_mu(void)
 
 {
-  return (*(undefined1 *)&DAT_004a5794);
+  return (*(undefined1 *)&g_comm_use_mu);
 }
 
-// ---- FUN_000e05f0 @ 0xe05f0 [anchor]
-void FUN_000e05f0(undefined4 param_1)
+// ---- comm_init @ 0xe05f0 [anchor]
+void comm_init(undefined4 param_1)
 
 {
   ostream *poVar1;
   int iVar2;
   int *piVar3;
-  size_t sVar4;
+  size_t len;
   char *pcVar5;
   uint uVar6;
   ushort uVar7;
@@ -866,8 +866,8 @@ void FUN_000e05f0(undefined4 param_1)
   undefined1 local_49;
   int local_48;
   char *local_44;
-  int local_40 [2];
-  int *local_38;
+  int log_msg_2 [2];
+  int *log_msg;
   char *local_34;
   int local_30;
   char acStack_2c [16];
@@ -938,32 +938,32 @@ void FUN_000e05f0(undefined4 param_1)
     }
     uVar9 = uVar9 + 0x100;
   }
-  uVar8 = FUN_0004badc((char *)("HOSLAM_RPC_USE_MU"),(uint)(0));
+  uVar8 = getenv_bool((char *)("HOSLAM_RPC_USE_MU"),(uint)(0));
   if (uVar8 != 0) {
-    DAT_00468ca0 = 3;
+    g_comm_sleep_state = 3;
   }
-  ceres_24f8a8((undefined4 *)(&local_38),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x344));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_38)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"HOSLAM_RPC_USE_MU=",0x12);
-  if (DAT_00468ca0 == 3) {
+  if (g_comm_sleep_state == 3) {
     pcVar5 = (__typeof__(pcVar5))("1");
   }
   else {
     pcVar5 = (__typeof__(pcVar5))("0");
   }
   std____ostream_insert_char_std__char_traits_char(poVar1,pcVar5,1);
-  ceres_24ff84((undefined4 *)(&local_38));
-  if (DAT_00468ca0 == 3) {
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  if (g_comm_sleep_state == 3) {
     DAT_00468ca4 = open("/dev/mem",2);
     iVar2 = open("/dev/arobot-mesgctl-rp",0x802);
     DAT_00468ca8 = iVar2;
     if (iVar2 < 0) {
-      ceres_24f8a8((undefined4 *)(&local_38),
+      glog_LogMessage_ctor((undefined4 *)(&log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                    ,(undefined4)(0x3ed));
-      poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_38)));
+      poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar1,"mu:can\'t open device=",0x15);
       poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,DAT_00468ca8));
       std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
@@ -974,10 +974,10 @@ void FUN_000e05f0(undefined4 param_1)
                         *(uint *)(poVar1 + *(int *)(*(int *)poVar1 + -0xc) + 0x14) | 1);
       }
       else {
-        sVar4 = strlen(pcVar5);
-        std____ostream_insert_char_std__char_traits_char(poVar1,pcVar5,sVar4);
+        len = strlen(pcVar5);
+        std____ostream_insert_char_std__char_traits_char(poVar1,pcVar5,len);
       }
-      ceres_24ff84((undefined4 *)(&local_38));
+      glog_LogMessage_dtor((undefined4 *)(&log_msg));
       iVar2 = DAT_00468ca8;
       pcVar5 = (__typeof__(pcVar5))(strerror(*piVar3));
       printf("mu:can\'t open device=%d,%s.\r\n",iVar2,pcVar5);
@@ -991,30 +991,30 @@ void FUN_000e05f0(undefined4 param_1)
       DAT_004a58e0 = 0x200;
       iVar2 = ioctl(iVar2,0x40286d08,0);
       if (iVar2 != 0) {
-        ceres_24f8a8((undefined4 *)(&local_38),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                      ,(undefined4)(0x3fb));
-        poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_38)));
+        poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar1,"MSGCTL_IOC_REQUEST_SHMEM FAILED ",0x20);
-        ceres_24ff84((undefined4 *)(&local_38));
+        glog_LogMessage_dtor((undefined4 *)(&log_msg));
       }
       iVar2 = ioctl(DAT_00468ca8,0x80286d09,&DAT_004a58c0);
       if (iVar2 != 0) {
-        ceres_24f8a8((undefined4 *)(&local_38),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                      ,(undefined4)(0x3ff));
-        poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_38)));
+        poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
         std____ostream_insert_char_std__char_traits_char(poVar1,"request shmem fail\n",0x13);
-        ceres_24ff84((undefined4 *)(&local_38));
+        glog_LogMessage_dtor((undefined4 *)(&log_msg));
       }
       if ((*(int *)&DAT_004a58dc) == 0) {
-        ceres_24f8a8((undefined4 *)(&local_38),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                      ,(undefined4)(0x408));
-        poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_38)));
+        poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
         std____ostream_insert_char_std__char_traits_char(poVar1,"didn\'t get bussaddr",0x13);
-        ceres_24ff84((undefined4 *)(&local_38));
+        glog_LogMessage_dtor((undefined4 *)(&log_msg));
       }
       else {
         (*(void **)&DAT_00468cac) = (void *)(mmap((void *)0x0,0x80000,1,1,DAT_00468ca4,(*(int *)&DAT_004a58dc)));
@@ -1031,22 +1031,22 @@ void FUN_000e05f0(undefined4 param_1)
     builtin_strncpy(acStack_2c,"/spidev0.1",0xb);
     local_48 = CONCAT31(PARTIAL3(local_48,1),8);
     local_34 = (__typeof__(local_34))((char *)0xe);
-    local_38 = (__typeof__(local_38))(&local_30);
+    log_msg = (__typeof__(log_msg))(&local_30);
     pcVar5 = (__typeof__(pcVar5))(getenv("DEV_HOSLAM_SPI"));
     if (pcVar5 != (char *)0x0) {
       strlen(pcVar5);
-      std____cxx11__string___M_replace((uint)&local_38,0,local_34,(uint)pcVar5);
+      std____cxx11__string___M_replace((uint)&log_msg,0,local_34,(uint)pcVar5);
     }
-    ceres_24f8a8((undefined4 *)(local_40),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                  ,(undefined4)(0x421));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_40)));
+    poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
     std____ostream_insert_char_std__char_traits_char(poVar1,"DEV_HOSLAM_SPI=",0xf);
-    std____ostream_insert_char_std__char_traits_char(poVar1,(char *)local_38,(int)local_34);
-    ceres_24ff84((undefined4 *)(local_40));
-    DAT_00468c9c = open((char *)local_38,2);
+    std____ostream_insert_char_std__char_traits_char(poVar1,(char *)log_msg,(int)local_34);
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
+    DAT_00468c9c = open((char *)log_msg,2);
     if (DAT_00468c9c < 1) {
-      printf("open fail!%s\n",local_38);
+      printf("open fail!%s\n",log_msg);
     }
     else {
       iVar2 = ioctl(DAT_00468c9c,0x40016b01,&local_49);
@@ -1061,47 +1061,47 @@ void FUN_000e05f0(undefined4 param_1)
       if (iVar2 == -1) {
         puts("can\'t set max speed hz");
       }
-      FUN_0019d10c();
+      pthread_mutex_init_thunk_19d10c();
     }
-    if (local_38 != &local_30) {
-      operator_delete(local_38);
+    if (log_msg != &local_30) {
+      operator_delete(log_msg);
     }
     local_48 = 0;
-    local_38 = (__typeof__(local_38))(operator_new(8));
-    local_38[1] = 0xdfcc1;
-    *local_38 = (int)&DAT_00463cd0;
-    std__thread___M_start_thread(&local_48,&local_38,pthread_create);
-    if (local_38 != (int *)0x0) {
-      (**(code **)(*local_38 + 4))();
+    log_msg = (__typeof__(log_msg))(operator_new(8));
+    log_msg[1] = 0xdfcc1;
+    *log_msg = (int)&DAT_00463cd0;
+    std__thread___M_start_thread(&local_48,&log_msg,pthread_create);
+    if (log_msg != (int *)0x0) {
+      (**(code **)(*log_msg + 4))();
     }
     std__thread__detach();
     if (local_48 != 0) goto LAB_000e0b0e;
   }
-  uVar8 = FUN_0004badc((char *)("HOSLAM_SAVE_ESLAM_LOG"),(uint)(0));
+  uVar8 = getenv_bool((char *)("HOSLAM_SAVE_ESLAM_LOG"),(uint)(0));
   if (uVar8 != 0) {
-    FUN_000dffa8();
+    comm_open_console_serial();
   }
   local_44 = (__typeof__(local_44))((char *)0x0);
-  local_38 = (__typeof__(local_38))(operator_new(8));
-  *local_38 = (int)&DAT_00463cd0;
-  local_38[1] = 0xdf351;
-  std__thread___M_start_thread(&local_44,&local_38,pthread_create);
-  if (local_38 != (int *)0x0) {
-    (**(code **)(*local_38 + 4))();
+  log_msg = (__typeof__(log_msg))(operator_new(8));
+  *log_msg = (int)&DAT_00463cd0;
+  log_msg[1] = 0xdf351;
+  std__thread___M_start_thread(&local_44,&log_msg,pthread_create);
+  if (log_msg != (int *)0x0) {
+    (**(code **)(*log_msg + 4))();
   }
   std__thread__detach();
-  local_40[0] = 0;
-  local_38 = (__typeof__(local_38))(operator_new(8));
-  *local_38 = (int)&DAT_00463cd0;
-  local_38[1] = 0xdf699;
-  std__thread___M_start_thread(local_40,&local_38,pthread_create);
-  if (local_38 != (int *)0x0) {
-    (**(code **)(*local_38 + 4))();
+  log_msg_2[0] = 0;
+  log_msg = (__typeof__(log_msg))(operator_new(8));
+  *log_msg = (int)&DAT_00463cd0;
+  log_msg[1] = 0xdf699;
+  std__thread___M_start_thread(log_msg_2,&log_msg,pthread_create);
+  if (log_msg != (int *)0x0) {
+    (**(code **)(*log_msg + 4))();
   }
   std__thread__detach();
   (*(undefined4 *)&DAT_004a57bc) = param_1;
-  DAT_004a57b8 = 1;
-  if ((local_40[0] == 0) && (local_44 == (char *)0x0)) {
+  g_comm_ready = 1;
+  if ((log_msg_2[0] == 0) && (local_44 == (char *)0x0)) {
     return;
   }
 LAB_000e0b0e:
@@ -1109,58 +1109,58 @@ LAB_000e0b0e:
   std__terminate();
 }
 
-// ---- FUN_000e0c18 @ 0xe0c18 [anchor]
+// ---- comm_set_console @ 0xe0c18 [anchor]
 /* WARNING: Removing unreachable block (ram,0x000e0d18) */
 
-undefined4 FUN_000e0c18(int param_1)
+undefined4 comm_set_console(int param_1)
 
 {
   ostream *poVar1;
-  int iVar2;
+  int lock_ret;
   undefined4 uVar3;
-  undefined4 auStack_28 [2];
-  undefined4 auStack_20 [3];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg [3];
   
   printf("comm: set_console(%d), s_serial=0x%x\n",param_1,(int)(*(int **)&DAT_004a58e8));
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                ,(undefined4)(0x4e0));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"comm: set_console(",0x12);
   poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,param_1));
   std____ostream_insert_char_std__char_traits_char(poVar1,"), s_serial=",0xc);
   std__ostream___M_insert_void_const(poVar1);
-  ceres_24ff84((undefined4 *)(auStack_20));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   if (param_1 != 0) {
-    uVar3 = FUN_000dffa8();
+    uVar3 = comm_open_console_serial();
     return uVar3;
   }
-  iVar2 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a5798);
-  if (iVar2 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a5798);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar2);
+    std____throw_system_error(lock_ret);
   }
   if ((*(int **)&DAT_004a58e8) == (int *)0x0) {
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                  ,(undefined4)(0x4c5));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+    poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
               (poVar1,"comm serial: error already close",0x20);
-    ceres_24ff84((undefined4 *)(auStack_20));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     printf("comm serial: error already close");
     uVar3 = 0xffffffff;
   }
   else {
     (**(code **)(*(*(int **)&DAT_004a58e8) + 4))();
     (*(int **)&DAT_004a58e8) = (int *)((int *)0x0);
-    ceres_24f8a8((undefined4 *)(auStack_28),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/protobufc-rpc/comm_interface.cpp")
                  ,(undefined4)(0x4cb));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+    poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
     std____ostream_insert_char_std__char_traits_char(poVar1,"comm serial close success",0x19);
     uVar3 = 0;
-    ceres_24ff84((undefined4 *)(auStack_28));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
   }
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a5798);
   return uVar3;

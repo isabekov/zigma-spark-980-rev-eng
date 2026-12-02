@@ -3,8 +3,8 @@
 // Address range 0x1b886-0xde0e0, 20 functions; attribution evidence: anchor 7, between 6, boundary 4, callgraph 3
 #include "decomp.hpp"
 
-// ---- FUN_0001b886 @ 0x1b886 [callgraph]
-undefined4 FUN_0001b886(undefined4 *param_1,int param_2)
+// ---- RegionGraph_edge_contains @ 0x1b886 [callgraph]
+undefined4 RegionGraph_edge_contains(undefined4 *self,int param_2)
 
 {
   int iVar1;
@@ -13,10 +13,10 @@ undefined4 FUN_0001b886(undefined4 *param_1,int param_2)
   int iVar3;
   
   iVar1 = *(int *)(param_2 + 0x18);
-  iVar3 = *(int *)*param_1;
+  iVar3 = *(int *)*self;
   if ((((iVar1 == iVar3) || ((iVar1 == 0 && (iVar3 == 2)))) || ((iVar1 == 1 && (iVar3 == 3)))) ||
      (((iVar1 == 2 && (iVar3 == 0)) || (iVar1 == 3 && iVar3 == 1)))) {
-    FUN_000db894(*(float *)param_1[4],(int)(param_1[1]),(int)(param_2),(float *)((float *)param_1[2]),(float *)((float *)param_1[3]),
+    RegionGraph_edge_distance(*(float *)self[4],(int)(self[1]),(int)(param_2),(float *)((float *)self[2]),(float *)((float *)self[3]),
                  (undefined4)(iVar3));
     uVar2 = extraout_r0;
   }
@@ -26,67 +26,67 @@ undefined4 FUN_0001b886(undefined4 *param_1,int param_2)
   return uVar2;
 }
 
-// ---- FUN_0001b8d0 @ 0x1b8d0 [callgraph]
-void FUN_0001b8d0(undefined4 *param_1,int *param_2,undefined4 param_3,undefined4 param_4)
+// ---- RegionGraph_is_same_candidate @ 0x1b8d0 [callgraph]
+void RegionGraph_is_same_candidate(undefined4 *self,int *param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
   undefined4 *extraout_r3 = 0; /* register value undefined in the original */
   
-  if (((*param_2 == *(int *)*param_1) || (param_2[6] != *(int *)param_1[1])) &&
-     (iVar1 = FUN_000dbc80((undefined4)(param_1[2]),(int)(param_2[6]),(int)(*(int *)param_1[1])), param_1 = (undefined4 *)(extraout_r3),
+  if (((*param_2 == *(int *)*self) || (param_2[6] != *(int *)self[1])) &&
+     (iVar1 = RegionGraph_edge_dir_matches((undefined4)(self[2]),(int)(param_2[6]),(int)(*(int *)self[1])), self = (undefined4 *)(extraout_r3),
      iVar1 == 0)) {
     return;
   }
-  FUN_000dbe5c(*(float *)param_1[4],(int *)((int *)param_1[2]),(int *)(param_2),(int *)((int *)param_1[3]));
+  RegionGraph_edges_overlap(*(float *)self[4],(int *)((int *)self[2]),(int *)(param_2),(int *)((int *)self[3]));
   return;
 }
 
-// ---- FUN_0001b90c @ 0x1b90c [callgraph]
-void FUN_0001b90c(undefined4 *param_1,int *param_2,undefined4 param_3,undefined4 param_4)
+// ---- RegionGraph_is_same_tried @ 0x1b90c [callgraph]
+void RegionGraph_is_same_tried(undefined4 *self,int *param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
   undefined4 *extraout_r3 = 0; /* register value undefined in the original */
   
-  if (((*param_2 == *(int *)*param_1) || (param_2[6] != *(int *)param_1[1])) &&
-     (iVar1 = FUN_000dbc80((undefined4)(param_1[2]),(int)(param_2[6]),(int)(*(int *)param_1[1])), param_1 = (undefined4 *)(extraout_r3),
+  if (((*param_2 == *(int *)*self) || (param_2[6] != *(int *)self[1])) &&
+     (iVar1 = RegionGraph_edge_dir_matches((undefined4)(self[2]),(int)(param_2[6]),(int)(*(int *)self[1])), self = (undefined4 *)(extraout_r3),
      iVar1 == 0)) {
     return;
   }
-  FUN_000dbe5c(*(float *)param_1[4],(int *)((int *)param_1[2]),(int *)(param_2),(int *)((int *)param_1[3]));
+  RegionGraph_edges_overlap(*(float *)self[4],(int *)((int *)self[2]),(int *)(param_2),(int *)((int *)self[3]));
   return;
 }
 
-// ---- FUN_0001b948 @ 0x1b948 [anchor]
-int FUN_0001b948(undefined4 *param_1,int *param_2)
+// ---- RegionGraph_remove_same_candidate_edge @ 0x1b948 [anchor]
+int RegionGraph_remove_same_candidate_edge(undefined4 *self,int *param_2)
 
 {
   float fVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   float *pfVar3;
   float *pfVar4;
   float *pfVar5;
   int iVar6;
   float fVar7;
-  undefined4 auStack_120 [2];
+  undefined4 log_msg [2];
   char acStack_118 [256];
   
-  if (((*param_2 == *(int *)*param_1) && (param_2[6] == *(int *)param_1[1])) &&
-     (iVar6 = FUN_000dbe5c(*(float *)param_1[3],(int *)((int *)param_1[4]),(int *)(param_2),(int *)((int *)param_1[2])),
+  if (((*param_2 == *(int *)*self) && (param_2[6] == *(int *)self[1])) &&
+     (iVar6 = RegionGraph_edges_overlap(*(float *)self[3],(int *)((int *)self[4]),(int *)(param_2),(int *)((int *)self[2])),
      iVar6 != 0)) {
     sprintf(acStack_118,"  find same candidate edge, src=%d, ep=(%f,%f)(%f,%f) dir=%d, removing...",
             *param_2,(double)BITCAST(float, param_2[2]),(double)BITCAST(float, param_2[3]),(double)BITCAST(float, param_2[4]),
             (double)BITCAST(float, param_2[5]),param_2[6]);
-    ceres_24f8a8((undefined4 *)(auStack_120),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                  ,(undefined4)(0x82));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_120)));
-    std__operator(poVar2,acStack_118);
-    ceres_24ff84((undefined4 *)(auStack_120));
-    pfVar3 = (__typeof__(pfVar3))((float *)param_1[6]);
-    pfVar4 = (__typeof__(pfVar4))((float *)param_1[7]);
-    pfVar5 = (__typeof__(pfVar5))((float *)param_1[5]);
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,acStack_118);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    pfVar3 = (__typeof__(pfVar3))((float *)self[6]);
+    pfVar4 = (__typeof__(pfVar4))((float *)self[7]);
+    pfVar5 = (__typeof__(pfVar5))((float *)self[5]);
     fVar1 = *pfVar3;
     if (*pfVar4 < *pfVar3) {
       fVar1 = *pfVar4;
@@ -142,35 +142,35 @@ int FUN_0001b948(undefined4 *param_1,int *param_2)
   return iVar6;
 }
 
-// ---- FUN_0001bafc @ 0x1bafc [anchor]
-int FUN_0001bafc(undefined4 *param_1,int *param_2)
+// ---- RegionGraph_remove_same_tried_edge @ 0x1bafc [anchor]
+int RegionGraph_remove_same_tried_edge(undefined4 *self,int *param_2)
 
 {
   float fVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   float *pfVar3;
   float *pfVar4;
   float *pfVar5;
   int iVar6;
   float fVar7;
-  undefined4 auStack_120 [2];
+  undefined4 log_msg [2];
   char acStack_118 [256];
   
-  if (((*param_2 == *(int *)*param_1) && (param_2[6] == *(int *)param_1[1])) &&
-     (iVar6 = FUN_000dbe5c(*(float *)param_1[3],(int *)((int *)param_1[4]),(int *)(param_2),(int *)((int *)param_1[2])),
+  if (((*param_2 == *(int *)*self) && (param_2[6] == *(int *)self[1])) &&
+     (iVar6 = RegionGraph_edges_overlap(*(float *)self[3],(int *)((int *)self[4]),(int *)(param_2),(int *)((int *)self[2])),
      iVar6 != 0)) {
     sprintf(acStack_118,"  find same tried edge, src=%d, ep=(%f,%f)(%f,%f) dir=%d, removing...",
             *param_2,(double)BITCAST(float, param_2[2]),(double)BITCAST(float, param_2[3]),(double)BITCAST(float, param_2[4]),
             (double)BITCAST(float, param_2[5]),param_2[6]);
-    ceres_24f8a8((undefined4 *)(auStack_120),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                  ,(undefined4)(0x8d));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_120)));
-    std__operator(poVar2,acStack_118);
-    ceres_24ff84((undefined4 *)(auStack_120));
-    pfVar3 = (__typeof__(pfVar3))((float *)param_1[6]);
-    pfVar4 = (__typeof__(pfVar4))((float *)param_1[7]);
-    pfVar5 = (__typeof__(pfVar5))((float *)param_1[5]);
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,acStack_118);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    pfVar3 = (__typeof__(pfVar3))((float *)self[6]);
+    pfVar4 = (__typeof__(pfVar4))((float *)self[7]);
+    pfVar5 = (__typeof__(pfVar5))((float *)self[5]);
     fVar1 = *pfVar3;
     if (*pfVar4 < *pfVar3) {
       fVar1 = *pfVar4;
@@ -226,8 +226,8 @@ int FUN_0001bafc(undefined4 *param_1,int *param_2)
   return iVar6;
 }
 
-// ---- FUN_000db740 @ 0xdb740 [boundary]
-void FUN_000db740(float param_1,int param_2,float *param_3,float *param_4,undefined4 param_5)
+// ---- RegionGraph_project_point_on_edge @ 0xdb740 [boundary]
+void RegionGraph_project_point_on_edge(float param_1,int param_2,float *param_3,float *param_4,undefined4 param_5)
 
 {
   int iVar1;
@@ -311,8 +311,8 @@ void FUN_000db740(float param_1,int param_2,float *param_3,float *param_4,undefi
   return;
 }
 
-// ---- FUN_000db894 @ 0xdb894 [boundary]
-void FUN_000db894(float param_1,int param_2,int param_3,float *param_4,float *param_5,
+// ---- RegionGraph_edge_distance @ 0xdb894 [boundary]
+void RegionGraph_edge_distance(float param_1,int param_2,int param_3,float *param_4,float *param_5,
                  undefined4 param_6)
 
 {
@@ -480,31 +480,31 @@ void FUN_000db894(float param_1,int param_2,int param_3,float *param_4,float *pa
     local_2c = *(undefined4 *)(param_3 + 0xc);
     local_28 = *(float *)(param_3 + 0x10);
     local_24 = *(undefined4 *)(param_3 + 0x14);
-    FUN_000db740(param_1,(int)(param_2),(float *)(&local_40),(float *)(&local_38),(undefined4)(param_6));
-    FUN_000db740(0.0,(int)(param_2),(float *)(&local_30),(float *)(&local_28),(undefined4)(param_6));
+    RegionGraph_project_point_on_edge(param_1,(int)(param_2),(float *)(&local_40),(float *)(&local_38),(undefined4)(param_6));
+    RegionGraph_project_point_on_edge(0.0,(int)(param_2),(float *)(&local_30),(float *)(&local_28),(undefined4)(param_6));
   }
   return;
 }
 
-// ---- FUN_000dbc30 @ 0xdbc30 [boundary]
-void FUN_000dbc30(undefined4 *param_1,int param_2)
+// ---- RegionGraph_edge_midpoint @ 0xdbc30 [boundary]
+void RegionGraph_edge_midpoint(undefined4 *self,int param_2)
 
 {
   int iVar1;
   int iVar2;
   
   iVar1 = *(int *)(param_2 + 0x18);
-  iVar2 = *(int *)*param_1;
+  iVar2 = *(int *)*self;
   if ((((iVar1 == iVar2) || (iVar1 == 0 && iVar2 == 2)) || (iVar1 == 1 && iVar2 == 3)) ||
      ((iVar1 == 2 && iVar2 == 0 || (iVar1 == 3 && iVar2 == 1)))) {
-    FUN_000db894(*(float *)param_1[4],(int)(param_1[1]),(int)(param_2),(float *)((float *)param_1[2]),(float *)((float *)param_1[3]),
+    RegionGraph_edge_distance(*(float *)self[4],(int)(self[1]),(int)(param_2),(float *)((float *)self[2]),(float *)((float *)self[3]),
                  (undefined4)(iVar2));
   }
   return;
 }
 
-// ---- FUN_000dbc80 @ 0xdbc80 [boundary]
-undefined4 FUN_000dbc80(undefined4 param_1,int param_2,int param_3)
+// ---- RegionGraph_edge_dir_matches @ 0xdbc80 [boundary]
+undefined4 RegionGraph_edge_dir_matches(undefined4 param_1,int param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -527,8 +527,8 @@ undefined4 FUN_000dbc80(undefined4 param_1,int param_2,int param_3)
   return uVar1;
 }
 
-// ---- FUN_000dbcb8 @ 0xdbcb8 [anchor]
-int * FUN_000dbcb8(int *param_1,undefined4 *param_2,int param_3)
+// ---- RegionGraph_get_node @ 0xdbcb8 [anchor]
+int * RegionGraph_get_node(int *self,undefined4 *param_2,int param_3)
 
 {
   int *piVar1;
@@ -541,7 +541,7 @@ int * FUN_000dbcb8(int *param_1,undefined4 *param_2,int param_3)
   int iVar7;
   uint uVar8;
   int iVar9;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
   piVar5 = (__typeof__(piVar5))((int *)*param_2);
   piVar1 = (__typeof__(piVar1))((int *)param_2[1]);
@@ -602,17 +602,17 @@ LAB_000dbd8e:
   if (piVar1 != piVar5) {
     iVar9 = piVar5[6];
     iVar7 = piVar5[5];
-    *param_1 = *piVar5;
+    *self = *piVar5;
     iVar4 = piVar5[2];
     uVar8 = iVar9 - iVar7;
-    param_1[1] = piVar5[1];
-    param_1[2] = iVar4;
+    self[1] = piVar5[1];
+    self[2] = iVar4;
     iVar4 = piVar5[4];
-    param_1[3] = piVar5[3];
-    param_1[4] = iVar4;
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
+    self[3] = piVar5[3];
+    self[4] = iVar4;
+    self[5] = 0;
+    self[6] = 0;
+    self[7] = 0;
     __dest = (__typeof__(__dest))((void *)0x0);
     if ((int)uVar8 >> 2 != 0) {
       if (0x3fffffff < (uint)((int)uVar8 >> 2)) {
@@ -621,38 +621,38 @@ LAB_000dbd8e:
       }
       __dest = (__typeof__(__dest))(operator_new(uVar8));
     }
-    param_1[5] = (int)__dest;
-    param_1[7] = uVar8 + (int)__dest;
-    param_1[6] = (int)__dest;
+    self[5] = (int)__dest;
+    self[7] = uVar8 + (int)__dest;
+    self[6] = (int)__dest;
     uVar8 = piVar5[6] - piVar5[5];
     if (uVar8 >> 2 != 0) {
       __dest = (__typeof__(__dest))(memmove(__dest,(void *)piVar5[5],uVar8));
     }
-    param_1[6] = (int)__dest + uVar8;
-    return (int *)(param_1);
+    self[6] = (int)__dest + uVar8;
+    return (int *)(self);
   }
 LAB_000dbd34:
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                ,(undefined4)(0x226));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"Error get_node(id=",0x12);
   poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,param_3));
   std____ostream_insert_char_std__char_traits_char(poVar2,")",1);
-  ceres_24ff84((undefined4 *)(auStack_20));
-  *param_1 = -1;
-  param_1[5] = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  return (int *)(param_1);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *self = -1;
+  self[5] = 0;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  self[4] = 0;
+  self[6] = 0;
+  self[7] = 0;
+  return (int *)(self);
 }
 
-// ---- FUN_000dbe5c @ 0xdbe5c [between]
-undefined4 FUN_000dbe5c(float param_1,int *param_2,int *param_3,int *param_4)
+// ---- RegionGraph_edges_overlap @ 0xdbe5c [between]
+undefined4 RegionGraph_edges_overlap(float param_1,int *param_2,int *param_3,int *param_4)
 
 {
   undefined4 extraout_r0 = 0; /* register value undefined in the original */
@@ -674,8 +674,8 @@ undefined4 FUN_000dbe5c(float param_1,int *param_2,int *param_3,int *param_4)
     if (((iVar1 != iVar2) &&
         (((iVar1 != 0 || iVar2 != 2 && (iVar1 != 1 || iVar2 != 3)) && (iVar1 != 2 || iVar2 != 0))))
        && (iVar1 != 3 || iVar2 != 1)) goto LAB_000dbe84;
-    FUN_000dbcb8((int *)(&iStack_58),(undefined4 *)(param_2),(int)(*param_3));
-    FUN_000dbcb8((int *)(&iStack_38),(undefined4 *)(param_2),(int)(*param_4));
+    RegionGraph_get_node((int *)(&iStack_58),(undefined4 *)(param_2),(int)(*param_3));
+    RegionGraph_get_node((int *)(&iStack_38),(undefined4 *)(param_2),(int)(*param_4));
     if ((param_3[6] & 0xfffffffdU) == 0) {
       local_34 = local_30;
       local_54 = local_50;
@@ -700,17 +700,17 @@ LAB_000dbef0:
   }
   iVar2 = param_4[6];
 LAB_000dbe84:
-  FUN_000db894(param_1,(int)((int)param_2),(int)((int)param_3),(float *)((float *)(param_4 + 2)),(float *)((float *)(param_4 + 4)),(undefined4)(iVar2)
+  RegionGraph_edge_distance(param_1,(int)((int)param_2),(int)((int)param_3),(float *)((float *)(param_4 + 2)),(float *)((float *)(param_4 + 4)),(undefined4)(iVar2)
               );
   return extraout_r0 = 0; /* register value undefined in the original */
 }
 
-// ---- FUN_000dbf4c @ 0xdbf4c [anchor]
-int FUN_000dbf4c(undefined4 *param_1,int *param_2)
+// ---- RegionGraph_remove_adjacent_edge @ 0xdbf4c [anchor]
+int RegionGraph_remove_adjacent_edge(undefined4 *self,int *param_2)
 
 {
-  ostream *poVar1;
-  size_t sVar2;
+  ostream *log_stream;
+  size_t len;
   int iVar3;
   int iVar4;
   float *pfVar5;
@@ -719,28 +719,28 @@ int FUN_000dbf4c(undefined4 *param_1,int *param_2)
   float fVar8;
   float fVar9;
   float fVar10;
-  undefined4 auStack_128 [2];
+  undefined4 log_msg [2];
   char acStack_120 [260];
   
   iVar3 = param_2[6];
-  iVar4 = *(int *)*param_1;
+  iVar4 = *(int *)*self;
   if (((((iVar3 != 0 || iVar4 != 2) && (iVar3 != 1 || iVar4 != 3)) && (iVar3 != 2 || iVar4 != 0)) &&
       (iVar3 != 3 || iVar4 != 1)) ||
-     (iVar3 = FUN_000dbe5c(*(float *)param_1[3],(int *)((int *)param_1[1]),(int *)(param_2),(int *)((int *)param_1[2])),
+     (iVar3 = RegionGraph_edges_overlap(*(float *)self[3],(int *)((int *)self[1]),(int *)(param_2),(int *)((int *)self[2])),
      iVar3 == 0)) {
     return 0;
   }
   sprintf(acStack_120,"  find adjacent edge, src=%d, ep=(%f,%f)(%f,%f) dir=%d, removing...",*param_2
           ,(double)BITCAST(float, param_2[2]),(double)BITCAST(float, param_2[3]),(double)BITCAST(float, param_2[4]),
           (double)BITCAST(float, param_2[5]),param_2[6]);
-  ceres_24f8a8((undefined4 *)(auStack_128),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                ,(undefined4)(0x41));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_128)));
-  sVar2 = strlen(acStack_120);
-  std____ostream_insert_char_std__char_traits_char(poVar1,acStack_120,sVar2);
-  ceres_24ff84((undefined4 *)(auStack_128));
-  pfVar5 = (__typeof__(pfVar5))((float *)param_1[4]);
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  len = strlen(acStack_120);
+  std____ostream_insert_char_std__char_traits_char(log_stream,acStack_120,len);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  pfVar5 = (__typeof__(pfVar5))((float *)self[4]);
   fVar6 = pfVar5[2];
   fVar7 = pfVar5[3];
   fVar8 = *pfVar5;
@@ -792,8 +792,8 @@ int FUN_000dbf4c(undefined4 *param_1,int *param_2)
   return iVar3;
 }
 
-// ---- FUN_000dc110 @ 0xdc110 [between]
-void FUN_000dc110(int *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
+// ---- vector_region_edge_realloc_insert @ 0xdc110 [between]
+void vector_region_edge_realloc_insert(int *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
                  undefined4 *param_5,undefined4 *param_6)
 
 {
@@ -902,8 +902,8 @@ LAB_000dc190:
   return;
 }
 
-// ---- FUN_000dc240 @ 0xdc240 [between]
-void FUN_000dc240(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
+// ---- vector_region_node_realloc_insert @ 0xdc240 [between]
+void vector_region_node_realloc_insert(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
                  int *param_5)
 
 {
@@ -1042,8 +1042,8 @@ LAB_000dc290:
   return;
 }
 
-// ---- FUN_000dc3f0 @ 0xdc3f0 [between]
-int FUN_000dc3f0(undefined4 *param_1,int *param_2,int *param_3)
+// ---- RegionGraph_add_node @ 0xdc3f0 [between]
+int RegionGraph_add_node(undefined4 *self,int *param_2,int *param_3)
 
 {
   int iVar1;
@@ -1054,23 +1054,23 @@ int FUN_000dc3f0(undefined4 *param_1,int *param_2,int *param_3)
   undefined4 local_30;
   undefined4 local_2c;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x18));
+  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x18));
   if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar1);
   }
-  piVar4 = (__typeof__(piVar4))((int *)param_1[1]);
+  piVar4 = (__typeof__(piVar4))((int *)self[1]);
   local_34 = (__typeof__(local_34))((void *)0x0);
   local_30 = 0;
-  iVar1 = param_1[0x16] + 1;
+  iVar1 = self[0x16] + 1;
   local_2c = 0;
-  param_1[0x16] = iVar1;
-  if (piVar4 == (int *)param_1[2]) {
-    FUN_000dc240((undefined4 *)(param_1),(undefined4 *)(param_1 + 0x16),(undefined4 *)(param_2),(undefined4 *)(param_3),(int *)((int *)&local_34));
+  self[0x16] = iVar1;
+  if (piVar4 == (int *)self[2]) {
+    vector_region_node_realloc_insert((undefined4 *)(self),(undefined4 *)(self + 0x16),(undefined4 *)(param_2),(undefined4 *)(param_3),(int *)((int *)&local_34));
     if (local_34 != (void *)0x0) {
       operator_delete(local_34);
     }
-    iVar1 = param_1[0x16];
+    iVar1 = self[0x16];
   }
   else {
     if (piVar4 != (int *)0x0) {
@@ -1086,17 +1086,17 @@ int FUN_000dc3f0(undefined4 *param_1,int *param_2,int *param_3)
       piVar4[6] = 0;
       piVar4[7] = 0;
     }
-    param_1[1] = piVar4 + 8;
+    self[1] = piVar4 + 8;
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x18));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x18));
   return iVar1;
 }
 
-// ---- FUN_000dc4a8 @ 0xdc4a8 [anchor]
+// ---- RegionGraph_get_next_region @ 0xdc4a8 [anchor]
 /* WARNING: Removing unreachable block (ram,0x000dc70a) */
 /* WARNING: Removing unreachable block (ram,0x000dc712) */
 
-int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,float *param_5,
+int RegionGraph_get_next_region(undefined4 *self,int param_2,float *param_3,float *param_4,float *param_5,
                 undefined4 *param_6)
 
 {
@@ -1110,7 +1110,7 @@ int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,f
   float fVar8;
   float fVar9;
   float fVar10;
-  undefined4 auStack_58 [2];
+  undefined4 log_msg [2];
   int iStack_50;
   float local_4c;
   float local_48;
@@ -1118,7 +1118,7 @@ int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,f
   float local_40;
   void *local_3c;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x18));
+  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x18));
   if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar1);
@@ -1127,10 +1127,10 @@ int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,f
     iVar5 = -1;
   }
   else {
-    iVar6 = param_1[6];
+    iVar6 = self[6];
     iVar5 = param_2 * 0x20;
     iVar1 = iVar6 + iVar5;
-    FUN_000dbcb8((int *)(&iStack_50),(undefined4 *)(param_1),(int)(*(int *)(iVar6 + iVar5)));
+    RegionGraph_get_node((int *)(&iStack_50),(undefined4 *)(self),(int)(*(int *)(iVar6 + iVar5)));
     uVar3 = *(undefined4 *)(iVar6 + iVar5);
     *param_3 = local_4c;
     param_3[1] = local_48;
@@ -1164,7 +1164,7 @@ int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,f
     fVar9 = *(float *)(iVar1 + 0x10);
     param_5[1] = (fVar10 + fVar8) * 0.5;
     fVar7 = hypotf(fVar7 - fVar9,*(float *)(iVar1 + 0xc) - *(float *)(iVar1 + 0x14));
-    fVar8 = FUN_000a2ae0();
+    fVar8 = robot_cfg_width_mm();
     if (fVar8 / 1000.0 + fVar8 / 1000.0 < fVar7) {
       switch(*(undefined4 *)(iVar1 + 0x18)) {
       case 0:
@@ -1172,7 +1172,7 @@ int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,f
         if (*(float *)(iVar1 + 0xc) < *(float *)(iVar1 + 0x14)) {
           fVar7 = *(float *)(iVar1 + 0x14);
         }
-        fVar8 = FUN_000a2ae0();
+        fVar8 = robot_cfg_width_mm();
         param_5[1] = fVar7 - fVar8 / 1000.0;
         break;
       case 1:
@@ -1180,7 +1180,7 @@ int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,f
         if (*(float *)(iVar1 + 8) < *(float *)(iVar1 + 0x10)) {
           fVar7 = *(float *)(iVar1 + 0x10);
         }
-        fVar8 = FUN_000a2ae0();
+        fVar8 = robot_cfg_width_mm();
         *param_5 = fVar7 - fVar8 / 1000.0;
         break;
       case 2:
@@ -1188,7 +1188,7 @@ int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,f
         if (*(float *)(iVar1 + 0x14) < *(float *)(iVar1 + 0xc)) {
           fVar7 = *(float *)(iVar1 + 0x14);
         }
-        fVar8 = FUN_000a2ae0();
+        fVar8 = robot_cfg_width_mm();
         param_5[1] = fVar8 / 1000.0 + fVar7;
         break;
       case 3:
@@ -1196,15 +1196,15 @@ int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,f
         if (*(float *)(iVar1 + 0x10) < *(float *)(iVar1 + 8)) {
           fVar7 = *(float *)(iVar1 + 0x10);
         }
-        fVar8 = FUN_000a2ae0();
+        fVar8 = robot_cfg_width_mm();
         *param_5 = fVar8 / 1000.0 + fVar7;
       }
     }
-    FUN_0007d19c((float *)(param_3),(float *)(param_4),(int)(iVar1),(float *)(param_5));
-    ceres_24f8a8((undefined4 *)(auStack_58),
+    get_open_enter_point_on_instance((float *)(param_3),(float *)(param_4),(int)(iVar1),(float *)(param_5));
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                  ,(undefined4)(0xd3));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_58)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar2,"get_next_region, (",0x12);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)*param_3));
     std____ostream_insert_char_std__char_traits_char(poVar2,",",1);
@@ -1218,20 +1218,20 @@ int FUN_000dc4a8(undefined4 *param_1,int param_2,float *param_3,float *param_4,f
     std____ostream_insert_char_std__char_traits_char(poVar2,",",1);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)param_5[1]));
     std____ostream_insert_char_std__char_traits_char(poVar2,")",1);
-    ceres_24ff84((undefined4 *)(auStack_58));
-    iVar5 = FUN_000dc3f0((undefined4 *)(param_1),(int *)((int *)param_3),(int *)((int *)param_4));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    iVar5 = RegionGraph_add_node((undefined4 *)(self),(int *)((int *)param_3),(int *)((int *)param_4));
     *(int *)(iVar1 + 0x1c) = *(int *)(iVar1 + 0x1c) + 1;
-    param_1[0x15] = param_2;
+    self[0x15] = param_2;
     if (local_3c != (void *)0x0) {
       operator_delete(local_3c);
     }
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x18));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x18));
   return iVar5;
 }
 
-// ---- FUN_000dc83c @ 0xdc83c [between]
-int FUN_000dc83c(int param_1,int param_2,int param_3)
+// ---- RegionGraph_find_edge @ 0xdc83c [between]
+int RegionGraph_find_edge(int self,int param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -1243,11 +1243,11 @@ int FUN_000dc83c(int param_1,int param_2,int param_3)
   int iVar7;
   
   if (param_2 != param_3) {
-    if (param_3 == *(int *)(param_1 + 4)) {
+    if (param_3 == *(int *)(self + 4)) {
       iVar7 = 0;
     }
     else {
-      iVar7 = *(int *)(param_1 + 4) - param_3;
+      iVar7 = *(int *)(self + 4) - param_3;
       if (0x1f < iVar7) {
         iVar6 = 0;
         do {
@@ -1271,23 +1271,23 @@ int FUN_000dc83c(int param_1,int param_2,int param_3)
         } while (iVar7 != iVar6);
       }
     }
-    *(int *)(param_1 + 4) = iVar7 + param_2;
+    *(int *)(self + 4) = iVar7 + param_2;
   }
   return param_2;
 }
 
-// ---- FUN_000dc884 @ 0xdc884 [anchor]
+// ---- RegionGraph_add_edge @ 0xdc884 [anchor]
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined4 FUN_000dc884(int *param_1,int param_2,float *param_3,float *param_4,int param_5)
+undefined4 RegionGraph_add_edge(int *self,int param_2,float *param_3,float *param_4,int param_5)
 
 {
   bool bVar1;
   bool bVar2;
   int iVar3;
-  ostream *poVar4;
-  size_t sVar5;
+  ostream *log_stream;
+  size_t len;
   int extraout_r0 = 0; /* register value undefined in the original */
   int extraout_r0_00 = 0; /* register value undefined in the original */
   int extraout_r0_01 = 0; /* register value undefined in the original */
@@ -1363,21 +1363,21 @@ undefined4 FUN_000dc884(int *param_1,int param_2,float *param_3,float *param_4,i
   float fVar22;
   int local_6fc;
   float local_6f8;
-  undefined4 auStack_6f4 [2];
+  undefined4 log_msg [2];
   undefined4 auStack_6ec [2];
   undefined4 auStack_6e4 [2];
-  undefined4 auStack_6dc [2];
+  undefined4 log_msg_7 [2];
   undefined4 auStack_6d4 [2];
   undefined4 auStack_6cc [2];
   undefined4 auStack_6c4 [2];
   undefined4 auStack_6bc [2];
   undefined4 auStack_6b4 [2];
-  undefined4 auStack_6ac [2];
-  undefined4 auStack_6a4 [2];
-  undefined4 auStack_69c [2];
-  undefined4 auStack_694 [2];
-  undefined4 auStack_68c [2];
-  undefined4 auStack_684 [2];
+  undefined4 log_msg_8 [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_4 [2];
+  undefined4 log_msg_5 [2];
+  undefined4 log_msg_6 [2];
   float local_67c;
   float local_678;
   float local_674;
@@ -1404,20 +1404,20 @@ undefined4 FUN_000dc884(int *param_1,int param_2,float *param_3,float *param_4,i
   undefined1 local_112;
   
   local_6fc = param_2;
-  iVar3 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x18));
+  iVar3 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x18));
   if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar3);
   }
   sprintf(local_128,"add_edge src=%d, ep=(%f,%f)(%f,%f) dir=%d",local_6fc,(double)*param_3,
           (double)param_3[1],(double)*param_4,(double)param_4[1],param_5);
-  ceres_24f8a8((undefined4 *)(auStack_6f4),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                ,(undefined4)(0x28));
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_6f4)));
-  sVar5 = strlen(local_128);
-  std____ostream_insert_char_std__char_traits_char(poVar4,local_128,sVar5);
-  ceres_24ff84((undefined4 *)(auStack_6f4));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  len = strlen(local_128);
+  std____ostream_insert_char_std__char_traits_char(log_stream,local_128,len);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   local_67c = *param_3;
   local_678 = param_3[1];
   local_608[0] = local_6fc;
@@ -1431,22 +1431,22 @@ undefined4 FUN_000dc884(int *param_1,int param_2,float *param_3,float *param_4,i
   fStack_5f4 = param_4[1];
   local_5f0 = param_5;
   if (local_6fc < (*(int *)&DAT_00468c98)) {
-    if (param_1[1] == *param_1) {
+    if (self[1] == *self) {
       puVar15 = (__typeof__(puVar15))(auStack_6e4);
       builtin_strncpy(local_128,"  drop, no node",0x10);
-      ceres_24f8a8((undefined4 *)(puVar15),
+      glog_LogMessage_ctor((undefined4 *)(puVar15),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                    ,(undefined4)(0x32));
-      poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar15)));
-      sVar5 = strlen(local_128);
-      std____ostream_insert_char_std__char_traits_char(poVar4,local_128,sVar5);
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)puVar15)));
+      len = strlen(local_128);
+      std____ostream_insert_char_std__char_traits_char(log_stream,local_128,len);
     }
     else {
-      fVar18 = FUN_000a2ae0();
-      puVar15 = (__typeof__(puVar15))(auStack_684 + 6);
-      piVar6 = (__typeof__(piVar6))((int *)param_1[7]);
+      fVar18 = robot_cfg_width_mm();
+      puVar15 = (__typeof__(puVar15))(log_msg_6 + 6);
+      piVar6 = (__typeof__(piVar6))((int *)self[7]);
       pfVar8 = (__typeof__(pfVar8))(&local_6f8);
-      piVar14 = (__typeof__(piVar14))((int *)param_1[6]);
+      piVar14 = (__typeof__(piVar14))((int *)self[6]);
       iVar3 = (int)piVar6 - (int)piVar14 >> 7;
       iVar9 = (int)piVar6 - (int)piVar14 >> 5;
       local_6f8 = fVar18 / 1000.0;
@@ -1460,18 +1460,18 @@ undefined4 FUN_000dc884(int *param_1,int param_2,float *param_3,float *param_4,i
           HintPreloadData(piVar14 + 0x46);
           if (((((iVar3 == 0 && param_5 == 2) || (iVar3 == 1 && param_5 == 3)) ||
                (iVar3 == 2 && param_5 == 0)) || (iVar3 == 3 && param_5 == 1)) &&
-             (iVar3 = FUN_000dbe5c(local_6f8,(int *)(param_1),(int *)(piVar14),(int *)(local_608)), iVar3 != 0)) {
+             (iVar3 = RegionGraph_edges_overlap(local_6f8,(int *)(self),(int *)(piVar14),(int *)(local_608)), iVar3 != 0)) {
             sprintf(acStack_528,
                     "  find adjacent edge, src=%d, ep=(%f,%f)(%f,%f) dir=%d, removing...",*piVar14,
                     (double)BITCAST(float, piVar14[2]),(double)BITCAST(float, piVar14[3]),(double)BITCAST(float, piVar14[4]),
                     (double)BITCAST(float, piVar14[5]),piVar14[6]);
-            ceres_24f8a8((undefined4 *)(auStack_6a4),
+            glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                          ,(undefined4)(0x41));
-            poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_6a4)));
-            sVar5 = strlen(acStack_528);
-            std____ostream_insert_char_std__char_traits_char(poVar4,acStack_528,sVar5);
-            ceres_24ff84((undefined4 *)(auStack_6a4));
+            log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
+            len = strlen(acStack_528);
+            std____ostream_insert_char_std__char_traits_char(log_stream,acStack_528,len);
+            glog_LogMessage_dtor((undefined4 *)(log_msg_2));
             if (local_674 < local_67c) {
               local_67c = local_674;
             }
@@ -1509,19 +1509,19 @@ undefined4 FUN_000dc884(int *param_1,int param_2,float *param_3,float *param_4,i
           HintPreloadData(piVar14 + 0x4e);
           if (((iVar3 == 0 && bVar1) || (iVar3 == 1 && param_5 == 3)) ||
              ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))) {
-            iVar3 = FUN_000dbe5c(local_6f8,(int *)(param_1),(int *)(piVar14 + 8),(int *)(local_608));
+            iVar3 = RegionGraph_edges_overlap(local_6f8,(int *)(self),(int *)(piVar14 + 8),(int *)(local_608));
             if (iVar3 != 0) {
               sprintf(acStack_428,
                       "  find adjacent edge, src=%d, ep=(%f,%f)(%f,%f) dir=%d, removing...",
                       piVar14[8],(double)BITCAST(float, piVar14[10]),(double)BITCAST(float, piVar14[0xb]),
                       (double)BITCAST(float, piVar14[0xc]),(double)BITCAST(float, piVar14[0xd]),piVar14[0xe]);
-              ceres_24f8a8((undefined4 *)(auStack_69c),
+              glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                            ,(undefined4)(0x41));
-              poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_69c)));
-              sVar5 = strlen(acStack_428);
-              std____ostream_insert_char_std__char_traits_char(poVar4,acStack_428,sVar5);
-              ceres_24ff84((undefined4 *)(auStack_69c));
+              log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
+              len = strlen(acStack_428);
+              std____ostream_insert_char_std__char_traits_char(log_stream,acStack_428,len);
+              glog_LogMessage_dtor((undefined4 *)(log_msg_3));
               if (local_674 < local_67c) {
                 local_67c = local_674;
               }
@@ -1566,19 +1566,19 @@ undefined4 FUN_000dc884(int *param_1,int param_2,float *param_3,float *param_4,i
           }
           if (((bVar2) || (iVar3 == 1 && param_5 == 3)) ||
              ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))) {
-            iVar3 = FUN_000dbe5c(local_6f8,(int *)(param_1),(int *)(piVar14 + 0x10),(int *)(local_608));
+            iVar3 = RegionGraph_edges_overlap(local_6f8,(int *)(self),(int *)(piVar14 + 0x10),(int *)(local_608));
             if (iVar3 != 0) {
               sprintf(acStack_328,
                       "  find adjacent edge, src=%d, ep=(%f,%f)(%f,%f) dir=%d, removing...",
                       piVar14[0x10],(double)BITCAST(float, piVar14[0x12]),(double)BITCAST(float, piVar14[0x13]),
                       (double)BITCAST(float, piVar14[0x14]),(double)BITCAST(float, piVar14[0x15]),piVar14[0x16]);
-              ceres_24f8a8((undefined4 *)(auStack_694),
+              glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                            ,(undefined4)(0x41));
-              poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_694)));
-              sVar5 = strlen(acStack_328);
-              std____ostream_insert_char_std__char_traits_char(poVar4,acStack_328,sVar5);
-              ceres_24ff84((undefined4 *)(auStack_694));
+              log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
+              len = strlen(acStack_328);
+              std____ostream_insert_char_std__char_traits_char(log_stream,acStack_328,len);
+              glog_LogMessage_dtor((undefined4 *)(log_msg_4));
               if (local_674 < local_67c) {
                 local_67c = local_674;
               }
@@ -1620,18 +1620,18 @@ undefined4 FUN_000dc884(int *param_1,int param_2,float *param_3,float *param_4,i
           }
           if (((((bVar1) || (iVar3 == 1 && param_5 == 3)) || (iVar3 == 2 && param_5 == 0)) ||
               (iVar3 == 3 && param_5 == 1)) &&
-             (iVar3 = FUN_000dbe5c(local_6f8,(int *)(param_1),(int *)(piVar14 + 0x18),(int *)(local_608)), iVar3 != 0)) {
+             (iVar3 = RegionGraph_edges_overlap(local_6f8,(int *)(self),(int *)(piVar14 + 0x18),(int *)(local_608)), iVar3 != 0)) {
             sprintf(acStack_228,
                     "  find adjacent edge, src=%d, ep=(%f,%f)(%f,%f) dir=%d, removing...",
                     piVar14[0x18],(double)BITCAST(float, piVar14[0x1a]),(double)BITCAST(float, piVar14[0x1b]),
                     (double)BITCAST(float, piVar14[0x1c]),(double)BITCAST(float, piVar14[0x1d]),piVar14[0x1e]);
-            ceres_24f8a8((undefined4 *)(auStack_68c),
+            glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                          ,(undefined4)(0x41));
-            poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_68c)));
-            sVar5 = strlen(acStack_228);
-            std____ostream_insert_char_std__char_traits_char(poVar4,acStack_228,sVar5);
-            ceres_24ff84((undefined4 *)(auStack_68c));
+            log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
+            len = strlen(acStack_228);
+            std____ostream_insert_char_std__char_traits_char(log_stream,acStack_228,len);
+            glog_LogMessage_dtor((undefined4 *)(log_msg_5));
             if (local_674 < local_67c) {
               local_67c = local_674;
             }
@@ -1672,11 +1672,11 @@ undefined4 FUN_000dc884(int *param_1,int param_2,float *param_3,float *param_4,i
       }
       if (iVar3 == 2) {
 LAB_000dd4fa:
-        iVar3 = FUN_000dbf4c((undefined4 *)(puVar15),(int *)(piVar14));
+        iVar3 = RegionGraph_remove_adjacent_edge((undefined4 *)(puVar15),(int *)(piVar14));
         if (iVar3 == 0) {
           piVar14 = (__typeof__(piVar14))(piVar14 + 8);
 LAB_000dd508:
-          iVar3 = FUN_000dbf4c((undefined4 *)(puVar15),(int *)(piVar14));
+          iVar3 = RegionGraph_remove_adjacent_edge((undefined4 *)(puVar15),(int *)(piVar14));
           if (iVar3 == 0) goto LAB_000dd4e8;
         }
 LAB_000dcca6:
@@ -1690,7 +1690,7 @@ LAB_000dcca6:
               HintPreloadData(piVar16);
               if ((((iVar3 == 0 && param_5 == 2) || (iVar3 == 1 && param_5 == 3)) ||
                   ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))) &&
-                 (iVar3 = FUN_000dbe5c(local_6f8,(int *)(param_1),(int *)(piVar16 + -0x16),(int *)(local_608)), iVar3 != 0))
+                 (iVar3 = RegionGraph_edges_overlap(local_6f8,(int *)(self),(int *)(piVar16 + -0x16),(int *)(local_608)), iVar3 != 0))
               break;
               iVar3 = piVar16[-0x15];
               iVar13 = piVar16[-0x14];
@@ -1716,13 +1716,13 @@ LAB_000dcca6:
             sprintf(local_128,"  find adjacent edge, src=%d, ep=(%f,%f)(%f,%f) dir=%d, removing...",
                     piVar16[-0x16],(double)BITCAST(float, piVar16[-0x14]),(double)BITCAST(float, piVar16[-0x13]),
                     (double)BITCAST(float, piVar16[-0x12]),(double)BITCAST(float, piVar16[-0x11]),piVar16[-0x10]);
-            ceres_24f8a8((undefined4 *)(auStack_684),
+            glog_LogMessage_ctor((undefined4 *)(log_msg_6),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                          ,(undefined4)(0x41));
-            poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_684)));
-            sVar5 = strlen(local_128);
-            std____ostream_insert_char_std__char_traits_char(poVar4,local_128,sVar5);
-            ceres_24ff84((undefined4 *)(auStack_684));
+            log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
+            len = strlen(local_128);
+            std____ostream_insert_char_std__char_traits_char(log_stream,local_128,len);
+            glog_LogMessage_dtor((undefined4 *)(log_msg_6));
             piVar11 = (__typeof__(piVar11))(piVar16 + -0xe);
             fVar18 = BITCAST(float, piVar16[-0x12]);
             fVar20 = BITCAST(float, piVar16[-0x14]);
@@ -1775,7 +1775,7 @@ LAB_000dcca6:
       }
       else {
         if (iVar3 == 3) {
-          iVar3 = FUN_000dbf4c((undefined4 *)(puVar15),(int *)(piVar14));
+          iVar3 = RegionGraph_remove_adjacent_edge((undefined4 *)(puVar15),(int *)(piVar14));
           if (iVar3 == 0) {
             piVar14 = (__typeof__(piVar14))(piVar14 + 8);
             goto LAB_000dd4fa;
@@ -1787,28 +1787,28 @@ LAB_000dd4e8:
         piVar14 = (__typeof__(piVar14))(piVar6);
       }
 LAB_000dceb8:
-      if ((int *)param_1[7] != piVar14) {
-        param_1[7] = (int)piVar14;
+      if ((int *)self[7] != piVar14) {
+        self[7] = (int)piVar14;
       }
-      if (iVar9 != (int)piVar14 - param_1[6] >> 5) {
+      if (iVar9 != (int)piVar14 - self[6] >> 5) {
         builtin_strncpy(local_128,"  adding to adjacent",0x14);
         local_114 = local_114 & 0xff00;
-        ceres_24f8a8((undefined4 *)(auStack_6dc),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_7),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                      ,(undefined4)(0x4b));
-        poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_6dc)));
-        sVar5 = strlen(local_128);
-        std____ostream_insert_char_std__char_traits_char(poVar4,local_128,sVar5);
-        ceres_24ff84((undefined4 *)(auStack_6dc));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
+        len = strlen(local_128);
+        std____ostream_insert_char_std__char_traits_char(log_stream,local_128,len);
+        glog_LogMessage_dtor((undefined4 *)(log_msg_7));
         local_128[0] = -1;
         local_128[1] = -1;
         local_128[2] = -1;
         local_128[3] = -1;
-        FUN_000dc110((int *)(param_1 + 9),(undefined4 *)(&local_6fc),(undefined4 *)((undefined4 *)local_128),(undefined4 *)(&local_67c),(undefined4 *)(&local_674),(undefined4 *)(&param_5));
+        vector_region_edge_realloc_insert((int *)(self + 9),(undefined4 *)(&local_6fc),(undefined4 *)((undefined4 *)local_128),(undefined4 *)(&local_67c),(undefined4 *)(&local_674),(undefined4 *)(&param_5));
         goto LAB_000dcf3c;
       }
-      piVar14 = (__typeof__(piVar14))((int *)param_1[3]);
-      piVar6 = (__typeof__(piVar6))((int *)param_1[4]);
+      piVar14 = (__typeof__(piVar14))((int *)self[3]);
+      piVar6 = (__typeof__(piVar6))((int *)self[4]);
       iVar3 = (int)piVar6 - (int)piVar14;
       if (0 < iVar3 >> 7) {
         piVar17 = (__typeof__(piVar17))(piVar14 + (iVar3 >> 7) * 0x20);
@@ -1828,14 +1828,14 @@ LAB_000dd382:
             if (param_5 != iVar3) goto LAB_000dd3a8;
             goto LAB_000dd450;
           }
-          FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+          RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
           if (extraout_r0 != 0) goto LAB_000dd48e;
           iVar3 = piVar14[0xe];
           HintPreloadData(piVar14 + 0x4e);
           if (param_5 != iVar3) goto LAB_000dd382;
 LAB_000dd42e:
           piVar16 = (__typeof__(piVar16))(piVar14 + 8);
-          FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+          RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
           if (extraout_r0_00 != 0) {
 LAB_000dd48c:
             piVar14 = (__typeof__(piVar14))(piVar16);
@@ -1852,13 +1852,13 @@ LAB_000dd3a8:
           }
 LAB_000dd450:
           piVar16 = (__typeof__(piVar16))(piVar14 + 0x10);
-          FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+          RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
           if (extraout_r0_01 != 0) goto LAB_000dd48c;
           iVar3 = piVar14[0x1e];
           if (param_5 == iVar3) {
 LAB_000dd472:
             piVar16 = (__typeof__(piVar16))(piVar14 + 0x18);
-            FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+            RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
             if (extraout_r0_02 != 0) goto LAB_000dd48c;
           }
           else {
@@ -1878,14 +1878,14 @@ LAB_000dd79c:
         if ((((iVar3 != param_5) && (iVar3 != 0 || param_5 != 2)) &&
             ((iVar3 != 1 || param_5 != 3 &&
              ((iVar3 != 2 || param_5 != 0 && (iVar3 != 3 || param_5 != 1)))))) ||
-           (FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
+           (RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
            extraout_r0_08 == 0)) {
           piVar14 = (__typeof__(piVar14))(piVar14 + 8);
 LAB_000dd574:
           iVar3 = piVar14[6];
           if (((((iVar3 != param_5) && (iVar3 != 0 || param_5 != 2)) && (iVar3 != 1 || param_5 != 3)
                ) && ((iVar3 != 2 || param_5 != 0 && (iVar3 != 3 || param_5 != 1)))) ||
-             (FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
+             (RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
              extraout_r0_03 == 0)) goto LAB_000dd56c;
         }
       }
@@ -1893,7 +1893,7 @@ LAB_000dd574:
         iVar3 = piVar14[6];
         if (((((iVar3 != param_5) && (iVar3 != 0 || param_5 != 2)) && (iVar3 != 1 || param_5 != 3))
             && ((iVar3 != 2 || param_5 != 0 && (iVar3 != 3 || param_5 != 1)))) ||
-           (FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
+           (RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
            extraout_r0_09 == 0)) {
           piVar14 = (__typeof__(piVar14))(piVar14 + 8);
           goto LAB_000dd79c;
@@ -1905,9 +1905,9 @@ LAB_000dd56c:
         piVar14 = (__typeof__(piVar14))(piVar6);
       }
 LAB_000dd48e:
-      if ((int *)param_1[4] == piVar14) {
-        piVar14 = (__typeof__(piVar14))((int *)param_1[0xf]);
-        piVar6 = (__typeof__(piVar6))((int *)param_1[0x10]);
+      if ((int *)self[4] == piVar14) {
+        piVar14 = (__typeof__(piVar14))((int *)self[0xf]);
+        piVar6 = (__typeof__(piVar6))((int *)self[0x10]);
         iVar3 = (int)piVar6 - (int)piVar14;
         if (iVar3 >> 7 < 1) {
           piVar16 = (__typeof__(piVar16))(piVar14);
@@ -1920,7 +1920,7 @@ LAB_000dd48e:
             if (((iVar3 == param_5) || (iVar3 == 0 && param_5 == 2)) ||
                ((iVar3 == 1 && param_5 == 3 ||
                 ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))))) {
-              FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+              RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
               piVar16 = (__typeof__(piVar16))(piVar14);
               if (extraout_r0_04 != 0) goto LAB_000dd702;
             }
@@ -1930,7 +1930,7 @@ LAB_000dd48e:
                 (iVar3 == 1 && param_5 == 3)) ||
                ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))) {
               piVar16 = (__typeof__(piVar16))(piVar14 + 8);
-              FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+              RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
               if (extraout_r0_05 != 0) goto LAB_000dd702;
             }
             iVar3 = piVar14[0x16];
@@ -1939,7 +1939,7 @@ LAB_000dd48e:
                ((iVar3 == 1 && param_5 == 3 ||
                 ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))))) {
               piVar16 = (__typeof__(piVar16))(piVar14 + 0x10);
-              FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+              RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
               if (extraout_r0_07 != 0) goto LAB_000dd702;
             }
             iVar3 = piVar14[0x1e];
@@ -1948,7 +1948,7 @@ LAB_000dd48e:
                 (iVar3 == 1 && param_5 == 3)) ||
                ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))) {
               piVar16 = (__typeof__(piVar16))(piVar14 + 0x18);
-              FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+              RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
               if (extraout_r0_06 != 0) goto LAB_000dd702;
             }
             piVar14 = (__typeof__(piVar14))(piVar14 + 0x20);
@@ -1963,7 +1963,7 @@ LAB_000dda6a:
           if ((((iVar3 != param_5) && (iVar3 != 0 || param_5 != 2)) &&
               ((iVar3 != 1 || param_5 != 3 &&
                ((iVar3 != 2 || param_5 != 0 && (iVar3 != 3 || param_5 != 1)))))) ||
-             (FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
+             (RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
              extraout_r0_16 == 0)) {
             piVar16 = (__typeof__(piVar16))(piVar16 + 8);
 LAB_000dd82c:
@@ -1971,12 +1971,12 @@ LAB_000dd82c:
             if (((((iVar3 != param_5) && (iVar3 != 0 || param_5 != 2)) &&
                  (iVar3 != 1 || param_5 != 3)) &&
                 ((iVar3 != 2 || param_5 != 0 && (iVar3 != 3 || param_5 != 1)))) ||
-               (FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
+               (RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5)),
                extraout_r0_10 == 0)) goto LAB_000dd822;
           }
         }
         else if (iVar3 == 3) {
-          FUN_000dbc30((undefined4 *)(auStack_684 + 0xb),(int)((int)piVar16));
+          RegionGraph_edge_midpoint((undefined4 *)(log_msg_6 + 0xb),(int)((int)piVar16));
           if (extraout_r0_15 == 0) {
             piVar16 = (__typeof__(piVar16))(piVar16 + 8);
             goto LAB_000dda6a;
@@ -1988,10 +1988,10 @@ LAB_000dd822:
           piVar16 = (__typeof__(piVar16))(piVar6);
         }
 LAB_000dd702:
-        if ((int *)param_1[0x10] == piVar16) {
-          puVar15 = (__typeof__(puVar15))(auStack_684 + 0x10);
-          piVar14 = (__typeof__(piVar14))((int *)param_1[9]);
-          piVar6 = (__typeof__(piVar6))((int *)param_1[10]);
+        if ((int *)self[0x10] == piVar16) {
+          puVar15 = (__typeof__(puVar15))(log_msg_6 + 0x10);
+          piVar14 = (__typeof__(piVar14))((int *)self[9]);
+          piVar6 = (__typeof__(piVar6))((int *)self[10]);
           iVar3 = (int)piVar6 - (int)piVar14;
           if (0 < iVar3 >> 7) {
             piVar17 = (__typeof__(piVar17))(piVar14 + (iVar3 >> 7) * 0x20);
@@ -2001,7 +2001,7 @@ LAB_000dd702:
               if (((iVar3 == param_5) || (iVar3 == 0 && param_5 == 2)) ||
                  ((iVar3 == 1 && param_5 == 3 ||
                   ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))))) {
-                FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+                RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar14),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
                 piVar16 = (__typeof__(piVar16))(piVar14);
                 if (extraout_r0_11 != 0) goto LAB_000dd9c4;
               }
@@ -2011,7 +2011,7 @@ LAB_000dd702:
                   (iVar3 == 1 && param_5 == 3)) ||
                  ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))) {
                 piVar16 = (__typeof__(piVar16))(piVar14 + 8);
-                FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+                RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
                 if (extraout_r0_12 != 0) goto LAB_000dd9c4;
               }
               iVar3 = piVar14[0x16];
@@ -2020,7 +2020,7 @@ LAB_000dd702:
                  ((iVar3 == 1 && param_5 == 3 ||
                   ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))))) {
                 piVar16 = (__typeof__(piVar16))(piVar14 + 0x10);
-                FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+                RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
                 if (extraout_r0_14 != 0) goto LAB_000dd9c4;
               }
               iVar3 = piVar14[0x1e];
@@ -2029,7 +2029,7 @@ LAB_000dd702:
                   (iVar3 == 1 && param_5 == 3)) ||
                  ((iVar3 == 2 && param_5 == 0 || (iVar3 == 3 && param_5 == 1)))) {
                 piVar16 = (__typeof__(piVar16))(piVar14 + 0x18);
-                FUN_000db894(local_6f8,(int)((int)param_1),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
+                RegionGraph_edge_distance(local_6f8,(int)((int)self),(int)((int)piVar16),(float *)(param_3),(float *)(param_4),(undefined4)(param_5));
                 if (extraout_r0_13 != 0) goto LAB_000dd9c4;
               }
               piVar14 = (__typeof__(piVar14))(piVar14 + 0x20);
@@ -2039,18 +2039,18 @@ LAB_000dd702:
           iVar3 = iVar3 >> 5;
           if (iVar3 == 2) {
 LAB_000dda36:
-            iVar3 = FUN_0001b886((undefined4 *)(puVar15),(int)((int)piVar14));
+            iVar3 = RegionGraph_edge_contains((undefined4 *)(puVar15),(int)((int)piVar14));
             piVar16 = (__typeof__(piVar16))(piVar14);
             if (iVar3 == 0) {
               piVar14 = (__typeof__(piVar14))(piVar14 + 8);
 LAB_000dda44:
-              iVar3 = FUN_0001b886((undefined4 *)(puVar15),(int)((int)piVar14));
+              iVar3 = RegionGraph_edge_contains((undefined4 *)(puVar15),(int)((int)piVar14));
               piVar16 = (__typeof__(piVar16))(piVar14);
               if (iVar3 == 0) goto LAB_000ddad8;
             }
           }
           else if (iVar3 == 3) {
-            iVar3 = FUN_0001b886((undefined4 *)(puVar15),(int)((int)piVar14));
+            iVar3 = RegionGraph_edge_contains((undefined4 *)(puVar15),(int)((int)piVar14));
             piVar16 = (__typeof__(piVar16))(piVar14);
             if (iVar3 == 0) {
               piVar14 = (__typeof__(piVar14))(piVar14 + 8);
@@ -2063,9 +2063,9 @@ LAB_000ddad8:
             piVar16 = (__typeof__(piVar16))(piVar6);
           }
 LAB_000dd9c4:
-          if ((int *)param_1[10] == piVar16) {
-            piVar6 = (__typeof__(piVar6))((int *)param_1[6]);
-            piVar17 = (__typeof__(piVar17))((int *)param_1[7]);
+          if ((int *)self[10] == piVar16) {
+            piVar6 = (__typeof__(piVar6))((int *)self[6]);
+            piVar17 = (__typeof__(piVar17))((int *)self[7]);
             iVar3 = (int)piVar17 - (int)piVar6;
             pfVar7 = (__typeof__(pfVar7))(pfVar8);
             piVar14 = (__typeof__(piVar14))(piVar6);
@@ -2073,18 +2073,18 @@ LAB_000dd9c4:
             if (0 < iVar3 >> 7) {
               piVar14 = (__typeof__(piVar14))(piVar6 + (iVar3 >> 7) * 0x20);
               do {
-                FUN_0001b8d0((undefined4 *)(&local_630),(int *)(piVar6),(undefined4)(pfVar7),(undefined4)(iVar3));
+                RegionGraph_is_same_candidate((undefined4 *)(&local_630),(int *)(piVar6),(undefined4)(pfVar7),(undefined4)(iVar3));
                 if (extraout_r0_20 != 0) {
                   piVar16 = (__typeof__(piVar16))(piVar6);
                   goto LAB_000ddb50;
                 }
-                FUN_0001b8d0((undefined4 *)(&local_630),(int *)(piVar6 + 8),(undefined4)(extraout_r2_02),(undefined4)(extraout_r3_02));
+                RegionGraph_is_same_candidate((undefined4 *)(&local_630),(int *)(piVar6 + 8),(undefined4)(extraout_r2_02),(undefined4)(extraout_r3_02));
                 piVar16 = (__typeof__(piVar16))(piVar6 + 8);
                 if (extraout_r0_17 != 0) goto LAB_000ddb50;
-                FUN_0001b8d0((undefined4 *)(&local_630),(int *)(piVar6 + 0x10),(undefined4)(extraout_r2),(undefined4)(extraout_r3));
+                RegionGraph_is_same_candidate((undefined4 *)(&local_630),(int *)(piVar6 + 0x10),(undefined4)(extraout_r2),(undefined4)(extraout_r3));
                 piVar16 = (__typeof__(piVar16))(piVar6 + 0x10);
                 if (extraout_r0_18 != 0) goto LAB_000ddb50;
-                FUN_0001b8d0((undefined4 *)(&local_630),(int *)(piVar6 + 0x18),(undefined4)(extraout_r2_00),(undefined4)(extraout_r3_00));
+                RegionGraph_is_same_candidate((undefined4 *)(&local_630),(int *)(piVar6 + 0x18),(undefined4)(extraout_r2_00),(undefined4)(extraout_r3_00));
                 piVar16 = (__typeof__(piVar16))(piVar6 + 0x18);
                 if (extraout_r0_19 != 0) goto LAB_000ddb50;
                 piVar6 = (__typeof__(piVar6))(piVar6 + 0x20);
@@ -2097,18 +2097,18 @@ LAB_000dd9c4:
             piVar16 = (__typeof__(piVar16))(piVar14);
             if (iVar3 == 2) {
 LAB_000ddc8c:
-              FUN_0001b8d0((undefined4 *)(&local_630),(int *)(piVar16),(undefined4)(pfVar7),(undefined4)(iVar3));
+              RegionGraph_is_same_candidate((undefined4 *)(&local_630),(int *)(piVar16),(undefined4)(pfVar7),(undefined4)(iVar3));
               if (extraout_r0_26 == 0) {
                 piVar16 = (__typeof__(piVar16))(piVar16 + 8);
                 pfVar7 = (__typeof__(pfVar7))(extraout_r2_08);
                 uVar12 = extraout_r3_08;
 LAB_000ddc9c:
-                FUN_0001b8d0((undefined4 *)(&local_630),(int *)(piVar16),(undefined4)(pfVar7),(undefined4)(uVar12));
+                RegionGraph_is_same_candidate((undefined4 *)(&local_630),(int *)(piVar16),(undefined4)(pfVar7),(undefined4)(uVar12));
                 if (extraout_r0_27 == 0) goto LAB_000ddb9c;
               }
             }
             else if (iVar3 == 3) {
-              FUN_0001b8d0((undefined4 *)(&local_630),(int *)(piVar14),(undefined4)(pfVar7),(undefined4)(3));
+              RegionGraph_is_same_candidate((undefined4 *)(&local_630),(int *)(piVar14),(undefined4)(pfVar7),(undefined4)(3));
               if (extraout_r0_25 == 0) {
                 piVar16 = (__typeof__(piVar16))(piVar14 + 8);
                 pfVar7 = (__typeof__(pfVar7))(extraout_r2_07);
@@ -2123,27 +2123,27 @@ LAB_000ddb9c:
               piVar16 = (__typeof__(piVar16))(piVar17);
             }
 LAB_000ddb50:
-            if ((int *)param_1[7] == piVar16) {
-              piVar6 = (__typeof__(piVar6))((int *)param_1[0xc]);
-              piVar17 = (__typeof__(piVar17))((int *)param_1[0xd]);
+            if ((int *)self[7] == piVar16) {
+              piVar6 = (__typeof__(piVar6))((int *)self[0xc]);
+              piVar17 = (__typeof__(piVar17))((int *)self[0xd]);
               iVar3 = (int)piVar17 - (int)piVar6;
               piVar14 = (__typeof__(piVar14))(piVar6);
               local_61c = (__typeof__(local_61c))(&local_6fc);
               if (0 < iVar3 >> 7) {
                 piVar14 = (__typeof__(piVar14))(piVar6 + (iVar3 >> 7) * 0x20);
                 do {
-                  FUN_0001b90c((undefined4 *)(&local_61c),(int *)(piVar6),(undefined4)(pfVar8),(undefined4)(iVar3));
+                  RegionGraph_is_same_tried((undefined4 *)(&local_61c),(int *)(piVar6),(undefined4)(pfVar8),(undefined4)(iVar3));
                   if (extraout_r0_24 != 0) {
                     piVar16 = (__typeof__(piVar16))(piVar6);
                     goto LAB_000ddcc2;
                   }
-                  FUN_0001b90c((undefined4 *)(&local_61c),(int *)(piVar6 + 8),(undefined4)(extraout_r2_06),(undefined4)(extraout_r3_06));
+                  RegionGraph_is_same_tried((undefined4 *)(&local_61c),(int *)(piVar6 + 8),(undefined4)(extraout_r2_06),(undefined4)(extraout_r3_06));
                   piVar16 = (__typeof__(piVar16))(piVar6 + 8);
                   if (extraout_r0_21 != 0) goto LAB_000ddcc2;
-                  FUN_0001b90c((undefined4 *)(&local_61c),(int *)(piVar6 + 0x10),(undefined4)(extraout_r2_03),(undefined4)(extraout_r3_03));
+                  RegionGraph_is_same_tried((undefined4 *)(&local_61c),(int *)(piVar6 + 0x10),(undefined4)(extraout_r2_03),(undefined4)(extraout_r3_03));
                   piVar16 = (__typeof__(piVar16))(piVar6 + 0x10);
                   if (extraout_r0_22 != 0) goto LAB_000ddcc2;
-                  FUN_0001b90c((undefined4 *)(&local_61c),(int *)(piVar6 + 0x18),(undefined4)(extraout_r2_04),(undefined4)(extraout_r3_04));
+                  RegionGraph_is_same_tried((undefined4 *)(&local_61c),(int *)(piVar6 + 0x18),(undefined4)(extraout_r2_04),(undefined4)(extraout_r3_04));
                   piVar16 = (__typeof__(piVar16))(piVar6 + 0x18);
                   if (extraout_r0_23 != 0) goto LAB_000ddcc2;
                   piVar6 = (__typeof__(piVar6))(piVar6 + 0x20);
@@ -2156,18 +2156,18 @@ LAB_000ddb50:
               piVar16 = (__typeof__(piVar16))(piVar14);
               if (iVar3 == 2) {
 LAB_000ddd06:
-                FUN_0001b90c((undefined4 *)(&local_61c),(int *)(piVar16),(undefined4)(pfVar8),(undefined4)(iVar3));
+                RegionGraph_is_same_tried((undefined4 *)(&local_61c),(int *)(piVar16),(undefined4)(pfVar8),(undefined4)(iVar3));
                 if (extraout_r0_29 == 0) {
                   piVar16 = (__typeof__(piVar16))(piVar16 + 8);
                   pfVar8 = (__typeof__(pfVar8))(extraout_r2_10);
                   uVar12 = extraout_r3_10;
 LAB_000ddd14:
-                  FUN_0001b90c((undefined4 *)(&local_61c),(int *)(piVar16),(undefined4)(pfVar8),(undefined4)(uVar12));
+                  RegionGraph_is_same_tried((undefined4 *)(&local_61c),(int *)(piVar16),(undefined4)(pfVar8),(undefined4)(uVar12));
                   if (extraout_r0_30 == 0) goto LAB_000ddcc0;
                 }
               }
               else if (iVar3 == 3) {
-                FUN_0001b90c((undefined4 *)(&local_61c),(int *)(piVar14),(undefined4)(pfVar8),(undefined4)(3));
+                RegionGraph_is_same_tried((undefined4 *)(&local_61c),(int *)(piVar14),(undefined4)(pfVar8),(undefined4)(3));
                 if (extraout_r0_28 == 0) {
                   piVar16 = (__typeof__(piVar16))(piVar14 + 8);
                   pfVar8 = (__typeof__(pfVar8))(extraout_r2_09);
@@ -2182,35 +2182,35 @@ LAB_000ddcc0:
                 piVar16 = (__typeof__(piVar16))(piVar17);
               }
 LAB_000ddcc2:
-              if ((int *)param_1[0xd] == piVar16) {
-                piVar6 = (__typeof__(piVar6))((int *)param_1[6]);
-                piVar14 = (__typeof__(piVar14))((int *)param_1[7]);
+              if ((int *)self[0xd] == piVar16) {
+                piVar6 = (__typeof__(piVar6))((int *)self[6]);
+                piVar14 = (__typeof__(piVar14))((int *)self[7]);
                 local_5e8 = (__typeof__(local_5e8))(&local_6fc);
                 local_5a8 = (__typeof__(local_5a8))(&local_6fc);
                 for (iVar3 = (int)piVar14 - (int)piVar6 >> 7; piVar17 = (int *)(piVar6), 0 < iVar3;
                     iVar3 = iVar3 + -1) {
-                  iVar9 = FUN_0001b948((undefined4 *)(&local_5a8),(int *)(piVar6));
+                  iVar9 = RegionGraph_remove_same_candidate_edge((undefined4 *)(&local_5a8),(int *)(piVar6));
                   if (iVar9 != 0) goto LAB_000dddf8;
-                  iVar9 = FUN_0001b948((undefined4 *)(&local_5a8),(int *)(piVar6 + 8));
+                  iVar9 = RegionGraph_remove_same_candidate_edge((undefined4 *)(&local_5a8),(int *)(piVar6 + 8));
                   piVar17 = (__typeof__(piVar17))(piVar6 + 8);
                   if (iVar9 != 0) goto LAB_000dddf8;
-                  iVar9 = FUN_0001b948((undefined4 *)(&local_5a8),(int *)(piVar6 + 0x10));
+                  iVar9 = RegionGraph_remove_same_candidate_edge((undefined4 *)(&local_5a8),(int *)(piVar6 + 0x10));
                   piVar17 = (__typeof__(piVar17))(piVar6 + 0x10);
                   if (iVar9 != 0) goto LAB_000dddf8;
                   piVar17 = (__typeof__(piVar17))(piVar6 + 0x18);
-                  iVar9 = FUN_0001b948((undefined4 *)(&local_5a8),(int *)(piVar17));
+                  iVar9 = RegionGraph_remove_same_candidate_edge((undefined4 *)(&local_5a8),(int *)(piVar17));
                   piVar6 = (__typeof__(piVar6))(piVar6 + 0x20);
                   if (iVar9 != 0) goto LAB_000dddf8;
                 }
                 iVar3 = (int)piVar14 - (int)piVar6 >> 5;
                 if (iVar3 == 2) {
 LAB_000ddfc2:
-                  iVar3 = FUN_0001b948((undefined4 *)(&local_5a8),(int *)(piVar6));
+                  iVar3 = RegionGraph_remove_same_candidate_edge((undefined4 *)(&local_5a8),(int *)(piVar6));
                   piVar17 = (__typeof__(piVar17))(piVar6);
                   if (iVar3 == 0) {
                     piVar6 = (__typeof__(piVar6))(piVar6 + 8);
 LAB_000dddee:
-                    iVar3 = FUN_0001b948((undefined4 *)(&local_5a8),(int *)(piVar6));
+                    iVar3 = RegionGraph_remove_same_candidate_edge((undefined4 *)(&local_5a8),(int *)(piVar6));
                     piVar17 = (__typeof__(piVar17))(piVar6);
                     if (iVar3 == 0) goto LAB_000dde2c;
                   }
@@ -2221,7 +2221,7 @@ LAB_000dddf8:
                     piVar16 = (__typeof__(piVar16))(piVar6);
                     piVar6 = (__typeof__(piVar6))(piVar16 + 8);
                     if (piVar14 == piVar6) break;
-                    iVar3 = FUN_0001b948((undefined4 *)(&local_5e8),(int *)(piVar6));
+                    iVar3 = RegionGraph_remove_same_candidate_edge((undefined4 *)(&local_5e8),(int *)(piVar6));
                     if (iVar3 == 0) {
                       iVar3 = piVar16[9];
                       iVar9 = piVar16[10];
@@ -2243,7 +2243,7 @@ LAB_000dddf8:
                 }
                 else {
                   if (iVar3 == 3) {
-                    iVar3 = FUN_0001b948((undefined4 *)(&local_5a8),(int *)(piVar6));
+                    iVar3 = RegionGraph_remove_same_candidate_edge((undefined4 *)(&local_5a8),(int *)(piVar6));
                     if (iVar3 == 0) {
                       piVar6 = (__typeof__(piVar6))(piVar6 + 8);
                       goto LAB_000ddfc2;
@@ -2254,35 +2254,35 @@ LAB_000dddf8:
 LAB_000dde2c:
                   piVar17 = (__typeof__(piVar17))(piVar14);
                 }
-                FUN_000dc83c((int)((int)(param_1 + 6)),(int)((int)piVar17),(int)(param_1[7]));
-                piVar14 = (__typeof__(piVar14))((int *)param_1[0xc]);
-                piVar6 = (__typeof__(piVar6))((int *)param_1[0xd]);
+                RegionGraph_find_edge((int)((int)(self + 6)),(int)((int)piVar17),(int)(self[7]));
+                piVar14 = (__typeof__(piVar14))((int *)self[0xc]);
+                piVar6 = (__typeof__(piVar6))((int *)self[0xd]);
                 local_588 = (__typeof__(local_588))(&local_6fc);
                 local_548 = (__typeof__(local_548))(&local_6fc);
                 for (iVar3 = (int)piVar6 - (int)piVar14 >> 7; piVar17 = (int *)(piVar14), 0 < iVar3;
                     iVar3 = iVar3 + -1) {
-                  iVar9 = FUN_0001bafc((undefined4 *)(&local_548),(int *)(piVar14));
+                  iVar9 = RegionGraph_remove_same_tried_edge((undefined4 *)(&local_548),(int *)(piVar14));
                   if (iVar9 != 0) goto LAB_000ddf12;
-                  iVar9 = FUN_0001bafc((undefined4 *)(&local_548),(int *)(piVar14 + 8));
+                  iVar9 = RegionGraph_remove_same_tried_edge((undefined4 *)(&local_548),(int *)(piVar14 + 8));
                   piVar17 = (__typeof__(piVar17))(piVar14 + 8);
                   if (iVar9 != 0) goto LAB_000ddf12;
-                  iVar9 = FUN_0001bafc((undefined4 *)(&local_548),(int *)(piVar14 + 0x10));
+                  iVar9 = RegionGraph_remove_same_tried_edge((undefined4 *)(&local_548),(int *)(piVar14 + 0x10));
                   piVar17 = (__typeof__(piVar17))(piVar14 + 0x10);
                   if (iVar9 != 0) goto LAB_000ddf12;
                   piVar17 = (__typeof__(piVar17))(piVar14 + 0x18);
-                  iVar9 = FUN_0001bafc((undefined4 *)(&local_548),(int *)(piVar17));
+                  iVar9 = RegionGraph_remove_same_tried_edge((undefined4 *)(&local_548),(int *)(piVar17));
                   piVar14 = (__typeof__(piVar14))(piVar14 + 0x20);
                   if (iVar9 != 0) goto LAB_000ddf12;
                 }
                 iVar3 = (int)piVar6 - (int)piVar14 >> 5;
                 if (iVar3 == 2) {
 LAB_000ddfe6:
-                  iVar3 = FUN_0001bafc((undefined4 *)(&local_548),(int *)(piVar14));
+                  iVar3 = RegionGraph_remove_same_tried_edge((undefined4 *)(&local_548),(int *)(piVar14));
                   piVar17 = (__typeof__(piVar17))(piVar14);
                   if (iVar3 == 0) {
                     piVar14 = (__typeof__(piVar14))(piVar14 + 8);
 LAB_000ddf08:
-                    iVar3 = FUN_0001bafc((undefined4 *)(&local_548),(int *)(piVar14));
+                    iVar3 = RegionGraph_remove_same_tried_edge((undefined4 *)(&local_548),(int *)(piVar14));
                     piVar17 = (__typeof__(piVar17))(piVar14);
                     if (iVar3 == 0) goto LAB_000ddf42;
                   }
@@ -2293,7 +2293,7 @@ LAB_000ddf12:
                     piVar16 = (__typeof__(piVar16))(piVar14);
                     piVar14 = (__typeof__(piVar14))(piVar16 + 8);
                     if (piVar6 == piVar14) break;
-                    iVar3 = FUN_0001bafc((undefined4 *)(&local_588),(int *)(piVar14));
+                    iVar3 = RegionGraph_remove_same_tried_edge((undefined4 *)(&local_588),(int *)(piVar14));
                     if (iVar3 == 0) {
                       iVar3 = piVar16[9];
                       iVar9 = piVar16[10];
@@ -2315,7 +2315,7 @@ LAB_000ddf12:
                 }
                 else {
                   if (iVar3 == 3) {
-                    iVar3 = FUN_0001bafc((undefined4 *)(&local_548),(int *)(piVar14));
+                    iVar3 = RegionGraph_remove_same_tried_edge((undefined4 *)(&local_548),(int *)(piVar14));
                     if (iVar3 == 0) {
                       piVar14 = (__typeof__(piVar14))(piVar14 + 8);
                       goto LAB_000ddfe6;
@@ -2326,94 +2326,94 @@ LAB_000ddf12:
 LAB_000ddf42:
                   piVar17 = (__typeof__(piVar17))(piVar6);
                 }
-                FUN_000dc83c((int)((int)(param_1 + 0xc)),(int)((int)piVar17),(int)(param_1[0xd]));
+                RegionGraph_find_edge((int)((int)(self + 0xc)),(int)((int)piVar17),(int)(self[0xd]));
                 builtin_strncpy(local_128,"  adding to candidat",0x14);
                 local_114 = 0x7365;
                 local_112 = 0;
-                ceres_24f8a8((undefined4 *)(auStack_6ac),
+                glog_LogMessage_ctor((undefined4 *)(log_msg_8),
                              (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                              ,(undefined4)(0x97));
-                poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_6ac)));
-                std__operator(poVar4,local_128);
-                ceres_24ff84((undefined4 *)(auStack_6ac));
+                log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_8)));
+                std__operator(log_stream,local_128);
+                glog_LogMessage_dtor((undefined4 *)(log_msg_8));
                 local_128[0] = -1;
                 local_128[1] = -1;
                 local_128[2] = -1;
                 local_128[3] = -1;
-                FUN_000dc110((int *)(param_1 + 6),(undefined4 *)(&local_6fc),(undefined4 *)((undefined4 *)local_128),(undefined4 *)(&local_67c),(undefined4 *)(&local_674),
+                vector_region_edge_realloc_insert((int *)(self + 6),(undefined4 *)(&local_6fc),(undefined4 *)((undefined4 *)local_128),(undefined4 *)(&local_67c),(undefined4 *)(&local_674),
                              (undefined4 *)(&param_5));
                 goto LAB_000dcf3c;
               }
               puVar15 = (__typeof__(puVar15))(auStack_6b4);
               sprintf(local_128,"  find tried(src=%d, dir=%d), discard.",*piVar16,piVar16[6]);
-              ceres_24f8a8((undefined4 *)(puVar15),
+              glog_LogMessage_ctor((undefined4 *)(puVar15),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                            ,(undefined4)(0x7a));
-              poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar15)));
-              std__operator(poVar4,local_128);
+              log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)puVar15)));
+              std__operator(log_stream,local_128);
             }
             else {
               puVar15 = (__typeof__(puVar15))(auStack_6bc);
               sprintf(local_128,"  find candidate(src=%d, dir=%d), discard.",*piVar16,piVar16[6]);
-              ceres_24f8a8((undefined4 *)(puVar15),
+              glog_LogMessage_ctor((undefined4 *)(puVar15),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                            ,(undefined4)(0x72));
-              poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar15)));
-              std__operator(poVar4,local_128);
+              log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)puVar15)));
+              std__operator(log_stream,local_128);
             }
           }
           else {
             puVar15 = (__typeof__(puVar15))(auStack_6c4);
             sprintf(local_128,"  find adjacent(src=%d, dir=%d), discard.",*piVar16,piVar16[6]);
-            ceres_24f8a8((undefined4 *)(puVar15),
+            glog_LogMessage_ctor((undefined4 *)(puVar15),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                          ,(undefined4)(0x68));
-            poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar15)));
-            sVar5 = strlen(local_128);
-            std____ostream_insert_char_std__char_traits_char(poVar4,local_128,sVar5);
+            log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)puVar15)));
+            len = strlen(local_128);
+            std____ostream_insert_char_std__char_traits_char(log_stream,local_128,len);
           }
         }
         else {
           puVar15 = (__typeof__(puVar15))(auStack_6cc);
           sprintf(local_128,"  find logic_connected(src=%d, dir=%d), discard.",*piVar16,piVar16[6]);
-          ceres_24f8a8((undefined4 *)(puVar15),
+          glog_LogMessage_ctor((undefined4 *)(puVar15),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                        ,(undefined4)(0x5f));
-          poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar15)));
-          sVar5 = strlen(local_128);
-          std____ostream_insert_char_std__char_traits_char(poVar4,local_128,sVar5);
+          log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)puVar15)));
+          len = strlen(local_128);
+          std____ostream_insert_char_std__char_traits_char(log_stream,local_128,len);
         }
       }
       else {
         puVar15 = (__typeof__(puVar15))(auStack_6d4);
         sprintf(local_128,"  find connected(src=%d, dir=%d), discard.",*piVar14,piVar14[6]);
-        ceres_24f8a8((undefined4 *)(puVar15),
+        glog_LogMessage_ctor((undefined4 *)(puVar15),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                      ,(undefined4)(0x56));
-        poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar15)));
-        sVar5 = strlen(local_128);
-        std____ostream_insert_char_std__char_traits_char(poVar4,local_128,sVar5);
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)puVar15)));
+        len = strlen(local_128);
+        std____ostream_insert_char_std__char_traits_char(log_stream,local_128,len);
       }
     }
   }
   else {
     puVar15 = (__typeof__(puVar15))(auStack_6ec);
     sprintf(local_128,"  drop, src=%d",local_6fc);
-    ceres_24f8a8((undefined4 *)(puVar15),
+    glog_LogMessage_ctor((undefined4 *)(puVar15),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                  ,(undefined4)(0x2d));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar15)));
-    sVar5 = strlen(local_128);
-    std____ostream_insert_char_std__char_traits_char(poVar4,local_128,sVar5);
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)puVar15)));
+    len = strlen(local_128);
+    std____ostream_insert_char_std__char_traits_char(log_stream,local_128,len);
   }
-  ceres_24ff84((undefined4 *)(puVar15));
+  glog_LogMessage_dtor((undefined4 *)(puVar15));
 LAB_000dcf3c:
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x18));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x18));
   return 0;
 }
 
-// ---- FUN_000de02c @ 0xde02c [between]
-void FUN_000de02c(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_region_edge_realloc_insert_2 @ 0xde02c [between]
+void vector_region_edge_realloc_insert_2(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -2505,8 +2505,8 @@ LAB_000de072:
   return;
 }
 
-// ---- FUN_000de0e0 @ 0xde0e0 [anchor]
-undefined4 FUN_000de0e0(int param_1,int param_2,int param_3)
+// ---- RegionGraph_set_region_result @ 0xde0e0 [anchor]
+undefined4 RegionGraph_set_region_result(int self,int param_2,int param_3)
 
 {
   int iVar1;
@@ -2519,8 +2519,8 @@ undefined4 FUN_000de0e0(int param_1,int param_2,int param_3)
   undefined4 *puVar8;
   undefined4 *puVar9;
   undefined4 *puVar10;
-  undefined4 auStack_50 [2];
-  undefined4 local_48;
+  undefined4 log_msg [2];
+  undefined4 log_msg_2;
   int local_44;
   undefined4 uStack_40;
   undefined4 uStack_3c;
@@ -2529,45 +2529,45 @@ undefined4 FUN_000de0e0(int param_1,int param_2,int param_3)
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x60));
+  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x60));
   if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar1);
   }
-  ceres_24f8a8((undefined4 *)(auStack_50),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                ,(undefined4)(0x10b));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_50)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"set_region_result(result=",0x19);
   poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,param_2));
   std____ostream_insert_char_std__char_traits_char(poVar2,", node_id=",10);
   poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,param_3));
   std____ostream_insert_char_std__char_traits_char(poVar2,")",1);
-  ceres_24ff84((undefined4 *)(auStack_50));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   if (param_2 == 1) {
-    iVar1 = *(int *)(param_1 + 0x54);
+    iVar1 = *(int *)(self + 0x54);
     if (iVar1 < 0) goto LAB_000de166;
-    puVar7 = (__typeof__(puVar7))(*(undefined4 **)(param_1 + 0x1c));
-    if ((int)puVar7 - *(int *)(param_1 + 0x18) >> 5 <= iVar1) goto LAB_000de166;
-    puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(param_1 + 0x18) + iVar1 * 0x20));
-    puVar9 = (__typeof__(puVar9))(*(undefined4 **)(param_1 + 0x34));
-    local_48 = *puVar8;
+    puVar7 = (__typeof__(puVar7))(*(undefined4 **)(self + 0x1c));
+    if ((int)puVar7 - *(int *)(self + 0x18) >> 5 <= iVar1) goto LAB_000de166;
+    puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(self + 0x18) + iVar1 * 0x20));
+    puVar9 = (__typeof__(puVar9))(*(undefined4 **)(self + 0x34));
+    log_msg_2 = *puVar8;
     uStack_40 = puVar8[2];
     uStack_3c = puVar8[3];
     local_38 = puVar8[4];
     uStack_34 = puVar8[5];
     uStack_30 = puVar8[6];
     uStack_2c = puVar8[7];
-    if (puVar9 == *(undefined4 **)(param_1 + 0x38)) {
+    if (puVar9 == *(undefined4 **)(self + 0x38)) {
       local_44 = param_3;
-      FUN_000de02c((undefined4 *)((undefined4 *)(param_1 + 0x30)),(undefined4 *)(&local_48));
+      vector_region_edge_realloc_insert_2((undefined4 *)((undefined4 *)(self + 0x30)),(undefined4 *)(&log_msg_2));
 LAB_000de3ae:
-      puVar7 = (__typeof__(puVar7))(*(undefined4 **)(param_1 + 0x1c));
-      puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(param_1 + 0x18) + *(int *)(param_1 + 0x54) * 0x20));
+      puVar7 = (__typeof__(puVar7))(*(undefined4 **)(self + 0x1c));
+      puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(self + 0x18) + *(int *)(self + 0x54) * 0x20));
     }
     else {
       if (puVar9 != (undefined4 *)0x0) {
-        *puVar9 = local_48;
+        *puVar9 = log_msg_2;
         puVar9[1] = param_3;
         puVar9[2] = uStack_40;
         puVar9[3] = uStack_3c;
@@ -2576,35 +2576,35 @@ LAB_000de3ae:
         puVar9[6] = uStack_30;
         puVar9[7] = uStack_2c;
       }
-      *(undefined4 **)(param_1 + 0x34) = (__typeof__(*(undefined4 **)(param_1 + 0x34)))(puVar9 + 8);
+      *(undefined4 **)(self + 0x34) = (__typeof__(*(undefined4 **)(self + 0x34)))(puVar9 + 8);
       local_44 = param_3;
     }
   }
   else {
     if (param_2 != 2) {
       if (param_2 == 0) {
-        iVar1 = *(int *)(param_1 + 0x54);
+        iVar1 = *(int *)(self + 0x54);
         if (-1 < iVar1) {
-          puVar7 = (__typeof__(puVar7))(*(undefined4 **)(param_1 + 0x1c));
-          if (iVar1 < (int)puVar7 - *(int *)(param_1 + 0x18) >> 5) {
-            puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(param_1 + 0x18) + iVar1 * 0x20));
-            puVar9 = (__typeof__(puVar9))(*(undefined4 **)(param_1 + 0x40));
-            local_48 = *puVar8;
+          puVar7 = (__typeof__(puVar7))(*(undefined4 **)(self + 0x1c));
+          if (iVar1 < (int)puVar7 - *(int *)(self + 0x18) >> 5) {
+            puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(self + 0x18) + iVar1 * 0x20));
+            puVar9 = (__typeof__(puVar9))(*(undefined4 **)(self + 0x40));
+            log_msg_2 = *puVar8;
             uStack_40 = puVar8[2];
             uStack_3c = puVar8[3];
             local_38 = puVar8[4];
             uStack_34 = puVar8[5];
             uStack_30 = puVar8[6];
             uStack_2c = puVar8[7];
-            if (puVar9 == *(undefined4 **)(param_1 + 0x44)) {
+            if (puVar9 == *(undefined4 **)(self + 0x44)) {
               local_44 = param_3;
-              FUN_000de02c((undefined4 *)((undefined4 *)(param_1 + 0x3c)),(undefined4 *)(&local_48));
-              puVar7 = (__typeof__(puVar7))(*(undefined4 **)(param_1 + 0x1c));
-              puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(param_1 + 0x18) + *(int *)(param_1 + 0x54) * 0x20));
+              vector_region_edge_realloc_insert_2((undefined4 *)((undefined4 *)(self + 0x3c)),(undefined4 *)(&log_msg_2));
+              puVar7 = (__typeof__(puVar7))(*(undefined4 **)(self + 0x1c));
+              puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(self + 0x18) + *(int *)(self + 0x54) * 0x20));
             }
             else {
               if (puVar9 != (undefined4 *)0x0) {
-                *puVar9 = local_48;
+                *puVar9 = log_msg_2;
                 puVar9[1] = param_3;
                 puVar9[2] = uStack_40;
                 puVar9[3] = uStack_3c;
@@ -2613,43 +2613,43 @@ LAB_000de3ae:
                 puVar9[6] = uStack_30;
                 puVar9[7] = uStack_2c;
               }
-              *(undefined4 **)(param_1 + 0x40) = (__typeof__(*(undefined4 **)(param_1 + 0x40)))(puVar9 + 8);
+              *(undefined4 **)(self + 0x40) = (__typeof__(*(undefined4 **)(self + 0x40)))(puVar9 + 8);
               local_44 = param_3;
             }
             puVar9 = (__typeof__(puVar9))(puVar8 + 8);
             if ((puVar9 != puVar7) && (0x1f < (int)puVar7 - (int)puVar9)) {
               memmove(puVar8,puVar9,(int)puVar7 - (int)puVar9);
             }
-            *(undefined4 **)(param_1 + 0x1c) = (__typeof__(*(undefined4 **)(param_1 + 0x1c)))(puVar7 + -8);
+            *(undefined4 **)(self + 0x1c) = (__typeof__(*(undefined4 **)(self + 0x1c)))(puVar7 + -8);
           }
         }
-        puVar7 = (__typeof__(puVar7))(*(undefined4 **)(param_1 + 0x30));
-        puVar8 = (__typeof__(puVar8))(*(undefined4 **)(param_1 + 0x34));
+        puVar7 = (__typeof__(puVar7))(*(undefined4 **)(self + 0x30));
+        puVar8 = (__typeof__(puVar8))(*(undefined4 **)(self + 0x34));
         if (puVar8 != puVar7) {
           puVar9 = (__typeof__(puVar9))(puVar7 + 0x17);
           do {
             while (HintPreloadData(puVar9), 2 < (int)puVar9[-0x10]) {
-              ceres_24f8a8((undefined4 *)(&local_48),
+              glog_LogMessage_ctor((undefined4 *)(&log_msg_2),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_graph.cpp")
                            ,(undefined4)(0x116));
-              poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_48)));
+              poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_2)));
               std____ostream_insert_char_std__char_traits_char(poVar2,"  drop edge src=",0x10);
               poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,puVar9[-0x17]));
               std____ostream_insert_char_std__char_traits_char(poVar2,",dst=",5);
               poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,puVar9[-0x16]));
               std____ostream_insert_char_std__char_traits_char(poVar2,", tried=",8);
               std__ostream__operator(poVar2,puVar9[-0x10]);
-              ceres_24ff84((undefined4 *)(&local_48));
+              glog_LogMessage_dtor((undefined4 *)(&log_msg_2));
 LAB_000de26c:
               puVar7 = (__typeof__(puVar7))(puVar7 + 8);
               puVar9 = (__typeof__(puVar9))(puVar9 + 8);
               if (puVar8 == puVar7) goto LAB_000de2bc;
             }
-            puVar10 = (__typeof__(puVar10))(*(undefined4 **)(param_1 + 0x1c));
-            puVar5 = (__typeof__(puVar5))(*(undefined4 **)(param_1 + 0x20));
+            puVar10 = (__typeof__(puVar10))(*(undefined4 **)(self + 0x1c));
+            puVar5 = (__typeof__(puVar5))(*(undefined4 **)(self + 0x20));
             puVar9[-0x16] = 0xffffffff;
             if (puVar10 == puVar5) {
-              FUN_000de02c((undefined4 *)((undefined4 *)(param_1 + 0x18)),(undefined4 *)(puVar7));
+              vector_region_edge_realloc_insert_2((undefined4 *)((undefined4 *)(self + 0x18)),(undefined4 *)(puVar7));
               goto LAB_000de26c;
             }
             if (puVar10 != (undefined4 *)0x0) {
@@ -2670,35 +2670,35 @@ LAB_000de26c:
             }
             puVar7 = (__typeof__(puVar7))(puVar7 + 8);
             puVar9 = (__typeof__(puVar9))(puVar9 + 8);
-            *(undefined4 **)(param_1 + 0x1c) = (__typeof__(*(undefined4 **)(param_1 + 0x1c)))(puVar10 + 8);
+            *(undefined4 **)(self + 0x1c) = (__typeof__(*(undefined4 **)(self + 0x1c)))(puVar10 + 8);
           } while (puVar8 != puVar7);
 LAB_000de2bc:
-          puVar7 = (__typeof__(puVar7))(*(undefined4 **)(param_1 + 0x30));
+          puVar7 = (__typeof__(puVar7))(*(undefined4 **)(self + 0x30));
         }
-        *(undefined4 **)(param_1 + 0x34) = (__typeof__(*(undefined4 **)(param_1 + 0x34)))(puVar7);
+        *(undefined4 **)(self + 0x34) = (__typeof__(*(undefined4 **)(self + 0x34)))(puVar7);
       }
       goto LAB_000de166;
     }
-    iVar1 = *(int *)(param_1 + 0x54);
+    iVar1 = *(int *)(self + 0x54);
     if (iVar1 < 0) goto LAB_000de166;
-    puVar7 = (__typeof__(puVar7))(*(undefined4 **)(param_1 + 0x1c));
-    if ((int)puVar7 - *(int *)(param_1 + 0x18) >> 5 <= iVar1) goto LAB_000de166;
-    puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(param_1 + 0x18) + iVar1 * 0x20));
-    puVar9 = (__typeof__(puVar9))(*(undefined4 **)(param_1 + 0x4c));
-    local_48 = *puVar8;
+    puVar7 = (__typeof__(puVar7))(*(undefined4 **)(self + 0x1c));
+    if ((int)puVar7 - *(int *)(self + 0x18) >> 5 <= iVar1) goto LAB_000de166;
+    puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(self + 0x18) + iVar1 * 0x20));
+    puVar9 = (__typeof__(puVar9))(*(undefined4 **)(self + 0x4c));
+    log_msg_2 = *puVar8;
     uStack_40 = puVar8[2];
     uStack_3c = puVar8[3];
     local_38 = puVar8[4];
     uStack_34 = puVar8[5];
     uStack_30 = puVar8[6];
     uStack_2c = puVar8[7];
-    if (puVar9 == *(undefined4 **)(param_1 + 0x50)) {
+    if (puVar9 == *(undefined4 **)(self + 0x50)) {
       local_44 = param_3;
-      FUN_000de02c((undefined4 *)((undefined4 *)(param_1 + 0x48)),(undefined4 *)(&local_48));
+      vector_region_edge_realloc_insert_2((undefined4 *)((undefined4 *)(self + 0x48)),(undefined4 *)(&log_msg_2));
       goto LAB_000de3ae;
     }
     if (puVar9 != (undefined4 *)0x0) {
-      *puVar9 = local_48;
+      *puVar9 = log_msg_2;
       puVar9[1] = param_3;
       puVar9[2] = uStack_40;
       puVar9[3] = uStack_3c;
@@ -2707,17 +2707,17 @@ LAB_000de2bc:
       puVar9[6] = uStack_30;
       puVar9[7] = uStack_2c;
     }
-    *(undefined4 **)(param_1 + 0x4c) = (__typeof__(*(undefined4 **)(param_1 + 0x4c)))(puVar9 + 8);
+    *(undefined4 **)(self + 0x4c) = (__typeof__(*(undefined4 **)(self + 0x4c)))(puVar9 + 8);
     local_44 = param_3;
   }
   puVar9 = (__typeof__(puVar9))(puVar8 + 8);
   if ((puVar9 != puVar7) && (0x1f < (int)puVar7 - (int)puVar9)) {
     memmove(puVar8,puVar9,(int)puVar7 - (int)puVar9);
   }
-  *(undefined4 **)(param_1 + 0x1c) = (__typeof__(*(undefined4 **)(param_1 + 0x1c)))(puVar7 + -8);
+  *(undefined4 **)(self + 0x1c) = (__typeof__(*(undefined4 **)(self + 0x1c)))(puVar7 + -8);
 LAB_000de166:
-  *(undefined4 *)(param_1 + 0x54) = 0xffffffff;
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x60));
+  *(undefined4 *)(self + 0x54) = 0xffffffff;
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x60));
   return 0;
 }
 

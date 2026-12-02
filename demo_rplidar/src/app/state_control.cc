@@ -3,113 +3,113 @@
 // Address range 0x9b4d8-0x9bd90, 13 functions; attribution evidence: anchor 5, between 2, boundary 6
 #include "decomp.hpp"
 
-// ---- FUN_0009b4d8 @ 0x9b4d8 [boundary]
-void FUN_0009b4d8(int param_1)
+// ---- StateControl_finish_pending_pause @ 0x9b4d8 [boundary]
+void StateControl_finish_pending_pause(int self)
 
 {
-  if (*(char *)(param_1 + 1) != '\0') {
-    if (*(int *)(param_1 + 4) == 5) {
-      *(undefined4 *)(param_1 + 4) = 3;
-      *(undefined1 *)(param_1 + 1) = 0;
+  if (*(char *)(self + 1) != '\0') {
+    if (*(int *)(self + 4) == 5) {
+      *(undefined4 *)(self + 4) = 3;
+      *(undefined1 *)(self + 1) = 0;
     }
   }
   return;
 }
 
-// ---- FUN_0009b4ec @ 0x9b4ec [boundary]
-void FUN_0009b4ec(undefined1 *param_1)
+// ---- StateControl_set_pending @ 0x9b4ec [boundary]
+void StateControl_set_pending(undefined1 *param_1)
 
 {
   *param_1 = 1;
   return;
 }
 
-// ---- FUN_0009b4f4 @ 0x9b4f4 [boundary]
-byte FUN_0009b4f4(byte *param_1)
+// ---- StateControl_is_idle @ 0x9b4f4 [boundary]
+byte StateControl_is_idle(byte *param_1)
 
 {
   return *param_1 ^ 1;
 }
 
-// ---- FUN_0009b4fc @ 0x9b4fc [boundary]
-void FUN_0009b4fc(void)
+// ---- hoslam_reset_modules @ 0x9b4fc [boundary]
+void hoslam_reset_modules(void)
 
 {
-  FUN_000618f8();
-  FUN_000d55b8();
-  FUN_000a3eb4();
+  hoslam_send_reset_map_msg();
+  definded_rects_clear();
+  VirtualWall_instance_clear();
   return;
 }
 
-// ---- FUN_0009b510 @ 0x9b510 [boundary]
-void FUN_0009b510(int param_1,undefined4 param_2)
+// ---- StateControl_set_state @ 0x9b510 [boundary]
+void StateControl_set_state(int self,undefined4 param_2)
 
 {
-  *(undefined4 *)(param_1 + 0x3c) = param_2;
+  *(undefined4 *)(self + 0x3c) = param_2;
   return;
 }
 
-// ---- FUN_0009b514 @ 0x9b514 [boundary]
-bool FUN_0009b514(int param_1)
+// ---- StateControl_state_is_2_or_4 @ 0x9b514 [boundary]
+bool StateControl_state_is_2_or_4(int self)
 
 {
-  return (*(int *)(param_1 + 0x3c) - 2U & 0xfffffffd) == 0;
+  return (*(int *)(self + 0x3c) - 2U & 0xfffffffd) == 0;
 }
 
-// ---- FUN_0009b524 @ 0x9b524 [anchor]
-void FUN_0009b524(char *param_1)
+// ---- StateControl_wait_save_map @ 0x9b524 [anchor]
+void StateControl_wait_save_map(char *param_1)
 
 {
   char cVar1;
-  ostream *poVar2;
-  longlong lVar3;
-  longlong lVar4;
+  ostream *log_stream;
+  longlong t_start;
+  longlong t_end;
   ulonglong uVar5;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
-  while (cVar1 = FUN_00048ebc((int)(1)), cVar1 != '\0') {
-    FUN_0004be64((int)(0x32));
+  while (cVar1 = hoslam_locked_accessor_48ebc((int)(1)), cVar1 != '\0') {
+    sleep_ms((int)(0x32));
   }
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0xb9));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-  std____ostream_insert_char_std__char_traits_char(poVar2,"wait save map ok",0x10);
-  ceres_24ff84((undefined4 *)(auStack_20));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"wait save map ok",0x10);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   *param_1 = '\0';
-  FUN_00048dfc((int)(0));
-  lVar3 = FUN_0004be44();
+  hoslam_locked_accessor_48dfc((int)(0));
+  t_start = now_ms();
   cVar1 = *param_1;
   while (cVar1 == '\0') {
-    FUN_0004be64((int)(0x32));
+    sleep_ms((int)(0x32));
     cVar1 = *param_1;
   }
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0xc0));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-  std____ostream_insert_char_std__char_traits_char(poVar2,"reset time=",0xb);
-  lVar4 = FUN_0004be44();
-  uVar5 = __aeabi_uldivmod(lVar4 - lVar3,1000);
-  std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar5 >> 0x20),poVar2));
-  ceres_24ff84((undefined4 *)(auStack_20));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"reset time=",0xb);
+  t_end = now_ms();
+  uVar5 = __aeabi_uldivmod(t_end - t_start,1000);
+  std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar5 >> 0x20),log_stream));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_0009b5e4 @ 0x9b5e4 [anchor]
-void FUN_0009b5e4(int param_1)
+// ---- StateControl_wait_relocation @ 0x9b5e4 [anchor]
+void StateControl_wait_relocation(int self)
 
 {
-  ostream *poVar1;
+  ostream *log_stream;
   int iVar2;
   uint uVar3;
-  longlong lVar4;
-  longlong lVar5;
+  longlong t_start;
+  longlong t_end;
   ulonglong uVar6;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
-  *(undefined4 *)(param_1 + 0x3c) = 1;
-  FUN_00048dfc((int)(2));
-  lVar4 = FUN_0004be44();
-  if (*(int *)(param_1 + 0x3c) == 1) {
+  *(undefined4 *)(self + 0x3c) = 1;
+  hoslam_locked_accessor_48dfc((int)(2));
+  t_start = now_ms();
+  if (*(int *)(self + 0x3c) == 1) {
     do {
       DataMemoryBarrier(0x1b);
       uVar3 = DAT_0048e548 & 1;
@@ -132,47 +132,47 @@ void FUN_0009b5e4(int param_1)
         __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
       }
       if (DAT_0048e559 != '\0') {
-        ceres_24f8a8((undefined4 *)(auStack_30),
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),
                      (undefined4)(0xd6));
-        poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
         std____ostream_insert_char_std__char_traits_char
-                  (poVar1,"relocation:laser error,exit!",0x1c);
-        ceres_24ff84((undefined4 *)(auStack_30));
-        FUN_00048e58((int)(2));
-        *(undefined4 *)(param_1 + 0x3c) = 3;
+                  (log_stream,"relocation:laser error,exit!",0x1c);
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
+        hoslam_locked_accessor_48e58((int)(2));
+        *(undefined4 *)(self + 0x3c) = 3;
       }
-      FUN_0004be64((int)(0x32));
-    } while (*(int *)(param_1 + 0x3c) == 1);
+      sleep_ms((int)(0x32));
+    } while (*(int *)(self + 0x3c) == 1);
   }
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0xdc));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
-  std____ostream_insert_char_std__char_traits_char(poVar1,"relocate time=",0xe);
-  lVar5 = FUN_0004be44();
-  uVar6 = __aeabi_uldivmod(lVar5 - lVar4,1000);
-  std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar6 >> 0x20),poVar1));
-  ceres_24ff84((undefined4 *)(auStack_30));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"relocate time=",0xe);
+  t_end = now_ms();
+  uVar6 = __aeabi_uldivmod(t_end - t_start,1000);
+  std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar6 >> 0x20),log_stream));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_0009b74c @ 0x9b74c [anchor]
-void FUN_0009b74c(int param_1,int param_2)
+// ---- StateControl_set_laser_power @ 0x9b74c [anchor]
+void StateControl_set_laser_power(int self,int param_2)
 
 {
   byte bVar1;
-  bool bVar2;
+  bool file_exists;
   int iVar3;
-  ostream *poVar4;
-  size_t sVar5;
+  ostream *log_stream;
+  size_t len;
   undefined4 *puVar6;
   uint uVar7;
   char *pcVar8;
   int *piVar9;
   undefined1 local_85;
   int local_84;
-  undefined4 auStack_80 [2];
-  undefined4 auStack_78 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
   undefined1 *local_70;
   int local_6c;
   undefined1 local_68 [16];
@@ -186,14 +186,14 @@ void FUN_0009b74c(int param_1,int param_2)
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  iVar3 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x10));
+  iVar3 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x10));
   if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar3);
   }
-  if (*(int *)(param_1 + 0x30) != 0) {
+  if (*(int *)(self + 0x30) != 0) {
     local_85 = (char)param_2;
-    (**(code **)(param_1 + 0x34))(param_1 + 0x28,&local_85);
+    (**(code **)(self + 0x34))(self + 0x28,&local_85);
   }
   if (param_2 == 0) {
     pcVar8 = (__typeof__(pcVar8))((char *)&DAT_003d069c);
@@ -202,15 +202,15 @@ void FUN_0009b74c(int param_1,int param_2)
     pcVar8 = (__typeof__(pcVar8))("on");
   }
   printf("set_laser %s\n",pcVar8);
-  ceres_24f8a8((undefined4 *)(auStack_80),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0xf2));
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_80)));
-  std____ostream_insert_char_std__char_traits_char(poVar4,"set_laser ",10);
-  sVar5 = strlen(pcVar8);
-  std____ostream_insert_char_std__char_traits_char(poVar4,pcVar8,sVar5);
-  ceres_24ff84((undefined4 *)(auStack_80));
-  *(char *)(param_1 + 0x40) = (char)param_2;
-  if (*(char *)(param_1 + 0xc) != '\0') goto LAB_0009b7e2;
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"set_laser ",10);
+  len = strlen(pcVar8);
+  std____ostream_insert_char_std__char_traits_char(log_stream,pcVar8,len);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *(char *)(self + 0x40) = (char)param_2;
+  if (*(char *)(self + 0xc) != '\0') goto LAB_0009b7e2;
   uVar7 = (uint)DAT_0048f638;
   DataMemoryBarrier(0x1b);
   if (((DAT_0048f638 & 1) == 0) && (iVar3 = __cxa_guard_acquire(&DAT_0048f638), iVar3 != 0)) {
@@ -246,12 +246,12 @@ void FUN_0009b74c(int param_1,int param_2)
       strlen(pcVar8);
       std____cxx11__string___M_replace(0x48f660,0,DAT_0048f664,(uint)pcVar8);
     }
-    ceres_24f8a8((undefined4 *)(auStack_78),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0xff));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_78)));
-    std____ostream_insert_char_std__char_traits_char(poVar4,"GPIO_HOSLAM_RADAR_POWER=",0x18);
-    std____ostream_insert_char_std__char_traits_char(poVar4,DAT_0048f660,(int)DAT_0048f664);
-    ceres_24ff84((undefined4 *)(auStack_78));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"GPIO_HOSLAM_RADAR_POWER=",0x18);
+    std____ostream_insert_char_std__char_traits_char(log_stream,DAT_0048f660,(int)DAT_0048f664);
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
     local_6c = 0;
     local_68[0] = 0;
     local_70 = (__typeof__(local_70))(local_68);
@@ -373,8 +373,8 @@ LAB_0009ba5e:
       operator_delete(local_58);
     }
   }
-  bVar2 = FUN_0004e134((undefined4 *)(&DAT_0048f678));
-  if (bVar2) {
+  file_exists = AmFileExists((undefined4 *)(&DAT_0048f678));
+  if (file_exists) {
     if (param_2 != 0) goto LAB_0009ba94;
 LAB_0009ba84:
     pcVar8 = (__typeof__(pcVar8))("0");
@@ -392,23 +392,23 @@ LAB_0009ba84:
     *(undefined2 *)(local_40 + 5) = 0x7472;
     local_3c = local_84;
     *(char *)((int)local_40 + local_84) = '\0';
-    FUN_0004bfec((undefined4 *)(&local_40),(char *)(DAT_0048f660),(int)(2));
+    write_sysfs_file((undefined4 *)(&local_40),(char *)(DAT_0048f660),(int)(2));
     if (local_40 != &local_38) {
       operator_delete(local_40);
     }
-    FUN_0004bfec((undefined4 *)(&DAT_0048f648),(char *)("out"),(int)(3));
+    write_sysfs_file((undefined4 *)(&DAT_0048f648),(char *)("out"),(int)(3));
     if (param_2 == 0) goto LAB_0009ba84;
 LAB_0009ba94:
     pcVar8 = (__typeof__(pcVar8))("1");
   }
-  FUN_0004bfec((undefined4 *)(&DAT_0048f678),(char *)(pcVar8),(int)(1));
+  write_sysfs_file((undefined4 *)(&DAT_0048f678),(char *)(pcVar8),(int)(1));
 LAB_0009b7e2:
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x10));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x10));
   return;
 }
 
-// ---- FUN_0009bd08 @ 0x9bd08 [between]
-int FUN_0009bd08(int param_1)
+// ---- StateControl_is_state_1_2_or_4 @ 0x9bd08 [between]
+int StateControl_is_state_1_2_or_4(int self)
 
 {
   int iVar1;
@@ -417,7 +417,7 @@ int FUN_0009bd08(int param_1)
   bool bVar4;
   bool bVar5;
   
-  uVar2 = *(uint *)(param_1 + 4);
+  uVar2 = *(uint *)(self + 4);
   iVar1 = uVar2 - 1;
   bVar5 = 3 < uVar2;
   bVar3 = uVar2 == 4;
@@ -434,21 +434,21 @@ int FUN_0009bd08(int param_1)
   return iVar1;
 }
 
-// ---- FUN_0009bd1c @ 0x9bd1c [anchor]
-void FUN_0009bd1c(int param_1,undefined1 param_2)
+// ---- StateControl_set_cal_state @ 0x9bd1c [anchor]
+void StateControl_set_cal_state(int self,undefined1 param_2)
 
 {
-  ostream *poVar1;
+  ostream *log_stream;
   char *pcVar2;
   int iVar3;
-  undefined4 auStack_18 [2];
+  undefined4 log_msg [2];
   
-  *(undefined1 *)(param_1 + 0x41) = param_2;
-  ceres_24f8a8((undefined4 *)(auStack_18),
+  *(undefined1 *)(self + 0x41) = param_2;
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x116));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-  std____ostream_insert_char_std__char_traits_char(poVar1,"set_cal_state ",0xe);
-  if (*(char *)(param_1 + 0x41) == '\0') {
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"set_cal_state ",0xe);
+  if (*(char *)(self + 0x41) == '\0') {
     iVar3 = 3;
     pcVar2 = (__typeof__(pcVar2))((char *)&DAT_003d069c);
   }
@@ -456,196 +456,196 @@ void FUN_0009bd1c(int param_1,undefined1 param_2)
     iVar3 = 2;
     pcVar2 = (__typeof__(pcVar2))("on");
   }
-  std____ostream_insert_char_std__char_traits_char(poVar1,pcVar2,iVar3);
-  ceres_24ff84((undefined4 *)(auStack_18));
+  std____ostream_insert_char_std__char_traits_char(log_stream,pcVar2,iVar3);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_0009bd88 @ 0x9bd88 [between]
-undefined1 FUN_0009bd88(int param_1)
+// ---- StateControl_get_cal_state @ 0x9bd88 [between]
+undefined1 StateControl_get_cal_state(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0x41);
+  return *(undefined1 *)(self + 0x41);
 }
 
-// ---- FUN_0009bd90 @ 0x9bd90 [anchor]
-void FUN_0009bd90(char *param_1,int param_2)
+// ---- StateControl_command @ 0x9bd90 [anchor]
+void StateControl_command(char *self,int param_2)
 
 {
   bool bVar1;
-  ostream *poVar2;
-  undefined1 *puVar3;
+  ostream *log_stream;
+  undefined1 *map_data;
   int iVar4;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
   switch(param_2) {
   case 0:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x1e));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"reset hoslam...",0xf);
-    ceres_24ff84((undefined4 *)(auStack_20));
-    param_1[4] = '\x06';
-    param_1[5] = '\0';
-    param_1[6] = '\0';
-    param_1[7] = '\0';
-    FUN_0009b74c((int)((int)param_1),(int)(0));
-    FUN_0009b524((char *)(param_1));
-    param_1[4] = '\x01';
-    param_1[5] = '\0';
-    param_1[6] = '\0';
-    param_1[7] = '\0';
-    param_1[0x38] = '\0';
-    param_1[0x39] = '\0';
-    param_1[0x3a] = '\0';
-    param_1[0x3b] = '\0';
-    FUN_00048dfc((int)(0x22));
-    FUN_00048dfc((int)(0x24));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"reset hoslam...",0xf);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    self[4] = '\x06';
+    self[5] = '\0';
+    self[6] = '\0';
+    self[7] = '\0';
+    StateControl_set_laser_power((int)((int)self),(int)(0));
+    StateControl_wait_save_map((char *)(self));
+    self[4] = '\x01';
+    self[5] = '\0';
+    self[6] = '\0';
+    self[7] = '\0';
+    self[0x38] = '\0';
+    self[0x39] = '\0';
+    self[0x3a] = '\0';
+    self[0x3b] = '\0';
+    hoslam_locked_accessor_48dfc((int)(0x22));
+    hoslam_locked_accessor_48dfc((int)(0x24));
     break;
   case 1:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x28));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"pause hoslam...",0xf);
-    ceres_24ff84((undefined4 *)(auStack_20));
-    FUN_0009b74c((int)((int)param_1),(int)(0));
-    puVar3 = (__typeof__(puVar3))(FUN_00030b88());
-    FUN_000ae278((int)((int)puVar3));
-    param_1[4] = '\x02';
-    param_1[5] = '\0';
-    param_1[6] = '\0';
-    param_1[7] = '\0';
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"pause hoslam...",0xf);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    StateControl_set_laser_power((int)((int)self),(int)(0));
+    map_data = (__typeof__(map_data))(MapData_instance());
+    Relocation_start_trajectory_locked((int)((int)map_data));
+    self[4] = '\x02';
+    self[5] = '\0';
+    self[6] = '\0';
+    self[7] = '\0';
     break;
   case 2:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x2e));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"resume hoslam...",0x10);
-    ceres_24ff84((undefined4 *)(auStack_20));
-    param_1[4] = '\x05';
-    param_1[5] = '\0';
-    param_1[6] = '\0';
-    param_1[7] = '\0';
-    param_1[1] = '\x01';
-    FUN_0009b74c((int)((int)param_1),(int)(1));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"resume hoslam...",0x10);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    self[4] = '\x05';
+    self[5] = '\0';
+    self[6] = '\0';
+    self[7] = '\0';
+    self[1] = '\x01';
+    StateControl_set_laser_power((int)((int)self),(int)(1));
     break;
   case 3:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x35));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"reset async hoslam...",0x15);
-    ceres_24ff84((undefined4 *)(auStack_20));
-    *param_1 = '\0';
-    FUN_00048dfc((int)(0));
-    param_1[4] = '\x05';
-    param_1[5] = '\0';
-    param_1[6] = '\0';
-    param_1[7] = '\0';
-    param_1[1] = '\x01';
-    FUN_0009b74c((int)((int)param_1),(int)(1));
-    param_1[0x38] = '\0';
-    param_1[0x39] = '\0';
-    param_1[0x3a] = '\0';
-    param_1[0x3b] = '\0';
-    FUN_00048dfc((int)(0x22));
-    FUN_00048dfc((int)(0x24));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"reset async hoslam...",0x15);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    *self = '\0';
+    hoslam_locked_accessor_48dfc((int)(0));
+    self[4] = '\x05';
+    self[5] = '\0';
+    self[6] = '\0';
+    self[7] = '\0';
+    self[1] = '\x01';
+    StateControl_set_laser_power((int)((int)self),(int)(1));
+    self[0x38] = '\0';
+    self[0x39] = '\0';
+    self[0x3a] = '\0';
+    self[0x3b] = '\0';
+    hoslam_locked_accessor_48dfc((int)(0x22));
+    hoslam_locked_accessor_48dfc((int)(0x24));
     break;
   case 4:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x59));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"sleeping hoslam...",0x12);
-    std__ostream__operator(poVar2,*(int *)(param_1 + 4));
-    ceres_24ff84((undefined4 *)(auStack_20));
-    bVar1 = FUN_000e045c();
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"sleeping hoslam...",0x12);
+    std__ostream__operator(log_stream,*(int *)(self + 4));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    bVar1 = comm_is_sleeping();
     if (!bVar1) {
-      if (*(int *)(param_1 + 4) == 4) {
+      if (*(int *)(self + 4) == 4) {
         return;
       }
-      *(int *)(param_1 + 8) = *(int *)(param_1 + 4);
-      param_1[4] = '\x04';
-      param_1[5] = '\0';
-      param_1[6] = '\0';
-      param_1[7] = '\0';
+      *(int *)(self + 8) = *(int *)(self + 4);
+      self[4] = '\x04';
+      self[5] = '\0';
+      self[6] = '\0';
+      self[7] = '\0';
       return;
     }
     goto LAB_0009c00c;
   case 5:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x40));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"showmap hoslam...",0x11);
-    ceres_24ff84((undefined4 *)(auStack_20));
-    param_1[0x38] = '\x01';
-    param_1[0x39] = '\0';
-    param_1[0x3a] = '\0';
-    param_1[0x3b] = '\0';
-    FUN_00048dfc((int)(0x23));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"showmap hoslam...",0x11);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    self[0x38] = '\x01';
+    self[0x39] = '\0';
+    self[0x3a] = '\0';
+    self[0x3b] = '\0';
+    hoslam_locked_accessor_48dfc((int)(0x23));
     break;
   case 6:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x50));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"clear hoslam...",0xf);
-    ceres_24ff84((undefined4 *)(auStack_20));
-    FUN_000618f8();
-    FUN_000d55b8();
-    FUN_000a3eb4();
-    FUN_0009b524((char *)(param_1));
-    param_1[4] = '\x05';
-    param_1[5] = '\0';
-    param_1[6] = '\0';
-    param_1[7] = '\0';
-    param_1[1] = '\x01';
-    param_1[0x38] = '\x01';
-    param_1[0x39] = '\0';
-    param_1[0x3a] = '\0';
-    param_1[0x3b] = '\0';
-    FUN_00048dfc((int)(0x23));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"clear hoslam...",0xf);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    hoslam_send_reset_map_msg();
+    definded_rects_clear();
+    VirtualWall_instance_clear();
+    StateControl_wait_save_map((char *)(self));
+    self[4] = '\x05';
+    self[5] = '\0';
+    self[6] = '\0';
+    self[7] = '\0';
+    self[1] = '\x01';
+    self[0x38] = '\x01';
+    self[0x39] = '\0';
+    self[0x3a] = '\0';
+    self[0x3b] = '\0';
+    hoslam_locked_accessor_48dfc((int)(0x23));
     break;
   case 7:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x66));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"sleep hoslam...",0xf);
-    std__ostream__operator(poVar2,*(int *)(param_1 + 4));
-    ceres_24ff84((undefined4 *)(auStack_20));
-    if (*(int *)(param_1 + 4) != 4) {
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"sleep hoslam...",0xf);
+    std__ostream__operator(log_stream,*(int *)(self + 4));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    if (*(int *)(self + 4) != 4) {
       return;
     }
-    param_1[0x38] = '\0';
-    param_1[0x39] = '\0';
-    param_1[0x3a] = '\0';
-    param_1[0x3b] = '\0';
-    FUN_00048dfc((int)(0x22));
-    FUN_00048dfc((int)(0x24));
-    FUN_000a416c();
-    FUN_000e0474((undefined1)(1));
+    self[0x38] = '\0';
+    self[0x39] = '\0';
+    self[0x3a] = '\0';
+    self[0x3b] = '\0';
+    hoslam_locked_accessor_48dfc((int)(0x22));
+    hoslam_locked_accessor_48dfc((int)(0x24));
+    VirtualWall_instance_restore();
+    comm_set_spi_off((undefined1)(1));
 LAB_0009c00c:
-    FUN_00061874();
+    hoslam_sleep();
     break;
   case 8:
   case 9:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x78));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"wake hoslam...",0xe);
-    std__ostream__operator(poVar2,*(int *)(param_1 + 4));
-    ceres_24ff84((undefined4 *)(auStack_20));
-    bVar1 = FUN_000e045c();
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"wake hoslam...",0xe);
+    std__ostream__operator(log_stream,*(int *)(self + 4));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    bVar1 = comm_is_sleeping();
     if (bVar1) {
-      FUN_000e0520((byte)(0));
+      comm_set_mu_off((byte)(0));
     }
-    if (*(int *)(param_1 + 4) == 4) {
-      *(undefined4 *)(param_1 + 4) = *(undefined4 *)(param_1 + 8);
+    if (*(int *)(self + 4) == 4) {
+      *(undefined4 *)(self + 4) = *(undefined4 *)(self + 8);
       if (param_2 == 9) {
         iVar4 = 0x31;
-        *param_1 = '\0';
-        FUN_00061784((uint)(0));
-        if (*param_1 == '\0') {
+        *self = '\0';
+        hoslam_wakeup((uint)(0));
+        if (*self == '\0') {
           do {
-            FUN_0004be64((int)(10));
-            if (*param_1 != '\0') break;
+            sleep_ms((int)(10));
+            if (*self != '\0') break;
             bVar1 = iVar4 != 0;
             iVar4 = iVar4 + -1;
           } while (bVar1);
@@ -653,39 +653,39 @@ LAB_0009c00c:
         else {
           iVar4 = 0x32;
         }
-        ceres_24f8a8((undefined4 *)(auStack_20),
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),
                      (undefined4)(0x88));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-        std____ostream_insert_char_std__char_traits_char(poVar2,"irq wake ",9);
-        std__ostream__operator(poVar2,iVar4);
-        ceres_24ff84((undefined4 *)(auStack_20));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+        std____ostream_insert_char_std__char_traits_char(log_stream,"irq wake ",9);
+        std__ostream__operator(log_stream,iVar4);
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
       }
       else {
-        FUN_00061784((uint)(1));
+        hoslam_wakeup((uint)(1));
       }
-      FUN_000e0474((undefined1)(0));
-      FUN_00062168();
-      FUN_0004be64((int)(800));
-      FUN_000a401c();
+      comm_set_spi_off((undefined1)(0));
+      StateControl_command_helper();
+      sleep_ms((int)(800));
+      VirtualWall_instance_backup();
     }
     break;
   case 10:
-    *param_1 = '\x01';
+    *self = '\x01';
     break;
   case 0xb:
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x48));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"relocate hoslam...",0x12);
-    ceres_24ff84((undefined4 *)(auStack_20));
-    param_1[0x38] = '\0';
-    param_1[0x39] = '\0';
-    param_1[0x3a] = '\0';
-    param_1[0x3b] = '\0';
-    FUN_00048dfc((int)(0x22));
-    FUN_00048dfc((int)(0x24));
-    FUN_0009b5e4((int)((int)param_1));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"relocate hoslam...",0x12);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    self[0x38] = '\0';
+    self[0x39] = '\0';
+    self[0x3a] = '\0';
+    self[0x3b] = '\0';
+    hoslam_locked_accessor_48dfc((int)(0x22));
+    hoslam_locked_accessor_48dfc((int)(0x24));
+    StateControl_wait_relocation((int)((int)self));
   }
   return;
 }

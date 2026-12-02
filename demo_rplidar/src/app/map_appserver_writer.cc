@@ -3,8 +3,8 @@
 // Address range 0x493b0-0x4a740, 13 functions; attribution evidence: anchor 8, between 1, boundary 4
 #include "decomp.hpp"
 
-// ---- FUN_000493b0 @ 0x493b0 [boundary]
-uint * FUN_000493b0(uint *param_1,undefined1 *param_2,int param_3,undefined4 param_4,
+// ---- map_encode_2bit @ 0x493b0 [boundary]
+uint * map_encode_2bit(uint *param_1,undefined1 *param_2,int param_3,undefined4 param_4,
                    undefined1 param_5)
 
 {
@@ -41,7 +41,7 @@ LAB_000493f4:
 }
 
 // ---- MapLocalWriter_vf02 @ 0x49434 [boundary]
-void MapLocalWriter_vf02(int param_1,int *param_2)
+void MapLocalWriter_vf02(int self,int *param_2)
 
 {
   longlong lVar1;
@@ -53,7 +53,7 @@ void MapLocalWriter_vf02(int param_1,int *param_2)
   undefined4 *puVar6;
   uint *puVar7;
   bool bVar8;
-  longlong lVar9;
+  longlong t_start;
   undefined8 uVar10;
   undefined4 local_cb08;
   undefined4 uStack_cb04;
@@ -97,19 +97,19 @@ void MapLocalWriter_vf02(int param_1,int *param_2)
   code *apcStack_b0 [5];
   int iStack_9c;
   
-  lVar9 = FUN_0004be44();
-  lVar1 = lVar9 - *(longlong *)(param_1 + 0x20);
+  t_start = now_ms();
+  lVar1 = t_start - *(longlong *)(self + 0x20);
   iVar5 = (int)((ulonglong)lVar1 >> 0x20);
   bVar8 = iVar5 == 0;
   if (iVar5 == 0) {
     bVar8 = (uint)lVar1 < 0x989681;
   }
-  if ((bVar8) || (bVar8 = FUN_0004be1c(), !bVar8)) {
+  if ((bVar8) || (bVar8 = is_debug_enabled(), !bVar8)) {
     return;
   }
   if (param_2[0xe] * param_2[0xd] < 1) goto LAB_00049806;
-  FUN_0018ffac();
-  FUN_000493b0((uint *)((uint *)apuStack_cae8),(undefined1 *)(vsnprintf),(int)(0x10),(undefined4)("%d"),(undefined1)((char)param_2[0xd]));
+  zlog_get_option_5();
+  map_encode_2bit((uint *)((uint *)apuStack_cae8),(undefined1 *)(vsnprintf),(int)(0x10),(undefined4)("%d"),(undefined1)((char)param_2[0xd]));
   puVar3 = (__typeof__(puVar3))((undefined4 *)
            std____cxx11__string___M_replace((uint)apuStack_cae8,0,(char *)0x0,0x3ce200));
   puVar6 = (__typeof__(puVar6))(puVar3 + 2);
@@ -155,7 +155,7 @@ void MapLocalWriter_vf02(int param_1,int *param_2)
   puVar3[1] = 0;
   iVar5 = param_2[0xe];
   *puVar3 = puVar7;
-  FUN_000493b0((uint *)((uint *)&puStack_caa0),(undefined1 *)(vsnprintf),(int)(0x10),(undefined4)("%d"),(undefined1)((char)iVar5));
+  map_encode_2bit((uint *)((uint *)&puStack_caa0),(undefined1 *)(vsnprintf),(int)(0x10),(undefined4)("%d"),(undefined1)((char)iVar5));
   if (puStack_cab8 == local_cab0) {
     uVar4 = 0xf;
   }
@@ -226,11 +226,11 @@ LAB_000495ca:
   if (apuStack_cae8[0] != auStack_cae0) {
     operator_delete(apuStack_cae8[0]);
   }
-  FUN_0018fff0((int *)((int *)&local_ca88),(undefined4 *)((undefined4 *)(param_1 + 4)),(uint)(0x14));
+  zlog_stream_write((int *)((int *)&local_ca88),(undefined4 *)((undefined4 *)(self + 4)),(uint)(0x14));
   if (iStack_9c == 0) {
     std__ostream__write((char *)&local_ca88,(int)puStack_cb00);
     std__ostream__write((char *)&local_ca88,*param_2);
-    FUN_00190648((int *)((int *)&local_ca88));
+    zlog_stream_flush((int *)((int *)&local_ca88));
   }
   local_ca88 = (__typeof__(local_ca88))((undefined4 *)&DAT_0045f424);
   apcStack_b0[0] = (__typeof__(apcStack_b0[0]))((code *)&DAT_0045f438);
@@ -268,10 +268,10 @@ LAB_000495ca:
     operator_delete(puStack_cb00);
   }
 LAB_00049806:
-  local_cb08 = (undefined4)lVar9;
-  uStack_cb04 = (undefined4)((ulonglong)lVar9 >> 0x20);
-  *(undefined4 *)(param_1 + 0x20) = local_cb08;
-  *(undefined4 *)(param_1 + 0x24) = uStack_cb04;
+  local_cb08 = (undefined4)t_start;
+  uStack_cb04 = (undefined4)((ulonglong)t_start >> 0x20);
+  *(undefined4 *)(self + 0x20) = local_cb08;
+  *(undefined4 *)(self + 0x24) = uStack_cb04;
   return;
 }
 
@@ -283,55 +283,55 @@ void MapAppserverWriter_vf05(void)
 }
 
 // ---- MapAppserverWriter_vf08 @ 0x49940 [boundary]
-void MapAppserverWriter_vf08(int param_1,undefined4 param_2)
+void MapAppserverWriter_vf08(int self,undefined4 param_2)
 
 {
-  *(undefined4 *)(param_1 + 0x2c) = param_2;
+  *(undefined4 *)(self + 0x2c) = param_2;
   return;
 }
 
 // ---- MapAppserverWriter_vf01 @ 0x49944 [anchor]
-undefined4 * MapAppserverWriter_vf01(undefined4 *param_1)
+undefined4 * MapAppserverWriter_vf01(undefined4 *self)
 
 {
   int iVar1;
-  ostream *poVar2;
-  undefined4 auStack_18 [3];
+  ostream *log_stream;
+  undefined4 log_msg [3];
   
-  *param_1 = &PTR_MapAppserverWriter_vf00_1_0045f4f0;
-  iVar1 = shmdt((void *)param_1[7]);
+  *self = &PTR_MapAppserverWriter_vf00_1_0045f4f0;
+  iVar1 = shmdt((void *)self[7]);
   if (iVar1 == -1) {
-    ceres_24f8a8((undefined4 *)(auStack_18),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                  ,(undefined4)(0x9a));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"shmdt fail",10);
-    ceres_24ff84((undefined4 *)(auStack_18));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"shmdt fail",10);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
-  operator_delete_ov2(param_1,0x30);
-  return (undefined4 *)(param_1);
+  operator_delete_ov2(self,0x30);
+  return (undefined4 *)(self);
 }
 
 // ---- MapAppserverWriter_vf00 @ 0x4999c [anchor]
-undefined4 * MapAppserverWriter_vf00(undefined4 *param_1)
+undefined4 * MapAppserverWriter_vf00(undefined4 *self)
 
 {
   int iVar1;
-  ostream *poVar2;
-  undefined4 auStack_18 [3];
+  ostream *log_stream;
+  undefined4 log_msg [3];
   
-  *param_1 = &PTR_MapAppserverWriter_vf00_1_0045f4f0;
-  iVar1 = shmdt((void *)param_1[7]);
+  *self = &PTR_MapAppserverWriter_vf00_1_0045f4f0;
+  iVar1 = shmdt((void *)self[7]);
   if (iVar1 == -1) {
-    ceres_24f8a8((undefined4 *)(auStack_18),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                  ,(undefined4)(0x9a));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"shmdt fail",10);
-    ceres_24ff84((undefined4 *)(auStack_18));
-    return (undefined4 *)(param_1);
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"shmdt fail",10);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    return (undefined4 *)(self);
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
 // ---- MapAppserverWriter_vf04 @ 0x499f0 [between]
@@ -340,14 +340,14 @@ undefined4 * MapAppserverWriter_vf00(undefined4 *param_1)
 /* WARNING: Removing unreachable block (ram,0x00049d80) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void MapAppserverWriter_vf04(int param_1,int *param_2)
+void MapAppserverWriter_vf04(int self,int *param_2)
 
 {
   uint uVar1;
   uint *puVar2;
   int iVar3;
   undefined4 *puVar4;
-  int *__s;
+  int *new_array;
   int *piVar5;
   undefined4 uVar6;
   float *pfVar7;
@@ -370,14 +370,14 @@ void MapAppserverWriter_vf04(int param_1,int *param_2)
   int iVar24;
   bool bVar25;
   bool bVar26;
-  longlong lVar27;
+  longlong t_start;
   undefined4 local_30;
   undefined4 local_2c;
   
-  if (*(int *)(param_1 + 0x28) == -1) {
+  if (*(int *)(self + 0x28) == -1) {
     return;
   }
-  iVar3 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 4));
+  iVar3 = pthread_mutex_lock((pthread_mutex_t *)(self + 4));
   if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar3);
@@ -441,15 +441,15 @@ LAB_00049aa0:
   }
   iVar3 = (iVar3 - iVar22 >> 2) * -0x55555555;
   uVar13 = (iVar24 + iVar3) * 4 + 4;
-  lVar27 = FUN_0004be44();
-  __s = (__typeof__(__s))(operator_new_26d738(uVar13));
-  memset(__s,0,uVar13);
-  *__s = iVar3;
+  t_start = now_ms();
+  new_array = (__typeof__(new_array))(operator_new_array(uVar13));
+  memset(new_array,0,uVar13);
+  *new_array = iVar3;
   iVar3 = param_2[1];
   if (*param_2 != iVar3) {
     iVar22 = 0;
     iVar24 = *param_2 + 0x24;
-    piVar5 = (__typeof__(piVar5))(__s);
+    piVar5 = (__typeof__(piVar5))(new_array);
     do {
       puVar20 = (__typeof__(puVar20))(*(undefined4 **)(iVar24 + -0x24));
       puVar19 = (__typeof__(puVar19))(*(undefined4 **)(iVar24 + -0x20));
@@ -521,7 +521,7 @@ LAB_00049b8e:
         }
         iVar3 = iVar22;
         if (!(!bVar26 || bVar25)) {
-          piVar5 = (__typeof__(piVar5))(__s + iVar22 + 0x11);
+          piVar5 = (__typeof__(piVar5))(new_array + iVar22 + 0x11);
           pfVar7 = (__typeof__(pfVar7))(pfVar18);
           do {
             pfVar14 = (__typeof__(pfVar14))(pfVar7 + 4);
@@ -541,7 +541,7 @@ LAB_00049b8e:
             pfVar7 = (__typeof__(pfVar7))(pfVar8);
           } while (pfVar8 < pfVar10);
         }
-        pfVar10 = (__typeof__(pfVar10))((float *)(__s + iVar3 + 1));
+        pfVar10 = (__typeof__(pfVar10))((float *)(new_array + iVar3 + 1));
         do {
           pfVar7 = (__typeof__(pfVar7))(pfVar14 + 4);
           *pfVar10 = *pfVar14 / 0.05;
@@ -555,18 +555,18 @@ LAB_00049b8e:
       }
     }
   }
-  FUN_00097654((int)(*(int *)(param_1 + 0x24)),(int)(0));
-  local_30 = (undefined4)lVar27;
-  local_2c = (undefined4)((ulonglong)lVar27 >> 0x20);
-  puVar19 = (__typeof__(puVar19))(*(undefined4 **)(param_1 + 0x1c));
+  sem_wait_op((int)(*(int *)(self + 0x24)),(int)(0));
+  local_30 = (undefined4)t_start;
+  local_2c = (undefined4)((ulonglong)t_start >> 0x20);
+  puVar19 = (__typeof__(puVar19))(*(undefined4 **)(self + 0x1c));
   puVar19[1] = uVar13;
   puVar19[2] = local_30;
   *puVar19 = 2;
   puVar19[3] = local_2c;
-  memcpy((void *)(*(int *)(param_1 + 0x1c) + 0x10),__s,uVar13);
-  FUN_000976b4((int)(*(int *)(param_1 + 0x24)),(int)(1));
-  operator_delete_f71457(__s);
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 4));
+  memcpy((void *)(*(int *)(self + 0x1c) + 0x10),new_array,uVar13);
+  sem_signal_op((int)(*(int *)(self + 0x24)),(int)(1));
+  operator_delete_array(new_array);
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 4));
   return;
 }
 
@@ -576,24 +576,24 @@ LAB_00049b8e:
 /* WARNING: Removing unreachable block (ram,0x00049ed8) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void MapAppserverWriter_vf03(int param_1,int *param_2)
+void MapAppserverWriter_vf03(int self,int *param_2)
 
 {
   int iVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   int iVar3;
   undefined4 *puVar4;
   uint uVar5;
-  undefined4 local_30;
+  undefined4 log_msg;
   undefined4 local_2c;
   undefined4 local_28;
   uint local_24;
   undefined8 local_20;
   
-  if (*(int *)(param_1 + 0x28) == -1) {
+  if (*(int *)(self + 0x28) == -1) {
     return;
   }
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 4));
+  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 4));
   if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar1);
@@ -602,10 +602,10 @@ void MapAppserverWriter_vf03(int param_1,int *param_2)
     local_20 = 0;
     local_28 = 1;
     local_24 = param_2[1] - *param_2;
-    local_20 = FUN_0004be44();
+    local_20 = now_ms();
     if ((param_2[1] - *param_2 & 0xfffffff8U) + 0x10 < 0x64001) {
-      FUN_00097654((int)(*(int *)(param_1 + 0x24)),(int)(0));
-      puVar4 = (__typeof__(puVar4))(*(undefined4 **)(param_1 + 0x1c));
+      sem_wait_op((int)(*(int *)(self + 0x24)),(int)(0));
+      puVar4 = (__typeof__(puVar4))(*(undefined4 **)(self + 0x1c));
       *puVar4 = local_28;
       puVar4[1] = local_24;
       puVar4[2] = (undefined4)local_20;
@@ -614,29 +614,29 @@ void MapAppserverWriter_vf03(int param_1,int *param_2)
       if ((uint)(param_2[1] - iVar1) >> 3 != 0) {
         uVar5 = 0;
         do {
-          iVar3 = *(int *)(param_1 + 0x1c);
+          iVar3 = *(int *)(self + 0x1c);
           puVar4 = (__typeof__(puVar4))((undefined4 *)(iVar1 + uVar5 * 8));
           iVar1 = uVar5 * 8 + 0x10;
           local_2c = puVar4[1];
           uVar5 = uVar5 + 1;
-          local_30 = *puVar4;
-          *(undefined4 *)(iVar3 + iVar1) = local_30;
+          log_msg = *puVar4;
+          *(undefined4 *)(iVar3 + iVar1) = log_msg;
           *(undefined4 *)(iVar3 + iVar1 + 4) = local_2c;
           iVar1 = *param_2;
         } while (uVar5 < (uint)(param_2[1] - iVar1 >> 3));
       }
-      FUN_000976b4((int)(*(int *)(param_1 + 0x24)),(int)(1));
+      sem_signal_op((int)(*(int *)(self + 0x24)),(int)(1));
     }
     else {
-      ceres_24f8a8((undefined4 *)(&local_30),
+      glog_LogMessage_ctor((undefined4 *)(&log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                    ,(undefined4)(0x114));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_30)));
-      std____ostream_insert_char_std__char_traits_char(poVar2,"appserver traj size exceed.",0x1b);
-      ceres_24ff84((undefined4 *)(&local_30));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"appserver traj size exceed.",0x1b);
+      glog_LogMessage_dtor((undefined4 *)(&log_msg));
     }
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 4));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 4));
   return;
 }
 
@@ -646,24 +646,24 @@ void MapAppserverWriter_vf03(int param_1,int *param_2)
 /* WARNING: Removing unreachable block (ram,0x0004a01c) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void MapAppserverWriter_vf06(int param_1,int *param_2)
+void MapAppserverWriter_vf06(int self,int *param_2)
 
 {
   int iVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   int iVar3;
   undefined4 *puVar4;
   uint uVar5;
-  undefined4 local_30;
+  undefined4 log_msg;
   undefined4 local_2c;
   undefined4 local_28;
   uint local_24;
   undefined8 local_20;
   
-  if (*(int *)(param_1 + 0x28) == -1) {
+  if (*(int *)(self + 0x28) == -1) {
     return;
   }
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 4));
+  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 4));
   if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar1);
@@ -672,10 +672,10 @@ void MapAppserverWriter_vf06(int param_1,int *param_2)
     local_20 = 0;
     local_28 = 3;
     local_24 = param_2[1] - *param_2;
-    local_20 = FUN_0004be44();
+    local_20 = now_ms();
     if ((param_2[1] - *param_2 & 0xfffffff8U) + 0x10 < 0x64001) {
-      FUN_00097654((int)(*(int *)(param_1 + 0x24)),(int)(0));
-      puVar4 = (__typeof__(puVar4))(*(undefined4 **)(param_1 + 0x1c));
+      sem_wait_op((int)(*(int *)(self + 0x24)),(int)(0));
+      puVar4 = (__typeof__(puVar4))(*(undefined4 **)(self + 0x1c));
       *puVar4 = local_28;
       puVar4[1] = local_24;
       puVar4[2] = (undefined4)local_20;
@@ -684,30 +684,30 @@ void MapAppserverWriter_vf06(int param_1,int *param_2)
       if ((uint)(param_2[1] - iVar1) >> 3 != 0) {
         uVar5 = 0;
         do {
-          iVar3 = *(int *)(param_1 + 0x1c);
+          iVar3 = *(int *)(self + 0x1c);
           puVar4 = (__typeof__(puVar4))((undefined4 *)(iVar1 + uVar5 * 8));
           iVar1 = uVar5 * 8 + 0x10;
           local_2c = puVar4[1];
           uVar5 = uVar5 + 1;
-          local_30 = *puVar4;
-          *(undefined4 *)(iVar3 + iVar1) = local_30;
+          log_msg = *puVar4;
+          *(undefined4 *)(iVar3 + iVar1) = log_msg;
           *(undefined4 *)(iVar3 + iVar1 + 4) = local_2c;
           iVar1 = *param_2;
         } while (uVar5 < (uint)(param_2[1] - iVar1 >> 3));
       }
-      FUN_000976b4((int)(*(int *)(param_1 + 0x24)),(int)(1));
+      sem_signal_op((int)(*(int *)(self + 0x24)),(int)(1));
     }
     else {
-      ceres_24f8a8((undefined4 *)(&local_30),
+      glog_LogMessage_ctor((undefined4 *)(&log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                    ,(undefined4)(0x187));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_30)));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
       std____ostream_insert_char_std__char_traits_char
-                (poVar2,"appserver WritePaths size exceed.",0x21);
-      ceres_24ff84((undefined4 *)(&local_30));
+                (log_stream,"appserver WritePaths size exceed.",0x21);
+      glog_LogMessage_dtor((undefined4 *)(&log_msg));
     }
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 4));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 4));
   return;
 }
 
@@ -725,16 +725,16 @@ void MapAppserverWriter_vf07
 {
   undefined1 *puVar1;
   int iVar2;
-  ostream *poVar3;
+  ostream *log_stream;
   int *piVar4;
   int iVar5;
   uint uVar6;
   undefined4 *puVar7;
-  undefined4 auStack_58 [2];
+  undefined4 log_msg_2 [2];
   undefined4 local_50;
   undefined4 local_4c;
   undefined4 local_48;
-  undefined4 local_44;
+  undefined4 log_msg;
   undefined4 local_40;
   undefined4 local_3c;
   undefined4 local_38;
@@ -756,12 +756,12 @@ void MapAppserverWriter_vf07
         local_48 = 0;
         local_30 = 0;
         local_38 = 4;
-        local_30 = FUN_0004be44();
+        local_30 = now_ms();
         local_50 = *param_4;
         local_4c = *param_5;
         local_48 = *param_6;
         if ((param_2[1] - *param_2 >> 3) * 0xc + 0x1cU < 0x64001) {
-          FUN_00097654((int)(*(int *)(param_1 + 0x24)),(int)(0));
+          sem_wait_op((int)(*(int *)(param_1 + 0x24)),(int)(0));
           puVar7 = (__typeof__(puVar7))(*(undefined4 **)(param_1 + 0x1c));
           *puVar7 = local_38;
           puVar7[1] = local_34;
@@ -778,39 +778,39 @@ void MapAppserverWriter_vf07
             do {
               puVar7 = (__typeof__(puVar7))((undefined4 *)(iVar2 + uVar6 * 8));
               local_40 = puVar7[1];
-              local_44 = *puVar7;
+              log_msg = *puVar7;
               iVar2 = *(int *)(param_1 + 0x1c) + iVar5;
               puVar1 = (__typeof__(puVar1))((undefined1 *)(*param_3 + uVar6));
               uVar6 = uVar6 + 1;
               PARTIAL1(local_3c,0) = *puVar1;
               local_3c = CONCAT31(PARTIAL3(local_3c,1),*puVar1);
-              *(undefined4 *)(*(int *)(param_1 + 0x1c) + iVar5) = local_44;
+              *(undefined4 *)(*(int *)(param_1 + 0x1c) + iVar5) = log_msg;
               iVar5 = iVar5 + 0xc;
               *(undefined4 *)(iVar2 + 4) = local_40;
               *(undefined4 *)(iVar2 + 8) = local_3c;
               iVar2 = *param_2;
             } while (uVar6 < (uint)(param_2[1] - iVar2 >> 3));
           }
-          FUN_000976b4((int)(*(int *)(param_1 + 0x24)),(int)(1));
+          sem_signal_op((int)(*(int *)(param_1 + 0x24)),(int)(1));
         }
         else {
-          ceres_24f8a8((undefined4 *)(&local_44),
+          glog_LogMessage_ctor((undefined4 *)(&log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                        ,(undefined4)(0x13f));
-          poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_44)));
+          log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
           std____ostream_insert_char_std__char_traits_char
-                    (poVar3,"appserver traj(type) size exceed.",0x21);
-          ceres_24ff84((undefined4 *)(&local_44));
+                    (log_stream,"appserver traj(type) size exceed.",0x21);
+          glog_LogMessage_dtor((undefined4 *)(&log_msg));
         }
       }
       else {
-        ceres_24f8a8((undefined4 *)(auStack_58),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                      ,(undefined4)(300));
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_58)));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
         std____ostream_insert_char_std__char_traits_char
-                  (poVar3,"trajectory_poses.size != type.size",0x22);
-        ceres_24ff84((undefined4 *)(auStack_58));
+                  (log_stream,"trajectory_poses.size != type.size",0x22);
+        glog_LogMessage_dtor((undefined4 *)(log_msg_2));
         std____ostream_insert_char_std__char_traits_char
                   ((ostream *)&std__cout,"trajectory_poses.size != type.size",0x22);
         piVar4 = (__typeof__(piVar4))(*(int **)(fdatasync + *(int *)(std__cout + -0xc)));
@@ -833,106 +833,106 @@ void MapAppserverWriter_vf07
   return;
 }
 
-// ---- FUN_0004a28c @ 0x4a28c [anchor]
-undefined4 * FUN_0004a28c(undefined4 *param_1)
+// ---- MapAppserverWriter_ctor @ 0x4a28c [anchor]
+undefined4 * MapAppserverWriter_ctor(undefined4 *self)
 
 {
-  uint uVar1;
+  uint env_flag;
   key_t __key;
-  key_t kVar2;
+  key_t ipc_key;
   key_t __key_00;
   int iVar3;
   void *va0;
-  ostream *poVar4;
-  undefined4 auStack_20 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  *param_1 = &PTR_MapAppserverWriter_vf00_1_0045f4f0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[0xb] = 0;
-  param_1[7] = 0xffffffff;
-  param_1[8] = 0xffffffff;
-  param_1[9] = 0xffffffff;
-  param_1[10] = 0xffffffff;
-  uVar1 = FUN_0004badc((char *)("HOSLAM_ENABLE_APPSERVER"),(uint)(0));
-  if (uVar1 == 0) {
+  *self = &PTR_MapAppserverWriter_vf00_1_0045f4f0;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  self[4] = 0;
+  self[5] = 0;
+  self[6] = 0;
+  self[0xb] = 0;
+  self[7] = 0xffffffff;
+  self[8] = 0xffffffff;
+  self[9] = 0xffffffff;
+  self[10] = 0xffffffff;
+  env_flag = getenv_bool((char *)("HOSLAM_ENABLE_APPSERVER"),(uint)(0));
+  if (env_flag == 0) {
     printf("map app server writer %s","disable");
   }
   else {
     printf("map app server writer %s","enable");
     __key = ftok("/",0xb);
-    kVar2 = ftok("/",0xc);
+    ipc_key = ftok("/",0xc);
     __key_00 = ftok("/",0xd);
-    iVar3 = FUN_00097608((key_t)(kVar2),(int)(2));
-    param_1[9] = iVar3;
+    iVar3 = sem_create((key_t)(ipc_key),(int)(2));
+    self[9] = iVar3;
     if (iVar3 == -1) {
-      ceres_24f8a8((undefined4 *)(auStack_20),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                    ,(undefined4)(0x78));
-      poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-      std____ostream_insert_char_std__char_traits_char(poVar4,"sem_create fail",0xf);
-      ceres_24ff84((undefined4 *)(auStack_20));
-      return (undefined4 *)(param_1);
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"sem_create fail",0xf);
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
+      return (undefined4 *)(self);
     }
-    FUN_0009762c((int)(iVar3),(int)(0),(undefined4)(1));
-    FUN_0009762c((int)(param_1[9]),(int)(1),(undefined4)(0));
+    sem_init_value((int)(iVar3),(int)(0),(undefined4)(1));
+    sem_init_value((int)(self[9]),(int)(1),(undefined4)(0));
     iVar3 = shmget(__key,0x64000,0x3b6);
-    param_1[8] = iVar3;
+    self[8] = iVar3;
     if (iVar3 == -1) {
-      ceres_24f8a8((undefined4 *)(auStack_20),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                    ,(undefined4)(0x7f));
-      poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-      std____ostream_insert_char_std__char_traits_char(poVar4,"shmget fail",0xb);
-      ceres_24ff84((undefined4 *)(auStack_20));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"shmget fail",0xb);
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       puts("shmget fail");
     }
     else {
       printf("send_map shm: key=0x%08x id=%d\n",__key,iVar3);
-      va0 = (__typeof__(va0))(shmat(param_1[8],(void *)0x0,0));
-      param_1[7] = va0;
+      va0 = (__typeof__(va0))(shmat(self[8],(void *)0x0,0));
+      self[7] = va0;
       if (va0 == (void *)0xffffffff) {
-        ceres_24f8a8((undefined4 *)(auStack_20),
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                      ,(undefined4)(0x87));
-        poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-        std____ostream_insert_char_std__char_traits_char(poVar4,"shmat fail",10);
-        ceres_24ff84((undefined4 *)(auStack_20));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+        std____ostream_insert_char_std__char_traits_char(log_stream,"shmat fail",10);
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
         puts("shmat fail");
       }
       else {
         printf("m_shm=0x%x\n",(int)va0);
         iVar3 = msgget(__key_00,0x3b6);
-        param_1[10] = iVar3;
+        self[10] = iVar3;
         if (iVar3 != -1) {
           printf("send_msg: key=0x%08x id=%d\n",__key_00,iVar3);
-          return (undefined4 *)(param_1);
+          return (undefined4 *)(self);
         }
-        ceres_24f8a8((undefined4 *)(auStack_20),
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                      ,(undefined4)(0x8f));
-        poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-        std____ostream_insert_char_std__char_traits_char(poVar4,"msget fail",10);
-        ceres_24ff84((undefined4 *)(auStack_20));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+        std____ostream_insert_char_std__char_traits_char(log_stream,"msget fail",10);
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
         puts("msget fail");
       }
     }
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_0004a4a4 @ 0x4a4a4 [anchor]
-void FUN_0004a4a4(int param_1,int param_2)
+// ---- MapAppserverWriter_send_map @ 0x4a4a4 [anchor]
+void MapAppserverWriter_send_map(int self,int param_2)
 
 {
   byte bVar1;
   uint uVar2;
   int iVar3;
-  ostream *poVar4;
+  ostream *log_stream;
   byte *pbVar5;
   byte *pbVar6;
   uint uVar7;
@@ -953,20 +953,20 @@ void FUN_0004a4a4(int param_1,int param_2)
   uint uVar21;
   int iVar22;
   uint *puVar23;
-  longlong lVar24;
-  longlong lVar25;
+  longlong t_start;
+  longlong t_end;
   ulonglong uVar26;
-  undefined4 auStack_70 [2];
-  undefined4 auStack_68 [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg [2];
   undefined4 local_60;
   int local_5c;
   undefined8 local_58;
   uint local_4c [10];
   
-  if (*(int *)(param_1 + 0x1c) == -1) {
+  if (*(int *)(self + 0x1c) == -1) {
     return;
   }
-  iVar3 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 4));
+  iVar3 = pthread_mutex_lock((pthread_mutex_t *)(self + 4));
   if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar3);
@@ -976,7 +976,7 @@ void FUN_0004a4a4(int param_1,int param_2)
     local_58 = 0;
     uVar12 = (*(int *)(param_2 + 0x1c) - *(int *)(param_2 + 0x18)) + 3U >> 2;
     local_5c = uVar12 + 0x24;
-    local_58 = FUN_0004be44();
+    local_58 = now_ms();
     __s = (__typeof__(__s))(local_4c);
     memset(__s,0,0x24);
     local_4c[0] = *(uint *)(param_2 + 0x34);
@@ -989,13 +989,13 @@ void FUN_0004a4a4(int param_1,int param_2)
     local_4c[5] = *(undefined4 *)(param_2 + 0x28);
     local_4c[8] = uVar12;
     if (uVar12 + 0x34 < 0x64001) {
-      FUN_00097654((int)(*(int *)(param_1 + 0x24)),(int)(0));
-      puVar13 = (__typeof__(puVar13))(*(undefined4 **)(param_1 + 0x1c));
+      sem_wait_op((int)(*(int *)(self + 0x24)),(int)(0));
+      puVar13 = (__typeof__(puVar13))(*(undefined4 **)(self + 0x1c));
       *puVar13 = local_60;
       puVar13[1] = local_5c;
       puVar13[2] = (undefined4)local_58;
       puVar13[3] = PARTIAL4(local_58,4);
-      puVar14 = (__typeof__(puVar14))((uint *)(*(int *)(param_1 + 0x1c) + 0x10));
+      puVar14 = (__typeof__(puVar14))((uint *)(*(int *)(self + 0x1c) + 0x10));
       do {
         puVar15 = (__typeof__(puVar15))(puVar14 + 4);
         uVar12 = *__s;
@@ -1011,9 +1011,9 @@ void FUN_0004a4a4(int param_1,int param_2)
         puVar14 = (__typeof__(puVar14))(puVar15);
       } while (puVar23 != local_4c + 8);
       *puVar15 = *__s;
-      lVar24 = FUN_0004be44();
+      t_start = now_ms();
       iVar3 = *(int *)(param_2 + 0x18);
-      iVar22 = *(int *)(param_1 + 0x1c);
+      iVar22 = *(int *)(self + 0x1c);
       uVar12 = *(int *)(param_2 + 0x1c) - iVar3;
       if (uVar12 >> 2 == 0) {
         uVar7 = 0;
@@ -1077,38 +1077,38 @@ void FUN_0004a4a4(int param_1,int param_2)
         }
         *(undefined1 *)(uVar9 + iVar22 + 0x34) = uVar19;
       }
-      ceres_24f8a8((undefined4 *)(auStack_68),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                    ,(undefined4)(0xf5));
-      poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_68)));
-      std____ostream_insert_char_std__char_traits_char(poVar4,"trans_2bit, ts=",0xf);
-      lVar25 = FUN_0004be44();
-      uVar26 = __aeabi_uldivmod(lVar25 - lVar24,1000);
-      std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar26 >> 0x20),poVar4));
-      ceres_24ff84((undefined4 *)(auStack_68));
-      FUN_000976b4((int)(*(int *)(param_1 + 0x24)),(int)(1));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"trans_2bit, ts=",0xf);
+      t_end = now_ms();
+      uVar26 = __aeabi_uldivmod(t_end - t_start,1000);
+      std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar26 >> 0x20),log_stream));
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
+      sem_signal_op((int)(*(int *)(self + 0x24)),(int)(1));
     }
     else {
-      ceres_24f8a8((undefined4 *)(auStack_70),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                    ,(undefined4)(0xdb));
-      poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_70)));
-      std____ostream_insert_char_std__char_traits_char(poVar4,"appserver map size exceed.",0x1a);
-      ceres_24ff84((undefined4 *)(auStack_70));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"appserver map size exceed.",0x1a);
+      glog_LogMessage_dtor((undefined4 *)(log_msg_2));
     }
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 4));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 4));
   return;
 }
 
 // ---- MapAppserverWriter_vf02 @ 0x4a740 [anchor]
-void MapAppserverWriter_vf02(int param_1,int param_2)
+void MapAppserverWriter_vf02(int self,int param_2)
 
 {
   int iVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   undefined4 *puVar3;
-  undefined4 auStack_50 [2];
+  undefined4 log_msg [2];
   undefined4 local_48;
   int local_44;
   undefined8 local_40;
@@ -1120,9 +1120,9 @@ void MapAppserverWriter_vf02(int param_1,int param_2)
   undefined4 local_20;
   undefined4 local_1c;
   
-  if (*(int *)(param_1 + 0x2c) == 0) {
-    if (*(int *)(param_1 + 0x1c) != -1) {
-      iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 4));
+  if (*(int *)(self + 0x2c) == 0) {
+    if (*(int *)(self + 0x1c) != -1) {
+      iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 4));
       if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
         std____throw_system_error(iVar1);
@@ -1131,7 +1131,7 @@ void MapAppserverWriter_vf02(int param_1,int param_2)
         local_48 = 0;
         local_40 = 0;
         local_44 = (*(int *)(param_2 + 0x1c) - *(int *)(param_2 + 0x18)) + 0x1c;
-        local_40 = FUN_0004be44();
+        local_40 = now_ms();
         local_34 = *(undefined4 *)(param_2 + 0x34);
         local_30 = *(undefined4 *)(param_2 + 0x38);
         local_2c = *(undefined4 *)(param_2 + 0x2c);
@@ -1140,13 +1140,13 @@ void MapAppserverWriter_vf02(int param_1,int param_2)
         local_20 = *(undefined4 *)(param_2 + 0x28);
         local_1c = *(undefined4 *)(param_2 + 0x3c);
         if ((*(int *)(param_2 + 0x1c) - *(int *)(param_2 + 0x18)) + 0x2cU < 0x64001) {
-          FUN_00097654((int)(*(int *)(param_1 + 0x24)),(int)(0));
-          puVar3 = (__typeof__(puVar3))(*(undefined4 **)(param_1 + 0x1c));
+          sem_wait_op((int)(*(int *)(self + 0x24)),(int)(0));
+          puVar3 = (__typeof__(puVar3))(*(undefined4 **)(self + 0x1c));
           *puVar3 = local_48;
           puVar3[1] = local_44;
           puVar3[2] = (undefined4)local_40;
           puVar3[3] = PARTIAL4(local_40,4);
-          iVar1 = *(int *)(param_1 + 0x1c);
+          iVar1 = *(int *)(self + 0x1c);
           *(undefined4 *)(iVar1 + 0x10) = local_34;
           *(undefined4 *)(iVar1 + 0x14) = local_30;
           *(undefined4 *)(iVar1 + 0x18) = local_2c;
@@ -1154,26 +1154,26 @@ void MapAppserverWriter_vf02(int param_1,int param_2)
           *(undefined4 *)(iVar1 + 0x24) = local_20;
           *(undefined4 *)(iVar1 + 0x20) = local_24;
           *(undefined4 *)(iVar1 + 0x28) = local_1c;
-          memcpy((void *)(*(int *)(param_1 + 0x1c) + 0x2c),*(void **)(param_2 + 0x18),
+          memcpy((void *)(*(int *)(self + 0x1c) + 0x2c),*(void **)(param_2 + 0x18),
                  *(int *)(param_2 + 0x1c) - (int)*(void **)(param_2 + 0x18));
-          FUN_000976b4((int)(*(int *)(param_1 + 0x24)),(int)(1));
+          sem_signal_op((int)(*(int *)(self + 0x24)),(int)(1));
         }
         else {
-          ceres_24f8a8((undefined4 *)(auStack_50),
+          glog_LogMessage_ctor((undefined4 *)(log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_appserver_writer.cc")
                        ,(undefined4)(0xba));
-          poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_50)));
+          log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
           std____ostream_insert_char_std__char_traits_char
-                    (poVar2,"appserver map size exceed.",0x1a);
-          ceres_24ff84((undefined4 *)(auStack_50));
+                    (log_stream,"appserver map size exceed.",0x1a);
+          glog_LogMessage_dtor((undefined4 *)(log_msg));
         }
       }
-      pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 4));
+      pthread_mutex_unlock((pthread_mutex_t *)(self + 4));
       return;
     }
   }
-  else if (*(int *)(param_1 + 0x2c) == 1) {
-    FUN_0004a4a4((int)(param_1),(int)(param_2));
+  else if (*(int *)(self + 0x2c) == 1) {
+    MapAppserverWriter_send_map((int)(self),(int)(param_2));
     return;
   }
   return;

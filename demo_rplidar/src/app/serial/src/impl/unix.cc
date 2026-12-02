@@ -3,8 +3,8 @@
 // Address range 0x1bcb0-0x199c20, 33 functions; attribution evidence: anchor 3, between 1, boundary 29
 #include "decomp.hpp"
 
-// ---- FUN_0001bcb0 @ 0x1bcb0 [boundary]
-uint * FUN_0001bcb0(uint *param_1,char *param_2)
+// ---- std_string_from_cstr_2 @ 0x1bcb0 [boundary]
+uint * std_string_from_cstr_2(uint *param_1,char *param_2)
 
 {
   size_t __n;
@@ -34,32 +34,32 @@ uint * FUN_0001bcb0(uint *param_1,char *param_2)
   return (uint *)(param_1);
 }
 
-// ---- FUN_0001bd14 @ 0x1bd14 [boundary]
-void FUN_0001bd14(void)
+// ---- VoronoiGraph_throw_getNode_size_wrong @ 0x1bd14 [boundary]
+void VoronoiGraph_throw_getNode_size_wrong(void)
 
 {
-  undefined4 *puVar1;
+  undefined4 *exception;
   
-  puVar1 = (__typeof__(puVar1))((undefined4 *)__cxa_allocate_exception(4));
-  *puVar1 = "\n\t\tgetNode size wrong\n";
+  exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(4));
+  *exception = "\n\t\tgetNode size wrong\n";
                     /* WARNING: Subroutine does not return */
-  __cxa_throw(puVar1,&char_const___typeinfo,0);
+  __cxa_throw(exception,&char_const___typeinfo,0);
 }
 
-// ---- FUN_0001bd40 @ 0x1bd40 [boundary]
-void FUN_0001bd40(undefined4 *param_1)
+// ---- glog_LogMessage_deleting_dtor @ 0x1bd40 [boundary]
+void glog_LogMessage_deleting_dtor(undefined4 *param_1)
 
 {
   if (param_1 == (undefined4 *)0x0) {
     return;
   }
-  ceres_24ff84((undefined4 *)(param_1));
+  glog_LogMessage_dtor((undefined4 *)(param_1));
   operator_delete_ov2(param_1,8);
   return;
 }
 
-// ---- FUN_0001bd58 @ 0x1bd58 [anchor]
-uint * FUN_0001bd58(uint *param_1)
+// ---- std_string_copy @ 0x1bd58 [anchor]
+uint * std_string_copy(uint *param_1)
 
 {
   void *__dest;
@@ -78,24 +78,24 @@ uint * FUN_0001bd58(uint *param_1)
 }
 
 // ---- SerialException_vf02 @ 0x196994 [boundary]
-undefined4 SerialException_vf02(int param_1)
+undefined4 SerialException_vf02(int self)
 
 {
-  return *(undefined4 *)(param_1 + 4);
+  return *(undefined4 *)(self + 4);
 }
 
 // ---- IOException_vf02 @ 0x196998 [boundary]
-undefined4 IOException_vf02(int param_1)
+undefined4 IOException_vf02(int self)
 
 {
-  return *(undefined4 *)(param_1 + 0x20);
+  return *(undefined4 *)(self + 0x20);
 }
 
 // ---- PortNotOpenedException_vf02 @ 0x19699c [boundary]
-undefined4 PortNotOpenedException_vf02(int param_1)
+undefined4 PortNotOpenedException_vf02(int self)
 
 {
-  return *(undefined4 *)(param_1 + 4);
+  return *(undefined4 *)(self + 4);
 }
 
 // ---- IOException_vf00 @ 0x1969a0 [boundary]
@@ -179,8 +179,8 @@ exception * IOException_vf01(exception *param_1)
   return (exception *)(param_1);
 }
 
-// ---- FUN_00196b10 @ 0x196b10 [boundary]
-uint * FUN_00196b10(uint *param_1,int param_2)
+// ---- std_string_from_buffer @ 0x196b10 [boundary]
+uint * std_string_from_buffer(uint *param_1,int param_2)
 
 {
   uint *__dest;
@@ -218,8 +218,8 @@ LAB_00196b46:
   return (uint *)(param_1);
 }
 
-// ---- FUN_00196b7c @ 0x196b7c [boundary]
-void FUN_00196b7c(int param_1,undefined4 *param_2)
+// ---- Serial_set_timeout @ 0x196b7c [boundary]
+void Serial_set_timeout(int self,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -229,23 +229,23 @@ void FUN_00196b7c(int param_1,undefined4 *param_2)
   uVar1 = param_2[1];
   uVar2 = param_2[2];
   uVar3 = param_2[3];
-  *(undefined4 *)(param_1 + 0x24) = *param_2;
-  *(undefined4 *)(param_1 + 0x28) = uVar1;
-  *(undefined4 *)(param_1 + 0x2c) = uVar2;
-  *(undefined4 *)(param_1 + 0x30) = uVar3;
-  *(undefined4 *)(param_1 + 0x34) = param_2[4];
+  *(undefined4 *)(self + 0x24) = *param_2;
+  *(undefined4 *)(self + 0x28) = uVar1;
+  *(undefined4 *)(self + 0x2c) = uVar2;
+  *(undefined4 *)(self + 0x30) = uVar3;
+  *(undefined4 *)(self + 0x34) = param_2[4];
   return;
 }
 
-// ---- FUN_00196b94 @ 0x196b94 [boundary]
+// ---- PortNotOpenedException_ctor @ 0x196b94 [boundary]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 * FUN_00196b94(undefined4 *param_1,char *param_2)
+undefined4 * PortNotOpenedException_ctor(undefined4 *self,char *param_2)
 
 {
   undefined4 uVar1;
   undefined1 *__src;
-  size_t sVar2;
+  size_t len;
   int iVar3;
   uint *puVar4;
   int iVar5;
@@ -283,10 +283,10 @@ undefined4 * FUN_00196b94(undefined4 *param_1,char *param_2)
   undefined4 local_30;
   undefined4 local_2c;
   
-  *param_1 = &DAT_00462698;
-  param_1[2] = 0;
-  param_1[1] = param_1 + 3;
-  *(undefined1 *)(param_1 + 3) = 0;
+  *self = &DAT_00462698;
+  self[2] = 0;
+  self[1] = self + 3;
+  *(undefined1 *)(self + 3) = 0;
   std__ios_base__ios_base((ios_base *)local_b0);
   pcVar6 = (__typeof__(pcVar6))(pthread_mutexattr_destroy);
   local_3c = 0;
@@ -330,8 +330,8 @@ undefined4 * FUN_00196b94(undefined4 *param_1,char *param_2)
                     *(uint *)((int)local_f0 + *(int *)(local_f0[0] + -0xc) + 0x14) | 1);
   }
   else {
-    sVar2 = strlen(param_2);
-    std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,param_2,sVar2);
+    len = strlen(param_2);
+    std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,param_2,len);
   }
   std____ostream_insert_char_std__char_traits_char((ostream *)local_f0," failed.",8);
   __src = (__typeof__(__src))(local_dc);
@@ -440,21 +440,21 @@ LAB_00196dcc:
       operator_delete(puVar4);
     }
   }
-  puVar4 = (__typeof__(puVar4))((uint *)param_1[1]);
+  puVar4 = (__typeof__(puVar4))((uint *)self[1]);
   if (local_140 == local_138) {
-    std____cxx11__string___M_assign((string *)(param_1 + 1));
+    std____cxx11__string___M_assign((string *)(self + 1));
   }
   else {
-    if (param_1 + 3 == puVar4) {
-      param_1[1] = local_140;
-      param_1[2] = local_13c;
-      param_1[3] = local_138[0];
+    if (self + 3 == puVar4) {
+      self[1] = local_140;
+      self[2] = local_13c;
+      self[3] = local_138[0];
     }
     else {
-      param_1[1] = local_140;
-      param_1[2] = local_13c;
-      uVar7 = param_1[3];
-      param_1[3] = local_138[0];
+      self[1] = local_140;
+      self[2] = local_13c;
+      uVar7 = self[3];
+      self[3] = local_138[0];
       if (puVar4 != (uint *)0x0) {
         local_140 = (__typeof__(local_140))(puVar4);
         local_138[0] = uVar7;
@@ -491,18 +491,18 @@ LAB_00196df6:
   local_f8[1] = (__typeof__(local_f8[1]))((code *)0x0);
   local_b0[0] = (__typeof__(local_b0[0]))(pwrite);
   std__ios_base___ios_base((ios_base *)local_b0);
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_00197080 @ 0x197080 [boundary]
+// ---- SerialException_ctor @ 0x197080 [boundary]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 * FUN_00197080(undefined4 *param_1,char *param_2)
+undefined4 * SerialException_ctor(undefined4 *self,char *param_2)
 
 {
   undefined4 uVar1;
   undefined1 *__src;
-  size_t sVar2;
+  size_t len;
   int iVar3;
   uint *puVar4;
   int iVar5;
@@ -540,10 +540,10 @@ undefined4 * FUN_00197080(undefined4 *param_1,char *param_2)
   undefined4 local_30;
   undefined4 local_2c;
   
-  *param_1 = &DAT_00462670;
-  param_1[2] = 0;
-  param_1[1] = param_1 + 3;
-  *(undefined1 *)(param_1 + 3) = 0;
+  *self = &DAT_00462670;
+  self[2] = 0;
+  self[1] = self + 3;
+  *(undefined1 *)(self + 3) = 0;
   std__ios_base__ios_base((ios_base *)local_b0);
   pcVar6 = (__typeof__(pcVar6))(pthread_mutexattr_destroy);
   local_3c = 0;
@@ -586,8 +586,8 @@ undefined4 * FUN_00197080(undefined4 *param_1,char *param_2)
                     *(uint *)((int)local_f0 + *(int *)(local_f0[0] + -0xc) + 0x14) | 1);
   }
   else {
-    sVar2 = strlen(param_2);
-    std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,param_2,sVar2);
+    len = strlen(param_2);
+    std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,param_2,len);
   }
   std____ostream_insert_char_std__char_traits_char((ostream *)local_f0," failed.",8);
   __src = (__typeof__(__src))(local_dc);
@@ -696,21 +696,21 @@ LAB_001972b8:
       operator_delete(puVar4);
     }
   }
-  puVar4 = (__typeof__(puVar4))((uint *)param_1[1]);
+  puVar4 = (__typeof__(puVar4))((uint *)self[1]);
   if (local_140 == local_138) {
-    std____cxx11__string___M_assign((string *)(param_1 + 1));
+    std____cxx11__string___M_assign((string *)(self + 1));
   }
   else {
-    if (param_1 + 3 == puVar4) {
-      param_1[1] = local_140;
-      param_1[2] = local_13c;
-      param_1[3] = local_138[0];
+    if (self + 3 == puVar4) {
+      self[1] = local_140;
+      self[2] = local_13c;
+      self[3] = local_138[0];
     }
     else {
-      param_1[1] = local_140;
-      param_1[2] = local_13c;
-      uVar7 = param_1[3];
-      param_1[3] = local_138[0];
+      self[1] = local_140;
+      self[2] = local_13c;
+      uVar7 = self[3];
+      self[3] = local_138[0];
       if (puVar4 != (uint *)0x0) {
         local_140 = (__typeof__(local_140))(puVar4);
         local_138[0] = uVar7;
@@ -747,18 +747,18 @@ LAB_001972e2:
   local_f8[1] = (__typeof__(local_f8[1]))((code *)0x0);
   local_b0[0] = (__typeof__(local_b0[0]))(pwrite);
   std__ios_base___ios_base((ios_base *)local_b0);
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_0019756c @ 0x19756c [boundary]
+// ---- IOException_ctor_description @ 0x19756c [boundary]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined4 * FUN_0019756c(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,char *param_4)
+undefined4 * IOException_ctor_description(undefined4 *self,undefined4 *param_2,undefined4 param_3,char *param_4)
 
 {
   undefined4 uVar1;
-  size_t sVar2;
+  size_t len;
   ostream *poVar3;
   int iVar4;
   uint *puVar5;
@@ -801,9 +801,9 @@ undefined4 * FUN_0019756c(undefined4 *param_1,undefined4 *param_2,undefined4 par
   
   puVar8 = (__typeof__(puVar8))((undefined1 *)*param_2);
   pcVar6 = (__typeof__(pcVar6))((code *)param_2[1]);
-  __dest = (__typeof__(__dest))(param_1 + 3);
-  *param_1 = &DAT_00462684;
-  param_1[1] = __dest;
+  __dest = (__typeof__(__dest))(self + 3);
+  *self = &DAT_00462684;
+  self[1] = __dest;
   if (puVar8 != (undefined1 *)-(int)pcVar6 && puVar8 == (undefined1 *)0x0) {
                     /* WARNING: Subroutine does not return */
     std____throw_logic_error("basic_string::_M_construct null not valid");
@@ -811,25 +811,25 @@ undefined4 * FUN_0019756c(undefined4 *param_1,undefined4 *param_2,undefined4 par
   local_f8[0] = (__typeof__(local_f8[0]))(pcVar6);
   if (pcVar6 < (code *)0x10) {
     if (pcVar6 == (code *)0x1) {
-      *(undefined1 *)(param_1 + 3) = *puVar8;
+      *(undefined1 *)(self + 3) = *puVar8;
     }
     else if (pcVar6 != (code *)0x0) goto LAB_00197960;
   }
   else {
-    __dest = (__typeof__(__dest))((undefined4 *)std____cxx11__string___M_create(param_1 + 1,(uint)local_f8));
-    param_1[1] = __dest;
-    param_1[3] = local_f8[0];
+    __dest = (__typeof__(__dest))((undefined4 *)std____cxx11__string___M_create(self + 1,(uint)local_f8));
+    self[1] = __dest;
+    self[3] = local_f8[0];
 LAB_00197960:
     memcpy(__dest,puVar8,(size_t)pcVar6);
-    __dest = (__typeof__(__dest))((undefined4 *)param_1[1]);
+    __dest = (__typeof__(__dest))((undefined4 *)self[1]);
   }
-  param_1[2] = local_f8[0];
+  self[2] = local_f8[0];
   *(undefined1 *)((int)__dest + (int)local_f8[0]) = (undefined1)0x0;
-  param_1[7] = param_3;
-  param_1[8] = param_1 + 10;
-  param_1[9] = 0;
-  *(undefined1 *)(param_1 + 10) = 0;
-  param_1[0xe] = 0;
+  self[7] = param_3;
+  self[8] = self + 10;
+  self[9] = 0;
+  *(undefined1 *)(self + 10) = 0;
+  self[0xe] = 0;
   std__ios_base__ios_base((ios_base *)local_b0);
   pcVar6 = (__typeof__(pcVar6))(pthread_mutexattr_destroy);
   local_3c = 0;
@@ -872,14 +872,14 @@ LAB_00197960:
                     *(uint *)((int)local_f0 + *(int *)(local_f0[0] + -0xc) + 0x14) | 1);
   }
   else {
-    sVar2 = strlen(param_4);
-    std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,param_4,sVar2);
+    len = strlen(param_4);
+    std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,param_4,len);
   }
   std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,", file ",7);
   poVar3 = (__typeof__(poVar3))(std____ostream_insert_char_std__char_traits_char
-                     ((ostream *)local_f0,(char *)param_1[1],param_1[2]));
+                     ((ostream *)local_f0,(char *)self[1],self[2]));
   std____ostream_insert_char_std__char_traits_char(poVar3,", line ",7);
-  poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,param_1[7]));
+  poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,self[7]));
   std____ostream_insert_char_std__char_traits_char(poVar3,".",1);
   puVar8 = (__typeof__(puVar8))(local_dc);
   local_13c = 0;
@@ -987,21 +987,21 @@ LAB_0019782a:
       operator_delete(puVar5);
     }
   }
-  puVar5 = (__typeof__(puVar5))((uint *)param_1[8]);
+  puVar5 = (__typeof__(puVar5))((uint *)self[8]);
   if (local_140 == local_138) {
-    std____cxx11__string___M_assign((string *)(param_1 + 8));
+    std____cxx11__string___M_assign((string *)(self + 8));
   }
   else {
-    if (param_1 + 10 == puVar5) {
-      param_1[8] = local_140;
-      param_1[9] = local_13c;
-      param_1[10] = local_138[0];
+    if (self + 10 == puVar5) {
+      self[8] = local_140;
+      self[9] = local_13c;
+      self[10] = local_138[0];
     }
     else {
-      param_1[8] = local_140;
-      param_1[9] = local_13c;
-      uVar7 = param_1[10];
-      param_1[10] = local_138[0];
+      self[8] = local_140;
+      self[9] = local_13c;
+      uVar7 = self[10];
+      self[10] = local_138[0];
       if (puVar5 != (uint *)0x0) {
         local_140 = (__typeof__(local_140))(puVar5);
         local_138[0] = uVar7;
@@ -1038,20 +1038,20 @@ LAB_00197856:
   local_f8[1] = (__typeof__(local_f8[1]))((code *)0x0);
   local_b0[0] = (__typeof__(local_b0[0]))(pwrite);
   std__ios_base___ios_base((ios_base *)local_b0);
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_00197b44 @ 0x197b44 [boundary]
+// ---- IOException_ctor_errno @ 0x197b44 [boundary]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined4 * FUN_00197b44(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,int param_4)
+undefined4 * IOException_ctor_errno(undefined4 *self,undefined4 *param_2,undefined4 param_3,int param_4)
 
 {
   undefined4 uVar1;
   char *__s;
   ostream *poVar2;
-  size_t sVar3;
+  size_t len;
   int iVar4;
   uint *puVar5;
   undefined4 *__dest;
@@ -1093,9 +1093,9 @@ undefined4 * FUN_00197b44(undefined4 *param_1,undefined4 *param_2,undefined4 par
   
   puVar8 = (__typeof__(puVar8))((undefined1 *)*param_2);
   pcVar6 = (__typeof__(pcVar6))((code *)param_2[1]);
-  __dest = (__typeof__(__dest))(param_1 + 3);
-  *param_1 = &DAT_00462684;
-  param_1[1] = __dest;
+  __dest = (__typeof__(__dest))(self + 3);
+  *self = &DAT_00462684;
+  self[1] = __dest;
   if (puVar8 != (undefined1 *)-(int)pcVar6 && puVar8 == (undefined1 *)0x0) {
                     /* WARNING: Subroutine does not return */
     std____throw_logic_error("basic_string::_M_construct null not valid");
@@ -1103,25 +1103,25 @@ undefined4 * FUN_00197b44(undefined4 *param_1,undefined4 *param_2,undefined4 par
   local_f8[0] = (__typeof__(local_f8[0]))(pcVar6);
   if (pcVar6 < (code *)0x10) {
     if (pcVar6 == (code *)0x1) {
-      *(undefined1 *)(param_1 + 3) = *puVar8;
+      *(undefined1 *)(self + 3) = *puVar8;
     }
     else if (pcVar6 != (code *)0x0) goto LAB_00197f54;
   }
   else {
-    __dest = (__typeof__(__dest))((undefined4 *)std____cxx11__string___M_create(param_1 + 1,(uint)local_f8));
-    param_1[1] = __dest;
-    param_1[3] = local_f8[0];
+    __dest = (__typeof__(__dest))((undefined4 *)std____cxx11__string___M_create(self + 1,(uint)local_f8));
+    self[1] = __dest;
+    self[3] = local_f8[0];
 LAB_00197f54:
     memcpy(__dest,puVar8,(size_t)pcVar6);
-    __dest = (__typeof__(__dest))((undefined4 *)param_1[1]);
+    __dest = (__typeof__(__dest))((undefined4 *)self[1]);
   }
-  param_1[2] = local_f8[0];
+  self[2] = local_f8[0];
   *(undefined1 *)((int)__dest + (int)local_f8[0]) = (undefined1)0x0;
-  param_1[7] = param_3;
-  param_1[8] = param_1 + 10;
-  param_1[9] = 0;
-  *(undefined1 *)(param_1 + 10) = 0;
-  param_1[0xe] = param_4;
+  self[7] = param_3;
+  self[8] = self + 10;
+  self[9] = 0;
+  *(undefined1 *)(self + 10) = 0;
+  self[0xe] = param_4;
   std__ios_base__ios_base((ios_base *)local_b0);
   pcVar6 = (__typeof__(pcVar6))(pthread_mutexattr_destroy);
   local_3c = 0;
@@ -1160,21 +1160,21 @@ LAB_00197f54:
   std__ios__init((streambuf *)local_b0);
   __s = (__typeof__(__s))(strerror(param_4));
   std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,"IO Exception (",0xe);
-  poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator((ostream *)local_f0,param_1[0xe]));
+  poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator((ostream *)local_f0,self[0xe]));
   std____ostream_insert_char_std__char_traits_char(poVar2,"): ",3);
   if (__s == (char *)0x0) {
     std__ios__clear(poVar2 + *(int *)(*(int *)poVar2 + -0xc),
                     *(uint *)(poVar2 + *(int *)(*(int *)poVar2 + -0xc) + 0x14) | 1);
   }
   else {
-    sVar3 = strlen(__s);
-    std____ostream_insert_char_std__char_traits_char(poVar2,__s,sVar3);
+    len = strlen(__s);
+    std____ostream_insert_char_std__char_traits_char(poVar2,__s,len);
   }
   std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,", file ",7);
   poVar2 = (__typeof__(poVar2))(std____ostream_insert_char_std__char_traits_char
-                     ((ostream *)local_f0,(char *)param_1[1],param_1[2]));
+                     ((ostream *)local_f0,(char *)self[1],self[2]));
   std____ostream_insert_char_std__char_traits_char(poVar2,", line ",7);
-  poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,param_1[7]));
+  poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,self[7]));
   std____ostream_insert_char_std__char_traits_char(poVar2,".",1);
   puVar8 = (__typeof__(puVar8))(local_dc);
   local_13c = 0;
@@ -1282,21 +1282,21 @@ LAB_00197e1e:
       operator_delete(puVar5);
     }
   }
-  puVar5 = (__typeof__(puVar5))((uint *)param_1[8]);
+  puVar5 = (__typeof__(puVar5))((uint *)self[8]);
   if (local_140 == local_138) {
-    std____cxx11__string___M_assign((string *)(param_1 + 8));
+    std____cxx11__string___M_assign((string *)(self + 8));
   }
   else {
-    if (param_1 + 10 == puVar5) {
-      param_1[8] = local_140;
-      param_1[9] = local_13c;
-      param_1[10] = local_138[0];
+    if (self + 10 == puVar5) {
+      self[8] = local_140;
+      self[9] = local_13c;
+      self[10] = local_138[0];
     }
     else {
-      param_1[8] = local_140;
-      param_1[9] = local_13c;
-      uVar7 = param_1[10];
-      param_1[10] = local_138[0];
+      self[8] = local_140;
+      self[9] = local_13c;
+      uVar7 = self[10];
+      self[10] = local_138[0];
       if (puVar5 != (uint *)0x0) {
         local_140 = (__typeof__(local_140))(puVar5);
         local_138[0] = uVar7;
@@ -1333,15 +1333,15 @@ LAB_00197e4a:
   local_f8[1] = (__typeof__(local_f8[1]))((code *)0x0);
   local_b0[0] = (__typeof__(local_b0[0]))(pwrite);
   std__ios_base___ios_base((ios_base *)local_b0);
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_00198140 @ 0x198140 [boundary]
-void FUN_00198140(int param_1)
+// ---- SerialImpl_reconfigurePort @ 0x198140 [boundary]
+void SerialImpl_reconfigurePort(int self)
 
 {
   int iVar1;
-  undefined4 *puVar2;
+  undefined4 *exception;
   int *piVar3;
   invalid_argument *this_;
   code *pcVar4;
@@ -1360,23 +1360,23 @@ void FUN_00198140(int param_1)
   int local_3c;
   int local_38;
   
-  if (*(int *)(param_1 + 0x1c) == -1) {
-    puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-    FUN_0001bd58((uint *)((uint *)local_54));
-    FUN_0019756c((undefined4 *)(puVar2),(undefined4 *)(local_54),(undefined4)(0xa6),(char *)("Invalid file descriptor, is the serial port open?"));
+  if (*(int *)(self + 0x1c) == -1) {
+    exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+    std_string_copy((uint *)((uint *)local_54));
+    IOException_ctor_description((undefined4 *)(exception),(undefined4 *)(local_54),(undefined4)(0xa6),(char *)("Invalid file descriptor, is the serial port open?"));
 LAB_00198544:
     local_a8[0] = (__typeof__(local_a8[0]))(local_54[0]);
     if (local_54[0] == auStack_4c) goto LAB_001982f0;
   }
   else {
-    iVar1 = tcgetattr(*(int *)(param_1 + 0x1c),&local_90);
+    iVar1 = tcgetattr(*(int *)(self + 0x1c),&local_90);
     if (iVar1 == -1) {
-      puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-      FUN_0001bd58((uint *)((uint *)local_54));
-      FUN_0019756c((undefined4 *)(puVar2),(undefined4 *)(local_54),(undefined4)(0xac),(char *)("::tcgetattr"));
+      exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+      std_string_copy((uint *)((uint *)local_54));
+      IOException_ctor_description((undefined4 *)(exception),(undefined4 *)(local_54),(undefined4)(0xac),(char *)("::tcgetattr"));
       goto LAB_00198544;
     }
-    pcVar4 = (__typeof__(pcVar4))(*(code **)(param_1 + 0x38));
+    pcVar4 = (__typeof__(pcVar4))(*(code **)(self + 0x38));
     local_90.c_lflag = local_90.c_lflag & 0xffff7f84;
     local_90.c_iflag = local_90.c_iflag & 0xfffffc36;
     local_90.c_cflag = local_90.c_cflag | 0x880;
@@ -1387,7 +1387,7 @@ LAB_00198340:
       cfsetispeed(&local_90,__speed);
       cfsetospeed(&local_90,__speed);
 LAB_00198350:
-      iVar1 = *(int *)(param_1 + 0x44);
+      iVar1 = *(int *)(self + 0x44);
       local_90.c_cflag = local_90.c_cflag & 0xffffffcf;
       if (iVar1 == 8) {
         local_90.c_cflag = local_90.c_cflag | 0x30;
@@ -1403,7 +1403,7 @@ LAB_00198350:
         std__invalid_argument__invalid_argument(this_,"invalid char len");
         goto LAB_00198580;
       }
-      iVar1 = *(int *)(param_1 + 0x48);
+      iVar1 = *(int *)(self + 0x48);
       if (iVar1 == 1) {
         local_90.c_cflag = local_90.c_cflag & 0xffffffbf;
       }
@@ -1415,7 +1415,7 @@ LAB_00198350:
         }
         local_90.c_cflag = local_90.c_cflag | 0x40;
       }
-      iVar1 = *(int *)(param_1 + 0x40);
+      iVar1 = *(int *)(self + 0x40);
       if (iVar1 == 0) {
         local_90.c_cflag = local_90.c_cflag & 0xfffffcff;
       }
@@ -1442,29 +1442,29 @@ LAB_00198580:
         local_90.c_cflag = local_90.c_cflag | 0x300;
       }
 LAB_001983b6:
-      iVar1 = *(int *)(param_1 + 0x4c);
+      iVar1 = *(int *)(self + 0x4c);
       if (iVar1 == 0) {
-        *(undefined1 *)(param_1 + 0x21) = 0;
-        *(undefined1 *)(param_1 + 0x22) = 0;
+        *(undefined1 *)(self + 0x21) = 0;
+        *(undefined1 *)(self + 0x22) = 0;
         cVar6 = '\0';
       }
       else {
         if (iVar1 == 1) {
           cVar6 = '\0';
-          *(undefined1 *)(param_1 + 0x21) = 1;
-          *(undefined1 *)(param_1 + 0x22) = 0;
+          *(undefined1 *)(self + 0x21) = 1;
+          *(undefined1 *)(self + 0x22) = 0;
 LAB_0019847e:
           local_90.c_iflag = local_90.c_iflag & 0xffffffcf | 0x1400;
           goto joined_r0x00198488;
         }
         if (iVar1 == 2) {
-          *(undefined1 *)(param_1 + 0x21) = 0;
+          *(undefined1 *)(self + 0x21) = 0;
           cVar6 = '\x01';
-          *(undefined1 *)(param_1 + 0x22) = 1;
+          *(undefined1 *)(self + 0x22) = 1;
         }
         else {
-          cVar6 = *(char *)(param_1 + 0x22);
-          if (*(char *)(param_1 + 0x21) != '\0') goto LAB_0019847e;
+          cVar6 = *(char *)(self + 0x22);
+          if (*(char *)(self + 0x21) != '\0') goto LAB_0019847e;
         }
       }
       local_90.c_iflag = local_90.c_iflag & 0xffffe3cf;
@@ -1475,22 +1475,22 @@ joined_r0x00198488:
       else {
         local_90.c_cflag = local_90.c_cflag | 0x80000000;
       }
-      local_90.c_cc[6] = *(cc_t *)(param_1 + 0x50);
-      local_90.c_cc[5] = *(cc_t *)(param_1 + 0x51);
-      tcsetattr(*(int *)(param_1 + 0x1c),0,&local_90);
+      local_90.c_cc[6] = *(cc_t *)(self + 0x50);
+      local_90.c_cc[5] = *(cc_t *)(self + 0x51);
+      tcsetattr(*(int *)(self + 0x1c),0,&local_90);
       dVar7 = BITCAST(double, VCVT_U32_TO_F64
-                                (*(undefined4 *)(param_1 + 0x38),(byte)(in_fpscr >> 0x16) & 3));
+                                (*(undefined4 *)(self + 0x38),(byte)(in_fpscr >> 0x16) & 3));
       iVar1 = (uint)(0.0 < 1000000000.0 / dVar7) * (int)(longlong)(1000000000.0 / dVar7);
-      iVar5 = (*(int *)(param_1 + 0x44) + *(int *)(param_1 + 0x40) + *(int *)(param_1 + 0x48)) *
+      iVar5 = (*(int *)(self + 0x44) + *(int *)(self + 0x40) + *(int *)(self + 0x48)) *
               iVar1 + iVar1;
-      if (*(int *)(param_1 + 0x48) == 3) {
+      if (*(int *)(self + 0x48) == 3) {
         dVar7 = BITCAST(double, VCVT_U32_TO_F64(iVar1,(byte)(in_fpscr >> 0x16) & 3));
         dVar8 = BITCAST(double, VCVT_U32_TO_F64(iVar5,(byte)(in_fpscr >> 0x16) & 3));
         dVar8 = dVar8 + dVar7 * -1.5;
-        *(uint *)(param_1 + 0x3c) = (uint)(0.0 < dVar8) * (int)(longlong)dVar8;
+        *(uint *)(self + 0x3c) = (uint)(0.0 < dVar8) * (int)(longlong)dVar8;
       }
       else {
-        *(int *)(param_1 + 0x3c) = iVar5;
+        *(int *)(self + 0x3c) = iVar5;
       }
       return;
     }
@@ -1610,107 +1610,107 @@ joined_r0x00198488:
       goto LAB_00198340;
     }
 LAB_00198286:
-    iVar1 = ioctl(*(int *)(param_1 + 0x1c),0x541e,local_54);
+    iVar1 = ioctl(*(int *)(self + 0x1c),0x541e,local_54);
     if (iVar1 != -1) {
-      local_3c = __aeabi_idiv(local_38,*(int *)(param_1 + 0x38));
+      local_3c = __aeabi_idiv(local_38,*(int *)(self + 0x38));
       local_44 = local_44 & 0xffffefcf | 0x30;
-      iVar1 = ioctl(*(int *)(param_1 + 0x1c),0x541f,local_54);
+      iVar1 = ioctl(*(int *)(self + 0x1c),0x541f,local_54);
       if (iVar1 == -1) {
-        puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-        FUN_0001bd58((uint *)((uint *)local_a8));
+        exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+        std_string_copy((uint *)((uint *)local_a8));
         piVar3 = (__typeof__(piVar3))(__errno_location());
-        FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_a8),(undefined4)(0x14b),(int)(*piVar3));
+        IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_a8),(undefined4)(0x14b),(int)(*piVar3));
         goto LAB_001982e4;
       }
       goto LAB_00198350;
     }
-    puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-    FUN_0001bd58((uint *)((uint *)local_a8));
+    exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+    std_string_copy((uint *)((uint *)local_a8));
     piVar3 = (__typeof__(piVar3))(__errno_location());
-    FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_a8),(undefined4)(0x141),(int)(*piVar3));
+    IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_a8),(undefined4)(0x141),(int)(*piVar3));
 LAB_001982e4:
     if (local_a8[0] == auStack_a0) goto LAB_001982f0;
   }
   operator_delete(local_a8[0]);
 LAB_001982f0:
                     /* WARNING: Subroutine does not return */
-  __cxa_throw(puVar2,&DAT_0046477c,IOException_vf00);
+  __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
 }
 
-// ---- FUN_00198650 @ 0x198650 [boundary]
-void FUN_00198650(int param_1)
+// ---- SerialImpl_close @ 0x198650 [boundary]
+void SerialImpl_close(int self)
 
 {
   int iVar1;
-  undefined4 *puVar2;
+  undefined4 *exception;
   int *piVar3;
   undefined1 *local_28 [2];
   undefined1 auStack_20 [16];
   
-  if (*(char *)(param_1 + 0x20) != '\0') {
-    if (*(int *)(param_1 + 0x1c) != -1) {
-      iVar1 = close(*(int *)(param_1 + 0x1c));
+  if (*(char *)(self + 0x20) != '\0') {
+    if (*(int *)(self + 0x1c) != -1) {
+      iVar1 = close(*(int *)(self + 0x1c));
       if (iVar1 != 0) {
-        puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-        FUN_0001bd58((uint *)((uint *)local_28));
+        exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+        std_string_copy((uint *)((uint *)local_28));
         piVar3 = (__typeof__(piVar3))(__errno_location());
-        FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_28),(undefined4)(0x1d2),(int)(*piVar3));
+        IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_28),(undefined4)(0x1d2),(int)(*piVar3));
         if (local_28[0] != auStack_20) {
           operator_delete(local_28[0]);
         }
                     /* WARNING: Subroutine does not return */
-        __cxa_throw(puVar2,&DAT_0046477c,IOException_vf00);
+        __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
       }
-      *(undefined4 *)(param_1 + 0x1c) = 0xffffffff;
+      *(undefined4 *)(self + 0x1c) = 0xffffffff;
     }
-    *(undefined1 *)(param_1 + 0x20) = 0;
+    *(undefined1 *)(self + 0x20) = 0;
   }
   return;
 }
 
-// ---- FUN_001986dc @ 0x1986dc [boundary]
-undefined4 FUN_001986dc(int param_1)
+// ---- SerialImpl_available @ 0x1986dc [boundary]
+undefined4 SerialImpl_available(int self)
 
 {
   int iVar1;
-  undefined4 *puVar2;
+  undefined4 *exception;
   int *piVar3;
   undefined4 local_2c;
   undefined1 *local_28 [2];
   undefined1 auStack_20 [16];
   
-  if (*(char *)(param_1 + 0x20) == '\0') {
+  if (*(char *)(self + 0x20) == '\0') {
     local_2c = 0;
   }
   else {
     local_2c = 0;
-    iVar1 = ioctl(*(int *)(param_1 + 0x1c),0x541b,&local_2c);
+    iVar1 = ioctl(*(int *)(self + 0x1c),0x541b,&local_2c);
     if (iVar1 == -1) {
-      puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-      FUN_0001bd58((uint *)((uint *)local_28));
+      exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+      std_string_copy((uint *)((uint *)local_28));
       piVar3 = (__typeof__(piVar3))(__errno_location());
-      FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_28),(undefined4)(0x1e7),(int)(*piVar3));
+      IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_28),(undefined4)(0x1e7),(int)(*piVar3));
       if (local_28[0] != auStack_20) {
         operator_delete(local_28[0]);
       }
                     /* WARNING: Subroutine does not return */
-      __cxa_throw(puVar2,&DAT_0046477c,IOException_vf00);
+      __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
     }
   }
   return local_2c;
 }
 
-// ---- FUN_00198770 @ 0x198770 [boundary]
+// ---- SerialImpl_waitReadable @ 0x198770 [boundary]
 /* WARNING: Removing unreachable block (ram,0x0019881e) */
 
-undefined4 FUN_00198770(int param_1,undefined4 param_2)
+undefined4 SerialImpl_waitReadable(int self,undefined4 param_2)
 
 {
   uint uVar1;
   int iVar2;
   undefined4 uVar3;
   int *piVar4;
-  undefined4 *puVar5;
+  undefined4 *exception;
   uint uVar6;
   uint uVar7;
   uint in_fpscr = 0;
@@ -1723,7 +1723,7 @@ undefined4 FUN_00198770(int param_1,undefined4 param_2)
   
   memset(&fStack_a0,0,0x80);
   dVar9 = BITCAST(double, VCVT_U32_TO_F64(param_2,(byte)(in_fpscr >> 0x16) & 3));
-  uVar1 = *(uint *)(param_1 + 0x1c);
+  uVar1 = *(uint *)(self + 0x1c);
   uVar6 = uVar1 + 0x1f;
   if (-1 < (int)uVar1) {
     uVar6 = uVar1;
@@ -1740,37 +1740,37 @@ undefined4 FUN_00198770(int param_1,undefined4 param_2)
   if (iVar2 < 0) {
     piVar4 = (__typeof__(piVar4))(__errno_location());
     if (*piVar4 != 4) {
-      puVar5 = (__typeof__(puVar5))((undefined4 *)__cxa_allocate_exception(0x3c));
-      FUN_0001bd58((uint *)((uint *)local_b8));
-      FUN_00197b44((undefined4 *)(puVar5),(undefined4 *)(local_b8),(undefined4)(0x1fd),(int)(*piVar4));
+      exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+      std_string_copy((uint *)((uint *)local_b8));
+      IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_b8),(undefined4)(0x1fd),(int)(*piVar4));
       if (local_b8[0] != auStack_b0) {
         operator_delete(local_b8[0]);
       }
                     /* WARNING: Subroutine does not return */
-      __cxa_throw(puVar5,&DAT_0046477c,IOException_vf00);
+      __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
     }
     uVar3 = 0;
   }
   else {
     uVar3 = 0;
     if (iVar2 != 0) {
-      uVar1 = *(uint *)(param_1 + 0x1c);
+      uVar1 = *(uint *)(self + 0x1c);
       uVar6 = uVar1 & 0x1f;
       if (-1 < (int)-uVar1) {
         uVar6 = -(-uVar1 & 0x1f);
       }
       if ((1 << (uVar6 & 0xff) & fStack_a0.fds_bits[(int)(uVar1 + 0x1f & (int)uVar1 >> 0x20) >> 5])
           == 0) {
-        puVar5 = (__typeof__(puVar5))((undefined4 *)__cxa_allocate_exception(0x3c));
-        FUN_0001bd58((uint *)((uint *)local_b8));
-        FUN_0019756c((undefined4 *)(puVar5),(undefined4 *)(local_b8),(undefined4)(0x206),
+        exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+        std_string_copy((uint *)((uint *)local_b8));
+        IOException_ctor_description((undefined4 *)(exception),(undefined4 *)(local_b8),(undefined4)(0x206),
                      (char *)("select reports ready to read, but our fd isn\'t in the list, this shouldn\'t happen!")
                     );
         if (local_b8[0] != auStack_b0) {
           operator_delete(local_b8[0]);
         }
                     /* WARNING: Subroutine does not return */
-        __cxa_throw(puVar5,&DAT_0046477c,IOException_vf00);
+        __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
       }
       uVar3 = 1;
     }
@@ -1778,16 +1778,16 @@ undefined4 FUN_00198770(int param_1,undefined4 param_2)
   return uVar3;
 }
 
-// ---- FUN_00198928 @ 0x198928 [boundary]
+// ---- SerialImpl_read @ 0x198928 [boundary]
 /* REVIEW(float-cast): pcode has 6 int->float and 3 float->int reinterpret casts; rewrote 6 and 0 */
 
-uint FUN_00198928(int param_1,void *param_2,uint param_3)
+uint SerialImpl_read(int self,void *param_2,uint param_3)
 
 {
   uint uVar1;
   uint uVar2;
-  ssize_t sVar3;
-  undefined4 *puVar4;
+  ssize_t n_read;
+  undefined4 *exception;
   uint uVar5;
   int extraout_r2 = 0; /* register value undefined in the original */
   int iVar6;
@@ -1801,14 +1801,14 @@ uint FUN_00198928(int param_1,void *param_2,uint param_3)
   timespec local_40;
   timespec local_38;
   
-  if (*(char *)(param_1 + 0x20) == '\0') {
-    puVar4 = (__typeof__(puVar4))((undefined4 *)__cxa_allocate_exception(0x1c));
-    FUN_00196b94((undefined4 *)(puVar4),(char *)("Serial::read"));
+  if (*(char *)(self + 0x20) == '\0') {
+    exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x1c));
+    PortNotOpenedException_ctor((undefined4 *)(exception),(char *)("Serial::read"));
                     /* WARNING: Subroutine does not return */
-    __cxa_throw(puVar4,&DAT_00464788,PortNotOpenedException_vf00);
+    __cxa_throw(exception,&DAT_00464788,PortNotOpenedException_vf00);
   }
-  iVar6 = *(int *)(param_1 + 0x2c);
-  iVar7 = *(int *)(param_1 + 0x28);
+  iVar6 = *(int *)(self + 0x2c);
+  iVar7 = *(int *)(self + 0x28);
   clock_gettime(1,&local_40);
   dVar10 = BITCAST(double, VCVT_U32_TO_F64(iVar6 * param_3 + iVar7,(byte)(in_fpscr >> 0x16) & 3));
   dVar9 = BITCAST(double, VCVT_S32_TO_F64(local_40.tv_nsec,(byte)(in_fpscr >> 0x16) & 3));
@@ -1825,7 +1825,7 @@ uint FUN_00198928(int param_1,void *param_2,uint param_3)
     iVar6 = extraout_r2;
   }
   local_40.tv_nsec = iVar6;
-  uVar1 = read(*(int *)(param_1 + 0x1c),param_2,param_3);
+  uVar1 = read(*(int *)(self + 0x1c),param_2,param_3);
   uVar1 = uVar1 & ~((int)uVar1 >> 0x1f);
   do {
     if (param_3 <= uVar1) {
@@ -1846,213 +1846,213 @@ uint FUN_00198928(int param_1,void *param_2,uint param_3)
       if ((int)((ulonglong)lVar11 >> 0x20) < (int)(uint)(uVar2 == 0)) {
         return uVar1;
       }
-      uVar5 = *(uint *)(param_1 + 0x24);
-      if (uVar2 <= *(uint *)(param_1 + 0x24)) {
+      uVar5 = *(uint *)(self + 0x24);
+      if (uVar2 <= *(uint *)(self + 0x24)) {
         uVar5 = uVar2;
       }
-      iVar6 = FUN_00198770((int)(param_1),(undefined4)(uVar5));
+      iVar6 = SerialImpl_waitReadable((int)(self),(undefined4)(uVar5));
     } while (iVar6 == 0);
-    if ((1 < param_3) && (*(int *)(param_1 + 0x24) == -1)) {
-      iVar6 = FUN_001986dc((int)(param_1));
+    if ((1 < param_3) && (*(int *)(self + 0x24) == -1)) {
+      iVar6 = SerialImpl_available((int)(self));
       if (iVar6 + uVar1 < param_3) {
         local_38.tv_sec = 0;
-        local_38.tv_nsec = *(int *)(param_1 + 0x3c) * (param_3 - (iVar6 + uVar1));
+        local_38.tv_nsec = *(int *)(self + 0x3c) * (param_3 - (iVar6 + uVar1));
         pselect(0,(fd_set *)0x0,(fd_set *)0x0,(fd_set *)0x0,&local_38,(__sigset_t *)0x0);
       }
     }
-    sVar3 = read(*(int *)(param_1 + 0x1c),(void *)((int)param_2 + uVar1),param_3 - uVar1);
-    if (sVar3 < 1) {
-      puVar4 = (__typeof__(puVar4))((undefined4 *)__cxa_allocate_exception(0x1c));
-      FUN_00197080((undefined4 *)(puVar4),
+    n_read = read(*(int *)(self + 0x1c),(void *)((int)param_2 + uVar1),param_3 - uVar1);
+    if (n_read < 1) {
+      exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x1c));
+      SerialException_ctor((undefined4 *)(exception),
                    (char *)("device reports readiness to read but returned no data (device disconnected?)"));
       goto LAB_00198abc;
     }
-    uVar1 = uVar1 + sVar3;
+    uVar1 = uVar1 + n_read;
     if (param_3 == uVar1) {
       return uVar1;
     }
   } while (uVar1 <= param_3);
-  puVar4 = (__typeof__(puVar4))((undefined4 *)__cxa_allocate_exception(0x1c));
-  FUN_00197080((undefined4 *)(puVar4),
+  exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x1c));
+  SerialException_ctor((undefined4 *)(exception),
                (char *)("read over read, too many bytes where read, this shouldn\'t happen, might be a logical error!")
               );
 LAB_00198abc:
                     /* WARNING: Subroutine does not return */
-  __cxa_throw(puVar4,&DAT_00464770,SerialException_vf00);
+  __cxa_throw(exception,&DAT_00464770,SerialException_vf00);
 }
 
-// ---- FUN_00198b40 @ 0x198b40 [boundary]
-void FUN_00198b40(int param_1)
+// ---- SerialImpl_readLock @ 0x198b40 [boundary]
+void SerialImpl_readLock(int self)
 
 {
-  int iVar1;
-  undefined4 *puVar2;
+  int lock_ret;
+  undefined4 *exception;
   undefined1 *local_30 [2];
   undefined1 auStack_28 [20];
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x54));
-  if (iVar1 == 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(self + 0x54));
+  if (lock_ret == 0) {
     return;
   }
-  puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-  FUN_0001bd58((uint *)((uint *)local_30));
-  FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_30),(undefined4)(0x40a),(int)(iVar1));
+  exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+  std_string_copy((uint *)((uint *)local_30));
+  IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_30),(undefined4)(0x40a),(int)(lock_ret));
   if (local_30[0] != auStack_28) {
     operator_delete(local_30[0]);
   }
                     /* WARNING: Subroutine does not return */
-  __cxa_throw(puVar2,&DAT_0046477c,IOException_vf00);
+  __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
 }
 
-// ---- FUN_00198bb0 @ 0x198bb0 [boundary]
-void FUN_00198bb0(int param_1)
+// ---- SerialImpl_readUnlock @ 0x198bb0 [boundary]
+void SerialImpl_readUnlock(int self)
 
 {
   int iVar1;
-  undefined4 *puVar2;
+  undefined4 *exception;
   undefined1 *local_30 [2];
   undefined1 auStack_28 [20];
   
-  iVar1 = pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x54));
+  iVar1 = pthread_mutex_unlock((pthread_mutex_t *)(self + 0x54));
   if (iVar1 == 0) {
     return;
   }
-  puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-  FUN_0001bd58((uint *)((uint *)local_30));
-  FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_30),(undefined4)(0x413),(int)(iVar1));
+  exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+  std_string_copy((uint *)((uint *)local_30));
+  IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_30),(undefined4)(0x413),(int)(iVar1));
   if (local_30[0] != auStack_28) {
     operator_delete(local_30[0]);
   }
                     /* WARNING: Subroutine does not return */
-  __cxa_throw(puVar2,&DAT_0046477c,IOException_vf00);
+  __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
 }
 
-// ---- FUN_00198c20 @ 0x198c20 [boundary]
-void FUN_00198c20(int param_1)
+// ---- SerialImpl_writeLock @ 0x198c20 [boundary]
+void SerialImpl_writeLock(int self)
 
 {
-  int iVar1;
-  undefined4 *puVar2;
+  int lock_ret;
+  undefined4 *exception;
   undefined1 *local_30 [2];
   undefined1 auStack_28 [20];
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x6c));
-  if (iVar1 == 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(self + 0x6c));
+  if (lock_ret == 0) {
     return;
   }
-  puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-  FUN_0001bd58((uint *)((uint *)local_30));
-  FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_30),(undefined4)(0x41c),(int)(iVar1));
+  exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+  std_string_copy((uint *)((uint *)local_30));
+  IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_30),(undefined4)(0x41c),(int)(lock_ret));
   if (local_30[0] != auStack_28) {
     operator_delete(local_30[0]);
   }
                     /* WARNING: Subroutine does not return */
-  __cxa_throw(puVar2,&DAT_0046477c,IOException_vf00);
+  __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
 }
 
-// ---- FUN_00198c90 @ 0x198c90 [boundary]
-void FUN_00198c90(int param_1)
+// ---- SerialImpl_writeUnlock @ 0x198c90 [boundary]
+void SerialImpl_writeUnlock(int self)
 
 {
   int iVar1;
-  undefined4 *puVar2;
+  undefined4 *exception;
   undefined1 *local_30 [2];
   undefined1 auStack_28 [20];
   
-  iVar1 = pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x6c));
+  iVar1 = pthread_mutex_unlock((pthread_mutex_t *)(self + 0x6c));
   if (iVar1 == 0) {
     return;
   }
-  puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-  FUN_0001bd58((uint *)((uint *)local_30));
-  FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_30),(undefined4)(0x425),(int)(iVar1));
+  exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+  std_string_copy((uint *)((uint *)local_30));
+  IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_30),(undefined4)(0x425),(int)(iVar1));
   if (local_30[0] != auStack_28) {
     operator_delete(local_30[0]);
   }
                     /* WARNING: Subroutine does not return */
-  __cxa_throw(puVar2,&DAT_0046477c,IOException_vf00);
+  __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
 }
 
 // ---- SerialImpl_vf01 @ 0x198d00 [boundary]
-undefined4 * SerialImpl_vf01(undefined4 *param_1)
+undefined4 * SerialImpl_vf01(undefined4 *self)
 
 {
   int iVar1;
-  undefined4 *puVar2;
+  undefined4 *exception;
   int *piVar3;
   undefined1 *local_28 [2];
   undefined1 auStack_20 [16];
   
-  *param_1 = &DAT_004626ac;
-  if (*(char *)(param_1 + 8) != '\0') {
-    if (param_1[7] != -1) {
-      iVar1 = close(param_1[7]);
+  *self = &DAT_004626ac;
+  if (*(char *)(self + 8) != '\0') {
+    if (self[7] != -1) {
+      iVar1 = close(self[7]);
       if (iVar1 != 0) {
-        puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-        FUN_0001bd58((uint *)((uint *)local_28));
+        exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+        std_string_copy((uint *)((uint *)local_28));
         piVar3 = (__typeof__(piVar3))(__errno_location());
-        FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_28),(undefined4)(0x1d2),(int)(*piVar3));
+        IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_28),(undefined4)(0x1d2),(int)(*piVar3));
         if (local_28[0] != auStack_20) {
           operator_delete(local_28[0]);
         }
                     /* WARNING: Subroutine does not return */
-        __cxa_throw(puVar2,&DAT_0046477c,IOException_vf00);
+        __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
       }
-      param_1[7] = 0xffffffff;
+      self[7] = 0xffffffff;
     }
-    *(undefined1 *)(param_1 + 8) = 0;
+    *(undefined1 *)(self + 8) = 0;
   }
-  pthread_mutex_destroy((pthread_mutex_t *)(param_1 + 0x15));
-  pthread_mutex_destroy((pthread_mutex_t *)(param_1 + 0x1b));
-  if ((undefined4 *)param_1[1] != param_1 + 3) {
-    operator_delete((undefined4 *)param_1[1]);
+  pthread_mutex_destroy((pthread_mutex_t *)(self + 0x15));
+  pthread_mutex_destroy((pthread_mutex_t *)(self + 0x1b));
+  if ((undefined4 *)self[1] != self + 3) {
+    operator_delete((undefined4 *)self[1]);
   }
-  operator_delete_ov2(param_1,0x84);
-  return (undefined4 *)(param_1);
+  operator_delete_ov2(self,0x84);
+  return (undefined4 *)(self);
 }
 
 // ---- SerialImpl_vf00 @ 0x198dc0 [boundary]
-undefined4 * SerialImpl_vf00(undefined4 *param_1)
+undefined4 * SerialImpl_vf00(undefined4 *self)
 
 {
   int iVar1;
-  undefined4 *puVar2;
+  undefined4 *exception;
   int *piVar3;
   undefined1 *local_28 [2];
   undefined1 auStack_20 [16];
   
-  *param_1 = &DAT_004626ac;
-  if (*(char *)(param_1 + 8) != '\0') {
-    if (param_1[7] != -1) {
-      iVar1 = close(param_1[7]);
+  *self = &DAT_004626ac;
+  if (*(char *)(self + 8) != '\0') {
+    if (self[7] != -1) {
+      iVar1 = close(self[7]);
       if (iVar1 != 0) {
-        puVar2 = (__typeof__(puVar2))((undefined4 *)__cxa_allocate_exception(0x3c));
-        FUN_0001bd58((uint *)((uint *)local_28));
+        exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+        std_string_copy((uint *)((uint *)local_28));
         piVar3 = (__typeof__(piVar3))(__errno_location());
-        FUN_00197b44((undefined4 *)(puVar2),(undefined4 *)(local_28),(undefined4)(0x1d2),(int)(*piVar3));
+        IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(local_28),(undefined4)(0x1d2),(int)(*piVar3));
         if (local_28[0] != auStack_20) {
           operator_delete(local_28[0]);
         }
                     /* WARNING: Subroutine does not return */
-        __cxa_throw(puVar2,&DAT_0046477c,IOException_vf00);
+        __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
       }
-      param_1[7] = 0xffffffff;
+      self[7] = 0xffffffff;
     }
-    *(undefined1 *)(param_1 + 8) = 0;
+    *(undefined1 *)(self + 8) = 0;
   }
-  pthread_mutex_destroy((pthread_mutex_t *)(param_1 + 0x15));
-  pthread_mutex_destroy((pthread_mutex_t *)(param_1 + 0x1b));
-  if ((undefined4 *)param_1[1] != param_1 + 3) {
-    operator_delete((undefined4 *)param_1[1]);
+  pthread_mutex_destroy((pthread_mutex_t *)(self + 0x15));
+  pthread_mutex_destroy((pthread_mutex_t *)(self + 0x1b));
+  if ((undefined4 *)self[1] != self + 3) {
+    operator_delete((undefined4 *)self[1]);
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_00198e78 @ 0x198e78 [anchor]
+// ---- SerialImpl_open @ 0x198e78 [anchor]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void FUN_00198e78(int param_1)
+void SerialImpl_open(int self)
 
 {
   undefined4 uVar1;
@@ -2060,10 +2060,10 @@ void FUN_00198e78(int param_1)
   undefined1 *puVar3;
   int iVar4;
   int *piVar5;
-  undefined4 *puVar6;
+  undefined4 *exception;
   ostream *poVar7;
   char *__s;
-  size_t sVar8;
+  size_t len;
   invalid_argument *this_;
   code *pcVar9;
   uint *puVar10;
@@ -2111,37 +2111,37 @@ void FUN_00198e78(int param_1)
   undefined4 local_30;
   undefined4 local_2c;
   
-  if (*(int *)(param_1 + 8) == 0) {
+  if (*(int *)(self + 8) == 0) {
     this_ = (__typeof__(this_))((invalid_argument *)__cxa_allocate_exception(8));
     std__invalid_argument__invalid_argument(this_,"Empty port is invalid.");
                     /* WARNING: Subroutine does not return */
     __cxa_throw(this_,&std__invalid_argument__typeinfo,std__invalid_argument___invalid_argument);
   }
-  if (*(char *)(param_1 + 0x20) != '\0') {
-    puVar6 = (__typeof__(puVar6))((undefined4 *)__cxa_allocate_exception(0x1c));
-    FUN_00197080((undefined4 *)(puVar6),(char *)("Serial port already open."));
+  if (*(char *)(self + 0x20) != '\0') {
+    exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x1c));
+    SerialException_ctor((undefined4 *)(exception),(char *)("Serial port already open."));
                     /* WARNING: Subroutine does not return */
-    __cxa_throw(puVar6,&DAT_00464770,SerialException_vf00);
+    __cxa_throw(exception,&DAT_00464770,SerialException_vf00);
   }
-  iVar4 = open(*(char **)(param_1 + 4),0x902);
-  *(int *)(param_1 + 0x1c) = iVar4;
+  iVar4 = open(*(char **)(self + 4),0x902);
+  *(int *)(self + 0x1c) = iVar4;
   if (iVar4 != -1) {
-    FUN_00198140((int)(param_1));
-    *(undefined1 *)(param_1 + 0x20) = 1;
+    SerialImpl_reconfigurePort((int)(self));
+    *(undefined1 *)(self + 0x20) = 1;
     return;
   }
   piVar5 = (__typeof__(piVar5))(__errno_location());
   iVar4 = *piVar5;
   if (iVar4 == 4) {
-    FUN_00198e78((int)(param_1));
+    SerialImpl_open((int)(self));
     return;
   }
   if ((iVar4 < 4) || (1 < iVar4 - 0x17U)) {
-    puVar6 = (__typeof__(puVar6))((undefined4 *)__cxa_allocate_exception(0x3c));
+    exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
     local_164 = (__typeof__(local_164))((code *)0x51);
     local_158 = (__typeof__(local_158))(local_150);
     local_158 = (__typeof__(local_158))((code **)std____cxx11__string___M_create((uint *)&local_158,(uint)&local_164));
-    puVar11 = (__typeof__(puVar11))(puVar6 + 3);
+    puVar11 = (__typeof__(puVar11))(exception + 3);
     local_150[0] = (__typeof__(local_150[0]))(local_164);
     memcpy(local_158,
            "E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/serial/src/impl/unix.cc",0x51)
@@ -2151,8 +2151,8 @@ void FUN_00198e78(int param_1)
     local_154 = (__typeof__(local_154))(local_164);
     *(undefined1 *)((int)local_158 + (int)local_164) = (undefined1)0x0;
     iVar4 = *piVar5;
-    *puVar6 = &DAT_00462684;
-    puVar6[1] = puVar11;
+    *exception = &DAT_00462684;
+    exception[1] = puVar11;
     if (local_158 != (code **)-(int)local_164 && local_158 == (code **)0x0) {
                     /* WARNING: Subroutine does not return */
       std____throw_logic_error("basic_string::_M_construct null not valid");
@@ -2160,25 +2160,25 @@ void FUN_00198e78(int param_1)
     local_f8[0] = (__typeof__(local_f8[0]))(local_164);
     if (local_164 < (code *)0x10) {
       if (local_164 == (code *)0x1) {
-        *(undefined1 *)(puVar6 + 3) = *(undefined1 *)local_158;
+        *(undefined1 *)(exception + 3) = *(undefined1 *)local_158;
       }
       else if (local_164 != (code *)0x0) goto LAB_001997bc;
     }
     else {
-      puVar11 = (__typeof__(puVar11))((undefined4 *)std____cxx11__string___M_create(puVar6 + 1,(uint)local_f8));
-      puVar6[1] = puVar11;
-      puVar6[3] = local_f8[0];
+      puVar11 = (__typeof__(puVar11))((undefined4 *)std____cxx11__string___M_create(exception + 1,(uint)local_f8));
+      exception[1] = puVar11;
+      exception[3] = local_f8[0];
 LAB_001997bc:
       memcpy(puVar11,ppcVar2,(size_t)pcVar14);
-      puVar11 = (__typeof__(puVar11))((undefined4 *)puVar6[1]);
+      puVar11 = (__typeof__(puVar11))((undefined4 *)exception[1]);
     }
-    puVar6[2] = local_f8[0];
+    exception[2] = local_f8[0];
     *(undefined1 *)((int)puVar11 + (int)local_f8[0]) = (undefined1)0x0;
-    puVar6[7] = 0x99;
-    puVar6[0xe] = iVar4;
-    puVar6[8] = puVar6 + 10;
-    puVar6[9] = 0;
-    *(undefined1 *)(puVar6 + 10) = 0;
+    exception[7] = 0x99;
+    exception[0xe] = iVar4;
+    exception[8] = exception + 10;
+    exception[9] = 0;
+    *(undefined1 *)(exception + 10) = 0;
     std__ios_base__ios_base((ios_base *)local_b0);
     pcVar14 = (__typeof__(pcVar14))(pthread_mutexattr_destroy);
     local_3c = 0;
@@ -2217,21 +2217,21 @@ LAB_001997bc:
     std__ios__init((streambuf *)local_b0);
     __s = (__typeof__(__s))(strerror(iVar4));
     std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,"IO Exception (",0xe);
-    poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator((ostream *)local_f0,puVar6[0xe]));
+    poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator((ostream *)local_f0,exception[0xe]));
     std____ostream_insert_char_std__char_traits_char(poVar7,"): ",3);
     if (__s == (char *)0x0) {
       std__ios__clear(poVar7 + *(int *)(*(int *)poVar7 + -0xc),
                       *(uint *)(poVar7 + *(int *)(*(int *)poVar7 + -0xc) + 0x14) | 1);
     }
     else {
-      sVar8 = strlen(__s);
-      std____ostream_insert_char_std__char_traits_char(poVar7,__s,sVar8);
+      len = strlen(__s);
+      std____ostream_insert_char_std__char_traits_char(poVar7,__s,len);
     }
     std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,", file ",7);
     poVar7 = (__typeof__(poVar7))(std____ostream_insert_char_std__char_traits_char
-                       ((ostream *)local_f0,(char *)puVar6[1],puVar6[2]));
+                       ((ostream *)local_f0,(char *)exception[1],exception[2]));
     std____ostream_insert_char_std__char_traits_char(poVar7,", line ",7);
-    poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,puVar6[7]));
+    poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,exception[7]));
     std____ostream_insert_char_std__char_traits_char(poVar7,".",1);
     puVar3 = (__typeof__(puVar3))(local_dc);
     local_13c = 0;
@@ -2342,17 +2342,17 @@ LAB_0019963a:
         operator_delete(puVar10);
       }
     }
-    puVar10 = (__typeof__(puVar10))((uint *)puVar6[8]);
+    puVar10 = (__typeof__(puVar10))((uint *)exception[8]);
     if (local_140 == local_138) {
-      std____cxx11__string___M_assign((string *)(puVar6 + 8));
+      std____cxx11__string___M_assign((string *)(exception + 8));
       goto LAB_00199662;
     }
-    if (puVar6 + 10 == puVar10) goto LAB_001995b6;
+    if (exception + 10 == puVar10) goto LAB_001995b6;
 LAB_0019964e:
-    puVar6[8] = local_140;
-    puVar6[9] = local_13c;
-    uVar13 = puVar6[10];
-    puVar6[10] = local_138[0];
+    exception[8] = local_140;
+    exception[9] = local_13c;
+    uVar13 = exception[10];
+    exception[10] = local_138[0];
     if (puVar10 != (uint *)0x0) {
       local_140 = (__typeof__(local_140))(puVar10);
       local_138[0] = uVar13;
@@ -2360,11 +2360,11 @@ LAB_0019964e:
     }
   }
   else {
-    puVar6 = (__typeof__(puVar6))((undefined4 *)__cxa_allocate_exception(0x3c));
+    exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
     local_164 = (__typeof__(local_164))((code *)0x51);
     local_158 = (__typeof__(local_158))(local_150);
     local_158 = (__typeof__(local_158))((code **)std____cxx11__string___M_create((uint *)&local_158,(uint)&local_164));
-    puVar11 = (__typeof__(puVar11))(puVar6 + 3);
+    puVar11 = (__typeof__(puVar11))(exception + 3);
     local_150[0] = (__typeof__(local_150[0]))(local_164);
     memcpy(local_158,
            "E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/serial/src/impl/unix.cc",0x51)
@@ -2373,8 +2373,8 @@ LAB_0019964e:
     pcVar14 = (__typeof__(pcVar14))(local_164);
     local_154 = (__typeof__(local_154))(local_164);
     *(undefined1 *)((int)local_158 + (int)local_164) = (undefined1)0x0;
-    *puVar6 = &DAT_00462684;
-    puVar6[1] = puVar11;
+    *exception = &DAT_00462684;
+    exception[1] = puVar11;
     if (local_158 != (code **)-(int)local_164 && local_158 == (code **)0x0) {
                     /* WARNING: Subroutine does not return */
       std____throw_logic_error("basic_string::_M_construct null not valid");
@@ -2382,25 +2382,25 @@ LAB_0019964e:
     local_f8[0] = (__typeof__(local_f8[0]))(local_164);
     if (local_164 < (code *)0x10) {
       if (local_164 == (code *)0x1) {
-        *(undefined1 *)(puVar6 + 3) = *(undefined1 *)local_158;
+        *(undefined1 *)(exception + 3) = *(undefined1 *)local_158;
       }
       else if (local_164 != (code *)0x0) goto LAB_001997da;
     }
     else {
-      puVar11 = (__typeof__(puVar11))((undefined4 *)std____cxx11__string___M_create(puVar6 + 1,(uint)local_f8));
-      puVar6[1] = puVar11;
-      puVar6[3] = local_f8[0];
+      puVar11 = (__typeof__(puVar11))((undefined4 *)std____cxx11__string___M_create(exception + 1,(uint)local_f8));
+      exception[1] = puVar11;
+      exception[3] = local_f8[0];
 LAB_001997da:
       memcpy(puVar11,ppcVar2,(size_t)pcVar14);
-      puVar11 = (__typeof__(puVar11))((undefined4 *)puVar6[1]);
+      puVar11 = (__typeof__(puVar11))((undefined4 *)exception[1]);
     }
-    puVar6[2] = local_f8[0];
+    exception[2] = local_f8[0];
     *(undefined1 *)((int)puVar11 + (int)local_f8[0]) = (undefined1)0x0;
-    puVar6[7] = 0x97;
-    puVar6[8] = puVar6 + 10;
-    puVar6[9] = 0;
-    *(undefined1 *)(puVar6 + 10) = 0;
-    puVar6[0xe] = 0;
+    exception[7] = 0x97;
+    exception[8] = exception + 10;
+    exception[9] = 0;
+    *(undefined1 *)(exception + 10) = 0;
+    exception[0xe] = 0;
     std__ios_base__ios_base((ios_base *)local_b0);
     pcVar14 = (__typeof__(pcVar14))(pthread_mutexattr_destroy);
     local_3c = 0;
@@ -2442,9 +2442,9 @@ LAB_001997da:
               ((ostream *)local_f0,"Too many file handles open.",0x1b);
     std____ostream_insert_char_std__char_traits_char((ostream *)local_f0,", file ",7);
     poVar7 = (__typeof__(poVar7))(std____ostream_insert_char_std__char_traits_char
-                       ((ostream *)local_f0,(char *)puVar6[1],puVar6[2]));
+                       ((ostream *)local_f0,(char *)exception[1],exception[2]));
     std____ostream_insert_char_std__char_traits_char(poVar7,", line ",7);
-    poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,puVar6[7]));
+    poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,exception[7]));
     std____ostream_insert_char_std__char_traits_char(poVar7,".",1);
     puVar3 = (__typeof__(puVar3))(local_dc);
     local_13c = 0;
@@ -2555,16 +2555,16 @@ LAB_001995a2:
         operator_delete(puVar10);
       }
     }
-    puVar10 = (__typeof__(puVar10))((uint *)puVar6[8]);
+    puVar10 = (__typeof__(puVar10))((uint *)exception[8]);
     if (local_140 == local_138) {
-      std____cxx11__string___M_assign((string *)(puVar6 + 8));
+      std____cxx11__string___M_assign((string *)(exception + 8));
       goto LAB_00199662;
     }
-    if (puVar6 + 10 != puVar10) goto LAB_0019964e;
+    if (exception + 10 != puVar10) goto LAB_0019964e;
 LAB_001995b6:
-    puVar6[8] = local_140;
-    puVar6[9] = local_13c;
-    puVar6[10] = local_138[0];
+    exception[8] = local_140;
+    exception[9] = local_13c;
+    exception[10] = local_138[0];
   }
   local_140 = (__typeof__(local_140))(local_138);
 LAB_00199662:
@@ -2603,12 +2603,12 @@ LAB_00199662:
     operator_delete(local_158);
   }
                     /* WARNING: Subroutine does not return */
-  __cxa_throw(puVar6,&DAT_0046477c,IOException_vf00);
+  __cxa_throw(exception,&DAT_0046477c,IOException_vf00);
 }
 
-// ---- FUN_00199b24 @ 0x199b24 [between]
+// ---- SerialImpl_ctor @ 0x199b24 [between]
 undefined4 *
-FUN_00199b24(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4,
+SerialImpl_ctor(undefined4 *self,undefined4 *param_2,undefined4 param_3,undefined4 param_4,
             undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined1 param_8,
             undefined1 param_9)
 
@@ -2618,10 +2618,10 @@ FUN_00199b24(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefine
   uint __n;
   uint local_2c [2];
   
-  __dest = (__typeof__(__dest))(param_1 + 3);
+  __dest = (__typeof__(__dest))(self + 3);
   __n = param_2[1];
-  *param_1 = &DAT_004626ac;
-  param_1[1] = __dest;
+  *self = &DAT_004626ac;
+  self[1] = __dest;
   __src = (__typeof__(__src))((undefined1 *)*param_2);
   if (__src != (undefined1 *)-__n && __src == (undefined1 *)0x0) {
                     /* WARNING: Subroutine does not return */
@@ -2630,62 +2630,62 @@ FUN_00199b24(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefine
   local_2c[0] = __n;
   if (__n < 0x10) {
     if (__n == 1) {
-      *(undefined1 *)(param_1 + 3) = *__src;
+      *(undefined1 *)(self + 3) = *__src;
       goto LAB_00199b76;
     }
     if (__n == 0) goto LAB_00199b76;
   }
   else {
-    __dest = (__typeof__(__dest))((undefined4 *)std____cxx11__string___M_create(param_1 + 1,(uint)local_2c));
-    param_1[1] = __dest;
-    param_1[3] = local_2c[0];
+    __dest = (__typeof__(__dest))((undefined4 *)std____cxx11__string___M_create(self + 1,(uint)local_2c));
+    self[1] = __dest;
+    self[3] = local_2c[0];
   }
   memcpy(__dest,__src,__n);
-  __dest = (__typeof__(__dest))((undefined4 *)param_1[1]);
+  __dest = (__typeof__(__dest))((undefined4 *)self[1]);
 LAB_00199b76:
-  param_1[2] = local_2c[0];
+  self[2] = local_2c[0];
   *(undefined1 *)((int)__dest + local_2c[0]) = 0;
-  param_1[7] = 0xffffffff;
-  *(undefined1 *)(param_1 + 8) = 0;
-  param_1[0x10] = param_5;
-  *(undefined1 *)((int)param_1 + 0x21) = 0;
-  *(undefined1 *)((int)param_1 + 0x22) = 0;
-  param_1[0x12] = param_6;
-  param_1[9] = 0;
-  param_1[10] = 0;
-  param_1[0x13] = param_7;
-  param_1[0xb] = 0;
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  param_1[0xe] = param_3;
-  param_1[0x11] = param_4;
-  *(undefined1 *)(param_1 + 0x14) = param_8;
-  *(undefined1 *)((int)param_1 + 0x51) = param_9;
-  pthread_mutex_init((pthread_mutex_t *)(param_1 + 0x15),(pthread_mutexattr_t *)0x0);
-  pthread_mutex_init((pthread_mutex_t *)(param_1 + 0x1b),(pthread_mutexattr_t *)0x0);
-  if (param_1[2] == 0) {
-    return (undefined4 *)(param_1);
+  self[7] = 0xffffffff;
+  *(undefined1 *)(self + 8) = 0;
+  self[0x10] = param_5;
+  *(undefined1 *)((int)self + 0x21) = 0;
+  *(undefined1 *)((int)self + 0x22) = 0;
+  self[0x12] = param_6;
+  self[9] = 0;
+  self[10] = 0;
+  self[0x13] = param_7;
+  self[0xb] = 0;
+  self[0xc] = 0;
+  self[0xd] = 0;
+  self[0xe] = param_3;
+  self[0x11] = param_4;
+  *(undefined1 *)(self + 0x14) = param_8;
+  *(undefined1 *)((int)self + 0x51) = param_9;
+  pthread_mutex_init((pthread_mutex_t *)(self + 0x15),(pthread_mutexattr_t *)0x0);
+  pthread_mutex_init((pthread_mutex_t *)(self + 0x1b),(pthread_mutexattr_t *)0x0);
+  if (self[2] == 0) {
+    return (undefined4 *)(self);
   }
-  FUN_00198e78((int)((int)param_1));
-  return (undefined4 *)(param_1);
+  SerialImpl_open((int)((int)self));
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_00199c20 @ 0x199c20 [anchor]
+// ---- SerialImpl_write @ 0x199c20 [anchor]
 /* REVIEW(float-cast): pcode has 8 int->float and 3 float->int reinterpret casts; rewrote 8 and 0 */
 
 /* WARNING: Removing unreachable block (ram,0x00199dce) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-uint FUN_00199c20(int param_1,int param_2,uint param_3)
+uint SerialImpl_write(int self,int param_2,uint param_3)
 
 {
   undefined4 uVar1;
   undefined4 ***__n;
   undefined1 *puVar2;
   uint uVar3;
-  ssize_t sVar4;
-  undefined4 *puVar5;
+  ssize_t n_written;
+  undefined4 *exception;
   int *piVar6;
   ostream *poVar7;
   int extraout_r2 = 0; /* register value undefined in the original */
@@ -2748,16 +2748,16 @@ uint FUN_00199c20(int param_1,int param_2,uint param_3)
   uint local_40;
   uint local_3c;
   
-  uVar15 = (uint)*(byte *)(param_1 + 0x20);
+  uVar15 = (uint)*(byte *)(self + 0x20);
   if (uVar15 == 0) {
-    puVar5 = (__typeof__(puVar5))((undefined4 *)__cxa_allocate_exception(0x1c));
-    FUN_00196b94((undefined4 *)(puVar5),(char *)("Serial::write"));
+    exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x1c));
+    PortNotOpenedException_ctor((undefined4 *)(exception),(char *)("Serial::write"));
     iVar9 = 0xee4;
     iVar14 = 0x9fc;
     goto LAB_0019a38e;
   }
-  iVar9 = *(int *)(param_1 + 0x34);
-  iVar14 = *(int *)(param_1 + 0x30);
+  iVar9 = *(int *)(self + 0x34);
+  iVar14 = *(int *)(self + 0x30);
   clock_gettime(1,&local_1f8);
   dVar24 = BITCAST(double, VCVT_U32_TO_F64(iVar9 * param_3 + iVar14,(byte)(in_fpscr >> 0x16) & 3));
   dVar23 = BITCAST(double, VCVT_S32_TO_F64(local_1f8.tv_nsec,(byte)(in_fpscr >> 0x16) & 3));
@@ -2803,7 +2803,7 @@ uint FUN_00199c20(int param_1,int param_2,uint param_3)
       dVar23 = BITCAST(double, VCVT_S32_TO_F64(local_1f0.tv_sec,(byte)(uVar22 >> 0x16) & 3));
       local_1f0.tv_nsec = (long)(longlong)((dVar24 - dVar23 * 1000.0) * 1000000.0);
       memset(&fStack_188,0,0x80);
-      uVar3 = *(uint *)(param_1 + 0x1c);
+      uVar3 = *(uint *)(self + 0x1c);
       uVar15 = uVar3 & 0x1f;
       uVar10 = uVar3 + 0x1f & (int)uVar3 >> 0x20;
       if (cVar21 == '\0') {
@@ -2820,9 +2820,9 @@ uint FUN_00199c20(int param_1,int param_2,uint param_3)
       if (-1 < iVar9) break;
       piVar6 = (__typeof__(piVar6))(__errno_location());
       if (*piVar6 != 4) {
-        puVar5 = (__typeof__(puVar5))((undefined4 *)__cxa_allocate_exception(0x3c));
-        FUN_0001bd58((uint *)((uint *)&local_108));
-        FUN_00197b44((undefined4 *)(puVar5),(undefined4 *)(&local_108.tv_sec),(undefined4)(0x289),(int)(*piVar6));
+        exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
+        std_string_copy((uint *)((uint *)&local_108));
+        IOException_ctor_errno((undefined4 *)(exception),(undefined4 *)(&local_108.tv_sec),(undefined4)(0x289),(int)(*piVar6));
         if ((code **)local_108.tv_sec != local_100) {
           operator_delete((void *)local_108.tv_sec);
         }
@@ -2838,19 +2838,19 @@ LAB_0019a38a:
     if (iVar9 == 0) {
       return uVar19;
     }
-    uVar3 = *(uint *)(param_1 + 0x1c);
+    uVar3 = *(uint *)(self + 0x1c);
     uVar10 = uVar3 & 0x1f;
     if (-1 < (int)-uVar3) {
       uVar10 = -(-uVar3 & 0x1f);
     }
     if ((1 << (uVar10 & 0xff) & fStack_188.fds_bits[(int)(uVar3 + 0x1f & (int)uVar3 >> 0x20) >> 5])
         == 0) {
-      puVar5 = (__typeof__(puVar5))((undefined4 *)__cxa_allocate_exception(0x3c));
+      exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x3c));
       local_204 = (__typeof__(local_204))((undefined4 ***)0x51);
       local_1e8 = (__typeof__(local_1e8))(local_1e0);
       local_1e8 = (__typeof__(local_1e8))((undefined4 ****)
                   std____cxx11__string___M_create((uint *)&local_1e8,(uint)&local_204));
-      __dest = (__typeof__(__dest))(puVar5 + 3);
+      __dest = (__typeof__(__dest))(exception + 3);
       local_1e0[0] = (__typeof__(local_1e0[0]))(local_204);
       memcpy(local_1e8,
              "E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/serial/src/impl/unix.cc",
@@ -2859,8 +2859,8 @@ LAB_0019a38a:
       __n = (__typeof__(__n))(local_204);
       local_1e4 = (__typeof__(local_1e4))(local_204);
       *(undefined1 *)((int)local_1e8 + (int)local_204) = 0;
-      *puVar5 = &DAT_00462684;
-      puVar5[1] = __dest;
+      *exception = &DAT_00462684;
+      exception[1] = __dest;
       if (local_1e8 != (undefined4 ****)-(int)local_204 && local_1e8 == (undefined4 ****)0x0) {
                     /* WARNING: Subroutine does not return */
         std____throw_logic_error("basic_string::_M_construct null not valid");
@@ -2868,25 +2868,25 @@ LAB_0019a38a:
       local_108.tv_sec = (__time_t)local_204;
       if (local_204 < (undefined4 ***)0x10) {
         if (local_204 == (undefined4 ***)0x1) {
-          *(undefined1 *)(puVar5 + 3) = *(undefined1 *)local_1e8;
+          *(undefined1 *)(exception + 3) = *(undefined1 *)local_1e8;
         }
         else if (local_204 != (undefined4 ***)0x0) goto LAB_0019a3cc;
       }
       else {
-        __dest = (__typeof__(__dest))((undefined4 *)std____cxx11__string___M_create(puVar5 + 1,(uint)&local_108));
-        puVar5[1] = __dest;
-        puVar5[3] = local_108.tv_sec;
+        __dest = (__typeof__(__dest))((undefined4 *)std____cxx11__string___M_create(exception + 1,(uint)&local_108));
+        exception[1] = __dest;
+        exception[3] = local_108.tv_sec;
 LAB_0019a3cc:
         memcpy(__dest,ppppuVar20,(size_t)__n);
-        __dest = (__typeof__(__dest))((undefined4 *)puVar5[1]);
+        __dest = (__typeof__(__dest))((undefined4 *)exception[1]);
       }
-      puVar5[2] = local_108.tv_sec;
+      exception[2] = local_108.tv_sec;
       *(undefined1 *)((int)__dest + local_108.tv_sec) = 0;
-      puVar5[7] = 0x2b2;
-      puVar5[8] = puVar5 + 10;
-      puVar5[9] = 0;
-      *(undefined1 *)(puVar5 + 10) = 0;
-      puVar5[0xe] = 0;
+      exception[7] = 0x2b2;
+      exception[8] = exception + 10;
+      exception[9] = 0;
+      *(undefined1 *)(exception + 10) = 0;
+      exception[0xe] = 0;
       std__ios_base__ios_base((ios_base *)local_c0);
       ppcVar17 = (__typeof__(ppcVar17))((*(undefined1 ***)&pthread_mutexattr_destroy));
       local_4c = 0;
@@ -2931,9 +2931,9 @@ LAB_0019a3cc:
                  ,0x53);
       std____ostream_insert_char_std__char_traits_char((ostream *)local_100,", file ",7);
       poVar7 = (__typeof__(poVar7))(std____ostream_insert_char_std__char_traits_char
-                         ((ostream *)local_100,(char *)puVar5[1],puVar5[2]));
+                         ((ostream *)local_100,(char *)exception[1],exception[2]));
       std____ostream_insert_char_std__char_traits_char(poVar7,", line ",7);
-      poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,puVar5[7]));
+      poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,exception[7]));
       std____ostream_insert_char_std__char_traits_char(poVar7,".",1);
       puVar2 = (__typeof__(puVar2))(local_ec);
       local_1cc = (__typeof__(local_1cc))((undefined4 ****)0x0);
@@ -3049,21 +3049,21 @@ LAB_0019a2b2:
           operator_delete(*pppppuVar18);
         }
       }
-      ppppuVar11 = (__typeof__(ppppuVar11))((uint ****)puVar5[8]);
+      ppppuVar11 = (__typeof__(ppppuVar11))((uint ****)exception[8]);
       if ((undefined4 *****)local_1d0 == local_1c8) {
-        std____cxx11__string___M_assign((string *)(puVar5 + 8));
+        std____cxx11__string___M_assign((string *)(exception + 8));
       }
       else {
-        if ((uint ****)(puVar5 + 10) == ppppuVar11) {
-          puVar5[8] = local_1d0;
-          puVar5[9] = local_1cc;
-          puVar5[10] = local_1c8[0];
+        if ((uint ****)(exception + 10) == ppppuVar11) {
+          exception[8] = local_1d0;
+          exception[9] = local_1cc;
+          exception[10] = local_1c8[0];
         }
         else {
-          puVar5[8] = local_1d0;
-          puVar5[9] = local_1cc;
-          ppppuVar20 = (__typeof__(ppppuVar20))((undefined4 ****)puVar5[10]);
-          puVar5[10] = local_1c8[0];
+          exception[8] = local_1d0;
+          exception[9] = local_1cc;
+          ppppuVar20 = (__typeof__(ppppuVar20))((undefined4 ****)exception[10]);
+          exception[10] = local_1c8[0];
           if (ppppuVar11 != (uint ****)0x0) {
             local_1d0 = (__typeof__(local_1d0))(ppppuVar11);
             local_1c8[0] = (__typeof__(local_1c8[0]))(ppppuVar20);
@@ -3105,25 +3105,25 @@ LAB_0019a2ea:
       }
       goto LAB_0019a38a;
     }
-    sVar4 = write(uVar3,(void *)(param_2 + uVar19),param_3 - uVar19);
-    if (sVar4 < 1) {
-      puVar5 = (__typeof__(puVar5))((undefined4 *)__cxa_allocate_exception(0x1c));
-      FUN_00197080((undefined4 *)(puVar5),
+    n_written = write(uVar3,(void *)(param_2 + uVar19),param_3 - uVar19);
+    if (n_written < 1) {
+      exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x1c));
+      SerialException_ctor((undefined4 *)(exception),
                    (char *)("device reports readiness to write but returned no data (device disconnected?)"));
       iVar9 = 0x1494;
       iVar14 = 0xf80;
       goto LAB_0019a38e;
     }
-    uVar19 = uVar19 + sVar4;
+    uVar19 = uVar19 + n_written;
     if (param_3 == uVar19) {
       return uVar19;
     }
   } while (uVar19 <= param_3);
-  puVar5 = (__typeof__(puVar5))((undefined4 *)__cxa_allocate_exception(0x1c));
-  *puVar5 = &DAT_00462670;
-  puVar5[2] = 0;
-  puVar5[1] = puVar5 + 3;
-  *(undefined1 *)(puVar5 + 3) = 0;
+  exception = (__typeof__(exception))((undefined4 *)__cxa_allocate_exception(0x1c));
+  *exception = &DAT_00462670;
+  exception[2] = 0;
+  exception[1] = exception + 3;
+  *(undefined1 *)(exception + 3) = 0;
   std__ios_base__ios_base((ios_base *)local_c0);
   ppcVar17 = (__typeof__(ppcVar17))((*(undefined1 ***)&pthread_mutexattr_destroy));
   local_4c = 0;
@@ -3281,21 +3281,21 @@ LAB_0019a524:
       operator_delete(*pppppuVar18);
     }
   }
-  ppppuVar11 = (__typeof__(ppppuVar11))((uint ****)puVar5[1]);
+  ppppuVar11 = (__typeof__(ppppuVar11))((uint ****)exception[1]);
   if ((undefined4 *****)local_1d0 == local_1c8) {
-    std____cxx11__string___M_assign((string *)(puVar5 + 1));
+    std____cxx11__string___M_assign((string *)(exception + 1));
   }
   else {
-    if ((uint ****)(puVar5 + 3) == ppppuVar11) {
-      puVar5[1] = local_1d0;
-      puVar5[2] = local_1cc;
-      puVar5[3] = local_1c8[0];
+    if ((uint ****)(exception + 3) == ppppuVar11) {
+      exception[1] = local_1d0;
+      exception[2] = local_1cc;
+      exception[3] = local_1c8[0];
     }
     else {
-      puVar5[1] = local_1d0;
-      puVar5[2] = local_1cc;
-      ppppuVar20 = (__typeof__(ppppuVar20))((undefined4 ****)puVar5[3]);
-      puVar5[3] = local_1c8[0];
+      exception[1] = local_1d0;
+      exception[2] = local_1cc;
+      ppppuVar20 = (__typeof__(ppppuVar20))((undefined4 ****)exception[3]);
+      exception[3] = local_1c8[0];
       if (ppppuVar11 != (uint ****)0x0) {
         local_1d0 = (__typeof__(local_1d0))(ppppuVar11);
         local_1c8[0] = (__typeof__(local_1c8[0]))(ppppuVar20);
@@ -3336,7 +3336,7 @@ LAB_0019a560:
   iVar14 = 0xf80;
 LAB_0019a38e:
                     /* WARNING: Subroutine does not return */
-  __cxa_throw(puVar5,*(undefined4 *)((int)&__DT_PLTGOT + iVar14),
+  __cxa_throw(exception,*(undefined4 *)((int)&__DT_PLTGOT + iVar14),
               *(undefined4 *)((int)&__DT_PLTGOT + iVar9));
 }
 

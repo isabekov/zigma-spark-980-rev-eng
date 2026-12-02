@@ -3,35 +3,35 @@
 // Address range 0x1fbee8-0x1fbee8, 1 functions; attribution evidence: anchor 1
 #include "decomp.hpp"
 
-// ---- FUN_001fbee8 @ 0x1fbee8 [anchor]
+// ---- decompress_buffer @ 0x1fbee8 [anchor]
 /* WARNING: Type propagation algorithm not settling */
 
-int * FUN_001fbee8(int *param_1,int *param_2)
+int * decompress_buffer(int *param_1,int *param_2)
 
 {
   byte *pbVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   byte *__n;
   uint uVar3;
   void *__src;
   byte *pbVar4;
   void *pvVar5;
-  undefined4 auStack_20 [2];
+  undefined4 log_msg [2];
   
   *param_1 = 0;
   param_1[1] = 0;
   param_1[2] = 0;
   if ((4 < (uint)(param_2[1] - *param_2)) && (uVar3 = *(uint *)*param_2, 0 < (int)uVar3)) {
-    FUN_0002fdbc((int *)(param_1),(uint)(uVar3));
+    vector_default_append_2fdbc((int *)(param_1),(uint)(uVar3));
     pbVar1 = (__typeof__(pbVar1))(cartographer_21b3d8((ushort *)((ushort *)(*param_2 + 4)),(undefined4 *)((undefined4 *)*param_1),
                                  (int)((param_2[1] - *param_2) + -4),(int)(uVar3)));
     if ((int)pbVar1 < 1) {
-      ceres_24f8a8((undefined4 *)(auStack_20),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/cartographer/cartographer/amicro/compressed_utils.cc")
                    ,(undefined4)(0x20));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-      std____ostream_insert_char_std__char_traits_char(poVar2,"decompress fail",0xf);
-      ceres_24ff84((undefined4 *)(auStack_20));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"decompress fail",0xf);
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       pvVar5 = (__typeof__(pvVar5))((void *)*param_1);
       param_1[1] = (int)pvVar5;
       if ((void *)param_1[2] == pvVar5) {
@@ -44,7 +44,7 @@ int * FUN_001fbee8(int *param_1,int *param_2)
       __src = (__typeof__(__src))((void *)*param_1);
       __n = (__typeof__(__n))((byte *)(param_1[1] - (int)__src));
       if (__n < pbVar1) {
-        FUN_0002fdbc((int *)(param_1),(uint)((int)pbVar1 - (int)__n));
+        vector_default_append_2fdbc((int *)(param_1),(uint)((int)pbVar1 - (int)__n));
         __src = (__typeof__(__src))((void *)*param_1);
         pbVar1 = (__typeof__(pbVar1))((byte *)(param_1[2] - (int)__src));
         __n = (__typeof__(__n))((byte *)(param_1[1] - (int)__src));

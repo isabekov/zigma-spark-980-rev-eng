@@ -3,8 +3,8 @@
 // Address range 0xa28d8-0xa2cd4, 13 functions; attribution evidence: anchor 2, between 5, boundary 6
 #include "decomp.hpp"
 
-// ---- FUN_000a28d8 @ 0xa28d8 [boundary]
-void FUN_000a28d8(undefined4 *param_1)
+// ---- std_function_invoke @ 0xa28d8 [boundary]
+void std_function_invoke(undefined4 *param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x000a28da. Too many branches */
@@ -13,8 +13,8 @@ void FUN_000a28d8(undefined4 *param_1)
   return;
 }
 
-// ---- FUN_000a28dc @ 0xa28dc [boundary]
-undefined4 FUN_000a28dc(undefined4 *param_1,undefined4 *param_2,int param_3)
+// ---- std_function_manager @ 0xa28dc [boundary]
+undefined4 std_function_manager(undefined4 *param_1,undefined4 *param_2,int param_3)
 
 {
   if (param_3 == 1) {
@@ -32,8 +32,8 @@ undefined4 FUN_000a28dc(undefined4 *param_1,undefined4 *param_2,int param_3)
   return 0;
 }
 
-// ---- FUN_000a2908 @ 0xa2908 [boundary]
-int * FUN_000a2908(int *param_1)
+// ---- robot_config_callbacks_dtor @ 0xa2908 [boundary]
+int * robot_config_callbacks_dtor(int *param_1)
 
 {
   void *pvVar1;
@@ -56,10 +56,10 @@ int * FUN_000a2908(int *param_1)
   return (int *)(param_1);
 }
 
-// ---- FUN_000a2934 @ 0xa2934 [anchor]
+// ---- robot_init @ 0xa2934 [anchor]
 /* REVIEW(float-cast): pcode has 0 int->float and 0 float->int reinterpret casts; rewrote 3 and 0 */
 
-undefined4 FUN_000a2934(float param_1,float param_2,float param_3)
+undefined4 robot_init(float param_1,float param_2,float param_3)
 
 {
   float fVar1;
@@ -67,12 +67,12 @@ undefined4 FUN_000a2934(float param_1,float param_2,float param_3)
   int iVar3;
   ostream *poVar4;
   undefined8 in_d0 = 0; /* register value undefined in the original */
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
   fVar1 = BITCAST(float, ((ulonglong)in_d0 >> 0x20));
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/robot_config.cc"),(undefined4)(0x28));
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"robot_init(",0xb);
   poVar4 = (__typeof__(poVar4))(std__ostream___M_insert_double((double)BITCAST(float, in_d0)));
   std____ostream_insert_char_std__char_traits_char(poVar4,", ",2);
@@ -84,15 +84,15 @@ undefined4 FUN_000a2934(float param_1,float param_2,float param_3)
   std____ostream_insert_char_std__char_traits_char(poVar4,",",1);
   poVar4 = (__typeof__(poVar4))(std__ostream___M_insert_double((double)param_3));
   std____ostream_insert_char_std__char_traits_char(poVar4,")",1);
-  ceres_24ff84((undefined4 *)(auStack_30));
-  iVar3 = (*(int *)&DAT_0048f6a8);
-  DAT_0048f6b0 = 9;
-  DAT_00468c8c = param_1;
-  DAT_00468c90 = param_2;
-  DAT_00468c94 = param_3;
-  DAT_00468c84 = BITCAST(float, in_d0);
-  DAT_00468c88 = fVar1;
-  iVar2 = (*(int *)&DAT_0048f6a4);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  iVar3 = (*(int *)&g_robot_config_callbacks_end);
+  g_robot_model = 9;
+  g_custom_model_wheelbase_mm = param_1;
+  g_custom_model_param4_mm = param_2;
+  g_custom_model_radius_mm = param_3;
+  g_custom_model_encoder_ticks_per_rev = BITCAST(float, in_d0);
+  g_custom_model_wheel_diameter_mm = fVar1;
+  iVar2 = (*(int *)&g_robot_config_callbacks_begin);
   while( true ) {
     if (iVar2 == iVar3) {
       return 0;
@@ -105,69 +105,69 @@ undefined4 FUN_000a2934(float param_1,float param_2,float param_3)
   std____throw_bad_function_call();
 }
 
-// ---- FUN_000a2a60 @ 0xa2a60 [between]
-undefined4 FUN_000a2a60(void)
+// ---- robot_cfg_encoder_ticks_per_rev @ 0xa2a60 [between]
+undefined4 robot_cfg_encoder_ticks_per_rev(void)
 
 {
-  return *(undefined4 *)(&DAT_00468bac + (*(int *)&DAT_0048f6b0) * 0x18);
+  return *(undefined4 *)(&g_robot_models + (*(int *)&g_robot_model) * 0x18);
 }
 
-// ---- FUN_000a2a80 @ 0xa2a80 [between]
-undefined4 FUN_000a2a80(void)
+// ---- robot_cfg_wheel_diameter_mm @ 0xa2a80 [between]
+undefined4 robot_cfg_wheel_diameter_mm(void)
 
 {
-  return *(undefined4 *)(&DAT_00468bb0 + (*(int *)&DAT_0048f6b0) * 0x18);
+  return *(undefined4 *)(&DAT_00468bb0 + (*(int *)&g_robot_model) * 0x18);
 }
 
-// ---- FUN_000a2aa0 @ 0xa2aa0 [between]
-undefined4 FUN_000a2aa0(void)
+// ---- robot_cfg_wheelbase_mm @ 0xa2aa0 [between]
+undefined4 robot_cfg_wheelbase_mm(void)
 
 {
-  return *(undefined4 *)(&DAT_00468bb4 + (*(int *)&DAT_0048f6b0) * 0x18);
+  return *(undefined4 *)(&DAT_00468bb4 + (*(int *)&g_robot_model) * 0x18);
 }
 
-// ---- FUN_000a2ac0 @ 0xa2ac0 [between]
-undefined4 FUN_000a2ac0(void)
+// ---- robot_cfg_radius_mm @ 0xa2ac0 [between]
+undefined4 robot_cfg_radius_mm(void)
 
 {
-  return *(undefined4 *)(&DAT_00468bbc + (*(int *)&DAT_0048f6b0) * 0x18);
+  return *(undefined4 *)(&DAT_00468bbc + (*(int *)&g_robot_model) * 0x18);
 }
 
-// ---- FUN_000a2ae0 @ 0xa2ae0 [between]
-float FUN_000a2ae0(void)
+// ---- robot_cfg_width_mm @ 0xa2ae0 [between]
+float robot_cfg_width_mm(void)
 
 {
-  return *(float *)(&DAT_00468bb8 + (*(int *)&DAT_0048f6b0) * 0x18) +
-         *(float *)(&DAT_00468bb8 + (*(int *)&DAT_0048f6b0) * 0x18) +
-         *(float *)(&DAT_00468bb4 + (*(int *)&DAT_0048f6b0) * 0x18);
+  return *(float *)(&DAT_00468bb8 + (*(int *)&g_robot_model) * 0x18) +
+         *(float *)(&DAT_00468bb8 + (*(int *)&g_robot_model) * 0x18) +
+         *(float *)(&DAT_00468bb4 + (*(int *)&g_robot_model) * 0x18);
 }
 
-// ---- FUN_000a2b18 @ 0xa2b18 [anchor]
-void FUN_000a2b18(int param_1)
+// ---- set_laser_correct_type @ 0xa2b18 [anchor]
+void set_laser_correct_type(int param_1)
 
 {
   ostream *this_;
-  undefined4 auStack_18 [3];
+  undefined4 log_msg [3];
   
-  DAT_0048f6b4 = param_1;
-  ceres_24f8a8((undefined4 *)(auStack_18),
+  g_laser_correct_type = param_1;
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/robot_config.cc"),(undefined4)(0x49));
-  this_ = (__typeof__(this_))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+  this_ = (__typeof__(this_))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(this_,"s_laser_correct_type=",0x15);
-  std__ostream__operator(this_,DAT_0048f6b4);
-  ceres_24ff84((undefined4 *)(auStack_18));
+  std__ostream__operator(this_,g_laser_correct_type);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_000a2b74 @ 0xa2b74 [boundary]
-undefined4 FUN_000a2b74(void)
+// ---- get_laser_correct_type @ 0xa2b74 [boundary]
+undefined4 get_laser_correct_type(void)
 
 {
-  return (*(undefined4 *)&DAT_0048f6b4);
+  return (*(undefined4 *)&g_laser_correct_type);
 }
 
-// ---- FUN_000a2b80 @ 0xa2b80 [boundary]
-void FUN_000a2b80(int *param_1,undefined4 *param_2)
+// ---- robot_config_callbacks_realloc_append @ 0xa2b80 [boundary]
+void robot_config_callbacks_realloc_append(int *param_1,undefined4 *param_2)
 
 {
   uint uVar1;
@@ -268,8 +268,8 @@ LAB_000a2bba:
   return;
 }
 
-// ---- FUN_000a2cd4 @ 0xa2cd4 [boundary]
-void FUN_000a2cd4(int param_1)
+// ---- robot_config_register_callback @ 0xa2cd4 [boundary]
+void robot_config_register_callback(int param_1)
 
 {
   int *piVar1;
@@ -283,23 +283,23 @@ void FUN_000a2cd4(int param_1)
   code *local_20;
   code *local_1c;
   
-  piVar1 = (__typeof__(piVar1))((*(int **)&DAT_0048f6a8));
+  piVar1 = (__typeof__(piVar1))((*(int **)&g_robot_config_callbacks_end));
   local_20 = (__typeof__(local_20))((code *)0x0);
   pcVar5 = (__typeof__(pcVar5))((code *)0x0);
   if (param_1 != 0) {
-    local_1c = (__typeof__(local_1c))(FUN_000a28d8);
-    pcVar5 = (__typeof__(pcVar5))(FUN_000a28dc);
-    local_20 = (__typeof__(local_20))(FUN_000a28dc);
+    local_1c = (__typeof__(local_1c))(std_function_invoke);
+    pcVar5 = (__typeof__(pcVar5))(std_function_manager);
+    local_20 = (__typeof__(local_20))(std_function_manager);
     local_28 = param_1;
   }
   pcVar2 = (__typeof__(pcVar2))(local_20);
-  if ((*(int **)&DAT_0048f6a8) == (*(int **)&DAT_0048f6ac)) {
-    FUN_000a2b80((int *)(&DAT_0048f6a4),(undefined4 *)(&local_28));
+  if ((*(int **)&g_robot_config_callbacks_end) == (*(int **)&DAT_0048f6ac)) {
+    robot_config_callbacks_realloc_append((int *)(&g_robot_config_callbacks_begin),(undefined4 *)(&local_28));
     pcVar5 = (__typeof__(pcVar5))(local_20);
   }
   else {
-    if ((*(int **)&DAT_0048f6a8) != (int *)0x0) {
-      (*(int **)&DAT_0048f6a8)[2] = 0;
+    if ((*(int **)&g_robot_config_callbacks_end) != (int *)0x0) {
+      (*(int **)&g_robot_config_callbacks_end)[2] = 0;
       pcVar6 = (__typeof__(pcVar6))((code *)piVar1[3]);
       iVar3 = *piVar1;
       iVar4 = piVar1[1];
@@ -313,7 +313,7 @@ void FUN_000a2cd4(int param_1)
       iStack_24 = iVar4;
       local_1c = (__typeof__(local_1c))(pcVar6);
     }
-    (*(int **)&DAT_0048f6a8) = (int *)((*(int **)&DAT_0048f6a8) + 4);
+    (*(int **)&g_robot_config_callbacks_end) = (int *)((*(int **)&g_robot_config_callbacks_end) + 4);
   }
   if (pcVar5 != (code *)0x0) {
     (*pcVar5)(&local_28,&local_28,3);

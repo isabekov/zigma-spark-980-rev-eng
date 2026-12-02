@@ -3,22 +3,22 @@
 // Address range 0x9c14c-0x9c4a0, 6 functions; attribution evidence: anchor 1, boundary 5
 #include "decomp.hpp"
 
-// ---- FUN_0009c14c @ 0x9c14c [boundary]
-float FUN_0009c14c(float param_1,int *param_2,char *param_3)
+// ---- config_partition_get_float @ 0x9c14c [boundary]
+float config_partition_get_float(float param_1,int *param_2,char *param_3)
 
 {
   int iVar1;
-  char *__nptr;
+  char *env_value;
   double dVar2;
   float local_1c;
   
   local_1c = param_1;
   if ((char)param_2[1] == '\0') {
-    __nptr = (__typeof__(__nptr))(getenv(param_3));
-    if (__nptr == (char *)0x0) {
+    env_value = (__typeof__(env_value))(getenv(param_3));
+    if (env_value == (char *)0x0) {
       return local_1c;
     }
-    dVar2 = strtod(__nptr,(char **)0x0);
+    dVar2 = strtod(env_value,(char **)0x0);
     return (float)dVar2;
   }
   if (*(char *)((int)param_2 + 5) == '\0') {
@@ -53,21 +53,21 @@ float FUN_0009c14c(float param_1,int *param_2,char *param_3)
   return param_1;
 }
 
-// ---- FUN_0009c23c @ 0x9c23c [boundary]
-int FUN_0009c23c(int *param_1,char *param_2,int param_3)
+// ---- config_partition_get_int @ 0x9c23c [boundary]
+int config_partition_get_int(int *param_1,char *param_2,int param_3)
 
 {
   int iVar1;
-  char *__nptr;
-  long lVar2;
+  char *env_value;
+  long parsed_value;
   uint in_fpscr = 0;
   float local_1c [2];
   
   if ((char)param_1[1] == '\0') {
-    __nptr = (__typeof__(__nptr))(getenv(param_2));
-    if (__nptr != (char *)0x0) {
-      lVar2 = strtol(__nptr,(char **)0x0,10);
-      return lVar2;
+    env_value = (__typeof__(env_value))(getenv(param_2));
+    if (env_value != (char *)0x0) {
+      parsed_value = strtol(env_value,(char **)0x0,10);
+      return parsed_value;
     }
   }
   else {
@@ -107,8 +107,8 @@ int FUN_0009c23c(int *param_1,char *param_2,int param_3)
   return param_3;
 }
 
-// ---- FUN_0009c320 @ 0x9c320 [boundary]
-void FUN_0009c320(int *param_1)
+// ---- config_partition_close @ 0x9c320 [boundary]
+void config_partition_close(int *param_1)
 
 {
   int iVar1;
@@ -126,35 +126,35 @@ void FUN_0009c320(int *param_1)
   return;
 }
 
-// ---- FUN_0009c33c @ 0x9c33c [anchor]
-void FUN_0009c33c(float param_1,undefined4 param_2,char *param_3)
+// ---- hoslam_init_script_set_export @ 0x9c33c [anchor]
+void hoslam_init_script_set_export(float param_1,undefined4 param_2,char *param_3)
 
 {
-  size_t sVar1;
+  size_t len;
   char *param0;
-  ostream *poVar2;
+  ostream *log_stream;
   uint param1;
-  undefined4 auStack_28 [3];
+  undefined4 log_msg [3];
   
-  sVar1 = strlen(param_3);
-  param1 = sVar1 * 2 + 0x56;
-  param0 = (__typeof__(param0))(operator_new_26d738(param1));
+  len = strlen(param_3);
+  param1 = len * 2 + 0x56;
+  param0 = (__typeof__(param0))(operator_new_array(param1));
   snprintf(param0,param1,"sed -i \'s/^\texport %s=.*$/\texport %s=%f/\' %s",param_3,param_3,
            (double)param_1,"/root/etc/init.d/S51hoslam");
-  ceres_24f8a8((undefined4 *)(auStack_28),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/config_partition.cc"),(undefined4)(0x7e))
   ;
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-  sVar1 = strlen(param0);
-  std____ostream_insert_char_std__char_traits_char(poVar2,param0,sVar1);
-  ceres_24ff84((undefined4 *)(auStack_28));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  len = strlen(param0);
+  std____ostream_insert_char_std__char_traits_char(log_stream,param0,len);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   system(param0);
-  operator_delete_f71457(param0);
+  operator_delete_array(param0);
   return;
 }
 
-// ---- FUN_0009c3d0 @ 0x9c3d0 [boundary]
-void FUN_0009c3d0(float param_1,int *param_2,char *param_3)
+// ---- config_partition_set_float @ 0x9c3d0 [boundary]
+void config_partition_set_float(float param_1,int *param_2,char *param_3)
 
 {
   int iVar1;
@@ -162,7 +162,7 @@ void FUN_0009c3d0(float param_1,int *param_2,char *param_3)
   
   local_14 = param_1;
   if ((char)param_2[1] == '\0') {
-    FUN_0009c33c(param_1,(undefined4)(param_2),(char *)(param_3));
+    hoslam_init_script_set_export(param_1,(undefined4)(param_2),(char *)(param_3));
     system("sync");
     return;
   }
@@ -201,8 +201,8 @@ void FUN_0009c3d0(float param_1,int *param_2,char *param_3)
   return;
 }
 
-// ---- FUN_0009c4a0 @ 0x9c4a0 [boundary]
-void FUN_0009c4a0(int *param_1,int *param_2)
+// ---- config_partition_set_string @ 0x9c4a0 [boundary]
+void config_partition_set_string(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -220,7 +220,7 @@ void FUN_0009c4a0(int *param_1,int *param_2)
   if ((char)param_1[1] == '\0') {
     puVar5 = (__typeof__(puVar5))((undefined4 *)param_2[1]);
     for (puVar2 = (undefined4 *)((undefined4 *)*param_2); puVar2 != puVar5; puVar2 = (undefined4 *)(puVar2 + 7)) {
-      FUN_0009c33c(BITCAST(float, puVar2[6]),(undefined4)(param_1),(char *)((char *)*puVar2));
+      hoslam_init_script_set_export(BITCAST(float, puVar2[6]),(undefined4)(param_1),(char *)((char *)*puVar2));
     }
   }
   else {

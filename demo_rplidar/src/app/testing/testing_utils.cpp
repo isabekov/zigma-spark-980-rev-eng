@@ -3,8 +3,8 @@
 // Address range 0x175804-0x175d68, 14 functions; attribution evidence: anchor 1, boundary 13
 #include "decomp.hpp"
 
-// ---- FUN_00175804 @ 0x175804 [boundary]
-void FUN_00175804(void)
+// ---- testing_fail @ 0x175804 [boundary]
+void testing_fail(void)
 
 {
   puts("test fail..");
@@ -12,8 +12,8 @@ void FUN_00175804(void)
   exit(1);
 }
 
-// ---- FUN_00175818 @ 0x175818 [boundary]
-void FUN_00175818(void)
+// ---- testing_register_findpath_tests @ 0x175818 [boundary]
+void testing_register_findpath_tests(void)
 
 {
   int iVar1;
@@ -21,17 +21,17 @@ void FUN_00175818(void)
   DataMemoryBarrier(0x1b);
   if (((int)((uint)DAT_004c66a0 << 0x1f) < 0) ||
      (iVar1 = __cxa_guard_acquire(&DAT_004c66a0), iVar1 == 0)) {
-    FUN_000ac394((undefined4)(&DAT_004c66a4));
+    findpath_testcases_run_all((undefined4)(&DAT_004c66a4));
     return;
   }
   __cxa_guard_release(&DAT_004c66a0);
-  __aeabi_atexit(&DAT_004c66a4,FUN_00175240,&DAT_004687e8);
-  FUN_000ac394((undefined4)(&DAT_004c66a4));
+  __aeabi_atexit(&DAT_004c66a4,static_init_noop,&DAT_004687e8);
+  findpath_testcases_run_all((undefined4)(&DAT_004c66a4));
   return;
 }
 
-// ---- FUN_0017587c @ 0x17587c [boundary]
-uint * FUN_0017587c(uint *param_1,char *param_2)
+// ---- std_string_from_cstr @ 0x17587c [boundary]
+uint * std_string_from_cstr(uint *param_1,char *param_2)
 
 {
   size_t __n;
@@ -65,8 +65,8 @@ LAB_001758a6:
   return (uint *)(param_1);
 }
 
-// ---- FUN_001758e0 @ 0x1758e0 [boundary]
-void FUN_001758e0(void)
+// ---- testing_register_test_1 @ 0x1758e0 [boundary]
+void testing_register_test_1(void)
 
 {
   int iVar1;
@@ -74,18 +74,18 @@ void FUN_001758e0(void)
   DataMemoryBarrier(0x1b);
   if (((int)((uint)DAT_00480d1c << 0x1f) < 0) ||
      (iVar1 = __cxa_guard_acquire(&DAT_00480d1c), iVar1 == 0)) {
-    FUN_00106c9c();
+    RoomCleaning_nop_106c9c();
     return;
   }
-  FUN_00108cac((undefined1 *)(&DAT_00480d20));
+  RoomCleaningManager_ctor((undefined1 *)(&DAT_00480d20));
   __cxa_guard_release(&DAT_00480d1c);
-  __aeabi_atexit(&DAT_00480d20,FUN_00109178,&DAT_004687e8);
-  FUN_00106c9c();
+  __aeabi_atexit(&DAT_00480d20,DynamicCleaning_clear,&DAT_004687e8);
+  RoomCleaning_nop_106c9c();
   return;
 }
 
-// ---- FUN_00175954 @ 0x175954 [boundary]
-void FUN_00175954(void)
+// ---- testing_register_test_2 @ 0x175954 [boundary]
+void testing_register_test_2(void)
 
 {
   int iVar1;
@@ -93,18 +93,18 @@ void FUN_00175954(void)
   DataMemoryBarrier(0x1b);
   if (((int)((uint)DAT_0047e434 << 0x1f) < 0) ||
      (iVar1 = __cxa_guard_acquire(&DAT_0047e434), iVar1 == 0)) {
-    FUN_000666dc();
+    CommVSLAM_nop_666dc();
     return;
   }
-  FUN_00074498((undefined4 *)((undefined4 *)&DAT_0047e440));
+  CommVSLAM_ctor((undefined4 *)((undefined4 *)&DAT_0047e440));
   __cxa_guard_release(&DAT_0047e434);
   __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
-  FUN_000666dc();
+  CommVSLAM_nop_666dc();
   return;
 }
 
-// ---- FUN_001759c8 @ 0x1759c8 [boundary]
-void FUN_001759c8(void)
+// ---- testing_register_test_3 @ 0x1759c8 [boundary]
+void testing_register_test_3(void)
 
 {
   int iVar1;
@@ -112,18 +112,18 @@ void FUN_001759c8(void)
   DataMemoryBarrier(0x1b);
   if (((int)((uint)DAT_0047e434 << 0x1f) < 0) ||
      (iVar1 = __cxa_guard_acquire(&DAT_0047e434), iVar1 == 0)) {
-    FUN_0007cfb0((undefined4)(&DAT_0047e440));
+    RunOpenEnterTest((undefined4)(&DAT_0047e440));
     return;
   }
-  FUN_00074498((undefined4 *)((undefined4 *)&DAT_0047e440));
+  CommVSLAM_ctor((undefined4 *)((undefined4 *)&DAT_0047e440));
   __cxa_guard_release(&DAT_0047e434);
   __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
-  FUN_0007cfb0((undefined4)(&DAT_0047e440));
+  RunOpenEnterTest((undefined4)(&DAT_0047e440));
   return;
 }
 
-// ---- FUN_00175a3c @ 0x175a3c [boundary]
-undefined1 * FUN_00175a3c(void)
+// ---- testing_registry_get_1 @ 0x175a3c [boundary]
+undefined1 * testing_registry_get_1(void)
 
 {
   int iVar1;
@@ -131,15 +131,15 @@ undefined1 * FUN_00175a3c(void)
   DataMemoryBarrier(0x1b);
   if ((-1 < (int)((uint)DAT_0047e434 << 0x1f)) &&
      (iVar1 = __cxa_guard_acquire(&DAT_0047e434), iVar1 != 0)) {
-    FUN_00074498((undefined4 *)((undefined4 *)&DAT_0047e440));
+    CommVSLAM_ctor((undefined4 *)((undefined4 *)&DAT_0047e440));
     __cxa_guard_release(&DAT_0047e434);
     __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
   }
   return (undefined1 *)(&DAT_0047e440);
 }
 
-// ---- FUN_00175ab0 @ 0x175ab0 [boundary]
-undefined1 * FUN_00175ab0(void)
+// ---- testing_registry_get_2 @ 0x175ab0 [boundary]
+undefined1 * testing_registry_get_2(void)
 
 {
   int iVar1;
@@ -147,15 +147,15 @@ undefined1 * FUN_00175ab0(void)
   DataMemoryBarrier(0x1b);
   if ((-1 < (int)((uint)DAT_0047e434 << 0x1f)) &&
      (iVar1 = __cxa_guard_acquire(&DAT_0047e434), iVar1 != 0)) {
-    FUN_00074498((undefined4 *)((undefined4 *)&DAT_0047e440));
+    CommVSLAM_ctor((undefined4 *)((undefined4 *)&DAT_0047e440));
     __cxa_guard_release(&DAT_0047e434);
     __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
   }
   return (undefined1 *)(&DAT_0047e440);
 }
 
-// ---- FUN_00175b24 @ 0x175b24 [boundary]
-undefined1 * FUN_00175b24(void)
+// ---- testing_registry_get_3 @ 0x175b24 [boundary]
+undefined1 * testing_registry_get_3(void)
 
 {
   int iVar1;
@@ -163,15 +163,15 @@ undefined1 * FUN_00175b24(void)
   DataMemoryBarrier(0x1b);
   if ((-1 < (int)((uint)DAT_0047e434 << 0x1f)) &&
      (iVar1 = __cxa_guard_acquire(&DAT_0047e434), iVar1 != 0)) {
-    FUN_00074498((undefined4 *)((undefined4 *)&DAT_0047e440));
+    CommVSLAM_ctor((undefined4 *)((undefined4 *)&DAT_0047e440));
     __cxa_guard_release(&DAT_0047e434);
     __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
   }
   return (undefined1 *)(&DAT_0047e440);
 }
 
-// ---- FUN_00175b98 @ 0x175b98 [boundary]
-void FUN_00175b98(void)
+// ---- testing_register_test_4 @ 0x175b98 [boundary]
+void testing_register_test_4(void)
 
 {
   int iVar1;
@@ -179,18 +179,18 @@ void FUN_00175b98(void)
   DataMemoryBarrier(0x1b);
   if (((int)((uint)DAT_0047e434 << 0x1f) < 0) ||
      (iVar1 = __cxa_guard_acquire(&DAT_0047e434), iVar1 == 0)) {
-    FUN_000832f0((undefined4)(&DAT_0047e440));
+    RunCenterFreeTest((undefined4)(&DAT_0047e440));
     return;
   }
-  FUN_00074498((undefined4 *)((undefined4 *)&DAT_0047e440));
+  CommVSLAM_ctor((undefined4 *)((undefined4 *)&DAT_0047e440));
   __cxa_guard_release(&DAT_0047e434);
   __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
-  FUN_000832f0((undefined4)(&DAT_0047e440));
+  RunCenterFreeTest((undefined4)(&DAT_0047e440));
   return;
 }
 
-// ---- FUN_00175c0c @ 0x175c0c [boundary]
-void FUN_00175c0c(void)
+// ---- testing_register_test_5 @ 0x175c0c [boundary]
+void testing_register_test_5(void)
 
 {
   int iVar1;
@@ -198,18 +198,18 @@ void FUN_00175c0c(void)
   DataMemoryBarrier(0x1b);
   if (((int)((uint)DAT_0047e434 << 0x1f) < 0) ||
      (iVar1 = __cxa_guard_acquire(&DAT_0047e434), iVar1 == 0)) {
-    FUN_00063ee4();
+    CommVSLAM_nop_63ee4();
     return;
   }
-  FUN_00074498((undefined4 *)((undefined4 *)&DAT_0047e440));
+  CommVSLAM_ctor((undefined4 *)((undefined4 *)&DAT_0047e440));
   __cxa_guard_release(&DAT_0047e434);
   __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
-  FUN_00063ee4();
+  CommVSLAM_nop_63ee4();
   return;
 }
 
-// ---- FUN_00175c80 @ 0x175c80 [boundary]
-undefined1 * FUN_00175c80(void)
+// ---- testing_registry_get_4 @ 0x175c80 [boundary]
+undefined1 * testing_registry_get_4(void)
 
 {
   int iVar1;
@@ -217,15 +217,15 @@ undefined1 * FUN_00175c80(void)
   DataMemoryBarrier(0x1b);
   if ((-1 < (int)((uint)DAT_0047e434 << 0x1f)) &&
      (iVar1 = __cxa_guard_acquire(&DAT_0047e434), iVar1 != 0)) {
-    FUN_00074498((undefined4 *)((undefined4 *)&DAT_0047e440));
+    CommVSLAM_ctor((undefined4 *)((undefined4 *)&DAT_0047e440));
     __cxa_guard_release(&DAT_0047e434);
     __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
   }
   return (undefined1 *)(&DAT_0047e440);
 }
 
-// ---- FUN_00175cf4 @ 0x175cf4 [boundary]
-undefined1 * FUN_00175cf4(void)
+// ---- testing_registry_get_5 @ 0x175cf4 [boundary]
+undefined1 * testing_registry_get_5(void)
 
 {
   int iVar1;
@@ -233,26 +233,26 @@ undefined1 * FUN_00175cf4(void)
   DataMemoryBarrier(0x1b);
   if ((-1 < (int)((uint)DAT_0047e434 << 0x1f)) &&
      (iVar1 = __cxa_guard_acquire(&DAT_0047e434), iVar1 != 0)) {
-    FUN_00074498((undefined4 *)((undefined4 *)&DAT_0047e440));
+    CommVSLAM_ctor((undefined4 *)((undefined4 *)&DAT_0047e440));
     __cxa_guard_release(&DAT_0047e434);
     __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
   }
   return (undefined1 *)(&DAT_0047e440);
 }
 
-// ---- FUN_00175d68 @ 0x175d68 [anchor]
-void FUN_00175d68(char *param_1)
+// ---- testing_run @ 0x175d68 [anchor]
+void testing_run(char *param_1)
 
 {
   int iVar1;
   _Rb_tree_node_base *p_Var2;
-  ostream *poVar3;
+  ostream *log_stream;
   uint uVar4;
   undefined1 *puVar5;
   undefined1 *puVar6;
   uint uVar7;
   undefined1 *puVar8;
-  undefined1 *local_38;
+  undefined1 *log_msg;
   uint local_34;
   undefined1 auStack_30 [20];
   
@@ -262,14 +262,14 @@ void FUN_00175d68(char *param_1)
     p_Var2 = (__typeof__(p_Var2))(DAT_004c66b4);
     if (DAT_004c66b4 != (_Rb_tree_node_base *)&DAT_004c66ac) {
       do {
-        ceres_24f8a8((undefined4 *)(&local_38),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/testing/testing_utils.cpp")
                      ,(undefined4)(0x3e));
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_38)));
-        std____ostream_insert_char_std__char_traits_char(poVar3,"running ",8);
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+        std____ostream_insert_char_std__char_traits_char(log_stream,"running ",8);
         std____ostream_insert_char_std__char_traits_char
-                  (poVar3,*(char **)(p_Var2 + 0x10),*(int *)(p_Var2 + 0x14));
-        ceres_24ff84((undefined4 *)(&local_38));
+                  (log_stream,*(char **)(p_Var2 + 0x10),*(int *)(p_Var2 + 0x14));
+        glog_LogMessage_dtor((undefined4 *)(&log_msg));
         if (*(int *)(p_Var2 + 0x30) == 0) goto LAB_00175de8;
         (**(code **)(p_Var2 + 0x34))(p_Var2 + 0x28);
         p_Var2 = (__typeof__(p_Var2))((_Rb_tree_node_base *)std___Rb_tree_increment(p_Var2));
@@ -277,13 +277,13 @@ void FUN_00175d68(char *param_1)
     }
     goto LAB_00175e2e;
   }
-  FUN_0017587c((uint *)((uint *)&local_38),(char *)(param_1));
+  std_string_from_cstr((uint *)((uint *)&log_msg),(char *)(param_1));
   if (DAT_004c66b0 == (undefined1 *)0x0) {
 joined_r0x00175e9c:
-    if (local_38 == auStack_30) goto LAB_00175e9e;
+    if (log_msg == auStack_30) goto LAB_00175e9e;
     puVar8 = (__typeof__(puVar8))(&DAT_004c66ac);
 LAB_00175e10:
-    operator_delete(local_38);
+    operator_delete(log_msg);
     if (puVar8 == &DAT_004c66ac) {
 LAB_00175e9e:
       printf("%s not found\n",param_1);
@@ -300,7 +300,7 @@ LAB_00175e9e:
       if (local_34 <= uVar7) {
         uVar4 = local_34;
       }
-      if ((uVar4 == 0) || (iVar1 = memcmp(*(void **)(puVar6 + 0x10),local_38,uVar4), iVar1 == 0)) {
+      if ((uVar4 == 0) || (iVar1 = memcmp(*(void **)(puVar6 + 0x10),log_msg,uVar4), iVar1 == 0)) {
         iVar1 = uVar7 - local_34;
       }
       if (iVar1 < 0) {
@@ -318,11 +318,11 @@ LAB_00175e9e:
     if (local_34 <= uVar7) {
       uVar4 = local_34;
     }
-    if ((uVar4 == 0) || (iVar1 = memcmp(local_38,*(void **)(puVar8 + 0x10),uVar4), iVar1 == 0)) {
+    if ((uVar4 == 0) || (iVar1 = memcmp(log_msg,*(void **)(puVar8 + 0x10),uVar4), iVar1 == 0)) {
       iVar1 = local_34 - uVar7;
     }
     if (iVar1 < 0) goto joined_r0x00175e9c;
-    if (local_38 != auStack_30) goto LAB_00175e10;
+    if (log_msg != auStack_30) goto LAB_00175e10;
   }
   if (*(int *)(puVar8 + 0x30) == 0) {
 LAB_00175de8:

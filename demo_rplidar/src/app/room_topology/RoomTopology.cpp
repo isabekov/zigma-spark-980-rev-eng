@@ -3,40 +3,40 @@
 // Address range 0x149938-0x14da64, 28 functions; attribution evidence: anchor 9, between 11, boundary 8
 #include "decomp.hpp"
 
-// ---- FUN_00149938 @ 0x149938 [boundary]
-int FUN_00149938(int param_1)
+// ---- TopoGraph_node_dtor @ 0x149938 [boundary]
+int TopoGraph_node_dtor(int self)
 
 {
-  if (*(void **)(param_1 + 0x1830) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x1830));
+  if (*(void **)(self + 0x1830) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x1830));
   }
-  return param_1;
+  return self;
 }
 
-// ---- FUN_0014994c @ 0x14994c [boundary]
-void FUN_0014994c(undefined4 *param_1)
+// ---- TopoGraph_alloc_nodes @ 0x14994c [boundary]
+void TopoGraph_alloc_nodes(undefined4 *self)
 
 {
-  void *pvVar1;
-  void *pvVar2;
+  void *new_obj;
+  void *new_obj_2;
   uint uVar3;
   void *pvVar4;
   
-  param_1[1] = 8;
-  pvVar1 = (__typeof__(pvVar1))(operator_new(0x20));
-  *param_1 = pvVar1;
-  uVar3 = param_1[1] - 1 >> 1;
-  pvVar4 = (__typeof__(pvVar4))((void *)((int)pvVar1 + uVar3 * 4));
-  pvVar2 = (__typeof__(pvVar2))(operator_new(0x200));
-  *(void **)((int)pvVar1 + uVar3 * 4) = (__typeof__(*(void **)((int)pvVar1 + uVar3 * 4)))(pvVar2);
-  param_1[3] = pvVar2;
-  param_1[7] = pvVar2;
-  param_1[2] = pvVar2;
-  param_1[6] = pvVar2;
-  param_1[4] = (int)pvVar2 + 0x200;
-  param_1[8] = (int)pvVar2 + 0x200;
-  param_1[5] = pvVar4;
-  param_1[9] = pvVar4;
+  self[1] = 8;
+  new_obj = (__typeof__(new_obj))(operator_new(0x20));
+  *self = new_obj;
+  uVar3 = self[1] - 1 >> 1;
+  pvVar4 = (__typeof__(pvVar4))((void *)((int)new_obj + uVar3 * 4));
+  new_obj_2 = (__typeof__(new_obj_2))(operator_new(0x200));
+  *(void **)((int)new_obj + uVar3 * 4) = (__typeof__(*(void **)((int)new_obj + uVar3 * 4)))(new_obj_2);
+  self[3] = new_obj_2;
+  self[7] = new_obj_2;
+  self[2] = new_obj_2;
+  self[6] = new_obj_2;
+  self[4] = (int)new_obj_2 + 0x200;
+  self[8] = (int)new_obj_2 + 0x200;
+  self[5] = pvVar4;
+  self[9] = pvVar4;
   return;
 }
 
@@ -68,8 +68,8 @@ undefined4 * ofstream_vf00_1499b8(undefined4 *param_1)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_00149a94 @ 0x149a94 [boundary]
-void FUN_00149a94(int *param_1)
+// ---- ofstream_vthunk_dtor @ 0x149a94 [boundary]
+void ofstream_vthunk_dtor(int *param_1)
 
 {
   ofstream_vf00_1499b8((undefined4 *)((undefined4 *)((int)param_1 + *(int *)(*param_1 + -0xc))));
@@ -105,16 +105,16 @@ undefined4 * ofstream_vf01_149aa4(undefined4 *param_1)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_00149b8c @ 0x149b8c [boundary]
-void FUN_00149b8c(int *param_1)
+// ---- ofstream_vthunk_deleting_dtor @ 0x149b8c [boundary]
+void ofstream_vthunk_deleting_dtor(int *param_1)
 
 {
   ofstream_vf01_149aa4((undefined4 *)((undefined4 *)((int)param_1 + *(int *)(*param_1 + -0xc))));
   return;
 }
 
-// ---- FUN_00149b9c @ 0x149b9c [boundary]
-uint * FUN_00149b9c(uint *param_1,undefined4 param_2,size_t param_3,char *param_4,undefined1 param_5
+// ---- string_vformat_3 @ 0x149b9c [boundary]
+uint * string_vformat_3(uint *param_1,undefined4 param_2,size_t param_3,char *param_4,undefined1 param_5
                    )
 
 {
@@ -150,8 +150,8 @@ LAB_00149bdc:
   return (uint *)(param_1);
 }
 
-// ---- FUN_00149c1c @ 0x149c1c [boundary]
-undefined4 * FUN_00149c1c(void)
+// ---- TopoGraph_instance @ 0x149c1c [boundary]
+undefined4 * TopoGraph_instance(void)
 
 {
   int iVar1;
@@ -180,119 +180,119 @@ undefined4 * FUN_00149c1c(void)
     DAT_004c268c = __c;
     DAT_004c2690 = __c;
     __cxa_guard_release(&DAT_004c0e38);
-    __aeabi_atexit(&DAT_004c0e40,FUN_00149938,&DAT_004687e8);
+    __aeabi_atexit(&DAT_004c0e40,TopoGraph_node_dtor,&DAT_004687e8);
   }
   return (undefined4 *)(&DAT_004c0e40);
 }
 
-// ---- FUN_00149cd4 @ 0x149cd4 [anchor]
-void FUN_00149cd4(int param_1,int param_2)
+// ---- TopoGraph_SetEnable @ 0x149cd4 [anchor]
+void TopoGraph_SetEnable(int self,int param_2)
 
 {
   ostream *poVar1;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                ,(undefined4)(0x15));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"TopoGraph::SetEnable(",0x15);
   poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,param_2));
   std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-  ceres_24ff84((undefined4 *)(auStack_20));
-  *(bool *)(param_1 + 0x182c) = param_2 != 0;
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *(bool *)(self + 0x182c) = param_2 != 0;
   return;
 }
 
-// ---- FUN_00149d3c @ 0x149d3c [anchor]
+// ---- TopoGraph_ClearTopo @ 0x149d3c [anchor]
 /* WARNING: Removing unreachable block (ram,0x00149d92) */
 
-undefined4 FUN_00149d3c(pthread_mutex_t *param_1)
+undefined4 TopoGraph_ClearTopo(pthread_mutex_t *param_1)
 
 {
-  ostream *poVar1;
-  int iVar2;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  int lock_ret;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_18),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                ,(undefined4)(0x26));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-  std____ostream_insert_char_std__char_traits_char(poVar1,"TopoGraph::ClearTopo",0x14);
-  ceres_24ff84((undefined4 *)(auStack_18));
-  iVar2 = pthread_mutex_lock(param_1);
-  if (iVar2 != 0) {
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"TopoGraph::ClearTopo",0x14);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  lock_ret = pthread_mutex_lock(param_1);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar2);
+    std____throw_system_error(lock_ret);
   }
   memset(param_1 + 1,0,0x1814);
   pthread_mutex_unlock(param_1);
   return 1;
 }
 
-// ---- FUN_00149dc4 @ 0x149dc4 [anchor]
+// ---- TopoGraph_LoadTopo @ 0x149dc4 [anchor]
 /* WARNING: Removing unreachable block (ram,0x00149e34) */
 
-undefined4 FUN_00149dc4(pthread_mutex_t *param_1,void *param_2)
+undefined4 TopoGraph_LoadTopo(pthread_mutex_t *param_1,void *param_2)
 
 {
   ostream *poVar1;
-  int iVar2;
-  undefined4 auStack_20 [2];
+  int lock_ret;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                ,(undefined4)(0x3e));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"TopoGraph::LoadTopo(n=",0x16);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-  ceres_24ff84((undefined4 *)(auStack_20));
-  iVar2 = pthread_mutex_lock(param_1);
-  if (iVar2 != 0) {
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  lock_ret = pthread_mutex_lock(param_1);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar2);
+    std____throw_system_error(lock_ret);
   }
   memcpy(param_1 + 1,param_2,0x1814);
   pthread_mutex_unlock(param_1);
   return 1;
 }
 
-// ---- FUN_00149e6c @ 0x149e6c [anchor]
+// ---- TopoGraph_SaveTopo @ 0x149e6c [anchor]
 /* WARNING: Removing unreachable block (ram,0x00149edc) */
 
-undefined4 FUN_00149e6c(pthread_mutex_t *param_1,void *param_2)
+undefined4 TopoGraph_SaveTopo(pthread_mutex_t *param_1,void *param_2)
 
 {
   ostream *poVar1;
-  int iVar2;
-  undefined4 auStack_20 [2];
+  int lock_ret;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                ,(undefined4)(0x45));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"TopoGraph::SaveTopo(root=",0x19);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-  ceres_24ff84((undefined4 *)(auStack_20));
-  iVar2 = pthread_mutex_lock(param_1);
-  if (iVar2 != 0) {
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  lock_ret = pthread_mutex_lock(param_1);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar2);
+    std____throw_system_error(lock_ret);
   }
   memcpy(param_2,param_1 + 1,0x1814);
   pthread_mutex_unlock(param_1);
   return 1;
 }
 
-// ---- FUN_00149f14 @ 0x149f14 [anchor]
+// ---- TopoGraph_SaveTopo_debug @ 0x149f14 [anchor]
 /* WARNING: Removing unreachable block (ram,0x0014a2be) */
 
-undefined4 FUN_00149f14(undefined4 param_1,undefined4 *param_2,int *param_3,undefined4 *param_4)
+undefined4 TopoGraph_SaveTopo_debug(undefined4 param_1,undefined4 *param_2,int *param_3,undefined4 *param_4)
 
 {
-  bool bVar1;
+  bool debug_enabled;
   ostream *poVar2;
   int iVar3;
   int iVar4;
@@ -357,7 +357,7 @@ LAB_00149fb4:
 LAB_00149fb8:
     local_9dfc = 0;
     local_9df8 = 0;
-    bVar1 = FUN_0004be1c();
+    debug_enabled = is_debug_enabled();
   }
   else {
     local_9e0c = puVar6[2];
@@ -375,9 +375,9 @@ LAB_00149fb8:
     else {
       local_9df8 = puVar6[7];
     }
-    bVar1 = FUN_0004be1c();
+    debug_enabled = is_debug_enabled();
   }
-  if (!bVar1) {
+  if (!debug_enabled) {
     return 1;
   }
   DataMemoryBarrier(0x1b);
@@ -403,16 +403,16 @@ LAB_00149fb8:
     DAT_004c268c = uVar8;
     DAT_004c2690 = uVar8;
     __cxa_guard_release(&DAT_004c0e38);
-    __aeabi_atexit(&DAT_004c0e40,FUN_00149938,&DAT_004687e8);
+    __aeabi_atexit(&DAT_004c0e40,TopoGraph_node_dtor,&DAT_004687e8);
   }
-  ceres_24f8a8((undefined4 *)((undefined4 *)&puStack_85e0),
+  glog_LogMessage_ctor((undefined4 *)((undefined4 *)&puStack_85e0),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                ,(undefined4)(0x45));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&puStack_85e0)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&puStack_85e0)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"TopoGraph::SaveTopo(root=",0x19);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
   std____ostream_insert_char_std__char_traits_char(poVar2,")",1);
-  ceres_24ff84((undefined4 *)((undefined4 *)&puStack_85e0));
+  glog_LogMessage_dtor((undefined4 *)((undefined4 *)&puStack_85e0));
   iVar3 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004c0e40);
   if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
@@ -443,22 +443,22 @@ LAB_00149fb8:
   local_84c4[0] = 0;
   local_8554[0] = (__typeof__(local_8554[0]))(&PTR_ulog_filebuf_vf00_1_00463b20);
   uStack_b4 = 0;
-  uVar8 = FUN_0004badc((char *)("HOSLAM_PACK_DEBUG_INFO"),(uint)(1));
+  uVar8 = getenv_bool((char *)("HOSLAM_PACK_DEBUG_INFO"),(uint)(1));
   if (uVar8 == 0) {
-    FUN_0018e338((int *)((int *)&puStack_85e0),(undefined4 *)(param_2),(uint)(0x34));
+    string_append_cstr((int *)((int *)&puStack_85e0),(undefined4 *)(param_2),(uint)(0x34));
     if (iStack_9c != 0) goto LAB_0014a184;
 LAB_0014a32c:
     std__ostream__write((char *)&puStack_85e0,(int)&local_9e28);
     std__ostream__write((char *)&puStack_85e0,*param_3);
     std__ostream__write((char *)&puStack_85e0,param_3[3]);
-    FUN_000a423c((int *)((int *)&puStack_85e0));
-    FUN_0018e3b0((int *)((int *)&puStack_85e0));
+    VirtualWall_instance_serialize_debug((int *)((int *)&puStack_85e0));
+    ulog_flush_string((int *)((int *)&puStack_85e0));
     if (uVar8 == 0) goto LAB_0014a184;
   }
   else {
-    FUN_0004bf3c();
-    FUN_0004da90((uint *)((uint *)apuStack_9e40));
-    FUN_0018e338((int *)((int *)&puStack_85e0),(undefined4 *)(apuStack_9e40),(uint)(0x15));
+    debug_info_lock();
+    make_debug_file_name((uint *)((uint *)apuStack_9e40));
+    string_append_cstr((int *)((int *)&puStack_85e0),(undefined4 *)(apuStack_9e40),(uint)(0x15));
     if (apuStack_9e40[0] != auStack_9e38) {
       operator_delete(apuStack_9e40[0]);
     }
@@ -471,13 +471,13 @@ LAB_0014a32c:
       iVar3 = param_3[3];
       iVar5 = *param_3;
       iVar9 = param_3[1];
-      iVar4 = FUN_000a442c();
+      iVar4 = VirtualWall_instance_count();
       apuStack_9e40[0] = (__typeof__(apuStack_9e40[0]))((undefined1 *)((iVar7 - iVar3) + (iVar9 - iVar5) + 0x1848 + iVar4));
       std__ostream__write((char *)&puStack_85e0,(int)apuStack_9e40);
       if (iStack_9c == 0) goto LAB_0014a32c;
     }
   }
-  FUN_0004bf64();
+  debug_info_unlock();
 LAB_0014a184:
   local_8554[0] = (__typeof__(local_8554[0]))(&PTR_ulog_filebuf_vf00_1_00463b20);
   puStack_85e0 = (__typeof__(puStack_85e0))(&DAT_0046241c);
@@ -503,8 +503,8 @@ LAB_0014a184:
   return 1;
 }
 
-// ---- FUN_0014a424 @ 0x14a424 [between]
-int * FUN_0014a424(int *param_1)
+// ---- VoronoiResult_dtor @ 0x14a424 [between]
+int * VoronoiResult_dtor(int *self)
 
 {
   int *piVar1;
@@ -525,12 +525,12 @@ int * FUN_0014a424(int *param_1)
   bool bVar16;
   bool bVar17;
   
-  piVar3 = (__typeof__(piVar3))((int *)param_1[5]);
-  piVar13 = (__typeof__(piVar13))((int *)param_1[9]);
-  iVar4 = param_1[4];
-  iVar8 = param_1[2];
-  iVar14 = param_1[6];
-  iVar10 = param_1[7];
+  piVar3 = (__typeof__(piVar3))((int *)self[5]);
+  piVar13 = (__typeof__(piVar13))((int *)self[9]);
+  iVar4 = self[4];
+  iVar8 = self[2];
+  iVar14 = self[6];
+  iVar10 = self[7];
   piVar1 = (__typeof__(piVar1))(piVar3);
   while (piVar1 = (int *)(piVar1 + 1), piVar1 < piVar13) {
     iVar15 = *piVar1;
@@ -585,12 +585,12 @@ int * FUN_0014a424(int *param_1)
     }
   }
 LAB_0014a4ba:
-  pvVar2 = (__typeof__(pvVar2))((void *)*param_1);
+  pvVar2 = (__typeof__(pvVar2))((void *)*self);
   if (pvVar2 != (void *)0x0) {
-    puVar9 = (__typeof__(puVar9))((undefined4 *)param_1[5]);
-    puVar11 = (__typeof__(puVar11))((undefined4 *)(param_1[9] + 4));
+    puVar9 = (__typeof__(puVar9))((undefined4 *)self[5]);
+    puVar11 = (__typeof__(puVar11))((undefined4 *)(self[9] + 4));
     if (puVar9 < puVar11) {
-      puVar12 = (__typeof__(puVar12))((undefined4 *)(param_1[9] + -0x18));
+      puVar12 = (__typeof__(puVar12))((undefined4 *)(self[9] + -0x18));
       puVar6 = (__typeof__(puVar6))(puVar9 + 1);
       bVar17 = puVar6 <= puVar12;
       bVar16 = puVar12 == puVar6;
@@ -620,15 +620,15 @@ LAB_0014a4ba:
         puVar6 = (__typeof__(puVar6))(puVar12 + 1);
         puVar9 = (__typeof__(puVar9))(puVar12);
       } while (puVar12 < puVar11);
-      pvVar2 = (__typeof__(pvVar2))((void *)*param_1);
+      pvVar2 = (__typeof__(pvVar2))((void *)*self);
     }
     operator_delete(pvVar2);
   }
-  return (int *)(param_1);
+  return (int *)(self);
 }
 
-// ---- FUN_0014a574 @ 0x14a574 [between]
-void FUN_0014a574(undefined4 param_1,void *param_2)
+// ---- rb_tree_erase_voronoi @ 0x14a574 [between]
+void rb_tree_erase_voronoi(undefined4 param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -664,7 +664,7 @@ void FUN_0014a574(undefined4 param_1,void *param_2)
                       while (pvVar1 != (void *)0x0) {
                         pvVar6 = (__typeof__(pvVar6))(*(void **)((int)pvVar1 + 0xc));
                         while (pvVar6 != (void *)0x0) {
-                          FUN_0014a574((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
+                          rb_tree_erase_voronoi((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
                           pvVar5 = (__typeof__(pvVar5))(*(void **)((int)pvVar6 + 8));
                           operator_delete(pvVar6);
                           pvVar6 = (__typeof__(pvVar6))(pvVar5);
@@ -707,8 +707,8 @@ void FUN_0014a574(undefined4 param_1,void *param_2)
   return;
 }
 
-// ---- FUN_0014a65c @ 0x14a65c [between]
-int FUN_0014a65c(int param_1)
+// ---- VoronoiContext_dtor @ 0x14a65c [between]
+int VoronoiContext_dtor(int self)
 
 {
   int iVar1;
@@ -730,13 +730,13 @@ int FUN_0014a65c(int param_1)
   bool bVar17;
   bool bVar18;
   
-  if (*(void **)(param_1 + 0x238) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x238));
+  if (*(void **)(self + 0x238) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x238));
   }
-  if (*(void **)(param_1 + 0x22c) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x22c));
+  if (*(void **)(self + 0x22c) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x22c));
   }
-  piVar3 = (__typeof__(piVar3))(*(int **)(param_1 + 0x200));
+  piVar3 = (__typeof__(piVar3))(*(int **)(self + 0x200));
   if (piVar3 != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -747,38 +747,38 @@ int FUN_0014a65c(int param_1)
     *piVar3 = iVar1 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar1 == 1) {
-      opencv_28289c((int)(param_1 + 0x1ec));
+      opencv_28289c((int)(self + 0x1ec));
     }
   }
   iVar1 = 0;
-  *(undefined4 *)(param_1 + 0x20c) = 0;
-  *(undefined4 *)(param_1 + 0x208) = 0;
-  *(undefined4 *)(param_1 + 0x204) = 0;
-  *(undefined4 *)(param_1 + 0x1fc) = 0;
-  if (0 < *(int *)(param_1 + 0x1f0)) {
-    puVar2 = (__typeof__(puVar2))((undefined4 *)(*(int *)(param_1 + 0x214) + -4));
+  *(undefined4 *)(self + 0x20c) = 0;
+  *(undefined4 *)(self + 0x208) = 0;
+  *(undefined4 *)(self + 0x204) = 0;
+  *(undefined4 *)(self + 0x1fc) = 0;
+  if (0 < *(int *)(self + 0x1f0)) {
+    puVar2 = (__typeof__(puVar2))((undefined4 *)(*(int *)(self + 0x214) + -4));
     do {
       puVar2 = (__typeof__(puVar2))(puVar2 + 1);
       *puVar2 = 0;
       iVar1 = iVar1 + 1;
-    } while (iVar1 < *(int *)(param_1 + 0x1f0));
+    } while (iVar1 < *(int *)(self + 0x1f0));
   }
-  *(undefined4 *)(param_1 + 0x200) = 0;
-  if (*(int *)(param_1 + 0x218) != param_1 + 0x21c) {
-    opencv_27f94c((int)(*(int *)(param_1 + 0x218)));
+  *(undefined4 *)(self + 0x200) = 0;
+  if (*(int *)(self + 0x218) != self + 0x21c) {
+    opencv_27f94c((int)(*(int *)(self + 0x218)));
   }
-  if (*(void **)(param_1 + 0x1b0) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x1b0));
+  if (*(void **)(self + 0x1b0) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x1b0));
   }
-  if (*(void **)(param_1 + 0x1a4) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x1a4));
+  if (*(void **)(self + 0x1a4) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x1a4));
   }
-  FUN_0014a574((undefined4)(param_1 + 0x178),(void *)(*(void **)(param_1 + 0x180)));
-  if (*(void **)(param_1 + 0x16c) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x16c));
+  rb_tree_erase_voronoi((undefined4)(self + 0x178),(void *)(*(void **)(self + 0x180)));
+  if (*(void **)(self + 0x16c) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x16c));
   }
-  pvVar6 = (__typeof__(pvVar6))(*(void **)(param_1 + 0x160));
-  pvVar10 = (__typeof__(pvVar10))(*(void **)(param_1 + 0x164));
+  pvVar6 = (__typeof__(pvVar6))(*(void **)(self + 0x160));
+  pvVar10 = (__typeof__(pvVar10))(*(void **)(self + 0x164));
   if (pvVar6 != pvVar10) {
     do {
       if (*(void **)((int)pvVar6 + 4) != (void *)0x0) {
@@ -786,13 +786,13 @@ int FUN_0014a65c(int param_1)
       }
       pvVar6 = (__typeof__(pvVar6))((void *)((int)pvVar6 + 0x10));
     } while (pvVar10 != pvVar6);
-    pvVar10 = (__typeof__(pvVar10))(*(void **)(param_1 + 0x160));
+    pvVar10 = (__typeof__(pvVar10))(*(void **)(self + 0x160));
   }
   if (pvVar10 != (void *)0x0) {
     operator_delete(pvVar10);
   }
-  pvVar6 = (__typeof__(pvVar6))(*(void **)(param_1 + 0x154));
-  pvVar10 = (__typeof__(pvVar10))(*(void **)(param_1 + 0x158));
+  pvVar6 = (__typeof__(pvVar6))(*(void **)(self + 0x154));
+  pvVar10 = (__typeof__(pvVar10))(*(void **)(self + 0x158));
   if (pvVar6 != pvVar10) {
     do {
       if (*(void **)((int)pvVar6 + 4) != (void *)0x0) {
@@ -800,17 +800,17 @@ int FUN_0014a65c(int param_1)
       }
       pvVar6 = (__typeof__(pvVar6))((void *)((int)pvVar6 + 0x10));
     } while (pvVar10 != pvVar6);
-    pvVar10 = (__typeof__(pvVar10))(*(void **)(param_1 + 0x154));
+    pvVar10 = (__typeof__(pvVar10))(*(void **)(self + 0x154));
   }
   if (pvVar10 != (void *)0x0) {
     operator_delete(pvVar10);
   }
-  piVar4 = (__typeof__(piVar4))(*(int **)(param_1 + 0x140));
-  piVar14 = (__typeof__(piVar14))(*(int **)(param_1 + 0x150));
-  iVar11 = *(int *)(param_1 + 0x134);
-  iVar5 = *(int *)(param_1 + 0x13c);
-  iVar15 = *(int *)(param_1 + 0x144);
-  iVar1 = *(int *)(param_1 + 0x148);
+  piVar4 = (__typeof__(piVar4))(*(int **)(self + 0x140));
+  piVar14 = (__typeof__(piVar14))(*(int **)(self + 0x150));
+  iVar11 = *(int *)(self + 0x134);
+  iVar5 = *(int *)(self + 0x13c);
+  iVar15 = *(int *)(self + 0x144);
+  iVar1 = *(int *)(self + 0x148);
   piVar3 = (__typeof__(piVar3))(piVar4);
   while (piVar3 = (int *)(piVar3 + 1), piVar3 < piVar14) {
     iVar16 = *piVar3;
@@ -853,12 +853,12 @@ int FUN_0014a65c(int param_1)
       }
     }
   }
-  pvVar6 = (__typeof__(pvVar6))(*(void **)(param_1 + 300));
+  pvVar6 = (__typeof__(pvVar6))(*(void **)(self + 300));
   if (pvVar6 != (void *)0x0) {
-    puVar2 = (__typeof__(puVar2))(*(undefined4 **)(param_1 + 0x140));
-    puVar12 = (__typeof__(puVar12))((undefined4 *)(*(int *)(param_1 + 0x150) + 4));
+    puVar2 = (__typeof__(puVar2))(*(undefined4 **)(self + 0x140));
+    puVar12 = (__typeof__(puVar12))((undefined4 *)(*(int *)(self + 0x150) + 4));
     if (puVar2 < puVar12) {
-      puVar13 = (__typeof__(puVar13))((undefined4 *)(*(int *)(param_1 + 0x150) + -0x18));
+      puVar13 = (__typeof__(puVar13))((undefined4 *)(*(int *)(self + 0x150) + -0x18));
       puVar9 = (__typeof__(puVar9))(puVar2 + 1);
       bVar18 = puVar9 <= puVar13;
       bVar17 = puVar13 == puVar9;
@@ -889,33 +889,33 @@ LAB_0014a86e:
         operator_delete((void *)*puVar2);
         puVar2 = (__typeof__(puVar2))(puVar9);
       }
-      pvVar6 = (__typeof__(pvVar6))(*(void **)(param_1 + 300));
+      pvVar6 = (__typeof__(pvVar6))(*(void **)(self + 300));
     }
     operator_delete(pvVar6);
   }
-  if (*(void **)(param_1 + 0x120) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x120));
+  if (*(void **)(self + 0x120) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x120));
   }
-  if (*(void **)(param_1 + 0x114) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x114));
+  if (*(void **)(self + 0x114) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x114));
   }
-  if (*(void **)(param_1 + 0x108) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x108));
+  if (*(void **)(self + 0x108) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x108));
   }
-  if (*(int *)(param_1 + 0xe8) != 0) {
+  if (*(int *)(self + 0xe8) != 0) {
                     /* WARNING: Subroutine does not return */
     std__terminate();
   }
-  if (*(void **)(param_1 + 0x90) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x90));
+  if (*(void **)(self + 0x90) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x90));
   }
-  if (*(void **)(param_1 + 0x84) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x84));
+  if (*(void **)(self + 0x84) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x84));
   }
-  if (*(void **)(param_1 + 0x78) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x78));
+  if (*(void **)(self + 0x78) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x78));
   }
-  piVar3 = (__typeof__(piVar3))(*(int **)(param_1 + 0x4c));
+  piVar3 = (__typeof__(piVar3))(*(int **)(self + 0x4c));
   if (piVar3 != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -926,27 +926,27 @@ LAB_0014a86e:
     *piVar3 = iVar1 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar1 == 1) {
-      opencv_28289c((int)(param_1 + 0x38));
+      opencv_28289c((int)(self + 0x38));
     }
   }
   iVar1 = 0;
-  *(undefined4 *)(param_1 + 0x58) = 0;
-  *(undefined4 *)(param_1 + 0x54) = 0;
-  *(undefined4 *)(param_1 + 0x50) = 0;
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  if (0 < *(int *)(param_1 + 0x3c)) {
-    puVar2 = (__typeof__(puVar2))((undefined4 *)(*(int *)(param_1 + 0x60) + -4));
+  *(undefined4 *)(self + 0x58) = 0;
+  *(undefined4 *)(self + 0x54) = 0;
+  *(undefined4 *)(self + 0x50) = 0;
+  *(undefined4 *)(self + 0x48) = 0;
+  if (0 < *(int *)(self + 0x3c)) {
+    puVar2 = (__typeof__(puVar2))((undefined4 *)(*(int *)(self + 0x60) + -4));
     do {
       puVar2 = (__typeof__(puVar2))(puVar2 + 1);
       *puVar2 = 0;
       iVar1 = iVar1 + 1;
-    } while (iVar1 < *(int *)(param_1 + 0x3c));
+    } while (iVar1 < *(int *)(self + 0x3c));
   }
-  *(undefined4 *)(param_1 + 0x4c) = 0;
-  if (*(int *)(param_1 + 100) != param_1 + 0x68) {
-    opencv_27f94c((int)(*(int *)(param_1 + 100)));
+  *(undefined4 *)(self + 0x4c) = 0;
+  if (*(int *)(self + 100) != self + 0x68) {
+    opencv_27f94c((int)(*(int *)(self + 100)));
   }
-  piVar3 = (__typeof__(piVar3))(*(int **)(param_1 + 0x14));
+  piVar3 = (__typeof__(piVar3))(*(int **)(self + 0x14));
   if (piVar3 != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -957,31 +957,31 @@ LAB_0014a86e:
     *piVar3 = iVar1 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar1 == 1) {
-      opencv_28289c((int)(param_1));
+      opencv_28289c((int)(self));
     }
   }
   iVar1 = 0;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x1c) = 0;
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  if (0 < *(int *)(param_1 + 4)) {
-    puVar2 = (__typeof__(puVar2))((undefined4 *)(*(int *)(param_1 + 0x28) + -4));
+  *(undefined4 *)(self + 0x20) = 0;
+  *(undefined4 *)(self + 0x1c) = 0;
+  *(undefined4 *)(self + 0x18) = 0;
+  *(undefined4 *)(self + 0x10) = 0;
+  if (0 < *(int *)(self + 4)) {
+    puVar2 = (__typeof__(puVar2))((undefined4 *)(*(int *)(self + 0x28) + -4));
     do {
       puVar2 = (__typeof__(puVar2))(puVar2 + 1);
       *puVar2 = 0;
       iVar1 = iVar1 + 1;
-    } while (iVar1 < *(int *)(param_1 + 4));
+    } while (iVar1 < *(int *)(self + 4));
   }
-  *(undefined4 *)(param_1 + 0x14) = 0;
-  if (*(int *)(param_1 + 0x2c) != param_1 + 0x30) {
-    opencv_27f94c((int)(*(int *)(param_1 + 0x2c)));
+  *(undefined4 *)(self + 0x14) = 0;
+  if (*(int *)(self + 0x2c) != self + 0x30) {
+    opencv_27f94c((int)(*(int *)(self + 0x2c)));
   }
-  return param_1;
+  return self;
 }
 
-// ---- FUN_0014a9a0 @ 0x14a9a0 [between]
-int * FUN_0014a9a0(int *param_1)
+// ---- vector_node_dtor @ 0x14a9a0 [between]
+int * vector_node_dtor(int *param_1)
 
 {
   bool bVar1;
@@ -1028,13 +1028,13 @@ int * FUN_0014a9a0(int *param_1)
   return (int *)(param_1);
 }
 
-// ---- FUN_0014aa40 @ 0x14aa40 [between]
-void FUN_0014aa40(undefined4 *param_1,uint param_2)
+// ---- vector_node_reserve @ 0x14aa40 [between]
+void vector_node_reserve(undefined4 *param_1,uint param_2)
 
 {
   uint uVar1;
-  void *pvVar2;
-  void *pvVar3;
+  void *new_obj;
+  void *new_obj_2;
   int iVar4;
   undefined4 *puVar5;
   undefined4 *puVar6;
@@ -1048,22 +1048,22 @@ void FUN_0014aa40(undefined4 *param_1,uint param_2)
     uVar1 = 8;
   }
   param_1[1] = uVar1;
-  pvVar2 = (__typeof__(pvVar2))(operator_new(uVar1 << 2));
-  *param_1 = pvVar2;
+  new_obj = (__typeof__(new_obj))(operator_new(uVar1 << 2));
+  *param_1 = new_obj;
   uVar1 = (uint)(param_1[1] - iVar7) >> 1;
-  puVar9 = (__typeof__(puVar9))((undefined4 *)((int)pvVar2 + uVar1 * 4));
+  puVar9 = (__typeof__(puVar9))((undefined4 *)((int)new_obj + uVar1 * 4));
   puVar8 = (__typeof__(puVar8))(puVar9 + iVar7);
   if (puVar9 < puVar8) {
     puVar5 = (__typeof__(puVar5))(puVar9);
     do {
-      pvVar3 = (__typeof__(pvVar3))(operator_new(0x200));
+      new_obj_2 = (__typeof__(new_obj_2))(operator_new(0x200));
       puVar6 = (__typeof__(puVar6))(puVar5 + 1);
-      *puVar5 = pvVar3;
+      *puVar5 = new_obj_2;
       puVar5 = (__typeof__(puVar5))(puVar6);
     } while (puVar6 < puVar8);
   }
   iVar4 = puVar8[-1];
-  iVar7 = *(int *)((int)pvVar2 + uVar1 * 4);
+  iVar7 = *(int *)((int)new_obj + uVar1 * 4);
   param_1[5] = puVar9;
   param_1[7] = iVar4;
   param_1[3] = iVar7;
@@ -1075,11 +1075,11 @@ void FUN_0014aa40(undefined4 *param_1,uint param_2)
   return;
 }
 
-// ---- FUN_0014ab5c @ 0x14ab5c [between]
-void FUN_0014ab5c(int *param_1,undefined4 *param_2)
+// ---- vector_node_realloc_append @ 0x14ab5c [between]
+void vector_node_realloc_append(int *param_1,undefined4 *param_2)
 
 {
-  void *pvVar1;
+  void *new_obj;
   int *__src;
   uint uVar2;
   int iVar3;
@@ -1130,14 +1130,14 @@ void FUN_0014ab5c(int *param_1,undefined4 *param_2)
           std____throw_bad_alloc();
         }
       }
-      pvVar1 = (__typeof__(pvVar1))(operator_new(uVar2 << 2));
-      __dest = (__typeof__(__dest))((int *)((int)pvVar1 + (uVar2 - iVar6 >> 1) * 4));
+      new_obj = (__typeof__(new_obj))(operator_new(uVar2 << 2));
+      __dest = (__typeof__(__dest))((int *)((int)new_obj + (uVar2 - iVar6 >> 1) * 4));
       __n = (param_1[9] + 4) - param_1[5];
       if (__n >> 2 != 0) {
         memmove(__dest,(void *)param_1[5],__n);
       }
       operator_delete((void *)*param_1);
-      *param_1 = (int)pvVar1;
+      *param_1 = (int)new_obj;
       param_1[1] = uVar2;
     }
     iVar6 = *__dest;
@@ -1150,8 +1150,8 @@ void FUN_0014ab5c(int *param_1,undefined4 *param_2)
     param_1[7] = iVar3;
     param_1[8] = iVar3 + 0x200;
   }
-  pvVar1 = (__typeof__(pvVar1))(operator_new(0x200));
-  piVar5[1] = (int)pvVar1;
+  new_obj = (__typeof__(new_obj))(operator_new(0x200));
+  piVar5[1] = (int)new_obj;
   puVar4 = (__typeof__(puVar4))((undefined4 *)param_1[6]);
   if (puVar4 != (undefined4 *)0x0) {
     *puVar4 = *param_2;
@@ -1165,8 +1165,8 @@ void FUN_0014ab5c(int *param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_0014ac78 @ 0x14ac78 [between]
-int * FUN_0014ac78(int *param_1,undefined4 param_2,int *param_3)
+// ---- TopoGraph_build_voronoi @ 0x14ac78 [between]
+int * TopoGraph_build_voronoi(int *self,undefined4 param_2,int *param_3)
 
 {
   undefined4 *puVar1;
@@ -1257,27 +1257,27 @@ int * FUN_0014ac78(int *param_1,undefined4 param_2,int *param_3)
   undefined1 *local_64;
   undefined1 auStack_60 [60];
   
-  *param_1 = 0x42ff0000;
-  param_1[0xd] = 0;
-  param_1[0xc] = 0;
-  param_1[3] = 0;
-  param_1[2] = 0;
-  param_1[1] = 0;
+  *self = 0x42ff0000;
+  self[0xd] = 0;
+  self[0xc] = 0;
+  self[3] = 0;
+  self[2] = 0;
+  self[1] = 0;
   local_fc = param_3[0xd];
-  param_1[10] = (int)(param_1 + 2);
-  param_1[0xb] = (int)(param_1 + 0xc);
-  param_1[8] = 0;
-  param_1[7] = 0;
-  param_1[6] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[9] = 0;
+  self[10] = (int)(self + 2);
+  self[0xb] = (int)(self + 0xc);
+  self[8] = 0;
+  self[7] = 0;
+  self[6] = 0;
+  self[4] = 0;
+  self[5] = 0;
+  self[9] = 0;
   if (local_fc < 1) {
-    return (int *)(param_1);
+    return (int *)(self);
   }
   local_100 = param_3[0xe];
   if (local_100 < 1) {
-    return (int *)(param_1);
+    return (int *)(self);
   }
   local_f8 = *param_3;
   local_ec = (__typeof__(local_ec))((int *)(local_fc * local_100 + local_f8));
@@ -1308,8 +1308,8 @@ int * FUN_0014ac78(int *param_1,undefined4 param_2,int *param_3)
   opencv_2829f4((undefined4 *)(&local_168),(undefined4)(&local_140));
   opencv_29c588((undefined4)((int)extraout_d0),(undefined4)((int)((ulonglong)extraout_d0 >> 0x20)),(undefined4 *******)(&local_108),(int *)((int *)&local_168))
   ;
-  if (param_1 == &local_140) {
-    piVar6 = (__typeof__(piVar6))((int *)param_1[5]);
+  if (self == &local_140) {
+    piVar6 = (__typeof__(piVar6))((int *)self[5]);
     goto LAB_0014ae28;
   }
   if (local_12c != (int *)0x0) {
@@ -1321,7 +1321,7 @@ int * FUN_0014ac78(int *param_1,undefined4 param_2,int *param_3)
     *local_12c = *local_12c + 1;
     DataMemoryBarrier(0x1b);
   }
-  piVar6 = (__typeof__(piVar6))((int *)param_1[5]);
+  piVar6 = (__typeof__(piVar6))((int *)self[5]);
   if (piVar6 != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -1332,45 +1332,45 @@ int * FUN_0014ac78(int *param_1,undefined4 param_2,int *param_3)
     *piVar6 = iVar3 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar3 == 1) {
-      opencv_28289c((int)((int)param_1));
+      opencv_28289c((int)((int)self));
     }
   }
   iVar3 = 0;
-  param_1[8] = 0;
-  param_1[7] = 0;
-  param_1[6] = 0;
-  param_1[4] = 0;
-  if (param_1[1] < 1) {
-    param_1[5] = 0;
-    *param_1 = local_140;
+  self[8] = 0;
+  self[7] = 0;
+  self[6] = 0;
+  self[4] = 0;
+  if (self[1] < 1) {
+    self[5] = 0;
+    *self = local_140;
 LAB_0014adda:
     if (2 < (int)local_13c) goto LAB_0014b48e;
-    param_1[1] = (int)local_13c;
-    param_1[2] = local_138;
-    param_1[3] = (int)local_134;
-    puVar4 = (__typeof__(puVar4))((undefined4 *)param_1[0xb]);
+    self[1] = (int)local_13c;
+    self[2] = local_138;
+    self[3] = (int)local_134;
+    puVar4 = (__typeof__(puVar4))((undefined4 *)self[0xb]);
     *puVar4 = *local_114;
     puVar4[1] = local_114[1];
   }
   else {
-    puVar4 = (__typeof__(puVar4))((undefined4 *)(param_1[10] + -4));
+    puVar4 = (__typeof__(puVar4))((undefined4 *)(self[10] + -4));
     do {
       iVar3 = iVar3 + 1;
       puVar4 = (__typeof__(puVar4))(puVar4 + 1);
       *puVar4 = 0;
-    } while (iVar3 < param_1[1]);
-    param_1[5] = 0;
-    *param_1 = local_140;
-    if (param_1[1] < 3) goto LAB_0014adda;
+    } while (iVar3 < self[1]);
+    self[5] = 0;
+    *self = local_140;
+    if (self[1] < 3) goto LAB_0014adda;
 LAB_0014b48e:
-    opencv_288510((int)((int)param_1),(int)((int)&local_140));
+    opencv_288510((int)((int)self),(int)((int)&local_140));
   }
-  param_1[4] = local_130;
-  param_1[6] = local_128;
-  param_1[7] = (int)local_124;
-  param_1[8] = local_120;
-  param_1[5] = (int)local_12c;
-  param_1[9] = local_11c;
+  self[4] = local_130;
+  self[6] = local_128;
+  self[7] = (int)local_124;
+  self[8] = local_120;
+  self[5] = (int)local_12c;
+  self[9] = local_11c;
   piVar6 = (__typeof__(piVar6))(local_12c);
 LAB_0014ae28:
   if (piVar6 != (int *)0x0) {
@@ -1433,8 +1433,8 @@ LAB_0014ae28:
   if (local_dc != &local_d8) {
     opencv_27f94c((int)((int)local_dc));
   }
-  opencv_28297c((undefined4 *)(auStack_190),(undefined4)(param_1));
-  opencv_2829f4((undefined4 *)(auStack_17c),(undefined4)(param_1));
+  opencv_28297c((undefined4 *)(auStack_190),(undefined4)(self));
+  opencv_2829f4((undefined4 *)(auStack_17c),(undefined4)(self));
   local_108 = (__typeof__(local_108))((undefined4 ******)0x42ff0000);
   local_d4 = (__typeof__(local_d4))((undefined1 *)0x0);
   local_d8 = 0;
@@ -1492,8 +1492,8 @@ LAB_0014ae28:
   if (local_dc != &local_d8) {
     opencv_27f94c((int)((int)local_dc));
   }
-  opencv_2a2960((undefined4 *)(&local_108),(undefined4)(param_1));
-  (*(code *)(*local_108)[3])(local_108,&local_108,param_1,0xffffffff);
+  opencv_2a2960((undefined4 *)(&local_108),(undefined4)(self));
+  (*(code *)(*local_108)[3])(local_108,&local_108,self,0xffffffff);
   if (local_7c != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -1584,9 +1584,9 @@ LAB_0014ae28:
   if (local_d4 != auStack_d0) {
     opencv_27f94c((int)((int)local_d4));
   }
-  iVar3 = param_1[2];
-  iVar13 = param_1[6];
-  iVar12 = param_1[3];
+  iVar3 = self[2];
+  iVar13 = self[6];
+  iVar12 = self[3];
   if (2 < iVar3) {
     iVar14 = 0;
     local_1b4 = 1;
@@ -1608,7 +1608,7 @@ LAB_0014ae28:
             local_14c = (__typeof__(local_14c))((int *)0x0);
             local_148 = (__typeof__(local_148))((int *)0x0);
             local_144 = 0;
-            FUN_0014994c((undefined4 *)(&local_168));
+            TopoGraph_alloc_nodes((undefined4 *)(&local_168));
             local_108 = (__typeof__(local_108))((undefined4 ******)0x0);
             local_104 = 0;
             local_100 = 0;
@@ -1619,7 +1619,7 @@ LAB_0014ae28:
             local_ec = (__typeof__(local_ec))((int *)0x0);
             local_e8 = (__typeof__(local_e8))((int *)0x0);
             local_e4 = 0;
-            FUN_0014994c((undefined4 *)(&local_108));
+            TopoGraph_alloc_nodes((undefined4 *)(&local_108));
             iVar2 = local_e4;
             piVar6 = (__typeof__(piVar6))(local_f4);
             iVar16 = local_f8;
@@ -1687,7 +1687,7 @@ LAB_0014ae28:
             }
             local_140 = local_1b4;
             local_13c = (__typeof__(local_13c))(local_1d0);
-            FUN_0014ab5c((int *)((int *)&local_108),(undefined4 *)(&local_140));
+            vector_node_realloc_append((int *)((int *)&local_108),(undefined4 *)(&local_140));
             iVar14 = iVar14 + 1;
             if (iVar14 == 0xff) {
               iVar14 = 1;
@@ -1715,24 +1715,24 @@ LAB_0014ae28:
               if ((0 < (int)puVar9) && ((puVar9 + -1)[iVar16] == -1)) {
                 local_140 = iVar5;
                 local_13c = (__typeof__(local_13c))(puVar9 + -1);
-                FUN_0014ab5c((int *)((int *)&local_108),(undefined4 *)(&local_140));
+                vector_node_realloc_append((int *)((int *)&local_108),(undefined4 *)(&local_140));
               }
               puVar7 = (__typeof__(puVar7))(puVar9 + 1);
               if (((int)puVar7 < iVar12) && (puVar7[iVar16] == -1)) {
                 local_140 = iVar5;
                 local_13c = (__typeof__(local_13c))(puVar7);
-                FUN_0014ab5c((int *)((int *)&local_108),(undefined4 *)(&local_140));
+                vector_node_realloc_append((int *)((int *)&local_108),(undefined4 *)(&local_140));
               }
               if ((0 < iVar5) && (puVar9[(iVar11 - iVar12) + iVar13] == -1)) {
                 local_140 = iVar5 + -1;
                 local_13c = (__typeof__(local_13c))(puVar9);
-                FUN_0014ab5c((int *)((int *)&local_108),(undefined4 *)(&local_140));
+                vector_node_realloc_append((int *)((int *)&local_108),(undefined4 *)(&local_140));
               }
               if ((iVar5 + 1 < iVar3) && (((char *)(iVar13 + iVar12))[(int)(puVar9 + iVar11)] == -1)
                  ) {
                 local_140 = iVar5 + 1;
                 local_13c = (__typeof__(local_13c))(puVar9);
-                FUN_0014ab5c((int *)((int *)&local_108),(undefined4 *)(&local_140));
+                vector_node_realloc_append((int *)((int *)&local_108),(undefined4 *)(&local_140));
               }
             }
             if (local_108 != (undefined4 ******)0x0) {
@@ -1781,10 +1781,10 @@ LAB_0014b444:
       local_1b4 = local_1b4 + 1;
     } while (local_1b4 != iVar3 + -1);
   }
-  return (int *)(param_1);
+  return (int *)(self);
 }
 
-// ---- FUN_0014b4a8 @ 0x14b4a8 [anchor]
+// ---- TopoGraph_clear_obstacles_impl @ 0x14b4a8 [anchor]
 /* WARNING: Removing unreachable block (ram,0x0014b87a) */
 /* WARNING: Removing unreachable block (ram,0x0014bce8) */
 /* WARNING: Removing unreachable block (ram,0x0014b56a) */
@@ -1795,7 +1795,7 @@ LAB_0014b444:
 /* WARNING: Removing unreachable block (ram,0x0014bc08) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-bool FUN_0014b4a8(float param_1,undefined4 param_2,int *param_3,int *param_4)
+bool TopoGraph_clear_obstacles_impl(float param_1,undefined4 param_2,int *param_3,int *param_4)
 
 {
   char cVar1;
@@ -1805,7 +1805,7 @@ bool FUN_0014b4a8(float param_1,undefined4 param_2,int *param_3,int *param_4)
   undefined4 uVar5;
   undefined1 uVar6;
   undefined2 uVar7;
-  ostream *poVar8;
+  ostream *log_stream;
   int *piVar9;
   int iVar10;
   uint uVar11;
@@ -1831,7 +1831,7 @@ bool FUN_0014b4a8(float param_1,undefined4 param_2,int *param_3,int *param_4)
   int local_154;
   undefined4 local_150;
   int local_14c;
-  undefined4 auStack_148 [2];
+  undefined4 log_msg [2];
   ulonglong *local_140;
   int local_13c;
   undefined4 local_138;
@@ -1892,7 +1892,7 @@ bool FUN_0014b4a8(float param_1,undefined4 param_2,int *param_3,int *param_4)
   local_cc = (__typeof__(local_cc))((uint *)0x0);
   local_c8 = (__typeof__(local_c8))((uint *)0x0);
   local_c4 = (__typeof__(local_c4))((uint *)0x0);
-  uVar27 = FUN_0004be44();
+  uVar27 = now_ms();
   uVar5 = local_138;
   local_c0 = __aeabi_uldivmod(uVar27,1000);
   local_138 = uVar5;
@@ -1901,14 +1901,14 @@ bool FUN_0014b4a8(float param_1,undefined4 param_2,int *param_3,int *param_4)
   local_b8 = 0;
   iVar19 = param_4[0xe];
   fVar25 = BITCAST(float, param_4[0xf]);
-  FUN_0014ac78((int *)(&iStack_b0),(undefined4)(param_2),(int *)(param_4));
+  TopoGraph_build_voronoi((int *)(&iStack_b0),(undefined4)(param_2),(int *)(param_4));
   local_138 = uVar5;
   uVar5 = local_138;
   local_74 = 1;
   local_70 = CONCAT22(PARTIAL2(local_70,2),0x31);
   local_78 = (__typeof__(local_78))(&local_70);
   if (local_c8 == local_c4) {
-    FUN_0002f0c8((undefined4 *)(&local_cc),(undefined4 *)(&local_78));
+    string_concat_2((undefined4 *)(&local_cc),(undefined4 *)(&local_78));
     local_138 = uVar5;
     uVar5 = local_138;
   }
@@ -1932,14 +1932,14 @@ bool FUN_0014b4a8(float param_1,undefined4 param_2,int *param_3,int *param_4)
   uVar5 = local_138;
   PARTIAL1(local_138,1) = uVar6;
   PARTIAL2(local_138,2) = uVar7;
-  uVar27 = FUN_0004be44();
+  uVar27 = now_ms();
   uVar5 = local_138;
   uVar27 = __aeabi_uldivmod(uVar27,1000);
   local_138 = uVar5;
   uVar5 = local_138;
   local_154 = ((int)uVar27 - (int)local_c0) - (int)local_b8;
   if (local_d4 == local_d0) {
-    FUN_00033a18((int *)((int *)&local_d8),(undefined4 *)(&local_154));
+    vector_realloc_insert_33a18((int *)((int *)&local_d8),(undefined4 *)(&local_154));
     local_138 = uVar5;
     uVar5 = local_138;
   }
@@ -2085,7 +2085,7 @@ LAB_0014bc6e:
   PARTIAL2(local_138,2) = uVar7;
   if (local_c8 == local_c4) {
     uVar5 = local_138;
-    FUN_0002f0c8((undefined4 *)(&local_cc),(undefined4 *)(&local_f8));
+    string_concat_2((undefined4 *)(&local_cc),(undefined4 *)(&local_f8));
     uVar5 = local_138;
   }
   else {
@@ -2109,14 +2109,14 @@ LAB_0014bc6e:
   uVar5 = local_138;
   PARTIAL1(local_138,1) = uVar6;
   PARTIAL2(local_138,2) = uVar7;
-  uVar27 = FUN_0004be44();
+  uVar27 = now_ms();
   uVar5 = local_138;
   uVar27 = __aeabi_uldivmod(uVar27,1000);
   local_138 = uVar5;
   uVar5 = local_138;
   local_14c = ((int)uVar27 - (int)local_c0) - (int)local_b8;
   if (local_d4 == local_d0) {
-    FUN_00033a18((int *)((int *)&local_d8),(undefined4 *)(&local_14c));
+    vector_realloc_insert_33a18((int *)((int *)&local_d8),(undefined4 *)(&local_14c));
     local_138 = uVar5;
     uVar5 = local_138;
   }
@@ -2147,14 +2147,14 @@ LAB_0014bc6e:
   uVar5 = local_138;
   PARTIAL1(local_138,1) = uVar6;
   PARTIAL2(local_138,2) = uVar7;
-  ceres_24f8a8((undefined4 *)(auStack_148),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                ,(undefined4)(0x16b));
   uVar5 = local_138;
-  poVar8 = (__typeof__(poVar8))((ostream *)ceres_24ffcc((int)((int)auStack_148)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   local_138 = uVar5;
   uVar5 = local_138;
-  std____ostream_insert_char_std__char_traits_char(poVar8,"  clear_obstacles, t=",0x15);
+  std____ostream_insert_char_std__char_traits_char(log_stream,"  clear_obstacles, t=",0x15);
   local_138 = uVar5;
   puVar18 = (__typeof__(puVar18))(local_c8);
   uVar5 = local_138;
@@ -2205,7 +2205,7 @@ LAB_0014bc6e:
     uVar5 = local_138;
     PARTIAL1(local_138,1) = uVar6;
     PARTIAL2(local_138,2) = uVar7;
-    FUN_00149b9c((uint *)((uint *)&local_128),(undefined4)(vsnprintf),(size_t)(0x20),(char *)("%llu"),(undefined1)((char)local_b8));
+    string_vformat_3((uint *)((uint *)&local_128),(undefined4)(vsnprintf),(size_t)(0x20),(char *)("%llu"),(undefined1)((char)local_b8));
     uVar5 = local_138;
     uVar7 = PARTIAL2(local_138,2);
     uVar6 = PARTIAL1(local_138,1);
@@ -2315,7 +2315,7 @@ LAB_0014bc6e:
       local_138 = uVar5;
       local_d4 = (__typeof__(local_d4))(piVar16);
       uVar5 = local_138;
-      FUN_00149b9c((uint *)((uint *)&local_f8),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)((char)*piVar9));
+      string_vformat_3((uint *)((uint *)&local_f8),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)((char)*piVar9));
       uVar5 = local_138;
       uVar7 = PARTIAL2(local_138,2);
       uVar6 = PARTIAL1(local_138,1);
@@ -2374,7 +2374,7 @@ LAB_0014bc6e:
   uVar5 = local_138;
   PARTIAL1(local_138,1) = uVar6;
   PARTIAL2(local_138,2) = uVar7;
-  std____ostream_insert_char_std__char_traits_char(poVar8,(char *)local_f8,local_f4);
+  std____ostream_insert_char_std__char_traits_char(log_stream,(char *)local_f8,local_f4);
   uVar5 = local_138;
   if (local_f8 != &local_f0) {
     uVar7 = PARTIAL2(local_138,2);
@@ -2392,7 +2392,7 @@ LAB_0014bc6e:
   uVar5 = local_138;
   PARTIAL1(local_138,1) = uVar6;
   PARTIAL2(local_138,2) = uVar7;
-  ceres_24ff84((undefined4 *)(auStack_148));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   uVar5 = local_138;
   if (local_64 != (int *)0x0) {
     DataMemoryBarrier(0x1b);
@@ -2554,13 +2554,13 @@ LAB_0014bc6e:
   return 0 < local_170;
 }
 
-// ---- FUN_0014bd7c @ 0x14bd7c [anchor]
-bool FUN_0014bd7c(pthread_mutex_t *param_1,int *param_2)
+// ---- TopoGraph_ClearObstacles @ 0x14bd7c [anchor]
+bool TopoGraph_ClearObstacles(pthread_mutex_t *param_1,int *param_2)
 
 {
   bool bVar1;
-  ostream *poVar2;
-  int iVar3;
+  ostream *log_stream;
+  int lock_ret;
   undefined4 *puVar4;
   undefined4 *puVar5;
   float local_8c;
@@ -2576,35 +2576,35 @@ bool FUN_0014bd7c(pthread_mutex_t *param_1,int *param_2)
   uint *local_58;
   int local_54;
   uint local_50 [4];
-  undefined4 *local_40;
+  undefined4 *log_msg;
   int local_3c;
   undefined4 local_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  ceres_24f8a8((undefined4 *)(&local_40),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                ,(undefined4)(0x2d));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_40)));
-  std____ostream_insert_char_std__char_traits_char(poVar2,"TopoGraph::ClearObstacles, en=",0x1e);
-  std__ostream___M_insert_bool(SUB41(poVar2,0));
-  ceres_24ff84((undefined4 *)(&local_40));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"TopoGraph::ClearObstacles, en=",0x1e);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   if (*(char *)((int)param_1 + 0x182c) == '\0') {
-    ceres_24f8a8((undefined4 *)(&local_40),
+    glog_LogMessage_ctor((undefined4 *)(&log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                  ,(undefined4)(0x2f));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_40)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"  disable",9);
-    ceres_24ff84((undefined4 *)(&local_40));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"  disable",9);
+    glog_LogMessage_dtor((undefined4 *)(&log_msg));
     return false;
   }
-  local_8c = FUN_000a2ae0();
+  local_8c = robot_cfg_width_mm();
   local_8c = local_8c / 2000.0;
-  bVar1 = FUN_0004be1c();
+  bVar1 = is_debug_enabled();
   if (!bVar1) goto LAB_0014be0a;
-  FUN_0004d808((uint *)((uint *)&local_70));
-  FUN_0004bec4((uint *)((uint *)&local_58));
+  get_debug_dir((uint *)((uint *)&local_70));
+  timestamp_string((uint *)((uint *)&local_58));
   if (local_70 == local_68) {
     local_68[0] = 0xf;
   }
@@ -2626,11 +2626,11 @@ LAB_0014be78:
     uStack_34 = puVar4[3];
     uStack_30 = puVar4[4];
     uStack_2c = puVar4[5];
-    local_40 = (__typeof__(local_40))(&local_38);
+    log_msg = (__typeof__(log_msg))(&local_38);
   }
   else {
     local_38 = puVar4[2];
-    local_40 = (__typeof__(local_40))((undefined4 *)*puVar4);
+    log_msg = (__typeof__(log_msg))((undefined4 *)*puVar4);
   }
   local_3c = puVar4[1];
   puVar4[1] = 0;
@@ -2640,7 +2640,7 @@ LAB_0014be78:
                     /* WARNING: Subroutine does not return */
     std____throw_length_error("basic_string::append");
   }
-  puVar4 = (__typeof__(puVar4))((undefined4 *)std____cxx11__string___M_append((char *)&local_40,0x3dd698));
+  puVar4 = (__typeof__(puVar4))((undefined4 *)std____cxx11__string___M_append((char *)&log_msg,0x3dd698));
   puVar5 = (__typeof__(puVar5))(puVar4 + 2);
   local_88 = (__typeof__(local_88))((undefined4 *)*puVar4);
   if (local_88 == puVar5) {
@@ -2657,8 +2657,8 @@ LAB_0014be78:
   *(undefined1 *)(puVar4 + 2) = 0;
   *puVar4 = puVar5;
   puVar4[1] = 0;
-  if (local_40 != &local_38) {
-    operator_delete(local_40);
+  if (log_msg != &local_38) {
+    operator_delete(log_msg);
   }
   if (local_58 != local_50) {
     operator_delete(local_58);
@@ -2666,30 +2666,30 @@ LAB_0014be78:
   if (local_70 != local_68) {
     operator_delete(local_70);
   }
-  local_40 = (__typeof__(local_40))((undefined4 *)0x0);
+  log_msg = (__typeof__(log_msg))((undefined4 *)0x0);
   local_3c = 0;
   local_38 = 0;
-  FUN_000a105c((int *)((int *)&local_40),(undefined4 *)(&local_8c));
-  FUN_00149f14((undefined4)(param_1),(undefined4 *)(&local_88),(int *)(param_2),(undefined4 *)(&local_40));
-  if (local_40 != (undefined4 *)0x0) {
-    operator_delete(local_40);
+  vector_point_push_back((int *)((int *)&log_msg),(undefined4 *)(&local_8c));
+  TopoGraph_SaveTopo_debug((undefined4)(param_1),(undefined4 *)(&local_88),(int *)(param_2),(undefined4 *)(&log_msg));
+  if (log_msg != (undefined4 *)0x0) {
+    operator_delete(log_msg);
   }
   if (local_88 != &local_80) {
     operator_delete(local_88);
   }
 LAB_0014be0a:
-  iVar3 = pthread_mutex_lock(param_1);
-  if (iVar3 != 0) {
+  lock_ret = pthread_mutex_lock(param_1);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar3);
+    std____throw_system_error(lock_ret);
   }
-  bVar1 = FUN_0014b4a8(local_8c,(undefined4)(param_1),(int *)((int *)param_1[1].__size),(int *)(param_2));
+  bVar1 = TopoGraph_clear_obstacles_impl(local_8c,(undefined4)(param_1),(int *)((int *)param_1[1].__size),(int *)(param_2));
   pthread_mutex_unlock(param_1);
   return bVar1;
 }
 
-// ---- FUN_0014c018 @ 0x14c018 [between]
-int FUN_0014c018(int *param_1,undefined4 *param_2)
+// ---- TopoGraph_node_distance @ 0x14c018 [between]
+int TopoGraph_node_distance(int *self,undefined4 *param_2)
 
 {
   int iVar1;
@@ -2704,19 +2704,19 @@ int FUN_0014c018(int *param_1,undefined4 *param_2)
   iVar1 = (int)piVar6 - (int)piVar3;
   piVar4 = (__typeof__(piVar4))(piVar3);
   if (0 < iVar1 >> 5) {
-    iVar2 = *param_1;
+    iVar2 = *self;
     piVar5 = (__typeof__(piVar5))(piVar3 + (iVar1 >> 5) * 8);
     do {
-      if ((*piVar4 == iVar2) && (piVar4[1] == param_1[1])) goto LAB_0014c056;
-      if ((piVar4[2] == iVar2) && (piVar4[3] == param_1[1])) {
+      if ((*piVar4 == iVar2) && (piVar4[1] == self[1])) goto LAB_0014c056;
+      if ((piVar4[2] == iVar2) && (piVar4[3] == self[1])) {
         piVar4 = (__typeof__(piVar4))(piVar4 + 2);
         goto LAB_0014c056;
       }
-      if ((piVar4[4] == iVar2) && (piVar4[5] == param_1[1])) {
+      if ((piVar4[4] == iVar2) && (piVar4[5] == self[1])) {
         piVar4 = (__typeof__(piVar4))(piVar4 + 4);
         goto LAB_0014c056;
       }
-      if ((piVar4[6] == iVar2) && (piVar4[7] == param_1[1])) {
+      if ((piVar4[6] == iVar2) && (piVar4[7] == self[1])) {
         piVar4 = (__typeof__(piVar4))(piVar4 + 6);
         goto LAB_0014c056;
       }
@@ -2727,23 +2727,23 @@ int FUN_0014c018(int *param_1,undefined4 *param_2)
   }
   iVar2 = iVar1 >> 3;
   if (iVar2 == 2) {
-    iVar1 = *param_1;
+    iVar1 = *self;
 LAB_0014c0d6:
-    if ((*piVar4 != iVar1) || (iVar2 = param_1[1], piVar4[1] != iVar2)) {
+    if ((*piVar4 != iVar1) || (iVar2 = self[1], piVar4[1] != iVar2)) {
       piVar4 = (__typeof__(piVar4))(piVar4 + 2);
 LAB_0014c0b6:
       iVar2 = *piVar4;
-      if ((iVar1 != iVar2) || (iVar2 = piVar4[1], iVar2 != param_1[1])) goto LAB_0014c096;
+      if ((iVar1 != iVar2) || (iVar2 = piVar4[1], iVar2 != self[1])) goto LAB_0014c096;
     }
   }
   else {
     if (iVar2 != 3) {
       if (iVar2 != 1) goto LAB_0014c096;
-      iVar1 = *param_1;
+      iVar1 = *self;
       goto LAB_0014c0b6;
     }
-    iVar1 = *param_1;
-    if ((*piVar4 != iVar1) || (iVar2 = param_1[1], piVar4[1] != iVar2)) {
+    iVar1 = *self;
+    if ((*piVar4 != iVar1) || (iVar2 = self[1], piVar4[1] != iVar2)) {
       piVar4 = (__typeof__(piVar4))(piVar4 + 2);
       goto LAB_0014c0d6;
     }
@@ -2754,14 +2754,14 @@ LAB_0014c056:
   }
 LAB_0014c096:
   if ((int *)param_2[2] == piVar6) {
-    FUN_0012e7c0((undefined4 *)(param_2),(undefined4 *)(param_1),(undefined4)(iVar2),(undefined4)((int *)param_2[2]));
+    vector_point_realloc_insert_6((undefined4 *)(param_2),(undefined4 *)(self),(undefined4)(iVar2),(undefined4)((int *)param_2[2]));
     piVar6 = (__typeof__(piVar6))((int *)param_2[1]);
     piVar3 = (__typeof__(piVar3))((int *)*param_2);
   }
   else {
     if (piVar6 != (int *)0x0) {
-      iVar1 = param_1[1];
-      *piVar6 = *param_1;
+      iVar1 = self[1];
+      *piVar6 = *self;
       piVar6[1] = iVar1;
     }
     piVar6 = (__typeof__(piVar6))(piVar6 + 2);
@@ -2770,8 +2770,8 @@ LAB_0014c096:
   return ((int)piVar6 - (int)piVar3 >> 3) + -1;
 }
 
-// ---- FUN_0014c110 @ 0x14c110 [between]
-void FUN_0014c110(int *param_1,int *param_2,undefined4 *param_3)
+// ---- TopoGraph_bfs_neighbours @ 0x14c110 [between]
+void TopoGraph_bfs_neighbours(int *param_1,int *param_2,undefined4 *param_3)
 
 {
   int *piVar1;
@@ -2785,8 +2785,8 @@ void FUN_0014c110(int *param_1,int *param_2,undefined4 *param_3)
   int *local_20;
   int *local_1c;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0014c018((int *)(param_1),(undefined4 *)(param_3)));
-  local_1c = (__typeof__(local_1c))((int *)FUN_0014c018((int *)(param_2),(undefined4 *)(param_3)));
+  piVar1 = (__typeof__(piVar1))((int *)TopoGraph_node_distance((int *)(param_1),(undefined4 *)(param_3)));
+  local_1c = (__typeof__(local_1c))((int *)TopoGraph_node_distance((int *)(param_2),(undefined4 *)(param_3)));
   piVar2 = (__typeof__(piVar2))((int *)param_3[3]);
   piVar7 = (__typeof__(piVar7))((int *)param_3[4]);
   iVar4 = (int)piVar7 - (int)piVar2;
@@ -2891,7 +2891,7 @@ LAB_0014c18e:
 LAB_0014c1fa:
   if (piVar7 == (int *)param_3[5]) {
     local_20 = (__typeof__(local_20))(piVar1);
-    FUN_0012e7c0((undefined4 *)(param_3 + 3),(undefined4 *)(&local_20),(undefined4)(piVar3),(undefined4)((int *)param_3[5]));
+    vector_point_realloc_insert_6((undefined4 *)(param_3 + 3),(undefined4 *)(&local_20),(undefined4)(piVar3),(undefined4)((int *)param_3[5]));
   }
   else {
     if (piVar7 != (int *)0x0) {
@@ -2903,8 +2903,8 @@ LAB_0014c1fa:
   return;
 }
 
-// ---- FUN_0014c288 @ 0x14c288 [between]
-void FUN_0014c288(int *param_1,undefined4 *param_2)
+// ---- TopoGraph_mark_reachable @ 0x14c288 [between]
+void TopoGraph_mark_reachable(int *param_1,undefined4 *param_2)
 
 {
   int *piVar1;
@@ -2937,7 +2937,7 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
   if (local_48 != piVar6) {
     do {
       if (*local_48 != 0) {
-        FUN_0014c110((int *)((int *)(*param_1 + 4)),(int *)((int *)(*local_48 + 4)),(undefined4 *)(param_2));
+        TopoGraph_bfs_neighbours((int *)((int *)(*param_1 + 4)),(int *)((int *)(*local_48 + 4)),(undefined4 *)(param_2));
         iVar5 = *local_48;
         if (iVar5 != 0) {
           local_4c = (__typeof__(local_4c))(*(int **)(iVar5 + 0x18));
@@ -2945,7 +2945,7 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
           if (local_4c != piVar7) {
             do {
               if (*local_4c != 0) {
-                FUN_0014c110((int *)((int *)(*local_48 + 4)),(int *)((int *)(*local_4c + 4)),(undefined4 *)(param_2));
+                TopoGraph_bfs_neighbours((int *)((int *)(*local_48 + 4)),(int *)((int *)(*local_4c + 4)),(undefined4 *)(param_2));
                 iVar5 = *local_4c;
                 if (iVar5 != 0) {
                   local_50 = (__typeof__(local_50))(*(int **)(iVar5 + 0x18));
@@ -2953,7 +2953,7 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
                   if (local_50 != piVar8) {
                     do {
                       if (*local_50 != 0) {
-                        FUN_0014c110((int *)((int *)(*local_4c + 4)),(int *)((int *)(*local_50 + 4)),(undefined4 *)(param_2));
+                        TopoGraph_bfs_neighbours((int *)((int *)(*local_4c + 4)),(int *)((int *)(*local_50 + 4)),(undefined4 *)(param_2));
                         iVar5 = *local_50;
                         if (iVar5 != 0) {
                           local_54 = (__typeof__(local_54))(*(int **)(iVar5 + 0x18));
@@ -2961,7 +2961,7 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
                           if (local_54 != piVar9) {
                             do {
                               if (*local_54 != 0) {
-                                FUN_0014c110((int *)((int *)(*local_50 + 4)),(int *)((int *)(*local_54 + 4)),(undefined4 *)(param_2));
+                                TopoGraph_bfs_neighbours((int *)((int *)(*local_50 + 4)),(int *)((int *)(*local_54 + 4)),(undefined4 *)(param_2));
                                 iVar5 = *local_54;
                                 if (iVar5 != 0) {
                                   local_58 = (__typeof__(local_58))(*(int **)(iVar5 + 0x18));
@@ -2969,7 +2969,7 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
                                   if (local_58 != piVar10) {
                                     do {
                                       if (*local_58 != 0) {
-                                        FUN_0014c110((int *)((int *)(*local_54 + 4)),(int *)((int *)(*local_58 + 4)),
+                                        TopoGraph_bfs_neighbours((int *)((int *)(*local_54 + 4)),(int *)((int *)(*local_58 + 4)),
                                                      (undefined4 *)(param_2));
                                         iVar5 = *local_58;
                                         if (iVar5 != 0) {
@@ -2978,7 +2978,7 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
                                           if (piVar3 != piVar11) {
                                             do {
                                               if (*piVar3 != 0) {
-                                                FUN_0014c110((int *)((int *)(*local_58 + 4)),
+                                                TopoGraph_bfs_neighbours((int *)((int *)(*local_58 + 4)),
                                                              (int *)((int *)(*piVar3 + 4)),(undefined4 *)(param_2));
                                                 iVar5 = *piVar3;
                                                 if (iVar5 != 0) {
@@ -2987,7 +2987,7 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
                                                   if (piVar4 != piVar12) {
                                                     do {
                                                       if (*piVar4 != 0) {
-                                                        FUN_0014c110((int *)((int *)(*piVar3 + 4)),
+                                                        TopoGraph_bfs_neighbours((int *)((int *)(*piVar3 + 4)),
                                                                      (int *)((int *)(*piVar4 + 4)),(undefined4 *)(param_2));
                                                         iVar5 = *piVar4;
                                                         if (iVar5 != 0) {
@@ -2996,7 +2996,7 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
                                                           if (piVar13 != piVar15) {
                                                             do {
                                                               if (*piVar13 != 0) {
-                                                                FUN_0014c110((int *)((int *)(*piVar4 + 4)),
+                                                                TopoGraph_bfs_neighbours((int *)((int *)(*piVar4 + 4)),
                                                                              (int *)((int *)(*piVar13 + 4)),
                                                                              (undefined4 *)(param_2));
                                                                 iVar5 = *piVar13;
@@ -3007,9 +3007,9 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
                                                                         piVar1 != piVar14) {
                                                                     piVar2 = (__typeof__(piVar2))(piVar1 + 1);
                                                                     if (*piVar1 != 0) {
-                                                                      FUN_0014c110((int *)((int *)(*piVar13 
+                                                                      TopoGraph_bfs_neighbours((int *)((int *)(*piVar13 
                                                   + 4)),(int *)((int *)(*piVar1 + 4)),(undefined4 *)(param_2));
-                                                  FUN_0014c288((int *)(piVar1),(undefined4 *)(param_2));
+                                                  TopoGraph_mark_reachable((int *)(piVar1),(undefined4 *)(param_2));
                                                   }
                                                   }
                                                   }
@@ -3055,8 +3055,8 @@ void FUN_0014c288(int *param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_0014c48c @ 0x14c48c [between]
-uint * FUN_0014c48c(uint *param_1,undefined4 param_2,int *param_3,int param_4)
+// ---- TopoGraph_compute_reachability @ 0x14c48c [between]
+uint * TopoGraph_compute_reachability(uint *self,undefined4 param_2,int *param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -3084,7 +3084,7 @@ uint * FUN_0014c48c(uint *param_1,undefined4 param_2,int *param_3,int param_4)
   int *local_28;
   undefined4 local_24;
   
-  memset(param_1,0,0x1814);
+  memset(self,0,0x1814);
   iVar4 = *param_3;
   local_38 = (__typeof__(local_38))((void *)0x0);
   local_34 = 0;
@@ -3093,23 +3093,23 @@ uint * FUN_0014c48c(uint *param_1,undefined4 param_2,int *param_3,int param_4)
   local_28 = (__typeof__(local_28))((int *)0x0);
   local_24 = 0;
   if (iVar4 == 0) {
-    return (uint *)(param_1);
+    return (uint *)(self);
   }
   piVar6 = (__typeof__(piVar6))(*(int **)(iVar4 + 0x18));
   piVar10 = (__typeof__(piVar10))(*(int **)(iVar4 + 0x1c));
   if (piVar6 == piVar10) {
-    return (uint *)(param_1);
+    return (uint *)(self);
   }
   do {
     piVar7 = (__typeof__(piVar7))(piVar6 + 1);
     if (*piVar6 != 0) {
-      FUN_0014c110((int *)((int *)(*param_3 + 4)),(int *)((int *)(*piVar6 + 4)),(undefined4 *)(&local_38));
-      FUN_0014c288((int *)(piVar6),(undefined4 *)(&local_38));
+      TopoGraph_bfs_neighbours((int *)((int *)(*param_3 + 4)),(int *)((int *)(*piVar6 + 4)),(undefined4 *)(&local_38));
+      TopoGraph_mark_reachable((int *)(piVar6),(undefined4 *)(&local_38));
     }
     piVar6 = (__typeof__(piVar6))(piVar7);
   } while (piVar10 != piVar7);
   uVar9 = local_34 - (int)local_38 >> 3;
-  *param_1 = uVar9;
+  *self = uVar9;
   piVar6 = (__typeof__(piVar6))(local_2c);
   if (uVar9 < 0x101) {
     if (uVar9 == 0) goto joined_r0x0014c63c;
@@ -3130,11 +3130,11 @@ uint * FUN_0014c48c(uint *param_1,undefined4 param_2,int *param_3,int param_4)
     fVar13 = *(float *)(param_4 + 0x2c);
     fVar15 = *(float *)(param_4 + 0x3c);
     fVar14 = BITCAST(float, VCVT_S32_TO_F32(*(int *)(param_4 + 0x38) + -1,(byte)(in_fpscr >> 0x16) & 3));
-    *param_1 = 0x100;
+    *self = 0x100;
     fVar14 = fVar14 - fVar16;
 LAB_0014c528:
     iVar4 = 0;
-    pfVar2 = (__typeof__(pfVar2))((float *)(param_1 + 0x405));
+    pfVar2 = (__typeof__(pfVar2))((float *)(self + 0x405));
     iVar8 = (int)local_38 + 0x6c;
     do {
       iVar4 = iVar4 + 4;
@@ -3168,7 +3168,7 @@ LAB_0014c528:
     } while ((uVar9 - 5 & 0xfffffffc) + 4 != iVar4);
   }
   pvVar3 = (__typeof__(pvVar3))((void *)(iVar4 * 8 + (int)local_38));
-  pfVar2 = (__typeof__(pfVar2))((float *)(param_1 + iVar4 * 2 + 0x405));
+  pfVar2 = (__typeof__(pfVar2))((float *)(self + iVar4 * 2 + 0x405));
   do {
     iVar8 = iVar4 * 8;
     iVar4 = iVar4 + 1;
@@ -3206,7 +3206,7 @@ joined_r0x0014c63c:
         ;
       }
       piVar6 = (__typeof__(piVar6))(piVar6 + 2);
-      param_1[(uVar9 >> 5) + 1] = 1 << (uVar9 & 0x1f) | param_1[(uVar9 >> 5) + 1];
+      self[(uVar9 >> 5) + 1] = 1 << (uVar9 & 0x1f) | self[(uVar9 >> 5) + 1];
       if (piVar6 == local_28) goto LAB_0014c696;
     }
   }
@@ -3217,10 +3217,10 @@ LAB_0014c696:
   if (local_38 != (void *)0x0) {
     operator_delete(local_38);
   }
-  return (uint *)(param_1);
+  return (uint *)(self);
 }
 
-// ---- FUN_0014c714 @ 0x14c714 [anchor]
+// ---- TopoGraph_update_impl @ 0x14c714 [anchor]
 /* WARNING: Removing unreachable block (ram,0x0014ce5a) */
 /* WARNING: Removing unreachable block (ram,0x0014d8a0) */
 /* WARNING: Removing unreachable block (ram,0x0014cce2) */
@@ -3236,7 +3236,7 @@ LAB_0014c696:
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined4 * FUN_0014c714(float param_1,pthread_mutex_t *param_2,int *param_3)
+undefined4 * TopoGraph_update_impl(float param_1,pthread_mutex_t *param_2,int *param_3)
 
 {
   int **********ppppppppppiVar1;
@@ -3307,9 +3307,9 @@ undefined4 * FUN_0014c714(float param_1,pthread_mutex_t *param_2,int *param_3)
   undefined4 local_f8;
   int local_f4;
   undefined4 local_f0;
-  undefined4 auStack_ec [2];
-  undefined4 auStack_e4 [2];
-  undefined4 auStack_dc [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3 [2];
   undefined4 *local_d4;
   undefined4 *local_d0;
   undefined4 *local_cc;
@@ -3352,7 +3352,7 @@ undefined4 * FUN_0014c714(float param_1,pthread_mutex_t *param_2,int *param_3)
   local_74 = (__typeof__(local_74))((uint *)0x0);
   local_70 = (__typeof__(local_70))((uint *)0x0);
   local_6c = (__typeof__(local_6c))((uint *)0x0);
-  uVar55 = FUN_0004be44();
+  uVar55 = now_ms();
   local_68 = __aeabi_uldivmod(uVar55,1000);
   iVar46 = param_3[0xd];
   iVar47 = param_3[0xe];
@@ -3362,16 +3362,16 @@ undefined4 * FUN_0014c714(float param_1,pthread_mutex_t *param_2,int *param_3)
   }
   local_60 = 0;
   if (iVar21 < 1) {
-    ceres_24f8a8((undefined4 *)(auStack_ec),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                  ,(undefined4)(0xf6));
-    poVar12 = (__typeof__(poVar12))((ostream *)ceres_24ffcc((int)((int)auStack_ec)));
+    poVar12 = (__typeof__(poVar12))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar12," empty_map(",0xb);
     poVar12 = (__typeof__(poVar12))((ostream *)std__ostream__operator(poVar12,iVar46));
     std____ostream_insert_char_std__char_traits_char(poVar12,"x",1);
     poVar12 = (__typeof__(poVar12))((ostream *)std__ostream__operator(poVar12,iVar47));
     std____ostream_insert_char_std__char_traits_char(poVar12,")",1);
-    ceres_24ff84((undefined4 *)(auStack_ec));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     local_1930 = (__typeof__(local_1930))((undefined4 *)0x0);
     param_2[1].__data.__lock = 0;
   }
@@ -3406,7 +3406,7 @@ LAB_0014c8ea:
         local_58 = (__typeof__(local_58))((int ***********)CONCAT22((short)puVar41,(short)iVar25));
         local_54 = (__typeof__(local_54))((int **********)CONCAT31(PARTIAL3(local_54,1),*pbVar29));
         if (local_d0 == local_cc) {
-          FUN_00035ec8((int *)((int *)&local_d4),(undefined4 *)(&local_58));
+          vector_realloc_insert_35ec8((int *)((int *)&local_d4),(undefined4 *)(&local_58));
           goto LAB_0014c8ea;
         }
         if (local_d0 != (undefined4 *)0x0) {
@@ -3506,7 +3506,7 @@ LAB_0014c946:
     local_50 = (__typeof__(local_50))((int **********)CONCAT22(PARTIAL2(local_50,2),0x31));
     local_58 = (__typeof__(local_58))(&local_50);
     if (local_70 == local_6c) {
-      FUN_0002f0c8((undefined4 *)(&local_74),(undefined4 *)(&local_58));
+      string_concat_2((undefined4 *)(&local_74),(undefined4 *)(&local_58));
     }
     else {
       if (local_70 != (uint *)0x0) {
@@ -3523,11 +3523,11 @@ LAB_0014c946:
       local_54 = (__typeof__(local_54))((int **********)0x1);
       local_70 = (__typeof__(local_70))(local_70 + 6);
     }
-    uVar55 = FUN_0004be44();
+    uVar55 = now_ms();
     uVar55 = __aeabi_uldivmod(uVar55,1000);
     local_104 = ((int)uVar55 - (int)local_68) - (int)local_60;
     if (local_7c == local_78) {
-      FUN_00033a18((int *)((int *)&local_80),(undefined4 *)(&local_104));
+      vector_realloc_insert_33a18((int *)((int *)&local_80),(undefined4 *)(&local_104));
     }
     else {
       if (local_7c != (int *)0x0) {
@@ -3545,13 +3545,13 @@ LAB_0014c946:
       std____throw_system_error(iVar21);
     }
     if (param_2[1].__data.__lock != 0) {
-      FUN_0014b4a8(param_1,(undefined4)(param_2),(int *)((int *)param_2[1].__size),(int *)(param_3));
+      TopoGraph_clear_obstacles_impl(param_1,(undefined4)(param_2),(int *)((int *)param_2[1].__size),(int *)(param_3));
     }
     local_54 = (__typeof__(local_54))((int **********)0x1);
     local_50 = (__typeof__(local_50))((int **********)CONCAT22(PARTIAL2(local_50,2),0x32));
     if (local_70 == local_6c) {
       local_58 = (__typeof__(local_58))(&local_50);
-      FUN_0002f0c8((undefined4 *)(&local_74),(undefined4 *)(&local_58));
+      string_concat_2((undefined4 *)(&local_74),(undefined4 *)(&local_58));
     }
     else {
       if (local_70 != (uint *)0x0) {
@@ -3570,11 +3570,11 @@ LAB_0014c946:
       local_70 = (__typeof__(local_70))(local_70 + 6);
       local_58 = (__typeof__(local_58))(&local_50);
     }
-    uVar55 = FUN_0004be44();
+    uVar55 = now_ms();
     uVar55 = __aeabi_uldivmod(uVar55,1000);
     local_fc = ((int)uVar55 - (int)local_68) - (int)local_60;
     if (local_7c == local_78) {
-      FUN_00033a18((int *)((int *)&local_80),(undefined4 *)(&local_fc));
+      vector_realloc_insert_33a18((int *)((int *)&local_80),(undefined4 *)(&local_fc));
     }
     else {
       if (local_7c != (int *)0x0) {
@@ -3660,7 +3660,7 @@ LAB_0014c946:
       DAT_004c0d14 = (__typeof__(DAT_004c0d14))((int ******)ppppppppppiVar30);
       DAT_004c0d18 = (__typeof__(DAT_004c0d18))((int ******)ppppppppppiVar30);
       DAT_004c0d1c = (__typeof__(DAT_004c0d1c))((int ******)ppppppppppiVar30);
-      FUN_0014aa40((undefined4 *)(&local_58),(uint)((uint)ppppppppppiVar30));
+      vector_node_reserve((undefined4 *)(&local_58),(uint)((uint)ppppppppppiVar30));
       DAT_004c0d20 = (__typeof__(DAT_004c0d20))((int ******)0x0);
       DAT_004c0d24 = (__typeof__(DAT_004c0d24))((int ******)0x0);
       DAT_004c0d28 = (__typeof__(DAT_004c0d28))((int ******)0x0);
@@ -3671,7 +3671,7 @@ LAB_0014c946:
       DAT_004c0d3c = (__typeof__(DAT_004c0d3c))((int ******)0x0);
       DAT_004c0d40 = (__typeof__(DAT_004c0d40))((int ******)0x0);
       DAT_004c0d44 = (__typeof__(DAT_004c0d44))((int ******)0x0);
-      FUN_0014aa40((undefined4 *)(&DAT_004c0d20),(uint)(0));
+      vector_node_reserve((undefined4 *)(&DAT_004c0d20),(uint)(0));
       pppppppppppiVar33 = (__typeof__(pppppppppppiVar33))((int ***********)0x0);
       ppppppppppiVar7 = (__typeof__(ppppppppppiVar7))(local_54);
       ppppppppppiVar43 = (__typeof__(ppppppppppiVar43))(local_50);
@@ -3894,26 +3894,26 @@ LAB_0014d57c:
       DAT_004c0e30 = 0;
       DAT_004c0e34 = 0;
       __cxa_guard_release(&DAT_004c0bf0);
-      __aeabi_atexit(&DAT_004c0bf4,FUN_0014a65c,&DAT_004687e8);
+      __aeabi_atexit(&DAT_004c0bf4,VoronoiContext_dtor,&DAT_004687e8);
     }
-    local_108 = FUN_00188390((int)((int)&DAT_004c0bf4),(int *)(param_3));
+    local_108 = Voronoi_create((int)((int)&DAT_004c0bf4),(int *)(param_3));
     if (local_108 == 0) {
-      ceres_24f8a8((undefined4 *)(auStack_e4),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                    ,(undefined4)(0x129));
-      poVar12 = (__typeof__(poVar12))((ostream *)ceres_24ffcc((int)((int)auStack_e4)));
+      poVar12 = (__typeof__(poVar12))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
       std____ostream_insert_char_std__char_traits_char(poVar12,"Vor Root is nullptr",0x13);
-      ceres_24ff84((undefined4 *)(auStack_e4));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_2));
       param_2[1].__data.__lock = 0;
     }
     else {
-      FUN_0014c48c((uint *)(auStack_1920),(undefined4)(param_2),(int *)(&local_108),(int)((int)param_3));
+      TopoGraph_compute_reachability((uint *)(auStack_1920),(undefined4)(param_2),(int *)(&local_108),(int)((int)param_3));
       memcpy(param_2 + 1,auStack_1920,0x1814);
       local_54 = (__typeof__(local_54))((int **********)0x1);
       local_50 = (__typeof__(local_50))((int **********)CONCAT22(PARTIAL2(local_50,2),0x33));
       if (local_70 == local_6c) {
         local_58 = (__typeof__(local_58))(&local_50);
-        FUN_0002f0c8((undefined4 *)(&local_74),(undefined4 *)(&local_58));
+        string_concat_2((undefined4 *)(&local_74),(undefined4 *)(&local_58));
       }
       else {
         if (local_70 != (uint *)0x0) {
@@ -3932,11 +3932,11 @@ LAB_0014d57c:
         local_70 = (__typeof__(local_70))(local_70 + 6);
         local_58 = (__typeof__(local_58))(&local_50);
       }
-      uVar55 = FUN_0004be44();
+      uVar55 = now_ms();
       uVar55 = __aeabi_uldivmod(uVar55,1000);
       local_f4 = ((int)uVar55 - (int)local_68) - (int)local_60;
       if (local_7c == local_78) {
-        FUN_00033a18((int *)((int *)&local_80),(undefined4 *)(&local_f4));
+        vector_realloc_insert_33a18((int *)((int *)&local_80),(undefined4 *)(&local_f4));
       }
       else {
         if (local_7c != (int *)0x0) {
@@ -3948,10 +3948,10 @@ LAB_0014d57c:
       if (local_58 != &local_50) {
         operator_delete(local_58);
       }
-      ceres_24f8a8((undefined4 *)(auStack_dc),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                    ,(undefined4)(0x138));
-      poVar12 = (__typeof__(poVar12))((ostream *)ceres_24ffcc((int)((int)auStack_dc)));
+      poVar12 = (__typeof__(poVar12))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
       std____ostream_insert_char_std__char_traits_char(poVar12,"  update_topo, t=",0x11);
       puVar38 = (__typeof__(puVar38))(local_70);
       if (local_74 == local_70) {
@@ -3974,7 +3974,7 @@ LAB_0014d57c:
           puVar31 = (__typeof__(puVar31))(puVar31 + 6);
         } while (puVar38 != puVar31);
         ((undefined1 *)((int)local_c4 + (int)local_c8))[-1] = 0x29;
-        FUN_00149b9c((uint *)((uint *)local_b0),(undefined4)(vsnprintf),(size_t)(0x20),(char *)("%llu"),(undefined1)((char)local_60));
+        string_vformat_3((uint *)((uint *)local_b0),(undefined4)(vsnprintf),(size_t)(0x20),(char *)("%llu"),(undefined1)((char)local_60));
         puVar41 = (__typeof__(puVar41))((undefined4 *)
                   std____cxx11__string___M_replace((uint)local_b0,0,(char *)0x0,0x3d0834));
         puVar32 = (__typeof__(puVar32))(puVar41 + 2);
@@ -4030,7 +4030,7 @@ LAB_0014d57c:
         }
         for (; piVar6 = (int *)(local_7c), piVar4 != local_7c; piVar4 = (int *)(piVar4 + 1)) {
           local_7c = (__typeof__(local_7c))(piVar5);
-          FUN_00149b9c((uint *)((uint *)&local_98),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)((char)*piVar4));
+          string_vformat_3((uint *)((uint *)&local_98),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)((char)*piVar4));
           std____cxx11__string___M_append((char *)&local_c8,(uint)local_98);
           if (local_98 != &local_90) {
             operator_delete(local_98);
@@ -4063,7 +4063,7 @@ LAB_0014d57c:
         operator_delete(local_58);
       }
       local_1930 = (__typeof__(local_1930))((undefined4 *)0x1);
-      ceres_24ff84((undefined4 *)(auStack_dc));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_3));
     }
     pthread_mutex_unlock(param_2);
     if (pvVar13 != (void *)0x0) {
@@ -4092,12 +4092,12 @@ LAB_0014d57c:
   return (undefined4 *)(local_1930);
 }
 
-// ---- FUN_0014da64 @ 0x14da64 [anchor]
-void FUN_0014da64(pthread_mutex_t *param_1,int *param_2)
+// ---- TopoGraph_UpdateTopo @ 0x14da64 [anchor]
+void TopoGraph_UpdateTopo(pthread_mutex_t *param_1,int *param_2)
 
 {
-  bool bVar1;
-  ostream *poVar2;
+  bool debug_enabled;
+  ostream *log_stream;
   undefined4 *puVar3;
   undefined4 *puVar4;
   float local_8c;
@@ -4113,25 +4113,25 @@ void FUN_0014da64(pthread_mutex_t *param_1,int *param_2)
   uint *local_58;
   int local_54;
   uint local_50 [4];
-  undefined4 *local_40;
+  undefined4 *log_msg;
   int local_3c;
   undefined4 local_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  ceres_24f8a8((undefined4 *)(&local_40),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/room_topology/RoomTopology.cpp")
                ,(undefined4)(0x1a));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_40)));
-  std____ostream_insert_char_std__char_traits_char(poVar2,"TopoGraph::UpdateTopo",0x15);
-  ceres_24ff84((undefined4 *)(&local_40));
-  local_8c = FUN_000a2ae0();
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"TopoGraph::UpdateTopo",0x15);
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  local_8c = robot_cfg_width_mm();
   local_8c = local_8c / 2000.0;
-  bVar1 = FUN_0004be1c();
-  if (!bVar1) goto LAB_0014dbb6;
-  FUN_0004d808((uint *)((uint *)&local_70));
-  FUN_0004bec4((uint *)((uint *)&local_58));
+  debug_enabled = is_debug_enabled();
+  if (!debug_enabled) goto LAB_0014dbb6;
+  get_debug_dir((uint *)((uint *)&local_70));
+  timestamp_string((uint *)((uint *)&local_58));
   if (local_70 == local_68) {
     local_68[0] = 0xf;
   }
@@ -4153,11 +4153,11 @@ LAB_0014dae0:
     uStack_34 = puVar3[3];
     uStack_30 = puVar3[4];
     uStack_2c = puVar3[5];
-    local_40 = (__typeof__(local_40))(&local_38);
+    log_msg = (__typeof__(log_msg))(&local_38);
   }
   else {
     local_38 = puVar3[2];
-    local_40 = (__typeof__(local_40))((undefined4 *)*puVar3);
+    log_msg = (__typeof__(log_msg))((undefined4 *)*puVar3);
   }
   local_3c = puVar3[1];
   puVar3[1] = 0;
@@ -4167,7 +4167,7 @@ LAB_0014dae0:
                     /* WARNING: Subroutine does not return */
     std____throw_length_error("basic_string::append");
   }
-  puVar3 = (__typeof__(puVar3))((undefined4 *)std____cxx11__string___M_append((char *)&local_40,0x3dd5e0));
+  puVar3 = (__typeof__(puVar3))((undefined4 *)std____cxx11__string___M_append((char *)&log_msg,0x3dd5e0));
   puVar4 = (__typeof__(puVar4))(puVar3 + 2);
   local_88 = (__typeof__(local_88))((undefined4 *)*puVar3);
   if (local_88 == puVar4) {
@@ -4184,8 +4184,8 @@ LAB_0014dae0:
   *(undefined1 *)(puVar3 + 2) = 0;
   *puVar3 = puVar4;
   puVar3[1] = 0;
-  if (local_40 != &local_38) {
-    operator_delete(local_40);
+  if (log_msg != &local_38) {
+    operator_delete(log_msg);
   }
   if (local_58 != local_50) {
     operator_delete(local_58);
@@ -4193,19 +4193,19 @@ LAB_0014dae0:
   if (local_70 != local_68) {
     operator_delete(local_70);
   }
-  local_40 = (__typeof__(local_40))((undefined4 *)0x0);
+  log_msg = (__typeof__(log_msg))((undefined4 *)0x0);
   local_3c = 0;
   local_38 = 0;
-  FUN_000a105c((int *)((int *)&local_40),(undefined4 *)(&local_8c));
-  FUN_00149f14((undefined4)(param_1),(undefined4 *)(&local_88),(int *)(param_2),(undefined4 *)(&local_40));
-  if (local_40 != (undefined4 *)0x0) {
-    operator_delete(local_40);
+  vector_point_push_back((int *)((int *)&log_msg),(undefined4 *)(&local_8c));
+  TopoGraph_SaveTopo_debug((undefined4)(param_1),(undefined4 *)(&local_88),(int *)(param_2),(undefined4 *)(&log_msg));
+  if (log_msg != (undefined4 *)0x0) {
+    operator_delete(log_msg);
   }
   if (local_88 != &local_80) {
     operator_delete(local_88);
   }
 LAB_0014dbb6:
-  FUN_0014c714(local_8c,(pthread_mutex_t *)(param_1),(int *)(param_2));
+  TopoGraph_update_impl(local_8c,(pthread_mutex_t *)(param_1),(int *)(param_2));
   return;
 }
 

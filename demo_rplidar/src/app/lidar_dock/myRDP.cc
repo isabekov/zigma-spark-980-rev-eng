@@ -3,8 +3,8 @@
 // Address range 0x14718c-0x147974, 6 functions; attribution evidence: anchor 1, boundary 5
 #include "decomp.hpp"
 
-// ---- FUN_0014718c @ 0x14718c [boundary]
-void FUN_0014718c(undefined4 param_1,void *param_2)
+// ---- rb_tree_erase_rdp @ 0x14718c [boundary]
+void rb_tree_erase_rdp(undefined4 param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -44,7 +44,7 @@ void FUN_0014718c(undefined4 param_1,void *param_2)
                         while (pvVar5 != (void *)0x0) {
                           pvVar4 = (__typeof__(pvVar4))(*(void **)((int)pvVar5 + 0xc));
                           while (pvVar4 != (void *)0x0) {
-                            FUN_0014718c((undefined4)(param_1),(void *)(*(void **)((int)pvVar4 + 0xc)));
+                            rb_tree_erase_rdp((undefined4)(param_1),(void *)(*(void **)((int)pvVar4 + 0xc)));
                             puVar2 = (__typeof__(puVar2))(*(undefined4 **)((int)pvVar4 + 0x14));
                             puVar8 = (__typeof__(puVar8))(*(undefined4 **)((int)pvVar4 + 0x18));
                             pvVar3 = (__typeof__(pvVar3))(*(void **)((int)pvVar4 + 8));
@@ -223,8 +223,8 @@ void FUN_0014718c(undefined4 param_1,void *param_2)
   return;
 }
 
-// ---- FUN_00147400 @ 0x147400 [boundary]
-void FUN_00147400(int *param_1,undefined4 *param_2)
+// ---- vector_rdp_point_push_back @ 0x147400 [boundary]
+void vector_rdp_point_push_back(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -272,8 +272,8 @@ LAB_00147454:
   return;
 }
 
-// ---- FUN_0014747c @ 0x14747c [boundary]
-void FUN_0014747c(undefined4 *param_1,int *param_2)
+// ---- vector_rdp_segment_realloc_insert @ 0x14747c [boundary]
+void vector_rdp_segment_realloc_insert(undefined4 *param_1,int *param_2)
 
 {
   void *__dest;
@@ -397,8 +397,8 @@ LAB_001474d4:
   return;
 }
 
-// ---- FUN_00147648 @ 0x147648 [boundary]
-int * FUN_00147648(int *param_1,int *param_2)
+// ---- vector_rdp_copy @ 0x147648 [boundary]
+int * vector_rdp_copy(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -468,8 +468,8 @@ LAB_00147686:
   return (int *)(param_1);
 }
 
-// ---- FUN_00147708 @ 0x147708 [boundary]
-undefined4 * FUN_00147708(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_rdp_assign @ 0x147708 [boundary]
+undefined4 * vector_rdp_assign(undefined4 *param_1,undefined4 *param_2)
 
 {
   void *pvVar1;
@@ -563,7 +563,7 @@ undefined4 * FUN_00147708(undefined4 *param_1,undefined4 *param_2)
   if (uVar8 < uVar10) {
     if (0 < (int)uVar8) {
       do {
-        FUN_00147648((int *)(piVar6),(int *)(piVar5));
+        vector_rdp_copy((int *)(piVar6),(int *)(piVar5));
         uVar8 = uVar8 - 1;
         piVar5 = (__typeof__(piVar5))(piVar5 + 3);
         piVar6 = (__typeof__(piVar6))(piVar6 + 3);
@@ -614,7 +614,7 @@ undefined4 * FUN_00147708(undefined4 *param_1,undefined4 *param_2)
     if (0 < (int)uVar10) {
       piVar11 = (__typeof__(piVar11))(piVar6);
       do {
-        FUN_00147648((int *)(piVar11),(int *)(piVar5));
+        vector_rdp_copy((int *)(piVar11),(int *)(piVar5));
         uVar10 = uVar10 - 1;
         piVar5 = (__typeof__(piVar5))(piVar5 + 3);
         piVar11 = (__typeof__(piVar11))(piVar11 + 3);
@@ -636,10 +636,10 @@ LAB_00147794:
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_00147974 @ 0x147974 [anchor]
+// ---- myRDP_match_dock_triangle @ 0x147974 [anchor]
 /* REVIEW(float-cast): pcode has 7 int->float and 2 float->int reinterpret casts; rewrote 8 and 1 */
 
-float * FUN_00147974(float *param_1,int param_2,int *param_3)
+float * myRDP_match_dock_triangle(float *param_1,int param_2,int *param_3)
 
 {
   uint uVar1;
@@ -704,7 +704,7 @@ float * FUN_00147974(float *param_1,int param_2,int *param_3)
   int *local_90;
   int *local_8c;
   int *local_88;
-  undefined4 *local_84;
+  undefined4 *log_msg;
   undefined4 *local_80;
   undefined4 *local_7c;
   undefined1 auStack_78 [4];
@@ -738,7 +738,7 @@ float * FUN_00147974(float *param_1,int param_2,int *param_3)
       local_8c = (__typeof__(local_8c))((int *)0x0);
       iVar23 = piVar12[1] - iVar21;
       local_88 = (__typeof__(local_88))((int *)0x0);
-      local_84 = (__typeof__(local_84))((undefined4 *)0x0);
+      log_msg = (__typeof__(log_msg))((undefined4 *)0x0);
       local_80 = (__typeof__(local_80))((undefined4 *)0x0);
       local_7c = (__typeof__(local_7c))((undefined4 *)0x0);
       if (0x37 < iVar23) {
@@ -757,7 +757,7 @@ float * FUN_00147974(float *param_1,int param_2,int *param_3)
               if (bVar11) {
                 bVar10 = true;
                 if (local_88 == piVar31) {
-                  FUN_00147400((int *)((int *)&local_90),(undefined4 *)(&local_94));
+                  vector_rdp_point_push_back((int *)((int *)&local_90),(undefined4 *)(&local_94));
                   iVar35 = 2;
                   iVar21 = *(int *)(param_2 + 0x50);
                   goto LAB_0014812e;
@@ -778,7 +778,7 @@ float * FUN_00147974(float *param_1,int param_2,int *param_3)
               }
             }
             else if (local_88 == piVar31) {
-              FUN_00147400((int *)((int *)&local_90),(undefined4 *)(&local_94));
+              vector_rdp_point_push_back((int *)((int *)&local_90),(undefined4 *)(&local_94));
               iVar21 = *(int *)(param_2 + 0x50);
               bVar11 = false;
 LAB_0014812e:
@@ -812,7 +812,7 @@ LAB_00147a18:
           piVar31 = (__typeof__(piVar31))(local_90);
           if (7 < uVar18) {
             if (local_80 == local_7c) {
-              FUN_0014747c((undefined4 *)(&local_84),(int *)((int *)&local_90));
+              vector_rdp_segment_realloc_insert((undefined4 *)(&log_msg),(int *)((int *)&local_90));
               piVar12 = (__typeof__(piVar12))((int *)(*(int *)(param_2 + 0x50) + (int)local_b8));
               iVar21 = *(int *)(*(int *)(param_2 + 0x50) + (int)local_b8);
               iVar23 = piVar12[1] - iVar21;
@@ -869,12 +869,12 @@ LAB_00147a18:
 LAB_00147acc:
         puVar28 = (__typeof__(puVar28))(local_80);
         if ((uint)((int)piVar31 - (int)local_90) < 8) {
-          uVar18 = ((int)local_80 - (int)local_84 >> 2) * -0x55555555;
+          uVar18 = ((int)local_80 - (int)log_msg >> 2) * -0x55555555;
           local_8c = (__typeof__(local_8c))(local_90);
         }
         else if (local_80 == local_7c) {
-          FUN_0014747c((undefined4 *)(&local_84),(int *)((int *)&local_90));
-          uVar18 = ((int)local_80 - (int)local_84 >> 2) * -0x55555555;
+          vector_rdp_segment_realloc_insert((undefined4 *)(&log_msg),(int *)((int *)&local_90));
+          uVar18 = ((int)local_80 - (int)log_msg >> 2) * -0x55555555;
           local_8c = (__typeof__(local_8c))(local_90);
         }
         else {
@@ -903,7 +903,7 @@ LAB_00147acc:
             puVar28[1] = (int)pvVar13 + uVar18;
           }
           local_80 = (__typeof__(local_80))(local_80 + 3);
-          uVar18 = ((int)local_80 - (int)local_84 >> 2) * -0x55555555;
+          uVar18 = ((int)local_80 - (int)log_msg >> 2) * -0x55555555;
           local_8c = (__typeof__(local_8c))(piVar31);
         }
         if (2 < uVar18) {
@@ -1071,18 +1071,18 @@ LAB_00147bc4:
             } while (p_Var24 != (_Rb_tree_node_base *)0x0);
             if ((p_Var16 == p_Var2) || (local_b4 < *(int *)(p_Var16 + 0x10))) goto LAB_00147b62;
           }
-          FUN_00147708((undefined4 *)((undefined4 *)(p_Var16 + 0x14)),(undefined4 *)(&local_84));
+          vector_rdp_assign((undefined4 *)((undefined4 *)(p_Var16 + 0x14)),(undefined4 *)(&log_msg));
         }
         puVar28 = (__typeof__(puVar28))(local_80);
-        puVar32 = (__typeof__(puVar32))(local_84);
-        if (local_84 != local_80) {
+        puVar32 = (__typeof__(puVar32))(log_msg);
+        if (log_msg != local_80) {
           do {
             if ((void *)*puVar32 != (void *)0x0) {
               operator_delete((void *)*puVar32);
             }
             puVar32 = (__typeof__(puVar32))(puVar32 + 3);
           } while (puVar32 != puVar28);
-          puVar28 = (__typeof__(puVar28))(local_84);
+          puVar28 = (__typeof__(puVar28))(log_msg);
         }
         if (puVar28 != (undefined4 *)0x0) {
           operator_delete(puVar28);
@@ -1309,10 +1309,10 @@ LAB_00147bc4:
                 }
                 fVar48 = atan2f(__y,__x_00);
                 fVar48 = (fVar48 * 180.0) / 3.1415927;
-                ceres_24f8a8((undefined4 *)(&local_84),
+                glog_LogMessage_ctor((undefined4 *)(&log_msg),
                              (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/myRDP.cc")
                              ,(undefined4)(0x1b9));
-                poVar17 = (__typeof__(poVar17))((ostream *)ceres_24ffcc((int)((int)&local_84)));
+                poVar17 = (__typeof__(poVar17))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
                 std____ostream_insert_char_std__char_traits_char(poVar17,"distAB=",7);
                 poVar17 = (__typeof__(poVar17))(std__ostream___M_insert_double((double)fVar42));
                 std____ostream_insert_char_std__char_traits_char(poVar17," ,distBC=",9);
@@ -1321,7 +1321,7 @@ LAB_00147bc4:
                 poVar17 = (__typeof__(poVar17))(std__ostream___M_insert_double(BITCAST(double, SQRT(fVar44))));
                 std____ostream_insert_char_std__char_traits_char(poVar17," ,angle=",8);
                 std__ostream___M_insert_double((double)fVar48);
-                ceres_24ff84((undefined4 *)(&local_84));
+                glog_LogMessage_dtor((undefined4 *)(&log_msg));
                 param_1[7] = fVar46;
                 param_1[2] = SQRT(fVar49);
                 param_1[1] = fVar48;
@@ -1336,7 +1336,7 @@ LAB_00147bc4:
       } while (local_b8 != p_Var2);
     }
   }
-  FUN_0014718c((undefined4)(auStack_78),(void *)(local_70));
+  rb_tree_erase_rdp((undefined4)(auStack_78),(void *)(local_70));
   return (float *)(param_1);
 }
 

@@ -33,8 +33,13 @@ stats:
 ghidra:
 	re/run_ghidra.sh
 
+# Regenerate src/ and include/ from the Ghidra export, then apply the readable
+# names of re/renames.tsv (src_raw/ keeps a copy of the output before renaming).
 regen:
 	python3 -I re/gen_project.py analysis/ghidra_export analysis/attribution.tsv analysis/rtti .
+	rm -rf src_raw && cp -a src src_raw
+	python3 -I re/gen_local_renames.py .
+	python3 -I re/apply_renames.py .
 
 clean:
 	rm -rf $(BUILD)

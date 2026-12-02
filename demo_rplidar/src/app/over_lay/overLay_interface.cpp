@@ -3,37 +3,37 @@
 // Address range 0x17af0c-0x17bce8, 4 functions; attribution evidence: anchor 1, boundary 3
 #include "decomp.hpp"
 
-// ---- FUN_0017af0c @ 0x17af0c [boundary]
-void FUN_0017af0c(int param_1)
+// ---- OverLay_set_enabled @ 0x17af0c [boundary]
+void OverLay_set_enabled(int param_1)
 
 {
   DAT_004c70b4 = param_1;
   if (param_1 == 0) {
-    FUN_0017af30((int *)(DAT_004c70b0));
+    OverLay_release_shm((int *)(DAT_004c70b0));
     DAT_004c70b0 = (__typeof__(DAT_004c70b0))((int *)param_1);
     return;
   }
   return;
 }
 
-// ---- FUN_0017af30 @ 0x17af30 [boundary]
-void FUN_0017af30(int *param_1)
+// ---- OverLay_release_shm @ 0x17af30 [boundary]
+void OverLay_release_shm(int *self)
 
 {
-  if (param_1 == (int *)0x0) {
+  if (self == (int *)0x0) {
     return;
   }
-  shmdt((void *)param_1[1]);
-  shmctl(*param_1,0,(shmid_ds *)0x0);
-  FUN_001bde20((int)(param_1[6]),(int)(3));
-  free(param_1);
+  shmdt((void *)self[1]);
+  shmctl(*self,0,(shmid_ds *)0x0);
+  sem_ctl((int)(self[6]),(int)(3));
+  free(self);
   return;
 }
 
-// ---- FUN_0017af60 @ 0x17af60 [boundary]
+// ---- OverLay_compute_overlap @ 0x17af60 [boundary]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void FUN_0017af60(undefined4 *******param_1)
+void OverLay_compute_overlap(undefined4 *******param_1)
 
 {
   void *pvVar1;
@@ -634,7 +634,7 @@ LAB_0017b5e4:
   local_1f4 = (__typeof__(local_1f4))((int *)0x0);
   local_1f0 = (__typeof__(local_1f0))((int *)0x0);
   local_120 = 0;
-  FUN_0012e7c0((undefined4 *)(&local_1f8),(undefined4 *)((undefined4 *)&local_120),(undefined4)(&local_1f8),(undefined4)(0));
+  vector_point_realloc_insert_6((undefined4 *)(&local_1f8),(undefined4 *)((undefined4 *)&local_120),(undefined4)(&local_1f8),(undefined4)(0));
   piVar8 = (__typeof__(piVar8))(local_1f4);
   do {
     if (local_1f8 == piVar8) {
@@ -888,7 +888,7 @@ LAB_0017b6c4:
         *(char *)(*local_19c * iVar13 + local_1b8 + iVar3) != '\0')) {
       local_120 = CONCAT44(iVar13,iVar3);
       if (local_1f0 == piVar7) {
-        FUN_0012e7c0((undefined4 *)(&local_1f8),(undefined4 *)((undefined4 *)&local_120),(undefined4)(piVar7),(undefined4)(local_1f0));
+        vector_point_realloc_insert_6((undefined4 *)(&local_1f8),(undefined4 *)((undefined4 *)&local_120),(undefined4)(piVar7),(undefined4)(local_1f0));
         piVar7 = (__typeof__(piVar7))(local_1f4);
       }
       else {
@@ -909,7 +909,7 @@ LAB_0017b6c4:
           *(char *)(*local_19c * iVar13 + local_1b8 + iVar20) != '\0')) {
         local_120 = CONCAT44(iVar13,iVar20);
         if (local_1f0 == piVar7) {
-          FUN_0012e7c0((undefined4 *)(&local_1f8),(undefined4 *)((undefined4 *)&local_120),(undefined4)(piVar7),(undefined4)(1));
+          vector_point_realloc_insert_6((undefined4 *)(&local_1f8),(undefined4 *)((undefined4 *)&local_120),(undefined4)(piVar7),(undefined4)(1));
           piVar7 = (__typeof__(piVar7))(local_1f4);
           bVar21 = iVar13 < local_188;
         }
@@ -934,7 +934,7 @@ LAB_0017b768:
         *(char *)(*local_19c * iVar13 + local_1b8 + iVar11) != '\0')) {
       local_120 = CONCAT44(iVar13,iVar11);
       if (local_1f0 == piVar7) {
-        FUN_0012e7c0((undefined4 *)(&local_1f8),(undefined4 *)((undefined4 *)&local_120),(undefined4)(piVar7),(undefined4)(local_1f0));
+        vector_point_realloc_insert_6((undefined4 *)(&local_1f8),(undefined4 *)((undefined4 *)&local_120),(undefined4)(piVar7),(undefined4)(local_1f0));
         piVar7 = (__typeof__(piVar7))(local_1f4);
       }
       else {
@@ -961,11 +961,11 @@ LAB_0017b7ac:
   } while( true );
 }
 
-// ---- FUN_0017bce8 @ 0x17bce8 [anchor]
+// ---- OverLay_judge @ 0x17bce8 [anchor]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined1 FUN_0017bce8(int param_1,int param_2,int *param_3,int *param_4,undefined1 *param_5)
+undefined1 OverLay_judge(int param_1,int param_2,int *param_3,int *param_4,undefined1 *param_5)
 
 {
   uint uVar1;
@@ -1002,9 +1002,9 @@ undefined1 FUN_0017bce8(int param_1,int param_2,int *param_3,int *param_4,undefi
   undefined4 extraout_s6 = 0; /* register value undefined in the original */
   undefined4 extraout_s7 = 0; /* register value undefined in the original */
   double dVar23;
-  longlong lVar24;
-  longlong lVar25;
-  longlong lVar26;
+  longlong t_start;
+  longlong t_end;
+  longlong t_now;
   ulonglong uVar27;
   void **local_440;
   undefined1 local_434;
@@ -1013,8 +1013,8 @@ undefined1 FUN_0017bce8(int param_1,int param_2,int *param_3,int *param_4,undefi
   uint local_418;
   int iStack_414;
   uint ****local_3f8;
-  undefined4 auStack_3ec [2];
-  undefined4 auStack_3e4 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
   undefined4 *local_3dc;
   undefined4 *local_3d8;
   undefined4 local_3d4;
@@ -1137,12 +1137,12 @@ undefined1 FUN_0017bce8(int param_1,int param_2,int *param_3,int *param_4,undefi
   undefined4 local_40;
   
   if ((param_3[1] == *param_3) || (param_4[1] == *param_4)) {
-    ceres_24f8a8((undefined4 *)((undefined4 *)&local_150),
+    glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_150),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/over_lay/overLay_interface.cpp")
                  ,(undefined4)(0x1a1));
-    poVar8 = (__typeof__(poVar8))((ostream *)ceres_24ffcc((int)((int)&local_150)));
+    poVar8 = (__typeof__(poVar8))((ostream *)glog_LogMessage_stream((int)((int)&local_150)));
     std____ostream_insert_char_std__char_traits_char(poVar8,"oli: map empty!",0xf);
-    ceres_24ff84((undefined4 *)((undefined4 *)&local_150));
+    glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_150));
     return 0;
   }
   local_324 = 0;
@@ -1159,12 +1159,12 @@ undefined1 FUN_0017bce8(int param_1,int param_2,int *param_3,int *param_4,undefi
   iVar7 = *param_3;
   iVar10 = *param_4;
   if (param_4[1] - iVar10 != param_3[1] - iVar7) {
-    ceres_24f8a8((undefined4 *)(auStack_3ec),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/over_lay/overLay_interface.cpp")
                  ,(undefined4)(0x1bc));
-    poVar8 = (__typeof__(poVar8))((ostream *)ceres_24ffcc((int)((int)auStack_3ec)));
+    poVar8 = (__typeof__(poVar8))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar8,"oli: map size NEQ!",0x12);
-    ceres_24ff84((undefined4 *)(auStack_3ec));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     local_434 = 0;
     goto LAB_0017bd80;
   }
@@ -1196,11 +1196,11 @@ undefined1 FUN_0017bce8(int param_1,int param_2,int *param_3,int *param_4,undefi
   local_2b8 = local_2bc;
   local_2ac = (__typeof__(local_2ac))(local_2a8);
   local_2a8[0] = param_1;
-  lVar24 = FUN_0004be44();
-  bVar6 = FUN_0004be1c();
+  t_start = now_ms();
+  bVar6 = is_debug_enabled();
   if (bVar6) {
-    FUN_0004d808((uint *)((uint *)&local_35c));
-    FUN_0004bec4((uint *)((uint *)&local_374));
+    get_debug_dir((uint *)((uint *)&local_35c));
+    timestamp_string((uint *)((uint *)&local_374));
     pppppuVar2 = (__typeof__(pppppuVar2))(local_354);
     pppppuVar11 = (__typeof__(pppppuVar11))(pppppuVar2);
     if (local_35c != pppppuVar2) {
@@ -1321,7 +1321,7 @@ LAB_0017c132:
     local_c4[0] = (__typeof__(local_c4[0]))(pwrite);
     std__ios_base___ios_base((ios_base *)local_c4);
   }
-  lVar25 = FUN_0004be44();
+  t_end = now_ms();
   if ((local_300 == 0) || (local_2c8 == 0)) {
 LAB_0017bed8:
     local_434 = 0;
@@ -1332,7 +1332,7 @@ LAB_0017bed8:
     opencv_28297c((undefined4 *)(auStack_3b0),(undefined4)(&local_2d8));
     iVar10 = opencv_297fdc((undefined4 *)(auStack_3b0));
     if (iVar10 == 0 || iVar7 == 0) goto LAB_0017bed8;
-    FUN_0017af60((undefined4 *******)(&local_310));
+    OverLay_compute_overlap((undefined4 *******)(&local_310));
     opencv_28297c((undefined4 *)(auStack_39c),(undefined4)(&local_310));
     opencv_2829f4((undefined4 *)(auStack_388),(undefined4)(&local_310));
     local_128 = (__typeof__(local_128))(&local_148);
@@ -1504,7 +1504,7 @@ LAB_0017c68e:
             ppvVar17 = (__typeof__(ppvVar17))((void **)((int)ppvVar17 + 1));
           } while (ppvVar17 != local_440);
         }
-        FUN_0017af60((undefined4 *******)(&local_2d8));
+        OverLay_compute_overlap((undefined4 *******)(&local_2d8));
         local_340 = 0;
         local_33c[0] = 0;
         local_344 = (__typeof__(local_344))(local_33c);
@@ -1773,26 +1773,26 @@ LAB_0017c68e:
       operator_delete(puVar13);
     }
   }
-  lVar26 = FUN_0004be44();
-  ceres_24f8a8((undefined4 *)(auStack_3e4),
+  t_now = now_ms();
+  glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/over_lay/overLay_interface.cpp")
                ,(undefined4)(0x1c9));
-  poVar8 = (__typeof__(poVar8))((ostream *)ceres_24ffcc((int)((int)auStack_3e4)));
+  poVar8 = (__typeof__(poVar8))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
   std____ostream_insert_char_std__char_traits_char(poVar8,"judgeOverLay time=",0x12);
   poVar8 = (__typeof__(poVar8))(std__ostream___M_insert_bool(SUB41(poVar8,0)));
   std____ostream_insert_char_std__char_traits_char(poVar8,",",1);
-  uVar27 = __aeabi_uldivmod(lVar26 - lVar24,1000);
+  uVar27 = __aeabi_uldivmod(t_now - t_start,1000);
   poVar8 = (__typeof__(poVar8))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar27 >> 0x20),poVar8)));
   std____ostream_insert_char_std__char_traits_char(poVar8," (",2);
-  local_428 = (uint)lVar24;
-  iStack_424 = (int)((ulonglong)lVar24 >> 0x20);
-  local_418 = (uint)lVar25;
-  iStack_414 = (int)((ulonglong)lVar25 >> 0x20);
+  local_428 = (uint)t_start;
+  iStack_424 = (int)((ulonglong)t_start >> 0x20);
+  local_418 = (uint)t_end;
+  iStack_414 = (int)((ulonglong)t_end >> 0x20);
   uVar27 = __aeabi_uldivmod(CONCAT44((iStack_414 - iStack_424) - (uint)(local_418 < local_428),
                                      local_418 - local_428),1000);
   poVar8 = (__typeof__(poVar8))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar27 >> 0x20),poVar8)));
   std____ostream_insert_char_std__char_traits_char(poVar8," / ",3);
-  uVar27 = __aeabi_uldivmod(lVar26 - lVar25,1000);
+  uVar27 = __aeabi_uldivmod(t_now - t_end,1000);
   poVar8 = (__typeof__(poVar8))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar27 >> 0x20),poVar8)));
   std____ostream_insert_char_std__char_traits_char(poVar8,")",1);
   piVar15 = (__typeof__(piVar15))(*(int **)(poVar8 + *(int *)(*(int *)poVar8 + -0xc) + 0x7c));
@@ -1808,7 +1808,7 @@ LAB_0017c68e:
   }
   std__ostream__put((char)poVar8);
   std__ostream__flush();
-  ceres_24ff84((undefined4 *)(auStack_3e4));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_2));
   if (local_2c4 != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {

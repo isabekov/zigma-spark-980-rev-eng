@@ -3,10 +3,10 @@
 // Address range 0x1f58b4-0x1f5914, 2 functions; attribution evidence: anchor 2
 #include "decomp.hpp"
 
-// ---- FUN_001f58b4 @ 0x1f58b4 [anchor]
+// ---- rebound_arbiter_is_rebound_active @ 0x1f58b4 [anchor]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool FUN_001f58b4(uint param_1)
+bool rebound_arbiter_is_rebound_active(uint param_1)
 
 {
   if (((int)param_1 < 0) || (7 < (int)param_1)) {
@@ -18,10 +18,10 @@ bool FUN_001f58b4(uint param_1)
   return ((int)(DAT_004d5e78 & 0xfff) >> (param_1 & 0xff) & 1U) != 0;
 }
 
-// ---- FUN_001f5914 @ 0x1f5914 [anchor]
+// ---- rebound_arbiter_is_rebound_enabled @ 0x1f5914 [anchor]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool FUN_001f5914(uint param_1)
+bool rebound_arbiter_is_rebound_enabled(uint param_1)
 
 {
   if (((int)param_1 < 0) || (7 < (int)param_1)) {

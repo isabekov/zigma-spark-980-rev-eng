@@ -3,118 +3,118 @@
 // Address range 0xed5ec-0xef0c8, 38 functions; attribution evidence: anchor 1, boundary 37
 #include "decomp.hpp"
 
-// ---- FUN_000ed5ec @ 0xed5ec [boundary]
+// ---- PoseFusion_set_pose_locked @ 0xed5ec [boundary]
 /* WARNING: Removing unreachable block (ram,0x000ed66a) */
 
-void FUN_000ed5ec(int param_1,undefined4 *param_2,int param_3)
+void PoseFusion_set_pose_locked(int self,undefined4 *param_2,int param_3)
 
 {
-  int iVar1;
+  int lock_ret;
   undefined4 uVar2;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x2c));
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(self + 0x2c));
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
   if (param_3 == 0) {
-    *(undefined1 *)(param_1 + 0x28) = 0;
+    *(undefined1 *)(self + 0x28) = 0;
   }
   else {
     uVar2 = param_2[1];
-    *(undefined4 *)(param_1 + 0x50) = *param_2;
-    *(undefined4 *)(param_1 + 0x54) = uVar2;
+    *(undefined4 *)(self + 0x50) = *param_2;
+    *(undefined4 *)(self + 0x54) = uVar2;
     uVar2 = param_2[3];
-    *(undefined4 *)(param_1 + 0x58) = param_2[2];
-    *(undefined4 *)(param_1 + 0x5c) = uVar2;
+    *(undefined4 *)(self + 0x58) = param_2[2];
+    *(undefined4 *)(self + 0x5c) = uVar2;
     uVar2 = param_2[5];
-    *(undefined4 *)(param_1 + 0x60) = param_2[4];
-    *(undefined4 *)(param_1 + 100) = uVar2;
+    *(undefined4 *)(self + 0x60) = param_2[4];
+    *(undefined4 *)(self + 100) = uVar2;
     uVar2 = param_2[9];
-    *(undefined4 *)(param_1 + 0x70) = param_2[8];
-    *(undefined4 *)(param_1 + 0x74) = uVar2;
+    *(undefined4 *)(self + 0x70) = param_2[8];
+    *(undefined4 *)(self + 0x74) = uVar2;
     uVar2 = param_2[0xb];
-    *(undefined4 *)(param_1 + 0x78) = param_2[10];
-    *(undefined4 *)(param_1 + 0x7c) = uVar2;
+    *(undefined4 *)(self + 0x78) = param_2[10];
+    *(undefined4 *)(self + 0x7c) = uVar2;
     uVar2 = param_2[0xd];
-    *(undefined4 *)(param_1 + 0x80) = param_2[0xc];
-    *(undefined4 *)(param_1 + 0x84) = uVar2;
+    *(undefined4 *)(self + 0x80) = param_2[0xc];
+    *(undefined4 *)(self + 0x84) = uVar2;
     uVar2 = param_2[0xf];
-    *(undefined4 *)(param_1 + 0x88) = param_2[0xe];
-    *(undefined4 *)(param_1 + 0x8c) = uVar2;
-    *(undefined1 *)(param_1 + 0x28) = 0;
+    *(undefined4 *)(self + 0x88) = param_2[0xe];
+    *(undefined4 *)(self + 0x8c) = uVar2;
+    *(undefined1 *)(self + 0x28) = 0;
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x2c));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x2c));
   return;
 }
 
-// ---- FUN_000ed67c @ 0xed67c [boundary]
+// ---- PoseFusion_get_pose_locked @ 0xed67c [boundary]
 /* WARNING: Removing unreachable block (ram,0x000ed6ca) */
 
-undefined4 * FUN_000ed67c(undefined4 *param_1,int param_2)
+undefined4 * PoseFusion_get_pose_locked(undefined4 *self,int param_2)
 
 {
-  int iVar1;
+  int lock_ret;
   undefined4 uVar2;
   undefined4 uVar3;
   undefined4 uVar4;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_2 + 0x2c));
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(param_2 + 0x2c));
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
   uVar2 = *(undefined4 *)(param_2 + 0x54);
   uVar3 = *(undefined4 *)(param_2 + 0x58);
   uVar4 = *(undefined4 *)(param_2 + 0x5c);
-  *param_1 = *(undefined4 *)(param_2 + 0x50);
-  param_1[1] = uVar2;
-  param_1[2] = uVar3;
-  param_1[3] = uVar4;
+  *self = *(undefined4 *)(param_2 + 0x50);
+  self[1] = uVar2;
+  self[2] = uVar3;
+  self[3] = uVar4;
   uVar2 = *(undefined4 *)(param_2 + 100);
-  param_1[4] = *(undefined4 *)(param_2 + 0x60);
-  param_1[5] = uVar2;
+  self[4] = *(undefined4 *)(param_2 + 0x60);
+  self[5] = uVar2;
   uVar2 = *(undefined4 *)(param_2 + 0x74);
   uVar3 = *(undefined4 *)(param_2 + 0x78);
   uVar4 = *(undefined4 *)(param_2 + 0x7c);
-  param_1[8] = *(undefined4 *)(param_2 + 0x70);
-  param_1[9] = uVar2;
-  param_1[10] = uVar3;
-  param_1[0xb] = uVar4;
+  self[8] = *(undefined4 *)(param_2 + 0x70);
+  self[9] = uVar2;
+  self[10] = uVar3;
+  self[0xb] = uVar4;
   uVar2 = *(undefined4 *)(param_2 + 0x84);
   uVar3 = *(undefined4 *)(param_2 + 0x88);
   uVar4 = *(undefined4 *)(param_2 + 0x8c);
-  param_1[0xc] = *(undefined4 *)(param_2 + 0x80);
-  param_1[0xd] = uVar2;
-  param_1[0xe] = uVar3;
-  param_1[0xf] = uVar4;
+  self[0xc] = *(undefined4 *)(param_2 + 0x80);
+  self[0xd] = uVar2;
+  self[0xe] = uVar3;
+  self[0xf] = uVar4;
   pthread_mutex_unlock((pthread_mutex_t *)(param_2 + 0x2c));
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_000ed700 @ 0xed700 [boundary]
-void FUN_000ed700(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+// ---- PoseFusion_set_odometry @ 0xed700 [boundary]
+void PoseFusion_set_odometry(int self,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_3;
-  *(undefined4 *)(param_1 + 0xc) = param_4;
-  FUN_0019ef90((undefined4 *)(*(undefined4 **)(param_1 + 4)),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4));
+  *(undefined4 *)(self + 8) = param_3;
+  *(undefined4 *)(self + 0xc) = param_4;
+  PoseFusion_shared_helper((undefined4 *)(*(undefined4 **)(self + 4)),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4));
   return;
 }
 
-// ---- FUN_000ed70c @ 0xed70c [boundary]
-void FUN_000ed70c(int param_1)
+// ---- PoseFusion_reset_filter @ 0xed70c [boundary]
+void PoseFusion_reset_filter(int self)
 
 {
-  if (*(int *)(param_1 + 4) == 0) {
+  if (*(int *)(self + 4) == 0) {
     return;
   }
-  FUN_0019e2f4((int)(*(int *)(param_1 + 4)));
+  PoseFusion_reset_filter_helper((int)(*(int *)(self + 4)));
   return;
 }
 
-// ---- FUN_000ed718 @ 0xed718 [boundary]
-double * FUN_000ed718(double *param_1,undefined4 param_2,double *param_3,float *param_4)
+// ---- pose2d_compose_with_angle @ 0xed718 [boundary]
+double * pose2d_compose_with_angle(double *param_1,undefined4 param_2,double *param_3,float *param_4)
 
 {
   float fVar1;
@@ -197,8 +197,8 @@ double * FUN_000ed718(double *param_1,undefined4 param_2,double *param_3,float *
   return (double *)(param_1);
 }
 
-// ---- FUN_000ed960 @ 0xed960 [boundary]
-undefined4 * FUN_000ed960(undefined4 *param_1,undefined4 *param_2)
+// ---- pose2d_from_angle @ 0xed960 [boundary]
+undefined4 * pose2d_from_angle(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -227,8 +227,8 @@ undefined4 * FUN_000ed960(undefined4 *param_1,undefined4 *param_2)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000ed9c8 @ 0xed9c8 [boundary]
-undefined4 * FUN_000ed9c8(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,float *param_4)
+// ---- pose2d_transform @ 0xed9c8 [boundary]
+undefined4 * pose2d_transform(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,float *param_4)
 
 {
   undefined4 uVar1;
@@ -245,7 +245,7 @@ undefined4 * FUN_000ed9c8(undefined4 *param_1,undefined4 param_2,undefined4 *par
   undefined4 uStack_6c;
   undefined4 local_68;
   undefined4 uStack_64;
-  double local_60;
+  double angle;
   float *local_3c;
   
   dVar6 = *(double *)(param_3 + 0xc);
@@ -262,27 +262,27 @@ undefined4 * FUN_000ed9c8(undefined4 *param_1,undefined4 param_2,undefined4 *par
   dVar8 = dVar8 + dVar8;
   dVar7 = dVar7 + dVar7;
   local_3c = (__typeof__(local_3c))(param_4);
-  local_60 = atan2((dVar7 * dVar6 - *(double *)(param_3 + 8) * dVar8) +
+  angle = atan2((dVar7 * dVar6 - *(double *)(param_3 + 8) * dVar8) +
                    *(double *)(param_3 + 0xe) * dVar9 + 0.0,
                    (dVar5 * dVar8 - dVar6 * dVar9) + *(double *)(param_3 + 0xe) * dVar7 + 1.0);
   local_70 = uVar1;
   uStack_6c = uVar2;
   local_68 = uVar3;
   uStack_64 = uVar4;
-  FUN_000ed718((double *)(adStack_90),(undefined4)(param_2),(double *)((double *)&local_70),(float *)(local_3c));
-  FUN_000ed960((undefined4 *)(param_1),(undefined4 *)((undefined4 *)adStack_90));
+  pose2d_compose_with_angle((double *)(adStack_90),(undefined4)(param_2),(double *)((double *)&local_70),(float *)(local_3c));
+  pose2d_from_angle((undefined4 *)(param_1),(undefined4 *)((undefined4 *)adStack_90));
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000eda80 @ 0xeda80 [boundary]
-void FUN_000eda80(undefined4 param_1,int param_2,undefined4 param_3,uint param_4,int param_5,
+// ---- PoseFusion_update @ 0xeda80 [boundary]
+void PoseFusion_update(undefined4 param_1,int param_2,undefined4 param_3,uint param_4,int param_5,
                  undefined4 param_6,undefined4 param_7)
 
 {
   char cVar1;
   byte *__s;
   undefined4 *puVar2;
-  int iVar3;
+  int lock_ret;
   int iVar4;
   int iVar5;
   double dVar6;
@@ -336,7 +336,7 @@ void FUN_000eda80(undefined4 param_1,int param_2,undefined4 param_3,uint param_4
   if (*(int *)(param_2 + 4) != 0) {
     iVar4 = *(uint *)(param_2 + 0x20) + param_4;
     iVar5 = *(int *)(param_2 + 0x24) + param_5 + (uint)CARRY4(*(uint *)(param_2 + 0x20),param_4);
-    __s = (__typeof__(__s))((byte *)FUN_0019e178((int)(*(int *)(param_2 + 4))));
+    __s = (__typeof__(__s))((byte *)PoseFusion_update_helper((int)(*(int *)(param_2 + 4))));
     memset(__s,0,0x40);
     *(int *)(__s + 0x38) = iVar4;
     *(int *)(__s + 0x3c) = iVar5;
@@ -344,12 +344,12 @@ void FUN_000eda80(undefined4 param_1,int param_2,undefined4 param_3,uint param_4
     *(undefined4 *)(__s + 8) = param_6;
     puVar2 = (__typeof__(puVar2))(*(undefined4 **)(param_2 + 4));
     *(undefined4 *)(__s + 0xc) = param_7;
-    FUN_0019f108((undefined4 *)(puVar2),(byte *)(__s));
+    PoseFusion_update_helper_3((undefined4 *)(puVar2),(byte *)(__s));
     local_e4[0] = 0.0;
     local_e4[1] = 0.0;
     DataMemoryBarrier(0x1b);
     if ((-1 < (int)((uint)DAT_004a590c << 0x1f)) &&
-       (iVar3 = __cxa_guard_acquire(&DAT_004a590c), iVar3 != 0)) {
+       (lock_ret = __cxa_guard_acquire(&DAT_004a590c), lock_ret != 0)) {
       DAT_004a5910 = 0x3f800000;
       DAT_004a5914 = DAT_00474eb4;
       DAT_004a5918 = DAT_00474eb8;
@@ -362,7 +362,7 @@ void FUN_000eda80(undefined4 param_1,int param_2,undefined4 param_3,uint param_4
     local_d0 = DAT_004a591c;
     DataMemoryBarrier(0x1b);
     if ((-1 < (int)((uint)DAT_004a590c << 0x1f)) &&
-       (iVar3 = __cxa_guard_acquire(&DAT_004a590c), iVar3 != 0)) {
+       (lock_ret = __cxa_guard_acquire(&DAT_004a590c), lock_ret != 0)) {
       DAT_004a5910 = 0x3f800000;
       DAT_004a591c = 0x3f800000;
       DAT_004a5914 = DAT_00474eb4;
@@ -384,17 +384,17 @@ void FUN_000eda80(undefined4 param_1,int param_2,undefined4 param_3,uint param_4
     local_b4 = 0;
     local_b0 = 0;
     local_ac = 0;
-    cVar1 = FUN_0019e4b4((int)(*(int *)(param_2 + 4)),(undefined4 *)(local_e4),(undefined4 *)(auStack_100),(undefined4 *)(auStack_ec),(undefined4 *)(auStack_a8),
+    cVar1 = PoseFusion_update_helper_2((int)(*(int *)(param_2 + 4)),(undefined4 *)(local_e4),(undefined4 *)(auStack_100),(undefined4 *)(auStack_ec),(undefined4 *)(auStack_a8),
                          (undefined4 *)(auStack_108));
     if (cVar1 == '\x01') {
       local_12c = (__typeof__(local_12c))((pthread_mutex_t *)(param_2 + 0x2c));
-      FUN_0019ef90((undefined4 *)(*(undefined4 **)(param_2 + 4)),(undefined4)(local_12c),(undefined4)(*(undefined4 *)(param_2 + 8)),
+      PoseFusion_shared_helper((undefined4 *)(*(undefined4 **)(param_2 + 4)),(undefined4)(local_12c),(undefined4)(*(undefined4 *)(param_2 + 8)),
                    (undefined4)(*(undefined4 *)(param_2 + 0xc)));
       local_130 = (__typeof__(local_130))(__pthread_key_create);
-      iVar3 = pthread_mutex_lock(local_12c);
-      if (iVar3 != 0) {
+      lock_ret = pthread_mutex_lock(local_12c);
+      if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-        std____throw_system_error(iVar3);
+        std____throw_system_error(lock_ret);
       }
       dVar12 = *(double *)(param_2 + 0x70);
       dVar11 = *(double *)(param_2 + 0x78);
@@ -423,7 +423,7 @@ void FUN_000eda80(undefined4 param_1,int param_2,undefined4 param_3,uint param_4
       atan2(local_120 * (dVar12 * dVar8 - dVar10 * dVar15) -
             local_128 * (dVar8 * dVar15 + dVar12 * dVar10),
             local_128 * (1.0 - (dVar7 + dVar17 * dVar8)) - local_120 * (dVar9 + dVar11 * dVar8));
-      FUN_000ed9c8((undefined4 *)((undefined4 *)&local_180),(undefined4)(param_2),(undefined4 *)((undefined4 *)(param_2 + 0x50)),(float *)(local_e4));
+      pose2d_transform((undefined4 *)((undefined4 *)&local_180),(undefined4)(param_2),(undefined4 *)((undefined4 *)(param_2 + 0x50)),(float *)(local_e4));
       dVar9 = local_158 + local_158;
       dVar8 = local_150 + local_150;
       *(double *)(param_2 + 0x70) = local_160;
@@ -476,8 +476,8 @@ void FUN_000eda80(undefined4 param_1,int param_2,undefined4 param_3,uint param_4
   return;
 }
 
-// ---- FUN_000edecc @ 0xedecc [boundary]
-void FUN_000edecc(int param_1,undefined4 *param_2)
+// ---- shared_ptr_release_and_call @ 0xedecc [boundary]
+void shared_ptr_release_and_call(int param_1,undefined4 *param_2)
 
 {
   (**(code **)(**(int **)(param_1 + 4) + 0xc))();
@@ -487,8 +487,8 @@ void FUN_000edecc(int param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000edee4 @ 0xedee4 [boundary]
-void FUN_000edee4(int param_1)
+// ---- shared_ptr_destroy_object @ 0xedee4 [boundary]
+void shared_ptr_destroy_object(int param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x000edeea. Too many branches */
@@ -497,8 +497,8 @@ void FUN_000edee4(int param_1)
   return;
 }
 
-// ---- FUN_000edeec @ 0xedeec [boundary]
-void FUN_000edeec(int param_1,undefined4 *param_2)
+// ---- shared_ptr_release_and_call_2 @ 0xedeec [boundary]
+void shared_ptr_release_and_call_2(int param_1,undefined4 *param_2)
 
 {
   (**(code **)(**(int **)(param_1 + 4) + 0xc))();
@@ -508,8 +508,8 @@ void FUN_000edeec(int param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000edf04 @ 0xedf04 [boundary]
-void FUN_000edf04(int param_1)
+// ---- shared_ptr_destroy_object_2 @ 0xedf04 [boundary]
+void shared_ptr_destroy_object_2(int param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x000edf0a. Too many branches */
@@ -518,8 +518,8 @@ void FUN_000edf04(int param_1)
   return;
 }
 
-// ---- FUN_000edf50 @ 0xedf50 [boundary]
-_State * FUN_000edf50(_State *param_1)
+// ---- thread_state_deleting_dtor @ 0xedf50 [boundary]
+_State * thread_state_deleting_dtor(_State *param_1)
 
 {
   *(undefined1 **)param_1 = (__typeof__(*(undefined1 **)param_1))(&DAT_00464174);
@@ -528,8 +528,8 @@ _State * FUN_000edf50(_State *param_1)
   return (_State *)(param_1);
 }
 
-// ---- FUN_000edf78 @ 0xedf78 [boundary]
-undefined1 * FUN_000edf78(undefined1 *param_1)
+// ---- ReducedSLAMData_ctor @ 0xedf78 [boundary]
+undefined1 * ReducedSLAMData_ctor(undefined1 *param_1)
 
 {
   int iVar1;
@@ -553,8 +553,8 @@ undefined1 * FUN_000edf78(undefined1 *param_1)
   return (undefined1 *)(param_1);
 }
 
-// ---- FUN_000edfb4 @ 0xedfb4 [boundary]
-undefined4 FUN_000edfb4(char *param_1)
+// ---- adebug_msg_reader_thread @ 0xedfb4 [boundary]
+undefined4 adebug_msg_reader_thread(char *param_1)
 
 {
   char cVar1;
@@ -563,16 +563,16 @@ undefined4 FUN_000edfb4(char *param_1)
   prctl(0xf,"adb_msg_r",0,0,0);
   cVar1 = *param_1;
   while (cVar1 == '\0') {
-    psVar2 = (__typeof__(psVar2))((short *)FUN_000f2e90());
-    FUN_000f238c((short *)(psVar2));
+    psVar2 = (__typeof__(psVar2))((short *)return_0_f2e90());
+    adebug_handle_incoming_msg((short *)(psVar2));
     FUN_000f3958((int)(10));
     cVar1 = *param_1;
   }
   return 0;
 }
 
-// ---- FUN_000edff8 @ 0xedff8 [boundary]
-void FUN_000edff8(int param_1,undefined4 *param_2)
+// ---- adebug_object_release @ 0xedff8 [boundary]
+void adebug_object_release(int param_1,undefined4 *param_2)
 
 {
   pthread_mutex_t *ppVar1;
@@ -580,7 +580,7 @@ void FUN_000edff8(int param_1,undefined4 *param_2)
   FUN_000f38a0((pthread_mutex_t *)(*(pthread_mutex_t **)(param_1 + 8)));
   ppVar1 = (__typeof__(ppVar1))(*(pthread_mutex_t **)(param_1 + 8));
   *(undefined1 *)((int)ppVar1 + 0x1c) = 1;
-  FUN_000f38d8((pthread_mutex_t *)(ppVar1));
+  pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar1));
   (**(code **)(**(int **)(param_1 + 4) + 8))(*(int **)(param_1 + 4),param_2);
                     /* WARNING: Could not recover jumptable at 0x000ee022. Too many branches */
                     /* WARNING: Treating indirect jump as call */
@@ -588,8 +588,8 @@ void FUN_000edff8(int param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000ee024 @ 0xee024 [boundary]
-undefined4 * FUN_000ee024(undefined4 *param_1)
+// ---- adebug_object_dtor @ 0xee024 [boundary]
+undefined4 * adebug_object_dtor(undefined4 *param_1)
 
 {
   char cVar1;
@@ -601,7 +601,7 @@ undefined4 * FUN_000ee024(undefined4 *param_1)
     FUN_000f38a0((pthread_mutex_t *)((pthread_mutex_t *)param_1[2]));
     ppVar2 = (__typeof__(ppVar2))((pthread_mutex_t *)param_1[2]);
     *(undefined1 *)((int)ppVar2 + 0x1c) = 1;
-    FUN_000f38d8((pthread_mutex_t *)(ppVar2));
+    pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar2));
   }
   if ((int *)param_1[1] != (int *)0x0) {
     (**(code **)(*(int *)param_1[1] + 4))();
@@ -609,8 +609,8 @@ undefined4 * FUN_000ee024(undefined4 *param_1)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000ee060 @ 0xee060 [boundary]
-void FUN_000ee060(int param_1,undefined4 *param_2)
+// ---- adebug_object_release_2 @ 0xee060 [boundary]
+void adebug_object_release_2(int param_1,undefined4 *param_2)
 
 {
   pthread_mutex_t *ppVar1;
@@ -618,7 +618,7 @@ void FUN_000ee060(int param_1,undefined4 *param_2)
   FUN_000f38a0((pthread_mutex_t *)(*(pthread_mutex_t **)(param_1 + 8)));
   ppVar1 = (__typeof__(ppVar1))(*(pthread_mutex_t **)(param_1 + 8));
   *(undefined1 *)((int)ppVar1 + 0x1c) = 1;
-  FUN_000f38d8((pthread_mutex_t *)(ppVar1));
+  pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar1));
   (**(code **)(**(int **)(param_1 + 4) + 8))(*(int **)(param_1 + 4),param_2);
                     /* WARNING: Could not recover jumptable at 0x000ee08a. Too many branches */
                     /* WARNING: Treating indirect jump as call */
@@ -626,8 +626,8 @@ void FUN_000ee060(int param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000ee08c @ 0xee08c [boundary]
-undefined4 * FUN_000ee08c(undefined4 *param_1)
+// ---- adebug_object_dtor_2 @ 0xee08c [boundary]
+undefined4 * adebug_object_dtor_2(undefined4 *param_1)
 
 {
   char cVar1;
@@ -639,7 +639,7 @@ undefined4 * FUN_000ee08c(undefined4 *param_1)
     FUN_000f38a0((pthread_mutex_t *)((pthread_mutex_t *)param_1[2]));
     ppVar2 = (__typeof__(ppVar2))((pthread_mutex_t *)param_1[2]);
     *(undefined1 *)((int)ppVar2 + 0x1c) = 1;
-    FUN_000f38d8((pthread_mutex_t *)(ppVar2));
+    pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar2));
   }
   if ((int *)param_1[1] != (int *)0x0) {
     (**(code **)(*(int *)param_1[1] + 4))();
@@ -652,8 +652,8 @@ undefined4 * ADebugLogSink_vf00(undefined4 *param_1)
 
 {
   *param_1 = &PTR_ADebugLogSink_vf00_1_0046415c;
-  glog_250e3e((undefined4)(param_1));
-  glog_250ae8((undefined4 *)(param_1));
+  glog_RemoveLogSink((undefined4)(param_1));
+  glog_LogSink_dtor((undefined4 *)(param_1));
   return (undefined4 *)(param_1);
 }
 
@@ -662,52 +662,52 @@ undefined4 * ADebugLogSink_vf01(undefined4 *param_1)
 
 {
   *param_1 = &PTR_ADebugLogSink_vf00_1_0046415c;
-  glog_250e3e((undefined4)(param_1));
-  glog_250ae8((undefined4 *)(param_1));
+  glog_RemoveLogSink((undefined4)(param_1));
+  glog_LogSink_dtor((undefined4 *)(param_1));
   operator_delete_ov2(param_1,4);
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000ee120 @ 0xee120 [boundary]
-undefined4 FUN_000ee120(byte *param_1)
+// ---- adebug_msg_writer_thread @ 0xee120 [boundary]
+undefined4 adebug_msg_writer_thread(byte *param_1)
 
 {
-  int iVar1;
+  int lock_ret;
   undefined1 *puVar2;
   ulonglong uVar3;
   
   prctl(0xf,"adb_msg_w",0,0,0);
   if (*param_1 == 0) {
     do {
-      iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0xe0));
-      if (iVar1 != 0) {
+      lock_ret = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0xe0));
+      if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-        std____throw_system_error(iVar1);
+        std____throw_system_error(lock_ret);
       }
-      puVar2 = (__typeof__(puVar2))(FUN_000f329c());
+      puVar2 = (__typeof__(puVar2))(tiny_leaf_f329c());
       (**(code **)(puVar2 + 0x8014))();
       pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xe0));
-      FUN_000f30cc();
+      adebug_shared_helper();
       FUN_000f3958((int)(10));
       if (DAT_00468cc4 == -1 && DAT_00468cc0 == -1) {
-        uVar3 = FUN_0004be44();
+        uVar3 = now_ms();
         uVar3 = __aeabi_uldivmod(uVar3,1000);
       }
       else {
-        uVar3 = FUN_0004be44();
+        uVar3 = now_ms();
         __aeabi_uldivmod(uVar3,1000);
         uVar3 = CONCAT44(DAT_00468cc4,DAT_00468cc0);
       }
       DAT_00468cc4 = (int)(uVar3 >> 0x20);
       DAT_00468cc0 = (int)uVar3;
-      FUN_000f30cc();
+      adebug_shared_helper();
     } while (*param_1 == 0);
   }
   return 0;
 }
 
-// ---- FUN_000ee224 @ 0xee224 [boundary]
-undefined4 * FUN_000ee224(undefined4 *param_1)
+// ---- adebug_object_deleting_dtor @ 0xee224 [boundary]
+undefined4 * adebug_object_deleting_dtor(undefined4 *param_1)
 
 {
   char cVar1;
@@ -719,7 +719,7 @@ undefined4 * FUN_000ee224(undefined4 *param_1)
     FUN_000f38a0((pthread_mutex_t *)((pthread_mutex_t *)param_1[2]));
     ppVar2 = (__typeof__(ppVar2))((pthread_mutex_t *)param_1[2]);
     *(undefined1 *)((int)ppVar2 + 0x1c) = 1;
-    FUN_000f38d8((pthread_mutex_t *)(ppVar2));
+    pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar2));
   }
   if ((int *)param_1[1] != (int *)0x0) {
     (**(code **)(*(int *)param_1[1] + 4))();
@@ -728,8 +728,8 @@ undefined4 * FUN_000ee224(undefined4 *param_1)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000ee268 @ 0xee268 [boundary]
-undefined4 * FUN_000ee268(undefined4 *param_1)
+// ---- adebug_object_deleting_dtor_2 @ 0xee268 [boundary]
+undefined4 * adebug_object_deleting_dtor_2(undefined4 *param_1)
 
 {
   char cVar1;
@@ -741,7 +741,7 @@ undefined4 * FUN_000ee268(undefined4 *param_1)
     FUN_000f38a0((pthread_mutex_t *)((pthread_mutex_t *)param_1[2]));
     ppVar2 = (__typeof__(ppVar2))((pthread_mutex_t *)param_1[2]);
     *(undefined1 *)((int)ppVar2 + 0x1c) = 1;
-    FUN_000f38d8((pthread_mutex_t *)(ppVar2));
+    pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar2));
   }
   if ((int *)param_1[1] != (int *)0x0) {
     (**(code **)(*(int *)param_1[1] + 4))();
@@ -750,15 +750,15 @@ undefined4 * FUN_000ee268(undefined4 *param_1)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000ee2ac @ 0xee2ac [boundary]
-char * FUN_000ee2ac(char *param_1,int param_2)
+// ---- string_copy_to_cstr @ 0xee2ac [boundary]
+char * string_copy_to_cstr(char *param_1,int param_2)
 
 {
   char *local_28;
   int local_24;
   char acStack_20 [16];
   
-  FUN_0004d808((uint *)((uint *)&local_28));
+  get_debug_dir((uint *)((uint *)&local_28));
   if (local_24 < param_2) {
     strcpy(param_1,local_28);
   }
@@ -771,8 +771,8 @@ char * FUN_000ee2ac(char *param_1,int param_2)
   return (char *)(param_1);
 }
 
-// ---- FUN_000ee2e4 @ 0xee2e4 [boundary]
-undefined1 * FUN_000ee2e4(undefined1 *param_1)
+// ---- AdebugHelper_ctor @ 0xee2e4 [boundary]
+undefined1 * AdebugHelper_ctor(undefined1 *param_1)
 
 {
   int iVar1;
@@ -786,7 +786,7 @@ undefined1 * FUN_000ee2e4(undefined1 *param_1)
   FUN_000f3874((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xc)));
   param_1[0x28] = 0;
   *(undefined4 *)(param_1 + 0x2c) = 0;
-  FUN_000f72b4((undefined4 *)((undefined4 *)(param_1 + 0x30)));
+  AdebugHelper_ctor_helper((undefined4 *)((undefined4 *)(param_1 + 0x30)));
   FUN_000f3874((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0x84)));
   param_1[0xa0] = 0;
   *(undefined4 *)(param_1 + 0xa4) = 0;
@@ -842,54 +842,54 @@ undefined1 * FUN_000ee2e4(undefined1 *param_1)
   std__terminate();
 }
 
-// ---- FUN_000ee444 @ 0xee444 [boundary]
-undefined1 * FUN_000ee444(void)
+// ---- AdebugHelper_instance @ 0xee444 [boundary]
+undefined1 * AdebugHelper_instance(void)
 
 {
-  bool bVar1;
+  bool debug_enabled;
   bool bVar2;
-  uint uVar3;
+  uint env_flag;
   int iVar4;
   
-  uVar3 = FUN_0004badc((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
-  bVar1 = FUN_0004be1c();
-  bVar2 = FUN_000f2e7c();
-  if (((uint)bVar2 & uVar3 & bVar1) == 0) {
+  env_flag = getenv_bool((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
+  debug_enabled = is_debug_enabled();
+  bVar2 = tiny_leaf_f2e7c();
+  if (((uint)bVar2 & env_flag & debug_enabled) == 0) {
     return (undefined1 *)((undefined1 *)0x0);
   }
   DataMemoryBarrier(0x1b);
   if (((int)((uint)DAT_004a5970 << 0x1f) < 0) || (iVar4 = __cxa_guard_acquire(), iVar4 == 0)) {
     return (undefined1 *)(&DAT_004a5b80);
   }
-  FUN_000ee2e4((undefined1 *)(&DAT_004a5b80));
+  AdebugHelper_ctor((undefined1 *)(&DAT_004a5b80));
   __cxa_guard_release(&DAT_004a5970);
   __aeabi_atexit(&DAT_004a5b80,0xedf79,&DAT_004687e8);
   return (undefined1 *)(&DAT_004a5b80);
 }
 
-// ---- FUN_000ee4dc @ 0xee4dc [boundary]
+// ---- AdebugHelper_emergency_send @ 0xee4dc [boundary]
 /* WARNING: Removing unreachable block (ram,0x000ee514) */
 
-void FUN_000ee4dc(int param_1)
+void AdebugHelper_emergency_send(int self)
 
 {
-  int iVar1;
+  int lock_ret;
   undefined1 *puVar2;
   
   puts("emergency send");
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0xe0));
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(self + 0xe0));
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
-  puVar2 = (__typeof__(puVar2))(FUN_000f329c());
+  puVar2 = (__typeof__(puVar2))(tiny_leaf_f329c());
   (**(code **)(puVar2 + 0x8014))();
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xe0));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xe0));
   return;
 }
 
-// ---- FUN_000ee534 @ 0xee534 [boundary]
-void FUN_000ee534(undefined1 *param_1)
+// ---- AdebugHelper_set_enabled @ 0xee534 [boundary]
+void AdebugHelper_set_enabled(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -903,8 +903,8 @@ void FUN_000ee534(undefined1 *param_1)
   return;
 }
 
-// ---- FUN_000ee558 @ 0xee558 [boundary]
-void FUN_000ee558(undefined4 param_1,float param_2,float param_3)
+// ---- AdebugHelper_send_position @ 0xee558 [boundary]
+void AdebugHelper_send_position(undefined4 param_1,float param_2,float param_3)
 
 {
   float fVar1;
@@ -920,14 +920,14 @@ void FUN_000ee558(undefined4 param_1,float param_2,float param_3)
   return;
 }
 
-// ---- FUN_000ee5fc @ 0xee5fc [boundary]
+// ---- AdebugHelper_send_path @ 0xee5fc [boundary]
 /* REVIEW(float-cast): pcode has 4 int->float and 25 float->int reinterpret casts; rewrote 4 and 24 */
 
-void FUN_000ee5fc(undefined4 param_1,undefined4 param_2,undefined4 *param_3,int *param_4,int param_5
+void AdebugHelper_send_path(undefined4 param_1,undefined4 param_2,undefined4 *param_3,int *param_4,int param_5
                  ,float *param_6)
 
 {
-  int *piVar1;
+  int *new_obj;
   void *pvVar2;
   float fVar3;
   void *__dest;
@@ -1051,9 +1051,9 @@ LAB_000ee778:
   local_48 = fVar3;
   local_40 = (__typeof__(local_40))(__dest);
   local_3c = iVar8;
-  piVar1 = (__typeof__(piVar1))(operator_new(0x28));
-  FUN_000f7320((undefined4 *)(piVar1),(undefined4 *)(&local_5c));
-  FUN_000f2b44((int *)(piVar1),(int)(1));
+  new_obj = (__typeof__(new_obj))(operator_new(0x28));
+  vector_realloc_insert_f7320((undefined4 *)(new_obj),(undefined4 *)(&local_5c));
+  adebug_object_buffer_push((int *)(new_obj),(int)(1));
   if (local_44 != (void *)0x0) {
     operator_delete(local_44);
   }
@@ -1066,24 +1066,24 @@ LAB_000ee778:
   return;
 }
 
-// ---- FUN_000ee838 @ 0xee838 [boundary]
-void FUN_000ee838(undefined4 param_1,undefined4 *param_2)
+// ---- AdebugHelper_send_region_graph @ 0xee838 [boundary]
+void AdebugHelper_send_region_graph(undefined4 param_1,undefined4 *param_2)
 
 {
   FUN_000f30b4();
   return;
 }
 
-// ---- FUN_000ee860 @ 0xee860 [boundary]
-void FUN_000ee860(undefined4 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
+// ---- AdebugHelper_send_object @ 0xee860 [boundary]
+void AdebugHelper_send_object(undefined4 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   FUN_000f30d4();
   return;
 }
 
-// ---- FUN_000ee8a0 @ 0xee8a0 [anchor]
-void FUN_000ee8a0(int param_1,undefined4 param_2,uint param_3,int *param_4,int param_5)
+// ---- AdebugHelper_send_eslam_state @ 0xee8a0 [anchor]
+void AdebugHelper_send_eslam_state(int self,undefined4 param_2,uint param_3,int *param_4,int param_5)
 
 {
   longlong lVar1;
@@ -1094,7 +1094,7 @@ void FUN_000ee8a0(int param_1,undefined4 param_2,uint param_3,int *param_4,int p
   double dVar5;
   longlong lVar6;
   ulonglong uVar7;
-  undefined4 auStack_358 [2];
+  undefined4 log_msg [2];
   int local_350;
   float local_34c;
   int local_348;
@@ -1114,48 +1114,48 @@ void FUN_000ee8a0(int param_1,undefined4 param_2,uint param_3,int *param_4,int p
     FUN_000f30d4();
     break;
   case 2:
-    if (*(uint *)(param_1 + 0xc0) < param_3) {
-      *(uint *)(param_1 + 0xc0) = param_3;
+    if (*(uint *)(self + 0xc0) < param_3) {
+      *(uint *)(self + 0xc0) = param_3;
       FUN_000f30d4();
       FUN_000f30d4();
       FUN_000f30d4();
-      FUN_000f30bc();
+      AdebugHelper_send_eslam_state_helper();
       local_350 = param_4[9];
       local_34c = BITCAST(float, param_4[0xc]);
       local_348 = param_4[0xd];
       FUN_000f30d4();
-      *(int *)(param_1 + 0xc4) = *(int *)(param_1 + 0xc4) + 1;
-      if (*(int *)(param_1 + 200) == 0 && *(int *)(param_1 + 0xcc) == 0) {
-        lVar6 = FUN_0004be44();
-        *(longlong *)(param_1 + 200) = lVar6;
+      *(int *)(self + 0xc4) = *(int *)(self + 0xc4) + 1;
+      if (*(int *)(self + 200) == 0 && *(int *)(self + 0xcc) == 0) {
+        lVar6 = now_ms();
+        *(longlong *)(self + 200) = lVar6;
       }
       else {
-        lVar6 = FUN_0004be44();
-        lVar6 = lVar6 - *(longlong *)(param_1 + 200);
+        lVar6 = now_ms();
+        lVar6 = lVar6 - *(longlong *)(self + 200);
         iVar3 = (int)((ulonglong)lVar6 >> 0x20);
         bVar4 = iVar3 == 0;
         if (iVar3 == 0) {
           bVar4 = (undefined1 *)lVar6 < &DAT_004c4b40;
         }
         if (!bVar4) {
-          ceres_24f8a8((undefined4 *)(auStack_358),
+          glog_LogMessage_ctor((undefined4 *)(log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/adebug/adebug_helper.cpp")
                        ,(undefined4)(0x17b));
-          poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_358)));
+          poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
           std____ostream_insert_char_std__char_traits_char
                     (poVar2,"eslam position running with ",0x1c);
           dVar5 = BITCAST(double, VCVT_U32_TO_F64
-                                    (*(undefined4 *)(param_1 + 0xc4),(byte)(in_fpscr >> 0x16) & 3));
-          lVar6 = FUN_0004be44();
-          uVar7 = __aeabi_ul2d(lVar6 - *(longlong *)(param_1 + 200));
+                                    (*(undefined4 *)(self + 0xc4),(byte)(in_fpscr >> 0x16) & 3));
+          lVar6 = now_ms();
+          uVar7 = __aeabi_ul2d(lVar6 - *(longlong *)(self + 200));
           poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double
                              ((dVar5 * 1000000.0) /
                               BITCAST(double, ((uVar7 & 0xffffffff00000000) + (uVar7 & 0xffffffff)))));
           std____ostream_insert_char_std__char_traits_char(poVar2,"fps\n",4);
-          ceres_24ff84((undefined4 *)(auStack_358));
-          lVar6 = FUN_0004be44();
-          *(longlong *)(param_1 + 200) = lVar6;
-          *(undefined4 *)(param_1 + 0xc4) = 0;
+          glog_LogMessage_dtor((undefined4 *)(log_msg));
+          lVar6 = now_ms();
+          *(longlong *)(self + 200) = lVar6;
+          *(undefined4 *)(self + 0xc4) = 0;
         }
       }
     }
@@ -1166,18 +1166,18 @@ void FUN_000ee8a0(int param_1,undefined4 param_2,uint param_3,int *param_4,int p
     break;
   case 6:
     local_350 = 3;
-    local_34c = FUN_000a2ae0();
+    local_34c = robot_cfg_width_mm();
     goto LAB_000eeaa2;
   case 7:
     local_350 = 4;
-    local_34c = FUN_000a2ae0();
+    local_34c = robot_cfg_width_mm();
 LAB_000eeaa2:
     local_34c = local_34c / 2000.0;
     FUN_000f30d4();
     return;
   case 8:
     local_350 = 1;
-    local_34c = FUN_000a2ae0();
+    local_34c = robot_cfg_width_mm();
     local_348 = *param_4;
     local_344 = param_4[1];
     local_340 = param_4[2];
@@ -1195,7 +1195,7 @@ LAB_000eeaa2:
     else {
       local_350 = 2;
     }
-    local_34c = FUN_000a2ae0();
+    local_34c = robot_cfg_width_mm();
     local_348 = param_4[1];
     local_34c = local_34c / 2000.0;
     local_344 = param_4[2];
@@ -1217,16 +1217,16 @@ LAB_000eeaa2:
     FUN_000f30d4();
     break;
   case 0xe:
-    if (*(uint *)(param_1 + 0xd0) < param_3) {
+    if (*(uint *)(self + 0xd0) < param_3) {
       local_34c = BITCAST(float, (int)(short)param_4[1]);
       local_348 = (int)*(short *)((int)param_4 + 6);
       local_350 = *param_4;
       local_344 = (uint)*(ushort *)(param_4 + 2);
       local_340 = (uint)*(ushort *)((int)param_4 + 10);
-      *(uint *)(param_1 + 0xd0) = param_3;
+      *(uint *)(self + 0xd0) = param_3;
       local_33c = (int)(short)param_4[3];
       local_338 = (int)*(short *)((int)param_4 + 0xe);
-      FUN_000f30c4();
+      AdebugHelper_send_eslam_state_helper_2();
       local_34c = BITCAST(float, (int)(short)param_4[5]);
       local_350 = param_4[4];
       local_344 = (uint)*(ushort *)(param_4 + 6);
@@ -1234,36 +1234,36 @@ LAB_000eeaa2:
       local_340 = (uint)*(ushort *)((int)param_4 + 0x1a);
       local_33c = (int)(short)param_4[7];
       local_338 = (int)*(short *)((int)param_4 + 0x1e);
-      FUN_000f30c4();
-      *(int *)(param_1 + 0xd4) = *(int *)(param_1 + 0xd4) + 2;
-      lVar6 = FUN_0004be44();
-      if (*(int *)(param_1 + 0xd8) == 0 && *(int *)(param_1 + 0xdc) == 0) {
-        *(longlong *)(param_1 + 0xd8) = lVar6;
+      AdebugHelper_send_eslam_state_helper_2();
+      *(int *)(self + 0xd4) = *(int *)(self + 0xd4) + 2;
+      lVar6 = now_ms();
+      if (*(int *)(self + 0xd8) == 0 && *(int *)(self + 0xdc) == 0) {
+        *(longlong *)(self + 0xd8) = lVar6;
       }
       else {
-        lVar1 = lVar6 - *(longlong *)(param_1 + 0xd8);
+        lVar1 = lVar6 - *(longlong *)(self + 0xd8);
         iVar3 = (int)((ulonglong)lVar1 >> 0x20);
         bVar4 = iVar3 == 0;
         if (iVar3 == 0) {
           bVar4 = (undefined1 *)lVar1 < &DAT_004c4b40;
         }
         if (!bVar4) {
-          ceres_24f8a8((undefined4 *)(auStack_358),
+          glog_LogMessage_ctor((undefined4 *)(log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/adebug/adebug_helper.cpp")
                        ,(undefined4)(0x1d1));
-          poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_358)));
+          poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
           std____ostream_insert_char_std__char_traits_char(poVar2,"eslam vels running with ",0x18)
           ;
           dVar5 = BITCAST(double, VCVT_U32_TO_F64
-                                    (*(undefined4 *)(param_1 + 0xd4),(byte)(in_fpscr >> 0x16) & 3));
-          uVar7 = __aeabi_ul2d(lVar6 - *(longlong *)(param_1 + 0xd8));
+                                    (*(undefined4 *)(self + 0xd4),(byte)(in_fpscr >> 0x16) & 3));
+          uVar7 = __aeabi_ul2d(lVar6 - *(longlong *)(self + 0xd8));
           poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double
                              ((dVar5 * 1000000.0) /
                               BITCAST(double, ((uVar7 & 0xffffffff00000000) + (uVar7 & 0xffffffff)))));
           std____ostream_insert_char_std__char_traits_char(poVar2,"fps\n",4);
-          ceres_24ff84((undefined4 *)(auStack_358));
-          *(longlong *)(param_1 + 0xd8) = lVar6;
-          *(undefined4 *)(param_1 + 0xd4) = 0;
+          glog_LogMessage_dtor((undefined4 *)(log_msg));
+          *(longlong *)(self + 0xd8) = lVar6;
+          *(undefined4 *)(self + 0xd4) = 0;
         }
       }
     }
@@ -1289,44 +1289,44 @@ LAB_000eeaa2:
   return;
 }
 
-// ---- FUN_000eedf0 @ 0xeedf0 [boundary]
-void FUN_000eedf0(void)
+// ---- AdebugHelper_init_fragment @ 0xeedf0 [boundary]
+void AdebugHelper_init_fragment(void)
 
 {
   int iVar1;
-  uint uVar2;
-  int *piVar3;
+  uint env_flag;
+  int *new_obj;
   int extraout_r0 = 0; /* register value undefined in the original */
-  float fVar4;
+  float robot_width_mm;
   undefined4 *local_30;
   undefined4 local_2c;
   undefined4 local_28;
   undefined1 local_24;
   
-  uVar2 = FUN_0004badc((char *)("HOSLAM_ENABLE_ADEBUG_FRAGMENT"),(uint)(0));
-  if ((uVar2 == 0) && (FUN_0018ff34(), extraout_r0 == 0)) {
+  env_flag = getenv_bool((char *)("HOSLAM_ENABLE_ADEBUG_FRAGMENT"),(uint)(0));
+  if ((env_flag == 0) && (zlog_is_enabled(), extraout_r0 == 0)) {
     return;
   }
-  FUN_000f2370();
+  adebug_set_mode_local();
   local_28 = 0x52434d41;
   local_2c = 4;
   local_24 = 0;
   local_30 = (__typeof__(local_30))(&local_28);
-  piVar3 = (__typeof__(piVar3))(operator_new(0x1c));
-  FUN_000f723c((undefined4 *)(piVar3),(undefined4 *)(&local_30));
+  new_obj = (__typeof__(new_obj))(operator_new(0x1c));
+  string_construct_f723c((undefined4 *)(new_obj),(undefined4 *)(&local_30));
   if (local_30 != &local_28) {
     operator_delete(local_30);
   }
-  FUN_000f2b44((int *)(piVar3),(int)(1));
+  adebug_object_buffer_push((int *)(new_obj),(int)(1));
   iVar1 = DAT_004a5b78;
   DAT_004a5b78 = DAT_004a5b78 + 1;
   if (iVar1 < 6) {
     return;
   }
-  fVar4 = FUN_000a2ae0();
-  piVar3 = (__typeof__(piVar3))(operator_new(0x18));
-  FUN_000f72d0((undefined4)((fVar4 / 2000.0) * 5.0),(undefined4)(0x3dcccccd),(undefined4 *)(piVar3),(undefined4)(1));
-  FUN_000f2b44((int *)(piVar3),(int)(1));
+  robot_width_mm = robot_cfg_width_mm();
+  new_obj = (__typeof__(new_obj))(operator_new(0x18));
+  FUN_000f72d0((undefined4)((robot_width_mm / 2000.0) * 5.0),(undefined4)(0x3dcccccd),(undefined4 *)(new_obj),(undefined4)(1));
+  adebug_object_buffer_push((int *)(new_obj),(int)(1));
   DAT_004a5b78 = 0;
   return;
 }
@@ -1335,10 +1335,10 @@ void FUN_000eedf0(void)
 void adebug_helper_log_eeeec(char *fmt,...)
 
 {
-  bool bVar1;
+  bool debug_enabled;
   bool bVar2;
-  uint uVar3;
-  int iVar4;
+  uint env_flag;
+  int lock_ret;
   undefined4 in_r1 = 0; /* register value undefined in the original */
   undefined4 in_r2 = 0; /* register value undefined in the original */
   undefined4 in_r3 = 0; /* register value undefined in the original */
@@ -1350,36 +1350,36 @@ void adebug_helper_log_eeeec(char *fmt,...)
   uStack_c = in_r1;
   uStack_8 = in_r2;
   uStack_4 = in_r3;
-  uVar3 = FUN_0004badc((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
-  bVar1 = FUN_0004be1c();
-  bVar2 = FUN_000f2e7c();
-  if ((uVar3 & bVar1 & (uint)bVar2) != 0) {
+  env_flag = getenv_bool((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
+  debug_enabled = is_debug_enabled();
+  bVar2 = tiny_leaf_f2e7c();
+  if ((env_flag & debug_enabled & (uint)bVar2) != 0) {
     DataMemoryBarrier(0x1b);
-    if ((-1 < (int)((uint)DAT_004a5970 << 0x1f)) && (iVar4 = __cxa_guard_acquire(), iVar4 != 0)) {
-      FUN_000ee2e4((undefined1 *)(&DAT_004a5b80));
+    if ((-1 < (int)((uint)DAT_004a5970 << 0x1f)) && (lock_ret = __cxa_guard_acquire(), lock_ret != 0)) {
+      AdebugHelper_ctor((undefined1 *)(&DAT_004a5b80));
       __cxa_guard_release(&DAT_004a5970);
       __aeabi_atexit(&DAT_004a5b80,0xedf79,&DAT_004687e8);
     }
-    uVar3 = FUN_0004badc((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
-    bVar1 = FUN_0004be1c();
-    bVar2 = FUN_000f2e7c();
+    env_flag = getenv_bool((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
+    debug_enabled = is_debug_enabled();
+    bVar2 = tiny_leaf_f2e7c();
     puVar5 = (__typeof__(puVar5))((undefined1 *)0x0);
-    if ((uVar3 & bVar1 & (uint)bVar2) != 0) {
+    if ((env_flag & debug_enabled & (uint)bVar2) != 0) {
       DataMemoryBarrier(0x1b);
-      if (((int)((uint)DAT_004a5970 << 0x1f) < 0) || (iVar4 = __cxa_guard_acquire(), iVar4 == 0)) {
+      if (((int)((uint)DAT_004a5970 << 0x1f) < 0) || (lock_ret = __cxa_guard_acquire(), lock_ret == 0)) {
         puVar5 = (__typeof__(puVar5))(&DAT_004a5b80);
       }
       else {
-        FUN_000ee2e4((undefined1 *)(&DAT_004a5b80));
+        AdebugHelper_ctor((undefined1 *)(&DAT_004a5b80));
         __cxa_guard_release(&DAT_004a5970);
         puVar5 = (__typeof__(puVar5))(&DAT_004a5b80);
         __aeabi_atexit(&DAT_004a5b80,0xedf79,&DAT_004687e8);
       }
     }
-    iVar4 = pthread_mutex_lock((pthread_mutex_t *)(puVar5 + 0xa8));
-    if (iVar4 != 0) {
+    lock_ret = pthread_mutex_lock((pthread_mutex_t *)(puVar5 + 0xa8));
+    if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-      std____throw_system_error(iVar4);
+      std____throw_system_error(lock_ret);
     }
     vsnprintf(&DAT_004a5978,0x200,fmt,&uStack_c);
     FUN_000f30b4();
@@ -1396,7 +1396,7 @@ void ADebugLogSink_vf02(undefined4 param_1,int param_2,undefined4 param_3,char *
   undefined1 *local_28 [2];
   undefined1 auStack_20 [20];
   
-  glog_250b4c((undefined4)(local_28),(int)(param_2),(char *)(param_4),(int)(param_5),(int *)(param_6),(char *)(param_7),(uint)(param_8));
+  glog_LogSink_ToString((undefined4)(local_28),(int)(param_2),(char *)(param_4),(int)(param_5),(int *)(param_6),(char *)(param_7),(uint)(param_8));
   adebug_helper_log_eeeec((char *)("%s"),local_28[0]);
   if (local_28[0] != auStack_20) {
     operator_delete(local_28[0]);
@@ -1404,54 +1404,54 @@ void ADebugLogSink_vf02(undefined4 param_1,int param_2,undefined4 param_3,char *
   return;
 }
 
-// ---- FUN_000ef0c8 @ 0xef0c8 [boundary]
-void FUN_000ef0c8(void)
+// ---- AdebugHelper_flush_on_exit @ 0xef0c8 [boundary]
+void AdebugHelper_flush_on_exit(void)
 
 {
-  bool bVar1;
+  bool debug_enabled;
   bool bVar2;
-  uint uVar3;
-  int iVar4;
+  uint env_flag;
+  int lock_ret;
   undefined1 *puVar5;
   undefined1 *puVar6;
   
-  uVar3 = FUN_0004badc((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
-  bVar1 = FUN_0004be1c();
-  bVar2 = FUN_000f2e7c();
-  if ((uVar3 & bVar1 & (uint)bVar2) != 0) {
+  env_flag = getenv_bool((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
+  debug_enabled = is_debug_enabled();
+  bVar2 = tiny_leaf_f2e7c();
+  if ((env_flag & debug_enabled & (uint)bVar2) != 0) {
     DataMemoryBarrier(0x1b);
-    if ((-1 < (int)((uint)DAT_004a5970 << 0x1f)) && (iVar4 = __cxa_guard_acquire(), iVar4 != 0)) {
-      FUN_000ee2e4((undefined1 *)(&DAT_004a5b80));
+    if ((-1 < (int)((uint)DAT_004a5970 << 0x1f)) && (lock_ret = __cxa_guard_acquire(), lock_ret != 0)) {
+      AdebugHelper_ctor((undefined1 *)(&DAT_004a5b80));
       __cxa_guard_release(&DAT_004a5970);
       __aeabi_atexit(&DAT_004a5b80,0xedf79,&DAT_004687e8);
     }
-    uVar3 = FUN_0004badc((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
-    bVar1 = FUN_0004be1c();
-    bVar2 = FUN_000f2e7c();
+    env_flag = getenv_bool((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
+    debug_enabled = is_debug_enabled();
+    bVar2 = tiny_leaf_f2e7c();
     puVar6 = (__typeof__(puVar6))((undefined1 *)0x0);
-    if ((uVar3 & bVar1 & (uint)bVar2) != 0) {
+    if ((env_flag & debug_enabled & (uint)bVar2) != 0) {
       DataMemoryBarrier(0x1b);
-      if (((int)((uint)DAT_004a5970 << 0x1f) < 0) || (iVar4 = __cxa_guard_acquire(), iVar4 == 0)) {
+      if (((int)((uint)DAT_004a5970 << 0x1f) < 0) || (lock_ret = __cxa_guard_acquire(), lock_ret == 0)) {
         puVar6 = (__typeof__(puVar6))(&DAT_004a5b80);
       }
       else {
-        FUN_000ee2e4((undefined1 *)(&DAT_004a5b80));
+        AdebugHelper_ctor((undefined1 *)(&DAT_004a5b80));
         __cxa_guard_release(&DAT_004a5970);
         puVar6 = (__typeof__(puVar6))(&DAT_004a5b80);
         __aeabi_atexit(&DAT_004a5b80,0xedf79,&DAT_004687e8);
       }
     }
     puts("emergency send");
-    iVar4 = pthread_mutex_lock((pthread_mutex_t *)(puVar6 + 0xe0));
-    if (iVar4 != 0) {
+    lock_ret = pthread_mutex_lock((pthread_mutex_t *)(puVar6 + 0xe0));
+    if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-      std____throw_system_error(iVar4);
+      std____throw_system_error(lock_ret);
     }
-    puVar5 = (__typeof__(puVar5))(FUN_000f329c());
+    puVar5 = (__typeof__(puVar5))(tiny_leaf_f329c());
     (**(code **)(puVar5 + 0x8014))();
     pthread_mutex_unlock((pthread_mutex_t *)(puVar6 + 0xe0));
   }
-  FUN_000f3fcc();
+  emergency_write();
   return;
 }
 

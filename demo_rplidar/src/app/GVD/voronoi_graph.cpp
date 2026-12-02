@@ -3,8 +3,8 @@
 // Address range 0x1890f8-0x18b08c, 16 functions; attribution evidence: anchor 8, between 3, boundary 5
 #include "decomp.hpp"
 
-// ---- FUN_001890f8 @ 0x1890f8 [boundary]
-_Rb_tree_node_base * FUN_001890f8(int param_1,_Rb_tree_node_base *param_2,undefined4 *param_3)
+// ---- VoronoiGraph_map_insert_node @ 0x1890f8 [boundary]
+_Rb_tree_node_base * VoronoiGraph_map_insert_node(int self,_Rb_tree_node_base *param_2,undefined4 *param_3)
 
 {
   bool bVar1;
@@ -17,23 +17,23 @@ _Rb_tree_node_base * FUN_001890f8(int param_1,_Rb_tree_node_base *param_2,undefi
   _Rb_tree_node_base *p_Var8;
   
   p_Var2 = (__typeof__(p_Var2))(operator_new(0x18));
-  p_Var8 = (__typeof__(p_Var8))((_Rb_tree_node_base *)(param_1 + 4));
+  p_Var8 = (__typeof__(p_Var8))((_Rb_tree_node_base *)(self + 4));
   p_Var3 = (__typeof__(p_Var3))((_Rb_tree_node_base *)0x0);
   iVar7 = *(int *)*param_3;
   *(undefined4 *)(p_Var2 + 0x14) = 0;
   *(int *)(p_Var2 + 0x10) = iVar7;
   if (param_2 == p_Var8) {
     p_Var6 = (__typeof__(p_Var6))((_Rb_tree_node_base *)0x0);
-    if (*(int *)(param_1 + 0x14) != 0) {
-      p_Var4 = (__typeof__(p_Var4))(*(_Rb_tree_node_base **)(param_1 + 0x10));
+    if (*(int *)(self + 0x14) != 0) {
+      p_Var4 = (__typeof__(p_Var4))(*(_Rb_tree_node_base **)(self + 0x10));
       p_Var6 = (__typeof__(p_Var6))(*(_Rb_tree_node_base **)(p_Var4 + 0x10));
       if ((int)p_Var6 < iVar7) goto LAB_00189144;
     }
-    p_Var4 = (__typeof__(p_Var4))(*(_Rb_tree_node_base **)(param_1 + 8));
-    if (*(_Rb_tree_node_base **)(param_1 + 8) == (_Rb_tree_node_base *)0x0) {
+    p_Var4 = (__typeof__(p_Var4))(*(_Rb_tree_node_base **)(self + 8));
+    if (*(_Rb_tree_node_base **)(self + 8) == (_Rb_tree_node_base *)0x0) {
       p_Var4 = (__typeof__(p_Var4))(p_Var8);
 LAB_001891ce:
-      if (*(_Rb_tree_node_base **)(param_1 + 0xc) != p_Var4) {
+      if (*(_Rb_tree_node_base **)(self + 0xc) != p_Var4) {
 LAB_001891d4:
         param_2 = (__typeof__(param_2))((_Rb_tree_node_base *)std___Rb_tree_decrement(p_Var4));
         iVar5 = *(int *)(param_2 + 0x10);
@@ -73,7 +73,7 @@ LAB_00189144:
   }
   else {
     if (iVar7 < *(int *)(param_2 + 0x10)) {
-      p_Var3 = (__typeof__(p_Var3))(*(_Rb_tree_node_base **)(param_1 + 0xc));
+      p_Var3 = (__typeof__(p_Var3))(*(_Rb_tree_node_base **)(self + 0xc));
       if (param_2 != p_Var3) {
         p_Var4 = (__typeof__(p_Var4))((_Rb_tree_node_base *)std___Rb_tree_decrement(param_2));
         p_Var6 = (__typeof__(p_Var6))(*(_Rb_tree_node_base **)(p_Var4 + 0x10));
@@ -82,8 +82,8 @@ LAB_00189144:
           if (*(int *)(p_Var4 + 0xc) == 0) goto LAB_00189144;
           goto LAB_00189140;
         }
-        p_Var4 = (__typeof__(p_Var4))(*(_Rb_tree_node_base **)(param_1 + 8));
-        if (*(_Rb_tree_node_base **)(param_1 + 8) != (_Rb_tree_node_base *)0x0) {
+        p_Var4 = (__typeof__(p_Var4))(*(_Rb_tree_node_base **)(self + 8));
+        if (*(_Rb_tree_node_base **)(self + 8) != (_Rb_tree_node_base *)0x0) {
           while( true ) {
             iVar5 = *(int *)(p_Var4 + 0x10);
             if (iVar7 < iVar5) {
@@ -109,7 +109,7 @@ LAB_00189140:
       goto LAB_00189144;
     }
     if (iVar7 <= *(int *)(param_2 + 0x10)) goto LAB_00189198;
-    if (param_2 != *(_Rb_tree_node_base **)(param_1 + 0x10)) {
+    if (param_2 != *(_Rb_tree_node_base **)(self + 0x10)) {
       p_Var3 = (__typeof__(p_Var3))((_Rb_tree_node_base *)std___Rb_tree_increment(param_2));
       p_Var6 = (__typeof__(p_Var6))(*(_Rb_tree_node_base **)(p_Var3 + 0x10));
       if (iVar7 < (int)p_Var6) {
@@ -117,8 +117,8 @@ LAB_00189140:
         if (*(int *)(param_2 + 0xc) != 0) goto LAB_00189144;
         goto LAB_00189154;
       }
-      p_Var4 = (__typeof__(p_Var4))(*(_Rb_tree_node_base **)(param_1 + 8));
-      if (*(_Rb_tree_node_base **)(param_1 + 8) == (_Rb_tree_node_base *)0x0) {
+      p_Var4 = (__typeof__(p_Var4))(*(_Rb_tree_node_base **)(self + 8));
+      if (*(_Rb_tree_node_base **)(self + 8) == (_Rb_tree_node_base *)0x0) {
         p_Var4 = (__typeof__(p_Var4))(p_Var8);
       }
       else {
@@ -135,7 +135,7 @@ LAB_00189140:
         }
         if (iVar5 <= iVar7) goto LAB_00189200;
       }
-      if (*(_Rb_tree_node_base **)(param_1 + 0xc) == p_Var4) goto LAB_00189206;
+      if (*(_Rb_tree_node_base **)(self + 0xc) == p_Var4) goto LAB_00189206;
       goto LAB_001891d4;
     }
   }
@@ -148,27 +148,27 @@ LAB_00189154:
   }
 LAB_0018915e:
   std___Rb_tree_insert_and_rebalance(bVar1,p_Var2,param_2,p_Var8);
-  *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + 1;
+  *(int *)(self + 0x14) = *(int *)(self + 0x14) + 1;
   return (_Rb_tree_node_base *)(p_Var2);
 }
 
-// ---- FUN_00189244 @ 0x189244 [anchor]
-void FUN_00189244(int *param_1,int *param_2,int param_3)
+// ---- VoronoiGraph_addNode @ 0x189244 [anchor]
+void VoronoiGraph_addNode(int *self,int *param_2,int param_3)
 
 {
   undefined4 *puVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   int iVar3;
   int iVar4;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
-  if ((param_3 < 0) || (*param_1 <= param_3)) {
-    ceres_24f8a8((undefined4 *)(auStack_20),
+  if ((param_3 < 0) || (*self <= param_3)) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp"),
                  (undefined4)(0x224));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-    std__operator(poVar2,"\n\t\taddNode size wrong\n");
-    ceres_24ff84((undefined4 *)(auStack_20));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,"\n\t\taddNode size wrong\n");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     puVar1 = (__typeof__(puVar1))((undefined4 *)__cxa_allocate_exception(4));
     *puVar1 = "\n\t\taddNode size wrong\n";
                     /* WARNING: Subroutine does not return */
@@ -177,7 +177,7 @@ void FUN_00189244(int *param_1,int *param_2,int param_3)
   if (*param_2 == 1) {
     puVar1 = (__typeof__(puVar1))(operator_new(0x40));
     iVar3 = param_2[2];
-    iVar4 = param_1[0xf];
+    iVar4 = self[0xf];
     puVar1[4] = param_2[1];
     puVar1[6] = param_3;
     puVar1[5] = iVar3;
@@ -199,7 +199,7 @@ void FUN_00189244(int *param_1,int *param_2,int param_3)
   else if (*param_2 == 0) {
     puVar1 = (__typeof__(puVar1))(operator_new(0x40));
     iVar3 = param_2[2];
-    iVar4 = param_1[0xf];
+    iVar4 = self[0xf];
     puVar1[4] = param_2[1];
     puVar1[6] = param_3;
     puVar1[9] = 0;
@@ -222,8 +222,8 @@ void FUN_00189244(int *param_1,int *param_2,int param_3)
   return;
 }
 
-// ---- FUN_00189338 @ 0x189338 [between]
-void FUN_00189338(int param_1,int *param_2)
+// ---- vector_int_copy @ 0x189338 [between]
+void vector_int_copy(int param_1,int *param_2)
 
 {
   void *pvVar1;
@@ -293,8 +293,8 @@ LAB_00189376:
   return;
 }
 
-// ---- FUN_001893f0 @ 0x1893f0 [between]
-void FUN_001893f0(undefined4 param_1,int *param_2)
+// ---- VoronoiGraph_compute_edge_lengths @ 0x1893f0 [between]
+void VoronoiGraph_compute_edge_lengths(undefined4 param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -382,86 +382,86 @@ LAB_00189470:
   return;
 }
 
-// ---- FUN_0018950c @ 0x18950c [anchor]
-void FUN_0018950c(int param_1,int *param_2)
+// ---- VoronoiGraph_no_stem_found @ 0x18950c [anchor]
+void VoronoiGraph_no_stem_found(int self,int *param_2)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  if ((uint)(*(int *)(param_1 + 0x4c) - *(int *)(param_1 + 0x48)) >> 4 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_18),
+  if ((uint)(*(int *)(self + 0x4c) - *(int *)(self + 0x48)) >> 4 == 0) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp"),
                  (undefined4)(0x23f));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-    std____ostream_insert_char_std__char_traits_char(poVar1,"\n\t\tNo Stem found.\n",0x12);
-    ceres_24ff84((undefined4 *)(auStack_18));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"\n\t\tNo Stem found.\n",0x12);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
-  FUN_0017f418((int *)(param_2),(int *)((int *)(param_1 + 0x48)));
+  vector_branch_copy((int *)(param_2),(int *)((int *)(self + 0x48)));
   return;
 }
 
-// ---- FUN_00189564 @ 0x189564 [anchor]
-void FUN_00189564(int param_1,int *param_2)
+// ---- VoronoiGraph_no_stem_found_2 @ 0x189564 [anchor]
+void VoronoiGraph_no_stem_found_2(int self,int *param_2)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  if ((uint)(*(int *)(param_1 + 0x58) - *(int *)(param_1 + 0x54)) >> 4 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_18),
+  if ((uint)(*(int *)(self + 0x58) - *(int *)(self + 0x54)) >> 4 == 0) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp"),
                  (undefined4)(0x24a));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-    std____ostream_insert_char_std__char_traits_char(poVar1,"\n\t\tNo Stem found.\n",0x12);
-    ceres_24ff84((undefined4 *)(auStack_18));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"\n\t\tNo Stem found.\n",0x12);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
-  FUN_0017f418((int *)(param_2),(int *)((int *)(param_1 + 0x54)));
+  vector_branch_copy((int *)(param_2),(int *)((int *)(self + 0x54)));
   return;
 }
 
-// ---- FUN_001895bc @ 0x1895bc [anchor]
-void FUN_001895bc(int param_1,int *param_2)
+// ---- VoronoiGraph_no_branch_found @ 0x1895bc [anchor]
+void VoronoiGraph_no_branch_found(int self,int *param_2)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  if ((uint)(*(int *)(param_1 + 100) - *(int *)(param_1 + 0x60)) >> 4 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_18),
+  if ((uint)(*(int *)(self + 100) - *(int *)(self + 0x60)) >> 4 == 0) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp"),
                  (undefined4)(0x254));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
-              (poVar1,"\n\t\tNo Branch found. Roaming.\n",0x1d);
-    ceres_24ff84((undefined4 *)(auStack_18));
+              (log_stream,"\n\t\tNo Branch found. Roaming.\n",0x1d);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
-  FUN_0017f418((int *)(param_2),(int *)((int *)(param_1 + 0x60)));
+  vector_branch_copy((int *)(param_2),(int *)((int *)(self + 0x60)));
   return;
 }
 
-// ---- FUN_00189614 @ 0x189614 [anchor]
-void FUN_00189614(int param_1,int *param_2)
+// ---- VoronoiGraph_no_branch_found_2 @ 0x189614 [anchor]
+void VoronoiGraph_no_branch_found_2(int self,int *param_2)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  if ((uint)(*(int *)(param_1 + 0x70) - *(int *)(param_1 + 0x6c)) >> 4 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_18),
+  if ((uint)(*(int *)(self + 0x70) - *(int *)(self + 0x6c)) >> 4 == 0) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp"),
                  (undefined4)(0x25f));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
-              (poVar1,"\n\t\tNo Branch found. Roaming.\n",0x1d);
-    ceres_24ff84((undefined4 *)(auStack_18));
+              (log_stream,"\n\t\tNo Branch found. Roaming.\n",0x1d);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
-  FUN_0017f418((int *)(param_2),(int *)((int *)(param_1 + 0x6c)));
+  vector_branch_copy((int *)(param_2),(int *)((int *)(self + 0x6c)));
   return;
 }
 
-// ---- FUN_0018966c @ 0x18966c [between]
-void FUN_0018966c(int *param_1,undefined4 *param_2)
+// ---- vector_int_push_back @ 0x18966c [between]
+void vector_int_push_back(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -509,84 +509,84 @@ LAB_001896c0:
   return;
 }
 
-// ---- FUN_001896e8 @ 0x1896e8 [anchor]
-void FUN_001896e8(int *param_1,int param_2,int param_3)
+// ---- VoronoiGraph_setNodeNext @ 0x1896e8 [anchor]
+void VoronoiGraph_setNodeNext(int *self,int param_2,int param_3)
 
 {
   int iVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   undefined4 *puVar3;
-  undefined4 local_18 [3];
+  undefined4 log_msg [3];
   
-  if (*param_1 <= param_3 || (*param_1 <= param_2 || (param_3 < 0 || param_2 < 0))) {
-    ceres_24f8a8((undefined4 *)(local_18),
+  if (*self <= param_3 || (*self <= param_2 || (param_3 < 0 || param_2 < 0))) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp"),
                  (undefined4)(0x97));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)local_18)));
-    std__operator(poVar2,"\n\t\tsetNodeNext size wrong\n");
-    ceres_24ff84((undefined4 *)(local_18));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,"\n\t\tsetNodeNext size wrong\n");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     puVar3 = (__typeof__(puVar3))((undefined4 *)__cxa_allocate_exception(4));
     *puVar3 = "\n\t\tsetNodeNext size wrong\n";
                     /* WARNING: Subroutine does not return */
     __cxa_throw(puVar3,&char_const___typeinfo,0);
   }
-  iVar1 = *(int *)(param_1[0xf] + param_2 * 4);
-  local_18[0] = *(undefined4 *)(param_1[0xf] + param_3 * 4);
+  iVar1 = *(int *)(self[0xf] + param_2 * 4);
+  log_msg[0] = *(undefined4 *)(self[0xf] + param_3 * 4);
   puVar3 = (__typeof__(puVar3))(*(undefined4 **)(iVar1 + 0x2c));
   if (puVar3 == *(undefined4 **)(iVar1 + 0x30)) {
-    FUN_0018966c((int *)((int *)(iVar1 + 0x28)),(undefined4 *)(local_18));
+    vector_int_push_back((int *)((int *)(iVar1 + 0x28)),(undefined4 *)(log_msg));
   }
   else {
     if (puVar3 != (undefined4 *)0x0) {
-      *puVar3 = local_18[0];
+      *puVar3 = log_msg[0];
     }
     *(undefined4 **)(iVar1 + 0x2c) = (__typeof__(*(undefined4 **)(iVar1 + 0x2c)))(puVar3 + 1);
   }
   return;
 }
 
-// ---- FUN_00189794 @ 0x189794 [anchor]
-void FUN_00189794(int *param_1,int param_2,int param_3)
+// ---- VoronoiGraph_setNodeSub @ 0x189794 [anchor]
+void VoronoiGraph_setNodeSub(int *self,int param_2,int param_3)
 
 {
   int iVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   undefined4 *puVar3;
-  undefined4 local_18 [3];
+  undefined4 log_msg [3];
   
-  if (*param_1 <= param_3 || (*param_1 <= param_2 || (param_3 < 0 || param_2 < 0))) {
-    ceres_24f8a8((undefined4 *)(local_18),
+  if (*self <= param_3 || (*self <= param_2 || (param_3 < 0 || param_2 < 0))) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp"),
                  (undefined4)(0x7d));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)local_18)));
-    std__operator(poVar2,"\n\t\tsetNodeSub size wrong\n");
-    ceres_24ff84((undefined4 *)(local_18));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,"\n\t\tsetNodeSub size wrong\n");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     puVar3 = (__typeof__(puVar3))((undefined4 *)__cxa_allocate_exception(4));
     *puVar3 = "\n\t\tsetNodeSub size wrong\n";
                     /* WARNING: Subroutine does not return */
     __cxa_throw(puVar3,&char_const___typeinfo,0);
   }
-  iVar1 = *(int *)(param_1[0xf] + param_2 * 4);
-  local_18[0] = *(undefined4 *)(param_1[0xf] + param_3 * 4);
+  iVar1 = *(int *)(self[0xf] + param_2 * 4);
+  log_msg[0] = *(undefined4 *)(self[0xf] + param_3 * 4);
   puVar3 = (__typeof__(puVar3))(*(undefined4 **)(iVar1 + 0x38));
   if (puVar3 == *(undefined4 **)(iVar1 + 0x3c)) {
-    FUN_0018966c((int *)((int *)(iVar1 + 0x34)),(undefined4 *)(local_18));
+    vector_int_push_back((int *)((int *)(iVar1 + 0x34)),(undefined4 *)(log_msg));
   }
   else {
     if (puVar3 != (undefined4 *)0x0) {
-      *puVar3 = local_18[0];
+      *puVar3 = log_msg[0];
     }
     *(undefined4 **)(iVar1 + 0x38) = (__typeof__(*(undefined4 **)(iVar1 + 0x38)))(puVar3 + 1);
   }
   return;
 }
 
-// ---- FUN_00189840 @ 0x189840 [anchor]
-void FUN_00189840(uint *param_1,int *param_2,int *param_3,int *param_4,int param_5)
+// ---- VoronoiGraph_createGraph @ 0x189840 [anchor]
+void VoronoiGraph_createGraph(uint *self,int *param_2,int *param_3,int *param_4,int param_5)
 
 {
   uint *puVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   uint uVar3;
   int iVar4;
   int *piVar5;
@@ -610,20 +610,20 @@ void FUN_00189840(uint *param_1,int *param_2,int *param_3,int *param_4,int param
   bool bVar23;
   undefined4 extraout_s0 = 0; /* register value undefined in the original */
   undefined4 extraout_s1 = 0; /* register value undefined in the original */
-  undefined4 auStack_f0 [2];
-  undefined4 auStack_e8 [2];
-  undefined4 auStack_e0 [2];
-  undefined4 auStack_d8 [2];
-  undefined4 auStack_d0 [2];
-  undefined4 auStack_c8 [2];
-  undefined4 auStack_c0 [2];
-  undefined4 auStack_b8 [2];
-  undefined4 auStack_b0 [2];
-  undefined4 auStack_a8 [2];
-  undefined4 auStack_a0 [2];
-  uint local_98;
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_8 [2];
+  undefined4 log_msg_9 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_4 [2];
+  undefined4 log_msg_11 [2];
+  undefined4 log_msg_5 [2];
+  undefined4 log_msg_13 [2];
+  undefined4 log_msg_6 [2];
+  undefined4 log_msg_7 [2];
+  uint log_msg_10;
   undefined4 local_94;
-  int local_90 [13];
+  int log_msg_12 [13];
   int *local_5c;
   undefined4 local_58;
   undefined4 local_54;
@@ -634,37 +634,37 @@ void FUN_00189840(uint *param_1,int *param_2,int *param_3,int *param_4,int param
   undefined4 local_40;
   undefined4 local_3c;
   
-  local_48 = (__typeof__(local_48))(local_90 + 10);
-  puVar1 = (__typeof__(puVar1))((uint *)(local_90 + 8));
-  local_90[8] = 0x42ff0000;
+  local_48 = (__typeof__(local_48))(log_msg_12 + 10);
+  puVar1 = (__typeof__(puVar1))((uint *)(log_msg_12 + 8));
+  log_msg_12[8] = 0x42ff0000;
   local_3c = 0;
   local_40 = 0;
-  local_90[0xb] = 0;
-  local_90[10] = 0;
-  local_90[9] = 0;
+  log_msg_12[0xb] = 0;
+  log_msg_12[10] = 0;
+  log_msg_12[9] = 0;
   local_50 = 0;
   local_54 = 0;
   local_58 = 0;
-  local_90[0xc] = 0;
+  log_msg_12[0xc] = 0;
   local_5c = (__typeof__(local_5c))((int *)0x0);
   local_4c = 0;
   local_44 = (__typeof__(local_44))(&local_40);
-  opencv_2829f4((undefined4 *)(local_90),(undefined4)(puVar1));
-  opencv_29c588((undefined4)(extraout_s0),(undefined4)(extraout_s1),(undefined4 *******)((undefined4 *******)(param_1 + 1)),(int *)(local_90));
+  opencv_2829f4((undefined4 *)(log_msg_12),(undefined4)(puVar1));
+  opencv_29c588((undefined4)(extraout_s0),(undefined4)(extraout_s1),(undefined4 *******)((undefined4 *******)(self + 1)),(int *)(log_msg_12));
   iVar4 = *param_3;
   uVar15 = 0;
   if ((param_3[1] - iVar4 >> 2) * -0x55555555 != 0) {
     iVar18 = 0;
     uVar15 = 0;
     do {
-      FUN_00189244((int *)((int *)param_1),(int *)((int *)(iVar4 + iVar18)),(int)(uVar15));
-      if ((int)*param_1 <= (int)uVar15) {
-        ceres_24f8a8((undefined4 *)(auStack_d8),
+      VoronoiGraph_addNode((int *)((int *)self),(int *)((int *)(iVar4 + iVar18)),(int)(uVar15));
+      if ((int)*self <= (int)uVar15) {
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                      ,(undefined4)(0x46));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_d8)));
-        std__operator(poVar2,"\n\t\tsetNodeType size wrong\n");
-        ceres_24ff84((undefined4 *)(auStack_d8));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+        std__operator(log_stream,"\n\t\tsetNodeType size wrong\n");
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
         puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
         *puVar20 = "\n\t\tsetNodeType size wrong\n";
                     /* WARNING: Subroutine does not return */
@@ -673,7 +673,7 @@ void FUN_00189840(uint *param_1,int *param_2,int *param_3,int *param_4,int param
       iVar4 = *param_3;
       iVar18 = iVar18 + 0xc;
       iVar9 = param_3[1];
-      iVar7 = *(int *)(param_1[0xf] + uVar15 * 4);
+      iVar7 = *(int *)(self[0xf] + uVar15 * 4);
       uVar15 = uVar15 + 1;
       *(undefined4 *)(iVar7 + 4) = 3;
       *(undefined4 *)(iVar7 + 8) = 3;
@@ -685,14 +685,14 @@ void FUN_00189840(uint *param_1,int *param_2,int *param_3,int *param_4,int param
     iVar7 = uVar15 << 2;
     uVar19 = 0;
     do {
-      FUN_00189244((int *)((int *)param_1),(int *)((int *)(iVar4 + iVar18)),(int)(uVar19 + uVar15));
-      if ((int)*param_1 <= (int)(uVar19 + uVar15)) {
-        ceres_24f8a8((undefined4 *)(auStack_d0),
+      VoronoiGraph_addNode((int *)((int *)self),(int *)((int *)(iVar4 + iVar18)),(int)(uVar19 + uVar15));
+      if ((int)*self <= (int)(uVar19 + uVar15)) {
+        glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                      ,(undefined4)(0x46));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_d0)));
-        std__operator(poVar2,"\n\t\tsetNodeType size wrong\n");
-        ceres_24ff84((undefined4 *)(auStack_d0));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
+        std__operator(log_stream,"\n\t\tsetNodeType size wrong\n");
+        glog_LogMessage_dtor((undefined4 *)(log_msg_2));
         puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
         *puVar20 = "\n\t\tsetNodeType size wrong\n";
                     /* WARNING: Subroutine does not return */
@@ -702,7 +702,7 @@ void FUN_00189840(uint *param_1,int *param_2,int *param_3,int *param_4,int param
       uVar19 = uVar19 + 1;
       iVar10 = param_4[1];
       iVar18 = iVar18 + 0xc;
-      iVar9 = *(int *)(param_1[0xf] + iVar7);
+      iVar9 = *(int *)(self[0xf] + iVar7);
       iVar7 = iVar7 + 4;
       *(undefined4 *)(iVar9 + 4) = 2;
       *(undefined4 *)(iVar9 + 8) = 2;
@@ -725,13 +725,13 @@ LAB_00189996:
     iVar9 = *(int *)(iVar9 + -4);
     if (iVar18 == 0) {
 LAB_00189a1e:
-      ceres_24f8a8((undefined4 *)(auStack_f0),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                    ,(undefined4)(0xde));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_f0)));
-      std____ostream_insert_char_std__char_traits_char(poVar2,"\n\t\tcreateGraph id wrong\n",0x18)
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"\n\t\tcreateGraph id wrong\n",0x18)
       ;
-      ceres_24ff84((undefined4 *)(auStack_f0));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_3));
     }
     else {
       iVar17 = iVar10;
@@ -779,11 +779,11 @@ LAB_0018998a:
           if (puVar12 <= puVar16) goto LAB_00189a52;
           goto LAB_00189996;
         }
-        if (((int)uVar15 < 0) || (uVar6 = *param_1, (int)uVar6 <= (int)uVar15)) {
-          FUN_0001bd14();
+        if (((int)uVar15 < 0) || (uVar6 = *self, (int)uVar6 <= (int)uVar15)) {
+          VoronoiGraph_throw_getNode_size_wrong();
           goto LAB_0018a282;
         }
-        uVar3 = param_1[0xf];
+        uVar3 = self[0xf];
         iVar4 = *(int *)(uVar3 + uVar15 * 4);
         if (*(int *)(iVar4 + 8) == 4) {
           uVar13 = ~uVar19 >> 0x1f;
@@ -792,12 +792,12 @@ LAB_0018998a:
           }
           *(undefined4 *)(iVar4 + 4) = 0;
           if (uVar13 == 0) {
-            ceres_24f8a8((undefined4 *)(auStack_c8),
+            glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                          ,(undefined4)(0x46));
-            poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_c8)));
-            std__operator(poVar2,"\n\t\tsetNodeType size wrong\n");
-            ceres_24ff84((undefined4 *)(auStack_c8));
+            log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
+            std__operator(log_stream,"\n\t\tsetNodeType size wrong\n");
+            glog_LogMessage_dtor((undefined4 *)(log_msg_4));
             puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
             *puVar20 = "\n\t\tsetNodeType size wrong\n";
                     /* WARNING: Subroutine does not return */
@@ -808,19 +808,19 @@ LAB_0018998a:
           *(undefined4 *)(iVar18 + 4) = 2;
           if (-1 < iVar4 && iVar4 < (int)uVar6) {
             *(undefined4 *)(iVar18 + 0x24) = *(undefined4 *)(uVar3 + iVar4 * 4);
-            FUN_00189794((int *)((int *)param_1),(int)(*(int *)(*(int *)(uVar3 + uVar15 * 4) + 0xc)),(int)(uVar19));
+            VoronoiGraph_setNodeSub((int *)((int *)self),(int)(*(int *)(*(int *)(uVar3 + uVar15 * 4) + 0xc)),(int)(uVar19));
             goto LAB_00189a3e;
           }
           goto LAB_0018a2d6;
         }
         *(undefined4 *)(iVar4 + 4) = 0;
         if ((int)uVar19 < 0 || (int)uVar6 <= (int)uVar19) {
-          ceres_24f8a8((undefined4 *)(auStack_b8),
+          glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                        ,(undefined4)(0x46));
-          poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_b8)));
-          std__operator(poVar2,"\n\t\tsetNodeType size wrong\n");
-          ceres_24ff84((undefined4 *)(auStack_b8));
+          log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
+          std__operator(log_stream,"\n\t\tsetNodeType size wrong\n");
+          glog_LogMessage_dtor((undefined4 *)(log_msg_5));
           puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
           *puVar20 = "\n\t\tsetNodeType size wrong\n";
                     /* WARNING: Subroutine does not return */
@@ -829,16 +829,16 @@ LAB_0018998a:
         iVar18 = *(int *)(uVar3 + uVar19 * 4);
         *(int *)(iVar18 + 0x24) = iVar4;
         *(undefined4 *)(iVar18 + 4) = 2;
-        FUN_00189794((int *)((int *)param_1),(int)(uVar15),(int)(uVar19));
+        VoronoiGraph_setNodeSub((int *)((int *)self),(int)(uVar15),(int)(uVar19));
       }
       else {
         if (uVar6 <= uVar19) goto LAB_0018998a;
-        if (((int)uVar19 < 0) || (uVar6 = *param_1, (int)uVar6 <= (int)uVar19)) {
-          FUN_0001bd14();
-          ceres_24ff84((undefined4 *)(puVar20));
+        if (((int)uVar19 < 0) || (uVar6 = *self, (int)uVar6 <= (int)uVar19)) {
+          VoronoiGraph_throw_getNode_size_wrong();
+          glog_LogMessage_dtor((undefined4 *)(puVar20));
           goto LAB_0018a226;
         }
-        uVar3 = param_1[0xf];
+        uVar3 = self[0xf];
         iVar4 = *(int *)(uVar3 + uVar19 * 4);
         if (*(int *)(iVar4 + 8) == 4) {
           bVar23 = uVar15 == 0;
@@ -855,19 +855,19 @@ LAB_0018998a:
             }
             *(undefined4 *)(iVar4 + 4) = 2;
             if (uVar13 == 0) {
-              ceres_24f8a8((undefined4 *)(auStack_a8),
+              glog_LogMessage_ctor((undefined4 *)(log_msg_6),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                            ,(undefined4)(0x70));
-              poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_a8)));
-              std__operator(poVar2,"\n\t\tsetNodeBelong size wrong\n");
-              ceres_24ff84((undefined4 *)(auStack_a8));
+              log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
+              std__operator(log_stream,"\n\t\tsetNodeBelong size wrong\n");
+              glog_LogMessage_dtor((undefined4 *)(log_msg_6));
               puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
               *puVar20 = "\n\t\tsetNodeBelong size wrong\n";
                     /* WARNING: Subroutine does not return */
               __cxa_throw(puVar20,&char_const___typeinfo,0);
             }
             *(undefined4 *)(iVar4 + 0x24) = *(undefined4 *)(uVar3 + uVar14 * 4);
-            FUN_00189794((int *)((int *)param_1),(int)(*(int *)(*(int *)(uVar3 + uVar19 * 4) + 0xc)),(int)(uVar15));
+            VoronoiGraph_setNodeSub((int *)((int *)self),(int)(*(int *)(*(int *)(uVar3 + uVar19 * 4) + 0xc)),(int)(uVar15));
             goto LAB_00189a3e;
           }
           goto LAB_0018a40e;
@@ -878,12 +878,12 @@ LAB_0018998a:
         }
         *(undefined4 *)(iVar4 + 4) = 0;
         if (bVar23 || ((int)uVar15 < 0 || (int)uVar6 < (int)uVar15)) {
-          ceres_24f8a8((undefined4 *)(auStack_a0),
+          glog_LogMessage_ctor((undefined4 *)(log_msg_7),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                        ,(undefined4)(0x46));
-          poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_a0)));
-          std__operator(poVar2,"\n\t\tsetNodeType size wrong\n");
-          ceres_24ff84((undefined4 *)(auStack_a0));
+          log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
+          std__operator(log_stream,"\n\t\tsetNodeType size wrong\n");
+          glog_LogMessage_dtor((undefined4 *)(log_msg_7));
           puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
           *puVar20 = "\n\t\tsetNodeType size wrong\n";
                     /* WARNING: Subroutine does not return */
@@ -892,7 +892,7 @@ LAB_0018998a:
         iVar18 = *(int *)(uVar3 + uVar15 * 4);
         *(int *)(iVar18 + 0x24) = iVar4;
         *(undefined4 *)(iVar18 + 4) = 2;
-        FUN_00189794((int *)((int *)param_1),(int)(uVar19),(int)(uVar15));
+        VoronoiGraph_setNodeSub((int *)((int *)self),(int)(uVar19),(int)(uVar15));
       }
     }
 LAB_00189a3e:
@@ -920,13 +920,13 @@ LAB_00189a52:
         iVar18 = *(int *)(iVar18 + -4);
         if (iVar7 == 0) {
 LAB_00189b02:
-          ceres_24f8a8((undefined4 *)(auStack_e8),
+          glog_LogMessage_ctor((undefined4 *)(log_msg_8),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                        ,(undefined4)(0x116));
-          poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_e8)));
+          log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_8)));
           std____ostream_insert_char_std__char_traits_char
-                    (poVar2,"\n\t\tcreateGraph id wrong\n",0x18);
-          ceres_24ff84((undefined4 *)(auStack_e8));
+                    (log_stream,"\n\t\tcreateGraph id wrong\n",0x18);
+          glog_LogMessage_dtor((undefined4 *)(log_msg_8));
         }
         else {
           iVar17 = iVar7;
@@ -965,13 +965,13 @@ LAB_00189af4:
              (((iVar18 == *(int *)(iVar21 + 0x14) && (iVar22 < *(int *)(iVar21 + 0x10))) ||
               (uVar15 = *(uint *)(iVar21 + 0x18), uVar15 == 0xffffffff || iVar10 == -1))))
           goto LAB_00189b02;
-          if ((iVar10 < 0) || (uVar19 = *param_1, (int)uVar19 <= iVar10)) {
+          if ((iVar10 < 0) || (uVar19 = *self, (int)uVar19 <= iVar10)) {
             puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
             *puVar20 = "\n\t\tgetNode size wrong\n";
                     /* WARNING: Subroutine does not return */
             __cxa_throw(puVar20,&char_const___typeinfo,0);
           }
-          uVar6 = param_1[0xf];
+          uVar6 = self[0xf];
           iVar18 = *(int *)(uVar6 + iVar10 * 4);
           iVar7 = *(int *)(iVar18 + 4);
           if (iVar7 == 3) {
@@ -980,14 +980,14 @@ LAB_00189af4:
               uVar3 = 0;
             }
             if (uVar3 == 0) {
-              FUN_0001bd14();
+              VoronoiGraph_throw_getNode_size_wrong();
               goto LAB_0018a4cc;
             }
             iVar9 = *(int *)(uVar6 + uVar15 * 4);
             iVar10 = *(int *)(iVar9 + 4);
             if (iVar10 != 0) goto LAB_00189d20;
             *(undefined4 *)(iVar18 + 4) = 1;
-            local_98 = *(uint *)(iVar18 + 0x10);
+            log_msg_10 = *(uint *)(iVar18 + 0x10);
             local_94 = *(undefined4 *)(iVar18 + 0x14);
           }
           else {
@@ -1004,34 +1004,34 @@ LAB_00189af4:
             iVar9 = *(int *)(uVar6 + uVar15 * 4);
             iVar10 = *(int *)(iVar9 + 4);
             if (iVar7 == 0 && iVar10 == 3) {
-              local_98 = *(uint *)(iVar9 + 0x10);
+              log_msg_10 = *(uint *)(iVar9 + 0x10);
               local_94 = *(undefined4 *)(iVar9 + 0x14);
               *(undefined4 *)(iVar9 + 4) = 1;
             }
             else {
 LAB_00189d20:
               if (iVar7 == 1 && iVar10 == 3) {
-                local_98 = *(uint *)(iVar9 + 0x10);
+                log_msg_10 = *(uint *)(iVar9 + 0x10);
                 local_94 = *(undefined4 *)(iVar9 + 0x14);
                 *(undefined4 *)(iVar9 + 4) = 1;
               }
               else {
                 if (iVar10 != 1 || iVar7 != 3) goto LAB_00189a6a;
                 *(undefined4 *)(iVar18 + 4) = 1;
-                local_98 = *(uint *)(iVar18 + 0x10);
+                log_msg_10 = *(uint *)(iVar18 + 0x10);
                 local_94 = *(undefined4 *)(iVar18 + 0x14);
               }
             }
           }
-          local_90[2] = 0;
-          local_90[3] = 0;
-          local_90[4] = 0;
-          local_90[5] = 0;
-          local_90[6] = 0;
-          local_90[7] = 0;
-          local_90[0] = 0;
-          local_90[1] = 0x406f4000;
-          opencv_2c5194((uint *)(puVar1),(uint *)(&local_98),(uint)(2),(undefined4)(local_90),(int)(1),(int)(8),(uint)(0));
+          log_msg_12[2] = 0;
+          log_msg_12[3] = 0;
+          log_msg_12[4] = 0;
+          log_msg_12[5] = 0;
+          log_msg_12[6] = 0;
+          log_msg_12[7] = 0;
+          log_msg_12[0] = 0;
+          log_msg_12[1] = 0x406f4000;
+          opencv_2c5194((uint *)(puVar1),(uint *)(&log_msg_10),(uint)(2),(undefined4)(log_msg_12),(int)(1),(int)(8),(uint)(0));
         }
         iVar4 = *param_2;
         puVar20 = (__typeof__(puVar20))((undefined4 *)(param_2[1] - iVar4));
@@ -1055,13 +1055,13 @@ LAB_00189dc8:
       iVar18 = *(int *)(iVar18 + -4);
       if (iVar7 == 0) {
 LAB_00189e42:
-        ceres_24f8a8((undefined4 *)(auStack_e0),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_9),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                      ,(undefined4)(0x143));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_e0)));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_9)));
         std____ostream_insert_char_std__char_traits_char
-                  (poVar2,"\n\t\tcreateGraph id wrong\n",0x18);
-        ceres_24ff84((undefined4 *)(auStack_e0));
+                  (log_stream,"\n\t\tcreateGraph id wrong\n",0x18);
+        glog_LogMessage_dtor((undefined4 *)(log_msg_9));
       }
       else {
         iVar17 = iVar7;
@@ -1100,14 +1100,14 @@ LAB_00189e36:
            (((iVar18 == *(int *)(iVar21 + 0x14) && (iVar10 < *(int *)(iVar21 + 0x10))) ||
             (iVar18 = *(int *)(iVar21 + 0x18), iVar18 == -1 || uVar15 == 0xffffffff))))
         goto LAB_00189e42;
-        if ((iVar18 < 0) || (uVar19 = *param_1, (int)uVar19 <= iVar18)) {
+        if ((iVar18 < 0) || (uVar19 = *self, (int)uVar19 <= iVar18)) {
 LAB_0018a31c:
           puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
           *puVar20 = "\n\t\tgetNode size wrong\n";
                     /* WARNING: Subroutine does not return */
           __cxa_throw(puVar20,&char_const___typeinfo,0);
         }
-        uVar6 = param_1[0xf];
+        uVar6 = self[0xf];
         iVar7 = *(int *)(uVar6 + iVar18 * 4);
         if (*(int *)(iVar7 + 4) == 1) {
           bVar23 = uVar15 == 0;
@@ -1125,77 +1125,77 @@ LAB_0018a31c:
                 }
                 if (uVar3 == 0) {
 LAB_0018a454:
-                  ceres_24f8a8((undefined4 *)(&local_98),
+                  glog_LogMessage_ctor((undefined4 *)(&log_msg_10),
                                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                                ,(undefined4)(0x70));
-                  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_98)));
-                  std__operator(poVar2,"\n\t\tsetNodeBelong size wrong\n");
-                  ceres_24ff84((undefined4 *)(&local_98));
+                  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_10)));
+                  std__operator(log_stream,"\n\t\tsetNodeBelong size wrong\n");
+                  glog_LogMessage_dtor((undefined4 *)(&log_msg_10));
                   puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
                   *puVar20 = "\n\t\tsetNodeBelong size wrong\n";
                     /* WARNING: Subroutine does not return */
                   __cxa_throw(puVar20,&char_const___typeinfo,0);
                 }
                 *(undefined4 *)(iVar9 + 0x24) = *(undefined4 *)(uVar6 + uVar13 * 4);
-                FUN_00189794((int *)((int *)param_1),(int)(*(int *)(*(int *)(uVar6 + iVar18 * 4) + 0xc)),(int)(uVar15));
-                if ((int)*param_1 <= iVar18) {
-                  FUN_0001bd14();
+                VoronoiGraph_setNodeSub((int *)((int *)self),(int)(*(int *)(*(int *)(uVar6 + iVar18 * 4) + 0xc)),(int)(uVar15));
+                if ((int)*self <= iVar18) {
+                  VoronoiGraph_throw_getNode_size_wrong();
                   goto LAB_0018a454;
                 }
-                FUN_001896e8((int *)((int *)param_1),(int)(uVar15),
-                             (int)(*(int *)(*(int *)(param_1[0xf] + iVar18 * 4) + 0xc)));
+                VoronoiGraph_setNodeNext((int *)((int *)self),(int)(uVar15),
+                             (int)(*(int *)(*(int *)(self[0xf] + iVar18 * 4) + 0xc)));
               }
               else {
                 *(int *)(iVar9 + 0x24) = iVar7;
-                FUN_00189794((int *)((int *)param_1),(int)(iVar18),(int)(uVar15));
+                VoronoiGraph_setNodeSub((int *)((int *)self),(int)(iVar18),(int)(uVar15));
 LAB_00189fde:
-                FUN_001896e8((int *)((int *)param_1),(int)(uVar15),(int)(iVar18));
+                VoronoiGraph_setNodeNext((int *)((int *)self),(int)(uVar15),(int)(iVar18));
               }
             }
             else {
               if (*(int *)(iVar9 + 4) != 1) goto LAB_00189dbc;
               if (*(int *)(iVar7 + 8) == 4) {
-                FUN_001896e8((int *)((int *)param_1),(int)(uVar15),(int)(*(int *)(iVar7 + 0xc)));
-                if ((int)*param_1 <= iVar18) goto LAB_0018a2d2;
-                FUN_001896e8((int *)((int *)param_1),(int)(*(int *)(*(int *)(param_1[0xf] + iVar18 * 4) + 0xc)),
+                VoronoiGraph_setNodeNext((int *)((int *)self),(int)(uVar15),(int)(*(int *)(iVar7 + 0xc)));
+                if ((int)*self <= iVar18) goto LAB_0018a2d2;
+                VoronoiGraph_setNodeNext((int *)((int *)self),(int)(*(int *)(*(int *)(self[0xf] + iVar18 * 4) + 0xc)),
                              (int)(uVar15));
               }
               else {
                 if (*(int *)(iVar9 + 8) != 4) {
-                  FUN_001896e8((int *)((int *)param_1),(int)(iVar18),(int)(uVar15));
+                  VoronoiGraph_setNodeNext((int *)((int *)self),(int)(iVar18),(int)(uVar15));
                   goto LAB_00189fde;
                 }
-                FUN_001896e8((int *)((int *)param_1),(int)(iVar18),(int)(*(int *)(iVar9 + 0xc)));
-                if ((int)*param_1 <= (int)uVar15) {
-                  FUN_0001bd14();
+                VoronoiGraph_setNodeNext((int *)((int *)self),(int)(iVar18),(int)(*(int *)(iVar9 + 0xc)));
+                if ((int)*self <= (int)uVar15) {
+                  VoronoiGraph_throw_getNode_size_wrong();
 LAB_0018a2ce:
-                  FUN_0001bd14();
+                  VoronoiGraph_throw_getNode_size_wrong();
 LAB_0018a2d2:
-                  FUN_0001bd14();
+                  VoronoiGraph_throw_getNode_size_wrong();
 LAB_0018a2d6:
-                  ceres_24f8a8((undefined4 *)(auStack_c0),
+                  glog_LogMessage_ctor((undefined4 *)(log_msg_11),
                                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                                ,(undefined4)(0x70));
-                  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_c0)));
-                  std__operator(poVar2,"\n\t\tsetNodeBelong size wrong\n");
-                  ceres_24ff84((undefined4 *)(auStack_c0));
+                  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_11)));
+                  std__operator(log_stream,"\n\t\tsetNodeBelong size wrong\n");
+                  glog_LogMessage_dtor((undefined4 *)(log_msg_11));
                   puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
                   *puVar20 = "\n\t\tsetNodeBelong size wrong\n";
                     /* WARNING: Subroutine does not return */
                   __cxa_throw(puVar20,&char_const___typeinfo,0);
                 }
-                FUN_001896e8((int *)((int *)param_1),(int)(*(int *)(*(int *)(param_1[0xf] + uVar15 * 4) + 0xc)),
+                VoronoiGraph_setNodeNext((int *)((int *)self),(int)(*(int *)(*(int *)(self[0xf] + uVar15 * 4) + 0xc)),
                              (int)(iVar18));
               }
             }
             goto LAB_00189e64;
           }
 LAB_0018a4cc:
-          FUN_0001bd14();
+          VoronoiGraph_throw_getNode_size_wrong();
 LAB_0018a282:
-          ceres_24ff84((undefined4 *)(puVar16));
+          glog_LogMessage_dtor((undefined4 *)(puVar16));
 LAB_0018a226:
-          FUN_00050150((int)((int)puVar1));
+          cv_Mat_release_2((int)((int)puVar1));
                     /* WARNING: Subroutine does not return */
           __cxa_end_cleanup();
         }
@@ -1210,7 +1210,7 @@ LAB_00189dbc:
           bVar23 = uVar19 == uVar15;
         }
         if (bVar23 || ((int)uVar15 < 0 || (int)uVar19 < (int)uVar15)) {
-          FUN_0001bd14();
+          VoronoiGraph_throw_getNode_size_wrong();
           goto LAB_0018a31c;
         }
         iVar10 = *(int *)(uVar6 + uVar15 * 4);
@@ -1218,59 +1218,59 @@ LAB_00189dbc:
         if (*(int *)(iVar10 + 4) == 1) {
           if (*(int *)(iVar10 + 8) != 4) {
             *(int *)(iVar7 + 0x24) = iVar10;
-            FUN_00189794((int *)((int *)param_1),(int)(uVar15),(int)(iVar18));
-            FUN_001896e8((int *)((int *)param_1),(int)(iVar18),(int)(uVar15));
+            VoronoiGraph_setNodeSub((int *)((int *)self),(int)(uVar15),(int)(iVar18));
+            VoronoiGraph_setNodeNext((int *)((int *)self),(int)(iVar18),(int)(uVar15));
             goto LAB_00189e64;
           }
           iVar4 = *(int *)(iVar10 + 0xc);
           if (iVar4 < 0 || (int)uVar19 <= iVar4) {
-            ceres_24f8a8((undefined4 *)(local_90),
+            glog_LogMessage_ctor((undefined4 *)(log_msg_12),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                          ,(undefined4)(0x70));
-            poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)local_90)));
-            std__operator(poVar2,"\n\t\tsetNodeBelong size wrong\n");
-            ceres_24ff84((undefined4 *)(local_90));
+            log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_12)));
+            std__operator(log_stream,"\n\t\tsetNodeBelong size wrong\n");
+            glog_LogMessage_dtor((undefined4 *)(log_msg_12));
             puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
             *puVar20 = "\n\t\tsetNodeBelong size wrong\n";
                     /* WARNING: Subroutine does not return */
             __cxa_throw(puVar20,&char_const___typeinfo,0);
           }
           *(undefined4 *)(iVar7 + 0x24) = *(undefined4 *)(uVar6 + iVar4 * 4);
-          FUN_00189794((int *)((int *)param_1),(int)(*(int *)(*(int *)(uVar6 + iVar9) + 0xc)),(int)(iVar18));
-          if ((int)*param_1 <= (int)uVar15) {
-            FUN_0001bd14();
+          VoronoiGraph_setNodeSub((int *)((int *)self),(int)(*(int *)(*(int *)(uVar6 + iVar9) + 0xc)),(int)(iVar18));
+          if ((int)*self <= (int)uVar15) {
+            VoronoiGraph_throw_getNode_size_wrong();
             goto LAB_0018a282;
           }
-          FUN_001896e8((int *)((int *)param_1),(int)(iVar18),(int)(*(int *)(*(int *)(param_1[0xf] + iVar9) + 0xc)));
+          VoronoiGraph_setNodeNext((int *)((int *)self),(int)(iVar18),(int)(*(int *)(*(int *)(self[0xf] + iVar9) + 0xc)));
         }
         else {
           if (*(int *)(iVar10 + 4) != 0) goto LAB_00189dbc;
           if (*(int *)(iVar7 + 8) == 4) {
-            FUN_00189794((int *)((int *)param_1),(int)(uVar15),(int)(*(int *)(iVar7 + 0xc)));
-            if ((int)*param_1 <= iVar18) goto LAB_0018a2ce;
-            FUN_00189794((int *)((int *)param_1),(int)(*(int *)(*(int *)(param_1[0xf] + iVar18 * 4) + 0xc)),(int)(uVar15));
+            VoronoiGraph_setNodeSub((int *)((int *)self),(int)(uVar15),(int)(*(int *)(iVar7 + 0xc)));
+            if ((int)*self <= iVar18) goto LAB_0018a2ce;
+            VoronoiGraph_setNodeSub((int *)((int *)self),(int)(*(int *)(*(int *)(self[0xf] + iVar18 * 4) + 0xc)),(int)(uVar15));
           }
           else if (*(int *)(iVar10 + 8) == 4) {
-            FUN_00189794((int *)((int *)param_1),(int)(iVar18),(int)(*(int *)(iVar10 + 0xc)));
-            if ((int)*param_1 <= (int)uVar15) {
-              FUN_0001bd14();
+            VoronoiGraph_setNodeSub((int *)((int *)self),(int)(iVar18),(int)(*(int *)(iVar10 + 0xc)));
+            if ((int)*self <= (int)uVar15) {
+              VoronoiGraph_throw_getNode_size_wrong();
 LAB_0018a40e:
-              ceres_24f8a8((undefined4 *)(auStack_b0),
+              glog_LogMessage_ctor((undefined4 *)(log_msg_13),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/GVD/voronoi_graph.cpp")
                            ,(undefined4)(0x46));
-              poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_b0)));
-              std__operator(poVar2,"\n\t\tsetNodeType size wrong\n");
-              ceres_24ff84((undefined4 *)(auStack_b0));
+              log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_13)));
+              std__operator(log_stream,"\n\t\tsetNodeType size wrong\n");
+              glog_LogMessage_dtor((undefined4 *)(log_msg_13));
               puVar20 = (__typeof__(puVar20))((undefined4 *)__cxa_allocate_exception(4));
               *puVar20 = "\n\t\tsetNodeType size wrong\n";
                     /* WARNING: Subroutine does not return */
               __cxa_throw(puVar20,&char_const___typeinfo,0);
             }
-            FUN_00189794((int *)((int *)param_1),(int)(*(int *)(*(int *)(param_1[0xf] + iVar9) + 0xc)),(int)(iVar18));
+            VoronoiGraph_setNodeSub((int *)((int *)self),(int)(*(int *)(*(int *)(self[0xf] + iVar9) + 0xc)),(int)(iVar18));
           }
           else {
-            FUN_00189794((int *)((int *)param_1),(int)(uVar15),(int)(iVar18));
-            FUN_00189794((int *)((int *)param_1),(int)(iVar18),(int)(uVar15));
+            VoronoiGraph_setNodeSub((int *)((int *)self),(int)(uVar15),(int)(iVar18));
+            VoronoiGraph_setNodeSub((int *)((int *)self),(int)(iVar18),(int)(uVar15));
           }
         }
       }
@@ -1300,14 +1300,14 @@ LAB_00189e78:
   local_50 = 0;
   local_54 = 0;
   local_58 = 0;
-  local_90[0xc] = 0;
-  if (0 < local_90[9]) {
+  log_msg_12[0xc] = 0;
+  if (0 < log_msg_12[9]) {
     piVar5 = (__typeof__(piVar5))(local_48 + -1);
     do {
       piVar5 = (__typeof__(piVar5))(piVar5 + 1);
       *piVar5 = 0;
       iVar4 = iVar4 + 1;
-    } while (iVar4 < local_90[9]);
+    } while (iVar4 < log_msg_12[9]);
   }
   local_5c = (__typeof__(local_5c))((int *)0x0);
   if (local_44 != &local_40) {
@@ -1316,8 +1316,8 @@ LAB_00189e78:
   return;
 }
 
-// ---- FUN_0018a56c @ 0x18a56c [boundary]
-void FUN_0018a56c(int *param_1,void *param_2,void *param_3,void *param_4)
+// ---- vector_int_range_insert @ 0x18a56c [boundary]
+void vector_int_range_insert(int *param_1,void *param_2,void *param_3,void *param_4)
 
 {
   int iVar1;
@@ -1430,8 +1430,8 @@ LAB_0018a63a:
   return;
 }
 
-// ---- FUN_0018a720 @ 0x18a720 [boundary]
-void FUN_0018a720(int *param_1,undefined4 *param_2)
+// ---- vector_pair_realloc_append @ 0x18a720 [boundary]
+void vector_pair_realloc_append(int *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -1529,8 +1529,8 @@ LAB_0018a760:
   return;
 }
 
-// ---- FUN_0018a804 @ 0x18a804 [boundary]
-void FUN_0018a804(int *param_1)
+// ---- VoronoiGraph_getNode_traverse @ 0x18a804 [boundary]
+void VoronoiGraph_getNode_traverse(int *self)
 
 {
   int *piVar1;
@@ -1579,12 +1579,12 @@ void FUN_0018a804(int *param_1)
   _Rb_tree_node_base *local_30;
   undefined4 local_2c;
   
-  iVar5 = *param_1;
+  iVar5 = *self;
   if (0 < iVar5) {
     local_a4 = 0;
     do {
       while( true ) {
-        iVar12 = *(int *)(param_1[0xf] + local_a4 * 4);
+        iVar12 = *(int *)(self[0xf] + local_a4 * 4);
         if ((*(int *)(iVar12 + 4) != 1) || (*(int *)(iVar12 + 8) == 4)) break;
         pvVar3 = (__typeof__(pvVar3))(*(void **)(iVar12 + 0x34));
         local_90 = (__typeof__(local_90))((int *)0x0);
@@ -1645,7 +1645,7 @@ void FUN_0018a804(int *param_1)
                     local_74 = (__typeof__(local_74))(local_74 + 1);
                     goto LAB_0018a99e;
                   }
-                  FUN_0018966c((int *)((int *)&local_78),(undefined4 *)(piVar1 + uVar6));
+                  vector_int_push_back((int *)((int *)&local_78),(undefined4 *)(piVar1 + uVar6));
 LAB_0018a994:
                   uVar14 = (int)local_8c - (int)local_90;
                   piVar1 = (__typeof__(piVar1))(local_90);
@@ -1656,13 +1656,13 @@ LAB_0018a994:
 LAB_0018a930:
                     if (local_68 != local_64) goto LAB_0018a93a;
 LAB_0018adfc:
-                    FUN_0018966c((int *)((int *)&local_6c),(undefined4 *)(piVar1 + uVar6));
+                    vector_int_push_back((int *)((int *)&local_6c),(undefined4 *)(piVar1 + uVar6));
                     iVar5 = local_90[uVar6];
                     local_98 = *(int *)(iVar5 + 0x18);
                     if (local_38 != (_Rb_tree_node_base *)0x0) goto LAB_0018a952;
 LAB_0018ae1c:
                     local_84 = (__typeof__(local_84))(piVar7);
-                    p_Var2 = (__typeof__(p_Var2))(FUN_001890f8((int)((int)auStack_40),(_Rb_tree_node_base *)(p_Var2),(undefined4 *)(&local_84)));
+                    p_Var2 = (__typeof__(p_Var2))(VoronoiGraph_map_insert_node((int)((int)auStack_40),(_Rb_tree_node_base *)(p_Var2),(undefined4 *)(&local_84)));
                     iVar5 = local_90[uVar6];
                   }
                   else {
@@ -1708,14 +1708,14 @@ LAB_0018a952:
                   pvVar3 = (__typeof__(pvVar3))(*(void **)(iVar5 + 0x34));
                   pvVar10 = (__typeof__(pvVar10))(*(void **)(iVar5 + 0x38));
                   *(undefined4 *)(p_Var2 + 0x14) = 2;
-                  FUN_0018a56c((int *)((int *)&local_50),(void *)(local_4c),(void *)(pvVar3),(void *)(pvVar10));
+                  vector_int_range_insert((int *)((int *)&local_50),(void *)(local_4c),(void *)(pvVar3),(void *)(pvVar10));
                   goto LAB_0018a994;
                 }
 LAB_0018a99e:
                 uVar6 = uVar6 + 1;
               } while (uVar6 < (uint)((int)uVar14 >> 2));
             }
-            FUN_0017f358((int *)((int *)&local_90),(int *)((int *)&local_50));
+            vector_int_copy_2((int *)((int *)&local_90),(int *)((int *)&local_50));
             if (local_50 != (void *)0x0) {
               operator_delete(local_50);
             }
@@ -1724,13 +1724,13 @@ LAB_0018a99e:
           } while (uVar14 >> 2 != 0);
         }
         local_ac = (__typeof__(local_ac))(auStack_40);
-        if (*param_1 <= local_a4) {
+        if (*self <= local_a4) {
           puVar4 = (__typeof__(puVar4))((undefined4 *)__cxa_allocate_exception(4));
           *puVar4 = "\n\t\tgetNode size wrong\n";
                     /* WARNING: Subroutine does not return */
           __cxa_throw(puVar4,&char_const___typeinfo,0);
         }
-        local_60 = *(undefined4 *)(param_1[0xf] + local_a4 * 4);
+        local_60 = *(undefined4 *)(self[0xf] + local_a4 * 4);
         local_5c = (__typeof__(local_5c))((void *)0x0);
         uVar14 = (int)local_74 - (int)local_78;
         local_58 = (__typeof__(local_58))((void *)0x0);
@@ -1754,11 +1754,11 @@ LAB_0018a99e:
         if (iVar5 != 0) {
           local_58 = (__typeof__(local_58))(memmove(local_58,local_78,uVar6));
         }
-        puVar4 = (__typeof__(puVar4))((undefined4 *)param_1[0x13]);
+        puVar4 = (__typeof__(puVar4))((undefined4 *)self[0x13]);
         iVar5 = uVar6 + (int)local_58;
-        if (puVar4 == (undefined4 *)param_1[0x14]) {
+        if (puVar4 == (undefined4 *)self[0x14]) {
           local_58 = (__typeof__(local_58))((void *)iVar5);
-          FUN_0018a720((int *)(param_1 + 0x12),(undefined4 *)(&local_60));
+          vector_pair_realloc_append((int *)(self + 0x12),(undefined4 *)(&local_60));
           pvVar3 = (__typeof__(pvVar3))(local_5c);
 LAB_0018aec4:
           if (pvVar3 != (void *)0x0) {
@@ -1767,7 +1767,7 @@ LAB_0018aec4:
         }
         else {
           if (puVar4 == (undefined4 *)0x0) {
-            param_1[0x13] = 0x10;
+            self[0x13] = 0x10;
             pvVar3 = (__typeof__(pvVar3))(local_58);
             local_58 = (__typeof__(local_58))((void *)iVar5);
             goto LAB_0018aec4;
@@ -1779,17 +1779,17 @@ LAB_0018aec4:
           puVar4[1] = local_5c;
           puVar4[2] = iVar5;
           puVar4[3] = local_54;
-          param_1[0x13] = (int)(puVar4 + 4);
+          self[0x13] = (int)(puVar4 + 4);
           local_58 = (__typeof__(local_58))((void *)iVar5);
         }
-        if (*param_1 <= local_a4) {
+        if (*self <= local_a4) {
           puVar4 = (__typeof__(puVar4))((undefined4 *)__cxa_allocate_exception(4));
           *puVar4 = "\n\t\tgetNode size wrong\n";
                     /* WARNING: Subroutine does not return */
           __cxa_throw(puVar4,&char_const___typeinfo,0);
         }
         uVar14 = (int)local_68 - (int)local_6c;
-        local_50 = (__typeof__(local_50))(*(void **)(param_1[0xf] + local_a4 * 4));
+        local_50 = (__typeof__(local_50))(*(void **)(self[0xf] + local_a4 * 4));
         local_4c = (__typeof__(local_4c))((void *)0x0);
         local_48 = (__typeof__(local_48))((void *)0x0);
         local_44 = 0;
@@ -1813,10 +1813,10 @@ LAB_0018aec4:
           local_48 = (__typeof__(local_48))(pvVar3);
           memmove(pvVar3,local_6c,uVar6);
         }
-        puVar4 = (__typeof__(puVar4))((undefined4 *)param_1[0x16]);
+        puVar4 = (__typeof__(puVar4))((undefined4 *)self[0x16]);
         local_48 = (__typeof__(local_48))((void *)(uVar6 + (int)pvVar3));
-        if (puVar4 == (undefined4 *)param_1[0x17]) {
-          FUN_0018a720((int *)(param_1 + 0x15),(undefined4 *)(&local_50));
+        if (puVar4 == (undefined4 *)self[0x17]) {
+          vector_pair_realloc_append((int *)(self + 0x15),(undefined4 *)(&local_50));
           pvVar3 = (__typeof__(pvVar3))(local_4c);
 LAB_0018aee4:
           if (pvVar3 != (void *)0x0) {
@@ -1825,7 +1825,7 @@ LAB_0018aee4:
         }
         else {
           if (puVar4 == (undefined4 *)0x0) {
-            param_1[0x16] = 0x10;
+            self[0x16] = 0x10;
             goto LAB_0018aee4;
           }
           puVar4[1] = 0;
@@ -1835,9 +1835,9 @@ LAB_0018aee4:
           puVar4[1] = local_4c;
           puVar4[2] = local_48;
           puVar4[3] = local_44;
-          param_1[0x16] = (int)(puVar4 + 4);
+          self[0x16] = (int)(puVar4 + 4);
         }
-        FUN_0003226c((undefined4)(local_ac),(void *)(local_38));
+        container_dtor_3226c((undefined4)(local_ac),(void *)(local_38));
         if (local_6c != (void *)0x0) {
           operator_delete(local_6c);
         }
@@ -1847,7 +1847,7 @@ LAB_0018aee4:
         if (local_90 != (int *)0x0) {
           operator_delete(local_90);
         }
-        iVar5 = *param_1;
+        iVar5 = *self;
         local_a4 = local_a4 + 1;
         if (iVar5 <= local_a4) goto LAB_0018aafe;
       }
@@ -1855,11 +1855,11 @@ LAB_0018aee4:
     } while (local_a4 < iVar5);
   }
 LAB_0018aafe:
-  if ((((uint)(param_1[0x16] - param_1[0x15]) >> 4 == 0) &&
-      (param_1[0x13] - param_1[0x12] >> 4 == 0)) && (0 < iVar5)) {
+  if ((((uint)(self[0x16] - self[0x15]) >> 4 == 0) &&
+      (self[0x13] - self[0x12] >> 4 == 0)) && (0 < iVar5)) {
     iVar12 = 0;
     do {
-      iVar13 = *(int *)(param_1[0xf] + iVar12 * 4);
+      iVar13 = *(int *)(self[0xf] + iVar12 * 4);
       local_84 = (__typeof__(local_84))(*(int **)(iVar13 + 4));
       if ((local_84 == (int *)0x0) && (*(int *)(iVar13 + 8) != 4)) {
         pvVar3 = (__typeof__(pvVar3))(*(void **)(iVar13 + 0x34));
@@ -1922,7 +1922,7 @@ LAB_0018af9a:
                     local_74 = (__typeof__(local_74))(local_74 + 1);
                     goto LAB_0018ac88;
                   }
-                  FUN_0018966c((int *)((int *)&local_78),(undefined4 *)(piVar1 + uVar6));
+                  vector_int_push_back((int *)((int *)&local_78),(undefined4 *)(piVar1 + uVar6));
 LAB_0018ac7e:
                   uVar14 = (int)local_80 - (int)local_84;
                   piVar1 = (__typeof__(piVar1))(local_84);
@@ -1933,13 +1933,13 @@ LAB_0018ac7e:
 LAB_0018ac1a:
                     if (local_68 != local_64) goto LAB_0018ac24;
 LAB_0018af18:
-                    FUN_0018966c((int *)((int *)&local_6c),(undefined4 *)(piVar1 + uVar6));
+                    vector_int_push_back((int *)((int *)&local_6c),(undefined4 *)(piVar1 + uVar6));
                     iVar5 = local_84[uVar6];
                     local_94 = *(int *)(iVar5 + 0x18);
                     if (local_38 != (_Rb_tree_node_base *)0x0) goto LAB_0018ac3c;
 LAB_0018af38:
                     local_90 = (__typeof__(local_90))(&local_94);
-                    p_Var2 = (__typeof__(p_Var2))(FUN_001890f8((int)((int)auStack_40),(_Rb_tree_node_base *)(p_Var2),(undefined4 *)(&local_90)));
+                    p_Var2 = (__typeof__(p_Var2))(VoronoiGraph_map_insert_node((int)((int)auStack_40),(_Rb_tree_node_base *)(p_Var2),(undefined4 *)(&local_90)));
                     iVar5 = local_84[uVar6];
                   }
                   else {
@@ -1985,14 +1985,14 @@ LAB_0018ac3c:
                   pvVar3 = (__typeof__(pvVar3))(*(void **)(iVar5 + 0x34));
                   pvVar10 = (__typeof__(pvVar10))(*(void **)(iVar5 + 0x38));
                   *(undefined4 *)(p_Var2 + 0x14) = 2;
-                  FUN_0018a56c((int *)((int *)&local_50),(void *)(local_4c),(void *)(pvVar3),(void *)(pvVar10));
+                  vector_int_range_insert((int *)((int *)&local_50),(void *)(local_4c),(void *)(pvVar3),(void *)(pvVar10));
                   goto LAB_0018ac7e;
                 }
 LAB_0018ac88:
                 uVar6 = uVar6 + 1;
               } while (uVar6 < (uint)((int)uVar14 >> 2));
             }
-            FUN_0017f358((int *)((int *)&local_84),(int *)((int *)&local_50));
+            vector_int_copy_2((int *)((int *)&local_84),(int *)((int *)&local_50));
             if (local_50 != (void *)0x0) {
               operator_delete(local_50);
             }
@@ -2001,13 +2001,13 @@ LAB_0018ac88:
           } while (uVar14 >> 2 != 0);
         }
         local_ac = (__typeof__(local_ac))(auStack_40);
-        if (*param_1 <= iVar12) {
+        if (*self <= iVar12) {
           puVar4 = (__typeof__(puVar4))((undefined4 *)__cxa_allocate_exception(4));
           *puVar4 = "\n\t\tgetNode size wrong\n";
                     /* WARNING: Subroutine does not return */
           __cxa_throw(puVar4,&char_const___typeinfo,0);
         }
-        local_60 = *(undefined4 *)(param_1[0xf] + iVar12 * 4);
+        local_60 = *(undefined4 *)(self[0xf] + iVar12 * 4);
         local_5c = (__typeof__(local_5c))((void *)0x0);
         uVar14 = (int)local_74 - (int)local_78;
         local_58 = (__typeof__(local_58))((void *)0x0);
@@ -2031,20 +2031,20 @@ LAB_0018ac88:
         if (iVar5 != 0) {
           local_58 = (__typeof__(local_58))(memmove(local_58,local_78,uVar6));
         }
-        puVar4 = (__typeof__(puVar4))((undefined4 *)param_1[0x19]);
+        puVar4 = (__typeof__(puVar4))((undefined4 *)self[0x19]);
         iVar5 = uVar6 + (int)local_58;
-        if (puVar4 == (undefined4 *)param_1[0x1a]) {
+        if (puVar4 == (undefined4 *)self[0x1a]) {
           local_58 = (__typeof__(local_58))((void *)iVar5);
-          FUN_0018a720((int *)(param_1 + 0x18),(undefined4 *)(&local_60));
+          vector_pair_realloc_append((int *)(self + 0x18),(undefined4 *)(&local_60));
           pvVar3 = (__typeof__(pvVar3))(local_5c);
 LAB_0018afa2:
           if (pvVar3 == (void *)0x0) goto LAB_0018ad30;
           operator_delete(pvVar3);
-          iVar5 = *param_1;
+          iVar5 = *self;
         }
         else {
           if (puVar4 == (undefined4 *)0x0) {
-            param_1[0x19] = 0x10;
+            self[0x19] = 0x10;
             pvVar3 = (__typeof__(pvVar3))(local_58);
             local_58 = (__typeof__(local_58))((void *)iVar5);
             goto LAB_0018afa2;
@@ -2056,10 +2056,10 @@ LAB_0018afa2:
           puVar4[1] = local_5c;
           puVar4[2] = iVar5;
           puVar4[3] = local_54;
-          param_1[0x19] = (int)(puVar4 + 4);
+          self[0x19] = (int)(puVar4 + 4);
           local_58 = (__typeof__(local_58))((void *)iVar5);
 LAB_0018ad30:
-          iVar5 = *param_1;
+          iVar5 = *self;
         }
         if (iVar5 <= iVar12) {
           puVar4 = (__typeof__(puVar4))((undefined4 *)__cxa_allocate_exception(4));
@@ -2067,7 +2067,7 @@ LAB_0018ad30:
                     /* WARNING: Subroutine does not return */
           __cxa_throw(puVar4,&char_const___typeinfo,0);
         }
-        local_50 = (__typeof__(local_50))(*(void **)(param_1[0xf] + iVar12 * 4));
+        local_50 = (__typeof__(local_50))(*(void **)(self[0xf] + iVar12 * 4));
         local_4c = (__typeof__(local_4c))((void *)0x0);
         uVar14 = (int)local_68 - (int)local_6c;
         local_48 = (__typeof__(local_48))((void *)0x0);
@@ -2092,10 +2092,10 @@ LAB_0018ad30:
           local_48 = (__typeof__(local_48))(pvVar3);
           memmove(pvVar3,local_6c,uVar6);
         }
-        puVar4 = (__typeof__(puVar4))((undefined4 *)param_1[0x1c]);
+        puVar4 = (__typeof__(puVar4))((undefined4 *)self[0x1c]);
         local_48 = (__typeof__(local_48))((void *)(uVar6 + (int)pvVar3));
-        if (puVar4 == (undefined4 *)param_1[0x1d]) {
-          FUN_0018a720((int *)(param_1 + 0x1b),(undefined4 *)(&local_50));
+        if (puVar4 == (undefined4 *)self[0x1d]) {
+          vector_pair_realloc_append((int *)(self + 0x1b),(undefined4 *)(&local_50));
           pvVar3 = (__typeof__(pvVar3))(local_4c);
 LAB_0018b01c:
           if (pvVar3 != (void *)0x0) {
@@ -2104,7 +2104,7 @@ LAB_0018b01c:
         }
         else {
           if (puVar4 == (undefined4 *)0x0) {
-            param_1[0x1c] = 0x10;
+            self[0x1c] = 0x10;
             goto LAB_0018b01c;
           }
           puVar4[1] = 0;
@@ -2114,9 +2114,9 @@ LAB_0018b01c:
           puVar4[1] = local_4c;
           puVar4[2] = local_48;
           puVar4[3] = local_44;
-          param_1[0x1c] = (int)(puVar4 + 4);
+          self[0x1c] = (int)(puVar4 + 4);
         }
-        FUN_0003226c((undefined4)(local_ac),(void *)(local_38));
+        container_dtor_3226c((undefined4)(local_ac),(void *)(local_38));
         if (local_6c != (void *)0x0) {
           operator_delete(local_6c);
         }
@@ -2126,7 +2126,7 @@ LAB_0018b01c:
         if (local_84 != (int *)0x0) {
           operator_delete(local_84);
         }
-        iVar5 = *param_1;
+        iVar5 = *self;
       }
       iVar12 = iVar12 + 1;
     } while (iVar12 < iVar5);
@@ -2134,8 +2134,8 @@ LAB_0018b01c:
   return;
 }
 
-// ---- FUN_0018b08c @ 0x18b08c [boundary]
-void FUN_0018b08c(uint *param_1,undefined4 *******param_2,int *param_3,int *param_4,int *param_5,
+// ---- VoronoiGraph_build @ 0x18b08c [boundary]
+void VoronoiGraph_build(uint *self,undefined4 *******param_2,int *param_3,int *param_4,int *param_5,
                  int param_6)
 
 {
@@ -2167,8 +2167,8 @@ void FUN_0018b08c(uint *param_1,undefined4 *******param_2,int *param_3,int *para
   undefined4 local_2c;
   
   local_60 = 0x42ff0000;
-  puVar5 = (__typeof__(puVar5))(param_1 + 1);
-  *param_1 = (param_5[1] - *param_5 >> 2) * -0x55555555 + (param_4[1] - *param_4 >> 2) * -0x55555555
+  puVar5 = (__typeof__(puVar5))(self + 1);
+  *self = (param_5[1] - *param_5 >> 2) * -0x55555555 + (param_4[1] - *param_4 >> 2) * -0x55555555
   ;
   local_38 = (__typeof__(local_38))(&local_58);
   local_2c = 0;
@@ -2195,7 +2195,7 @@ void FUN_0018b08c(uint *param_1,undefined4 *******param_2,int *param_3,int *para
     *local_4c = *local_4c + 1;
     DataMemoryBarrier(0x1b);
   }
-  piVar6 = (__typeof__(piVar6))((int *)param_1[6]);
+  piVar6 = (__typeof__(piVar6))((int *)self[6]);
   if (piVar6 != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -2210,41 +2210,41 @@ void FUN_0018b08c(uint *param_1,undefined4 *******param_2,int *param_3,int *para
     }
   }
   iVar3 = 0;
-  param_1[9] = 0;
-  param_1[8] = 0;
-  param_1[7] = 0;
-  param_1[5] = 0;
-  if ((int)param_1[2] < 1) {
-    param_1[6] = 0;
-    param_1[1] = local_60;
+  self[9] = 0;
+  self[8] = 0;
+  self[7] = 0;
+  self[5] = 0;
+  if ((int)self[2] < 1) {
+    self[6] = 0;
+    self[1] = local_60;
 LAB_0018b176:
     if (2 < (int)local_5c) goto LAB_0018b17c;
-    param_1[2] = local_5c;
-    param_1[4] = local_54;
-    param_1[3] = local_58;
-    puVar4 = (__typeof__(puVar4))((undefined4 *)param_1[0xc]);
+    self[2] = local_5c;
+    self[4] = local_54;
+    self[3] = local_58;
+    puVar4 = (__typeof__(puVar4))((undefined4 *)self[0xc]);
     *puVar4 = *local_34;
     puVar4[1] = local_34[1];
   }
   else {
-    puVar4 = (__typeof__(puVar4))((undefined4 *)(param_1[0xb] - 4));
+    puVar4 = (__typeof__(puVar4))((undefined4 *)(self[0xb] - 4));
     do {
       puVar4 = (__typeof__(puVar4))(puVar4 + 1);
       *puVar4 = 0;
       iVar3 = iVar3 + 1;
-    } while (iVar3 < (int)param_1[2]);
-    param_1[6] = 0;
-    param_1[1] = local_60;
-    if ((int)param_1[2] < 3) goto LAB_0018b176;
+    } while (iVar3 < (int)self[2]);
+    self[6] = 0;
+    self[1] = local_60;
+    if ((int)self[2] < 3) goto LAB_0018b176;
 LAB_0018b17c:
     opencv_288510((int)((int)puVar5),(int)((int)&local_60));
   }
-  param_1[5] = local_50;
-  param_1[7] = local_48;
-  param_1[8] = local_44;
-  param_1[9] = local_40;
-  param_1[6] = (uint)local_4c;
-  param_1[10] = local_3c;
+  self[5] = local_50;
+  self[7] = local_48;
+  self[8] = local_44;
+  self[9] = local_40;
+  self[6] = (uint)local_4c;
+  self[10] = local_3c;
 LAB_0018b19c:
   if (local_4c != (int *)0x0) {
     DataMemoryBarrier(0x1b);
@@ -2276,7 +2276,7 @@ LAB_0018b19c:
   if (local_34 != &local_30) {
     opencv_27f94c((int)((int)local_34));
   }
-  uVar7 = *param_1;
+  uVar7 = *self;
   if (uVar7 == 0) {
     pvVar8 = (__typeof__(pvVar8))((void *)0x0);
     __s = (__typeof__(__s))((void *)0x0);
@@ -2291,16 +2291,16 @@ LAB_0018b19c:
     pvVar8 = (__typeof__(pvVar8))((void *)(uVar7 + (int)__s));
     memset(__s,0,uVar7);
   }
-  pvVar2 = (__typeof__(pvVar2))((void *)param_1[0xf]);
-  param_1[0x10] = (uint)pvVar8;
-  param_1[0x11] = (uint)pvVar8;
-  param_1[0xf] = (uint)__s;
+  pvVar2 = (__typeof__(pvVar2))((void *)self[0xf]);
+  self[0x10] = (uint)pvVar8;
+  self[0x11] = (uint)pvVar8;
+  self[0xf] = (uint)__s;
   if (pvVar2 != (void *)0x0) {
     operator_delete(pvVar2);
   }
-  FUN_001893f0((undefined4)(param_1),(int *)(param_3));
-  FUN_00189840((uint *)(param_1),(int *)(param_3),(int *)(param_4),(int *)(param_5),(int)(param_6));
-  FUN_0018a804((int *)((int *)param_1));
+  VoronoiGraph_compute_edge_lengths((undefined4)(self),(int *)(param_3));
+  VoronoiGraph_createGraph((uint *)(self),(int *)(param_3),(int *)(param_4),(int *)(param_5),(int)(param_6));
+  VoronoiGraph_getNode_traverse((int *)((int *)self));
   return;
 }
 

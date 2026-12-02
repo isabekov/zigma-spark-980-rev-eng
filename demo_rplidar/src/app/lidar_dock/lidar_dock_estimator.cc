@@ -3,8 +3,8 @@
 // Address range 0x14315c-0x146804, 23 functions; attribution evidence: anchor 4, between 8, boundary 11
 #include "decomp.hpp"
 
-// ---- FUN_0014315c @ 0x14315c [boundary]
-float * FUN_0014315c(float *param_1,int *param_2,int *param_3)
+// ---- HoughMatch_score_with_similarity @ 0x14315c [boundary]
+float * HoughMatch_score_with_similarity(float *param_1,int *param_2,int *param_3)
 
 {
   void *pvVar1;
@@ -165,12 +165,12 @@ float * FUN_0014315c(float *param_1,int *param_2,int *param_3)
   param_1[0x20] = fVar2;
   param_1[0x21] = fVar8;
   param_1[0x22] = fVar4;
-  FUN_00142fa0((float *)(param_1));
+  MapSimilarity_score((float *)(param_1));
   return (float *)(param_1);
 }
 
-// ---- FUN_001433a4 @ 0x1433a4 [anchor]
-void FUN_001433a4(int param_1)
+// ---- dump_coor_saltatorial_dump @ 0x1433a4 [anchor]
+void dump_coor_saltatorial_dump(int param_1)
 
 {
   ostream *poVar1;
@@ -178,30 +178,30 @@ void FUN_001433a4(int param_1)
   int iVar2;
   int iVar3;
   int iVar4;
-  undefined4 auStack_28 [2];
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_28),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                ,(undefined4)(0xea));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"dump_coor_saltatorial::dump",0x1b);
-  ceres_24ff84((undefined4 *)(auStack_28));
-  ceres_24f8a8((undefined4 *)(auStack_28),
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                ,(undefined4)(0xed));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"  m_last_coordinates(",0x15);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,"):",2);
-  ceres_24ff84((undefined4 *)(auStack_28));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   iVar4 = *(int *)(param_1 + 0x1c);
   if (iVar4 != *(int *)(param_1 + 0x18)) {
     iVar3 = *(int *)(param_1 + 0x18) + 0x3c;
     do {
-      ceres_24f8a8((undefined4 *)(auStack_28),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                    ,(undefined4)(0xef));
-      poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+      poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar1,"  ts=",5);
       poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1,poVar1)));
       std____ostream_insert_char_std__char_traits_char(poVar1,",pose=(",7);
@@ -214,7 +214,7 @@ void FUN_001433a4(int param_1)
       std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
       poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)(iVar3 + -0x28)));
       std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-      ceres_24ff84((undefined4 *)(auStack_28));
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       iVar2 = iVar3 + -0x24;
       iVar3 = iVar3 + 0x18;
     } while (iVar4 != iVar2);
@@ -222,27 +222,27 @@ void FUN_001433a4(int param_1)
   return;
 }
 
-// ---- FUN_00143520 @ 0x143520 [between]
+// ---- LidarDockEstimator_reset @ 0x143520 [between]
 /* WARNING: Removing unreachable block (ram,0x0014354c) */
 
-void FUN_00143520(undefined4 *param_1)
+void LidarDockEstimator_reset(undefined4 *self)
 
 {
-  int iVar1;
+  int lock_ret;
   
-  param_1[1] = *param_1;
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 9));
-  if (iVar1 != 0) {
+  self[1] = *self;
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(self + 9));
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
-  param_1[4] = param_1[3];
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 9));
+  self[4] = self[3];
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 9));
   return;
 }
 
-// ---- FUN_00143560 @ 0x143560 [anchor]
-void FUN_00143560(int *param_1)
+// ---- LidarDockEstimator_vote_best_pose @ 0x143560 [anchor]
+void LidarDockEstimator_vote_best_pose(int *self)
 
 {
   float *pfVar1;
@@ -279,20 +279,20 @@ void FUN_00143560(int *param_1)
   float fVar29;
   float fVar30;
   float fVar31;
-  longlong lVar32;
+  longlong t_start;
   float local_54;
   float local_50;
   float local_4c;
-  undefined4 auStack_48 [3];
+  undefined4 log_msg [3];
   
-  iVar9 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x16));
+  iVar9 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x16));
   if (iVar9 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar9);
   }
-  lVar32 = FUN_0004be44();
-  plVar19 = (__typeof__(plVar19))((longlong *)*param_1);
-  plVar21 = (__typeof__(plVar21))((longlong *)param_1[1]);
+  t_start = now_ms();
+  plVar19 = (__typeof__(plVar19))((longlong *)*self);
+  plVar21 = (__typeof__(plVar21))((longlong *)self[1]);
   iVar9 = ((int)plVar21 - (int)plVar19 >> 3) * -0x33333333;
   iVar16 = iVar9 >> 2;
   plVar17 = (__typeof__(plVar17))(plVar19);
@@ -300,28 +300,28 @@ void FUN_00143560(int *param_1)
 LAB_00143a90:
     if (iVar9 == 2) {
 LAB_00143ba6:
-      iVar9 = (int)((ulonglong)(lVar32 - *plVar17) >> 0x20);
+      iVar9 = (int)((ulonglong)(t_start - *plVar17) >> 0x20);
       bVar26 = iVar9 == 0;
       if (iVar9 == 0) {
-        bVar26 = (uint)(lVar32 - *plVar17) < 0x1312d01;
+        bVar26 = (uint)(t_start - *plVar17) < 0x1312d01;
       }
       if (bVar26) {
         plVar17 = (__typeof__(plVar17))(plVar17 + 5);
 LAB_00143aa0:
-        iVar9 = (int)((ulonglong)(lVar32 - *plVar17) >> 0x20);
+        iVar9 = (int)((ulonglong)(t_start - *plVar17) >> 0x20);
         bVar26 = iVar9 == 0;
         if (iVar9 == 0) {
-          bVar26 = (uint)(lVar32 - *plVar17) < 0x1312d01;
+          bVar26 = (uint)(t_start - *plVar17) < 0x1312d01;
         }
         if (bVar26) goto LAB_001436d2;
       }
       goto LAB_0014366c;
     }
     if (iVar9 == 3) {
-      iVar9 = (int)((ulonglong)(lVar32 - *plVar17) >> 0x20);
+      iVar9 = (int)((ulonglong)(t_start - *plVar17) >> 0x20);
       bVar26 = iVar9 == 0;
       if (iVar9 == 0) {
-        bVar26 = (uint)(lVar32 - *plVar17) < 0x1312d01;
+        bVar26 = (uint)(t_start - *plVar17) < 0x1312d01;
       }
       if (!bVar26) goto LAB_0014366c;
       plVar17 = (__typeof__(plVar17))(plVar17 + 5);
@@ -330,30 +330,30 @@ LAB_00143aa0:
     if (iVar9 == 1) goto LAB_00143aa0;
   }
   else {
-    iVar9 = (int)((ulonglong)(lVar32 - *plVar19) >> 0x20);
+    iVar9 = (int)((ulonglong)(t_start - *plVar19) >> 0x20);
     bVar26 = iVar9 == 0;
     if (iVar9 == 0) {
-      bVar26 = (uint)(lVar32 - *plVar19) < 0x1312d01;
+      bVar26 = (uint)(t_start - *plVar19) < 0x1312d01;
     }
     if (bVar26) {
-      iVar9 = (int)((ulonglong)(lVar32 - plVar19[5]) >> 0x20);
+      iVar9 = (int)((ulonglong)(t_start - plVar19[5]) >> 0x20);
       bVar26 = iVar9 == 0;
       if (iVar9 == 0) {
-        bVar26 = (uint)(lVar32 - plVar19[5]) < 0x1312d01;
+        bVar26 = (uint)(t_start - plVar19[5]) < 0x1312d01;
       }
       if (bVar26) {
-        iVar9 = (int)((ulonglong)(lVar32 - plVar19[10]) >> 0x20);
+        iVar9 = (int)((ulonglong)(t_start - plVar19[10]) >> 0x20);
         bVar26 = iVar9 == 0;
         if (iVar9 == 0) {
-          bVar26 = (uint)(lVar32 - plVar19[10]) < 0x1312d01;
+          bVar26 = (uint)(t_start - plVar19[10]) < 0x1312d01;
         }
         if (bVar26) {
           do {
             plVar13 = (__typeof__(plVar13))(plVar17);
-            iVar9 = (int)((ulonglong)(lVar32 - plVar13[0xf]) >> 0x20);
+            iVar9 = (int)((ulonglong)(t_start - plVar13[0xf]) >> 0x20);
             bVar26 = iVar9 == 0;
             if (iVar9 == 0) {
-              bVar26 = (uint)(lVar32 - plVar13[0xf]) < 0x1312d01;
+              bVar26 = (uint)(t_start - plVar13[0xf]) < 0x1312d01;
             }
             if (!bVar26) {
               plVar17 = (__typeof__(plVar17))(plVar13 + 0xf);
@@ -365,25 +365,25 @@ LAB_00143aa0:
               iVar9 = ((int)plVar21 - (int)plVar17 >> 3) * -0x33333333;
               goto LAB_00143a90;
             }
-            iVar9 = (int)((ulonglong)(lVar32 - plVar13[0x14]) >> 0x20);
+            iVar9 = (int)((ulonglong)(t_start - plVar13[0x14]) >> 0x20);
             bVar26 = iVar9 == 0;
             if (iVar9 == 0) {
-              bVar26 = (uint)(lVar32 - plVar13[0x14]) < 0x1312d01;
+              bVar26 = (uint)(t_start - plVar13[0x14]) < 0x1312d01;
             }
             if (!bVar26) goto LAB_0014366c;
-            iVar9 = (int)((ulonglong)(lVar32 - plVar13[0x19]) >> 0x20);
+            iVar9 = (int)((ulonglong)(t_start - plVar13[0x19]) >> 0x20);
             bVar26 = iVar9 == 0;
             if (iVar9 == 0) {
-              bVar26 = (uint)(lVar32 - plVar13[0x19]) < 0x1312d01;
+              bVar26 = (uint)(t_start - plVar13[0x19]) < 0x1312d01;
             }
             if (!bVar26) {
               plVar17 = (__typeof__(plVar17))(plVar13 + 0x19);
               goto LAB_0014366c;
             }
-            iVar9 = (int)((ulonglong)(lVar32 - plVar13[0x1e]) >> 0x20);
+            iVar9 = (int)((ulonglong)(t_start - plVar13[0x1e]) >> 0x20);
             bVar26 = iVar9 == 0;
             if (iVar9 == 0) {
-              bVar26 = (uint)(lVar32 - plVar13[0x1e]) < 0x1312d01;
+              bVar26 = (uint)(t_start - plVar13[0x1e]) < 0x1312d01;
             }
           } while (bVar26);
           plVar17 = (__typeof__(plVar17))(plVar13 + 0x1e);
@@ -403,10 +403,10 @@ LAB_0014366c:
         plVar24 = (__typeof__(plVar24))((longlong *)(((int)plVar21 - (int)plVar22 & 0xfffffff8U) + 0x78 + (int)plVar17));
         plVar13 = (__typeof__(plVar13))(plVar17);
         do {
-          iVar9 = (int)((ulonglong)(lVar32 - plVar22[-5]) >> 0x20);
+          iVar9 = (int)((ulonglong)(t_start - plVar22[-5]) >> 0x20);
           bVar26 = iVar9 == 0;
           if (iVar9 == 0) {
-            bVar26 = (uint)(lVar32 - plVar22[-5]) < 0x1312d01;
+            bVar26 = (uint)(t_start - plVar22[-5]) < 0x1312d01;
           }
           plVar17 = (__typeof__(plVar17))(plVar13);
           if (bVar26) {
@@ -434,12 +434,12 @@ LAB_0014366c:
         } while (plVar22 != plVar24);
         if (plVar21 == plVar17) goto LAB_001436d2;
       }
-      param_1[1] = (int)plVar17;
+      self[1] = (int)plVar17;
     }
   }
 LAB_001436d2:
-  plVar17 = (__typeof__(plVar17))((longlong *)param_1[3]);
-  plVar13 = (__typeof__(plVar13))((longlong *)param_1[4]);
+  plVar17 = (__typeof__(plVar17))((longlong *)self[3]);
+  plVar13 = (__typeof__(plVar13))((longlong *)self[4]);
   iVar9 = ((int)plVar13 - (int)plVar17 >> 3) * -0x55555555;
   iVar16 = iVar9 >> 2;
   plVar21 = (__typeof__(plVar21))(plVar17);
@@ -447,10 +447,10 @@ LAB_001436d2:
 LAB_00143ad0:
     if (iVar9 != 2) {
       if (iVar9 == 3) {
-        iVar9 = (int)((ulonglong)(lVar32 - *plVar21) >> 0x20);
+        iVar9 = (int)((ulonglong)(t_start - *plVar21) >> 0x20);
         bVar26 = iVar9 == 0;
         if (iVar9 == 0) {
-          bVar26 = (uint)(lVar32 - *plVar21) < 0x1312d01;
+          bVar26 = (uint)(t_start - *plVar21) < 0x1312d01;
         }
         if (!bVar26) goto LAB_001437aa;
         plVar21 = (__typeof__(plVar21))(plVar21 + 3);
@@ -462,47 +462,47 @@ LAB_00143adc:
       goto LAB_0014380c;
     }
 LAB_00143b16:
-    iVar9 = (int)((ulonglong)(lVar32 - *plVar21) >> 0x20);
+    iVar9 = (int)((ulonglong)(t_start - *plVar21) >> 0x20);
     bVar26 = iVar9 == 0;
     if (iVar9 == 0) {
-      bVar26 = (uint)(lVar32 - *plVar21) < 0x1312d01;
+      bVar26 = (uint)(t_start - *plVar21) < 0x1312d01;
     }
     if (bVar26) {
       plVar21 = (__typeof__(plVar21))(plVar21 + 3);
 LAB_00143b34:
-      iVar9 = (int)((ulonglong)(lVar32 - *plVar21) >> 0x20);
+      iVar9 = (int)((ulonglong)(t_start - *plVar21) >> 0x20);
       bVar26 = iVar9 == 0;
       if (iVar9 == 0) {
-        bVar26 = (uint)(lVar32 - *plVar21) < 0x1312d01;
+        bVar26 = (uint)(t_start - *plVar21) < 0x1312d01;
       }
       if (bVar26) goto LAB_00143adc;
     }
   }
   else {
-    iVar9 = (int)((ulonglong)(lVar32 - *plVar17) >> 0x20);
+    iVar9 = (int)((ulonglong)(t_start - *plVar17) >> 0x20);
     bVar26 = iVar9 == 0;
     if (iVar9 == 0) {
-      bVar26 = (uint)(lVar32 - *plVar17) < 0x1312d01;
+      bVar26 = (uint)(t_start - *plVar17) < 0x1312d01;
     }
     if (bVar26) {
-      iVar9 = (int)((ulonglong)(lVar32 - plVar17[3]) >> 0x20);
+      iVar9 = (int)((ulonglong)(t_start - plVar17[3]) >> 0x20);
       bVar26 = iVar9 == 0;
       if (iVar9 == 0) {
-        bVar26 = (uint)(lVar32 - plVar17[3]) < 0x1312d01;
+        bVar26 = (uint)(t_start - plVar17[3]) < 0x1312d01;
       }
       if (bVar26) {
-        iVar9 = (int)((ulonglong)(lVar32 - plVar17[6]) >> 0x20);
+        iVar9 = (int)((ulonglong)(t_start - plVar17[6]) >> 0x20);
         bVar26 = iVar9 == 0;
         if (iVar9 == 0) {
-          bVar26 = (uint)(lVar32 - plVar17[6]) < 0x1312d01;
+          bVar26 = (uint)(t_start - plVar17[6]) < 0x1312d01;
         }
         if (bVar26) {
           do {
             plVar24 = (__typeof__(plVar24))(plVar21);
-            iVar9 = (int)((ulonglong)(lVar32 - plVar24[9]) >> 0x20);
+            iVar9 = (int)((ulonglong)(t_start - plVar24[9]) >> 0x20);
             bVar26 = iVar9 == 0;
             if (iVar9 == 0) {
-              bVar26 = (uint)(lVar32 - plVar24[9]) < 0x1312d01;
+              bVar26 = (uint)(t_start - plVar24[9]) < 0x1312d01;
             }
             if (!bVar26) {
               plVar21 = (__typeof__(plVar21))(plVar24 + 9);
@@ -514,25 +514,25 @@ LAB_00143b34:
               iVar9 = ((int)plVar13 - (int)plVar21 >> 3) * -0x55555555;
               goto LAB_00143ad0;
             }
-            iVar9 = (int)((ulonglong)(lVar32 - plVar24[0xc]) >> 0x20);
+            iVar9 = (int)((ulonglong)(t_start - plVar24[0xc]) >> 0x20);
             bVar26 = iVar9 == 0;
             if (iVar9 == 0) {
-              bVar26 = (uint)(lVar32 - plVar24[0xc]) < 0x1312d01;
+              bVar26 = (uint)(t_start - plVar24[0xc]) < 0x1312d01;
             }
             if (!bVar26) goto LAB_001437aa;
-            iVar9 = (int)((ulonglong)(lVar32 - plVar24[0xf]) >> 0x20);
+            iVar9 = (int)((ulonglong)(t_start - plVar24[0xf]) >> 0x20);
             bVar26 = iVar9 == 0;
             if (iVar9 == 0) {
-              bVar26 = (uint)(lVar32 - plVar24[0xf]) < 0x1312d01;
+              bVar26 = (uint)(t_start - plVar24[0xf]) < 0x1312d01;
             }
             if (!bVar26) {
               plVar21 = (__typeof__(plVar21))(plVar24 + 0xf);
               goto LAB_001437aa;
             }
-            iVar9 = (int)((ulonglong)(lVar32 - plVar24[0x12]) >> 0x20);
+            iVar9 = (int)((ulonglong)(t_start - plVar24[0x12]) >> 0x20);
             bVar26 = iVar9 == 0;
             if (iVar9 == 0) {
-              bVar26 = (uint)(lVar32 - plVar24[0x12]) < 0x1312d01;
+              bVar26 = (uint)(t_start - plVar24[0x12]) < 0x1312d01;
             }
           } while (bVar26);
           plVar21 = (__typeof__(plVar21))(plVar24 + 0x12);
@@ -553,10 +553,10 @@ LAB_001437aa:
       plVar25 = (__typeof__(plVar25))((longlong *)(((int)plVar13 - (int)plVar22 & 0xfffffff8U) + 0x48 + (int)plVar21));
       plVar24 = (__typeof__(plVar24))(plVar21);
       do {
-        iVar9 = (int)((ulonglong)(lVar32 - plVar22[-3]) >> 0x20);
+        iVar9 = (int)((ulonglong)(t_start - plVar22[-3]) >> 0x20);
         bVar26 = iVar9 == 0;
         if (iVar9 == 0) {
-          bVar26 = (uint)(lVar32 - plVar22[-3]) < 0x1312d01;
+          bVar26 = (uint)(t_start - plVar22[-3]) < 0x1312d01;
         }
         plVar21 = (__typeof__(plVar21))(plVar24);
         if (bVar26) {
@@ -577,16 +577,16 @@ LAB_001437aa:
       } while (plVar25 != plVar22);
       if (plVar13 == plVar21) goto LAB_0014380c;
     }
-    param_1[4] = (int)plVar21;
+    self[4] = (int)plVar21;
   }
 LAB_0014380c:
-  uVar2 = (int)((ulonglong)lVar32 >> 0x20) - param_1[0x15];
-  uVar3 = (uint)((uint)lVar32 < (uint)param_1[0x14]);
+  uVar2 = (int)((ulonglong)t_start >> 0x20) - self[0x15];
+  uVar3 = (uint)((uint)t_start < (uint)self[0x14]);
   bVar26 = uVar2 == uVar3;
   if (uVar2 == uVar3) {
-    bVar26 = (uint)lVar32 - param_1[0x14] < 0xf4241;
+    bVar26 = (uint)t_start - self[0x14] < 0xf4241;
   }
-  if (((!bVar26) && (plVar13 = (longlong *)((longlong *)param_1[1]), plVar19 != plVar13)) && (plVar17 != plVar21))
+  if (((!bVar26) && (plVar13 = (longlong *)((longlong *)self[1]), plVar19 != plVar13)) && (plVar17 != plVar21))
   {
     fVar30 = *(float *)(plVar21 + -2);
     fVar28 = *(float *)((int)plVar21 + -0xc);
@@ -627,11 +627,11 @@ LAB_0014380c:
       }
       plVar19 = (__typeof__(plVar19))(plVar19 + 5);
       if (plVar13 == plVar19) break;
-      plVar21 = (__typeof__(plVar21))((longlong *)param_1[4]);
-      plVar17 = (__typeof__(plVar17))((longlong *)param_1[3]);
+      plVar21 = (__typeof__(plVar21))((longlong *)self[4]);
+      plVar17 = (__typeof__(plVar17))((longlong *)self[3]);
     }
-    iVar9 = *param_1;
-    iVar16 = param_1[1];
+    iVar9 = *self;
+    iVar16 = self[1];
     if (iVar16 == iVar9) {
       iVar20 = *(int *)(iVar16 + 0x14);
       iVar18 = *(int *)(iVar16 + 0x1c);
@@ -669,10 +669,10 @@ LAB_0014380c:
     fVar28 = *(float *)(iVar23 + 0x10);
     fVar29 = *(float *)(iVar23 + 0x18);
     fVar31 = *(float *)(iVar23 + 0x20);
-    ceres_24f8a8((undefined4 *)(auStack_48),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                  ,(undefined4)(300));
-    poVar10 = (__typeof__(poVar10))((ostream *)ceres_24ffcc((int)((int)auStack_48)));
+    poVar10 = (__typeof__(poVar10))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar10,"best=(",6);
     poVar10 = (__typeof__(poVar10))(std__ostream___M_insert_double((double)fVar27));
     std____ostream_insert_char_std__char_traits_char(poVar10,",",1);
@@ -687,21 +687,21 @@ LAB_0014380c:
     poVar10 = (__typeof__(poVar10))((ostream *)std__ostream__operator(poVar10,iVar20));
     std____ostream_insert_char_std__char_traits_char(poVar10,",",1);
     std__ostream___M_insert_double((double)fVar29);
-    ceres_24ff84((undefined4 *)(auStack_48));
-    if (param_1[0x11] != 0) {
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    if (self[0x11] != 0) {
       local_54 = fVar27;
       local_50 = fVar30;
       local_4c = fVar28;
-      (*(code *)param_1[0x12])(param_1 + 0xf,&local_54,&local_50,&local_4c);
+      (*(code *)self[0x12])(self + 0xf,&local_54,&local_50,&local_4c);
     }
-    *(longlong *)(param_1 + 0x14) = lVar32;
+    *(longlong *)(self + 0x14) = t_start;
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x16));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x16));
   return;
 }
 
-// ---- FUN_00143c08 @ 0x143c08 [anchor]
-void FUN_00143c08(int *param_1)
+// ---- LidarDockEstimator_best_with_intensity @ 0x143c08 [anchor]
+void LidarDockEstimator_best_with_intensity(int *self)
 
 {
   uint uVar1;
@@ -725,21 +725,21 @@ void FUN_00143c08(int *param_1)
   float fVar17;
   float fVar18;
   float fVar19;
-  longlong lVar20;
+  longlong t_start;
   float local_54;
   float local_50;
   float local_4c;
-  undefined4 auStack_48 [2];
-  undefined4 auStack_40 [3];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [3];
   
-  iVar4 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x16));
+  iVar4 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x16));
   if (iVar4 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar4);
   }
-  lVar20 = FUN_0004be44();
-  plVar14 = (__typeof__(plVar14))((longlong *)*param_1);
-  plVar13 = (__typeof__(plVar13))((longlong *)param_1[1]);
+  t_start = now_ms();
+  plVar14 = (__typeof__(plVar14))((longlong *)*self);
+  plVar13 = (__typeof__(plVar13))((longlong *)self[1]);
   iVar4 = ((int)plVar13 - (int)plVar14 >> 3) * -0x33333333;
   iVar11 = iVar4 >> 2;
   plVar8 = (__typeof__(plVar8))(plVar14);
@@ -747,28 +747,28 @@ void FUN_00143c08(int *param_1)
 LAB_00144124:
     if (iVar4 == 2) {
 LAB_00144186:
-      iVar4 = (int)((ulonglong)(lVar20 - *plVar8) >> 0x20);
+      iVar4 = (int)((ulonglong)(t_start - *plVar8) >> 0x20);
       bVar15 = iVar4 == 0;
       if (iVar4 == 0) {
-        bVar15 = (uint)(lVar20 - *plVar8) < 0x1312d01;
+        bVar15 = (uint)(t_start - *plVar8) < 0x1312d01;
       }
       if (bVar15) {
         plVar8 = (__typeof__(plVar8))(plVar8 + 5);
 LAB_00144132:
-        iVar4 = (int)((ulonglong)(lVar20 - *plVar8) >> 0x20);
+        iVar4 = (int)((ulonglong)(t_start - *plVar8) >> 0x20);
         bVar15 = iVar4 == 0;
         if (iVar4 == 0) {
-          bVar15 = (uint)(lVar20 - *plVar8) < 0x1312d01;
+          bVar15 = (uint)(t_start - *plVar8) < 0x1312d01;
         }
         if (bVar15) goto LAB_00143d7a;
       }
       goto LAB_00143d1a;
     }
     if (iVar4 == 3) {
-      iVar4 = (int)((ulonglong)(lVar20 - *plVar8) >> 0x20);
+      iVar4 = (int)((ulonglong)(t_start - *plVar8) >> 0x20);
       bVar15 = iVar4 == 0;
       if (iVar4 == 0) {
-        bVar15 = (uint)(lVar20 - *plVar8) < 0x1312d01;
+        bVar15 = (uint)(t_start - *plVar8) < 0x1312d01;
       }
       if (!bVar15) goto LAB_00143d1a;
       plVar8 = (__typeof__(plVar8))(plVar8 + 5);
@@ -777,30 +777,30 @@ LAB_00144132:
     if (iVar4 == 1) goto LAB_00144132;
   }
   else {
-    iVar4 = (int)((ulonglong)(lVar20 - *plVar14) >> 0x20);
+    iVar4 = (int)((ulonglong)(t_start - *plVar14) >> 0x20);
     bVar15 = iVar4 == 0;
     if (iVar4 == 0) {
-      bVar15 = (uint)(lVar20 - *plVar14) < 0x1312d01;
+      bVar15 = (uint)(t_start - *plVar14) < 0x1312d01;
     }
     if (bVar15) {
-      iVar4 = (int)((ulonglong)(lVar20 - plVar14[5]) >> 0x20);
+      iVar4 = (int)((ulonglong)(t_start - plVar14[5]) >> 0x20);
       bVar15 = iVar4 == 0;
       if (iVar4 == 0) {
-        bVar15 = (uint)(lVar20 - plVar14[5]) < 0x1312d01;
+        bVar15 = (uint)(t_start - plVar14[5]) < 0x1312d01;
       }
       if (bVar15) {
-        iVar4 = (int)((ulonglong)(lVar20 - plVar14[10]) >> 0x20);
+        iVar4 = (int)((ulonglong)(t_start - plVar14[10]) >> 0x20);
         bVar15 = iVar4 == 0;
         if (iVar4 == 0) {
-          bVar15 = (uint)(lVar20 - plVar14[10]) < 0x1312d01;
+          bVar15 = (uint)(t_start - plVar14[10]) < 0x1312d01;
         }
         if (bVar15) {
           do {
             plVar9 = (__typeof__(plVar9))(plVar8);
-            iVar4 = (int)((ulonglong)(lVar20 - plVar9[0xf]) >> 0x20);
+            iVar4 = (int)((ulonglong)(t_start - plVar9[0xf]) >> 0x20);
             bVar15 = iVar4 == 0;
             if (iVar4 == 0) {
-              bVar15 = (uint)(lVar20 - plVar9[0xf]) < 0x1312d01;
+              bVar15 = (uint)(t_start - plVar9[0xf]) < 0x1312d01;
             }
             if (!bVar15) {
               plVar8 = (__typeof__(plVar8))(plVar9 + 0xf);
@@ -812,25 +812,25 @@ LAB_00144132:
               iVar4 = ((int)plVar13 - (int)plVar8 >> 3) * -0x33333333;
               goto LAB_00144124;
             }
-            iVar4 = (int)((ulonglong)(lVar20 - plVar9[0x14]) >> 0x20);
+            iVar4 = (int)((ulonglong)(t_start - plVar9[0x14]) >> 0x20);
             bVar15 = iVar4 == 0;
             if (iVar4 == 0) {
-              bVar15 = (uint)(lVar20 - plVar9[0x14]) < 0x1312d01;
+              bVar15 = (uint)(t_start - plVar9[0x14]) < 0x1312d01;
             }
             if (!bVar15) goto LAB_00143d1a;
-            iVar4 = (int)((ulonglong)(lVar20 - plVar9[0x19]) >> 0x20);
+            iVar4 = (int)((ulonglong)(t_start - plVar9[0x19]) >> 0x20);
             bVar15 = iVar4 == 0;
             if (iVar4 == 0) {
-              bVar15 = (uint)(lVar20 - plVar9[0x19]) < 0x1312d01;
+              bVar15 = (uint)(t_start - plVar9[0x19]) < 0x1312d01;
             }
             if (!bVar15) {
               plVar8 = (__typeof__(plVar8))(plVar9 + 0x19);
               goto LAB_00143d1a;
             }
-            iVar4 = (int)((ulonglong)(lVar20 - plVar9[0x1e]) >> 0x20);
+            iVar4 = (int)((ulonglong)(t_start - plVar9[0x1e]) >> 0x20);
             bVar15 = iVar4 == 0;
             if (iVar4 == 0) {
-              bVar15 = (uint)(lVar20 - plVar9[0x1e]) < 0x1312d01;
+              bVar15 = (uint)(t_start - plVar9[0x1e]) < 0x1312d01;
             }
           } while (bVar15);
           plVar8 = (__typeof__(plVar8))(plVar9 + 0x1e);
@@ -850,10 +850,10 @@ LAB_00143d1a:
         plVar12 = (__typeof__(plVar12))((longlong *)(((int)plVar13 - (int)plVar10 & 0xfffffff8U) + 0x78 + (int)plVar8));
         plVar9 = (__typeof__(plVar9))(plVar8);
         do {
-          iVar4 = (int)((ulonglong)(lVar20 - plVar10[-5]) >> 0x20);
+          iVar4 = (int)((ulonglong)(t_start - plVar10[-5]) >> 0x20);
           bVar15 = iVar4 == 0;
           if (iVar4 == 0) {
-            bVar15 = (uint)(lVar20 - plVar10[-5]) < 0x1312d01;
+            bVar15 = (uint)(t_start - plVar10[-5]) < 0x1312d01;
           }
           plVar8 = (__typeof__(plVar8))(plVar9);
           if (bVar15) {
@@ -881,32 +881,32 @@ LAB_00143d1a:
         } while (plVar12 != plVar10);
         if (plVar13 == plVar8) goto LAB_00143d7a;
       }
-      param_1[1] = (int)plVar8;
+      self[1] = (int)plVar8;
     }
   }
 LAB_00143d7a:
-  plVar8 = (__typeof__(plVar8))((longlong *)param_1[3]);
-  plVar13 = (__typeof__(plVar13))((longlong *)param_1[4]);
+  plVar8 = (__typeof__(plVar8))((longlong *)self[3]);
+  plVar13 = (__typeof__(plVar13))((longlong *)self[4]);
   iVar4 = ((int)plVar13 - (int)plVar8 >> 3) * -0x55555555;
   iVar11 = iVar4 >> 2;
   if (iVar11 < 1) {
 LAB_001440a8:
     if (iVar4 == 2) {
 LAB_001440d6:
-      iVar4 = (int)((ulonglong)(lVar20 - *plVar8) >> 0x20);
+      iVar4 = (int)((ulonglong)(t_start - *plVar8) >> 0x20);
       bVar15 = iVar4 == 0;
       if (iVar4 == 0) {
-        bVar15 = (uint)(lVar20 - *plVar8) < 0x1312d01;
+        bVar15 = (uint)(t_start - *plVar8) < 0x1312d01;
       }
       if (!bVar15) goto LAB_00143e44;
       plVar8 = (__typeof__(plVar8))(plVar8 + 3);
     }
     else {
       if (iVar4 == 3) {
-        iVar4 = (int)((ulonglong)(lVar20 - *plVar8) >> 0x20);
+        iVar4 = (int)((ulonglong)(t_start - *plVar8) >> 0x20);
         bVar15 = iVar4 == 0;
         if (iVar4 == 0) {
-          bVar15 = (uint)(lVar20 - *plVar8) < 0x1312d01;
+          bVar15 = (uint)(t_start - *plVar8) < 0x1312d01;
         }
         if (!bVar15) goto LAB_00143e44;
         plVar8 = (__typeof__(plVar8))(plVar8 + 3);
@@ -914,38 +914,38 @@ LAB_001440d6:
       }
       if (iVar4 != 1) goto LAB_00143ea0;
     }
-    iVar4 = (int)((ulonglong)(lVar20 - *plVar8) >> 0x20);
+    iVar4 = (int)((ulonglong)(t_start - *plVar8) >> 0x20);
     bVar15 = iVar4 == 0;
     if (iVar4 == 0) {
-      bVar15 = (uint)(lVar20 - *plVar8) < 0x1312d01;
+      bVar15 = (uint)(t_start - *plVar8) < 0x1312d01;
     }
     if (bVar15) goto LAB_00143ea0;
   }
   else {
-    iVar4 = (int)((ulonglong)(lVar20 - *plVar8) >> 0x20);
+    iVar4 = (int)((ulonglong)(t_start - *plVar8) >> 0x20);
     bVar15 = iVar4 == 0;
     if (iVar4 == 0) {
-      bVar15 = (uint)(lVar20 - *plVar8) < 0x1312d01;
+      bVar15 = (uint)(t_start - *plVar8) < 0x1312d01;
     }
     if (bVar15) {
-      iVar4 = (int)((ulonglong)(lVar20 - plVar8[3]) >> 0x20);
+      iVar4 = (int)((ulonglong)(t_start - plVar8[3]) >> 0x20);
       bVar15 = iVar4 == 0;
       if (iVar4 == 0) {
-        bVar15 = (uint)(lVar20 - plVar8[3]) < 0x1312d01;
+        bVar15 = (uint)(t_start - plVar8[3]) < 0x1312d01;
       }
       if (bVar15) {
-        iVar4 = (int)((ulonglong)(lVar20 - plVar8[6]) >> 0x20);
+        iVar4 = (int)((ulonglong)(t_start - plVar8[6]) >> 0x20);
         bVar15 = iVar4 == 0;
         if (iVar4 == 0) {
-          bVar15 = (uint)(lVar20 - plVar8[6]) < 0x1312d01;
+          bVar15 = (uint)(t_start - plVar8[6]) < 0x1312d01;
         }
         if (bVar15) {
           do {
             plVar9 = (__typeof__(plVar9))(plVar8);
-            iVar4 = (int)((ulonglong)(lVar20 - plVar9[9]) >> 0x20);
+            iVar4 = (int)((ulonglong)(t_start - plVar9[9]) >> 0x20);
             bVar15 = iVar4 == 0;
             if (iVar4 == 0) {
-              bVar15 = (uint)(lVar20 - plVar9[9]) < 0x1312d01;
+              bVar15 = (uint)(t_start - plVar9[9]) < 0x1312d01;
             }
             if (!bVar15) {
               plVar8 = (__typeof__(plVar8))(plVar9 + 9);
@@ -957,25 +957,25 @@ LAB_001440d6:
               iVar4 = ((int)plVar13 - (int)plVar8 >> 3) * -0x55555555;
               goto LAB_001440a8;
             }
-            iVar4 = (int)((ulonglong)(lVar20 - plVar9[0xc]) >> 0x20);
+            iVar4 = (int)((ulonglong)(t_start - plVar9[0xc]) >> 0x20);
             bVar15 = iVar4 == 0;
             if (iVar4 == 0) {
-              bVar15 = (uint)(lVar20 - plVar9[0xc]) < 0x1312d01;
+              bVar15 = (uint)(t_start - plVar9[0xc]) < 0x1312d01;
             }
             if (!bVar15) goto LAB_00143e44;
-            iVar4 = (int)((ulonglong)(lVar20 - plVar9[0xf]) >> 0x20);
+            iVar4 = (int)((ulonglong)(t_start - plVar9[0xf]) >> 0x20);
             bVar15 = iVar4 == 0;
             if (iVar4 == 0) {
-              bVar15 = (uint)(lVar20 - plVar9[0xf]) < 0x1312d01;
+              bVar15 = (uint)(t_start - plVar9[0xf]) < 0x1312d01;
             }
             if (!bVar15) {
               plVar8 = (__typeof__(plVar8))(plVar9 + 0xf);
               goto LAB_00143e44;
             }
-            iVar4 = (int)((ulonglong)(lVar20 - plVar9[0x12]) >> 0x20);
+            iVar4 = (int)((ulonglong)(t_start - plVar9[0x12]) >> 0x20);
             bVar15 = iVar4 == 0;
             if (iVar4 == 0) {
-              bVar15 = (uint)(lVar20 - plVar9[0x12]) < 0x1312d01;
+              bVar15 = (uint)(t_start - plVar9[0x12]) < 0x1312d01;
             }
           } while (bVar15);
           plVar8 = (__typeof__(plVar8))(plVar9 + 0x12);
@@ -996,10 +996,10 @@ LAB_00143e44:
       plVar12 = (__typeof__(plVar12))((longlong *)(((int)plVar13 - (int)plVar10 & 0xfffffff8U) + 0x48 + (int)plVar8));
       plVar9 = (__typeof__(plVar9))(plVar8);
       do {
-        iVar4 = (int)((ulonglong)(lVar20 - plVar10[-3]) >> 0x20);
+        iVar4 = (int)((ulonglong)(t_start - plVar10[-3]) >> 0x20);
         bVar15 = iVar4 == 0;
         if (iVar4 == 0) {
-          bVar15 = (uint)(lVar20 - plVar10[-3]) < 0x1312d01;
+          bVar15 = (uint)(t_start - plVar10[-3]) < 0x1312d01;
         }
         plVar8 = (__typeof__(plVar8))(plVar9);
         if (bVar15) {
@@ -1020,16 +1020,16 @@ LAB_00143e44:
       } while (plVar12 != plVar10);
       if (plVar13 == plVar8) goto LAB_00143ea0;
     }
-    param_1[4] = (int)plVar8;
+    self[4] = (int)plVar8;
   }
 LAB_00143ea0:
-  uVar1 = (int)((ulonglong)lVar20 >> 0x20) - param_1[0x15];
-  uVar2 = (uint)((uint)lVar20 < (uint)param_1[0x14]);
+  uVar1 = (int)((ulonglong)t_start >> 0x20) - self[0x15];
+  uVar2 = (uint)((uint)t_start < (uint)self[0x14]);
   bVar15 = uVar1 == uVar2;
   if (uVar1 == uVar2) {
-    bVar15 = (uint)lVar20 - param_1[0x14] < 0xf4241;
+    bVar15 = (uint)t_start - self[0x14] < 0xf4241;
   }
-  if ((!bVar15) && (plVar8 = (longlong *)((longlong *)param_1[1]), plVar14 != plVar8)) {
+  if ((!bVar15) && (plVar8 = (longlong *)((longlong *)self[1]), plVar14 != plVar8)) {
     plVar13 = (__typeof__(plVar13))(plVar14);
     do {
       *(undefined4 *)((int)plVar13 + 0x1c) = 0;
@@ -1047,10 +1047,10 @@ LAB_00143ea0:
       fVar17 = fVar17 + *(float *)(plVar14 + -10);
       fVar19 = fVar19 + *(float *)((int)plVar14 + -0x4c);
       fVar18 = fVar18 + *(float *)(plVar14 + -9);
-      ceres_24f8a8((undefined4 *)(auStack_48),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                    ,(undefined4)(0x158));
-      poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)auStack_48)));
+      poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar5,"dump_candinate:(",0x10);
       poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(plVar14 + -10)));
       std____ostream_insert_char_std__char_traits_char(poVar5,",",1);
@@ -1060,18 +1060,18 @@ LAB_00143ea0:
       std____ostream_insert_char_std__char_traits_char(poVar5,", ",2);
       poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1,poVar5)));
       std____ostream_insert_char_std__char_traits_char(poVar5,")",1);
-      ceres_24ff84((undefined4 *)(auStack_48));
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       plVar13 = (__typeof__(plVar13))(plVar14 + -6);
       plVar14 = (__typeof__(plVar14))(plVar14 + 5);
     } while (plVar8 != plVar13);
     fVar16 = BITCAST(float, VCVT_U32_TO_F32
-                              ((param_1[1] - *param_1 >> 3) * -0x33333333,
+                              ((self[1] - *self >> 3) * -0x33333333,
                                (byte)(in_fpscr >> 0x16) & 3));
     fVar18 = fVar18 / fVar16;
-    ceres_24f8a8((undefined4 *)(auStack_40),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                  ,(undefined4)(0x161));
-    poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)auStack_40)));
+    poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
     std____ostream_insert_char_std__char_traits_char(poVar5,"best_with_intensity=(",0x15);
     poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)(fVar17 / fVar16)));
     std____ostream_insert_char_std__char_traits_char(poVar5,",",1);
@@ -1080,21 +1080,21 @@ LAB_00143ea0:
     poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)fVar18));
     std____ostream_insert_char_std__char_traits_char(poVar5,") ,",3);
     std__ostream___M_insert_double((double)((fVar18 * 180.0) / 3.1415927));
-    ceres_24ff84((undefined4 *)(auStack_40));
-    if (param_1[0x11] != 0) {
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
+    if (self[0x11] != 0) {
       local_54 = fVar17 / fVar16;
       local_50 = fVar19 / fVar16;
       local_4c = fVar18;
-      (*(code *)param_1[0x12])(param_1 + 0xf,&local_54,&local_50,&local_4c);
+      (*(code *)self[0x12])(self + 0xf,&local_54,&local_50,&local_4c);
     }
-    *(longlong *)(param_1 + 0x14) = lVar20;
+    *(longlong *)(self + 0x14) = t_start;
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x16));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x16));
   return;
 }
 
-// ---- FUN_00144228 @ 0x144228 [between]
-void FUN_00144228(int *param_1,undefined4 *param_2)
+// ---- vector_dock_candidate_push_back @ 0x144228 [between]
+void vector_dock_candidate_push_back(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -1154,8 +1154,8 @@ LAB_00144286:
   return;
 }
 
-// ---- FUN_001442ac @ 0x1442ac [between]
-void FUN_001442ac(undefined4 param_1,void *param_2)
+// ---- rb_tree_erase_dock_candidates @ 0x1442ac [between]
+void rb_tree_erase_dock_candidates(undefined4 param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -1191,7 +1191,7 @@ void FUN_001442ac(undefined4 param_1,void *param_2)
                       while (pvVar1 != (void *)0x0) {
                         pvVar6 = (__typeof__(pvVar6))(*(void **)((int)pvVar1 + 0xc));
                         while (pvVar6 != (void *)0x0) {
-                          FUN_001442ac((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
+                          rb_tree_erase_dock_candidates((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
                           pvVar5 = (__typeof__(pvVar5))(*(void **)((int)pvVar6 + 8));
                           operator_delete(pvVar6);
                           pvVar6 = (__typeof__(pvVar6))(pvVar5);
@@ -1234,8 +1234,8 @@ void FUN_001442ac(undefined4 param_1,void *param_2)
   return;
 }
 
-// ---- FUN_00144394 @ 0x144394 [between]
-void FUN_00144394(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_segment_realloc_insert @ 0x144394 [between]
+void vector_segment_realloc_insert(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -1350,8 +1350,8 @@ LAB_001443ec:
   return;
 }
 
-// ---- FUN_00144484 @ 0x144484 [between]
-void FUN_00144484(int *param_1,undefined4 *param_2)
+// ---- vector_point_push_back_3 @ 0x144484 [between]
+void vector_point_push_back_3(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -1421,8 +1421,8 @@ LAB_0014450c:
   return;
 }
 
-// ---- FUN_00144540 @ 0x144540 [between]
-undefined4 FUN_00144540(undefined4 param_1,undefined4 *param_2,int *param_3)
+// ---- LidarDockEstimator_collect_points_near @ 0x144540 [between]
+undefined4 LidarDockEstimator_collect_points_near(undefined4 param_1,undefined4 *param_2,int *param_3)
 
 {
   undefined4 uVar1;
@@ -1476,7 +1476,7 @@ undefined4 FUN_00144540(undefined4 param_1,undefined4 *param_2,int *param_3)
     puVar5 = (__typeof__(puVar5))((undefined4 *)param_3[1]);
   }
   if ((undefined4 *)param_3[2] == puVar5) {
-    FUN_00144484((int *)(param_3),(undefined4 *)(param_2));
+    vector_point_push_back_3((int *)(param_3),(undefined4 *)(param_2));
   }
   else {
     if (puVar5 != (undefined4 *)0x0) {
@@ -1503,8 +1503,8 @@ undefined4 FUN_00144540(undefined4 param_1,undefined4 *param_2,int *param_3)
   return 1;
 }
 
-// ---- FUN_0014467c @ 0x14467c [between]
-void FUN_0014467c(int *param_1,undefined4 *param_2)
+// ---- vector_dock_pose_push_back @ 0x14467c [between]
+void vector_dock_pose_push_back(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -1572,8 +1572,8 @@ LAB_00144704:
   return;
 }
 
-// ---- FUN_00144738 @ 0x144738 [between]
-void FUN_00144738(int param_1,undefined4 *param_2,int *param_3)
+// ---- LidarDockEstimator_collect_intensity_points @ 0x144738 [between]
+void LidarDockEstimator_collect_intensity_points(int self,undefined4 *param_2,int *param_3)
 
 {
   undefined4 uVar1;
@@ -1581,7 +1581,7 @@ void FUN_00144738(int param_1,undefined4 *param_2,int *param_3)
   undefined4 *puVar3;
   undefined4 uVar4;
   undefined4 *puVar5;
-  float fVar6;
+  float dist;
   float fVar7;
   float fVar8;
   float fVar9;
@@ -1597,7 +1597,7 @@ void FUN_00144738(int param_1,undefined4 *param_2,int *param_3)
   if (puVar3 == puVar5) {
 LAB_001447b6:
     if (puVar5 == (undefined4 *)param_3[2]) {
-      FUN_00144484((int *)(param_3),(undefined4 *)(param_2));
+      vector_point_push_back_3((int *)(param_3),(undefined4 *)(param_2));
     }
     else {
       if (puVar5 != (undefined4 *)0x0) {
@@ -1624,7 +1624,7 @@ LAB_001447b6:
   }
   else {
     fVar8 = BITCAST(float, puVar3[-6]);
-    fVar6 = hypotf(BITCAST(float, puVar3[-8]) - BITCAST(float, param_2[2]),BITCAST(float, puVar3[-7]) - BITCAST(float, param_2[3]));
+    dist = hypotf(BITCAST(float, puVar3[-8]) - BITCAST(float, param_2[2]),BITCAST(float, puVar3[-7]) - BITCAST(float, param_2[3]));
     fVar9 = BITCAST(float, param_2[4]);
     puVar5 = (__typeof__(puVar5))((undefined4 *)param_3[1]);
     fVar8 = (fVar9 - fVar8) + 3.1415927;
@@ -1636,16 +1636,16 @@ LAB_001447b6:
       fVar7 = floorf(-fVar8 / 6.2831855);
       fVar8 = fVar8 + (fVar7 + 1.0) * 6.2831855;
     }
-    if (fVar6 <= 0.01) {
+    if (dist <= 0.01) {
       if (ABS(fVar8 - 3.1415927) <= 0.05235988) goto LAB_001447b6;
     }
-    puVar3 = (__typeof__(puVar3))(*(undefined4 **)(param_1 + 0x1c));
+    puVar3 = (__typeof__(puVar3))(*(undefined4 **)(self + 0x1c));
     local_40 = puVar5[-10];
     uStack_3c = puVar5[-9];
     local_38 = param_2[2];
     local_34 = param_2[3];
     local_2c = 0;
-    if (puVar3 != *(undefined4 **)(param_1 + 0x20)) {
+    if (puVar3 != *(undefined4 **)(self + 0x20)) {
       if (puVar3 != (undefined4 *)0x0) {
         *puVar3 = local_40;
         puVar3[1] = uStack_3c;
@@ -1654,21 +1654,21 @@ LAB_001447b6:
         puVar3[4] = fVar9;
         puVar3[5] = 0;
       }
-      *(undefined4 **)(param_1 + 0x1c) = (__typeof__(*(undefined4 **)(param_1 + 0x1c)))(puVar3 + 6);
+      *(undefined4 **)(self + 0x1c) = (__typeof__(*(undefined4 **)(self + 0x1c)))(puVar3 + 6);
       return;
     }
     local_30 = fVar9;
-    FUN_0014467c((int *)((int *)(param_1 + 0x18)),(undefined4 *)(&local_40));
+    vector_dock_pose_push_back((int *)((int *)(self + 0x18)),(undefined4 *)(&local_40));
   }
   return;
 }
 
-// ---- FUN_00144888 @ 0x144888 [anchor]
+// ---- LidarDockEstimator_HandleLidarFrame @ 0x144888 [anchor]
 /* REVIEW(float-cast): pcode has 2 int->float and 0 float->int reinterpret casts; rewrote 6 and 0 */
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void FUN_00144888(int *param_1,int *param_2,int param_3,double *param_4,double *param_5)
+void LidarDockEstimator_HandleLidarFrame(int *self,int *param_2,int param_3,double *param_4,double *param_5)
 
 {
   _Rb_tree_node_base *p_Var1;
@@ -1754,12 +1754,12 @@ void FUN_00144888(int *param_1,int *param_2,int param_3,double *param_4,double *
   undefined4 *local_15c;
   undefined4 *local_158;
   undefined4 *local_154;
-  undefined8 local_150;
+  undefined8 t_start;
   float local_148;
   float local_144;
   float local_140;
   undefined4 local_138;
-  undefined4 *local_128;
+  undefined4 *log_msg;
   undefined4 *local_124;
   undefined4 *local_120;
   undefined4 local_11c;
@@ -1794,39 +1794,39 @@ void FUN_00144888(int *param_1,int *param_2,int param_3,double *param_4,double *
   undefined4 *local_78;
   undefined4 *local_74;
   
-  uVar7 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(0));
+  uVar7 = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(0));
   if (uVar7 == 0) {
     return;
   }
-  FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
-  uVar7 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_INTENSITY"),(uint)(0));
-  ceres_24f8a8((undefined4 *)((undefined4 *)&local_c8),
+  getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
+  uVar7 = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_INTENSITY"),(uint)(0));
+  glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_c8),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                ,(undefined4)(0x17));
-  poVar8 = (__typeof__(poVar8))((ostream *)ceres_24ffcc((int)((int)&local_c8)));
+  poVar8 = (__typeof__(poVar8))((ostream *)glog_LogMessage_stream((int)((int)&local_c8)));
   std____ostream_insert_char_std__char_traits_char(poVar8,"intensity_config_retval=",0x18);
   poVar8 = (__typeof__(poVar8))(std__ostream___M_insert_bool(SUB41(poVar8,0)));
   std____ostream_insert_char_std__char_traits_char(poVar8,", ",2);
   std__ostream___M_insert_bool(SUB41(poVar8,0));
-  ceres_24ff84((undefined4 *)((undefined4 *)&local_c8));
-  uVar9 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
+  glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_c8));
+  uVar9 = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
   if (((uVar7 | uVar9 ^ 1) & 0xff) == 0) {
-    ceres_24f8a8((undefined4 *)((undefined4 *)&local_c8),
+    glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_c8),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                  ,(undefined4)(0x19));
-    poVar8 = (__typeof__(poVar8))((ostream *)ceres_24ffcc((int)((int)&local_c8)));
+    poVar8 = (__typeof__(poVar8))((ostream *)glog_LogMessage_stream((int)((int)&local_c8)));
     std____ostream_insert_char_std__char_traits_char(poVar8,"HandleLidarFrame, c=",0x14);
     std__ostream__operator(poVar8,*(int *)(param_3 + 0x5c4));
-    ceres_24ff84((undefined4 *)((undefined4 *)&local_c8));
-    FUN_000fad28((undefined4)(0x3d99999a),(undefined4)(0x3d0f5c29),1.5,(undefined4 *)(local_174),(int)(param_3 + 0x5c8),(void *)((void *)(param_3 + 0xd98)),
+    glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_c8));
+    LidarDockEstimator_HandleLidarFrame_helper((undefined4)(0x3d99999a),(undefined4)(0x3d0f5c29),1.5,(undefined4 *)(local_174),(int)(param_3 + 0x5c8),(void *)((void *)(param_3 + 0xd98)),
                  (uint)(*(uint *)(param_3 + 0x5c4)),(undefined4)(3));
-    FUN_000c9dfc((int *)((int *)&local_150),(int *)((int *)local_174));
-    iVar23 = PARTIAL4(local_150,4);
-    local_128 = (__typeof__(local_128))((undefined4 *)0x0);
+    line_from_points((int *)((int *)&t_start),(int *)((int *)local_174));
+    iVar23 = PARTIAL4(t_start,4);
+    log_msg = (__typeof__(log_msg))((undefined4 *)0x0);
     local_124 = (__typeof__(local_124))((undefined4 *)0x0);
     local_120 = (__typeof__(local_120))((undefined4 *)0x0);
-    if ((void *)local_150 != (void *)PARTIAL4(local_150,4)) {
-      iVar22 = (int)(void *)local_150 + 100;
+    if ((void *)t_start != (void *)PARTIAL4(t_start,4)) {
+      iVar22 = (int)(void *)t_start + 100;
       do {
         while( true ) {
           HintPreloadData(iVar22);
@@ -1839,7 +1839,7 @@ LAB_0014499c:
         }
         puVar13 = (__typeof__(puVar13))((undefined4 *)((int)local_174[0] + *(int *)(iVar22 + -100) * 0x10));
         if (local_124 == local_120) {
-          FUN_00144228((int *)((int *)&local_128),(undefined4 *)(puVar13));
+          vector_dock_candidate_push_back((int *)((int *)&log_msg),(undefined4 *)(puVar13));
           goto LAB_0014499c;
         }
         if (local_124 != (undefined4 *)0x0) {
@@ -1857,7 +1857,7 @@ LAB_0014499c:
       } while (iVar23 != iVar18);
     }
 LAB_001449ee:
-    FUN_000c9dfc((int *)((int *)local_100),(int *)((int *)&local_128));
+    line_from_points((int *)((int *)local_100),(int *)((int *)&log_msg));
     dVar38 = param_4[4];
     dVar36 = param_4[5];
     dVar34 = param_4[6];
@@ -1925,8 +1925,8 @@ LAB_001449ee:
     atan2(local_1c8 * (dVar45 * dVar34 - dVar33 * dVar48) -
           local_1d0 * (dVar34 * dVar48 + dVar45 * dVar33),
           local_1d0 * (1.0 - (dVar53 + dVar46 * dVar34)) - local_1c8 * (dVar35 + dVar38 * dVar34));
-    puVar13 = (__typeof__(puVar13))(local_128);
-    if ((uint)((int)local_124 - (int)local_128) >> 4 != 0) {
+    puVar13 = (__typeof__(puVar13))(log_msg);
+    if ((uint)((int)local_124 - (int)log_msg) >> 4 != 0) {
       uVar7 = 0;
       sincosf((float)-dVar31,&local_1d4,&local_1d8);
       fVar39 = local_1d4;
@@ -2052,50 +2052,50 @@ LAB_001449ee:
           fVar50 = fVar50 - fVar30 * 6.2831855;
         }
         memset(&local_c8,0,0x28);
-        local_c8 = FUN_0004be44();
+        local_c8 = now_ms();
         local_b0 = (1.0 - ABS(fVar50 - 3.1415927) / 1.5707964) * 0.5 +
                    (1.0 - (fVar43 - 0.15) / 1.35) * 0.5;
         local_c0 = fVar47;
         local_bc = fVar40;
         local_b8 = fVar29 - 3.1415927;
-        FUN_00144540((undefined4)(param_1),(undefined4 *)((undefined4 *)&local_c8),(int *)(param_1));
+        LidarDockEstimator_collect_points_near((undefined4)(self),(undefined4 *)((undefined4 *)&local_c8),(int *)(self));
         uVar7 = uVar7 + 1;
-        puVar13 = (__typeof__(puVar13))(local_128);
-      } while (uVar7 < (uint)((int)local_124 - (int)local_128 >> 4));
+        puVar13 = (__typeof__(puVar13))(log_msg);
+      } while (uVar7 < (uint)((int)local_124 - (int)log_msg >> 4));
     }
-    if (local_128 != local_124) {
-      FUN_00143560((int *)(param_1));
+    if (log_msg != local_124) {
+      LidarDockEstimator_vote_best_pose((int *)(self));
     }
     if (local_100[0] != (void *)0x0) {
       operator_delete(local_100[0]);
     }
-    if (local_128 != (undefined4 *)0x0) {
-      operator_delete(local_128);
+    if (log_msg != (undefined4 *)0x0) {
+      operator_delete(log_msg);
     }
-    if ((void *)local_150 != (void *)0x0) {
-      operator_delete((void *)local_150);
+    if ((void *)t_start != (void *)0x0) {
+      operator_delete((void *)t_start);
     }
     if (local_174[0] != (void *)0x0) {
       operator_delete(local_174[0]);
     }
   }
-  uVar7 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
+  uVar7 = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
   if (uVar7 == 0) {
     return;
   }
-  uVar7 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_INTENSITY"),(uint)(1));
+  uVar7 = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_INTENSITY"),(uint)(1));
   if (uVar7 == 0) {
     return;
   }
-  ceres_24f8a8((undefined4 *)((undefined4 *)&local_c8),
+  glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_c8),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                ,(undefined4)(0x5f));
-  poVar8 = (__typeof__(poVar8))((ostream *)ceres_24ffcc((int)((int)&local_c8)));
+  poVar8 = (__typeof__(poVar8))((ostream *)glog_LogMessage_stream((int)((int)&local_c8)));
   std____ostream_insert_char_std__char_traits_char(poVar8,"HandleLidarFrameIntensity, c=",0x1d);
   std__ostream__operator(poVar8,*(int *)(param_3 + 0x5c4));
   iVar22 = 0;
-  ceres_24ff84((undefined4 *)((undefined4 *)&local_c8));
-  FUN_0004be44();
+  glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_c8));
+  now_ms();
   iVar23 = *param_2;
   p_Var1 = (__typeof__(p_Var1))((_Rb_tree_node_base *)&local_188);
   local_1bc = (__typeof__(local_1bc))((undefined4 *)0x0);
@@ -2357,7 +2357,7 @@ LAB_001458b0:
       iVar23 = *param_2;
     } while( true );
   }
-  FUN_001442ac((undefined4)(auStack_18c),(void *)((void *)0x0));
+  rb_tree_erase_dock_candidates((undefined4)(auStack_18c),(void *)((void *)0x0));
 joined_r0x00145918:
   if (local_1bc == (undefined4 *)0x0) {
     return;
@@ -2367,7 +2367,7 @@ joined_r0x00145918:
 joined_r0x0014514e:
   for (; p_Var11 != p_Var1; p_Var11 = (_Rb_tree_node_base *)((_Rb_tree_node_base *)std___Rb_tree_increment(p_Var11))) {
     while (local_1b4 == puVar13) {
-      FUN_00144394((undefined4 *)(&local_1bc),(undefined4 *)((undefined4 *)(p_Var11 + 0x14)));
+      vector_segment_realloc_insert((undefined4 *)(&local_1bc),(undefined4 *)((undefined4 *)(p_Var11 + 0x14)));
       puVar13 = (__typeof__(puVar13))(local_1b8);
       p_Var11 = (__typeof__(p_Var11))((_Rb_tree_node_base *)std___Rb_tree_increment(p_Var11));
       if (p_Var11 == p_Var1) goto LAB_001451ce;
@@ -2428,9 +2428,9 @@ LAB_001451ce:
     local_15c[4] = 0;
     local_15c[5] = 0;
     local_154 = (__typeof__(local_154))(local_158);
-    FUN_00146804((int *)((int *)&local_c8),(float *)((float *)local_174),(int)((int)&local_1a0),(undefined4 *)(&local_1bc),
+    LidarDockEstimator_extract_segments((int *)((int *)&local_c8),(float *)((float *)local_174),(int)((int)&local_1a0),(undefined4 *)(&local_1bc),
                  BITCAST(float, (((int)local_1b8 - (int)local_1bc >> 3) * -0x49249249)),4.2039e-45);
-    FUN_00147974((float *)((float *)local_100),(int)((int)&local_c8),(int *)(&local_1b0));
+    myRDP_match_dock_triangle((float *)((float *)local_100),(int)((int)&local_c8),(int *)(&local_1b0));
     dVar38 = param_4[4];
     dVar37 = param_4[5];
     dVar35 = param_4[6];
@@ -2541,10 +2541,10 @@ LAB_001451ce:
       if (ABS(fVar47 - 3.1415927) < ABS(fVar44 - 3.1415927)) {
         fVar39 = fVar29 - 3.1415927;
       }
-      ceres_24f8a8((undefined4 *)(&local_128),
+      glog_LogMessage_ctor((undefined4 *)(&log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/lidar_dock/lidar_dock_estimator.cc")
                    ,(undefined4)(0xc3));
-      poVar8 = (__typeof__(poVar8))((ostream *)ceres_24ffcc((int)((int)&local_128)));
+      poVar8 = (__typeof__(poVar8))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar8,"dock_x/y/theta=(",0x10);
       poVar8 = (__typeof__(poVar8))(std__ostream___M_insert_double((double)fVar40));
       std____ostream_insert_char_std__char_traits_char(poVar8,",",1);
@@ -2553,24 +2553,24 @@ LAB_001451ce:
       poVar8 = (__typeof__(poVar8))(std__ostream___M_insert_double((double)fVar39));
       std____ostream_insert_char_std__char_traits_char(poVar8,"),",2);
       std__ostream___M_insert_double((double)((fVar39 * 180.0) / 3.1415927));
-      ceres_24ff84((undefined4 *)(&local_128));
-      memset(&local_150,0,0x28);
+      glog_LogMessage_dtor((undefined4 *)(&log_msg));
+      memset(&t_start,0,0x28);
       local_138 = 0x3f800000;
-      local_150 = FUN_0004be44();
+      t_start = now_ms();
       local_148 = fVar40;
       local_144 = fVar43;
       local_140 = fVar39;
-      FUN_00144738((int)((int)param_1),(undefined4 *)((undefined4 *)&local_150),(int *)(param_1));
-      if (1 < (uint)((param_1[7] - param_1[6] >> 3) * -0x55555555)) {
-        FUN_001433a4((int)((int)param_1));
-        puVar13 = (__typeof__(puVar13))((undefined4 *)param_1[6]);
-        puVar25 = (__typeof__(puVar25))((undefined4 *)param_1[7]);
-        puVar26 = (__typeof__(puVar26))((undefined4 *)*param_1);
-        param_1[1] = (int)puVar26;
+      LidarDockEstimator_collect_intensity_points((int)((int)self),(undefined4 *)((undefined4 *)&t_start),(int *)(self));
+      if (1 < (uint)((self[7] - self[6] >> 3) * -0x55555555)) {
+        dump_coor_saltatorial_dump((int)((int)self));
+        puVar13 = (__typeof__(puVar13))((undefined4 *)self[6]);
+        puVar25 = (__typeof__(puVar25))((undefined4 *)self[7]);
+        puVar26 = (__typeof__(puVar26))((undefined4 *)*self);
+        self[1] = (int)puVar26;
         if (puVar25 != puVar13) {
           while( true ) {
             local_120 = (__typeof__(local_120))((undefined4 *)puVar13[2]);
-            local_128 = (__typeof__(local_128))((undefined4 *)*puVar13);
+            log_msg = (__typeof__(log_msg))((undefined4 *)*puVar13);
             local_124 = (__typeof__(local_124))((undefined4 *)puVar13[1]);
             local_11c = puVar13[3];
             local_118 = puVar13[4];
@@ -2578,12 +2578,12 @@ LAB_001451ce:
             local_110 = 0;
             local_10c = 0;
             local_108 = 0;
-            if ((undefined4 *)param_1[2] == puVar26) {
-              FUN_00144484((int *)(param_1),(undefined4 *)(&local_128));
+            if ((undefined4 *)self[2] == puVar26) {
+              vector_point_push_back_3((int *)(self),(undefined4 *)(&log_msg));
             }
             else {
               if (puVar26 != (undefined4 *)0x0) {
-                *puVar26 = local_128;
+                *puVar26 = log_msg;
                 puVar26[1] = local_124;
                 puVar26[2] = local_120;
                 puVar26[3] = local_11c;
@@ -2594,17 +2594,17 @@ LAB_001451ce:
                 puVar26[8] = 0;
                 puVar26[9] = uStack_104;
               }
-              param_1[1] = (int)(puVar26 + 10);
+              self[1] = (int)(puVar26 + 10);
             }
             if (puVar25 == puVar13 + 6) break;
-            puVar26 = (__typeof__(puVar26))((undefined4 *)param_1[1]);
+            puVar26 = (__typeof__(puVar26))((undefined4 *)self[1]);
             puVar13 = (__typeof__(puVar13))(puVar13 + 6);
           }
-          puVar13 = (__typeof__(puVar13))((undefined4 *)param_1[6]);
+          puVar13 = (__typeof__(puVar13))((undefined4 *)self[6]);
         }
-        param_1[7] = (int)puVar13;
+        self[7] = (int)puVar13;
       }
-      FUN_00143c08((int *)(param_1));
+      LidarDockEstimator_best_with_intensity((int *)(self));
     }
     puVar13 = (__typeof__(puVar13))(local_78);
     if (local_78 != local_74) {
@@ -2632,44 +2632,44 @@ LAB_001451ce:
       operator_delete(local_168);
     }
   }
-  FUN_001442ac((undefined4)(auStack_18c),(void *)(local_184));
+  rb_tree_erase_dock_candidates((undefined4)(auStack_18c),(void *)(local_184));
   goto joined_r0x00145918;
 }
 
-// ---- FUN_00145bac @ 0x145bac [boundary]
-void FUN_00145bac(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+// ---- LidarDockEstimator_update @ 0x145bac [boundary]
+void LidarDockEstimator_update(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  int *param_5)
 
 {
-  uint uVar1;
-  int iVar2;
+  uint env_flag;
+  int lock_ret;
   undefined4 *puVar3;
-  undefined8 local_48;
+  undefined8 t_start;
   undefined4 local_40;
   undefined4 local_3c;
   undefined4 local_38;
   undefined4 local_34;
   
-  uVar1 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(0));
-  if (uVar1 != 0) {
-    local_48 = FUN_0004be44();
+  env_flag = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(0));
+  if (env_flag != 0) {
+    t_start = now_ms();
     local_40 = param_1;
     local_3c = param_2;
     local_38 = param_3;
     local_34 = param_4;
-    iVar2 = pthread_mutex_lock((pthread_mutex_t *)(param_5 + 9));
-    if (iVar2 != 0) {
+    lock_ret = pthread_mutex_lock((pthread_mutex_t *)(param_5 + 9));
+    if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-      std____throw_system_error(iVar2);
+      std____throw_system_error(lock_ret);
     }
     puVar3 = (__typeof__(puVar3))((undefined4 *)param_5[4]);
     if (puVar3 == (undefined4 *)param_5[5]) {
-      FUN_0014467c((int *)(param_5 + 3),(undefined4 *)((undefined4 *)&local_48));
+      vector_dock_pose_push_back((int *)(param_5 + 3),(undefined4 *)((undefined4 *)&t_start));
     }
     else {
       if (puVar3 != (undefined4 *)0x0) {
-        *puVar3 = (undefined4)local_48;
-        puVar3[1] = PARTIAL4(local_48,4);
+        *puVar3 = (undefined4)t_start;
+        puVar3[1] = PARTIAL4(t_start,4);
         puVar3[2] = local_40;
         puVar3[3] = local_3c;
         puVar3[4] = local_38;
@@ -2678,23 +2678,23 @@ void FUN_00145bac(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
       param_5[4] = (int)(puVar3 + 6);
     }
     pthread_mutex_unlock((pthread_mutex_t *)(param_5 + 9));
-    uVar1 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
-    if ((uVar1 != 0) && (uVar1 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_INTENSITY"),(uint)(0)), uVar1 != 0))
+    env_flag = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
+    if ((env_flag != 0) && (env_flag = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_INTENSITY"),(uint)(0)), env_flag != 0))
     {
-      FUN_00143560((int *)(param_5));
+      LidarDockEstimator_vote_best_pose((int *)(param_5));
     }
-    uVar1 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
-    if ((uVar1 != 0) && (uVar1 = FUN_0004badc((char *)("HOSLAM_ENABLE_LIDAR_DOCK_INTENSITY"),(uint)(1)), uVar1 != 0))
+    env_flag = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(1));
+    if ((env_flag != 0) && (env_flag = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_INTENSITY"),(uint)(1)), env_flag != 0))
     {
-      FUN_00143c08((int *)(param_5));
+      LidarDockEstimator_best_with_intensity((int *)(param_5));
       return;
     }
   }
   return;
 }
 
-// ---- FUN_00145cc8 @ 0x145cc8 [boundary]
-void FUN_00145cc8(int *param_1,int param_2,int param_3)
+// ---- rdp_find_farthest_point @ 0x145cc8 [boundary]
+void rdp_find_farthest_point(int *param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -2779,14 +2779,14 @@ void FUN_00145cc8(int *param_1,int param_2,int param_3)
   if (fVar7 <= fVar9) {
     return;
   }
-  FUN_00145cc8((int *)(param_1),(int)(param_2),(int)(iVar1));
-  FUN_00145cc8((int *)(param_1),(int)(iVar1),(int)(param_3));
+  rdp_find_farthest_point((int *)(param_1),(int)(param_2),(int)(iVar1));
+  rdp_find_farthest_point((int *)(param_1),(int)(iVar1),(int)(param_3));
   *(undefined1 *)(iVar1 * 0x38 + param_1[3] + 0x20) = 1;
   return;
 }
 
-// ---- FUN_00145e58 @ 0x145e58 [boundary]
-undefined4 * FUN_00145e58(undefined4 *param_1,undefined4 *param_2)
+// ---- rdp_segment_list_copy @ 0x145e58 [boundary]
+undefined4 * rdp_segment_list_copy(undefined4 *param_1,undefined4 *param_2)
 
 {
   uint uVar1;
@@ -2969,8 +2969,8 @@ LAB_00145ee4:
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_00145fc0 @ 0x145fc0 [boundary]
-void FUN_00145fc0(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_segment_realloc_insert_2 @ 0x145fc0 [boundary]
+void vector_segment_realloc_insert_2(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -3125,8 +3125,8 @@ LAB_0014601a:
   return;
 }
 
-// ---- FUN_001461e4 @ 0x1461e4 [boundary]
-void FUN_001461e4(int *param_1,undefined4 *param_2,undefined4 *param_3)
+// ---- vector_point_range_insert @ 0x1461e4 [boundary]
+void vector_point_range_insert(int *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -3197,8 +3197,8 @@ LAB_00146250:
   return;
 }
 
-// ---- FUN_001462c4 @ 0x1462c4 [boundary]
-void FUN_001462c4(int *param_1,undefined4 *param_2)
+// ---- vector_point_push_back_4 @ 0x1462c4 [boundary]
+void vector_point_push_back_4(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -3255,8 +3255,8 @@ LAB_0014633a:
   return;
 }
 
-// ---- FUN_00146368 @ 0x146368 [boundary]
-void FUN_00146368(int *param_1,undefined4 *param_2)
+// ---- vector_line_push_back @ 0x146368 [boundary]
+void vector_line_push_back(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -3326,8 +3326,8 @@ LAB_001463f0:
   return;
 }
 
-// ---- FUN_00146424 @ 0x146424 [boundary]
-void FUN_00146424(int *param_1,void *param_2)
+// ---- vector_float_realloc_append @ 0x146424 [boundary]
+void vector_float_realloc_append(int *param_1,void *param_2)
 
 {
   int iVar1;
@@ -3394,10 +3394,10 @@ LAB_00146478:
   return;
 }
 
-// ---- FUN_001464f0 @ 0x1464f0 [boundary]
+// ---- rdp_fit_lines @ 0x1464f0 [boundary]
 /* REVIEW(float-cast): pcode has 3 int->float and 0 float->int reinterpret casts; rewrote 6 and 0 */
 
-void FUN_001464f0(int *param_1,int *param_2)
+void rdp_fit_lines(int *param_1,int *param_2)
 
 {
   undefined4 uVar1;
@@ -3583,7 +3583,7 @@ LAB_001466c8:
         local_50 = iVar7;
         local_4c = iVar6;
         if (local_100 == local_fc) {
-          FUN_00146424((int *)((int *)&local_104),(void *)(&local_c0));
+          vector_float_realloc_append((int *)((int *)&local_104),(void *)(&local_c0));
         }
         else {
           if (local_100 != (undefined4 *)0x0) {
@@ -3643,12 +3643,12 @@ LAB_001466a4:
   } while( true );
 }
 
-// ---- FUN_00146804 @ 0x146804 [boundary]
+// ---- LidarDockEstimator_extract_segments @ 0x146804 [boundary]
 /* REVIEW(float-cast): pcode has 9 int->float and 25 float->int reinterpret casts; rewrote 11 and 19 */
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-int * FUN_00146804(int *param_1,float *param_2,int param_3,undefined4 *param_4,float param_5,
+int * LidarDockEstimator_extract_segments(int *self,float *param_2,int param_3,undefined4 *param_4,float param_5,
                   float param_6)
 
 {
@@ -3747,7 +3747,7 @@ int * FUN_00146804(int *param_1,float *param_2,int param_3,undefined4 *param_4,f
   float local_a4;
   float local_a0;
   
-  FUN_00145e58((undefined4 *)(param_2 + 3),(undefined4 *)(param_4));
+  rdp_segment_list_copy((undefined4 *)(param_2 + 3),(undefined4 *)(param_4));
   param_2[1] = param_6;
   param_2[2] = BITCAST(float, in_d0);
   *param_2 = param_5;
@@ -3803,7 +3803,7 @@ int * FUN_00146804(int *param_1,float *param_2,int param_3,undefined4 *param_4,f
     local_164 = -local_180;
     local_160 = -fVar38;
   }
-  FUN_001464f0((int *)((int *)&local_144),(int *)((int *)param_2));
+  rdp_fit_lines((int *)((int *)&local_144),(int *)((int *)param_2));
   pvVar4 = (__typeof__(pvVar4))(local_140);
   local_170 = (__typeof__(local_170))(local_140);
   pvVar16 = (__typeof__(pvVar16))(local_144);
@@ -3812,7 +3812,7 @@ int * FUN_00146804(int *param_1,float *param_2,int param_3,undefined4 *param_4,f
       piVar1 = (__typeof__(piVar1))((int *)((int)pvVar16 + 0x74));
       piVar2 = (__typeof__(piVar2))((int *)((int)pvVar16 + 0x70));
       pvVar16 = (__typeof__(pvVar16))((void *)((int)pvVar16 + 0x78));
-      FUN_00145cc8((int *)((int *)param_2),(int)(*piVar2),(int)(*piVar1));
+      rdp_find_farthest_point((int *)((int *)param_2),(int)(*piVar2),(int)(*piVar1));
     } while (pvVar4 != pvVar16);
     local_170 = (__typeof__(local_170))(local_144);
   }
@@ -3855,7 +3855,7 @@ LAB_001469e2:
           }
           puVar21 = (__typeof__(puVar21))((undefined4 *)((int)param_2[3] + BITCAST(int, local_14c) * 0x38));
           if (local_104 == local_100) {
-            FUN_00144394((undefined4 *)(&local_108),(undefined4 *)(puVar21));
+            vector_segment_realloc_insert((undefined4 *)(&local_108),(undefined4 *)(puVar21));
             puVar21 = (__typeof__(puVar21))((undefined4 *)((int)param_2[3] + BITCAST(int, local_14c) * 0x38));
           }
           else {
@@ -3890,7 +3890,7 @@ LAB_001469e2:
           puVar18 = (__typeof__(puVar18))(local_11c);
           if (*(char *)(puVar21 + 8) != '\0') {
             if (local_110 == local_10c) {
-              FUN_0004f1b8((int *)((int *)&local_114),(undefined4 *)(&local_14c));
+              vector_int_push_back_2((int *)((int *)&local_114),(undefined4 *)(&local_14c));
             }
             else {
               if (local_110 != (float *)0x0) {
@@ -3900,7 +3900,7 @@ LAB_001469e2:
             }
             puVar21 = (__typeof__(puVar21))(local_11c);
             if (local_11c == local_118) {
-              FUN_00145fc0((undefined4 *)(&local_120),(undefined4 *)(&local_108));
+              vector_segment_realloc_insert_2((undefined4 *)(&local_120),(undefined4 *)(&local_108));
               puVar18 = (__typeof__(puVar18))(local_11c);
               local_104 = (__typeof__(local_104))(local_108);
             }
@@ -3974,7 +3974,7 @@ LAB_001469e2:
         }
         if (local_108 != local_104) {
           if (puVar18 == local_118) {
-            FUN_00145fc0((undefined4 *)(&local_120),(undefined4 *)(&local_108));
+            vector_segment_realloc_insert_2((undefined4 *)(&local_120),(undefined4 *)(&local_108));
           }
           else {
             if (puVar18 != (undefined4 *)0x0) {
@@ -4040,7 +4040,7 @@ LAB_001469e2:
         if (local_114 != local_110 || local_110 == local_10c) {
           if (local_110 == local_10c) goto LAB_001470c6;
           local_c4 = local_150;
-          FUN_001461e4((int *)((int *)&local_114),(undefined4 *)(local_114),(undefined4 *)(&local_c4));
+          vector_point_range_insert((int *)((int *)&local_114),(undefined4 *)(local_114),(undefined4 *)(&local_c4));
           goto LAB_00146c1a;
         }
         if (local_110 != (float *)0x0) {
@@ -4062,11 +4062,11 @@ LAB_00146c24:
         local_190 = ((BITCAST(int, local_148) + BITCAST(int, fVar9)) - BITCAST(int, local_150)) + 1;
         if (0 < local_190) goto LAB_001469e2;
 LAB_001470c6:
-        FUN_001461e4((int *)((int *)&local_114),(undefined4 *)(local_114),(undefined4 *)(&local_150));
+        vector_point_range_insert((int *)((int *)&local_114),(undefined4 *)(local_114),(undefined4 *)(&local_150));
 LAB_00146c1a:
         if (local_110 != local_10c) goto LAB_00146c24;
 LAB_001470a2:
-        FUN_0004f1b8((int *)((int *)&local_114),(undefined4 *)(&local_148));
+        vector_int_push_back_2((int *)((int *)&local_114),(undefined4 *)(&local_148));
       }
       uVar11 = 0;
       while (uVar11 < ((int)local_110 - (int)local_114 >> 2) - 1U) {
@@ -4091,7 +4091,7 @@ LAB_001470a2:
           fVar35 = fVar29 - fVar36;
           fVar37 = fVar28 - fVar17;
           fVar31 = fVar37 / fVar35;
-          fVar9 = FUN_001bde00(fVar31);
+          fVar9 = atanf_thunk_1bde00(fVar31);
           uVar13 = in_fpscr & 0xfffffff | (uint)(fVar36 < fVar29) << 0x1f |
                    (uint)(fVar36 == fVar29) << 0x1e;
           uVar25 = uVar13 | (uint)(GH_ISNAN(fVar36) || GH_ISNAN(fVar29)) << 0x1c;
@@ -4158,7 +4158,7 @@ LAB_00146ed2:
                     local_c0 = BITCAST(float, VCVT_S32_TO_F32(iVar8,(byte)(in_fpscr >> 0x16) & 3));
                     local_bc = 0.0;
                     if (local_128 == local_124) {
-                      FUN_001462c4((int *)(&local_12c),(undefined4 *)(&local_c4));
+                      vector_point_push_back_4((int *)(&local_12c),(undefined4 *)(&local_c4));
                     }
                     else {
                       if (local_128 != (float *)0x0) {
@@ -4199,7 +4199,7 @@ LAB_00146d7e:
               local_c0 = BITCAST(float, VCVT_S32_TO_F32(iVar14,(byte)(in_fpscr >> 0x16) & 3));
               local_bc = 0.0;
               if (local_128 == local_124) {
-                FUN_001462c4((int *)(&local_12c),(undefined4 *)(&local_c4));
+                vector_point_push_back_4((int *)(&local_12c),(undefined4 *)(&local_c4));
                 goto LAB_00146d7e;
               }
               if (local_128 != (float *)0x0) {
@@ -4214,9 +4214,9 @@ LAB_00146d7e:
 LAB_00146dea:
           local_c0 = (fVar17 + fVar28) * 0.5 - (fVar36 + fVar29) * fVar31 * 0.5;
           local_c4 = fVar31;
-          FUN_001bdde4(fVar9);
+          cosf_thunk_1bdde4(fVar9);
           local_bc = extraout_s0;
-          FUN_001bddc8(fVar9);
+          sinf_thunk_1bddc8(fVar9);
           fVar9 = fVar35 * fVar35 + fVar37 * fVar37;
           in_fpscr = in_fpscr & 0xfffffff;
           fVar31 = SQRT(fVar9);
@@ -4231,7 +4231,7 @@ LAB_00146dea:
           local_a4 = fVar31;
           local_a0 = fVar12;
           if (local_134 == local_130) {
-            FUN_00146368((int *)(&local_138),(undefined4 *)(&local_c4));
+            vector_line_push_back((int *)(&local_138),(undefined4 *)(&local_c4));
           }
           else {
             if (local_134 != (float *)0x0) {
@@ -4262,34 +4262,34 @@ LAB_00146dea:
   }
   local_e8 = local_164;
   local_e4 = local_160;
-  *param_1 = local_138;
-  param_1[1] = (int)local_134;
+  *self = local_138;
+  self[1] = (int)local_134;
   local_a4 = local_164;
   local_a0 = local_160;
-  param_1[2] = (int)local_130;
-  param_1[3] = local_fc;
-  param_1[4] = iStack_f8;
-  param_1[5] = iStack_f4;
-  param_1[6] = iStack_f0;
-  param_1[7] = local_ec;
-  param_1[8] = BITCAST(int, local_164);
-  param_1[9] = BITCAST(int, local_160);
-  param_1[10] = iStack_e0;
-  param_1[0xb] = local_dc;
-  param_1[0xc] = iStack_d8;
-  param_1[0xd] = iStack_d4;
-  param_1[0xe] = iStack_d0;
-  param_1[0xf] = local_cc;
-  param_1[0x10] = iStack_c8;
-  param_1[0x11] = local_12c;
-  param_1[0x12] = (int)local_128;
-  param_1[0x13] = (int)local_124;
-  param_1[0x14] = local_120;
-  param_1[0x15] = (int)local_11c;
-  param_1[0x16] = (int)local_118;
+  self[2] = (int)local_130;
+  self[3] = local_fc;
+  self[4] = iStack_f8;
+  self[5] = iStack_f4;
+  self[6] = iStack_f0;
+  self[7] = local_ec;
+  self[8] = BITCAST(int, local_164);
+  self[9] = BITCAST(int, local_160);
+  self[10] = iStack_e0;
+  self[0xb] = local_dc;
+  self[0xc] = iStack_d8;
+  self[0xd] = iStack_d4;
+  self[0xe] = iStack_d0;
+  self[0xf] = local_cc;
+  self[0x10] = iStack_c8;
+  self[0x11] = local_12c;
+  self[0x12] = (int)local_128;
+  self[0x13] = (int)local_124;
+  self[0x14] = local_120;
+  self[0x15] = (int)local_11c;
+  self[0x16] = (int)local_118;
   if (local_170 != (void *)0x0) {
     operator_delete(local_170);
   }
-  return (int *)(param_1);
+  return (int *)(self);
 }
 

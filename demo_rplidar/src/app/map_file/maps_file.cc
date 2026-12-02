@@ -3,36 +3,36 @@
 // Address range 0x1715bc-0x171a28, 5 functions; attribution evidence: anchor 2, boundary 3
 #include "decomp.hpp"
 
-// ---- FUN_001715bc @ 0x1715bc [boundary]
-void FUN_001715bc(undefined4 *param_1)
+// ---- MapsFile_clear @ 0x1715bc [boundary]
+void MapsFile_clear(undefined4 *self)
 
 {
-  param_1[9] = 0;
-  *param_1 = 1;
-  param_1[3] = 1;
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  param_1[2] = 0;
-  *(undefined1 *)(param_1 + 1) = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
+  self[9] = 0;
+  *self = 1;
+  self[3] = 1;
+  self[10] = 0;
+  self[0xb] = 0;
+  self[2] = 0;
+  *(undefined1 *)(self + 1) = 0;
+  self[5] = 0;
+  self[6] = 0;
+  self[7] = 0;
+  self[8] = 0;
   return;
 }
 
-// ---- FUN_001715e0 @ 0x1715e0 [boundary]
-int FUN_001715e0(int param_1)
+// ---- MapsFile_dtor @ 0x1715e0 [boundary]
+int MapsFile_dtor(int self)
 
 {
-  if (*(void **)(param_1 + 0x24) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x24));
+  if (*(void **)(self + 0x24) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x24));
   }
-  return param_1;
+  return self;
 }
 
-// ---- FUN_001715f0 @ 0x1715f0 [boundary]
-int * FUN_001715f0(int *param_1,undefined4 param_2,int *param_3)
+// ---- MapsFile_copy_buffer @ 0x1715f0 [boundary]
+int * MapsFile_copy_buffer(int *self,undefined4 param_2,int *param_3)
 
 {
   int iVar1;
@@ -72,37 +72,37 @@ int * FUN_001715f0(int *param_1,undefined4 param_2,int *param_3)
     }
     free(__dest);
   }
-  param_1[4] = (int)__dest_00;
-  param_1[5] = (int)pvVar5;
-  *param_1 = iVar1;
-  param_1[1] = iVar2;
-  param_1[2] = iVar3;
-  param_1[3] = iVar4;
-  param_1[6] = (int)pvVar5;
-  return (int *)(param_1);
+  self[4] = (int)__dest_00;
+  self[5] = (int)pvVar5;
+  *self = iVar1;
+  self[1] = iVar2;
+  self[2] = iVar3;
+  self[3] = iVar4;
+  self[6] = (int)pvVar5;
+  return (int *)(self);
 }
 
-// ---- FUN_00171688 @ 0x171688 [anchor]
+// ---- MapsFile_parse @ 0x171688 [anchor]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined1 FUN_00171688(int param_1,undefined4 *param_2)
+undefined1 MapsFile_parse(int self,undefined4 *param_2)
 
 {
   undefined4 uVar1;
   void *pvVar2;
   undefined4 uVar3;
   int iVar4;
-  int *piVar5;
+  int *new_array;
   ostream *poVar6;
   int iVar7;
   code *pcVar8;
   void *pvVar9;
   undefined1 uVar10;
   int iVar11;
-  longlong lVar12;
+  longlong t_start;
   undefined4 uStack_18c;
-  undefined4 auStack_180 [2];
-  undefined4 auStack_178 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
   uint local_170;
   int local_15c;
   undefined4 uStack_158;
@@ -127,8 +127,8 @@ undefined1 FUN_00171688(int param_1,undefined4 *param_2)
   undefined4 local_30;
   undefined4 local_2c;
   
-  *(undefined1 *)(param_1 + 4) = 0;
-  lVar12 = FUN_0004be44();
+  *(undefined1 *)(self + 4) = 0;
+  t_start = now_ms();
   std__ios_base__ios_base((ios_base *)local_b0);
   uVar1 = hypot;
   pcVar8 = (__typeof__(pcVar8))(append);
@@ -160,47 +160,47 @@ undefined1 FUN_00171688(int param_1,undefined4 *param_2)
     std__istream__seekg(&local_140,2,0,0,2);
     std__istream__tellg();
     std__istream__seekg(&local_140,0,0,0,0);
-    piVar5 = (__typeof__(piVar5))(operator_new_26d738(local_170));
-    std__istream__read((char *)&local_140,(int)piVar5);
+    new_array = (__typeof__(new_array))(operator_new_array(local_170));
+    std__istream__read((char *)&local_140,(int)new_array);
     if (local_170 != local_13c) {
-      ceres_24f8a8((undefined4 *)(auStack_180),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_file/maps_file.cc")
                    ,(undefined4)(0x4c));
-      poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)auStack_180)));
+      poVar6 = (__typeof__(poVar6))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar6,"MapsFile::parse(),read ",0x17);
       poVar6 = (__typeof__(poVar6))((ostream *)std__ostream__operator(poVar6,local_13c));
       std____ostream_insert_char_std__char_traits_char(poVar6,"bytes,real=",0xb);
       std__ostream__operator(poVar6,local_170);
       uVar10 = 0;
-      ceres_24ff84((undefined4 *)(auStack_180));
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       goto LAB_001718a0;
     }
-    iVar11 = piVar5[0x45];
-    piVar5[0x45] = 0;
-    iVar4 = FUN_0004c568((int)((int)piVar5),(int)(local_170));
+    iVar11 = new_array[0x45];
+    new_array[0x45] = 0;
+    iVar4 = crc32_update((int)((int)new_array),(int)(local_170));
     if (iVar11 == iVar4) {
-      *(undefined1 *)(param_1 + 4) = 1;
-      iVar7 = *piVar5;
-      iVar4 = piVar5[4];
-      iVar11 = piVar5[3];
-      *(int *)(param_1 + 8) = iVar7;
-      *(int *)(param_1 + 0xc) = iVar4;
-      *(int *)(param_1 + 0x10) = iVar11;
+      *(undefined1 *)(self + 4) = 1;
+      iVar7 = *new_array;
+      iVar4 = new_array[4];
+      iVar11 = new_array[3];
+      *(int *)(self + 8) = iVar7;
+      *(int *)(self + 0xc) = iVar4;
+      *(int *)(self + 0x10) = iVar11;
       if (iVar7 != 0) {
-        FUN_0004c45c((undefined4 *)(piVar5 + 0x46));
-        FUN_001715f0((int *)(&local_15c),(undefined4)(param_1),(int *)(piVar5 + 0x47));
+        read_u32((undefined4 *)(new_array + 0x46));
+        MapsFile_copy_buffer((int *)(&local_15c),(undefined4)(self),(int *)(new_array + 0x47));
         uVar3 = local_148;
         pvVar2 = (__typeof__(pvVar2))(local_14c);
-        pvVar9 = (__typeof__(pvVar9))(*(void **)(param_1 + 0x24));
-        *(int *)(param_1 + 0x14) = local_15c;
-        *(undefined4 *)(param_1 + 0x18) = uStack_158;
-        *(undefined4 *)(param_1 + 0x1c) = uStack_154;
-        *(undefined4 *)(param_1 + 0x20) = uStack_150;
+        pvVar9 = (__typeof__(pvVar9))(*(void **)(self + 0x24));
+        *(int *)(self + 0x14) = local_15c;
+        *(undefined4 *)(self + 0x18) = uStack_158;
+        *(undefined4 *)(self + 0x1c) = uStack_154;
+        *(undefined4 *)(self + 0x20) = uStack_150;
         local_14c = (__typeof__(local_14c))((void *)0x0);
         local_148 = 0;
-        *(void **)(param_1 + 0x24) = (__typeof__(*(void **)(param_1 + 0x24)))(pvVar2);
-        *(undefined4 *)(param_1 + 0x28) = uVar3;
-        *(undefined4 *)(param_1 + 0x2c) = local_144;
+        *(void **)(self + 0x24) = (__typeof__(*(void **)(self + 0x24)))(pvVar2);
+        *(undefined4 *)(self + 0x28) = uVar3;
+        *(undefined4 *)(self + 0x2c) = local_144;
         local_144 = 0;
         if (pvVar9 != (void *)0x0) {
           operator_delete(pvVar9);
@@ -210,18 +210,18 @@ undefined1 FUN_00171688(int param_1,undefined4 *param_2)
         }
       }
     }
-    operator_delete_f71457(piVar5);
+    operator_delete_array(new_array);
   }
   iVar4 = std__filebuf__close();
   if (iVar4 == 0) {
     std__ios__clear((char *)((int)&local_140 + *(int *)(local_140 + -0xc)),
                     *(uint *)((int)auStack_12c + *(int *)(local_140 + -0xc)) | 4);
   }
-  FUN_0004be44();
-  ceres_24f8a8((undefined4 *)(auStack_178),
+  now_ms();
+  glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_file/maps_file.cc"),
                (undefined4)(0x6f));
-  poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)auStack_178)));
+  poVar6 = (__typeof__(poVar6))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
   std____ostream_insert_char_std__char_traits_char(poVar6,"MapsFile::parse(),file=",0x17);
   poVar6 = (__typeof__(poVar6))(std____ostream_insert_char_std__char_traits_char(poVar6,(char *)*param_2,param_2[1]));
   std____ostream_insert_char_std__char_traits_char(poVar6,",version=",9);
@@ -231,10 +231,10 @@ undefined1 FUN_00171688(int param_1,undefined4 *param_2)
   std____ostream_insert_char_std__char_traits_char(poVar6,",m_uniqueID=",0xc);
   poVar6 = (__typeof__(poVar6))(std__ostream___M_insert_unsigned_long((ulong)poVar6));
   std____ostream_insert_char_std__char_traits_char(poVar6,",t=",3);
-  uStack_18c = (undefined4)((ulonglong)lVar12 >> 0x20);
+  uStack_18c = (undefined4)((ulonglong)t_start >> 0x20);
   std__ostream___M_insert_unsigned_long_long(CONCAT44(uStack_18c,poVar6));
-  ceres_24ff84((undefined4 *)(auStack_178));
-  uVar10 = *(undefined1 *)(param_1 + 4);
+  glog_LogMessage_dtor((undefined4 *)(log_msg_2));
+  uVar10 = *(undefined1 *)(self + 4);
 LAB_001718a0:
   local_140 = (__typeof__(local_140))(std__operator);
   local_b0[0] = (__typeof__(local_b0[0]))(std__filebuf__operator);
@@ -251,14 +251,14 @@ LAB_001718a0:
   return uVar10;
 }
 
-// ---- FUN_00171a28 @ 0x171a28 [anchor]
+// ---- MapsFile_write @ 0x171a28 [anchor]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 FUN_00171a28(int *param_1,undefined4 *param_2)
+undefined4 MapsFile_write(int *self,undefined4 *param_2)
 
 {
   undefined4 uVar1;
-  int *__s;
+  int *new_array;
   ostream *poVar2;
   void *__src;
   int iVar3;
@@ -268,11 +268,11 @@ undefined4 FUN_00171a28(int *param_1,undefined4 *param_2)
   int iVar7;
   uint __n;
   undefined4 uVar8;
-  longlong lVar9;
+  longlong t_start;
   longlong lVar10;
   undefined4 uStack_164;
   longlong local_150;
-  undefined4 auStack_144 [2];
+  undefined4 log_msg [2];
   code *local_13c;
   code *local_138 [4];
   uint auStack_128 [3];
@@ -288,45 +288,45 @@ undefined4 FUN_00171a28(int *param_1,undefined4 *param_2)
   undefined4 local_30;
   undefined4 local_2c;
   
-  lVar9 = FUN_0004be44();
-  uVar6 = param_1[10] - param_1[9] & 0xfffffff0;
-  if (*param_1 < 1) {
+  t_start = now_ms();
+  uVar6 = self[10] - self[9] & 0xfffffff0;
+  if (*self < 1) {
     __n = 0x118;
   }
   else {
     __n = uVar6 + 300;
   }
-  __s = (__typeof__(__s))(operator_new_26d738(__n));
-  memset(__s,0,__n);
-  iVar5 = *param_1;
-  iVar3 = param_1[3];
-  __s[3] = 0;
-  *__s = iVar5;
-  __s[1] = __n;
-  __s[4] = iVar3;
-  __s[0x45] = 0;
+  new_array = (__typeof__(new_array))(operator_new_array(__n));
+  memset(new_array,0,__n);
+  iVar5 = *self;
+  iVar3 = self[3];
+  new_array[3] = 0;
+  *new_array = iVar5;
+  new_array[1] = __n;
+  new_array[4] = iVar3;
+  new_array[0x45] = 0;
   std__chrono___V2__system_clock__now();
   lVar10 = __aeabi_ldivmod(local_150,1000000000);
-  iVar3 = *param_1;
-  __s[2] = (int)lVar10;
+  iVar3 = *self;
+  new_array[2] = (int)lVar10;
   if (0 < iVar3) {
-    FUN_0004c444((undefined1 *)((undefined1 *)(__s + 0x46)),(undefined4)(uVar6 + 0x10));
-    __src = (__typeof__(__src))((void *)param_1[9]);
-    iVar3 = param_1[10];
-    iVar7 = param_1[7];
-    __s[0x47] = param_1[5];
+    write_u32_le((undefined1 *)((undefined1 *)(new_array + 0x46)),(undefined4)(uVar6 + 0x10));
+    __src = (__typeof__(__src))((void *)self[9]);
+    iVar3 = self[10];
+    iVar7 = self[7];
+    new_array[0x47] = self[5];
     uVar6 = iVar3 - (int)__src;
-    iVar5 = param_1[6];
-    iVar3 = param_1[8];
-    __s[0x49] = iVar7;
-    __s[0x48] = iVar5;
-    __s[0x4a] = iVar3;
+    iVar5 = self[6];
+    iVar3 = self[8];
+    new_array[0x49] = iVar7;
+    new_array[0x48] = iVar5;
+    new_array[0x4a] = iVar3;
     if (uVar6 >> 4 != 0) {
-      memcpy(__s + 0x4b,__src,uVar6);
+      memcpy(new_array + 0x4b,__src,uVar6);
     }
   }
-  iVar3 = FUN_0004c568((int)((int)__s),(int)(__n));
-  __s[0x45] = iVar3;
+  iVar3 = crc32_update((int)((int)new_array),(int)(__n));
+  new_array[0x45] = iVar3;
   std__ios_base__ios_base((ios_base *)local_b0);
   uVar1 = cfsetispeed;
   pcVar4 = (__typeof__(pcVar4))((*(undefined1 **)&_stringstream));
@@ -355,7 +355,7 @@ undefined4 FUN_00171a28(int *param_1,undefined4 *param_2)
     std__ios__clear((char *)((int)&local_13c + *(int *)(local_13c + -0xc)),0);
   }
   if (local_9c == 0) {
-    std__ostream__write((char *)&local_13c,(int)__s);
+    std__ostream__write((char *)&local_13c,(int)new_array);
     iVar3 = std__filebuf__close();
     if (iVar3 == 0) {
       std__ios__clear((char *)((int)&local_13c + *(int *)(local_13c + -0xc)),
@@ -366,24 +366,24 @@ undefined4 FUN_00171a28(int *param_1,undefined4 *param_2)
   else {
     uVar8 = 0;
   }
-  operator_delete_f71457(__s);
-  FUN_0004be44();
-  ceres_24f8a8((undefined4 *)(auStack_144),
+  operator_delete_array(new_array);
+  now_ms();
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_file/maps_file.cc"),
                (undefined4)(0xb4));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_144)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"MapsFile::write(),file=",0x17);
   poVar2 = (__typeof__(poVar2))(std____ostream_insert_char_std__char_traits_char(poVar2,(char *)*param_2,param_2[1]));
   std____ostream_insert_char_std__char_traits_char(poVar2,",version=",9);
-  poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,*param_1));
+  poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,*self));
   std____ostream_insert_char_std__char_traits_char(poVar2,",m_uniqueID=",0xc);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
   std____ostream_insert_char_std__char_traits_char(poVar2,",bret=",6);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_bool(SUB41(poVar2,0)));
   std____ostream_insert_char_std__char_traits_char(poVar2,",t=",3);
-  uStack_164 = (undefined4)((ulonglong)lVar9 >> 0x20);
+  uStack_164 = (undefined4)((ulonglong)t_start >> 0x20);
   std__ostream___M_insert_unsigned_long_long(CONCAT44(uStack_164,poVar2));
-  ceres_24ff84((undefined4 *)(auStack_144));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   local_13c = (__typeof__(local_13c))(fprintf);
   local_b0[0] = (__typeof__(local_b0[0]))(std__streambuf__setp);
   local_138[0] = (__typeof__(local_138[0]))(std__ios_base__Init__Init);

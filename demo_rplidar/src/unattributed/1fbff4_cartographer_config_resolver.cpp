@@ -3,15 +3,15 @@
 // Address range 0x1fbff4-0x1fc340, 9 functions; attribution evidence: unattributed 9
 #include "decomp.hpp"
 
-// ---- FUN_001fbff4 @ 0x1fbff4 [unattributed]
-int * FUN_001fbff4(int *param_1)
+// ---- ConfigResolver_dtor @ 0x1fbff4 [unattributed]
+int * ConfigResolver_dtor(int *self)
 
 {
   void *pvVar1;
   void *pvVar2;
   
-  pvVar1 = (__typeof__(pvVar1))((void *)*param_1);
-  pvVar2 = (__typeof__(pvVar2))((void *)param_1[1]);
+  pvVar1 = (__typeof__(pvVar1))((void *)*self);
+  pvVar2 = (__typeof__(pvVar2))((void *)self[1]);
   if (pvVar1 != pvVar2) {
     do {
       if (*(code **)((int)pvVar1 + 8) != (code *)0x0) {
@@ -19,32 +19,32 @@ int * FUN_001fbff4(int *param_1)
       }
       pvVar1 = (__typeof__(pvVar1))((void *)((int)pvVar1 + 0x10));
     } while (pvVar2 != pvVar1);
-    pvVar2 = (__typeof__(pvVar2))((void *)*param_1);
+    pvVar2 = (__typeof__(pvVar2))((void *)*self);
   }
   if (pvVar2 != (void *)0x0) {
     operator_delete(pvVar2);
   }
-  return (int *)(param_1);
+  return (int *)(self);
 }
 
-// ---- FUN_001fc020 @ 0x1fc020 [unattributed]
-void FUN_001fc020(undefined4 *param_1)
+// ---- ConfigResolver_init @ 0x1fc020 [unattributed]
+void ConfigResolver_init(undefined4 *self)
 
 {
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
+  *self = 0;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  self[4] = 0;
+  self[5] = 0;
+  self[6] = 0;
+  self[7] = 0;
+  self[8] = 0;
   return;
 }
 
-// ---- FUN_001fc038 @ 0x1fc038 [unattributed]
-void FUN_001fc038(int *param_1,char *param_2,__gnuc_va_list param_3)
+// ---- ConfigResolver_vformat @ 0x1fc038 [unattributed]
+void ConfigResolver_vformat(int *self,char *param_2,__gnuc_va_list param_3)
 
 {
   int iVar1;
@@ -56,10 +56,10 @@ void FUN_001fc038(int *param_1,char *param_2,__gnuc_va_list param_3)
   size_t local_34;
   size_t local_30 [4];
   
-  if ((uint)(param_1[1] - *param_1) >> 4 == 0) {
+  if ((uint)(self[1] - *self) >> 4 == 0) {
     return;
   }
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 3));
+  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 3));
   if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar1);
@@ -85,15 +85,15 @@ void FUN_001fc038(int *param_1,char *param_2,__gnuc_va_list param_3)
   psVar2 = (__typeof__(psVar2))(local_38);
 LAB_001fc0a4:
   *(undefined1 *)((int)psVar2 + local_3c) = 0;
-  iVar1 = *param_1;
-  iVar3 = param_1[1];
+  iVar1 = *self;
+  iVar3 = self[1];
   local_34 = local_3c;
   while( true ) {
     if (iVar3 == iVar1) {
       if (local_38 != local_30) {
         operator_delete(local_38);
       }
-      pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 3));
+      pthread_mutex_unlock((pthread_mutex_t *)(self + 3));
       return;
     }
     if (*(int *)(iVar1 + 8) == 0) break;
@@ -104,8 +104,8 @@ LAB_001fc0a4:
   std____throw_bad_function_call();
 }
 
-// ---- FUN_001fc144 @ 0x1fc144 [unattributed]
-void FUN_001fc144(char *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+// ---- ConfigResolver_printf @ 0x1fc144 [unattributed]
+void ConfigResolver_printf(char *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -119,126 +119,126 @@ void FUN_001fc144(char *param_1,undefined4 param_2,undefined4 param_3,undefined4
   uStack_4 = param_4;
   if ((-1 < (int)((uint)DAT_0048e590 << 0x1f)) &&
      (iVar1 = __cxa_guard_acquire(&DAT_0048e590), iVar1 != 0)) {
-    FUN_001fc020((undefined4 *)((undefined4 *)&DAT_0048e594));
+    ConfigResolver_init((undefined4 *)((undefined4 *)&DAT_0048e594));
     __cxa_guard_release(&DAT_0048e590);
-    __aeabi_atexit(&DAT_0048e594,FUN_001fbff4,&DAT_004687e8);
+    __aeabi_atexit(&DAT_0048e594,ConfigResolver_dtor,&DAT_004687e8);
   }
-  FUN_001fc038((int *)((int *)&DAT_0048e594),(char *)(param_1),&uStack_c);
+  ConfigResolver_vformat((int *)((int *)&DAT_0048e594),(char *)(param_1),&uStack_c);
   return;
 }
 
-// ---- FUN_001fc1c4 @ 0x1fc1c4 [unattributed]
-void FUN_001fc1c4(undefined4 *param_1)
+// ---- LockedPose3d_init_identity @ 0x1fc1c4 [unattributed]
+void LockedPose3d_init_identity(undefined4 *self)
 
 {
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[8] = 0;
-  param_1[9] = 0;
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
-  param_1[0xf] = 0x3ff00000;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 0;
-  param_1[0x14] = 0;
-  param_1[0x15] = 0;
+  *self = 0;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  self[4] = 0;
+  self[5] = 0;
+  self[8] = 0;
+  self[9] = 0;
+  self[10] = 0;
+  self[0xb] = 0;
+  self[0xc] = 0;
+  self[0xd] = 0;
+  self[0xe] = 0;
+  self[0xf] = 0x3ff00000;
+  self[0x10] = 0;
+  self[0x11] = 0;
+  self[0x12] = 0;
+  self[0x13] = 0;
+  self[0x14] = 0;
+  self[0x15] = 0;
   return;
 }
 
-// ---- FUN_001fc204 @ 0x1fc204 [unattributed]
+// ---- LockedPose3d_set @ 0x1fc204 [unattributed]
 /* WARNING: Removing unreachable block (ram,0x001fc264) */
 
-void FUN_001fc204(undefined4 *param_1,undefined4 *param_2)
+void LockedPose3d_set(undefined4 *self,undefined4 *param_2)
 
 {
-  int iVar1;
+  int lock_ret;
   undefined4 uVar2;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x10));
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(self + 0x10));
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
   uVar2 = param_2[1];
-  *param_1 = *param_2;
-  param_1[1] = uVar2;
+  *self = *param_2;
+  self[1] = uVar2;
   uVar2 = param_2[3];
-  param_1[2] = param_2[2];
-  param_1[3] = uVar2;
+  self[2] = param_2[2];
+  self[3] = uVar2;
   uVar2 = param_2[5];
-  param_1[4] = param_2[4];
-  param_1[5] = uVar2;
+  self[4] = param_2[4];
+  self[5] = uVar2;
   uVar2 = param_2[9];
-  param_1[8] = param_2[8];
-  param_1[9] = uVar2;
+  self[8] = param_2[8];
+  self[9] = uVar2;
   uVar2 = param_2[0xb];
-  param_1[10] = param_2[10];
-  param_1[0xb] = uVar2;
+  self[10] = param_2[10];
+  self[0xb] = uVar2;
   uVar2 = param_2[0xd];
-  param_1[0xc] = param_2[0xc];
-  param_1[0xd] = uVar2;
+  self[0xc] = param_2[0xc];
+  self[0xd] = uVar2;
   uVar2 = param_2[0xf];
-  param_1[0xe] = param_2[0xe];
-  param_1[0xf] = uVar2;
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x10));
+  self[0xe] = param_2[0xe];
+  self[0xf] = uVar2;
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x10));
   return;
 }
 
-// ---- FUN_001fc274 @ 0x1fc274 [unattributed]
+// ---- LockedPose3d_get @ 0x1fc274 [unattributed]
 /* WARNING: Removing unreachable block (ram,0x001fc2c0) */
 
-undefined4 * FUN_001fc274(undefined4 *param_1,undefined4 *param_2)
+undefined4 * LockedPose3d_get(undefined4 *self,undefined4 *param_2)
 
 {
-  int iVar1;
+  int lock_ret;
   undefined4 uVar2;
   undefined4 uVar3;
   undefined4 uVar4;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_2 + 0x10));
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(param_2 + 0x10));
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
   uVar2 = param_2[1];
   uVar3 = param_2[2];
   uVar4 = param_2[3];
-  *param_1 = *param_2;
-  param_1[1] = uVar2;
-  param_1[2] = uVar3;
-  param_1[3] = uVar4;
+  *self = *param_2;
+  self[1] = uVar2;
+  self[2] = uVar3;
+  self[3] = uVar4;
   uVar2 = param_2[5];
-  param_1[4] = param_2[4];
-  param_1[5] = uVar2;
+  self[4] = param_2[4];
+  self[5] = uVar2;
   uVar2 = param_2[9];
   uVar3 = param_2[10];
   uVar4 = param_2[0xb];
-  param_1[8] = param_2[8];
-  param_1[9] = uVar2;
-  param_1[10] = uVar3;
-  param_1[0xb] = uVar4;
+  self[8] = param_2[8];
+  self[9] = uVar2;
+  self[10] = uVar3;
+  self[0xb] = uVar4;
   uVar2 = param_2[0xd];
   uVar3 = param_2[0xe];
   uVar4 = param_2[0xf];
-  param_1[0xc] = param_2[0xc];
-  param_1[0xd] = uVar2;
-  param_1[0xe] = uVar3;
-  param_1[0xf] = uVar4;
+  self[0xc] = param_2[0xc];
+  self[0xd] = uVar2;
+  self[0xe] = uVar3;
+  self[0xf] = uVar4;
   pthread_mutex_unlock((pthread_mutex_t *)(param_2 + 0x10));
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
 // ---- ConfigurationFileResolver_vf00 @ 0x1fc2f4 [unattributed]
-undefined4 * ConfigurationFileResolver_vf00(undefined4 *param_1)
+undefined4 * ConfigurationFileResolver_vf00(undefined4 *self)
 
 {
   undefined4 *puVar1;
@@ -247,9 +247,9 @@ undefined4 * ConfigurationFileResolver_vf00(undefined4 *param_1)
   void *pvVar4;
   bool bVar5;
   
-  pvVar3 = (__typeof__(pvVar3))((void *)param_1[1]);
-  pvVar4 = (__typeof__(pvVar4))((void *)param_1[2]);
-  *param_1 = &PTR_ConfigurationFileResolver_vf00_1_004648dc;
+  pvVar3 = (__typeof__(pvVar3))((void *)self[1]);
+  pvVar4 = (__typeof__(pvVar4))((void *)self[2]);
+  *self = &PTR_ConfigurationFileResolver_vf00_1_004648dc;
   if (pvVar3 != pvVar4) {
     pvVar2 = (__typeof__(pvVar2))((void *)((int)pvVar3 + 8));
     do {
@@ -261,16 +261,16 @@ undefined4 * ConfigurationFileResolver_vf00(undefined4 *param_1)
         operator_delete((void *)*puVar1);
       }
     } while (pvVar4 != pvVar3);
-    pvVar4 = (__typeof__(pvVar4))((void *)param_1[1]);
+    pvVar4 = (__typeof__(pvVar4))((void *)self[1]);
   }
   if (pvVar4 != (void *)0x0) {
     operator_delete(pvVar4);
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
 // ---- ConfigurationFileResolver_vf01 @ 0x1fc340 [unattributed]
-undefined4 * ConfigurationFileResolver_vf01(undefined4 *param_1)
+undefined4 * ConfigurationFileResolver_vf01(undefined4 *self)
 
 {
   undefined4 *puVar1;
@@ -279,9 +279,9 @@ undefined4 * ConfigurationFileResolver_vf01(undefined4 *param_1)
   void *pvVar4;
   bool bVar5;
   
-  pvVar3 = (__typeof__(pvVar3))((void *)param_1[1]);
-  pvVar4 = (__typeof__(pvVar4))((void *)param_1[2]);
-  *param_1 = &PTR_ConfigurationFileResolver_vf00_1_004648dc;
+  pvVar3 = (__typeof__(pvVar3))((void *)self[1]);
+  pvVar4 = (__typeof__(pvVar4))((void *)self[2]);
+  *self = &PTR_ConfigurationFileResolver_vf00_1_004648dc;
   if (pvVar3 != pvVar4) {
     pvVar2 = (__typeof__(pvVar2))((void *)((int)pvVar3 + 8));
     do {
@@ -293,12 +293,12 @@ undefined4 * ConfigurationFileResolver_vf01(undefined4 *param_1)
         operator_delete((void *)*puVar1);
       }
     } while (pvVar4 != pvVar3);
-    pvVar4 = (__typeof__(pvVar4))((void *)param_1[1]);
+    pvVar4 = (__typeof__(pvVar4))((void *)self[1]);
   }
   if (pvVar4 != (void *)0x0) {
     operator_delete(pvVar4);
   }
-  operator_delete(param_1);
-  return (undefined4 *)(param_1);
+  operator_delete(self);
+  return (undefined4 *)(self);
 }
 

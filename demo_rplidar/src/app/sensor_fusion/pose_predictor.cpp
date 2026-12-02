@@ -3,37 +3,37 @@
 // Address range 0xed400-0xed57c, 3 functions; attribution evidence: anchor 1, boundary 2
 #include "decomp.hpp"
 
-// ---- FUN_000ed400 @ 0xed400 [boundary]
+// ---- PosePredictor_dtor_body @ 0xed400 [boundary]
 undefined4 *
-FUN_000ed400(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+PosePredictor_dtor_body(undefined4 *self,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   code *pcVar1;
   void *pvVar2;
   
-  pvVar2 = (__typeof__(pvVar2))((void *)param_1[1]);
+  pvVar2 = (__typeof__(pvVar2))((void *)self[1]);
   if (pvVar2 != (void *)0x0) {
-    FUN_0019e090((int)((int)pvVar2));
+    PosePredictor_shared_helper((int)((int)pvVar2));
     operator_delete_ov2(pvVar2,0x168);
   }
-  operator_delete_ov2((void *)*param_1,0x28);
-  pcVar1 = (__typeof__(pcVar1))((code *)param_1[6]);
+  operator_delete_ov2((void *)*self,0x28);
+  pcVar1 = (__typeof__(pcVar1))((code *)self[6]);
   if (pcVar1 != (code *)0x0) {
-    (*pcVar1)(param_1 + 4,param_1 + 4,3,pcVar1,param_4);
+    (*pcVar1)(self + 4,self + 4,3,pcVar1,param_4);
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_000ed434 @ 0xed434 [anchor]
-void FUN_000ed434(undefined4 *param_1)
+// ---- PosePredictor_reset @ 0xed434 [anchor]
+void PosePredictor_reset(undefined4 *self)
 
 {
   ostream *poVar1;
-  undefined4 *puVar2;
+  undefined4 *new_obj;
   void *pvVar3;
   float fVar4;
   float fVar5;
-  undefined4 auStack_44 [2];
+  undefined4 log_msg [2];
   float local_3c;
   float local_38;
   float local_34;
@@ -44,11 +44,11 @@ void FUN_000ed434(undefined4 *param_1)
   undefined4 local_20;
   undefined4 local_1c;
   
-  fVar4 = BITCAST(float, FUN_000a2a60());
-  fVar5 = BITCAST(float, FUN_000a2a80());
+  fVar4 = BITCAST(float, robot_cfg_encoder_ticks_per_rev());
+  fVar5 = BITCAST(float, robot_cfg_wheel_diameter_mm());
   local_3c = 0.001 / (fVar4 / (fVar5 * 3.1415927));
   local_38 = local_3c;
-  local_34 = BITCAST(float, FUN_000a2aa0());
+  local_34 = BITCAST(float, robot_cfg_wheelbase_mm());
   local_34 = local_34 * 0.001;
   local_30 = 0x3a83126f;
   local_28 = 0x3a83126f;
@@ -56,68 +56,68 @@ void FUN_000ed434(undefined4 *param_1)
   local_20 = 0;
   local_1c = 0;
   local_24 = 0x3c23d70a;
-  ceres_24f8a8((undefined4 *)(auStack_44),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/sensor_fusion/pose_predictor.cpp")
                ,(undefined4)(0x23));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_44)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar1,"PosePredictor::reset(TICKS_PER_MM=",0x22);
-  fVar4 = BITCAST(float, FUN_000a2a60());
-  fVar5 = BITCAST(float, FUN_000a2a80());
+  fVar4 = BITCAST(float, robot_cfg_encoder_ticks_per_rev());
+  fVar5 = BITCAST(float, robot_cfg_wheel_diameter_mm());
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)(fVar4 / (fVar5 * 3.1415927))));
   std____ostream_insert_char_std__char_traits_char(poVar1,", WHEELBASE_MM=",0xf);
-  fVar4 = BITCAST(float, FUN_000a2aa0());
+  fVar4 = BITCAST(float, robot_cfg_wheelbase_mm());
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)fVar4));
   std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-  ceres_24ff84((undefined4 *)(auStack_44));
-  if ((void *)*param_1 != (void *)0x0) {
-    operator_delete_ov2((void *)*param_1,0x28);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  if ((void *)*self != (void *)0x0) {
+    operator_delete_ov2((void *)*self,0x28);
   }
-  puVar2 = (__typeof__(puVar2))(operator_new(0x28));
-  FUN_0019d730((undefined4 *)(puVar2),(undefined4 *)(&local_3c));
-  pvVar3 = (__typeof__(pvVar3))((void *)param_1[1]);
-  *param_1 = puVar2;
+  new_obj = (__typeof__(new_obj))(operator_new(0x28));
+  PosePredictor_reset_helper((undefined4 *)(new_obj),(undefined4 *)(&local_3c));
+  pvVar3 = (__typeof__(pvVar3))((void *)self[1]);
+  *self = new_obj;
   if (pvVar3 != (void *)0x0) {
-    FUN_0019e090((int)((int)pvVar3));
+    PosePredictor_shared_helper((int)((int)pvVar3));
     operator_delete_ov2(pvVar3,0x168);
   }
-  puVar2 = (__typeof__(puVar2))(operator_new(0x168));
-  FUN_0019e678((undefined4 *)(puVar2),(undefined4)(*param_1));
-  param_1[1] = puVar2;
+  new_obj = (__typeof__(new_obj))(operator_new(0x168));
+  PosePredictor_reset_helper_2((undefined4 *)(new_obj),(undefined4)(*self));
+  self[1] = new_obj;
   return;
 }
 
-// ---- FUN_000ed57c @ 0xed57c [boundary]
-undefined4 * FUN_000ed57c(undefined4 *param_1)
+// ---- PosePredictor_ctor @ 0xed57c [boundary]
+undefined4 * PosePredictor_ctor(undefined4 *self)
 
 {
-  param_1[8] = 0;
-  param_1[9] = 0;
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[6] = 0;
-  *(undefined1 *)(param_1 + 10) = 0;
-  param_1[0xb] = 0;
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
-  param_1[0xf] = 0;
-  param_1[0x10] = 0;
-  param_1[0x22] = 0;
-  param_1[0x23] = 0x3ff00000;
-  param_1[0x14] = 0;
-  param_1[0x15] = 0;
-  param_1[0x16] = 0;
-  param_1[0x17] = 0;
-  param_1[0x18] = 0;
-  param_1[0x19] = 0;
-  param_1[0x1c] = 0;
-  param_1[0x1d] = 0;
-  param_1[0x1e] = 0;
-  param_1[0x1f] = 0;
-  param_1[0x20] = 0;
-  param_1[0x21] = 0;
-  FUN_000ed434((undefined4 *)(param_1));
-  return (undefined4 *)(param_1);
+  self[8] = 0;
+  self[9] = 0;
+  *self = 0;
+  self[1] = 0;
+  self[6] = 0;
+  *(undefined1 *)(self + 10) = 0;
+  self[0xb] = 0;
+  self[0xc] = 0;
+  self[0xd] = 0;
+  self[0xe] = 0;
+  self[0xf] = 0;
+  self[0x10] = 0;
+  self[0x22] = 0;
+  self[0x23] = 0x3ff00000;
+  self[0x14] = 0;
+  self[0x15] = 0;
+  self[0x16] = 0;
+  self[0x17] = 0;
+  self[0x18] = 0;
+  self[0x19] = 0;
+  self[0x1c] = 0;
+  self[0x1d] = 0;
+  self[0x1e] = 0;
+  self[0x1f] = 0;
+  self[0x20] = 0;
+  self[0x21] = 0;
+  PosePredictor_reset((undefined4 *)(self));
+  return (undefined4 *)(self);
 }
 

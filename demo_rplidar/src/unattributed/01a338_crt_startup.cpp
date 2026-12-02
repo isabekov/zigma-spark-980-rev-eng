@@ -3,8 +3,8 @@
 // Address range 0x1a338-0x1b80e, 4 functions; attribution evidence: unattributed 4
 #include "decomp.hpp"
 
-// ---- FUN_0001a338 @ 0x1a338 [unattributed]
-void FUN_0001a338(void *param_1)
+// ---- grid_buffers_free @ 0x1a338 [unattributed]
+void grid_buffers_free(void *param_1)
 
 {
   if (param_1 == (void *)0x0) {
@@ -20,11 +20,11 @@ void FUN_0001a338(void *param_1)
   return;
 }
 
-// ---- FUN_0001a360 @ 0x1a360 [unattributed]
+// ---- build_coverage_grid @ 0x1a360 [unattributed]
 /* REVIEW(float-cast): pcode has 24 int->float and 134 float->int reinterpret casts; rewrote 24 and 106 */
 
 undefined4 *
-FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undefined4 param_5,
+build_coverage_grid(int **param_1,undefined4 *param_2,float param_3,float param_4,undefined4 param_5,
             undefined4 param_6,float *param_7,float *param_8,char param_9,char param_10)
 
 {
@@ -33,7 +33,7 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
   char cVar3;
   short sVar4;
   undefined1 uVar5;
-  float *pfVar6;
+  float *new_obj;
   void *pvVar7;
   uint uVar8;
   undefined4 *puVar9;
@@ -159,42 +159,42 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
   void *local_50;
   void *local_4c;
   
-  pfVar6 = (__typeof__(pfVar6))(operator_new(0x58));
-  fVar35 = FUN_000a2ae0();
+  new_obj = (__typeof__(new_obj))(operator_new(0x58));
+  fVar35 = robot_cfg_width_mm();
   uVar18 = BITCAST(int, param_4) * BITCAST(int, param_3);
   fVar43 = 1.0 / BITCAST(float, param_1);
-  pfVar6[8] = param_7[1];
+  new_obj[8] = param_7[1];
   fVar11 = *param_7;
   pcVar42 = (__typeof__(pcVar42))((code *)VCVT_S32_TO_F32(param_5,(byte)(in_fpscr >> 0x16) & 3));
   pcVar41 = (__typeof__(pcVar41))((code *)VCVT_S32_TO_F32(param_6,(byte)(in_fpscr >> 0x16) & 3));
-  pfVar6[9] = param_7[2];
-  pfVar6[7] = fVar11;
-  *(undefined1 *)((int)pfVar6 + 0x29) = 0x78;
-  *(undefined1 *)((int)pfVar6 + 0x2a) = 0xff;
-  *(undefined1 *)((int)pfVar6 + 0x2b) = 0x14;
-  pfVar6[3] = BITCAST(float, pcVar42);
-  pfVar6[5] = param_3;
-  pfVar6[6] = param_4;
-  pfVar6[1] = BITCAST(float, param_1);
-  pfVar6[0x15] = BITCAST(float, param_1);
-  pfVar6[4] = BITCAST(float, pcVar41);
-  pfVar6[0xd] = 0.0;
-  pfVar6[0xc] = 0.0;
-  pfVar6[2] = fVar43;
-  *pfVar6 = fVar35 / 2000.0;
-  pfVar6[0xe] = 0.0;
-  pfVar6[0xf] = 0.0;
+  new_obj[9] = param_7[2];
+  new_obj[7] = fVar11;
+  *(undefined1 *)((int)new_obj + 0x29) = 0x78;
+  *(undefined1 *)((int)new_obj + 0x2a) = 0xff;
+  *(undefined1 *)((int)new_obj + 0x2b) = 0x14;
+  new_obj[3] = BITCAST(float, pcVar42);
+  new_obj[5] = param_3;
+  new_obj[6] = param_4;
+  new_obj[1] = BITCAST(float, param_1);
+  new_obj[0x15] = BITCAST(float, param_1);
+  new_obj[4] = BITCAST(float, pcVar41);
+  new_obj[0xd] = 0.0;
+  new_obj[0xc] = 0.0;
+  new_obj[2] = fVar43;
+  *new_obj = fVar35 / 2000.0;
+  new_obj[0xe] = 0.0;
+  new_obj[0xf] = 0.0;
   *param_7 = 0.0;
   param_7[1] = 0.0;
   param_7[2] = 0.0;
-  *(undefined1 *)(pfVar6 + 10) = 0;
-  pfVar6[0x12] = 0.0;
-  pfVar6[0x13] = 0.0;
-  pfVar6[0x14] = 0.0;
-  pfVar6[0x11] = 0.0;
-  pfVar6[0x10] = 0.0;
-  *(undefined1 *)(pfVar6 + 0xb) = 0x3c;
-  *(undefined1 *)((int)pfVar6 + 0x2d) = 0xfe;
+  *(undefined1 *)(new_obj + 10) = 0;
+  new_obj[0x12] = 0.0;
+  new_obj[0x13] = 0.0;
+  new_obj[0x14] = 0.0;
+  new_obj[0x11] = 0.0;
+  new_obj[0x10] = 0.0;
+  *(undefined1 *)(new_obj + 0xb) = 0x3c;
+  *(undefined1 *)((int)new_obj + 0x2d) = 0xfe;
   local_54 = (__typeof__(local_54))((void *)0x0);
   local_50 = (__typeof__(local_50))((void *)0x0);
   local_4c = (__typeof__(local_4c))((void *)0x0);
@@ -206,14 +206,14 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
   local_54 = (__typeof__(local_54))(pvVar7);
   local_4c = (__typeof__(local_4c))(pvVar21);
   if (uVar18 != 0) {
-    memset(pvVar7,(uint)*(byte *)((int)pfVar6 + 0x29),uVar18);
+    memset(pvVar7,(uint)*(byte *)((int)new_obj + 0x29),uVar18);
   }
-  pfVar6[0xc] = BITCAST(float, param_1);
-  pfVar6[0xd] = fVar43;
-  pfVar6[0xe] = BITCAST(float, pcVar42);
-  pfVar6[0xf] = BITCAST(float, pcVar41);
-  pfVar6[0x10] = param_3;
-  pfVar6[0x11] = param_4;
+  new_obj[0xc] = BITCAST(float, param_1);
+  new_obj[0xd] = fVar43;
+  new_obj[0xe] = BITCAST(float, pcVar42);
+  new_obj[0xf] = BITCAST(float, pcVar41);
+  new_obj[0x10] = param_3;
+  new_obj[0x11] = param_4;
   local_6c = (__typeof__(local_6c))(param_1);
   local_68 = fVar43;
   local_64 = (__typeof__(local_64))(pcVar42);
@@ -221,34 +221,34 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
   local_5c = param_3;
   local_58 = param_4;
   local_50 = (__typeof__(local_50))(pvVar21);
-  FUN_0002dc6c((int *)((int *)(pfVar6 + 0x12)),(int *)((int *)&local_54));
+  vector_realloc_insert_2dc6c((int *)((int *)(new_obj + 0x12)),(int *)((int *)&local_54));
   if (local_54 != (void *)0x0) {
     operator_delete(local_54);
   }
-  fVar35 = pfVar6[0x10];
-  fVar11 = pfVar6[0x11];
+  fVar35 = new_obj[0x10];
+  fVar11 = new_obj[0x11];
   for (iVar14 = 0; iVar14 < BITCAST(int, fVar35); iVar14 = iVar14 + 1) {
     for (iVar13 = 0; iVar13 < BITCAST(int, fVar11); iVar13 = iVar13 + 1) {
-      bVar1 = *(byte *)((int)pfVar6[5] * iVar13 + (int)pfVar6[7] + iVar14);
+      bVar1 = *(byte *)((int)new_obj[5] * iVar13 + (int)new_obj[7] + iVar14);
       if (bVar1 < 0x82) {
         if (bVar1 < 0x65) {
-          uVar5 = *(undefined1 *)((int)pfVar6 + 0x2a);
+          uVar5 = *(undefined1 *)((int)new_obj + 0x2a);
         }
         else {
-          uVar5 = *(undefined1 *)((int)pfVar6 + 0x29);
+          uVar5 = *(undefined1 *)((int)new_obj + 0x29);
         }
       }
       else {
-        uVar5 = *(undefined1 *)(pfVar6 + 10);
+        uVar5 = *(undefined1 *)(new_obj + 10);
       }
-      *(undefined1 *)((int)pfVar6[0x10] * iVar13 + (int)pfVar6[0x12] + iVar14) = uVar5;
+      *(undefined1 *)((int)new_obj[0x10] * iVar13 + (int)new_obj[0x12] + iVar14) = uVar5;
     }
   }
-  cVar32 = *(char *)(pfVar6 + 10);
-  fVar35 = pfVar6[0x11];
-  cVar3 = *(char *)((int)pfVar6 + 0x29);
-  fVar39 = pfVar6[0x15] * pfVar6[0xd];
-  fVar11 = pfVar6[0x10];
+  cVar32 = *(char *)(new_obj + 10);
+  fVar35 = new_obj[0x11];
+  cVar3 = *(char *)((int)new_obj + 0x29);
+  fVar39 = new_obj[0x15] * new_obj[0xd];
+  fVar11 = new_obj[0x10];
   fVar43 = ceilf(fVar39);
   iVar13 = (int)fVar43;
   local_164 = (__typeof__(local_164))((void *)0x0);
@@ -256,11 +256,11 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
   local_15c = (__typeof__(local_15c))((undefined4 *)0x0);
   for (iVar14 = 0; iVar14 < BITCAST(int, fVar35); iVar14 = iVar14 + 1) {
     for (iVar29 = 0; iVar29 < BITCAST(int, fVar11); iVar29 = iVar29 + 1) {
-      if (*(char *)((int)pfVar6[0x10] * iVar14 + (int)pfVar6[0x12] + iVar29) == cVar32) {
+      if (*(char *)((int)new_obj[0x10] * iVar14 + (int)new_obj[0x12] + iVar29) == cVar32) {
         local_6c = (__typeof__(local_6c))((int **)CONCAT22((short)iVar14,(short)iVar29));
         local_68 = BITCAST(float, CONCAT31(PARTIAL3(local_68,1),cVar32));
         if (local_160 == local_15c) {
-          FUN_00035ec8((int *)((int *)&local_164),(undefined4 *)(&local_6c));
+          vector_realloc_insert_35ec8((int *)((int *)&local_164),(undefined4 *)(&local_6c));
         }
         else {
           if (local_160 != (undefined4 *)0x0) {
@@ -325,9 +325,9 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
           uVar20 = uVar8 + iVar23 >> 5;
           uVar15 = 1 << (uVar8 + iVar23 & 0x1f);
           if ((uVar15 & local_f8[uVar20]) == 0) {
-            iVar29 = (int)pfVar6[0x10] * uVar19 + uVar8;
-            if (*(char *)((int)pfVar6[0x12] + iVar29) == cVar3) {
-              *(char *)((int)pfVar6[0x12] + iVar29) = cVar32;
+            iVar29 = (int)new_obj[0x10] * uVar19 + uVar8;
+            if (*(char *)((int)new_obj[0x12] + iVar29) == cVar3) {
+              *(char *)((int)new_obj[0x12] + iVar29) = cVar32;
             }
             local_f8[uVar20] = uVar15 | local_f8[uVar20];
           }
@@ -342,11 +342,11 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
   if (local_164 != (void *)0x0) {
     operator_delete(local_164);
   }
-  fVar43 = FUN_000a2ae0();
-  fVar11 = pfVar6[0x10];
-  bVar1 = *(byte *)((int)pfVar6 + 0x2a);
-  fVar35 = pfVar6[0x11];
-  fVar39 = (fVar43 / 2000.0) * pfVar6[0xd];
+  fVar43 = robot_cfg_width_mm();
+  fVar11 = new_obj[0x10];
+  bVar1 = *(byte *)((int)new_obj + 0x2a);
+  fVar35 = new_obj[0x11];
+  fVar39 = (fVar43 / 2000.0) * new_obj[0xd];
   fVar43 = ceilf(fVar39);
   iVar13 = (int)fVar43;
   local_158 = (__typeof__(local_158))((void *)0x0);
@@ -354,12 +354,12 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
   local_150 = (__typeof__(local_150))((undefined4 *)0x0);
   for (iVar14 = 0; iVar14 < BITCAST(int, fVar35); iVar14 = iVar14 + 1) {
     for (iVar29 = 0; iVar29 < BITCAST(int, fVar11); iVar29 = iVar29 + 1) {
-      bVar2 = *(byte *)((int)pfVar6[0x10] * iVar14 + (int)pfVar6[0x12] + iVar29);
+      bVar2 = *(byte *)((int)new_obj[0x10] * iVar14 + (int)new_obj[0x12] + iVar29);
       if (bVar1 <= bVar2) {
         local_6c = (__typeof__(local_6c))((int **)CONCAT22((short)iVar14,(short)iVar29));
         local_68 = BITCAST(float, CONCAT31(PARTIAL3(local_68,1),bVar2));
         if (local_154 == local_150) {
-          FUN_00035ec8((int *)((int *)&local_158),(undefined4 *)(&local_6c));
+          vector_realloc_insert_35ec8((int *)((int *)&local_158),(undefined4 *)(&local_6c));
         }
         else {
           if (local_154 != (undefined4 *)0x0) {
@@ -422,9 +422,9 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
         iVar16 = (uVar8 - (int)*psVar26) * (uVar8 - (int)*psVar26) +
                  (uVar19 - (int)sVar4) * (uVar19 - (int)sVar4);
         if (iVar16 <= (int)(longlong)(fVar39 * fVar39 + 0.5)) {
-          fVar43 = pfVar6[0x12];
+          fVar43 = new_obj[0x12];
           fVar36 = BITCAST(float, VCVT_S32_TO_F32(iVar16,(byte)(in_fpscr >> 0x16) & 3));
-          iVar16 = (int)pfVar6[0x10] * uVar19 + uVar8;
+          iVar16 = (int)new_obj[0x10] * uVar19 + uVar8;
           fVar36 = sqrtf(fVar36);
           if (*(byte *)(BITCAST(int, fVar43) + iVar16) < 100) {
             uVar15 = (int)(longlong)(fVar36 + 0.5) * -2 + 100;
@@ -448,12 +448,12 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
   if (local_158 != (void *)0x0) {
     operator_delete(local_158);
   }
-  pvVar7 = (__typeof__(pvVar7))(BITCAST(void *, pfVar6[7]));
+  pvVar7 = (__typeof__(pvVar7))(BITCAST(void *, new_obj[7]));
   fVar11 = param_8[1];
   fVar35 = param_8[2];
-  pfVar6[7] = *param_8;
-  pfVar6[8] = fVar11;
-  pfVar6[9] = fVar35;
+  new_obj[7] = *param_8;
+  new_obj[8] = fVar11;
+  new_obj[9] = fVar35;
   *param_8 = 0.0;
   param_8[1] = 0.0;
   param_8[2] = 0.0;
@@ -461,9 +461,9 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
     operator_delete(pvVar7);
   }
   local_80 = (__typeof__(local_80))((undefined4 *)CONCAT31(PARTIAL3(local_80,1),0xff));
-  fVar11 = pfVar6[0x11];
-  fVar35 = pfVar6[0x10];
-  fVar39 = pfVar6[0xd] * 0.0;
+  fVar11 = new_obj[0x11];
+  fVar35 = new_obj[0x10];
+  fVar39 = new_obj[0xd] * 0.0;
   fVar43 = ceilf(fVar39);
   iVar13 = (int)fVar43;
   local_14c = (__typeof__(local_14c))((void *)0x0);
@@ -471,13 +471,13 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
   local_144 = (__typeof__(local_144))((undefined4 *)0x0);
   for (iVar14 = 0; iVar29 = 0, iVar14 < BITCAST(int, fVar11); iVar14 = iVar14 + 1) {
     for (; iVar29 < BITCAST(int, fVar35); iVar29 = iVar29 + 1) {
-      if (*(char *)((int)pfVar6[5] * iVar14 + (int)pfVar6[7] + iVar29) == 'z') {
+      if (*(char *)((int)new_obj[5] * iVar14 + (int)new_obj[7] + iVar29) == 'z') {
         local_6c = (__typeof__(local_6c))((int **)CONCAT22((short)iVar14,(short)iVar29));
         local_68 = BITCAST(float, CONCAT31(PARTIAL3(local_68,1),
                                    *(undefined1 *)
-                                    ((int)pfVar6[0x10] * iVar14 + (int)pfVar6[0x12] + iVar29)));
+                                    ((int)new_obj[0x10] * iVar14 + (int)new_obj[0x12] + iVar29)));
         if (local_148 == local_144) {
-          FUN_00035ec8((int *)((int *)&local_14c),(undefined4 *)(&local_6c));
+          vector_realloc_insert_35ec8((int *)((int *)&local_14c),(undefined4 *)(&local_6c));
         }
         else {
           if (local_148 != (undefined4 *)0x0) {
@@ -542,8 +542,8 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
                  (uVar19 - (int)sVar4) * (uVar19 - (int)sVar4)) <=
             (int)(longlong)(fVar39 * fVar39 + 0.5)) {
           uVar15 = uVar8 + iVar16 >> 5;
-          fVar43 = pfVar6[0x12];
-          iVar29 = (int)pfVar6[0x10] * uVar19 + uVar8;
+          fVar43 = new_obj[0x12];
+          iVar29 = (int)new_obj[0x10] * uVar19 + uVar8;
           ppuVar24 = (__typeof__(ppuVar24))((undefined4 **)(BITCAST(int, fVar43) + iVar29));
           if ((uint)*(byte *)(BITCAST(int, fVar43) + iVar29) <= ((uint)local_80 & 0xff)) {
             ppuVar24 = (__typeof__(ppuVar24))(&local_80);
@@ -562,10 +562,10 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
     operator_delete(local_14c);
   }
   if (param_10 == '\0') {
-    fVar43 = FUN_000a2ae0();
-    fVar11 = pfVar6[0x11];
-    fVar35 = pfVar6[0x10];
-    fVar39 = (fVar43 / 2000.0) * 1.3 * pfVar6[0xd];
+    fVar43 = robot_cfg_width_mm();
+    fVar11 = new_obj[0x11];
+    fVar35 = new_obj[0x10];
+    fVar39 = (fVar43 / 2000.0) * 1.3 * new_obj[0xd];
     fVar43 = ceilf(fVar39);
     iVar13 = (int)fVar43;
     local_110 = (__typeof__(local_110))((void *)0x0);
@@ -573,13 +573,13 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
     local_108 = (__typeof__(local_108))((undefined4 *)0x0);
     for (iVar14 = 0; iVar14 < BITCAST(int, fVar11); iVar14 = iVar14 + 1) {
       for (iVar29 = 0; iVar29 < BITCAST(int, fVar35); iVar29 = iVar29 + 1) {
-        if (*(char *)((int)pfVar6[5] * iVar14 + (int)pfVar6[7] + iVar29) == 'z') {
+        if (*(char *)((int)new_obj[5] * iVar14 + (int)new_obj[7] + iVar29) == 'z') {
           local_6c = (__typeof__(local_6c))((int **)CONCAT22((short)iVar14,(short)iVar29));
           local_68 = BITCAST(float, CONCAT31(PARTIAL3(local_68,1),
                                      *(undefined1 *)
-                                      ((int)pfVar6[0x10] * iVar14 + (int)pfVar6[0x12] + iVar29)));
+                                      ((int)new_obj[0x10] * iVar14 + (int)new_obj[0x12] + iVar29)));
           if (local_10c == local_108) {
-            FUN_00035ec8((int *)((int *)&local_110),(undefined4 *)(&local_6c));
+            vector_realloc_insert_35ec8((int *)((int *)&local_110),(undefined4 *)(&local_6c));
           }
           else {
             if (local_10c != (undefined4 *)0x0) {
@@ -643,9 +643,9 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
           iVar23 = (uVar8 - (int)*psVar26) * (uVar8 - (int)*psVar26) +
                    (uVar19 - (int)sVar4) * (uVar19 - (int)sVar4);
           if (iVar23 <= (int)(longlong)(fVar39 * fVar39 + 0.5)) {
-            fVar43 = pfVar6[0x12];
+            fVar43 = new_obj[0x12];
             fVar36 = BITCAST(float, VCVT_S32_TO_F32(iVar23,(byte)(in_fpscr >> 0x16) & 3));
-            iVar23 = (int)pfVar6[0x10] * uVar19 + uVar8;
+            iVar23 = (int)new_obj[0x10] * uVar19 + uVar8;
             fVar36 = sqrtf(fVar36);
             if (*(byte *)(BITCAST(int, fVar43) + iVar23) < 0x14) {
               uVar15 = (int)(longlong)(fVar36 + 0.5) * -2 + 0x14;
@@ -670,23 +670,23 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
     }
   }
   else {
-    fVar43 = FUN_000a2ae0();
-    fVar11 = pfVar6[0x10];
-    fVar35 = pfVar6[0x11];
-    fVar43 = ceilf((fVar43 / 2000.0) * 1.3 * pfVar6[0xd]);
+    fVar43 = robot_cfg_width_mm();
+    fVar11 = new_obj[0x10];
+    fVar35 = new_obj[0x11];
+    fVar43 = ceilf((fVar43 / 2000.0) * 1.3 * new_obj[0xd]);
     iVar13 = (int)fVar43;
     local_140 = (__typeof__(local_140))((void *)0x0);
     local_13c = (__typeof__(local_13c))((undefined4 *)0x0);
     local_138 = (__typeof__(local_138))((undefined4 *)0x0);
     for (iVar14 = 0; iVar14 < BITCAST(int, fVar35); iVar14 = iVar14 + 1) {
       for (iVar29 = 0; iVar29 < BITCAST(int, fVar11); iVar29 = iVar29 + 1) {
-        if (*(char *)((int)pfVar6[5] * iVar14 + (int)pfVar6[7] + iVar29) == 'z') {
+        if (*(char *)((int)new_obj[5] * iVar14 + (int)new_obj[7] + iVar29) == 'z') {
           local_6c = (__typeof__(local_6c))((int **)CONCAT22((short)iVar14,(short)iVar29));
           local_68 = BITCAST(float, CONCAT31(PARTIAL3(local_68,1),
                                      *(undefined1 *)
-                                      ((int)pfVar6[0x10] * iVar14 + (int)pfVar6[0x12] + iVar29)));
+                                      ((int)new_obj[0x10] * iVar14 + (int)new_obj[0x12] + iVar29)));
           if (local_13c == local_138) {
-            FUN_00035ec8((int *)((int *)&local_140),(undefined4 *)(&local_6c));
+            vector_realloc_insert_35ec8((int *)((int *)&local_140),(undefined4 *)(&local_6c));
           }
           else {
             if (local_13c != (undefined4 *)0x0) {
@@ -720,24 +720,24 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
       local_17c = local_194;
       local_178 = iVar29;
       if (iVar29 == 0) {
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_184),(undefined2 *)((undefined2 *)&local_194));
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_180),(undefined2 *)((undefined2 *)&local_194));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_184),(undefined2 *)((undefined2 *)&local_194));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_180),(undefined2 *)((undefined2 *)&local_194));
       }
       else {
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_184),(undefined2 *)((undefined2 *)&local_194));
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_184),(undefined2 *)((undefined2 *)&local_190));
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_180),(undefined2 *)((undefined2 *)&local_194));
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_180),(undefined2 *)((undefined2 *)&local_190));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_184),(undefined2 *)((undefined2 *)&local_194));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_184),(undefined2 *)((undefined2 *)&local_190));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_180),(undefined2 *)((undefined2 *)&local_194));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_180),(undefined2 *)((undefined2 *)&local_190));
       }
       if (iVar14 == 0) {
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_17c),(undefined2 *)((undefined2 *)&local_18c));
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_17c),(undefined2 *)((undefined2 *)&local_188));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_17c),(undefined2 *)((undefined2 *)&local_18c));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_17c),(undefined2 *)((undefined2 *)&local_188));
       }
       else {
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_17c),(undefined2 *)((undefined2 *)&local_18c));
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_17c),(undefined2 *)((undefined2 *)&local_188));
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_178),(undefined2 *)((undefined2 *)&local_18c));
-        FUN_00033b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_178),(undefined2 *)((undefined2 *)&local_188));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_17c),(undefined2 *)((undefined2 *)&local_18c));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_17c),(undefined2 *)((undefined2 *)&local_188));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_178),(undefined2 *)((undefined2 *)&local_18c));
+        vector_realloc_insert_33b08((int *)((int *)&local_11c),(undefined2 *)((undefined2 *)&local_178),(undefined2 *)((undefined2 *)&local_188));
       }
       local_1b8 = local_1b8 + iVar29 * 2 + 1;
       uVar19 = (uint)(0 < local_1b8);
@@ -767,14 +767,14 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
         iVar14 = (int)(longlong)dVar40;
       }
       fVar43 = BITCAST(float, VCVT_S32_TO_F32(iVar14,(byte)(in_fpscr >> 0x16) & 3));
-      local_60 = (__typeof__(local_60))(FUN_00033bb4);
+      local_60 = (__typeof__(local_60))(build_coverage_grid_helper);
       local_174 = local_174 / fVar43;
       local_170 = local_170 / fVar43;
       local_64 = (__typeof__(local_64))(FUN_00026820);
       local_16c = 0.0;
       local_168 = 0.0;
       local_6c = (__typeof__(local_6c))(&local_128);
-      iVar29 = FUN_00033bb4((undefined4 *)(&local_6c),(float *)(pfVar30),(float *)(&local_168));
+      iVar29 = build_coverage_grid_helper((undefined4 *)(&local_6c),(float *)(pfVar30),(float *)(&local_168));
       if (iVar29 == 0) {
         for (iVar29 = 0; iVar14 != iVar29; iVar29 = iVar29 + 1) {
           pfVar44 = (__typeof__(pfVar44))(&local_170);
@@ -793,7 +793,7 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
       }
       puVar9 = (__typeof__(puVar9))(local_130);
       if (local_130 == local_12c) {
-        FUN_0003605c((undefined4 *)(&local_134),(undefined4 *)(&local_128));
+        vector_realloc_insert_3605c((undefined4 *)(&local_134),(undefined4 *)(&local_128));
       }
       else {
         if (local_130 != (undefined4 *)0x0) {
@@ -933,11 +933,11 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
             uVar19 = 0;
           }
           if ((!bVar34 && (!bVar33 && BITCAST(int, fVar39) <= BITCAST(int, fVar11))) && (pfVar30 != (float *)0x0)) {
-            if (*(char *)((int)pfVar6[5] * BITCAST(int, fVar43) + (int)pfVar6[7] + BITCAST(int, fVar39)) == -1) break;
+            if (*(char *)((int)new_obj[5] * BITCAST(int, fVar43) + (int)new_obj[7] + BITCAST(int, fVar39)) == -1) break;
             uVar8 = uVar22 * (iVar13 + iVar29) + iVar13 + iVar14;
             if ((1 << (uVar8 & 0x1f) & local_a8[uVar8 >> 5]) == 0) {
-              fVar36 = pfVar6[0x12];
-              iVar23 = (int)pfVar6[0x10] * BITCAST(int, fVar43) + BITCAST(int, fVar39);
+              fVar36 = new_obj[0x12];
+              iVar23 = (int)new_obj[0x10] * BITCAST(int, fVar43) + BITCAST(int, fVar39);
               fVar37 = BITCAST(float, VCVT_S32_TO_F32(iVar14 * iVar14 + iVar29 * iVar29,
                                                   (byte)(in_fpscr >> 0x16) & 3));
               fVar37 = sqrtf(fVar37);
@@ -966,7 +966,7 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
             uVar8 = 0;
           }
           if (((uVar8 != 0) && (-1 < iVar14)) &&
-             (*(char *)((int)pfVar6[5] * BITCAST(int, fVar43) + (int)pfVar6[7] + iVar14) == -1)) break;
+             (*(char *)((int)new_obj[5] * BITCAST(int, fVar43) + (int)new_obj[7] + iVar14) == -1)) break;
           iVar14 = BITCAST(int, fVar39) + 1;
           if (iVar14 < BITCAST(int, fVar11)) {
             pfVar30 = (__typeof__(pfVar30))((float *)((uint)pfVar30 & 1));
@@ -975,7 +975,7 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
             pfVar30 = (__typeof__(pfVar30))((float *)0x0);
           }
           if (((pfVar30 != (float *)0x0) && (-1 < iVar14)) &&
-             (*(char *)((int)pfVar6[5] * BITCAST(int, fVar43) + (int)pfVar6[7] + iVar14) == -1)) break;
+             (*(char *)((int)new_obj[5] * BITCAST(int, fVar43) + (int)new_obj[7] + iVar14) == -1)) break;
           iVar14 = BITCAST(int, fVar43) + 1;
           if (iVar14 < 0) {
             uVar8 = 0;
@@ -984,7 +984,7 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
             uVar8 = uVar19 & 1;
           }
           if (((uVar8 != 0) && (iVar14 < BITCAST(int, fVar35))) &&
-             (*(char *)((int)pfVar6[5] * iVar14 + (int)pfVar6[7] + BITCAST(int, fVar39)) == -1)) break;
+             (*(char *)((int)new_obj[5] * iVar14 + (int)new_obj[7] + BITCAST(int, fVar39)) == -1)) break;
           iVar14 = BITCAST(int, fVar43) + -1;
           if (iVar14 < 0) {
             uVar8 = 0;
@@ -994,7 +994,7 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
           }
           psVar25 = (__typeof__(psVar25))(psVar28);
         } while (((uVar8 == 0) || (BITCAST(int, fVar35) <= iVar14)) ||
-                (*(char *)((int)pfVar6[5] * iVar14 + (int)pfVar6[7] + BITCAST(int, fVar39)) != -1));
+                (*(char *)((int)new_obj[5] * iVar14 + (int)new_obj[7] + BITCAST(int, fVar39)) != -1));
       }
     }
     if (local_a8 != (undefined4 *)0x0) {
@@ -1019,11 +1019,11 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
     operator_delete(pvVar7);
   }
   if (param_9 != '\0') {
-    uVar5 = *(undefined1 *)((int)pfVar6 + 0x2a);
-    cVar32 = *(char *)((int)pfVar6 + 0x29);
-    fVar11 = pfVar6[0x10];
-    fVar35 = pfVar6[0x11];
-    fVar39 = (pfVar6[0x15] + pfVar6[0x15]) * pfVar6[0xd];
+    uVar5 = *(undefined1 *)((int)new_obj + 0x2a);
+    cVar32 = *(char *)((int)new_obj + 0x29);
+    fVar11 = new_obj[0x10];
+    fVar35 = new_obj[0x11];
+    fVar39 = (new_obj[0x15] + new_obj[0x15]) * new_obj[0xd];
     fVar43 = ceilf(fVar39);
     iVar13 = (int)fVar43;
     local_104 = (__typeof__(local_104))((void *)0x0);
@@ -1031,11 +1031,11 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
     local_fc = (__typeof__(local_fc))((undefined4 *)0x0);
     for (iVar14 = 0; iVar14 < BITCAST(int, fVar35); iVar14 = iVar14 + 1) {
       for (iVar29 = 0; iVar29 < BITCAST(int, fVar11); iVar29 = iVar29 + 1) {
-        if (*(char *)((int)pfVar6[0x10] * iVar14 + (int)pfVar6[0x12] + iVar29) == cVar32) {
+        if (*(char *)((int)new_obj[0x10] * iVar14 + (int)new_obj[0x12] + iVar29) == cVar32) {
           local_6c = (__typeof__(local_6c))((int **)CONCAT22((short)iVar14,(short)iVar29));
           local_68 = BITCAST(float, CONCAT31(PARTIAL3(local_68,1),cVar32));
           if (local_100 == local_fc) {
-            FUN_00035ec8((int *)((int *)&local_104),(undefined4 *)(&local_6c));
+            vector_realloc_insert_35ec8((int *)((int *)&local_104),(undefined4 *)(&local_6c));
           }
           else {
             if (local_100 != (undefined4 *)0x0) {
@@ -1100,7 +1100,7 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
             uVar15 = uVar8 + iVar23 >> 5;
             uVar20 = 1 << (uVar8 + iVar23 & 0x1f);
             if ((uVar20 & local_80[uVar15]) == 0) {
-              *(undefined1 *)((int)pfVar6[0x10] * uVar19 + (int)pfVar6[0x12] + uVar8) = uVar5;
+              *(undefined1 *)((int)new_obj[0x10] * uVar19 + (int)new_obj[0x12] + uVar8) = uVar5;
               local_80[uVar15] = uVar20 | local_80[uVar15];
             }
           }
@@ -1115,19 +1115,19 @@ FUN_0001a360(int **param_1,undefined4 *param_2,float param_3,float param_4,undef
       operator_delete(local_104);
     }
   }
-  pvVar7 = (__typeof__(pvVar7))(BITCAST(void *, pfVar6[7]));
-  pfVar6[7] = 0.0;
-  pfVar6[8] = 0.0;
-  pfVar6[9] = 0.0;
+  pvVar7 = (__typeof__(pvVar7))(BITCAST(void *, new_obj[7]));
+  new_obj[7] = 0.0;
+  new_obj[8] = 0.0;
+  new_obj[9] = 0.0;
   if (pvVar7 != (void *)0x0) {
     operator_delete(pvVar7);
   }
-  *param_2 = pfVar6;
+  *param_2 = new_obj;
   return (undefined4 *)(param_2);
 }
 
-// ---- FUN_0001b7d4 @ 0x1b7d4 [unattributed]
-void FUN_0001b7d4(undefined4 *param_1,undefined4 *param_2)
+// ---- copy_pose_pair @ 0x1b7d4 [unattributed]
+void copy_pose_pair(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -1149,12 +1149,12 @@ void FUN_0001b7d4(undefined4 *param_1,undefined4 *param_2)
   uVar1 = param_1[2];
   param_1[2] = param_2[2];
   param_2[2] = uVar1;
-  FUN_00026aac((undefined4 *)(&local_24));
+  container_dtor_26aac((undefined4 *)(&local_24));
   return;
 }
 
-// ---- FUN_0001b80e @ 0x1b80e [unattributed]
-void FUN_0001b80e(int *param_1,undefined4 *param_2)
+// ---- vector_8byte_realloc_append @ 0x1b80e [unattributed]
+void vector_8byte_realloc_append(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;

@@ -3,21 +3,21 @@
 // Address range 0x148464-0x14974a, 10 functions; attribution evidence: anchor 2, between 6, boundary 2
 #include "decomp.hpp"
 
-// ---- FUN_00148464 @ 0x148464 [anchor]
+// ---- NoiseFilter_init @ 0x148464 [anchor]
 /* REVIEW(float-cast): pcode has 0 int->float and 0 float->int reinterpret casts; rewrote 3 and 0 */
 
-void FUN_00148464(float param_1,int param_2)
+void NoiseFilter_init(float param_1,int param_2)
 
 {
   float fVar1;
   ostream *poVar2;
   undefined8 in_d0 = 0; /* register value undefined in the original */
-  undefined4 auStack_28 [2];
+  undefined4 log_msg [2];
   
   fVar1 = BITCAST(float, ((ulonglong)in_d0 >> 0x20));
-  ceres_24f8a8((undefined4 *)(auStack_28),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/noise_filter.cc"),(undefined4)(0x17));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"NoiseFilter::init(",0x12);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)BITCAST(float, in_d0)));
   std____ostream_insert_char_std__char_traits_char(poVar2,",",1);
@@ -25,7 +25,7 @@ void FUN_00148464(float param_1,int param_2)
   std____ostream_insert_char_std__char_traits_char(poVar2,",",1);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)param_1));
   std____ostream_insert_char_std__char_traits_char(poVar2,")",1);
-  ceres_24ff84((undefined4 *)(auStack_28));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   *(float *)(param_2 + 0x1c) = BITCAST(float, in_d0);
   *(float *)(param_2 + 0x20) = fVar1;
   *(float *)(param_2 + 0x24) = param_1;
@@ -35,9 +35,9 @@ void FUN_00148464(float param_1,int param_2)
   return;
 }
 
-// ---- FUN_0014851c @ 0x14851c [between]
+// ---- NoiseFilter_is_noise_point @ 0x14851c [between]
 undefined4
-FUN_0014851c(float param_1,float param_2,float param_3,float param_4,undefined4 param_5,int param_6,
+NoiseFilter_is_noise_point(float param_1,float param_2,float param_3,float param_4,undefined4 param_5,int param_6,
             int param_7,int param_8)
 
 {
@@ -53,7 +53,7 @@ FUN_0014851c(float param_1,float param_2,float param_3,float param_4,undefined4 
   float fVar9;
   float fVar10;
   
-  FUN_000ffbbc();
+  nop_ffbbc();
   piVar4 = (__typeof__(piVar4))((int *)*extraout_r0);
   piVar6 = (__typeof__(piVar6))((int *)extraout_r0[1]);
   if (piVar4 == piVar6) {
@@ -110,7 +110,7 @@ FUN_0014851c(float param_1,float param_2,float param_3,float param_4,undefined4 
       piVar4 = (__typeof__(piVar4))(piVar1);
     } while (piVar1 != piVar6);
   }
-  if (((fVar10 <= param_2) && (fVar10 = FUN_000ffc4c((int)(param_7)), fVar10 <= param_1)) &&
+  if (((fVar10 <= param_2) && (fVar10 = tiny_leaf_ffc4c((int)(param_7)), fVar10 <= param_1)) &&
      (fVar10 = FUN_000ffc58((int)(param_7)), param_3 <= fVar10)) {
     if (param_8 == 0) {
 LAB_001486ca:
@@ -123,7 +123,7 @@ LAB_001486ca:
         if ((extraout_r0[1] - iVar3 >> 2) + -1 <= iVar2) {
           return 1;
         }
-        fVar10 = FUN_001000f4((int)(param_7),(int)(*(int *)(iVar3 + iVar2 * 4)),(int)(*(int *)(iVar3 + iVar2 * 4 + 4)));
+        fVar10 = NoiseFilter_is_noise_point_helper((int)(param_7),(int)(*(int *)(iVar3 + iVar2 * 4)),(int)(*(int *)(iVar3 + iVar2 * 4 + 4)));
         iVar2 = iVar2 + 1;
       } while (fVar10 <= param_4);
     }
@@ -142,10 +142,10 @@ LAB_001486ca:
   return 0;
 }
 
-// ---- FUN_00148718 @ 0x148718 [between]
+// ---- NoiseFilter_mark_sunlight_points @ 0x148718 [between]
 /* REVIEW(float-cast): pcode has 3 int->float and 3 float->int reinterpret casts; rewrote 3 and 1 */
 
-void FUN_00148718(int param_1,float *param_2)
+void NoiseFilter_mark_sunlight_points(int self,float *param_2)
 
 {
   uint uVar1;
@@ -173,7 +173,7 @@ void FUN_00148718(int param_1,float *param_2)
   float local_b88 [360];
   float local_5e8 [361];
   
-  fVar12 = *(float *)(param_1 + 0x1c) - 0.02;
+  fVar12 = *(float *)(self + 0x1c) - 0.02;
   pfVar3 = (__typeof__(pfVar3))(param_2);
   do {
     fVar14 = *pfVar3;
@@ -188,8 +188,8 @@ void FUN_00148718(int param_1,float *param_2)
     pfVar3 = (__typeof__(pfVar3))(pfVar7);
   } while (pfVar7 != param_2 + 0x168);
   __s = (__typeof__(__s))(local_1128);
-  fVar14 = *(float *)(param_1 + 0x20);
-  fVar12 = *(float *)(param_1 + 0x24);
+  fVar14 = *(float *)(self + 0x20);
+  fVar12 = *(float *)(self + 0x24);
   pfVar5 = (__typeof__(pfVar5))(local_5e8);
   memset(__s,0,0x5a0);
   iVar10 = 0;
@@ -268,16 +268,16 @@ void FUN_00148718(int param_1,float *param_2)
   return;
 }
 
-// ---- FUN_00148934 @ 0x148934 [between]
-undefined4 * FUN_00148934(undefined4 *param_1)
+// ---- NoiseFilter_vector_dtor @ 0x148934 [between]
+undefined4 * NoiseFilter_vector_dtor(undefined4 *self)
 
 {
   void *pvVar1;
   undefined4 *puVar2;
   undefined4 *puVar3;
   
-  puVar2 = (__typeof__(puVar2))((undefined4 *)*param_1);
-  puVar3 = (__typeof__(puVar3))((undefined4 *)param_1[1]);
+  puVar2 = (__typeof__(puVar2))((undefined4 *)*self);
+  puVar3 = (__typeof__(puVar3))((undefined4 *)self[1]);
   if (puVar2 != puVar3) {
     do {
       pvVar1 = (__typeof__(pvVar1))((void *)*puVar2);
@@ -286,16 +286,16 @@ undefined4 * FUN_00148934(undefined4 *param_1)
         operator_delete(pvVar1);
       }
     } while (puVar3 != puVar2);
-    puVar3 = (__typeof__(puVar3))((undefined4 *)*param_1);
+    puVar3 = (__typeof__(puVar3))((undefined4 *)*self);
   }
   if (puVar3 != (undefined4 *)0x0) {
     operator_delete(puVar3);
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_00148960 @ 0x148960 [between]
-void FUN_00148960(undefined4 *param_1,int *param_2)
+// ---- vector_int_realloc_append @ 0x148960 [between]
+void vector_int_realloc_append(undefined4 *param_1,int *param_2)
 
 {
   void *__dest;
@@ -419,8 +419,8 @@ LAB_001489b8:
   return;
 }
 
-// ---- FUN_00148b2c @ 0x148b2c [between]
-void FUN_00148b2c(int *param_1,undefined4 *param_2)
+// ---- vector_point_reserve @ 0x148b2c [between]
+void vector_point_reserve(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -468,11 +468,11 @@ LAB_00148b80:
   return;
 }
 
-// ---- FUN_00148ba8 @ 0x148ba8 [between]
+// ---- NoiseFilter_filter_scan @ 0x148ba8 [between]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 undefined4
-FUN_00148ba8(float param_1,float param_2,float param_3,float param_4,undefined4 *param_5,
+NoiseFilter_filter_scan(float param_1,float param_2,float param_3,float param_4,undefined4 *param_5,
             void *param_6,int param_7,undefined4 *param_8)
 
 {
@@ -542,8 +542,8 @@ FUN_00148ba8(float param_1,float param_2,float param_3,float param_4,undefined4 
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar11);
   }
-  FUN_000fbd10((int *)((int *)*param_5),(int *)((int *)&local_5fc));
-  FUN_000ff51c((int *)((int *)*param_5),(int *)((int *)&local_608),(int)(1));
+  ScanCluster_push_range((int *)((int *)*param_5),(int *)((int *)&local_5fc));
+  ScanCluster_run((int *)((int *)*param_5),(int *)((int *)&local_608),(int)(1));
   pthread_mutex_unlock((pthread_mutex_t *)(param_5 + 1));
   piVar15 = (__typeof__(piVar15))(local_604);
   uVar6 = 0;
@@ -554,7 +554,7 @@ FUN_00148ba8(float param_1,float param_2,float param_3,float param_4,undefined4 
   if (local_608 == local_604) goto LAB_00149408;
 LAB_00148cac:
   do {
-    iVar11 = FUN_0014851c(param_1,param_2,param_3,param_4,(undefined4)(param_5),(int)((int)local_5d8),(int)((int)piVar8),(int)(param_7)
+    iVar11 = NoiseFilter_is_noise_point(param_1,param_2,param_3,param_4,(undefined4)(param_5),(int)((int)local_5d8),(int)((int)piVar8),(int)(param_7)
                          );
     puVar7 = (__typeof__(puVar7))(local_5ec);
     if (iVar11 != 0) {
@@ -999,7 +999,7 @@ LAB_00148cac:
         if (piVar15 == piVar8) break;
         goto LAB_00148cac;
       }
-      FUN_000fcc0c((undefined4 *)(&local_5f0),(int *)(piVar8));
+      ScanCluster_merge((undefined4 *)(&local_5f0),(int *)(piVar8));
     }
     piVar8 = (__typeof__(piVar8))(piVar8 + 0x4b);
   } while (piVar15 != piVar8);
@@ -1034,7 +1034,7 @@ LAB_00148cac:
       local_5e4 = (__typeof__(local_5e4))((void *)0x0);
       local_5e0 = (__typeof__(local_5e0))((int *)0x0);
       local_5dc = (__typeof__(local_5dc))((int *)0x0);
-      FUN_000ffbbc();
+      nop_ffbbc();
       puVar12 = (__typeof__(puVar12))((uint *)*extraout_r0);
       puVar18 = (__typeof__(puVar18))((uint *)extraout_r0[1]);
       while (puVar13 = (uint *)(puVar12), puVar12 != puVar18) {
@@ -1048,7 +1048,7 @@ LAB_00148cac:
             local_60c = uVar17 - 0xb4;
           }
           if (local_5e0 != local_5dc) break;
-          FUN_00148b2c((int *)((int *)&local_5e4),(undefined4 *)(&local_60c));
+          vector_point_reserve((int *)((int *)&local_5e4),(undefined4 *)(&local_60c));
           puVar13 = (__typeof__(puVar13))(puVar12);
           if (puVar18 == puVar12) goto LAB_0014935c;
         }
@@ -1060,7 +1060,7 @@ LAB_00148cac:
 LAB_0014935c:
       puVar14 = (__typeof__(puVar14))((undefined4 *)param_8[1]);
       if (puVar14 == (undefined4 *)param_8[2]) {
-        FUN_00148960((undefined4 *)(param_8),(int *)((int *)&local_5e4));
+        vector_int_realloc_append((undefined4 *)(param_8),(int *)((int *)&local_5e4));
         pvVar1 = (__typeof__(pvVar1))(local_5e4);
       }
       else {
@@ -1108,7 +1108,7 @@ LAB_0014935c:
     else {
       do {
         puVar9 = (__typeof__(puVar9))(puVar7 + 0x4b);
-        FUN_000ffaf8((undefined4 *)(puVar7));
+        container_dtor_ffaf8((undefined4 *)(puVar7));
         puVar7 = (__typeof__(puVar7))(puVar9);
       } while (puVar9 != puVar14);
       uVar6 = 1;
@@ -1128,7 +1128,7 @@ LAB_00149408:
   if (local_608 != local_604) {
     do {
       piVar10 = (__typeof__(piVar10))(piVar8 + 0x4b);
-      FUN_000ffaf8((undefined4 *)(piVar8));
+      container_dtor_ffaf8((undefined4 *)(piVar8));
       piVar8 = (__typeof__(piVar8))(piVar10);
     } while (piVar15 != piVar10);
     piVar15 = (__typeof__(piVar15))(local_608);
@@ -1139,12 +1139,12 @@ LAB_00149408:
   return uVar6;
 }
 
-// ---- FUN_001495c4 @ 0x1495c4 [anchor]
-void FUN_001495c4(undefined4 *param_1,float *param_2)
+// ---- NoiseFilter_process @ 0x1495c4 [anchor]
+void NoiseFilter_process(undefined4 *self,float *param_2)
 
 {
   int iVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   int *piVar3;
   int *piVar4;
   int *piVar5;
@@ -1153,14 +1153,14 @@ void FUN_001495c4(undefined4 *param_1,float *param_2)
   float fVar8;
   float fVar9;
   float fVar10;
-  undefined4 auStack_34 [2];
-  undefined4 auStack_2c [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg [2];
   int *local_24;
   int *local_20;
   undefined4 local_1c;
   
-  FUN_0004be44();
-  if (*(char *)(param_1 + 0xb) != '\0') {
+  now_ms();
+  if (*(char *)(self + 0xb) != '\0') {
     fVar8 = 0.0;
     fVar9 = 0.4;
     fVar7 = 0.18;
@@ -1175,35 +1175,35 @@ void FUN_001495c4(undefined4 *param_1,float *param_2)
   local_24 = (__typeof__(local_24))((int *)0x0);
   local_20 = (__typeof__(local_20))((int *)0x0);
   local_1c = 0;
-  iVar1 = FUN_00148ba8(fVar7,fVar9,fVar8,fVar10,(undefined4 *)(param_1),(void *)(param_2),
-                       (int)((uint)(*(char *)(param_1 + 0xb) == '\0')),(undefined4 *)(&local_24));
+  iVar1 = NoiseFilter_filter_scan(fVar7,fVar9,fVar8,fVar10,(undefined4 *)(self),(void *)(param_2),
+                       (int)((uint)(*(char *)(self + 0xb) == '\0')),(undefined4 *)(&local_24));
   if (iVar1 == 0) {
-    if ((*(char *)(param_1 + 0xb) != '\0') &&
-       (iVar1 = param_1[10], param_1[10] = iVar1 + -1, iVar1 < 1)) {
-      *(undefined1 *)(param_1 + 0xb) = 0;
-      ceres_24f8a8((undefined4 *)(auStack_2c),
+    if ((*(char *)(self + 0xb) != '\0') &&
+       (iVar1 = self[10], self[10] = iVar1 + -1, iVar1 < 1)) {
+      *(undefined1 *)(self + 0xb) = 0;
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/noise_filter.cc"),(undefined4)(0x41))
       ;
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_2c)));
-      std____ostream_insert_char_std__char_traits_char(poVar2,"sunny off",9);
-      ceres_24ff84((undefined4 *)(auStack_2c));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"sunny off",9);
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
     }
   }
   else {
-    if (*(char *)(param_1 + 0xb) == '\0') {
-      ceres_24f8a8((undefined4 *)(auStack_34),
+    if (*(char *)(self + 0xb) == '\0') {
+      glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/noise_filter.cc"),(undefined4)(0x3a))
       ;
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_34)));
-      std____ostream_insert_char_std__char_traits_char(poVar2,"sunny on",8);
-      ceres_24ff84((undefined4 *)(auStack_34));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"sunny on",8);
+      glog_LogMessage_dtor((undefined4 *)(log_msg_2));
     }
-    *(undefined1 *)(param_1 + 0xb) = 1;
-    param_1[10] = 0x13;
+    *(undefined1 *)(self + 0xb) = 1;
+    self[10] = 0x13;
   }
-  FUN_0004be44();
+  now_ms();
   piVar6 = (__typeof__(piVar6))(local_24);
-  if (*(char *)(param_1 + 0xb) != '\0') {
+  if (*(char *)(self + 0xb) != '\0') {
     for (; piVar6 != local_20; piVar6 = (int *)(piVar6 + 3)) {
       piVar3 = (__typeof__(piVar3))((int *)piVar6[1]);
       piVar5 = (__typeof__(piVar5))((int *)*piVar6);
@@ -1216,10 +1216,10 @@ void FUN_001495c4(undefined4 *param_1,float *param_2)
         }
       }
     }
-    FUN_0004be44();
-    FUN_00148718((int)((int)param_1),(float *)(param_2));
+    now_ms();
+    NoiseFilter_mark_sunlight_points((int)((int)self),(float *)(param_2));
   }
-  FUN_0004be44();
+  now_ms();
   piVar6 = (__typeof__(piVar6))(local_20);
   piVar5 = (__typeof__(piVar5))(local_24);
   if (local_24 != local_20) {
@@ -1237,11 +1237,11 @@ void FUN_001495c4(undefined4 *param_1,float *param_2)
   return;
 }
 
-// ---- FUN_00149744 @ 0x149744 [boundary]
-void FUN_00149744(int *param_1)
+// ---- NoiseFilter_scan_to_points @ 0x149744 [boundary]
+void NoiseFilter_scan_to_points(int *param_1)
 
 {
-  undefined4 *puVar1;
+  undefined4 *new_obj;
   uint in_fpscr = 0;
   float fVar2;
   uint uStack_5c;
@@ -1263,19 +1263,19 @@ void FUN_00149744(int *param_1)
   if (*param_1 != 0) {
     return;
   }
-  puVar1 = (__typeof__(puVar1))(operator_new(0x94));
-  FUN_000fb784((undefined4 *)(puVar1));
-  *param_1 = (int)puVar1;
-  FUN_000fbb44((undefined4)(0x2edbe6fe),(int)((int)puVar1));
-  FUN_000fbb4c((undefined4)(0x3916feb5),(int)(*param_1));
-  FUN_000fbb54((undefined4)(0x38d1b717),(int)(*param_1));
-  FUN_000fbb5c((undefined4)(0x38d1b717),(int)(*param_1));
-  FUN_000fbb64((undefined4)(0x3f000000),(int)(*param_1));
-  FUN_000fbb6c((undefined4)(0x3ca3d70a),(int)(*param_1));
-  FUN_000fbb78((undefined4)(0x3da3d70a),(int)(*param_1));
-  FUN_000fbb80((undefined4)(0x3d23d70a),(int)(*param_1));
-  FUN_000fbb88((undefined4)(0x3e19999a),(int)(*param_1));
-  FUN_000fbb74((int)(*param_1),(undefined4)(3));
+  new_obj = (__typeof__(new_obj))(operator_new(0x94));
+  ranges_clear((undefined4 *)(new_obj));
+  *param_1 = (int)new_obj;
+  tiny_leaf_fbb44((undefined4)(0x2edbe6fe),(int)((int)new_obj));
+  tiny_leaf_fbb4c((undefined4)(0x3916feb5),(int)(*param_1));
+  tiny_leaf_fbb54((undefined4)(0x38d1b717),(int)(*param_1));
+  tiny_leaf_fbb5c((undefined4)(0x38d1b717),(int)(*param_1));
+  tiny_leaf_fbb64((undefined4)(0x3f000000),(int)(*param_1));
+  tiny_leaf_fbb6c((undefined4)(0x3ca3d70a),(int)(*param_1));
+  tiny_leaf_fbb78((undefined4)(0x3da3d70a),(int)(*param_1));
+  tiny_leaf_fbb80((undefined4)(0x3d23d70a),(int)(*param_1));
+  tiny_leaf_fbb88((undefined4)(0x3e19999a),(int)(*param_1));
+  set_field_0x78_fbb74((int)(*param_1),(undefined4)(3));
   pvStack_50 = (__typeof__(pvStack_50))((void *)0x0);
   pfStack_4c = (__typeof__(pfStack_4c))((float *)0x0);
   pfStack_48 = (__typeof__(pfStack_48))((float *)0x0);
@@ -1293,7 +1293,7 @@ void FUN_00149744(int *param_1)
     fVar2 = BITCAST(float, VCVT_S32_TO_F32(uStack_5c,(byte)(in_fpscr >> 0x16) & 3));
     fStack_58 = fVar2 * -0.017453292 + 1.5707964;
     if (pfStack_48 == pfStack_4c) {
-      FUN_000347ac((int *)((int *)&pvStack_50),(undefined4 *)(&fStack_58));
+      vector_realloc_insert_347ac((int *)((int *)&pvStack_50),(undefined4 *)(&fStack_58));
     }
     else {
       if (pfStack_4c != (float *)0x0) {
@@ -1304,7 +1304,7 @@ void FUN_00149744(int *param_1)
     fVar2 = fStack_58;
     fStack_54 = cosf(fStack_58);
     if (pfStack_40 == pfStack_3c) {
-      FUN_000347ac((int *)((int *)&pvStack_44),(undefined4 *)(&fStack_54));
+      vector_realloc_insert_347ac((int *)((int *)&pvStack_44),(undefined4 *)(&fStack_54));
       fVar2 = fStack_58;
     }
     else {
@@ -1316,7 +1316,7 @@ void FUN_00149744(int *param_1)
     }
     fStack_54 = sinf(fVar2);
     if (pfStack_34 == pfStack_30) {
-      FUN_000347ac((int *)((int *)&pvStack_38),(undefined4 *)(&fStack_54));
+      vector_realloc_insert_347ac((int *)((int *)&pvStack_38),(undefined4 *)(&fStack_54));
     }
     else {
       if (pfStack_34 != (float *)0x0) {
@@ -1325,7 +1325,7 @@ void FUN_00149744(int *param_1)
       pfStack_34 = (__typeof__(pfStack_34))(pfStack_34 + 1);
     }
     if (puStack_28 == puStack_24) {
-      FUN_00148b2c((int *)((int *)&pvStack_2c),(undefined4 *)(&uStack_5c));
+      vector_point_reserve((int *)((int *)&pvStack_2c),(undefined4 *)(&uStack_5c));
     }
     else {
       if (puStack_28 != (uint *)0x0) {
@@ -1335,7 +1335,7 @@ void FUN_00149744(int *param_1)
     }
     uStack_5c = uStack_5c + 1;
   } while (uStack_5c < 0x168);
-  FUN_000fb838((int *)((int *)*param_1),(int *)((int *)&pvStack_50),(int *)((int *)&pvStack_44),(int *)((int *)&pvStack_38),
+  ranges_sort_by_angle((int *)((int *)*param_1),(int *)((int *)&pvStack_50),(int *)((int *)&pvStack_44),(int *)((int *)&pvStack_38),
                (int *)((int *)&pvStack_2c));
   if (pvStack_2c != (void *)0x0) {
     operator_delete(pvStack_2c);
@@ -1352,11 +1352,11 @@ void FUN_00149744(int *param_1)
   return;
 }
 
-// ---- FUN_0014974a @ 0x14974a [boundary]
-void FUN_0014974a(int *param_1)
+// ---- NoiseFilter_scan_to_points_2 @ 0x14974a [boundary]
+void NoiseFilter_scan_to_points_2(int *param_1)
 
 {
-  undefined4 *puVar1;
+  undefined4 *new_obj;
   uint in_fpscr = 0;
   float fVar2;
   uint local_5c;
@@ -1375,19 +1375,19 @@ void FUN_0014974a(int *param_1)
   uint *local_28;
   uint *local_24;
   
-  puVar1 = (__typeof__(puVar1))(operator_new(0x94));
-  FUN_000fb784((undefined4 *)(puVar1));
-  *param_1 = (int)puVar1;
-  FUN_000fbb44((undefined4)(0x2edbe6fe),(int)((int)puVar1));
-  FUN_000fbb4c((undefined4)(0x3916feb5),(int)(*param_1));
-  FUN_000fbb54((undefined4)(0x38d1b717),(int)(*param_1));
-  FUN_000fbb5c((undefined4)(0x38d1b717),(int)(*param_1));
-  FUN_000fbb64((undefined4)(0x3f000000),(int)(*param_1));
-  FUN_000fbb6c((undefined4)(0x3ca3d70a),(int)(*param_1));
-  FUN_000fbb78((undefined4)(0x3da3d70a),(int)(*param_1));
-  FUN_000fbb80((undefined4)(0x3d23d70a),(int)(*param_1));
-  FUN_000fbb88((undefined4)(0x3e19999a),(int)(*param_1));
-  FUN_000fbb74((int)(*param_1),(undefined4)(3));
+  new_obj = (__typeof__(new_obj))(operator_new(0x94));
+  ranges_clear((undefined4 *)(new_obj));
+  *param_1 = (int)new_obj;
+  tiny_leaf_fbb44((undefined4)(0x2edbe6fe),(int)((int)new_obj));
+  tiny_leaf_fbb4c((undefined4)(0x3916feb5),(int)(*param_1));
+  tiny_leaf_fbb54((undefined4)(0x38d1b717),(int)(*param_1));
+  tiny_leaf_fbb5c((undefined4)(0x38d1b717),(int)(*param_1));
+  tiny_leaf_fbb64((undefined4)(0x3f000000),(int)(*param_1));
+  tiny_leaf_fbb6c((undefined4)(0x3ca3d70a),(int)(*param_1));
+  tiny_leaf_fbb78((undefined4)(0x3da3d70a),(int)(*param_1));
+  tiny_leaf_fbb80((undefined4)(0x3d23d70a),(int)(*param_1));
+  tiny_leaf_fbb88((undefined4)(0x3e19999a),(int)(*param_1));
+  set_field_0x78_fbb74((int)(*param_1),(undefined4)(3));
   local_50 = (__typeof__(local_50))((void *)0x0);
   local_4c = (__typeof__(local_4c))((float *)0x0);
   local_48 = (__typeof__(local_48))((float *)0x0);
@@ -1405,7 +1405,7 @@ void FUN_0014974a(int *param_1)
     fVar2 = BITCAST(float, VCVT_S32_TO_F32(local_5c,(byte)(in_fpscr >> 0x16) & 3));
     local_58 = fVar2 * -0.017453292 + 1.5707964;
     if (local_48 == local_4c) {
-      FUN_000347ac((int *)((int *)&local_50),(undefined4 *)(&local_58));
+      vector_realloc_insert_347ac((int *)((int *)&local_50),(undefined4 *)(&local_58));
     }
     else {
       if (local_4c != (float *)0x0) {
@@ -1416,7 +1416,7 @@ void FUN_0014974a(int *param_1)
     fVar2 = local_58;
     local_54 = cosf(local_58);
     if (local_40 == local_3c) {
-      FUN_000347ac((int *)((int *)&local_44),(undefined4 *)(&local_54));
+      vector_realloc_insert_347ac((int *)((int *)&local_44),(undefined4 *)(&local_54));
       fVar2 = local_58;
     }
     else {
@@ -1428,7 +1428,7 @@ void FUN_0014974a(int *param_1)
     }
     local_54 = sinf(fVar2);
     if (local_34 == local_30) {
-      FUN_000347ac((int *)((int *)&local_38),(undefined4 *)(&local_54));
+      vector_realloc_insert_347ac((int *)((int *)&local_38),(undefined4 *)(&local_54));
     }
     else {
       if (local_34 != (float *)0x0) {
@@ -1437,7 +1437,7 @@ void FUN_0014974a(int *param_1)
       local_34 = (__typeof__(local_34))(local_34 + 1);
     }
     if (local_28 == local_24) {
-      FUN_00148b2c((int *)((int *)&local_2c),(undefined4 *)(&local_5c));
+      vector_point_reserve((int *)((int *)&local_2c),(undefined4 *)(&local_5c));
     }
     else {
       if (local_28 != (uint *)0x0) {
@@ -1447,7 +1447,7 @@ void FUN_0014974a(int *param_1)
     }
     local_5c = local_5c + 1;
   } while (local_5c < 0x168);
-  FUN_000fb838((int *)((int *)*param_1),(int *)((int *)&local_50),(int *)((int *)&local_44),(int *)((int *)&local_38),(int *)((int *)&local_2c));
+  ranges_sort_by_angle((int *)((int *)*param_1),(int *)((int *)&local_50),(int *)((int *)&local_44),(int *)((int *)&local_38),(int *)((int *)&local_2c));
   if (local_2c != (void *)0x0) {
     operator_delete(local_2c);
   }

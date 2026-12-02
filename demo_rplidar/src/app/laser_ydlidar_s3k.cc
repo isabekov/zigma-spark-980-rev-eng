@@ -4,88 +4,88 @@
 #include "decomp.hpp"
 
 // ---- LaserYDlidarS3K_vf00 @ 0x1683a8 [boundary]
-undefined4 * LaserYDlidarS3K_vf00(undefined4 *param_1)
+undefined4 * LaserYDlidarS3K_vf00(undefined4 *self)
 
 {
   undefined4 *puVar1;
   int iVar2;
   undefined4 *puVar3;
   
-  *(undefined1 *)(param_1 + 2) = 1;
-  *param_1 = &DAT_004644d4;
-  if (param_1[0x1b] == 0) {
-    iVar2 = param_1[0x32cb];
+  *(undefined1 *)(self + 2) = 1;
+  *self = &DAT_004644d4;
+  if (self[0x1b] == 0) {
+    iVar2 = self[0x32cb];
   }
   else {
     std__thread__join();
-    iVar2 = param_1[0x32cb];
+    iVar2 = self[0x32cb];
   }
   if (iVar2 == 0) {
-    iVar2 = param_1[0x32a0];
+    iVar2 = self[0x32a0];
   }
   else {
     std__thread__join();
-    iVar2 = param_1[0x32a0];
+    iVar2 = self[0x32a0];
   }
   if (iVar2 == 0) {
-    FUN_00190648((int *)(param_1 + 0x25));
+    zlog_stream_flush((int *)(self + 0x25));
   }
-  if ((void *)param_1[0x32cc] != (void *)0x0) {
-    operator_delete((void *)param_1[0x32cc]);
+  if ((void *)self[0x32cc] != (void *)0x0) {
+    operator_delete((void *)self[0x32cc]);
   }
-  if (param_1[0x32cb] == 0) {
-    if ((code *)param_1[0x32c9] != (code *)0x0) {
-      (*(code *)param_1[0x32c9])(param_1 + 12999,param_1 + 12999,3);
+  if (self[0x32cb] == 0) {
+    if ((code *)self[0x32c9] != (code *)0x0) {
+      (*(code *)self[0x32c9])(self + 12999,self + 12999,3);
     }
-    if ((code *)param_1[0x32c5] != (code *)0x0) {
-      (*(code *)param_1[0x32c5])(param_1 + 0x32c3,param_1 + 0x32c3,3);
+    if ((code *)self[0x32c5] != (code *)0x0) {
+      (*(code *)self[0x32c5])(self + 0x32c3,self + 0x32c3,3);
     }
-    param_1[0x25] = &DAT_0045f424;
-    param_1[0x329b] = &DAT_0045f438;
-    param_1[0x2171] = &PTR_zlog_filebuf_vf00_1_00463b60;
-    if ((undefined4 *)param_1[0x2193] != param_1 + 0x2195) {
-      operator_delete((undefined4 *)param_1[0x2193]);
+    self[0x25] = &DAT_0045f424;
+    self[0x329b] = &DAT_0045f438;
+    self[0x2171] = &PTR_zlog_filebuf_vf00_1_00463b60;
+    if ((undefined4 *)self[0x2193] != self + 0x2195) {
+      operator_delete((undefined4 *)self[0x2193]);
     }
-    param_1[0x2171] = std__ios_base__Init__Init;
+    self[0x2171] = std__ios_base__Init__Init;
     std__filebuf__close();
-    std____basic_file_char______basic_file((__basic_file_char *)(param_1 + 0x217f));
-    param_1[0x2171] = link;
-    std__locale___locale((locale *)(param_1 + 0x2178));
-    param_1[0x25] = &DAT_0045f3dc;
-    param_1[0x329b] = &DAT_0045f3f0;
-    param_1[0x48] = &PTR_ulog_filebuf_vf00_1_00463b20;
-    if ((undefined4 *)param_1[0x6a] != param_1 + 0x6c) {
-      operator_delete((undefined4 *)param_1[0x6a]);
+    std____basic_file_char______basic_file((__basic_file_char *)(self + 0x217f));
+    self[0x2171] = link;
+    std__locale___locale((locale *)(self + 0x2178));
+    self[0x25] = &DAT_0045f3dc;
+    self[0x329b] = &DAT_0045f3f0;
+    self[0x48] = &PTR_ulog_filebuf_vf00_1_00463b20;
+    if ((undefined4 *)self[0x6a] != self + 0x6c) {
+      operator_delete((undefined4 *)self[0x6a]);
     }
-    param_1[0x48] = std__ios_base__Init__Init;
+    self[0x48] = std__ios_base__Init__Init;
     std__filebuf__close();
-    std____basic_file_char______basic_file((__basic_file_char *)(param_1 + 0x56));
-    param_1[0x48] = link;
-    std__locale___locale((locale *)(param_1 + 0x4f));
-    param_1[0x25] = &DAT_00463bcc;
-    param_1[0x329b] = &DAT_00463be0;
-    param_1[0x26] = std__ios_base__Init__Init;
+    std____basic_file_char______basic_file((__basic_file_char *)(self + 0x56));
+    self[0x48] = link;
+    std__locale___locale((locale *)(self + 0x4f));
+    self[0x25] = &DAT_00463bcc;
+    self[0x329b] = &DAT_00463be0;
+    self[0x26] = std__ios_base__Init__Init;
     std__filebuf__close();
-    std____basic_file_char______basic_file((__basic_file_char *)(param_1 + 0x34));
-    param_1[0x26] = link;
-    std__locale___locale((locale *)(param_1 + 0x2d));
-    param_1[0x25] = &DAT_00463ba4;
-    param_1[0x329b] = pwrite;
-    std__ios_base___ios_base((ios_base *)(param_1 + 0x329b));
-    puVar1 = (__typeof__(puVar1))((void *)param_1[0x1c]);
-    while (puVar1 != param_1 + 0x1c) {
+    std____basic_file_char______basic_file((__basic_file_char *)(self + 0x34));
+    self[0x26] = link;
+    std__locale___locale((locale *)(self + 0x2d));
+    self[0x25] = &DAT_00463ba4;
+    self[0x329b] = pwrite;
+    std__ios_base___ios_base((ios_base *)(self + 0x329b));
+    puVar1 = (__typeof__(puVar1))((void *)self[0x1c]);
+    while (puVar1 != self + 0x1c) {
       puVar3 = (__typeof__(puVar3))((undefined4 *)*puVar1);
       operator_delete(puVar1);
       puVar1 = (__typeof__(puVar1))(puVar3);
     }
-    if (param_1[0x1b] == 0) {
-      if ((code *)param_1[0x10] != (code *)0x0) {
-        (*(code *)param_1[0x10])(param_1 + 0xe,param_1 + 0xe,3);
+    if (self[0x1b] == 0) {
+      if ((code *)self[0x10] != (code *)0x0) {
+        (*(code *)self[0x10])(self + 0xe,self + 0xe,3);
       }
-      if ((code *)param_1[10] != (code *)0x0) {
-        (*(code *)param_1[10])(param_1 + 8,param_1 + 8,3);
+      if ((code *)self[10] != (code *)0x0) {
+        (*(code *)self[10])(self + 8,self + 8,3);
       }
-      return (undefined4 *)(param_1);
+      return (undefined4 *)(self);
     }
   }
                     /* WARNING: Subroutine does not return */
@@ -93,109 +93,109 @@ undefined4 * LaserYDlidarS3K_vf00(undefined4 *param_1)
 }
 
 // ---- LaserYDlidarS3K_vf01 @ 0x1685d4 [boundary]
-undefined4 * LaserYDlidarS3K_vf01(undefined4 *param_1)
+undefined4 * LaserYDlidarS3K_vf01(undefined4 *self)
 
 {
   undefined4 *puVar1;
   int iVar2;
   undefined4 *puVar3;
   
-  *(undefined1 *)(param_1 + 2) = 1;
-  *param_1 = &DAT_004644d4;
-  if (param_1[0x1b] == 0) {
-    iVar2 = param_1[0x32cb];
+  *(undefined1 *)(self + 2) = 1;
+  *self = &DAT_004644d4;
+  if (self[0x1b] == 0) {
+    iVar2 = self[0x32cb];
   }
   else {
     std__thread__join();
-    iVar2 = param_1[0x32cb];
+    iVar2 = self[0x32cb];
   }
   if (iVar2 == 0) {
-    iVar2 = param_1[0x32a0];
+    iVar2 = self[0x32a0];
   }
   else {
     std__thread__join();
-    iVar2 = param_1[0x32a0];
+    iVar2 = self[0x32a0];
   }
   if (iVar2 == 0) {
-    FUN_00190648((int *)(param_1 + 0x25));
+    zlog_stream_flush((int *)(self + 0x25));
   }
-  if ((void *)param_1[0x32cc] != (void *)0x0) {
-    operator_delete((void *)param_1[0x32cc]);
+  if ((void *)self[0x32cc] != (void *)0x0) {
+    operator_delete((void *)self[0x32cc]);
   }
-  if (param_1[0x32cb] == 0) {
-    if ((code *)param_1[0x32c9] != (code *)0x0) {
-      (*(code *)param_1[0x32c9])(param_1 + 12999,param_1 + 12999,3);
+  if (self[0x32cb] == 0) {
+    if ((code *)self[0x32c9] != (code *)0x0) {
+      (*(code *)self[0x32c9])(self + 12999,self + 12999,3);
     }
-    if ((code *)param_1[0x32c5] != (code *)0x0) {
-      (*(code *)param_1[0x32c5])(param_1 + 0x32c3,param_1 + 0x32c3,3);
+    if ((code *)self[0x32c5] != (code *)0x0) {
+      (*(code *)self[0x32c5])(self + 0x32c3,self + 0x32c3,3);
     }
-    param_1[0x25] = &DAT_0045f424;
-    param_1[0x329b] = &DAT_0045f438;
-    param_1[0x2171] = &PTR_zlog_filebuf_vf00_1_00463b60;
-    if ((undefined4 *)param_1[0x2193] != param_1 + 0x2195) {
-      operator_delete((undefined4 *)param_1[0x2193]);
+    self[0x25] = &DAT_0045f424;
+    self[0x329b] = &DAT_0045f438;
+    self[0x2171] = &PTR_zlog_filebuf_vf00_1_00463b60;
+    if ((undefined4 *)self[0x2193] != self + 0x2195) {
+      operator_delete((undefined4 *)self[0x2193]);
     }
-    param_1[0x2171] = std__ios_base__Init__Init;
+    self[0x2171] = std__ios_base__Init__Init;
     std__filebuf__close();
-    std____basic_file_char______basic_file((__basic_file_char *)(param_1 + 0x217f));
-    param_1[0x2171] = link;
-    std__locale___locale((locale *)(param_1 + 0x2178));
-    param_1[0x25] = &DAT_0045f3dc;
-    param_1[0x329b] = &DAT_0045f3f0;
-    param_1[0x48] = &PTR_ulog_filebuf_vf00_1_00463b20;
-    if ((undefined4 *)param_1[0x6a] != param_1 + 0x6c) {
-      operator_delete((undefined4 *)param_1[0x6a]);
+    std____basic_file_char______basic_file((__basic_file_char *)(self + 0x217f));
+    self[0x2171] = link;
+    std__locale___locale((locale *)(self + 0x2178));
+    self[0x25] = &DAT_0045f3dc;
+    self[0x329b] = &DAT_0045f3f0;
+    self[0x48] = &PTR_ulog_filebuf_vf00_1_00463b20;
+    if ((undefined4 *)self[0x6a] != self + 0x6c) {
+      operator_delete((undefined4 *)self[0x6a]);
     }
-    param_1[0x48] = std__ios_base__Init__Init;
+    self[0x48] = std__ios_base__Init__Init;
     std__filebuf__close();
-    std____basic_file_char______basic_file((__basic_file_char *)(param_1 + 0x56));
-    param_1[0x48] = link;
-    std__locale___locale((locale *)(param_1 + 0x4f));
-    param_1[0x25] = &DAT_00463bcc;
-    param_1[0x329b] = &DAT_00463be0;
-    param_1[0x26] = std__ios_base__Init__Init;
+    std____basic_file_char______basic_file((__basic_file_char *)(self + 0x56));
+    self[0x48] = link;
+    std__locale___locale((locale *)(self + 0x4f));
+    self[0x25] = &DAT_00463bcc;
+    self[0x329b] = &DAT_00463be0;
+    self[0x26] = std__ios_base__Init__Init;
     std__filebuf__close();
-    std____basic_file_char______basic_file((__basic_file_char *)(param_1 + 0x34));
-    param_1[0x26] = link;
-    std__locale___locale((locale *)(param_1 + 0x2d));
-    param_1[0x25] = &DAT_00463ba4;
-    param_1[0x329b] = pwrite;
-    std__ios_base___ios_base((ios_base *)(param_1 + 0x329b));
-    puVar1 = (__typeof__(puVar1))((void *)param_1[0x1c]);
-    while (puVar1 != param_1 + 0x1c) {
+    std____basic_file_char______basic_file((__basic_file_char *)(self + 0x34));
+    self[0x26] = link;
+    std__locale___locale((locale *)(self + 0x2d));
+    self[0x25] = &DAT_00463ba4;
+    self[0x329b] = pwrite;
+    std__ios_base___ios_base((ios_base *)(self + 0x329b));
+    puVar1 = (__typeof__(puVar1))((void *)self[0x1c]);
+    while (puVar1 != self + 0x1c) {
       puVar3 = (__typeof__(puVar3))((undefined4 *)*puVar1);
       operator_delete(puVar1);
       puVar1 = (__typeof__(puVar1))(puVar3);
     }
-    if (param_1[0x1b] == 0) {
-      if ((code *)param_1[0x10] != (code *)0x0) {
-        (*(code *)param_1[0x10])(param_1 + 0xe,param_1 + 0xe,3);
+    if (self[0x1b] == 0) {
+      if ((code *)self[0x10] != (code *)0x0) {
+        (*(code *)self[0x10])(self + 0xe,self + 0xe,3);
       }
-      if ((code *)param_1[10] != (code *)0x0) {
-        (*(code *)param_1[10])(param_1 + 8,param_1 + 8,3);
+      if ((code *)self[10] != (code *)0x0) {
+        (*(code *)self[10])(self + 8,self + 8,3);
       }
-      operator_delete_ov2(param_1,0xcb60);
-      return (undefined4 *)(param_1);
+      operator_delete_ov2(self,0xcb60);
+      return (undefined4 *)(self);
     }
   }
                     /* WARNING: Subroutine does not return */
   std__terminate();
 }
 
-// ---- FUN_0016880c @ 0x16880c [boundary]
-undefined4 * FUN_0016880c(undefined4 *param_1)
+// ---- LaserYDlidarS3K_ctor @ 0x16880c [boundary]
+undefined4 * LaserYDlidarS3K_ctor(undefined4 *self)
 
 {
-  bool bVar1;
-  uint uVar2;
+  bool debug_enabled;
+  uint env_flag;
   undefined4 *puVar3;
-  ostream *poVar4;
+  ostream *log_stream;
   int *piVar5;
   undefined4 *puVar6;
   char *pcVar7;
-  longlong lVar8;
+  longlong t_start;
   uint *local_c4;
-  undefined4 auStack_b8 [2];
+  undefined4 log_msg [2];
   uint *local_b0;
   int local_ac;
   uint local_a8 [4];
@@ -217,86 +217,86 @@ undefined4 * FUN_0016880c(undefined4 *param_1)
   undefined4 local_50;
   undefined4 local_4c;
   
-  param_1[0x18] = 0;
-  param_1[0x19] = 0;
-  piVar5 = (__typeof__(piVar5))(param_1 + 0x25);
-  param_1[1] = 0;
-  *(undefined1 *)(param_1 + 2) = 0;
-  param_1[10] = 0;
-  *param_1 = &DAT_004644d4;
-  param_1[0x10] = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 0;
-  param_1[0x14] = 0;
-  param_1[0x15] = 0;
-  param_1[0x16] = 0;
-  param_1[0x17] = 0;
-  param_1[0x1a] = 0;
-  param_1[0x1b] = 0;
-  param_1[0x1e] = 0;
-  param_1[0x1f] = 0;
-  param_1[0x1c] = param_1 + 0x1c;
-  param_1[0x1d] = param_1 + 0x1c;
-  param_1[0x20] = 0;
-  param_1[0x21] = 0;
-  param_1[0x22] = 0;
-  param_1[0x23] = 0;
-  param_1[0x24] = 0;
-  std__ios_base__ios_base((ios_base *)(param_1 + 0x329b));
-  param_1[0x32b7] = 0;
-  *(undefined1 *)(param_1 + 0x32b8) = 0;
-  *(undefined1 *)((int)param_1 + 0xcae1) = 0;
-  param_1[0x32b9] = 0;
-  param_1[0x32ba] = 0;
-  param_1[0x32bb] = 0;
-  param_1[0x32bc] = 0;
-  param_1[0x25] = &DAT_00463ba4;
-  param_1[0x329b] = &DAT_00463bb8;
-  std__ios__init((streambuf *)(param_1 + 0x329b));
-  param_1[0x25] = &DAT_00463bcc;
-  param_1[0x329b] = &DAT_00463be0;
-  std__filebuf__filebuf((filebuf *)(param_1 + 0x26));
-  std__ios__init((streambuf *)(*(int *)(param_1[0x25] + -0xc) + (int)piVar5));
-  param_1[0x25] = &DAT_0045f3dc;
-  param_1[0x329b] = &DAT_0045f3f0;
-  std__filebuf__filebuf((filebuf *)(param_1 + 0x48));
-  param_1[0x6b] = 0;
-  *(undefined1 *)(param_1 + 0x6c) = 0;
-  param_1[0x48] = &PTR_ulog_filebuf_vf00_1_00463b20;
-  param_1[0x6a] = param_1 + 0x6c;
-  param_1[0x2170] = 0;
-  param_1[0x25] = &DAT_0045f424;
-  param_1[0x329b] = &DAT_0045f438;
-  std__filebuf__filebuf((filebuf *)(param_1 + 0x2171));
-  param_1[0x2171] = &PTR_zlog_filebuf_vf00_1_00463b60;
-  param_1[0x2193] = param_1 + 0x2195;
-  param_1[0x2194] = 0;
-  *(undefined1 *)(param_1 + 0x2195) = 0;
-  param_1[0x329a] = 0;
-  param_1[0x2199] = 0xffffffff;
-  param_1[0x32bd] = 0;
-  param_1[0x32be] = 0;
-  param_1[0x32bf] = 0;
-  param_1[0x32c0] = 0;
-  param_1[0x32c1] = 0;
-  param_1[0x32c2] = 0;
-  param_1[0x32c5] = 0;
-  param_1[0x32c9] = 0;
-  param_1[0x32cb] = 0;
-  param_1[0x32cc] = 0;
-  param_1[0x32cd] = 0;
-  param_1[0x32ce] = 0;
-  param_1[0x32cf] = 0;
-  param_1[0x32d0] = 0;
-  param_1[0x32d1] = 0;
-  param_1[0x32d2] = 0;
-  param_1[0x32d3] = 0;
-  param_1[0x32d4] = 0;
-  uVar2 = FUN_0004badc((char *)("HOSLAM_SAVE_LASER"),(uint)(0));
-  bVar1 = FUN_0004be1c();
-  if ((uVar2 & bVar1) == 0) goto LAB_00168a00;
-  FUN_0004d808((uint *)((uint *)&local_98));
-  FUN_0004bec4((uint *)((uint *)&local_b0));
+  self[0x18] = 0;
+  self[0x19] = 0;
+  piVar5 = (__typeof__(piVar5))(self + 0x25);
+  self[1] = 0;
+  *(undefined1 *)(self + 2) = 0;
+  self[10] = 0;
+  *self = &DAT_004644d4;
+  self[0x10] = 0;
+  self[0x12] = 0;
+  self[0x13] = 0;
+  self[0x14] = 0;
+  self[0x15] = 0;
+  self[0x16] = 0;
+  self[0x17] = 0;
+  self[0x1a] = 0;
+  self[0x1b] = 0;
+  self[0x1e] = 0;
+  self[0x1f] = 0;
+  self[0x1c] = self + 0x1c;
+  self[0x1d] = self + 0x1c;
+  self[0x20] = 0;
+  self[0x21] = 0;
+  self[0x22] = 0;
+  self[0x23] = 0;
+  self[0x24] = 0;
+  std__ios_base__ios_base((ios_base *)(self + 0x329b));
+  self[0x32b7] = 0;
+  *(undefined1 *)(self + 0x32b8) = 0;
+  *(undefined1 *)((int)self + 0xcae1) = 0;
+  self[0x32b9] = 0;
+  self[0x32ba] = 0;
+  self[0x32bb] = 0;
+  self[0x32bc] = 0;
+  self[0x25] = &DAT_00463ba4;
+  self[0x329b] = &DAT_00463bb8;
+  std__ios__init((streambuf *)(self + 0x329b));
+  self[0x25] = &DAT_00463bcc;
+  self[0x329b] = &DAT_00463be0;
+  std__filebuf__filebuf((filebuf *)(self + 0x26));
+  std__ios__init((streambuf *)(*(int *)(self[0x25] + -0xc) + (int)piVar5));
+  self[0x25] = &DAT_0045f3dc;
+  self[0x329b] = &DAT_0045f3f0;
+  std__filebuf__filebuf((filebuf *)(self + 0x48));
+  self[0x6b] = 0;
+  *(undefined1 *)(self + 0x6c) = 0;
+  self[0x48] = &PTR_ulog_filebuf_vf00_1_00463b20;
+  self[0x6a] = self + 0x6c;
+  self[0x2170] = 0;
+  self[0x25] = &DAT_0045f424;
+  self[0x329b] = &DAT_0045f438;
+  std__filebuf__filebuf((filebuf *)(self + 0x2171));
+  self[0x2171] = &PTR_zlog_filebuf_vf00_1_00463b60;
+  self[0x2193] = self + 0x2195;
+  self[0x2194] = 0;
+  *(undefined1 *)(self + 0x2195) = 0;
+  self[0x329a] = 0;
+  self[0x2199] = 0xffffffff;
+  self[0x32bd] = 0;
+  self[0x32be] = 0;
+  self[0x32bf] = 0;
+  self[0x32c0] = 0;
+  self[0x32c1] = 0;
+  self[0x32c2] = 0;
+  self[0x32c5] = 0;
+  self[0x32c9] = 0;
+  self[0x32cb] = 0;
+  self[0x32cc] = 0;
+  self[0x32cd] = 0;
+  self[0x32ce] = 0;
+  self[0x32cf] = 0;
+  self[0x32d0] = 0;
+  self[0x32d1] = 0;
+  self[0x32d2] = 0;
+  self[0x32d3] = 0;
+  self[0x32d4] = 0;
+  env_flag = getenv_bool((char *)("HOSLAM_SAVE_LASER"),(uint)(0));
+  debug_enabled = is_debug_enabled();
+  if ((env_flag & debug_enabled) == 0) goto LAB_00168a00;
+  get_debug_dir((uint *)((uint *)&local_98));
+  timestamp_string((uint *)((uint *)&local_b0));
   if (local_98 == local_90) {
     local_90[0] = 0xf;
   }
@@ -350,14 +350,14 @@ LAB_00168a8e:
   *(undefined1 *)(puVar3 + 2) = 0;
   *puVar3 = pcVar7;
   puVar3[1] = 0;
-  ceres_24f8a8((undefined4 *)(auStack_b8),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_adapter.h"),(undefined4)(0x178));
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_b8)));
-  std____ostream_insert_char_std__char_traits_char(poVar4,"laser filename=",0xf);
-  std____ostream_insert_char_std__char_traits_char(poVar4,local_68,local_64);
-  ceres_24ff84((undefined4 *)(auStack_b8));
-  FUN_001903a0((int *)(piVar5),(undefined4 *)(&local_68),(uint)(0x34));
-  if (param_1[0x32a0] == 0) {
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"laser filename=",0xf);
+  std____ostream_insert_char_std__char_traits_char(log_stream,local_68,local_64);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  zlog_stream_write_string((int *)(piVar5),(undefined4 *)(&local_68),(uint)(0x34));
+  if (self[0x32a0] == 0) {
     memset(&local_50,0,0x28);
     local_50 = 0x736c6d61;
     local_4c = 1;
@@ -376,7 +376,7 @@ LAB_00168a8e:
     operator_delete(local_98);
   }
 LAB_00168a00:
-  *param_1 = &PTR_LaserYDlidarS3K_vf00_1_004625c0;
+  *self = &PTR_LaserYDlidarS3K_vf00_1_004625c0;
   std____ostream_insert_char_std__char_traits_char
             ((ostream *)&std__cout,"hello laser ydlidar s3k..",0x19);
   piVar5 = (__typeof__(piVar5))(*(int **)(fdatasync + *(int *)(std__cout + -0xc)));
@@ -392,13 +392,13 @@ LAB_00168a00:
   }
   std__ostream__put('0');
   std__ostream__flush();
-  lVar8 = FUN_0004be44();
-  *(longlong *)(param_1 + 0x32d6) = lVar8;
-  return (undefined4 *)(param_1);
+  t_start = now_ms();
+  *(longlong *)(self + 0x32d6) = t_start;
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_00168e08 @ 0x168e08 [boundary]
-void FUN_00168e08(undefined4 param_1,int param_2)
+// ---- LaserYDlidarS3K_set_motor_gpio163 @ 0x168e08 [boundary]
+void LaserYDlidarS3K_set_motor_gpio163(undefined4 param_1,int param_2)
 
 {
   bool bVar1;
@@ -428,7 +428,7 @@ void FUN_00168e08(undefined4 param_1,int param_2)
   local_38[6] = 0x756c6176;
   local_34 = local_3c;
   *(char *)((int)local_38 + local_3c) = '\0';
-  bVar1 = FUN_0004e134((undefined4 *)(&local_38));
+  bVar1 = AmFileExists((undefined4 *)(&local_38));
   if (local_38 != local_30) {
     operator_delete(local_38);
   }
@@ -445,7 +445,7 @@ void FUN_00168e08(undefined4 param_1,int param_2)
     *(undefined2 *)(local_38 + 5) = 0x7472;
     local_34 = local_3c;
     *(bool *)((int)local_38 + local_3c) = bVar1;
-    FUN_0004bfec((undefined4 *)(&local_38),(char *)("163"),(int)(3));
+    write_sysfs_file((undefined4 *)(&local_38),(char *)("163"),(int)(3));
     if (local_38 != local_30) {
       operator_delete(local_38);
     }
@@ -471,7 +471,7 @@ void FUN_00168e08(undefined4 param_1,int param_2)
     *(char *)piVar6 = 'n';
     local_34 = local_3c;
     *(char *)((int)local_38 + local_3c) = '\0';
-    FUN_0004bfec((undefined4 *)(&local_38),(char *)("out"),(int)(3));
+    write_sysfs_file((undefined4 *)(&local_38),(char *)("out"),(int)(3));
     if (local_38 != local_30) {
       operator_delete(local_38);
     }
@@ -496,17 +496,17 @@ void FUN_00168e08(undefined4 param_1,int param_2)
   *(char *)(local_38 + 7) = 'e';
   local_34 = local_3c;
   *(char *)((int)local_38 + local_3c) = '\0';
-  FUN_0004bfec((undefined4 *)(&local_38),(char *)(pcVar8),(int)(1));
+  write_sysfs_file((undefined4 *)(&local_38),(char *)(pcVar8),(int)(1));
   if (local_38 != local_30) {
     operator_delete(local_38);
   }
   return;
 }
 
-// ---- FUN_00168fd0 @ 0x168fd0 [anchor]
+// ---- LaserYDlidarS3K_push_ranges @ 0x168fd0 [anchor]
 /* WARNING: Removing unreachable block (ram,0x00169290) */
 
-void FUN_00168fd0(int param_1,undefined4 *param_2,longlong *param_3)
+void LaserYDlidarS3K_push_ranges(int self,undefined4 *param_2,longlong *param_3)
 
 {
   ostream *poVar1;
@@ -521,69 +521,69 @@ void FUN_00168fd0(int param_1,undefined4 *param_2,longlong *param_3)
   bool bVar6;
   uint in_fpscr = 0;
   double dVar7;
-  longlong lVar8;
-  longlong lVar9;
+  longlong t_start;
+  longlong t_end;
   longlong lVar10;
   ulonglong uVar11;
   undefined4 local_48;
   undefined4 uStack_44;
-  undefined4 auStack_38 [3];
+  undefined4 log_msg [3];
   
   uVar5 = *(undefined4 *)((int)param_3 + 4);
   *param_2 = (int)*param_3;
   param_2[1] = uVar5;
-  lVar8 = FUN_0004be44();
+  t_start = now_ms();
   lVar10 = *param_3;
   param_2[5] = 0x40c880e0;
   param_2[7] = 0x3dcccccd;
   param_2[8] = 0x41000000;
   param_2[6] = 0xbc8efa35;
-  *(longlong *)(param_2 + 2) = lVar8 - lVar10;
+  *(longlong *)(param_2 + 2) = t_start - lVar10;
   param_2[4] = 0;
-  lVar8 = FUN_0004be44();
-  lVar10 = *(longlong *)(param_1 + 0xcb58);
-  lVar9 = FUN_0004be44();
-  *param_3 = lVar9;
-  lVar10 = (lVar8 - lVar10) + -100000;
+  t_start = now_ms();
+  lVar10 = *(longlong *)(self + 0xcb58);
+  t_end = now_ms();
+  *param_3 = t_end;
+  lVar10 = (t_start - lVar10) + -100000;
   iVar4 = (int)((ulonglong)lVar10 >> 0x20);
   bVar6 = iVar4 == 0;
   if (iVar4 == 0) {
     bVar6 = (char *)lVar10 < "ad_mutex_lock";
   }
   if (!bVar6) {
-    ceres_24f8a8((undefined4 *)(auStack_38),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc"),
                  (undefined4)(0x173));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_38)));
+    poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar1,"laser unstable, dt=",0x13);
     std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1,poVar1));
-    ceres_24ff84((undefined4 *)(auStack_38));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
-  if (*(int *)(param_1 + 0xcb14) != 0) {
-    (**(code **)(param_1 + 0xcb18))(param_1 + 0xcb0c,param_2);
+  if (*(int *)(self + 0xcb14) != 0) {
+    (**(code **)(self + 0xcb18))(self + 0xcb0c,param_2);
   }
-  FUN_0004be44();
-  iVar4 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x7c));
+  now_ms();
+  iVar4 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x7c));
   if (iVar4 == 0) {
     p_Var2 = (__typeof__(p_Var2))(operator_new(0x1c30));
     memcpy(p_Var2 + 8,param_2,0x1c28);
     std____detail___List_node_base___M_hook(p_Var2);
-    *(int *)(param_1 + 0x78) = *(int *)(param_1 + 0x78) + 1;
-    pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x7c));
-    FUN_0004be44();
-    iVar4 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0xcb3c));
+    *(int *)(self + 0x78) = *(int *)(self + 0x78) + 1;
+    pthread_mutex_unlock((pthread_mutex_t *)(self + 0x7c));
+    now_ms();
+    iVar4 = pthread_mutex_lock((pthread_mutex_t *)(self + 0xcb3c));
     if (iVar4 == 0) {
-      __dest = (__typeof__(__dest))(*(void **)(param_1 + 0xcb34));
-      if ((uint)((int)__dest - *(int *)(param_1 + 0xcb30)) < 1000000) {
-        if (__dest == *(void **)(param_1 + 0xcb38)) {
-          FUN_0002f218((int *)((int *)(param_1 + 0xcb30)),(void *)(param_2));
+      __dest = (__typeof__(__dest))(*(void **)(self + 0xcb34));
+      if ((uint)((int)__dest - *(int *)(self + 0xcb30)) < 1000000) {
+        if (__dest == *(void **)(self + 0xcb38)) {
+          vector_realloc_insert_2f218((int *)((int *)(self + 0xcb30)),(void *)(param_2));
         }
         else {
           pvVar3 = (__typeof__(pvVar3))((void *)0x0);
           if (__dest != (void *)0x0) {
             pvVar3 = (__typeof__(pvVar3))(memcpy(__dest,param_2,0x1c28));
           }
-          *(int *)(param_1 + 0xcb34) = (int)pvVar3 + 0x1c28;
+          *(int *)(self + 0xcb34) = (int)pvVar3 + 0x1c28;
         }
       }
       else {
@@ -594,64 +594,64 @@ void FUN_00168fd0(int param_1,undefined4 *param_2,longlong *param_3)
         }
         DAT_004c3028 = iVar4;
         if (iVar4 == 1) {
-          ceres_24f7da((undefined4 *)(auStack_38),
+          glog_LogMessage_ctor_every_n((undefined4 *)(log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_adapter.h"),
                        (undefined4)(0x11e),(undefined4)(0),(undefined4)(DAT_004c302c),(undefined4)(FUN_002501f4),(undefined4)(0));
-          poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_38)));
+          poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
           std____ostream_insert_char_std__char_traits_char
                     (poVar1,"laser write-buffer full, size=",0x1e);
           std__ostream___M_insert_unsigned_long((ulong)poVar1);
-          ceres_24ff84((undefined4 *)(auStack_38));
+          glog_LogMessage_dtor((undefined4 *)(log_msg));
         }
       }
-      pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xcb3c));
-      FUN_0004be44();
-      *(int *)(param_1 + 0x68) = *(int *)(param_1 + 0x68) + 1;
-      if (*(int *)(param_1 + 100) == 0 && *(int *)(param_1 + 0x60) == 0) {
-        lVar10 = FUN_0004be44();
-        *(longlong *)(param_1 + 0x60) = lVar10;
+      pthread_mutex_unlock((pthread_mutex_t *)(self + 0xcb3c));
+      now_ms();
+      *(int *)(self + 0x68) = *(int *)(self + 0x68) + 1;
+      if (*(int *)(self + 100) == 0 && *(int *)(self + 0x60) == 0) {
+        lVar10 = now_ms();
+        *(longlong *)(self + 0x60) = lVar10;
       }
       else {
-        lVar10 = FUN_0004be44();
-        lVar10 = lVar10 - *(longlong *)(param_1 + 0x60);
+        lVar10 = now_ms();
+        lVar10 = lVar10 - *(longlong *)(self + 0x60);
         iVar4 = (int)((ulonglong)lVar10 >> 0x20);
         bVar6 = iVar4 == 0;
         if (iVar4 == 0) {
           bVar6 = (undefined1 *)lVar10 < &DAT_004c4b40;
         }
         if (!bVar6) {
-          ceres_24f8a8((undefined4 *)(auStack_38),
+          glog_LogMessage_ctor((undefined4 *)(log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_adapter.h"),
                        (undefined4)(0x171));
-          poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_38)));
+          poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
           std____ostream_insert_char_std__char_traits_char(poVar1,"laser running with ",0x13);
           dVar7 = BITCAST(double, VCVT_U32_TO_F64
-                                    (*(undefined4 *)(param_1 + 0x68),(byte)(in_fpscr >> 0x16) & 3));
-          lVar10 = FUN_0004be44();
-          uVar11 = __aeabi_ul2d(lVar10 - *(longlong *)(param_1 + 0x60));
+                                    (*(undefined4 *)(self + 0x68),(byte)(in_fpscr >> 0x16) & 3));
+          lVar10 = now_ms();
+          uVar11 = __aeabi_ul2d(lVar10 - *(longlong *)(self + 0x60));
           poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double
                              ((dVar7 * 1000000.0) /
                               BITCAST(double, ((uVar11 & 0xffffffff00000000) + (uVar11 & 0xffffffff)))));
           std____ostream_insert_char_std__char_traits_char(poVar1,"fps\n",4);
-          ceres_24ff84((undefined4 *)(auStack_38));
-          lVar10 = FUN_0004be44();
-          *(longlong *)(param_1 + 0x60) = lVar10;
-          *(undefined4 *)(param_1 + 0x68) = 0;
+          glog_LogMessage_dtor((undefined4 *)(log_msg));
+          lVar10 = now_ms();
+          *(longlong *)(self + 0x60) = lVar10;
+          *(undefined4 *)(self + 0x68) = 0;
         }
       }
-      ceres_24f8a8((undefined4 *)(auStack_38),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc"),
                    (undefined4)(0x177));
-      poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_38)));
+      poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar1,"push ranges, du=",0x10);
       poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1_00,poVar1)));
       std____ostream_insert_char_std__char_traits_char(poVar1,",dt=",4);
       std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1_01,poVar1));
-      ceres_24ff84((undefined4 *)(auStack_38));
-      local_48 = (undefined4)lVar8;
-      uStack_44 = (undefined4)((ulonglong)lVar8 >> 0x20);
-      *(undefined4 *)(param_1 + 0xcb58) = local_48;
-      *(undefined4 *)(param_1 + 0xcb5c) = uStack_44;
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
+      local_48 = (undefined4)t_start;
+      uStack_44 = (undefined4)((ulonglong)t_start >> 0x20);
+      *(undefined4 *)(self + 0xcb58) = local_48;
+      *(undefined4 *)(self + 0xcb5c) = uStack_44;
       return;
     }
   }
@@ -662,7 +662,7 @@ void FUN_00168fd0(int param_1,undefined4 *param_2,longlong *param_3)
 // ---- LaserYDlidarS3K_vf05 @ 0x1693b8 [anchor]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined4 LaserYDlidarS3K_vf05(int param_1)
+undefined4 LaserYDlidarS3K_vf05(int self)
 
 {
   byte bVar1;
@@ -670,14 +670,14 @@ undefined4 LaserYDlidarS3K_vf05(int param_1)
   bool bVar3;
   long va0;
   ostream *poVar4;
-  char *__s;
-  int *piVar5;
+  char *env_value;
+  int *new_obj;
   uint va0_00;
   uint va1;
-  uint uVar6;
-  uint uVar7;
+  uint env_flag;
+  uint env_flag_2;
   uint uVar8;
-  ushort *puVar9;
+  ushort *new_array;
   int iVar10;
   int *piVar11;
   ushort *puVar12;
@@ -721,18 +721,18 @@ undefined4 LaserYDlidarS3K_vf05(int param_1)
   int iStack_2898;
   int iStack_2894;
   longlong lStack_2890;
-  undefined4 auStack_2888 [2];
-  undefined4 auStack_2880 [2];
-  undefined4 auStack_2878 [2];
-  undefined4 auStack_2870 [2];
-  undefined4 auStack_2868 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_5 [2];
+  undefined4 log_msg_6 [2];
   undefined4 auStack_2860 [2];
   undefined4 auStack_2858 [2];
-  undefined4 auStack_2850 [2];
-  undefined4 auStack_2848 [2];
-  undefined4 auStack_2840 [2];
-  undefined4 auStack_2838 [2];
-  undefined4 auStack_2830 [2];
+  undefined4 log_msg_7 [2];
+  undefined4 log_msg_9 [2];
+  undefined4 log_msg_10 [2];
+  undefined4 log_msg_8 [2];
+  undefined4 log_msg_4 [2];
   char *local_2828;
   char *local_2824;
   char local_2820 [8];
@@ -751,70 +751,70 @@ undefined4 LaserYDlidarS3K_vf05(int param_1)
   va0 = syscall(0xe0);
   sprintf(acStack_2810,"renice -16 %d\n",va0);
   system(acStack_2810);
-  fVar28 = BITCAST(float, FUN_0004bc94());
-  ceres_24f8a8((undefined4 *)(afStack_1c90),
+  fVar28 = BITCAST(float, get_laser_angle_config());
+  glog_LogMessage_ctor((undefined4 *)(afStack_1c90),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc"),(undefined4)(0x5f)
               );
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)afStack_1c90)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)afStack_1c90)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"laser ydlidar_s3k angle=",0x18);
   std__ostream___M_insert_double((double)fVar28);
-  ceres_24ff84((undefined4 *)(afStack_1c90));
+  glog_LogMessage_dtor((undefined4 *)(afStack_1c90));
   local_2824 = (__typeof__(local_2824))(&SUB_0000000a);
   builtin_strncpy(local_2820,"/dev/tty",8);
   local_2818 = 0x3153;
   local_2816 = 0;
   local_2828 = (__typeof__(local_2828))(local_2820);
-  __s = (__typeof__(__s))(getenv("DEV_HOSLAM_RADAR"));
-  if (__s != (char *)0x0) {
-    strlen(__s);
-    std____cxx11__string___M_replace((uint)&local_2828,0,local_2824,(uint)__s);
+  env_value = (__typeof__(env_value))(getenv("DEV_HOSLAM_RADAR"));
+  if (env_value != (char *)0x0) {
+    strlen(env_value);
+    std____cxx11__string___M_replace((uint)&local_2828,0,local_2824,(uint)env_value);
   }
-  ceres_24f8a8((undefined4 *)(auStack_2888),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc"),(undefined4)(0x67)
               );
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2888)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"DEV_HOSLAM_RADAR=",0x11);
   std____ostream_insert_char_std__char_traits_char(poVar4,local_2828,(int)local_2824);
-  ceres_24ff84((undefined4 *)(auStack_2888));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   afStack_1c90[0] = -NAN;
   afStack_1c90[1] = 5.60519e-43;
   afStack_1c90[3] = 5.60519e-43;
   afStack_1c90[2] = 0.0;
   afStack_1c90[4] = 0.0;
-  piVar5 = (__typeof__(piVar5))(operator_new(8));
-  FUN_000d38bc((undefined4 *)(piVar5),(undefined4)(&local_2828),(undefined4)(0x1c200),(undefined4)(afStack_1c90[0]));
-  ceres_24f8a8((undefined4 *)(auStack_2880),
+  new_obj = (__typeof__(new_obj))(operator_new(8));
+  Serial_open((undefined4 *)(new_obj),(undefined4)(&local_2828),(undefined4)(0x1c200),(undefined4)(afStack_1c90[0]));
+  glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc"),(undefined4)(0x73)
               );
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2880)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
   std____ostream_insert_char_std__char_traits_char
             (poVar4,"LaserYDlidarS3K serial open success",0x23);
-  ceres_24ff84((undefined4 *)(auStack_2880));
-  va0_00 = FUN_0004badc((char *)("YDLIDAR_FILTER_SUN_NOISE"),(uint)(0));
-  va1 = FUN_0004badc((char *)("YDLIDAR_FILTER_GRASS_NOISE"),(uint)(0));
-  uVar6 = FUN_0004badc((char *)("YDLIDAR_DEBUG_EVERY_ANGLE"),(uint)(0));
-  uVar7 = FUN_0004badc((char *)("YDLIDAR_ANGLE_CALIBRATION"),(uint)(1));
-  uVar8 = FUN_0004badc((char *)("YDLIDAR_SPEED_CONFIG"),(uint)(1));
-  ceres_24f8a8((undefined4 *)(auStack_2878),
+  glog_LogMessage_dtor((undefined4 *)(log_msg_2));
+  va0_00 = getenv_bool((char *)("YDLIDAR_FILTER_SUN_NOISE"),(uint)(0));
+  va1 = getenv_bool((char *)("YDLIDAR_FILTER_GRASS_NOISE"),(uint)(0));
+  env_flag = getenv_bool((char *)("YDLIDAR_DEBUG_EVERY_ANGLE"),(uint)(0));
+  env_flag_2 = getenv_bool((char *)("YDLIDAR_ANGLE_CALIBRATION"),(uint)(1));
+  uVar8 = getenv_bool((char *)("YDLIDAR_SPEED_CONFIG"),(uint)(1));
+  glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc"),(undefined4)(0x79)
               );
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2878)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"ydlidar s3k, filter, sun=",0x19);
   poVar4 = (__typeof__(poVar4))(std__ostream___M_insert_bool(SUB41(poVar4,0)));
   std____ostream_insert_char_std__char_traits_char(poVar4,", grass=",8);
   std__ostream___M_insert_bool(SUB41(poVar4,0));
-  ceres_24ff84((undefined4 *)(auStack_2878));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_3));
   printf("ydlidar s3k filter, sun=%d, grass=%d\n",va0_00,va1);
-  lStack_2890 = FUN_0004be44();
+  lStack_2890 = now_ms();
   iVar18 = 0;
   memset(afStack_1c6c,0,0x5a0);
   local_16cc = 0;
   memset(auStack_27d0,0,0x5a0);
   memset(auStack_2230,0,0x5a0);
-  puVar9 = (__typeof__(puVar9))(operator_new_26d738(0x208));
-  FUN_00168e08((undefined4)(param_1),(int)(uVar8));
+  new_array = (__typeof__(new_array))(operator_new_array(0x208));
+  LaserYDlidarS3K_set_motor_gpio163((undefined4)(self),(int)(uVar8));
   fVar32 = 0.0;
-  bVar27 = *(byte *)(param_1 + 8);
+  bVar27 = *(byte *)(self + 8);
   local_28b0 = 0.0;
   bVar3 = false;
   bVar2 = false;
@@ -826,26 +826,26 @@ undefined4 LaserYDlidarS3K_vf05(int param_1)
 joined_r0x00169656:
   do {
     if (bVar27 != 0) {
-      FUN_000d3924((int)((int)piVar5));
-      (**(code **)(*piVar5 + 4))(piVar5);
-      operator_delete_f71457(puVar9);
-      ceres_24f8a8((undefined4 *)(auStack_2830),
+      Serial_close((int)((int)new_obj));
+      (**(code **)(*new_obj + 4))(new_obj);
+      operator_delete_array(new_array);
+      glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc"),
                    (undefined4)(0x160));
-      poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2830)));
+      poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
       std____ostream_insert_char_std__char_traits_char(poVar4,"exit ydlidar_s3k sample",0x17);
-      ceres_24ff84((undefined4 *)(auStack_2830));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_4));
       if (local_2828 != local_2820) {
         operator_delete(local_2828);
       }
       return 0;
     }
-    puVar9[0] = 0;
-    puVar9[1] = 0;
+    new_array[0] = 0;
+    new_array[1] = 0;
     iVar19 = 0;
     do {
-      iVar10 = FUN_000d3934((int)((int)piVar5),(undefined4)((char *)((int)puVar9 + iVar19)),(undefined4)(2 - iVar19));
-      bVar27 = *(byte *)(param_1 + 8);
+      iVar10 = Serial_read((int)((int)new_obj),(undefined4)((char *)((int)new_array + iVar19)),(undefined4)(2 - iVar19));
+      bVar27 = *(byte *)(self + 8);
       iVar19 = iVar19 + iVar10;
       bVar24 = bVar27;
       if (1 < iVar19) {
@@ -855,18 +855,18 @@ joined_r0x00169656:
     if (bVar27 == 0) {
       iVar10 = 0;
       do {
-        if (((char)*puVar9 == -0x56) && (*(char *)((int)puVar9 + 1) == 'U')) {
+        if (((char)*new_array == -0x56) && (*(char *)((int)new_array + 1) == 'U')) {
           if (iVar10 == 0) goto LAB_00169728;
           break;
         }
-        *(char *)puVar9 = *(char *)((int)puVar9 + 1);
-        FUN_000d3934((int)((int)piVar5),(undefined4)((char *)((int)puVar9 + 1)),(undefined4)(1));
+        *(char *)new_array = *(char *)((int)new_array + 1);
+        Serial_read((int)((int)new_obj),(undefined4)((char *)((int)new_array + 1)),(undefined4)(1));
         iVar10 = iVar10 + 1;
-      } while (*(char *)(param_1 + 8) == '\0');
-      ceres_24f8a8((undefined4 *)(auStack_2870),
+      } while (*(char *)(self + 8) == '\0');
+      glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc"),
                    (undefined4)(0xa9));
-      poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2870)));
+      poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
       std____ostream_insert_char_std__char_traits_char(poVar4,"wasted ",7);
       piVar11 = (__typeof__(piVar11))((int *)std__ostream__operator(poVar4,iVar10));
       piVar21 = (__typeof__(piVar21))(*(int **)((int)piVar11 + *(int *)(*piVar11 + -0xc) + 0x7c));
@@ -882,8 +882,8 @@ joined_r0x00169656:
       }
       std__ostream__put((char)piVar11);
       std__ostream__flush();
-      ceres_24ff84((undefined4 *)(auStack_2870));
-      bVar27 = *(byte *)(param_1 + 8);
+      glog_LogMessage_dtor((undefined4 *)(log_msg_5));
+      bVar27 = *(byte *)(self + 8);
 LAB_00169728:
       while( true ) {
         bVar24 = bVar27;
@@ -891,58 +891,58 @@ LAB_00169728:
           bVar24 = bVar27 | 1;
         }
         if (bVar24 != 0) break;
-        iVar10 = FUN_000d3934((int)((int)piVar5),(undefined4)((char *)((int)puVar9 + iVar19)),(undefined4)(8 - iVar19));
-        bVar27 = *(byte *)(param_1 + 8);
+        iVar10 = Serial_read((int)((int)new_obj),(undefined4)((char *)((int)new_array + iVar19)),(undefined4)(8 - iVar19));
+        bVar27 = *(byte *)(self + 8);
         iVar19 = iVar19 + iVar10;
       }
     }
-    if (((int)((uint)(byte)puVar9[2] << 0x1f) < 0) && ((int)((uint)(byte)puVar9[3] << 0x1f) < 0)) {
+    if (((int)((uint)(byte)new_array[2] << 0x1f) < 0) && ((int)((uint)(byte)new_array[3] << 0x1f) < 0)) {
       while( true ) {
         bVar24 = bVar27;
         if (9 < iVar19) {
           bVar24 = bVar27 | 1;
         }
         if (bVar24 != 0) break;
-        iVar10 = FUN_000d3934((int)((int)piVar5),(undefined4)((char *)((int)puVar9 + iVar19)),(undefined4)(10 - iVar19));
-        bVar27 = *(byte *)(param_1 + 8);
+        iVar10 = Serial_read((int)((int)new_obj),(undefined4)((char *)((int)new_array + iVar19)),(undefined4)(10 - iVar19));
+        bVar27 = *(byte *)(self + 8);
         iVar19 = iVar19 + iVar10;
       }
-      bVar24 = *(byte *)((int)puVar9 + 3);
+      bVar24 = *(byte *)((int)new_array + 3);
       uVar8 = (uint)bVar24;
       if (bVar27 == 0) {
         iVar10 = (uVar8 + 5) * 2;
         do {
           if (iVar10 <= iVar19) break;
-          iVar16 = FUN_000d3934((int)((int)piVar5),(undefined4)((char *)((int)puVar9 + iVar19)),(undefined4)(iVar10 - iVar19));
-          bVar27 = *(byte *)(param_1 + 8);
+          iVar16 = Serial_read((int)((int)new_obj),(undefined4)((char *)((int)new_array + iVar19)),(undefined4)(iVar10 - iVar19));
+          bVar27 = *(byte *)(self + 8);
           iVar19 = iVar19 + iVar16;
         } while (bVar27 == 0);
       }
       if (iVar19 << 0x1f < 0) {
         puVar20 = (__typeof__(puVar20))(auStack_2860);
-        ceres_24f8a8((undefined4 *)(puVar20),
+        glog_LogMessage_ctor((undefined4 *)(puVar20),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc")
                      ,(undefined4)(0xc2));
-        poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar20)));
+        poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)puVar20)));
         std____ostream_insert_char_std__char_traits_char(poVar4,"odd, fail",9);
         goto LAB_00169760;
       }
-      bVar1 = (byte)puVar9[1];
-      uVar23 = puVar9[3] ^ puVar9[2] ^ puVar9[4] ^ *puVar9 ^ CONCAT11(bVar24,bVar1);
+      bVar1 = (byte)new_array[1];
+      uVar23 = new_array[3] ^ new_array[2] ^ new_array[4] ^ *new_array ^ CONCAT11(bVar24,bVar1);
       if (uVar8 != 0) {
-        puVar12 = (__typeof__(puVar12))(puVar9);
+        puVar12 = (__typeof__(puVar12))(new_array);
         do {
           puVar13 = (__typeof__(puVar13))(puVar12 + 1);
           uVar23 = uVar23 ^ puVar12[5];
           puVar12 = (__typeof__(puVar12))(puVar13);
-        } while (puVar13 != puVar9 + uVar8);
+        } while (puVar13 != new_array + uVar8);
       }
       if (uVar23 != 0) {
         puVar20 = (__typeof__(puVar20))(auStack_2858);
-        ceres_24f8a8((undefined4 *)(puVar20),
+        glog_LogMessage_ctor((undefined4 *)(puVar20),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc")
                      ,(undefined4)(0xd4));
-        poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar20)));
+        poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)puVar20)));
         std____ostream_insert_char_std__char_traits_char(poVar4,"ydlidar s3k checksum fail",0x19);
         goto LAB_00169760;
       }
@@ -950,7 +950,7 @@ LAB_00169728:
       if (bVar25) {
         bVar1 = bVar1 >> 1;
       }
-      uVar15 = (int)(uint)puVar9[2] >> 1;
+      uVar15 = (int)(uint)new_array[2] >> 1;
       if (bVar25) {
         local_28b4 = BITCAST(float, VCVT_S32_TO_F32((uint)bVar1,(byte)(in_fpscr >> 0x16) & 3));
       }
@@ -958,17 +958,17 @@ LAB_00169728:
       fVar34 = fVar32;
       goto LAB_00169968;
     }
-    ceres_24f8a8((undefined4 *)(auStack_2868),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_6),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc"),
                  (undefined4)(0xb2));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2868)));
+    poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
     std____ostream_insert_char_std__char_traits_char(poVar4,"angle crc fail",0xe);
-    puVar20 = (__typeof__(puVar20))(auStack_2868);
+    puVar20 = (__typeof__(puVar20))(log_msg_6);
 LAB_00169760:
-    ceres_24ff84((undefined4 *)(puVar20));
-    bVar27 = *(byte *)(param_1 + 8);
+    glog_LogMessage_dtor((undefined4 *)(puVar20));
+    bVar27 = *(byte *)(self + 8);
   } while( true );
-  uVar22 = (int)(uint)puVar9[3] >> 1;
+  uVar22 = (int)(uint)new_array[3] >> 1;
   if (uVar22 < uVar15) {
     if (uVar22 < 0x1680 && 0x4380 < uVar15) {
       dVar29 = BITCAST(double, VCVT_S32_TO_F64(uVar8 - 1,(byte)(in_fpscr >> 0x16) & 3));
@@ -986,13 +986,13 @@ LAB_00169760:
 LAB_00169968:
     fVar35 = BITCAST(float, VCVT_S32_TO_F32(uVar15,(byte)(in_fpscr >> 0x16) & 3));
     iVar10 = 0;
-    local_28f4 = (__typeof__(local_28f4))(puVar9 + 4);
+    local_28f4 = (__typeof__(local_28f4))(new_array + 4);
     iVar19 = iVar18;
     do {
       local_28f4 = (__typeof__(local_28f4))(local_28f4 + 1);
       uVar23 = *local_28f4 & 3;
       uVar22 = (uint)(*local_28f4 >> 2);
-      uVar15 = uVar7 & 1;
+      uVar15 = env_flag_2 & 1;
       if (uVar22 == 0) {
         uVar15 = 0;
       }
@@ -1056,18 +1056,18 @@ LAB_00169968:
 LAB_00169a4e:
         fVar30 = 0.0;
       }
-      if (uVar6 != 0) {
-        ceres_24f8a8((undefined4 *)(auStack_2850),
+      if (env_flag != 0) {
+        glog_LogMessage_ctor((undefined4 *)(log_msg_7),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc")
                      ,(undefined4)(0x129));
-        poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2850)));
+        poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
         std____ostream_insert_char_std__char_traits_char(poVar4,"a=",2);
         poVar4 = (__typeof__(poVar4))(std__ostream___M_insert_double(dVar29));
         std____ostream_insert_char_std__char_traits_char(poVar4,"/",1);
         poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,iVar18));
         std____ostream_insert_char_std__char_traits_char(poVar4," d=",3);
         std__ostream___M_insert_double((double)fVar30);
-        ceres_24ff84((undefined4 *)(auStack_2850));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_7));
       }
       if (iVar18 < 0) {
         do {
@@ -1080,10 +1080,10 @@ LAB_00169a4e:
         if (iVar16 < 0x65) goto LAB_00169a6c;
 LAB_00169b48:
         if (local_28fc < 0x139) {
-          ceres_24f8a8((undefined4 *)(auStack_2838),
+          glog_LogMessage_ctor((undefined4 *)(log_msg_8),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc")
                        ,(undefined4)(0x140));
-          poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2838)));
+          poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_8)));
           std____ostream_insert_char_std__char_traits_char(poVar4,"[",1);
           poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,iVar10));
           std____ostream_insert_char_std__char_traits_char(poVar4,"]",1);
@@ -1096,18 +1096,18 @@ LAB_00169b48:
           poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,local_28f0));
           std____ostream_insert_char_std__char_traits_char(poVar4,"/",1);
           std__ostream__operator(poVar4,local_28fc);
-          ceres_24ff84((undefined4 *)(auStack_2838));
+          glog_LogMessage_dtor((undefined4 *)(log_msg_8));
           local_28f0 = 1;
           memset(afStack_1c6c,0,0x5a0);
           local_28fc = 0;
           local_16cc = 0;
         }
         else {
-          FUN_00168fd0((int)(param_1),(undefined4 *)(afStack_1c90),(longlong *)(&lStack_2890));
-          ceres_24f8a8((undefined4 *)(auStack_2848),
+          LaserYDlidarS3K_push_ranges((int)(self),(undefined4 *)(afStack_1c90),(longlong *)(&lStack_2890));
+          glog_LogMessage_ctor((undefined4 *)(log_msg_9),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc")
                        ,(undefined4)(0x132));
-          poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2848)));
+          poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_9)));
           std____ostream_insert_char_std__char_traits_char(poVar4,"scanFreq/a/pa/ac(",0x11);
           poVar4 = (__typeof__(poVar4))(std__ostream___M_insert_double((double)local_28b4));
           std____ostream_insert_char_std__char_traits_char(poVar4,"-",1);
@@ -1124,20 +1124,20 @@ LAB_00169b48:
           std____ostream_insert_char_std__char_traits_char(poVar4,"-",1);
           poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,local_16cc));
           std____ostream_insert_char_std__char_traits_char(poVar4,")",1);
-          ceres_24ff84((undefined4 *)(auStack_2848));
+          glog_LogMessage_dtor((undefined4 *)(log_msg_9));
           memset(afStack_1c6c,0,0x5a0);
           local_16cc = 0;
-          ceres_24f8a8((undefined4 *)(auStack_2840),
+          glog_LogMessage_ctor((undefined4 *)(log_msg_10),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_ydlidar_s3k.cc")
                        ,(undefined4)(0x13b));
-          poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_2840)));
+          poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_10)));
           std____ostream_insert_char_std__char_traits_char(poVar4,"filter s/g=",0xb);
           poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,local_28e4));
           std____ostream_insert_char_std__char_traits_char(poVar4,"/",1);
           std__ostream__operator(poVar4,local_28e0);
           local_28fc = 0;
           local_28f0 = 1;
-          ceres_24ff84((undefined4 *)(auStack_2840));
+          glog_LogMessage_dtor((undefined4 *)(log_msg_10));
           local_28e0 = 0;
           local_28e4 = 0;
         }
@@ -1166,9 +1166,9 @@ LAB_00169a6c:
         afStack_1c90[local_16cc + 0x366] = fVar30;
         local_16cc = local_16cc + 1;
       }
-      iVar19 = *(int *)(param_1 + 0x18);
-      if (*(int *)(param_1 + 0x28) != 0) {
-        iVar14 = *(int *)(param_1 + 0x1c) - iVar19;
+      iVar19 = *(int *)(self + 0x18);
+      if (*(int *)(self + 0x28) != 0) {
+        iVar14 = *(int *)(self + 0x1c) - iVar19;
         for (iVar16 = iVar19; iVar16 < 0; iVar16 = iVar16 + 0x168) {
         }
         if (iVar14 < 0) {
@@ -1187,9 +1187,9 @@ LAB_00169a6c:
         puVar17 = (__typeof__(puVar17))((undefined1 *)0x0);
         if (bVar2) {
           local_28a8 = (__typeof__(local_28a8))(auStack_27d0);
-          iStack_28a4 = *(int *)(param_1 + 0x1c);
+          iStack_28a4 = *(int *)(self + 0x1c);
           iStack_28a0 = iVar19;
-          (**(code **)(param_1 + 0x2c))(param_1 + 0x20,&iStack_28a0,&iStack_28a4,&local_28a8);
+          (**(code **)(self + 0x2c))(self + 0x20,&iStack_28a0,&iStack_28a4,&local_28a8);
           memset(auStack_27d0,0,0x5a0);
           puVar17 = (__typeof__(puVar17))(extraout_r3);
         }
@@ -1208,9 +1208,9 @@ LAB_00169a6c:
           *(float *)(puVar17 + -0x28) = fVar30;
         }
       }
-      iVar19 = *(int *)(param_1 + 0x30);
-      if (*(int *)(param_1 + 0x40) != 0) {
-        iVar14 = *(int *)(param_1 + 0x34) - iVar19;
+      iVar19 = *(int *)(self + 0x30);
+      if (*(int *)(self + 0x40) != 0) {
+        iVar14 = *(int *)(self + 0x34) - iVar19;
         for (iVar16 = iVar19; iVar16 < 0; iVar16 = iVar16 + 0x168) {
         }
         if (iVar14 < 0) {
@@ -1229,9 +1229,9 @@ LAB_00169a6c:
         puVar17 = (__typeof__(puVar17))((undefined1 *)0x0);
         if (bVar3) {
           puStack_289c = (__typeof__(puStack_289c))(auStack_2230);
-          iStack_2898 = *(int *)(param_1 + 0x34);
+          iStack_2898 = *(int *)(self + 0x34);
           iStack_2894 = iVar19;
-          (**(code **)(param_1 + 0x44))(param_1 + 0x38,&iStack_2894,&iStack_2898,&puStack_289c);
+          (**(code **)(self + 0x44))(self + 0x38,&iStack_2894,&iStack_2898,&puStack_289c);
           memset(auStack_2230,0,0x5a0);
           puVar17 = (__typeof__(puVar17))(extraout_r3_00);
         }
@@ -1253,7 +1253,7 @@ LAB_00169a6c:
       iVar10 = iVar10 + 1;
       iVar19 = iVar18;
     } while (iVar10 < (int)uVar8);
-    bVar27 = *(byte *)(param_1 + 8);
+    bVar27 = *(byte *)(self + 8);
   }
   goto joined_r0x00169656;
 }

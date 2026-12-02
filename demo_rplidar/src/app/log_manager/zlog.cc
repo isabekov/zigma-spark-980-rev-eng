@@ -3,15 +3,15 @@
 // Address range 0x18e1b0-0x1959b0, 68 functions; attribution evidence: anchor 12, between 27, boundary 29
 #include "decomp.hpp"
 
-// ---- FUN_0018e1b0 @ 0x18e1b0 [boundary]
-undefined4 FUN_0018e1b0(void)
+// ---- ulog_init @ 0x18e1b0 [boundary]
+undefined4 ulog_init(void)
 
 {
   uint va0;
   int iVar1;
   void *pvVar2;
   
-  va0 = FUN_0004badc((char *)("HOSLAM_ENABLE_ULOG"),(uint)(0));
+  va0 = getenv_bool((char *)("HOSLAM_ENABLE_ULOG"),(uint)(0));
   DAT_004cf8e0 = (char)va0;
   printf("usb_log enable=%d\n",va0);
   if (DAT_004cf8e0 == '\0') {
@@ -46,15 +46,15 @@ undefined4 FUN_0018e1b0(void)
   return 0;
 }
 
-// ---- FUN_0018e2b8 @ 0x18e2b8 [boundary]
-int FUN_0018e2b8(void)
+// ---- zlog_get_state @ 0x18e2b8 [boundary]
+int zlog_get_state(void)
 
 {
   return (int)DAT_004cf8e0;
 }
 
-// ---- FUN_0018e2c8 @ 0x18e2c8 [boundary]
-undefined4 FUN_0018e2c8(void)
+// ---- zlog_get_pingpong @ 0x18e2c8 [boundary]
+undefined4 zlog_get_pingpong(void)
 
 {
   undefined4 uVar1;
@@ -68,8 +68,8 @@ undefined4 FUN_0018e2c8(void)
   return uVar1;
 }
 
-// ---- FUN_0018e2dc @ 0x18e2dc [boundary]
-undefined4 FUN_0018e2dc(void)
+// ---- zlog_get_handle_limit @ 0x18e2dc [boundary]
+undefined4 zlog_get_handle_limit(void)
 
 {
   undefined4 uVar1;
@@ -83,8 +83,8 @@ undefined4 FUN_0018e2dc(void)
   return uVar1;
 }
 
-// ---- FUN_0018e2f0 @ 0x18e2f0 [boundary]
-undefined4 FUN_0018e2f0(void)
+// ---- zlog_get_buffer_size @ 0x18e2f0 [boundary]
+undefined4 zlog_get_buffer_size(void)
 
 {
   undefined4 uVar1;
@@ -98,19 +98,19 @@ undefined4 FUN_0018e2f0(void)
   return uVar1;
 }
 
-// ---- FUN_0018e318 @ 0x18e318 [boundary]
-void FUN_0018e318(int param_1)
+// ---- ulog_filebuf_flush @ 0x18e318 [boundary]
+void ulog_filebuf_flush(int param_1)
 
 {
   if (0 < *(int *)(param_1 + 0x84a0)) {
-    FUN_0018da74((char *)(*(char **)(param_1 + 0x88)),(undefined4)(param_1 + 0xa0),(undefined4)(*(int *)(param_1 + 0x84a0)));
+    ulog_write_hoslam((char *)(*(char **)(param_1 + 0x88)),(undefined4)(param_1 + 0xa0),(undefined4)(*(int *)(param_1 + 0x84a0)));
     *(undefined4 *)(param_1 + 0x84a0) = 0;
   }
   return;
 }
 
-// ---- FUN_0018e338 @ 0x18e338 [boundary]
-void FUN_0018e338(int *param_1,undefined4 *param_2,uint param_3)
+// ---- string_append_cstr @ 0x18e338 [boundary]
+void string_append_cstr(int *param_1,undefined4 *param_2,uint param_3)
 
 {
   int iVar1;
@@ -140,14 +140,14 @@ void FUN_0018e338(int *param_1,undefined4 *param_2,uint param_3)
   return;
 }
 
-// ---- FUN_0018e3b0 @ 0x18e3b0 [boundary]
-void FUN_0018e3b0(int *param_1)
+// ---- ulog_flush_string @ 0x18e3b0 [boundary]
+void ulog_flush_string(int *param_1)
 
 {
   int iVar1;
   
   if ((DAT_004cf8e0 != '\0') && (0 < param_1[0x214b])) {
-    FUN_0018da74((char *)((char *)param_1[0x45]),(undefined4)(param_1 + 0x4b),(undefined4)(param_1[0x214b]));
+    ulog_write_hoslam((char *)((char *)param_1[0x45]),(undefined4)(param_1 + 0x4b),(undefined4)(param_1[0x214b]));
     param_1[0x214b] = 0;
   }
   iVar1 = std__filebuf__close();
@@ -159,17 +159,17 @@ void FUN_0018e3b0(int *param_1)
   return;
 }
 
-// ---- FUN_0018e3fc @ 0x18e3fc [boundary]
+// ---- ulog_copy_file @ 0x18e3fc [boundary]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint FUN_0018e3fc(undefined4 *param_1,undefined4 *param_2)
+uint ulog_copy_file(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
   bool bVar2;
   int iVar3;
   uint uVar4;
-  void *pvVar5;
+  void *new_array;
   code *pcVar6;
   code *local_140 [2];
   code *local_138 [3];
@@ -186,7 +186,7 @@ uint FUN_0018e3fc(undefined4 *param_1,undefined4 *param_2)
   undefined4 local_2c;
   
   if (DAT_004cf8e0 == '\0') {
-    bVar2 = FUN_0004e840((undefined4 *)(param_1),(undefined4 *)(param_2));
+    bVar2 = AmCopyFile((undefined4 *)(param_1),(undefined4 *)(param_2));
     return (uint)bVar2;
   }
   std__ios_base__ios_base((ios_base *)local_b0);
@@ -218,13 +218,13 @@ uint FUN_0018e3fc(undefined4 *param_1,undefined4 *param_2)
   }
   uVar4 = std____basic_file_char___is_open();
   if (uVar4 != 0) {
-    pvVar5 = (__typeof__(pvVar5))(operator_new_26d738(0x8000));
+    new_array = (__typeof__(new_array))(operator_new_array(0x8000));
     while( true ) {
-      iVar3 = std__istream__read((char *)local_140,(int)pvVar5);
+      iVar3 = std__istream__read((char *)local_140,(int)new_array);
       if (*(int *)(iVar3 + 4) == 0) break;
-      FUN_0018da74((char *)((char *)*param_2),(undefined4)(pvVar5),(undefined4)(*(int *)(iVar3 + 4)));
+      ulog_write_hoslam((char *)((char *)*param_2),(undefined4)(new_array),(undefined4)(*(int *)(iVar3 + 4)));
     }
-    operator_delete_f71457(pvVar5);
+    operator_delete_array(new_array);
     iVar3 = std__filebuf__close();
     if (iVar3 == 0) {
       std__ios__clear((char *)((int)local_140 + *(int *)(local_140[0] + -0xc)),
@@ -246,8 +246,8 @@ uint FUN_0018e3fc(undefined4 *param_1,undefined4 *param_2)
   return uVar4;
 }
 
-// ---- FUN_0018e5d8 @ 0x18e5d8 [boundary]
-undefined4 FUN_0018e5d8(char *param_1)
+// ---- ulog_remove_hoslam @ 0x18e5d8 [boundary]
+undefined4 ulog_remove_hoslam(char *param_1)
 
 {
   size_t __n;
@@ -366,7 +366,7 @@ LAB_0018e624:
                   if (pvVar5 != pvVar8) {
                     piVar6 = (__typeof__(piVar6))((int *)((int)pvVar5 + 0x18));
                     do {
-                      FUN_0004cb78((int *)(piVar6));
+                      fs_path_dtor((int *)(piVar6));
                       if ((void *)piVar6[-6] != (void *)((int)pvVar5 + 8)) {
                         operator_delete((void *)piVar6[-6]);
                       }
@@ -428,8 +428,8 @@ LAB_0018e624:
   return uVar1;
 }
 
-// ---- FUN_0018e88c @ 0x18e88c [boundary]
-undefined4 FUN_0018e88c(char *param_1)
+// ---- file_size_by_path @ 0x18e88c [boundary]
+undefined4 file_size_by_path(char *param_1)
 
 {
   size_t __n;
@@ -524,7 +524,7 @@ LAB_0018e8d4:
                   if (pvVar3 != pvVar6) {
                     piVar4 = (__typeof__(piVar4))((int *)((int)pvVar3 + 0x18));
                     do {
-                      FUN_0004cb78((int *)(piVar4));
+                      fs_path_dtor((int *)(piVar4));
                       if ((void *)piVar4[-6] != (void *)((int)pvVar3 + 8)) {
                         operator_delete((void *)piVar4[-6]);
                       }
@@ -586,8 +586,8 @@ LAB_0018e8d4:
   return extraout_r0 = 0; /* register value undefined in the original */
 }
 
-// ---- FUN_0018eabc @ 0x18eabc [boundary]
-void FUN_0018eabc(undefined4 param_1,void *param_2)
+// ---- rb_tree_erase_zlog_files @ 0x18eabc [boundary]
+void rb_tree_erase_zlog_files(undefined4 param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -623,7 +623,7 @@ void FUN_0018eabc(undefined4 param_1,void *param_2)
                       while (pvVar1 != (void *)0x0) {
                         pvVar6 = (__typeof__(pvVar6))(*(void **)((int)pvVar1 + 0xc));
                         while (pvVar6 != (void *)0x0) {
-                          FUN_0018eabc((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
+                          rb_tree_erase_zlog_files((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
                           pvVar5 = (__typeof__(pvVar5))(*(void **)((int)pvVar6 + 8));
                           if (*(void **)((int)pvVar6 + 0x14) != (void *)((int)pvVar6 + 0x1c)) {
                             operator_delete(*(void **)((int)pvVar6 + 0x14));
@@ -693,8 +693,8 @@ void FUN_0018eabc(undefined4 param_1,void *param_2)
   return;
 }
 
-// ---- FUN_0018ec4c @ 0x18ec4c [boundary]
-int FUN_0018ec4c(int param_1)
+// ---- zlog_file_map_dtor @ 0x18ec4c [boundary]
+int zlog_file_map_dtor(int param_1)
 
 {
   void *pvVar1;
@@ -702,7 +702,7 @@ int FUN_0018ec4c(int param_1)
   
   pvVar1 = (__typeof__(pvVar1))(*(void **)(param_1 + 8));
   while (pvVar1 != (void *)0x0) {
-    FUN_0018eabc((undefined4)(param_1),(void *)(*(void **)((int)pvVar1 + 0xc)));
+    rb_tree_erase_zlog_files((undefined4)(param_1),(void *)(*(void **)((int)pvVar1 + 0xc)));
     pvVar2 = (__typeof__(pvVar2))(*(void **)((int)pvVar1 + 8));
     if (*(void **)((int)pvVar1 + 0x14) != (void *)((int)pvVar1 + 0x1c)) {
       operator_delete(*(void **)((int)pvVar1 + 0x14));
@@ -720,7 +720,7 @@ void zlog_logl_18ec7c(int level,char *fmt,...)
   FILE *__s;
   int iVar1;
   tm *__tp;
-  size_t sVar2;
+  size_t len;
   undefined4 in_r2 = 0; /* register value undefined in the original */
   undefined4 in_r3 = 0; /* register value undefined in the original */
   time_t tStack_80;
@@ -751,13 +751,13 @@ void zlog_logl_18ec7c(int level,char *fmt,...)
     __tp = (__typeof__(__tp))(localtime(&tStack_80));
     strftime(&DAT_004cf934,0x400,"[%Y-%m-%d %H:%M:%S]",__tp);
     local_7c = (__typeof__(local_7c))(&uStack_8);
-    sVar2 = strlen(&DAT_004cf934);
-    vsnprintf(&DAT_004cf934 + sVar2,0x400 - sVar2,fmt,&uStack_8);
+    len = strlen(&DAT_004cf934);
+    vsnprintf(&DAT_004cf934 + len,0x400 - len,fmt,&uStack_8);
     if (0 < level) {
-      sVar2 = strlen(&DAT_004cf934);
+      len = strlen(&DAT_004cf934);
       __s = (__typeof__(__s))(DAT_004cf930);
-      *(undefined2 *)(&DAT_004cf934 + sVar2) = 10;
-      fwrite(&DAT_004cf934,sVar2 + 1,1,__s);
+      *(undefined2 *)(&DAT_004cf934 + len) = 10;
+      fwrite(&DAT_004cf934,len + 1,1,__s);
       fflush(DAT_004cf930);
       iVar1 = fileno(DAT_004cf930);
       fdatasync(iVar1);
@@ -766,11 +766,11 @@ void zlog_logl_18ec7c(int level,char *fmt,...)
   return;
 }
 
-// ---- FUN_0018ed9c @ 0x18ed9c [boundary]
-undefined4 FUN_0018ed9c(int param_1,char *param_2)
+// ---- sys_log_save @ 0x18ed9c [boundary]
+undefined4 sys_log_save(int param_1,char *param_2)
 
 {
-  int iVar1;
+  int access_ret;
   size_t ****__n;
   char *****pppppcVar2;
   undefined4 *****pppppuVar3;
@@ -786,8 +786,8 @@ undefined4 FUN_0018ed9c(int param_1,char *param_2)
   char *****local_a0;
   char acStack_9c [120];
   
-  iVar1 = access(param_2,4);
-  if (iVar1 == 0) {
+  access_ret = access(param_2,4);
+  if (access_ret == 0) {
     printf("sys_log_save rm %s\n",param_2);
     local_a8 = (__typeof__(local_a8))(&local_a0);
     pppppcVar2 = (__typeof__(pppppcVar2))((char *****)strlen(param_2));
@@ -812,12 +812,12 @@ LAB_0018efd8:
     }
     *(char *)((int)pppppuVar3 + (int)local_c0) = '\0';
     local_a4 = (__typeof__(local_a4))(local_c0);
-    FUN_0004ed20((undefined4 *)(&local_a8));
+    AmRemoveFile((undefined4 *)(&local_a8));
     if ((char ******)local_a8 != &local_a0) {
       operator_delete(local_a8);
     }
   }
-  if ((param_1 == 1) && (iVar1 = access("/root/hoslam/MAP_0",4), iVar1 == 0)) {
+  if ((param_1 == 1) && (access_ret = access("/root/hoslam/MAP_0",4), access_ret == 0)) {
     printf("sys_log_save cp %s %s\n","/root/hoslam/MAP_0","/tmp/tmp_map");
     local_a8 = (__typeof__(local_a8))((undefined4 *****)0x12);
     local_c0 = (__typeof__(local_c0))((char *****)local_b8);
@@ -834,7 +834,7 @@ LAB_0018efd8:
     builtin_strncpy(acStack_9c,"/tmp_map",9);
     local_a4 = (__typeof__(local_a4))((char *****)&DAT_0000000c);
     local_a8 = (__typeof__(local_a8))(&local_a0);
-    FUN_0004e840((undefined4 *)(&local_c0),(undefined4 *)(&local_a8));
+    AmCopyFile((undefined4 *)(&local_c0),(undefined4 *)(&local_a8));
     if ((char ******)local_a8 != &local_a0) {
       operator_delete(local_a8);
     }
@@ -842,8 +842,8 @@ LAB_0018efd8:
       operator_delete(local_c0);
     }
   }
-  iVar1 = access("/tmp/demo_rplidar.log",4);
-  if (iVar1 != 0) {
+  access_ret = access("/tmp/demo_rplidar.log",4);
+  if (access_ret != 0) {
     return 0xffffffff;
   }
   memset(&local_a8,0,0x80);
@@ -881,7 +881,7 @@ LAB_0018efd8:
 LAB_0018ee62:
   *(undefined1 *)((int)pppppcVar2 + (int)local_dc) = 0;
   local_bc = (__typeof__(local_bc))(local_dc);
-  FUN_0004e840((undefined4 *)(&local_d8),(undefined4 *)(&local_c0));
+  AmCopyFile((undefined4 *)(&local_d8),(undefined4 *)(&local_c0));
   if ((size_t *****)local_c0 != local_b8) {
     operator_delete(local_c0);
   }
@@ -892,40 +892,40 @@ LAB_0018ee62:
   return 0;
 }
 
-// ---- FUN_0018f040 @ 0x18f040 [boundary]
-int FUN_0018f040(char *param_1)
+// ---- file_exists @ 0x18f040 [boundary]
+int file_exists(char *param_1)
 
 {
-  int iVar1;
+  int access_ret;
   
-  iVar1 = access(param_1,4);
-  return -(uint)(iVar1 != 0);
+  access_ret = access(param_1,4);
+  return -(uint)(access_ret != 0);
 }
 
-// ---- FUN_0018f054 @ 0x18f054 [boundary]
-void FUN_0018f054(void)
+// ---- zlog_noop @ 0x18f054 [boundary]
+void zlog_noop(void)
 
 {
   return;
 }
 
-// ---- FUN_0018f058 @ 0x18f058 [boundary]
-void FUN_0018f058(void)
+// ---- zlog_noop_2 @ 0x18f058 [boundary]
+void zlog_noop_2(void)
 
 {
   return;
 }
 
-// ---- FUN_0018f064 @ 0x18f064 [boundary]
-void FUN_0018f064(void *param_1)
+// ---- shared_ptr_dispose_delete @ 0x18f064 [boundary]
+void shared_ptr_dispose_delete(void *param_1)
 
 {
   operator_delete(param_1);
   return;
 }
 
-// ---- FUN_0018f06c @ 0x18f06c [boundary]
-int FUN_0018f06c(int param_1,type_info *param_2)
+// ---- shared_ptr_get_deleter @ 0x18f06c [boundary]
+int shared_ptr_get_deleter(int param_1,type_info *param_2)
 
 {
   int iVar1;
@@ -939,16 +939,16 @@ int FUN_0018f06c(int param_1,type_info *param_2)
   return iVar2;
 }
 
-// ---- FUN_0018f090 @ 0x18f090 [boundary]
-void * FUN_0018f090(void *param_1)
+// ---- shared_ptr_deleting_dtor @ 0x18f090 [boundary]
+void * shared_ptr_deleting_dtor(void *param_1)
 
 {
   operator_delete_ov2(param_1,0x24);
   return (void *)(param_1);
 }
 
-// ---- FUN_0018f0e4 @ 0x18f0e4 [boundary]
-void FUN_0018f0e4(uint *param_1,undefined1 *param_2,int param_3)
+// ---- string_assign_range @ 0x18f0e4 [boundary]
+void string_assign_range(uint *param_1,undefined1 *param_2,int param_3)
 
 {
   undefined1 *__dest;
@@ -986,8 +986,8 @@ void FUN_0018f0e4(uint *param_1,undefined1 *param_2,int param_3)
   return;
 }
 
-// ---- FUN_0018f158 @ 0x18f158 [boundary]
-void FUN_0018f158(_List_node_base *param_1,_List_node_base *param_2)
+// ---- list_merge_by_name @ 0x18f158 [boundary]
+void list_merge_by_name(_List_node_base *param_1,_List_node_base *param_2)
 
 {
   int iVar1;
@@ -1038,8 +1038,8 @@ LAB_0018f1ae:
   goto LAB_0018f166;
 }
 
-// ---- FUN_0018f1d8 @ 0x18f1d8 [boundary]
-void FUN_0018f1d8(uint *param_1,undefined1 *param_2,int param_3)
+// ---- string_assign_range_2 @ 0x18f1d8 [boundary]
+void string_assign_range_2(uint *param_1,undefined1 *param_2,int param_3)
 
 {
   undefined1 *__dest;
@@ -1073,8 +1073,8 @@ void FUN_0018f1d8(uint *param_1,undefined1 *param_2,int param_3)
   return;
 }
 
-// ---- FUN_0018f230 @ 0x18f230 [boundary]
-_State * FUN_0018f230(_State *param_1)
+// ---- thread_state_deleting_dtor_zlog @ 0x18f230 [boundary]
+_State * thread_state_deleting_dtor_zlog(_State *param_1)
 
 {
   *(undefined1 **)param_1 = (__typeof__(*(undefined1 **)param_1))(&DAT_00464748);
@@ -1086,10 +1086,10 @@ _State * FUN_0018f230(_State *param_1)
   return (_State *)(param_1);
 }
 
-// ---- FUN_0018f26c @ 0x18f26c [boundary]
+// ---- zlog_flush_handle_locked @ 0x18f26c [boundary]
 /* WARNING: Removing unreachable block (ram,0x0018f3ca) */
 
-void FUN_0018f26c(int param_1)
+void zlog_flush_handle_locked(int param_1)
 
 {
   int extraout_r0 = 0; /* register value undefined in the original */
@@ -1148,7 +1148,7 @@ void FUN_0018f26c(int param_1)
     }
     puVar6[2] = iVar5;
   }
-  uVar1 = FUN_0018e2dc();
+  uVar1 = zlog_get_handle_limit();
   *(undefined4 *)(param_1 + 0x54) = 0;
   *(uint *)(param_1 + 0x4c) = *(int *)(param_1 + 0x4c) + uVar1;
   if ((int)uVar1 < 1) {
@@ -1169,8 +1169,8 @@ void FUN_0018f26c(int param_1)
   return;
 }
 
-// ---- FUN_0018f414 @ 0x18f414 [boundary]
-undefined4 FUN_0018f414(int param_1)
+// ---- zlog_flush @ 0x18f414 [boundary]
+undefined4 zlog_flush(int param_1)
 
 {
   int iVar1;
@@ -1186,24 +1186,24 @@ undefined4 FUN_0018f414(int param_1)
   if ((*(int *)(iVar1 + 0x48) < 0) || (*(int *)(iVar1 + 0x54) < 1)) {
     return 0;
   }
-  FUN_0018f26c((int)(iVar1));
+  zlog_flush_handle_locked((int)(iVar1));
   return 0;
 }
 
-// ---- FUN_0018f464 @ 0x18f464 [anchor]
+// ---- zlog_remove @ 0x18f464 [anchor]
 /* WARNING: Removing unreachable block (ram,0x0018f570) */
 /* WARNING: Removing unreachable block (ram,0x0018f57c) */
 
-undefined4 FUN_0018f464(char *param_1)
+undefined4 zlog_remove(char *param_1)
 
 {
   undefined4 *puVar1;
   int iVar2;
-  ostream *poVar3;
+  ostream *log_stream;
   int *piVar4;
   int *piVar5;
   bool bVar6;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
   iVar2 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
   puVar1 = (__typeof__(puVar1))(DAT_004cfd90);
@@ -1214,17 +1214,17 @@ undefined4 FUN_0018f464(char *param_1)
   while ((undefined4 **)puVar1 != &DAT_004cfd90) {
     iVar2 = strcmp((char *)puVar1[4],param_1);
     if (iVar2 == 0) {
-      ceres_24f8a8((undefined4 *)(auStack_30),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                    (undefined4)(0x297));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
-      std____ostream_insert_char_std__char_traits_char(poVar3,"zlog remove ",0xc);
-      std____ostream_insert_char_std__char_traits_char(poVar3,(char *)puVar1[0xe],puVar1[0xf]);
-      ceres_24ff84((undefined4 *)(auStack_30));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"zlog remove ",0xc);
+      std____ostream_insert_char_std__char_traits_char(log_stream,(char *)puVar1[0xe],puVar1[0xf]);
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       bVar6 = DAT_004cfd68 < (uint)puVar1[0x15];
       DAT_004cfd68 = DAT_004cfd68 - puVar1[0x15];
       DAT_004cfd6c = DAT_004cfd6c - (uint)bVar6;
-      FUN_0018e5d8((char *)((char *)puVar1[0xe]));
+      ulog_remove_hoslam((char *)((char *)puVar1[0xe]));
       (*(int *)&DAT_004cfd98) = (*(int *)&DAT_004cfd98) + -1;
       std____detail___List_node_base___M_unhook();
       if ((undefined4 *)puVar1[0xe] != puVar1 + 0x10) {
@@ -1271,7 +1271,7 @@ undefined4 FUN_0018f464(char *param_1)
   return 0;
 }
 
-// ---- FUN_0018f608 @ 0x18f608 [between]
+// ---- zlog_handle_list_dtor @ 0x18f608 [between]
 /* WARNING: Removing unreachable block (ram,0x0018f69a) */
 /* WARNING: Removing unreachable block (ram,0x0018f6a6) */
 /* WARNING: Removing unreachable block (ram,0x0018f6be) */
@@ -1279,7 +1279,7 @@ undefined4 FUN_0018f464(char *param_1)
 /* WARNING: Removing unreachable block (ram,0x0018f74c) */
 /* WARNING: Removing unreachable block (ram,0x0018f760) */
 
-int FUN_0018f608(int param_1)
+int zlog_handle_list_dtor(int param_1)
 
 {
   bool bVar1;
@@ -1396,40 +1396,40 @@ LAB_0018f706:
   } while( true );
 }
 
-// ---- FUN_0018f7ec @ 0x18f7ec [anchor]
-void FUN_0018f7ec(char *param_1)
+// ---- zlog_info @ 0x18f7ec [anchor]
+void zlog_info(char *param_1)
 
 {
   int iVar1;
   ostream *poVar2;
-  size_t sVar3;
+  size_t len;
   undefined4 extraout_r1 = 0; /* register value undefined in the original */
   undefined4 extraout_r1_00 = 0; /* register value undefined in the original */
   undefined4 extraout_r1_01 = 0; /* register value undefined in the original */
   undefined4 extraout_r1_02 = 0; /* register value undefined in the original */
   int iVar4;
   int iVar5;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x13f)
               );
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"zlog info(",10);
   if (param_1 == (char *)0x0) {
     std__ios__clear(poVar2 + *(int *)(*(int *)poVar2 + -0xc),
                     *(uint *)(poVar2 + *(int *)(*(int *)poVar2 + -0xc) + 0x14) | 1);
   }
   else {
-    sVar3 = strlen(param_1);
-    std____ostream_insert_char_std__char_traits_char(poVar2,param_1,sVar3);
+    len = strlen(param_1);
+    std____ostream_insert_char_std__char_traits_char(poVar2,param_1,len);
   }
   std____ostream_insert_char_std__char_traits_char(poVar2,"):",2);
-  ceres_24ff84((undefined4 *)(auStack_30));
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x140)
               );
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"  size=",7);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1,poVar2)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"/",1);
@@ -1438,13 +1438,13 @@ void FUN_0018f7ec(char *param_1)
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1_01,poVar2)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"/",1);
   std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1_02,poVar2));
-  ceres_24ff84((undefined4 *)(auStack_30));
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x149)
               );
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"  current:",10);
-  ceres_24ff84((undefined4 *)(auStack_30));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   iVar1 = (*(int *)&DAT_004cfda0);
   if ((*(int *)&DAT_004cfd9c) != (*(int *)&DAT_004cfda0)) {
     iVar5 = 1;
@@ -1452,10 +1452,10 @@ void FUN_0018f7ec(char *param_1)
     do {
       HintPreloadData(iVar4 + 0x110);
       if (*(int *)(iVar4 + 0x48) != -1) {
-        ceres_24f8a8((undefined4 *)(auStack_30),
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc")
                      ,(undefined4)(0x14d));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
         std____ostream_insert_char_std__char_traits_char(poVar2,"[",1);
         poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,iVar5 + -1));
         std____ostream_insert_char_std__char_traits_char(poVar2,"]handle=",8);
@@ -1468,7 +1468,7 @@ void FUN_0018f7ec(char *param_1)
         std____ostream_insert_char_std__char_traits_char(poVar2,",size=",6);
         HintPreloadData(iVar4 + 0x114);
         std__ostream___M_insert_unsigned_long((ulong)poVar2);
-        ceres_24ff84((undefined4 *)(auStack_30));
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
       }
       iVar4 = iVar4 + 100;
       iVar5 = iVar5 + 1;
@@ -1477,8 +1477,8 @@ void FUN_0018f7ec(char *param_1)
   return;
 }
 
-// ---- FUN_0018fa18 @ 0x18fa18 [between]
-uint * FUN_0018fa18(uint *param_1)
+// ---- string_format_int @ 0x18fa18 [between]
+uint * string_format_int(uint *param_1)
 
 {
   uint __n;
@@ -1512,8 +1512,8 @@ LAB_0018fa4e:
   return (uint *)(param_1);
 }
 
-// ---- FUN_0018fa90 @ 0x18fa90 [between]
-uint * FUN_0018fa90(uint *param_1,undefined4 *param_2)
+// ---- path_join @ 0x18fa90 [between]
+uint * path_join(uint *param_1,undefined4 *param_2)
 
 {
   undefined1 uVar1;
@@ -1691,7 +1691,7 @@ LAB_0018fd10:
               puVar13 = (__typeof__(puVar13))((undefined4 *)puVar7[7]);
               for (puVar11 = (undefined4 *)((undefined4 *)puVar7[6]); puVar11 != puVar13; puVar11 = (undefined4 *)(puVar11 + 0xb)) {
                 if (puVar2 != (uint *)0x0) {
-                  FUN_0018fa90((uint *)(puVar2),(undefined4 *)(puVar11));
+                  path_join((uint *)(puVar2),(undefined4 *)(puVar11));
                   puVar2[10] = puVar11[10];
                 }
                 puVar2 = (__typeof__(puVar2))(puVar2 + 0xb);
@@ -1725,11 +1725,11 @@ LAB_0018fd10:
   return (uint *)(param_1);
 }
 
-// ---- FUN_0018fe90 @ 0x18fe90 [between]
+// ---- zlog_handle_release @ 0x18fe90 [between]
 /* WARNING: Removing unreachable block (ram,0x0018fee0) */
 /* WARNING: Removing unreachable block (ram,0x0018feec) */
 
-int FUN_0018fe90(int param_1)
+int zlog_handle_release(int param_1)
 
 {
   bool bVar1;
@@ -1773,24 +1773,24 @@ int FUN_0018fe90(int param_1)
   return param_1;
 }
 
-// ---- FUN_0018ff34 @ 0x18ff34 [between]
-void FUN_0018ff34(void)
+// ---- zlog_is_enabled @ 0x18ff34 [between]
+void zlog_is_enabled(void)
 
 {
-  FUN_0004badc((char *)("HOSLAM_ENABLE_ZLOG"),(uint)(0));
+  getenv_bool((char *)("HOSLAM_ENABLE_ZLOG"),(uint)(0));
   return;
 }
 
-// ---- FUN_0018ff48 @ 0x18ff48 [between]
-void FUN_0018ff48(void)
+// ---- zlog_is_pingpong @ 0x18ff48 [between]
+void zlog_is_pingpong(void)
 
 {
-  FUN_0004badc((char *)("HOSLAM_ENABLE_ZLOG_PINGPONG"),(uint)(0));
+  getenv_bool((char *)("HOSLAM_ENABLE_ZLOG_PINGPONG"),(uint)(0));
   return;
 }
 
-// ---- FUN_0018ff5c @ 0x18ff5c [between]
-undefined4 FUN_0018ff5c(void)
+// ---- zlog_get_option_1 @ 0x18ff5c [between]
+undefined4 zlog_get_option_1(void)
 
 {
   undefined4 uVar1;
@@ -1804,8 +1804,8 @@ undefined4 FUN_0018ff5c(void)
   return uVar1;
 }
 
-// ---- FUN_0018ff70 @ 0x18ff70 [between]
-undefined4 FUN_0018ff70(void)
+// ---- zlog_get_option_2 @ 0x18ff70 [between]
+undefined4 zlog_get_option_2(void)
 
 {
   undefined4 uVar1;
@@ -1819,8 +1819,8 @@ undefined4 FUN_0018ff70(void)
   return uVar1;
 }
 
-// ---- FUN_0018ff84 @ 0x18ff84 [between]
-undefined4 FUN_0018ff84(void)
+// ---- zlog_get_option_3 @ 0x18ff84 [between]
+undefined4 zlog_get_option_3(void)
 
 {
   undefined4 uVar1;
@@ -1834,8 +1834,8 @@ undefined4 FUN_0018ff84(void)
   return uVar1;
 }
 
-// ---- FUN_0018ff98 @ 0x18ff98 [between]
-undefined4 FUN_0018ff98(void)
+// ---- zlog_get_option_4 @ 0x18ff98 [between]
+undefined4 zlog_get_option_4(void)
 
 {
   undefined4 uVar1;
@@ -1849,8 +1849,8 @@ undefined4 FUN_0018ff98(void)
   return uVar1;
 }
 
-// ---- FUN_0018ffac @ 0x18ffac [between]
-undefined4 FUN_0018ffac(void)
+// ---- zlog_get_option_5 @ 0x18ffac [between]
+undefined4 zlog_get_option_5(void)
 
 {
   undefined4 uVar1;
@@ -1864,8 +1864,8 @@ undefined4 FUN_0018ffac(void)
   return uVar1;
 }
 
-// ---- FUN_0018ffc0 @ 0x18ffc0 [between]
-void FUN_0018ffc0(int param_1)
+// ---- zlog_filebuf_flush @ 0x18ffc0 [between]
+void zlog_filebuf_flush(int param_1)
 
 {
   if (*(int *)(param_1 + 0x44a4) < 1) {
@@ -1878,8 +1878,8 @@ void FUN_0018ffc0(int param_1)
   return;
 }
 
-// ---- FUN_0018fff0 @ 0x18fff0 [between]
-int * FUN_0018fff0(int *param_1,undefined4 *param_2,uint param_3)
+// ---- zlog_stream_write @ 0x18fff0 [between]
+int * zlog_stream_write(int *param_1,undefined4 *param_2,uint param_3)
 
 {
   char cVar1;
@@ -1934,7 +1934,7 @@ int * FUN_0018fff0(int *param_1,undefined4 *param_2,uint param_3)
   param_1[0x3275] = 0;
   param_1[0x2174] = -1;
   if (cVar1 == '\0') {
-    FUN_0018e338((int *)(param_1),(undefined4 *)(param_2),(uint)(param_3));
+    string_append_cstr((int *)(param_1),(undefined4 *)(param_2),(uint)(param_3));
     return (int *)(param_1);
   }
   std__filebuf__filebuf((filebuf *)appuStack_44d0);
@@ -2015,8 +2015,8 @@ LAB_001901fc:
   return (int *)(param_1);
 }
 
-// ---- FUN_001903a0 @ 0x1903a0 [between]
-void FUN_001903a0(int *param_1,undefined4 *param_2,uint param_3)
+// ---- zlog_stream_write_string @ 0x1903a0 [between]
+void zlog_stream_write_string(int *param_1,undefined4 *param_2,uint param_3)
 
 {
   int iVar1;
@@ -2036,7 +2036,7 @@ void FUN_001903a0(int *param_1,undefined4 *param_2,uint param_3)
   int iStack_2c;
   
   if (DAT_004cfd34 == '\0') {
-    FUN_0018e338((int *)(param_1),(undefined4 *)(param_2),(uint)(param_3));
+    string_append_cstr((int *)(param_1),(undefined4 *)(param_2),(uint)(param_3));
     iVar1 = *(int *)(*param_1 + -0xc) + (int)param_1;
     goto LAB_00190584;
   }
@@ -2135,14 +2135,14 @@ LAB_00190584:
   return;
 }
 
-// ---- FUN_00190648 @ 0x190648 [between]
-void FUN_00190648(int *param_1)
+// ---- zlog_stream_flush @ 0x190648 [between]
+void zlog_stream_flush(int *param_1)
 
 {
   int iVar1;
   
   if (DAT_004cfd34 == '\0') {
-    FUN_0018e3b0((int *)(param_1));
+    ulog_flush_string((int *)(param_1));
     return;
   }
   iVar1 = param_1[0x2174];
@@ -2168,20 +2168,20 @@ void FUN_00190648(int *param_1)
   return;
 }
 
-// ---- FUN_001906d0 @ 0x1906d0 [anchor]
+// ---- zlog_copy @ 0x1906d0 [anchor]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint FUN_001906d0(undefined4 *param_1,undefined4 *param_2)
+uint zlog_copy(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
   ostream *poVar2;
   int iVar3;
   uint uVar4;
-  void *pvVar5;
+  void *new_array;
   int iVar6;
   code *pcVar7;
-  code *local_140 [2];
+  code *log_msg [2];
   code *local_138 [3];
   uint auStack_12c [4];
   locale alStack_11c [28];
@@ -2196,18 +2196,18 @@ uint FUN_001906d0(undefined4 *param_1,undefined4 *param_2)
   undefined4 local_2c;
   
   if (DAT_004cfd34 == '\0') {
-    uVar4 = FUN_0018e3fc((undefined4 *)(param_1),(undefined4 *)(param_2));
+    uVar4 = ulog_copy_file((undefined4 *)(param_1),(undefined4 *)(param_2));
     return uVar4;
   }
-  ceres_24f8a8((undefined4 *)(local_140),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x3c9)
               );
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)local_140)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"zlog copy ",10);
   poVar2 = (__typeof__(poVar2))(std____ostream_insert_char_std__char_traits_char(poVar2,(char *)*param_1,param_1[1]));
   std____ostream_insert_char_std__char_traits_char(poVar2," -> ",4);
   std____ostream_insert_char_std__char_traits_char(poVar2,(char *)*param_2,param_2[1]);
-  ceres_24ff84((undefined4 *)(local_140));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   std__ios_base__ios_base((ios_base *)local_b0);
   uVar1 = hypot;
   pcVar7 = (__typeof__(pcVar7))(append);
@@ -2219,40 +2219,40 @@ uint FUN_001906d0(undefined4 *param_1,undefined4 *param_2)
   local_34 = 0;
   local_30 = 0;
   local_2c = 0;
-  local_140[0] = (__typeof__(local_140[0]))(pcVar7);
-  *(undefined4 *)((int)local_140 + *(int *)(append + -0xc)) = hypot;
-  local_140[1] = (__typeof__(local_140[1]))((code *)0x0);
-  std__ios__init((streambuf *)((int)local_140 + *(int *)(pcVar7 + -0xc)));
-  local_140[0] = (__typeof__(local_140[0]))(std__operator);
+  log_msg[0] = (__typeof__(log_msg[0]))(pcVar7);
+  *(undefined4 *)((int)log_msg + *(int *)(append + -0xc)) = hypot;
+  log_msg[1] = (__typeof__(log_msg[1]))((code *)0x0);
+  std__ios__init((streambuf *)((int)log_msg + *(int *)(pcVar7 + -0xc)));
+  log_msg[0] = (__typeof__(log_msg[0]))(std__operator);
   local_b0[0] = (__typeof__(local_b0[0]))(std__filebuf__operator);
   std__filebuf__filebuf((filebuf *)local_138);
   std__ios__init((streambuf *)local_b0);
   iVar3 = std__filebuf__open((filebuf *)local_138,*param_1,8);
   if (iVar3 == 0) {
-    std__ios__clear((char *)((int)local_140 + *(int *)(local_140[0] + -0xc)),
-                    *(uint *)((int)auStack_12c + *(int *)(local_140[0] + -0xc)) | 4);
+    std__ios__clear((char *)((int)log_msg + *(int *)(log_msg[0] + -0xc)),
+                    *(uint *)((int)auStack_12c + *(int *)(log_msg[0] + -0xc)) | 4);
   }
   else {
-    std__ios__clear((char *)((int)local_140 + *(int *)(local_140[0] + -0xc)),0);
+    std__ios__clear((char *)((int)log_msg + *(int *)(log_msg[0] + -0xc)),0);
   }
   uVar4 = std____basic_file_char___is_open();
   if (uVar4 != 0) {
     if (DAT_004cfd38 != (code *)0x0) {
       iVar3 = ((code *)DAT_004cfd38)(*param_2,0x241);
       if (-1 < iVar3) {
-        pvVar5 = (__typeof__(pvVar5))(operator_new_26d738(0x8000));
+        new_array = (__typeof__(new_array))(operator_new_array(0x8000));
         while( true ) {
-          iVar6 = std__istream__read((char *)local_140,(int)pvVar5);
+          iVar6 = std__istream__read((char *)log_msg,(int)new_array);
           if (*(int *)(iVar6 + 4) == 0) break;
           if (DAT_004cfd3c != (code *)0x0) {
-            ((code *)DAT_004cfd3c)(iVar3,pvVar5);
+            ((code *)DAT_004cfd3c)(iVar3,new_array);
           }
         }
-        operator_delete_f71457(pvVar5);
+        operator_delete_array(new_array);
         iVar6 = std__filebuf__close();
         if (iVar6 == 0) {
-          std__ios__clear((char *)((int)local_140 + *(int *)(local_140[0] + -0xc)),
-                          *(uint *)((int)auStack_12c + *(int *)(local_140[0] + -0xc)) | 4);
+          std__ios__clear((char *)((int)log_msg + *(int *)(log_msg[0] + -0xc)),
+                          *(uint *)((int)auStack_12c + *(int *)(log_msg[0] + -0xc)) | 4);
         }
         if (DAT_004cfd40 != (code *)0x0) {
           ((code *)DAT_004cfd40)(iVar3);
@@ -2262,46 +2262,46 @@ uint FUN_001906d0(undefined4 *param_1,undefined4 *param_2)
     }
     iVar3 = std__filebuf__close();
     if (iVar3 == 0) {
-      std__ios__clear((char *)((int)local_140 + *(int *)(local_140[0] + -0xc)),
-                      *(uint *)((int)auStack_12c + *(int *)(local_140[0] + -0xc)) | 4);
+      std__ios__clear((char *)((int)log_msg + *(int *)(log_msg[0] + -0xc)),
+                      *(uint *)((int)auStack_12c + *(int *)(log_msg[0] + -0xc)) | 4);
     }
   }
   uVar4 = 0;
 LAB_0019083c:
-  local_140[0] = (__typeof__(local_140[0]))(std__operator);
+  log_msg[0] = (__typeof__(log_msg[0]))(std__operator);
   local_b0[0] = (__typeof__(local_b0[0]))(std__filebuf__operator);
   local_138[0] = (__typeof__(local_138[0]))(std__ios_base__Init__Init);
   std__filebuf__close();
   std____basic_file_char______basic_file(a_Stack_100);
   local_138[0] = (__typeof__(local_138[0]))(link);
   std__locale___locale(alStack_11c);
-  local_140[0] = (__typeof__(local_140[0]))(pcVar7);
-  *(undefined4 *)((int)local_140 + *(int *)(pcVar7 + -0xc)) = uVar1;
-  local_140[1] = (__typeof__(local_140[1]))((code *)0x0);
+  log_msg[0] = (__typeof__(log_msg[0]))(pcVar7);
+  *(undefined4 *)((int)log_msg + *(int *)(pcVar7 + -0xc)) = uVar1;
+  log_msg[1] = (__typeof__(log_msg[1]))((code *)0x0);
   local_b0[0] = (__typeof__(local_b0[0]))(pwrite);
   std__ios_base___ios_base((ios_base *)local_b0);
   return uVar4;
 }
 
-// ---- FUN_00190964 @ 0x190964 [between]
+// ---- zlog_set_callback @ 0x190964 [between]
 /* WARNING: Removing unreachable block (ram,0x0019098e) */
 
-void FUN_00190964(undefined4 param_1)
+void zlog_set_callback(undefined4 param_1)
 
 {
-  int iVar1;
+  int lock_ret;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
   DAT_004cfdac = param_1;
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
   return;
 }
 
-// ---- FUN_001909ac @ 0x1909ac [anchor]
+// ---- zlog_remove_history @ 0x1909ac [anchor]
 /* WARNING: Removing unreachable block (ram,0x00190d50) */
 /* WARNING: Removing unreachable block (ram,0x00190d70) */
 /* WARNING: Removing unreachable block (ram,0x00190d72) */
@@ -2309,7 +2309,7 @@ void FUN_00190964(undefined4 param_1)
 /* WARNING: Removing unreachable block (ram,0x00190ce6) */
 /* WARNING: Removing unreachable block (ram,0x00190cf2) */
 
-undefined4 FUN_001909ac(int param_1,uint param_2)
+undefined4 zlog_remove_history(int param_1,uint param_2)
 
 {
   int iVar1;
@@ -2326,8 +2326,8 @@ undefined4 FUN_001909ac(int param_1,uint param_2)
   undefined4 *local_a4;
   uint local_a0;
   uint local_9c;
-  undefined4 auStack_98 [2];
-  uint *local_90;
+  undefined4 log_msg [2];
+  uint *log_msg_2;
   uint local_8c;
   uint local_88 [4];
   uint *local_78;
@@ -2363,10 +2363,10 @@ undefined4 FUN_001909ac(int param_1,uint param_2)
         bVar11 = DAT_004cfd68 < (uint)DAT_004cfd90[0x15];
         DAT_004cfd68 = DAT_004cfd68 - DAT_004cfd90[0x15];
         DAT_004cfd6c = DAT_004cfd6c - (uint)bVar11;
-        ceres_24f8a8((undefined4 *)(auStack_98),
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc")
                      ,(undefined4)(0x1aa));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_98)));
+        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
         std____ostream_insert_char_std__char_traits_char(poVar2,"remove history:name=",0x14);
         poVar2 = (__typeof__(poVar2))(std____ostream_insert_char_std__char_traits_char
                            (poVar2,(char *)puVar7[0xe],puVar7[0xf]));
@@ -2374,8 +2374,8 @@ undefined4 FUN_001909ac(int param_1,uint param_2)
         poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,puVar7[0x14]));
         std____ostream_insert_char_std__char_traits_char(poVar2,",size=",6);
         std__ostream___M_insert_unsigned_long((ulong)poVar2);
-        ceres_24ff84((undefined4 *)(auStack_98));
-        FUN_0018e5d8((char *)((char *)puVar7[0xe]));
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
+        ulog_remove_hoslam((char *)((char *)puVar7[0xe]));
         puVar8 = (__typeof__(puVar8))((undefined1 *)puVar7[0xe]);
         uVar4 = puVar7[0xf];
         local_78 = (__typeof__(local_78))(local_70);
@@ -2407,7 +2407,7 @@ LAB_00190cd8:
         uVar4 = local_4c;
         puVar8 = (__typeof__(puVar8))(local_50);
         local_9c = local_4c;
-        local_90 = (__typeof__(local_90))(local_88);
+        log_msg_2 = (__typeof__(log_msg_2))(local_88);
         if (local_4c < 0x10) {
           if (local_4c == 1) {
             local_88[0] = CONCAT31(PARTIAL3(local_88[0],1),*local_50);
@@ -2415,19 +2415,19 @@ LAB_00190cd8:
           else if (local_4c != 0) goto LAB_00190cbe;
         }
         else {
-          local_90 = (__typeof__(local_90))((uint *)std____cxx11__string___M_create((uint *)&local_90,(uint)&local_9c));
+          log_msg_2 = (__typeof__(log_msg_2))((uint *)std____cxx11__string___M_create((uint *)&log_msg_2,(uint)&local_9c));
           local_88[0] = local_9c;
 LAB_00190cbe:
-          memcpy(local_90,puVar8,uVar4);
+          memcpy(log_msg_2,puVar8,uVar4);
         }
-        *(undefined1 *)((int)local_90 + local_9c) = 0;
+        *(undefined1 *)((int)log_msg_2 + local_9c) = 0;
         puVar7 = (__typeof__(puVar7))(local_34);
         puVar10 = (__typeof__(puVar10))(local_38);
         local_8c = local_9c;
         if (local_38 != local_34) {
           do {
             puVar9 = (__typeof__(puVar9))(puVar10 + 0xb);
-            FUN_0004dfb4((undefined4 *)(puVar10));
+            fs_directory_iterator_dtor((undefined4 *)(puVar10));
             puVar10 = (__typeof__(puVar10))(puVar9);
           } while (puVar7 != puVar9);
           puVar7 = (__typeof__(puVar7))(local_38);
@@ -2443,7 +2443,7 @@ LAB_00190cbe:
         if (local_60 != local_5c) {
           do {
             puVar9 = (__typeof__(puVar9))(puVar10 + 0xb);
-            FUN_0004dfb4((undefined4 *)(puVar10));
+            fs_directory_iterator_dtor((undefined4 *)(puVar10));
             puVar10 = (__typeof__(puVar10))(puVar9);
           } while (puVar7 != puVar9);
           puVar7 = (__typeof__(puVar7))(local_60);
@@ -2454,9 +2454,9 @@ LAB_00190cbe:
         if (local_78 != local_70) {
           operator_delete(local_78);
         }
-        iVar1 = FUN_0018e88c((char *)((char *)local_90));
+        iVar1 = file_size_by_path((char *)((char *)log_msg_2));
         if (iVar1 != 0) {
-          FUN_0018e5d8((char *)((char *)local_90));
+          ulog_remove_hoslam((char *)((char *)log_msg_2));
         }
         puVar7 = (__typeof__(puVar7))(DAT_004cfd90);
         (*(int *)&DAT_004cfd98) = (*(int *)&DAT_004cfd98) + -1;
@@ -2495,8 +2495,8 @@ LAB_00190cbe:
           }
         }
         operator_delete(puVar7);
-        if (local_90 != local_88) {
-          operator_delete(local_90);
+        if (log_msg_2 != local_88) {
+          operator_delete(log_msg_2);
         }
         uVar4 = ((int)param_2 >> 0x1f) + DAT_004cfd6c + (uint)CARRY4(param_2,DAT_004cfd68);
         bVar11 = DAT_004cfd54 <= uVar4;
@@ -2504,32 +2504,32 @@ LAB_00190cbe:
           bVar11 = (*(uint *)&DAT_004cfd50) <= param_2 + DAT_004cfd68;
         }
         if (!bVar11) {
-          FUN_0018f7ec((char *)("check total size"));
+          zlog_info((char *)("check total size"));
           goto LAB_00190ae4;
         }
       } while ((undefined4 **)DAT_004cfd90 != &DAT_004cfd90);
     }
-    ceres_24f8a8((undefined4 *)(&local_90),
+    glog_LogMessage_ctor((undefined4 *)(&log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                  (undefined4)(0x1b2));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_90)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_2)));
     std____ostream_insert_char_std__char_traits_char(poVar2,"no history files",0x10);
     uVar6 = 0;
-    ceres_24ff84((undefined4 *)(&local_90));
+    glog_LogMessage_dtor((undefined4 *)(&log_msg_2));
   }
   else if ((*(int *)&DAT_004cfdcc) == 0) {
     iVar1 = DAT_004cfde4 + 1;
     bVar11 = 0x14 < DAT_004cfde4;
     DAT_004cfde4 = iVar1;
     if (bVar11) {
-      FUN_0004ca48((undefined4 *)(&local_a4),
+      SimpleLog_new_message((undefined4 *)(&local_a4),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                    (undefined4)(0x19e),(int)(2));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)local_a4)));
+      poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)local_a4)));
       std____ostream_insert_char_std__char_traits_char
                 (poVar2,"zlog: error, pingpong fail with empty next_dir",0x2e);
       if (local_a4 != (undefined4 *)0x0) {
-        ceres_24ff84((undefined4 *)(local_a4));
+        glog_LogMessage_dtor((undefined4 *)(local_a4));
         operator_delete_ov2(local_a4,8);
       }
       puts("zlog: error, pingpong buffer full\r");
@@ -2546,15 +2546,15 @@ LAB_00190ae4:
   return uVar6;
 }
 
-// ---- FUN_00190e90 @ 0x190e90 [anchor]
-void FUN_00190e90(undefined4 *param_1)
+// ---- zlog_set_next_dir @ 0x190e90 [anchor]
+void zlog_set_next_dir(undefined4 *param_1)
 
 {
   undefined4 **ppuVar1;
   void *pvVar2;
   bool bVar3;
   ostream *poVar4;
-  int iVar5;
+  int lock_ret;
   undefined4 *puVar6;
   undefined4 *puVar7;
   undefined1 *__src;
@@ -2581,15 +2581,15 @@ void FUN_00190e90(undefined4 *param_1)
   undefined4 local_30;
   undefined1 local_2c;
   
-  FUN_0004ca48((undefined4 *)(&local_50),
+  SimpleLog_new_message((undefined4 *)(&local_50),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x3e9)
                ,(int)(2));
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)local_50)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)local_50)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"zlog: set_next_dir(dir=",0x17);
   poVar4 = (__typeof__(poVar4))(std____ostream_insert_char_std__char_traits_char(poVar4,(char *)*param_1,param_1[1]));
   std____ostream_insert_char_std__char_traits_char(poVar4,")",1);
   if (local_50 != (undefined4 **)0x0) {
-    ceres_24ff84((undefined4 *)(local_50));
+    glog_LogMessage_dtor((undefined4 *)(local_50));
     operator_delete_ov2(local_50,8);
   }
   puVar6 = (__typeof__(puVar6))((undefined4 *)param_1[1]);
@@ -2651,7 +2651,7 @@ LAB_00190f38:
                   if (*(undefined4 **)((int)pvVar9 + 0x10) != puVar8) {
                     do {
                       puVar7 = (__typeof__(puVar7))(puVar6 + 0xb);
-                      FUN_0004dfb4((undefined4 *)(puVar6));
+                      fs_directory_iterator_dtor((undefined4 *)(puVar6));
                       puVar6 = (__typeof__(puVar6))(puVar7);
                     } while (puVar8 != puVar7);
                     puVar8 = (__typeof__(puVar8))(*(undefined4 **)((int)pvVar9 + 0x10));
@@ -2706,61 +2706,61 @@ LAB_00190f38:
   if (local_50 != local_48) {
     operator_delete(local_50);
   }
-  bVar3 = FUN_0004cf20((char *)((char *)*param_1));
+  bVar3 = AmMkdirRecursive((char *)((char *)*param_1));
   if (!bVar3) {
     printf("create %s fail",(void *)*param_1);
   }
-  iVar5 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
-  if (iVar5 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar5);
+    std____throw_system_error(lock_ret);
   }
   if ((*(int *)&DAT_004cfdcc) == 0) {
     std____cxx11__string___M_assign((string *)&DAT_004cfdc8);
   }
   else {
-    FUN_0004ca48((undefined4 *)(&local_58),
+    SimpleLog_new_message((undefined4 *)(&local_58),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                  (undefined4)(0x3f0),(int)(2));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)local_58)));
+    poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)local_58)));
     std____ostream_insert_char_std__char_traits_char
               (poVar4,"zlog: error, next_dir not empty, =",0x22);
     std____ostream_insert_char_std__char_traits_char(poVar4,(*(char **)&DAT_004cfdc8),(*(int *)&DAT_004cfdcc));
     if (local_58 != (undefined4 *)0x0) {
-      ceres_24ff84((undefined4 *)(local_58));
+      glog_LogMessage_dtor((undefined4 *)(local_58));
       operator_delete_ov2(local_58,8);
     }
   }
-  FUN_0004ca48((undefined4 *)(&local_54),
+  SimpleLog_new_message((undefined4 *)(&local_54),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x3f2)
                ,(int)(2));
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)local_54)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)local_54)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"zlog.curr_dir=",0xe);
   std____ostream_insert_char_std__char_traits_char(poVar4,(*(char **)&DAT_004cfdb0),(*(int *)&DAT_004cfdb4));
   puVar6 = (__typeof__(puVar6))(local_54);
   if (local_54 != (undefined4 *)0x0) {
-    ceres_24ff84((undefined4 *)(local_54));
+    glog_LogMessage_dtor((undefined4 *)(local_54));
     operator_delete_ov2(puVar6,8);
   }
-  FUN_0004ca48((undefined4 *)(&local_50),
+  SimpleLog_new_message((undefined4 *)(&local_50),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x3f3)
                ,(int)(2));
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)local_50)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)local_50)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"zlog.next_dir=",0xe);
   std____ostream_insert_char_std__char_traits_char(poVar4,(*(char **)&DAT_004cfdc8),(*(int *)&DAT_004cfdcc));
   ppuVar1 = (__typeof__(ppuVar1))(local_50);
   if (local_50 != (undefined4 **)0x0) {
-    ceres_24ff84((undefined4 *)(local_50));
+    glog_LogMessage_dtor((undefined4 *)(local_50));
     operator_delete_ov2(ppuVar1,8);
   }
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
   return;
 }
 
-// ---- FUN_0019127c @ 0x19127c [between]
+// ---- zlog_make_file_name @ 0x19127c [between]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-int * FUN_0019127c(int *param_1,undefined4 *param_2,undefined4 *param_3)
+int * zlog_make_file_name(int *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   uint *__n;
@@ -2909,7 +2909,7 @@ LAB_001919c8:
     if (local_54 == '\0') {
       pppuVar2 = (__typeof__(pppuVar2))((uint ***)((int)local_5c + -0x2c));
     }
-    FUN_0018fa90((uint *)((uint *)&local_50),(undefined4 *)(pppuVar2));
+    path_join((uint *)((uint *)&local_50),(undefined4 *)(pppuVar2));
     __n = (__typeof__(__n))(local_4c);
     puVar5 = (__typeof__(puVar5))(local_50);
     local_120 = (__typeof__(local_120))(local_118);
@@ -2988,7 +2988,7 @@ LAB_0019195c:
   *(undefined1 *)(puVar1 + 2) = 0;
   puVar1[1] = 0;
   *puVar1 = puVar5;
-  FUN_0018fa18((uint *)((uint *)&local_d8));
+  string_format_int((uint *)((uint *)&local_d8));
   if (local_f0 == &local_e8) {
     uVar3 = 0xf;
   }
@@ -3044,7 +3044,7 @@ LAB_00191938:
   puVar1[1] = 0;
   *(undefined1 *)(puVar1 + 2) = 0;
   *puVar1 = puVar5;
-  FUN_0018fa18((uint *)((uint *)&local_90));
+  string_format_int((uint *)((uint *)&local_90));
   if (local_a8 == &local_a0) {
     uVar3 = 0xf;
   }
@@ -3133,7 +3133,7 @@ LAB_0019158c:
                   if (*(undefined4 **)((int)pvVar10 + 0x10) != puVar8) {
                     do {
                       puVar6 = (__typeof__(puVar6))(puVar1 + 0xb);
-                      FUN_0004dfb4((undefined4 *)(puVar1));
+                      fs_directory_iterator_dtor((undefined4 *)(puVar1));
                       puVar1 = (__typeof__(puVar1))(puVar6);
                     } while (puVar8 != puVar6);
                     puVar8 = (__typeof__(puVar8))(*(undefined4 **)((int)pvVar10 + 0x10));
@@ -3218,7 +3218,7 @@ LAB_0019158c:
                   if (*(undefined4 **)((int)pvVar11 + 0x10) != puVar8) {
                     do {
                       puVar6 = (__typeof__(puVar6))(puVar1 + 0xb);
-                      FUN_0004dfb4((undefined4 *)(puVar1));
+                      fs_directory_iterator_dtor((undefined4 *)(puVar1));
                       puVar1 = (__typeof__(puVar1))(puVar6);
                     } while (puVar8 != puVar6);
                     puVar8 = (__typeof__(puVar8))(*(undefined4 **)((int)pvVar11 + 0x10));
@@ -3279,8 +3279,8 @@ LAB_0019158c:
   return (int *)(param_1);
 }
 
-// ---- FUN_00191a3c @ 0x191a3c [between]
-int * FUN_00191a3c(int *param_1,undefined4 *param_2)
+// ---- zlog_next_file_name @ 0x191a3c [between]
+int * zlog_next_file_name(int *param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -3320,7 +3320,7 @@ int * FUN_00191a3c(int *param_1,undefined4 *param_2)
                     /* WARNING: Subroutine does not return */
       std____throw_system_error(iVar1);
     }
-    FUN_0019127c((int *)(param_1),(undefined4 *)(&DAT_004cfdb0),(undefined4 *)(param_2));
+    zlog_make_file_name((int *)(param_1),(undefined4 *)(&DAT_004cfdb0),(undefined4 *)(param_2));
     pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
     return (int *)(param_1);
   }
@@ -3351,7 +3351,7 @@ LAB_00191ca8:
     std____throw_length_error("basic_string::append");
   }
   std____cxx11__string___M_append((char *)&local_70,0x3e6610);
-  FUN_0018fa18((uint *)((uint *)&local_88));
+  string_format_int((uint *)((uint *)&local_88));
   if (local_70 == local_68) {
     puVar5 = (__typeof__(puVar5))((uint *)0xf);
   }
@@ -3407,7 +3407,7 @@ LAB_00191b38:
   puVar2[1] = 0;
   *(undefined1 *)(puVar2 + 2) = 0;
   *puVar2 = puVar5;
-  FUN_0018fa18((uint *)((uint *)&local_a0));
+  string_format_int((uint *)((uint *)&local_a0));
   if (local_40 == &local_38) {
     uVar3 = 0xf;
   }
@@ -3464,8 +3464,8 @@ LAB_00191c1a:
   return (int *)(param_1);
 }
 
-// ---- FUN_00191d98 @ 0x191d98 [between]
-uint * FUN_00191d98(uint *param_1,undefined4 *param_2)
+// ---- string_copy @ 0x191d98 [between]
+uint * string_copy(uint *param_1,undefined4 *param_2)
 
 {
   uint *__dest;
@@ -3507,10 +3507,10 @@ LAB_00191dce:
   return (uint *)(param_1);
 }
 
-// ---- FUN_00191e2c @ 0x191e2c [between]
+// ---- zlog_release_buffer @ 0x191e2c [between]
 /* WARNING: Removing unreachable block (ram,0x00191f82) */
 
-void FUN_00191e2c(undefined4 *param_1)
+void zlog_release_buffer(undefined4 *param_1)
 
 {
   _List_node_base _Var1;
@@ -3532,7 +3532,7 @@ void FUN_00191e2c(undefined4 *param_1)
     param_1[0x12] = 0xffffffff;
     return;
   }
-  FUN_0018e2f0();
+  zlog_get_buffer_size();
   param_1[0x12] = 0xffffffff;
   iVar4 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
   if (iVar4 != 0) {
@@ -3633,24 +3633,24 @@ LAB_00191f1e:
   return;
 }
 
-// ---- FUN_0019202c @ 0x19202c [anchor]
-undefined4 FUN_0019202c(int param_1)
+// ---- zlog_close @ 0x19202c [anchor]
+undefined4 zlog_close(int param_1)
 
 {
   ostream *poVar1;
   int iVar2;
   pthread_mutex_t *__mutex;
   undefined4 *puVar3;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x26e)
               );
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"zlog close(handle=",0x12);
   poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,param_1));
   std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-  ceres_24ff84((undefined4 *)(auStack_20));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   iVar2 = param_1 + -1;
   if ((-1 < iVar2) && (iVar2 < ((*(int *)&DAT_004cfda0) - (*(int *)&DAT_004cfd9c) >> 2) * -0x3d70a3d7)) {
     puVar3 = (__typeof__(puVar3))((undefined4 *)((*(int *)&DAT_004cfd9c) + iVar2 * 100));
@@ -3661,36 +3661,36 @@ undefined4 FUN_0019202c(int param_1)
       std____throw_system_error(iVar2);
     }
     if ((-1 < (int)puVar3[0x12]) && (0 < (int)puVar3[0x15])) {
-      FUN_0018f26c((int)((int)puVar3));
+      zlog_flush_handle_locked((int)((int)puVar3));
     }
     if (-1 < (int)(puVar3[8] << 0x15)) {
-      FUN_00191e2c((undefined4 *)(puVar3));
+      zlog_release_buffer((undefined4 *)(puVar3));
     }
     iVar2 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
     if (iVar2 != 0) {
                     /* WARNING: Subroutine does not return */
       std____throw_system_error(iVar2);
     }
-    FUN_0018f7ec((char *)("zlog_close"));
+    zlog_info((char *)("zlog_close"));
     pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
     pthread_mutex_unlock(__mutex);
   }
   return 0;
 }
 
-// ---- FUN_00192150 @ 0x192150 [anchor]
+// ---- zlog_pause @ 0x192150 [anchor]
 /* WARNING: Removing unreachable block (ram,0x00192240) */
 /* WARNING: Removing unreachable block (ram,0x00192248) */
 /* WARNING: Removing unreachable block (ram,0x001923ae) */
 
-undefined4 FUN_00192150(void)
+undefined4 zlog_pause(void)
 
 {
   _List_node_base _Var1;
   bool bVar2;
   undefined4 *puVar3;
   undefined4 *puVar4;
-  ostream *poVar5;
+  ostream *log_stream;
   int iVar6;
   _List_node_base *p_Var7;
   undefined4 uVar8;
@@ -3702,35 +3702,35 @@ undefined4 FUN_00192150(void)
   pthread_mutex_t *__mutex;
   _List_node_base *p_Var14;
   uint local_34;
-  uint local_30 [3];
+  uint log_msg [3];
   
   if (DAT_004cfd34 == '\0') {
     uVar8 = 0xffffffff;
   }
   else {
-    ceres_24f8a8((undefined4 *)(local_30),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                  (undefined4)(0x33d));
-    poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)local_30)));
-    std____ostream_insert_char_std__char_traits_char(poVar5,"zlog_pause()",0xc);
-    ceres_24ff84((undefined4 *)(local_30));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"zlog_pause()",0xc);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     if (DAT_004cfda8 == 1) {
-      ceres_24f8a8((undefined4 *)(local_30),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                    (undefined4)(0x33f));
-      poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)local_30)));
-      std____ostream_insert_char_std__char_traits_char(poVar5," alreay pause",0xd);
-      ceres_24ff84((undefined4 *)(local_30));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream," alreay pause",0xd);
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       uVar8 = 0xffffffff;
     }
     else {
       DAT_004cfda8 = 1;
-      FUN_000ef0c8();
+      AdebugHelper_flush_on_exit();
       puVar3 = (__typeof__(puVar3))((*(undefined4 **)&DAT_004cfda0));
       for (puVar9 = (undefined4 *)((*(undefined4 **)&DAT_004cfd9c)); puVar9 != puVar3; puVar9 = (undefined4 *)(puVar9 + 0x19)) {
         *(undefined1 *)(puVar9 + 0x17) = 0;
       }
-      FUN_0004be64((int)(0x32));
+      sleep_ms((int)(0x32));
       puVar4 = (__typeof__(puVar4))((*(undefined4 **)&DAT_004cfda0));
       puVar3 = (__typeof__(puVar3))((*(undefined4 **)&DAT_004cfd9c));
       for (puVar9 = (undefined4 *)((*(undefined4 **)&DAT_004cfd9c)); puVar4 != puVar9; puVar9 = (undefined4 *)(puVar9 + 0x19)) {
@@ -3738,8 +3738,8 @@ undefined4 FUN_00192150(void)
         iVar6 = pthread_mutex_lock(__mutex);
         if (iVar6 != 0) goto LAB_001924a0;
         if (-1 < (int)puVar3[0x12]) {
-          if (((int)puVar3[0x15] < 1) || (FUN_0018f26c((int)((int)puVar9)), -1 < (int)puVar3[0x12])) {
-            FUN_0018e2f0();
+          if (((int)puVar3[0x15] < 1) || (zlog_flush_handle_locked((int)((int)puVar9)), -1 < (int)puVar3[0x12])) {
+            zlog_get_buffer_size();
             puVar3[0x12] = 0xffffffff;
             iVar6 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
             if (iVar6 != 0) {
@@ -3800,7 +3800,7 @@ LAB_001923c6:
                     /* WARNING: Subroutine does not return */
               std____throw_logic_error("basic_string::_M_construct null not valid");
             }
-            local_30[0] = uVar13;
+            log_msg[0] = uVar13;
             if (uVar13 < 0x10) {
               if (uVar13 == 1) {
                 p_Var7[0x40] = *p_Var14;
@@ -3809,15 +3809,15 @@ LAB_001923c6:
             }
             else {
               p_Var11 = (__typeof__(p_Var11))((_List_node_base *)
-                        std____cxx11__string___M_create((uint *)(p_Var7 + 0x38),(uint)local_30));
+                        std____cxx11__string___M_create((uint *)(p_Var7 + 0x38),(uint)log_msg));
               *(_List_node_base **)(p_Var7 + 0x38) = (__typeof__(*(_List_node_base **)(p_Var7 + 0x38)))(p_Var11);
-              *(uint *)(p_Var7 + 0x40) = local_30[0];
+              *(uint *)(p_Var7 + 0x40) = log_msg[0];
 LAB_001923e2:
               memcpy(p_Var11,p_Var14,uVar13);
               p_Var11 = (__typeof__(p_Var11))(*(_List_node_base **)(p_Var7 + 0x38));
             }
-            *(uint *)(p_Var7 + 0x3c) = local_30[0];
-            p_Var11[local_30[0]] = (_List_node_base)0x0;
+            *(uint *)(p_Var7 + 0x3c) = log_msg[0];
+            p_Var11[log_msg[0]] = (_List_node_base)0x0;
             uVar8 = puVar3[0x14];
             _Var1 = *(_List_node_base *)(puVar3 + 0x17);
             *(undefined4 *)(p_Var7 + 0x50) = puVar3[0x12];
@@ -3847,7 +3847,7 @@ LAB_001924a0:
                     /* WARNING: Subroutine does not return */
         std____throw_system_error(iVar6);
       }
-      FUN_0018f7ec((char *)("zlog_pause"));
+      zlog_info((char *)("zlog_pause"));
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
       uVar8 = 0;
     }
@@ -3855,8 +3855,8 @@ LAB_001924a0:
   return uVar8;
 }
 
-// ---- FUN_00192510 @ 0x192510 [between]
-undefined4 FUN_00192510(void)
+// ---- zlog_pause_wrapper @ 0x192510 [between]
+undefined4 zlog_pause_wrapper(void)
 
 {
   undefined4 uVar1;
@@ -3864,16 +3864,16 @@ undefined4 FUN_00192510(void)
   if (DAT_004cfd35 == '\0') {
     return 0xffffffff;
   }
-  uVar1 = FUN_00192150();
+  uVar1 = zlog_pause();
   return uVar1;
 }
 
-// ---- FUN_00192528 @ 0x192528 [between]
+// ---- zlog_file_list_clear @ 0x192528 [between]
 /* WARNING: Removing unreachable block (ram,0x00192592) */
 /* WARNING: Removing unreachable block (ram,0x0019259e) */
 /* WARNING: Removing unreachable block (ram,0x001925b2) */
 
-void FUN_00192528(int *param_1)
+void zlog_file_list_clear(int *param_1)
 
 {
   bool bVar1;
@@ -3935,8 +3935,8 @@ LAB_00192558:
   } while( true );
 }
 
-// ---- FUN_00192608 @ 0x192608 [between]
-void FUN_00192608(int *param_1,undefined4 *param_2)
+// ---- vector_string_realloc_append_2 @ 0x192608 [between]
+void vector_string_realloc_append_2(int *param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -3979,7 +3979,7 @@ void FUN_00192608(int *param_1,undefined4 *param_2)
   iVar3 = (int)piVar13 - (int)piVar4;
 LAB_0019265c:
   if ((uint *)((int)piVar2 + iVar3) != (uint *)0x0) {
-    FUN_0018fa90((uint *)((uint *)((int)piVar2 + iVar3)),(undefined4 *)(param_2));
+    path_join((uint *)((uint *)((int)piVar2 + iVar3)),(undefined4 *)(param_2));
     piVar4 = (__typeof__(piVar4))((int *)*param_1);
     piVar13 = (__typeof__(piVar13))((int *)param_1[1]);
   }
@@ -4037,7 +4037,7 @@ LAB_0019265c:
         if ((undefined4 *)piVar7[4] != puVar8) {
           do {
             puVar12 = (__typeof__(puVar12))(puVar11 + 0xb);
-            FUN_0004dfb4((undefined4 *)(puVar11));
+            fs_directory_iterator_dtor((undefined4 *)(puVar11));
             puVar11 = (__typeof__(puVar11))(puVar12);
           } while (puVar8 != puVar12);
           puVar8 = (__typeof__(puVar8))((undefined4 *)piVar7[4]);
@@ -4063,12 +4063,12 @@ LAB_0019265c:
   return;
 }
 
-// ---- FUN_001927a0 @ 0x1927a0 [between]
+// ---- zlog_handle_list_insert @ 0x1927a0 [between]
 /* WARNING: Removing unreachable block (ram,0x00192a38) */
 /* WARNING: Removing unreachable block (ram,0x00192a44) */
 /* WARNING: Removing unreachable block (ram,0x00192a58) */
 
-void FUN_001927a0(undefined4 *param_1,undefined4 *param_2)
+void zlog_handle_list_insert(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined1 uVar1;
@@ -4327,7 +4327,7 @@ LAB_00192a6c:
   return;
 }
 
-// ---- FUN_00192b38 @ 0x192b38 [anchor]
+// ---- zlog_open @ 0x192b38 [anchor]
 /* WARNING: Removing unreachable block (ram,0x00193098) */
 /* WARNING: Removing unreachable block (ram,0x001930a4) */
 /* WARNING: Removing unreachable block (ram,0x001930b4) */
@@ -4335,7 +4335,7 @@ LAB_00192a6c:
 /* WARNING: Removing unreachable block (ram,0x00192e2a) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-int FUN_00192b38(char *param_1,undefined4 param_2)
+int zlog_open(char *param_1,undefined4 param_2)
 
 {
   undefined4 **ppuVar1;
@@ -4343,8 +4343,8 @@ int FUN_00192b38(char *param_1,undefined4 param_2)
   undefined4 *puVar3;
   undefined4 *puVar4;
   int *piVar5;
-  ostream *poVar6;
-  size_t sVar7;
+  ostream *log_stream;
+  size_t len;
   int iVar8;
   int *piVar9;
   char *pcVar10;
@@ -4363,7 +4363,7 @@ int FUN_00192b38(char *param_1,undefined4 param_2)
   undefined4 *local_a4;
   undefined4 local_a0;
   undefined4 local_9c [4];
-  uint **local_8c;
+  uint **log_msg;
   int *local_88;
   uint *local_84;
   undefined4 local_80;
@@ -4383,33 +4383,33 @@ int FUN_00192b38(char *param_1,undefined4 param_2)
   undefined4 uStack_48;
   undefined4 local_44;
   undefined4 local_40;
-  void *local_3c;
+  void *new_array;
   undefined4 local_38;
-  void *local_34;
+  void *new_array_2;
   undefined1 local_30;
   undefined1 local_2f;
   undefined4 local_2c;
   
-  ceres_24f8a8((undefined4 *)(&local_8c),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x1d0)
               );
-  poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)&local_8c)));
-  std____ostream_insert_char_std__char_traits_char(poVar6,"zlog open ",10);
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"zlog open ",10);
   if (param_1 == (char *)0x0) {
-    std__ios__clear(poVar6 + *(int *)(*(int *)poVar6 + -0xc),
-                    *(uint *)(poVar6 + *(int *)(*(int *)poVar6 + -0xc) + 0x14) | 1);
+    std__ios__clear(log_stream + *(int *)(*(int *)log_stream + -0xc),
+                    *(uint *)(log_stream + *(int *)(*(int *)log_stream + -0xc) + 0x14) | 1);
   }
   else {
-    sVar7 = strlen(param_1);
-    std____ostream_insert_char_std__char_traits_char(poVar6,param_1,sVar7);
+    len = strlen(param_1);
+    std____ostream_insert_char_std__char_traits_char(log_stream,param_1,len);
   }
-  ceres_24ff84((undefined4 *)(&local_8c));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   iVar8 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
   if (iVar8 != 0) goto LAB_0019314a;
   uVar21 = ((int)(*(undefined4 **)&DAT_004cfda0) - (int)(*(undefined4 **)&DAT_004cfd9c) >> 2) * -0x3d70a3d7;
   if ((int)uVar21 < 1) {
 LAB_00192e8a:
-    local_8c = (__typeof__(local_8c))((uint **)0x0);
+    log_msg = (__typeof__(log_msg))((uint **)0x0);
     local_88 = (__typeof__(local_88))((int *)0x0);
     local_80 = 0;
     local_7c = local_7c & 0xffffff00;
@@ -4422,8 +4422,8 @@ LAB_00192e8a:
     local_44 = 0xffffffff;
     local_84 = (__typeof__(local_84))(&local_7c);
     local_5c = (__typeof__(local_5c))(&local_54);
-    local_3c = (__typeof__(local_3c))(operator_new_26d738(DAT_004cfd60));
-    local_34 = (__typeof__(local_34))(operator_new_26d738(DAT_004cfd64));
+    new_array = (__typeof__(new_array))(operator_new_array(DAT_004cfd60));
+    new_array_2 = (__typeof__(new_array_2))(operator_new_array(DAT_004cfd64));
     local_38 = 0;
     local_30 = 1;
     local_2f = 1;
@@ -4443,7 +4443,7 @@ LAB_00192e8a:
     if (iVar8 == 0) {
       ppuVar19 = (__typeof__(ppuVar19))((uint **)0x0);
     }
-    local_8c = (__typeof__(local_8c))(ppuVar19);
+    log_msg = (__typeof__(log_msg))(ppuVar19);
     if (local_88 != (int *)0x0) {
       piVar13 = (__typeof__(piVar13))(local_88 + 1);
       DataMemoryBarrier(0x1b);
@@ -4478,15 +4478,15 @@ LAB_00192e8a:
     piVar5 = (__typeof__(piVar5))(local_88);
     puVar3 = (__typeof__(puVar3))((*(undefined4 **)&DAT_004cfda0));
     if ((*(undefined4 **)&DAT_004cfda0) == (*(undefined4 **)&DAT_004cfda4)) {
-      FUN_001927a0((undefined4 *)(&DAT_004cfd9c),(undefined4 *)(&local_8c));
+      zlog_handle_list_insert((undefined4 *)(&DAT_004cfd9c),(undefined4 *)(&log_msg));
     }
     else {
       if ((*(undefined4 **)&DAT_004cfda0) != (undefined4 *)0x0) {
         (*(undefined4 **)&DAT_004cfda0)[1] = 0;
-        *puVar3 = local_8c;
+        *puVar3 = log_msg;
         local_88 = (__typeof__(local_88))((int *)0x0);
         puVar3[1] = piVar5;
-        local_8c = (__typeof__(local_8c))((uint **)0x0);
+        log_msg = (__typeof__(log_msg))((uint **)0x0);
         puVar3[2] = puVar3 + 4;
         if (local_84 == &local_7c) {
           puVar3[7] = uStack_70;
@@ -4521,8 +4521,8 @@ LAB_00192e8a:
         local_54 = local_54 & 0xffffff00;
         puVar3[0x12] = local_44;
         puVar3[0x15] = local_38;
-        puVar3[0x14] = local_3c;
-        puVar3[0x16] = local_34;
+        puVar3[0x14] = new_array;
+        puVar3[0x16] = new_array_2;
         puVar3[0x13] = local_40;
         *(undefined1 *)(puVar3 + 0x17) = local_30;
         puVar3[0x18] = local_2c;
@@ -4603,15 +4603,15 @@ LAB_00192c16:
   puVar3 = (__typeof__(puVar3))((*(undefined4 **)&DAT_004cfd9c));
   if (iVar8 != 0) goto LAB_0019314a;
   pcVar10 = (__typeof__(pcVar10))((char *)0xffffffff);
-  local_8c = (__typeof__(local_8c))(&local_84);
+  log_msg = (__typeof__(log_msg))(&local_84);
   if (param_1 != (char *)0x0) {
-    sVar7 = strlen(param_1);
-    pcVar10 = (__typeof__(pcVar10))(param_1 + sVar7);
+    len = strlen(param_1);
+    pcVar10 = (__typeof__(pcVar10))(param_1 + len);
   }
-  FUN_0018f0e4((uint *)((uint *)&local_8c),(undefined1 *)(param_1),(int)((int)pcVar10));
+  string_assign_range((uint *)((uint *)&log_msg),(undefined1 *)(param_1),(int)((int)pcVar10));
   iVar8 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
   piVar5 = (__typeof__(piVar5))(local_88);
-  ppuVar19 = (__typeof__(ppuVar19))(local_8c);
+  ppuVar19 = (__typeof__(ppuVar19))(log_msg);
   if (iVar8 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar8);
@@ -4647,7 +4647,7 @@ LAB_00192c16:
   }
 LAB_00192d04:
   piVar5 = (__typeof__(piVar5))(local_88);
-  ppuVar19 = (__typeof__(ppuVar19))(local_8c);
+  ppuVar19 = (__typeof__(ppuVar19))(log_msg);
   puVar4 = (__typeof__(puVar4))((*(undefined4 **)&DAT_004cfda0));
   if ((*(undefined4 **)&DAT_004cfd9c) != (*(undefined4 **)&DAT_004cfda0)) {
     puVar15 = (__typeof__(puVar15))((*(undefined4 **)&DAT_004cfd9c));
@@ -4677,15 +4677,15 @@ LAB_00192d04:
 LAB_00192d4e:
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
   puVar3[uVar20 * 0x19 + 10] = puVar18;
-  if (local_8c != &local_84) {
-    operator_delete(local_8c);
+  if (log_msg != &local_84) {
+    operator_delete(log_msg);
   }
   strlen(param_1);
   std____cxx11__string___M_replace
             ((uint)(puVar3 + uVar20 * 0x19 + 2),0,(char *)puVar3[uVar20 * 0x19 + 3],(uint)param_1);
   puVar3[uVar20 * 0x19 + 0xb] = 0;
   puVar3[uVar20 * 0x19 + 8] = param_2;
-  FUN_00191a3c((int *)((int *)&local_a4),(undefined4 *)(puVar3 + uVar20 * 0x19 + 2));
+  zlog_next_file_name((int *)((int *)&local_a4),(undefined4 *)(puVar3 + uVar20 * 0x19 + 2));
   puVar18 = (__typeof__(puVar18))(*(undefined4 **)(puVar3 + uVar20 * 0x19 + 0xc));
   if (local_a4 == local_9c) {
     std____cxx11__string___M_assign((string *)(puVar3 + uVar20 * 0x19 + 0xc));
@@ -4717,7 +4717,7 @@ LAB_00192dc4:
   }
   uVar12 = 0xfffffffe;
   if (DAT_004cfda8 == 0) {
-    uVar12 = FUN_0018e2c8();
+    uVar12 = zlog_get_pingpong();
   }
   puVar3[uVar20 * 0x19 + 0x12] = uVar12;
   puVar3[uVar20 * 0x19 + 0x13] = 0;
@@ -4725,7 +4725,7 @@ LAB_00192dc4:
   pthread_mutex_unlock(__mutex);
   iVar8 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
   if (iVar8 == 0) {
-    FUN_0018f7ec((char *)("zlog_open"));
+    zlog_info((char *)("zlog_open"));
     pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
     return uVar20 + 1;
   }
@@ -4734,8 +4734,8 @@ LAB_0019314a:
   std____throw_system_error(iVar8);
 }
 
-// ---- FUN_001931e4 @ 0x1931e4 [between]
-undefined1 * FUN_001931e4(undefined1 *param_1,undefined1 *param_2,undefined1 *param_3)
+// ---- zlog_parse_name_fields @ 0x1931e4 [between]
+undefined1 * zlog_parse_name_fields(undefined1 *param_1,undefined1 *param_2,undefined1 *param_3)
 
 {
   int iVar1;
@@ -4792,7 +4792,7 @@ LAB_0019324c:
   return (undefined1 *)(param_2);
 }
 
-// ---- FUN_0019325c @ 0x19325c [anchor]
+// ---- zlog_parse_dir @ 0x19325c [anchor]
 /* WARNING: Removing unreachable block (ram,0x00193512) */
 /* WARNING: Removing unreachable block (ram,0x00193a50) */
 /* WARNING: Removing unreachable block (ram,0x001941b2) */
@@ -4803,13 +4803,13 @@ LAB_0019324c:
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void FUN_0019325c(char *param_1)
+void zlog_parse_dir(char *param_1)
 
 {
   bool bVar1;
   bool bVar2;
   ostream *poVar3;
-  size_t sVar4;
+  size_t len;
   int iVar5;
   undefined4 *puVar6;
   _List_node_base **pp_Var7;
@@ -4869,21 +4869,21 @@ void FUN_0019325c(char *param_1)
   char local_4ac [8];
   char local_4a4 [8];
   char local_49c [8];
-  undefined4 auStack_494 [2];
-  undefined4 auStack_48c [2];
+  undefined4 log_msg_6 [2];
+  undefined4 log_msg_5 [2];
   _List_node_base *local_484;
   int *local_480;
   undefined1 local_47c;
   undefined1 local_47b;
-  int local_478;
+  int log_msg_4;
   int *local_474;
-  undefined4 local_46c;
+  undefined4 log_msg_3;
   int *local_468;
   undefined4 local_464;
-  uint *local_460;
+  uint *log_msg_2;
   uint local_45c;
   uint local_458 [4];
-  _List_node_base **local_448;
+  _List_node_base **log_msg;
   _List_node_base *local_444;
   _List_node_base *local_440 [4];
   _List_node_base *local_430;
@@ -4951,26 +4951,26 @@ void FUN_0019325c(char *param_1)
   
   local_320 = (__typeof__(local_320))((_List_node_base *)CONCAT22(PARTIAL2(local_320,2),CONCAT11(PARTIAL1(local_320,1),PARTIAL1(local_320,0))))
   ;
-  ceres_24f8a8((undefined4 *)((undefined4 *)&local_328),
+  glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_328),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x158)
               );
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_328)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&local_328)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"zlog parse dir=",0xf);
   if (param_1 == (char *)0x0) {
     std__ios__clear(poVar3 + *(int *)(*(int *)poVar3 + -0xc),
                     *(uint *)(poVar3 + *(int *)(*(int *)poVar3 + -0xc) + 0x14) | 1);
   }
   else {
-    sVar4 = strlen(param_1);
-    std____ostream_insert_char_std__char_traits_char(poVar3,param_1,sVar4);
+    len = strlen(param_1);
+    std____ostream_insert_char_std__char_traits_char(poVar3,param_1,len);
   }
-  ceres_24ff84((undefined4 *)((undefined4 *)&local_328));
+  glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_328));
   iVar5 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
   if (iVar5 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar5);
   }
-  FUN_00192528((int *)((int *)&DAT_004cfd90));
+  zlog_file_list_clear((int *)((int *)&DAT_004cfd90));
   (*(int *)&DAT_004cfd98) = 0;
   DAT_004cfd68 = 0;
   DAT_004cfd6c = 0;
@@ -4981,10 +4981,10 @@ void FUN_0019325c(char *param_1)
     pcVar11 = (__typeof__(pcVar11))((char *)0xffffffff);
   }
   else {
-    sVar4 = strlen(param_1);
-    pcVar11 = (__typeof__(pcVar11))(param_1 + sVar4);
+    len = strlen(param_1);
+    pcVar11 = (__typeof__(pcVar11))(param_1 + len);
   }
-  FUN_0018f0e4((uint *)((uint *)local_3a0),(undefined1 *)(param_1),(int)((int)pcVar11));
+  string_assign_range((uint *)((uint *)local_3a0),(undefined1 *)(param_1),(int)((int)pcVar11));
   local_388 = (__typeof__(local_388))((undefined1 **)0x0);
   local_384 = (__typeof__(local_384))((undefined1 **)0x0);
   local_380 = 0;
@@ -4993,10 +4993,10 @@ void FUN_0019325c(char *param_1)
   pcVar11 = (__typeof__(pcVar11))((char *)0xffffffff);
   local_378 = (__typeof__(local_378))(local_370);
   if (param_1 != (char *)0x0) {
-    sVar4 = strlen(param_1);
-    pcVar11 = (__typeof__(pcVar11))(param_1 + sVar4);
+    len = strlen(param_1);
+    pcVar11 = (__typeof__(pcVar11))(param_1 + len);
   }
-  FUN_0018f0e4((uint *)((uint *)&local_378),(undefined1 *)(param_1),(int)((int)pcVar11));
+  string_assign_range((uint *)((uint *)&local_378),(undefined1 *)(param_1),(int)((int)pcVar11));
   local_360 = 0;
   local_35c = 0;
   local_358 = 0;
@@ -5004,39 +5004,39 @@ void FUN_0019325c(char *param_1)
   libbacktrace_libstdcxx_3c83d4((int *)((int *)&local_378));
   libbacktrace_libstdcxx_3c6588((char *)(local_4ac),(undefined4)(&local_378));
   if ((byte)(local_4ac[0] + 1U) < 2) {
-    FUN_0004dfb4((undefined4 *)(&local_378));
+    fs_directory_iterator_dtor((undefined4 *)(&local_378));
   }
   else {
     pcVar11 = (__typeof__(pcVar11))((char *)0xffffffff);
     local_350 = (__typeof__(local_350))((_List_node_base *)local_348);
     if (param_1 != (char *)0x0) {
-      sVar4 = strlen(param_1);
-      pcVar11 = (__typeof__(pcVar11))(param_1 + sVar4);
+      len = strlen(param_1);
+      pcVar11 = (__typeof__(pcVar11))(param_1 + len);
     }
-    FUN_0018f0e4((uint *)((uint *)&local_350),(undefined1 *)(param_1),(int)((int)pcVar11));
+    string_assign_range((uint *)((uint *)&local_350),(undefined1 *)(param_1),(int)((int)pcVar11));
     local_338 = (__typeof__(local_338))((_List_node_base **)0x0);
     local_334 = (__typeof__(local_334))((_List_node_base **)0x0);
     local_330 = 0;
     local_32c = '\0';
     libbacktrace_libstdcxx_3c83d4((int *)((int *)&local_350));
     libbacktrace_libstdcxx_3c6588((char *)(local_4a4),(undefined4)(&local_350));
-    FUN_0004dfb4((undefined4 *)(&local_350));
-    FUN_0004dfb4((undefined4 *)(&local_378));
+    fs_directory_iterator_dtor((undefined4 *)(&local_350));
+    fs_directory_iterator_dtor((undefined4 *)(&local_378));
     if (local_4a4[0] == '\x02') {
       pcVar11 = (__typeof__(pcVar11))((char *)0xffffffff);
       local_328 = (__typeof__(local_328))((_List_node_base *)&local_320);
       if (param_1 != (char *)0x0) {
-        sVar4 = strlen(param_1);
-        pcVar11 = (__typeof__(pcVar11))(param_1 + sVar4);
+        len = strlen(param_1);
+        pcVar11 = (__typeof__(pcVar11))(param_1 + len);
       }
-      FUN_0018f0e4((uint *)((uint *)&local_328),(undefined1 *)(param_1),(int)((int)pcVar11));
+      string_assign_range((uint *)((uint *)&local_328),(undefined1 *)(param_1),(int)((int)pcVar11));
       local_310 = 0;
       local_30c = 0;
       local_308 = 0;
       local_304 = local_304 & 0xffffff00;
       libbacktrace_libstdcxx_3c83d4((int *)((int *)&local_328));
       libbacktrace_libstdcxx_3c5340((int *)((int *)&local_484),(undefined4 *)((undefined4 *)&local_328),(int)(0),(int *)((int *)0x0));
-      FUN_0004dfb4((undefined4 *)((undefined4 *)&local_328));
+      fs_directory_iterator_dtor((undefined4 *)((undefined4 *)&local_328));
       local_474 = (__typeof__(local_474))(local_480);
       if (local_480 != (int *)0x0) {
         piVar8 = (__typeof__(piVar8))(local_480 + 1);
@@ -5064,12 +5064,12 @@ void FUN_0019325c(char *param_1)
         DataMemoryBarrier(0x1b);
       }
       PARTIAL2(local_320,0) = CONCAT11(local_47b,local_47c);
-      local_46c = 0;
+      log_msg_3 = 0;
       local_468 = (__typeof__(local_468))((int *)0x0);
       local_464 = 0;
       libbacktrace_libstdcxx_3c2a1c((int)((int)&local_328));
       while (local_468 != local_474) {
-        puVar6 = (__typeof__(puVar6))((undefined4 *)libbacktrace_libstdcxx_3c2aa4((int *)(&local_478)));
+        puVar6 = (__typeof__(puVar6))((undefined4 *)libbacktrace_libstdcxx_3c2aa4((int *)(&log_msg_4)));
         libbacktrace_libstdcxx_3c6588((char *)(local_49c),(undefined4)(puVar6));
         uVar15 = local_458[0];
         if (local_49c[0] == '\x01') {
@@ -5077,7 +5077,7 @@ void FUN_0019325c(char *param_1)
           local_458[0] = uVar15 & 0xffffff00;
           local_45c = 0;
           p_Var13 = (__typeof__(p_Var13))((_List_node_base *)puVar6[1]);
-          local_460 = (__typeof__(local_460))(local_458);
+          log_msg_2 = (__typeof__(log_msg_2))(local_458);
           puVar21 = (__typeof__(puVar21))((undefined1 *)*puVar6);
           if (puVar21 != (undefined1 *)-(int)p_Var13 && puVar21 == (undefined1 *)0x0) {
             local_350 = (__typeof__(local_350))((_List_node_base *)local_348);
@@ -5128,7 +5128,7 @@ LAB_00193e4a:
           while( true ) {
             if (puVar23 == puVar26) break;
             if (pp_Var7 != (_List_node_base **)0x0) {
-              FUN_0018fa90((uint *)((uint *)pp_Var7),(undefined4 *)(puVar23));
+              path_join((uint *)((uint *)pp_Var7),(undefined4 *)(puVar23));
               pp_Var7[10] = (__typeof__(pp_Var7[10]))((_List_node_base *)puVar23[10]);
             }
             puVar23 = (__typeof__(puVar23))(puVar23 + 0xb);
@@ -5196,7 +5196,7 @@ LAB_00193e78:
 LAB_00193bae:
               p_Var13 = (__typeof__(p_Var13))(pp_Var7[1]);
               p_Var24 = (__typeof__(p_Var24))(*pp_Var7);
-              local_448 = (__typeof__(local_448))(local_440);
+              log_msg = (__typeof__(log_msg))(local_440);
               local_4dc = (__typeof__(local_4dc))(p_Var13);
               if (p_Var13 < (_List_node_base *)0x10) {
                 if (p_Var13 == (_List_node_base *)0x1) {
@@ -5207,14 +5207,14 @@ LAB_00193bae:
                 }
               }
               else {
-                local_448 = (__typeof__(local_448))((_List_node_base **)
-                            std____cxx11__string___M_create((uint *)&local_448,(uint)&local_4dc));
+                log_msg = (__typeof__(log_msg))((_List_node_base **)
+                            std____cxx11__string___M_create((uint *)&log_msg,(uint)&local_4dc));
                 local_440[0] = (__typeof__(local_440[0]))(local_4dc);
 LAB_001945f8:
-                memcpy(local_448,p_Var24,(size_t)p_Var13);
+                memcpy(log_msg,p_Var24,(size_t)p_Var13);
               }
               local_444 = (__typeof__(local_444))(local_4dc);
-              *(_List_node_base *)((int)local_448 + (int)local_4dc) = (_List_node_base)0x0;
+              *(_List_node_base *)((int)log_msg + (int)local_4dc) = (_List_node_base)0x0;
               uVar15 = puVar6[1];
               puVar21 = (__typeof__(puVar21))((undefined1 *)*puVar6);
               local_4d8 = uVar15;
@@ -5255,11 +5255,11 @@ LAB_00193c44:
                 bVar36 = true;
                 if (local_444 != (_List_node_base *)0x0) {
 LAB_00193c28:
-                  if (*(char *)local_448 != '0' || local_444 == (_List_node_base *)0x1) {
-                    p_Var24 = (__typeof__(p_Var24))((_List_node_base *)((int)local_448 + (int)local_444));
+                  if (*(char *)log_msg != '0' || local_444 == (_List_node_base *)0x1) {
+                    p_Var24 = (__typeof__(p_Var24))((_List_node_base *)((int)log_msg + (int)local_444));
                     p_Var13 = (__typeof__(p_Var13))((_List_node_base *)
-                              FUN_001931e4((undefined1 *)((undefined1 *)local_448),(undefined1 *)(p_Var24),(undefined1 *)(isdigit)));
-                    pp_Var7 = (__typeof__(pp_Var7))(local_448);
+                              zlog_parse_name_fields((undefined1 *)((undefined1 *)log_msg),(undefined1 *)(p_Var24),(undefined1 *)(isdigit)));
+                    pp_Var7 = (__typeof__(pp_Var7))(log_msg);
                     if (p_Var24 == p_Var13) {
                       piVar8 = (__typeof__(piVar8))(__errno_location());
                       iVar5 = *piVar8;
@@ -5290,7 +5290,7 @@ LAB_00193c52:
               puVar35 = (__typeof__(puVar35))((uint *)((int)local_378 + local_374));
               if (local_378 == puVar35) {
 LAB_00193f92:
-                std____cxx11__string___M_assign((string *)&local_460);
+                std____cxx11__string___M_assign((string *)&log_msg_2);
                 local_51c = (__typeof__(local_51c))((_List_node_base **)0x0);
                 local_520 = (__typeof__(local_520))((_List_node_base *)0x0);
               }
@@ -5511,11 +5511,11 @@ LAB_001947d4:
                 local_3e4 = local_4c8;
                 if (((((local_3fc == 0) || ((char)*local_400 == '0' && local_3fc != 1)) ||
                      (pcVar19 = (char *)((char *)((int)local_400 + local_3fc)),
-                     pcVar11 = (__typeof__(pcVar11))(FUN_001931e4((undefined1 *)((undefined1 *)local_400),(undefined1 *)(pcVar19),(undefined1 *)(isdigit))),
+                     pcVar11 = (__typeof__(pcVar11))(zlog_parse_name_fields((undefined1 *)((undefined1 *)local_400),(undefined1 *)(pcVar19),(undefined1 *)(isdigit))),
                      pcVar19 != pcVar11)) ||
                     ((local_3e4 == 0 || ((char)*local_3e8 == '0' && local_3e4 != 1)))) ||
                    (pcVar19 = (char *)((char *)((int)local_3e8 + local_3e4)),
-                   pcVar11 = (__typeof__(pcVar11))(FUN_001931e4((undefined1 *)((undefined1 *)local_3e8),(undefined1 *)(pcVar19),(undefined1 *)(isdigit))),
+                   pcVar11 = (__typeof__(pcVar11))(zlog_parse_name_fields((undefined1 *)((undefined1 *)local_3e8),(undefined1 *)(pcVar19),(undefined1 *)(isdigit))),
                    pcVar19 != pcVar11)) {
                   if (local_3e8 != local_3e0) {
                     operator_delete(local_3e8);
@@ -5529,16 +5529,16 @@ LAB_001947d4:
                   uVar15 = local_374;
                 }
                 local_3d0 = (__typeof__(local_3d0))(local_3c8);
-                FUN_0018f0e4((uint *)((uint *)&local_3d0),(undefined1 *)((undefined1 *)local_378),
+                string_assign_range((uint *)((uint *)&local_3d0),(undefined1 *)((undefined1 *)local_378),
                              (int)((int)((int)local_378 + uVar15)));
-                puVar35 = (__typeof__(puVar35))(local_460);
+                puVar35 = (__typeof__(puVar35))(log_msg_2);
                 if (local_3d0 == local_3c8) {
-                  std____cxx11__string___M_assign((string *)&local_460);
+                  std____cxx11__string___M_assign((string *)&log_msg_2);
                 }
                 else {
-                  if (local_460 != local_458) {
+                  if (log_msg_2 != local_458) {
                     local_45c = local_3cc;
-                    local_460 = (__typeof__(local_460))(local_3d0);
+                    log_msg_2 = (__typeof__(log_msg_2))(local_3d0);
                     uVar15 = local_458[0];
                     local_458[0] = local_3c8[0];
                     if (puVar35 != (uint *)0x0) {
@@ -5549,7 +5549,7 @@ LAB_001947d4:
                   }
                   local_458[0] = local_3c8[0];
                   local_45c = local_3cc;
-                  local_460 = (__typeof__(local_460))(local_3d0);
+                  log_msg_2 = (__typeof__(log_msg_2))(local_3d0);
                   local_3d0 = (__typeof__(local_3d0))(local_3c8);
                 }
 LAB_001948aa:
@@ -5581,17 +5581,17 @@ LAB_0019400c:
                   if (local_378 != local_370) {
                     operator_delete(local_378);
                   }
-                  if (local_448 != local_440) {
-                    operator_delete(local_448);
+                  if (log_msg != local_440) {
+                    operator_delete(log_msg);
                   }
-                  FUN_0004dfb4((undefined4 *)(&local_350));
-                  if (local_460 != local_458) {
-                    operator_delete(local_460);
+                  fs_directory_iterator_dtor((undefined4 *)(&local_350));
+                  if (log_msg_2 != local_458) {
+                    operator_delete(log_msg_2);
                   }
-                  libbacktrace_libstdcxx_3c2a1c((int)((int)&local_46c));
-                  libbacktrace_libstdcxx_3c2a1c((int)((int)&local_478));
+                  libbacktrace_libstdcxx_3c2a1c((int)((int)&log_msg_3));
+                  libbacktrace_libstdcxx_3c2a1c((int)((int)&log_msg_4));
                   libbacktrace_libstdcxx_3c2a1c((int)((int)&local_484));
-                  FUN_0004dfb4((undefined4 *)(local_3a0));
+                  fs_directory_iterator_dtor((undefined4 *)(local_3a0));
                   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
                     /* WARNING: Subroutine does not return */
                   __cxa_end_cleanup();
@@ -5628,7 +5628,7 @@ LAB_00194a80:
                 }
               }
               uVar15 = local_45c;
-              puVar35 = (__typeof__(puVar35))(local_460);
+              puVar35 = (__typeof__(puVar35))(log_msg_2);
               local_328 = (__typeof__(local_328))((_List_node_base *)0x0);
               local_324 = (__typeof__(local_324))((int *)0x0);
               local_31c = 0;
@@ -5638,14 +5638,14 @@ LAB_00194a80:
               local_430 = (__typeof__(local_430))((_List_node_base *)local_428);
               local_320 = (__typeof__(local_320))((_List_node_base *)local_318);
               local_2f8 = (__typeof__(local_2f8))((_List_node_base *)local_2f0);
-              if (local_460 != (uint *)-local_45c && local_460 == (uint *)0x0) {
+              if (log_msg_2 != (uint *)-local_45c && log_msg_2 == (uint *)0x0) {
                     /* WARNING: Subroutine does not return */
                 std____throw_logic_error("basic_string::_M_construct null not valid");
               }
               local_4bc = local_45c;
               if (local_45c < 0x10) {
                 if (local_45c == 1) {
-                  local_428[0] = CONCAT31(PARTIAL3(local_428[0],1),(char)*local_460);
+                  local_428[0] = CONCAT31(PARTIAL3(local_428[0],1),(char)*log_msg_2);
                 }
                 else if (local_45c != 0) {
                   goto LAB_00194584;
@@ -5865,8 +5865,8 @@ LAB_001944ee:
               if (local_378 != local_370) {
                 operator_delete(local_378);
               }
-              if (local_448 != local_440) {
-                operator_delete(local_448);
+              if (log_msg != local_440) {
+                operator_delete(log_msg);
               }
             }
           }
@@ -5899,7 +5899,7 @@ LAB_001944ee:
                           if (*(undefined4 **)((int)pvVar25 + 0x10) != puVar23) {
                             do {
                               puVar26 = (__typeof__(puVar26))(puVar6 + 0xb);
-                              FUN_0004dfb4((undefined4 *)(puVar6));
+                              fs_directory_iterator_dtor((undefined4 *)(puVar6));
                               puVar6 = (__typeof__(puVar6))(puVar26);
                             } while (puVar23 != puVar26);
                             puVar23 = (__typeof__(puVar23))(*(undefined4 **)((int)pvVar25 + 0x10));
@@ -5953,14 +5953,14 @@ LAB_001944ee:
           if (local_350 != (_List_node_base *)local_348) {
             operator_delete(local_350);
           }
-          if (local_460 != local_458) {
-            operator_delete(local_460);
+          if (log_msg_2 != local_458) {
+            operator_delete(log_msg_2);
           }
         }
-        libbacktrace_libstdcxx_3c4fa4((undefined4)(&local_478));
+        libbacktrace_libstdcxx_3c4fa4((undefined4)(&log_msg_4));
       }
-      libbacktrace_libstdcxx_3c2a1c((int)((int)&local_46c));
-      libbacktrace_libstdcxx_3c2a1c((int)((int)&local_478));
+      libbacktrace_libstdcxx_3c2a1c((int)((int)&log_msg_3));
+      libbacktrace_libstdcxx_3c2a1c((int)((int)&log_msg_4));
       libbacktrace_libstdcxx_3c2a1c((int)((int)&local_484));
     }
   }
@@ -5997,7 +5997,7 @@ LAB_00193654:
         if (local_328 != (_List_node_base *)&local_328) {
           p_Var28 = (__typeof__(p_Var28))((_List_node_base *)&local_328);
           do {
-            FUN_0018f158((_List_node_base *)(p_Var28),(_List_node_base *)((_List_node_base *)&local_350));
+            list_merge_by_name((_List_node_base *)(p_Var28),(_List_node_base *)((_List_node_base *)&local_350));
             std____detail___List_node_base__swap((_List_node_base *)&local_350,p_Var28);
             p_Var30 = (__typeof__(p_Var30))(p_Var28 + 0xc);
             p_Var24 = (__typeof__(p_Var24))(*(_List_node_base **)(p_Var28 + 8));
@@ -6018,7 +6018,7 @@ LAB_00193654:
     (*(_List_node_base **)&DAT_004cfd90) = (_List_node_base *)((_List_node_base *)&DAT_004cfd90);
     while( true ) {
       if (p_Var13 == p_Var24) break;
-      FUN_0018f158((_List_node_base *)(p_Var24),(_List_node_base *)(p_Var24 + -0xc));
+      list_merge_by_name((_List_node_base *)(p_Var24),(_List_node_base *)(p_Var24 + -0xc));
       p_Var24 = (__typeof__(p_Var24))(p_Var24 + 0xc);
     }
     puVar21 = (__typeof__(puVar21))(auStack_4c);
@@ -6072,20 +6072,20 @@ LAB_00193654:
       HintPreloadData(puVar21);
       puVar21 = (__typeof__(puVar21))(puVar21 + -0xc);
     } while (p_Var24 != (_List_node_base *)&local_328);
-    FUN_00192528((int *)((int *)&local_350));
+    zlog_file_list_clear((int *)((int *)&local_350));
   }
-  ceres_24f8a8((undefined4 *)(&local_448),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x13f)
               );
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_448)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"zlog info(",10);
   std____ostream_insert_char_std__char_traits_char(poVar3,"parse dir",9);
   std____ostream_insert_char_std__char_traits_char(poVar3,"):",2);
-  ceres_24ff84((undefined4 *)(&local_448));
-  ceres_24f8a8((undefined4 *)(&local_460),
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  glog_LogMessage_ctor((undefined4 *)(&log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x140)
               );
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_460)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_2)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"  size=",7);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1,poVar3)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"/",1);
@@ -6094,21 +6094,21 @@ LAB_00193654:
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1_01,poVar3)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"/",1);
   std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1_02,poVar3));
-  ceres_24ff84((undefined4 *)(&local_460));
-  ceres_24f8a8((undefined4 *)(&local_46c),
+  glog_LogMessage_dtor((undefined4 *)(&log_msg_2));
+  glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x143)
               );
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_46c)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"  history:",10);
-  ceres_24ff84((undefined4 *)(&local_46c));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
   if ((*(_List_node_base **)&DAT_004cfd90) != (_List_node_base *)&DAT_004cfd90) {
     iVar5 = 0;
     p_Var13 = (__typeof__(p_Var13))((*(_List_node_base **)&DAT_004cfd90));
     do {
-      ceres_24f8a8((undefined4 *)(&local_478),
+      glog_LogMessage_ctor((undefined4 *)(&log_msg_4),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                    (undefined4)(0x145));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_478)));
+      poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_4)));
       std____ostream_insert_char_std__char_traits_char(poVar3,"[",1);
       poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,iVar5));
       std____ostream_insert_char_std__char_traits_char(poVar3,"]name=",6);
@@ -6121,16 +6121,16 @@ LAB_00193654:
       std____ostream_insert_char_std__char_traits_char(poVar3,",size=",6);
       std__ostream___M_insert_unsigned_long((ulong)poVar3);
       iVar5 = iVar5 + 1;
-      ceres_24ff84((undefined4 *)(&local_478));
+      glog_LogMessage_dtor((undefined4 *)(&log_msg_4));
       p_Var13 = (__typeof__(p_Var13))(*(_List_node_base **)p_Var13);
     } while (p_Var13 != (_List_node_base *)&DAT_004cfd90);
   }
-  ceres_24f8a8((undefined4 *)(auStack_48c),
+  glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x149)
               );
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_48c)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"  current:",10);
-  ceres_24ff84((undefined4 *)(auStack_48c));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_5));
   iVar5 = (*(int *)&DAT_004cfda0);
   if ((*(int *)&DAT_004cfd9c) != (*(int *)&DAT_004cfda0)) {
     iVar22 = 1;
@@ -6138,10 +6138,10 @@ LAB_00193654:
     do {
       HintPreloadData(iVar14 + 0x110);
       if (*(int *)(iVar14 + 0x48) != -1) {
-        ceres_24f8a8((undefined4 *)(auStack_494),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_6),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc")
                      ,(undefined4)(0x14d));
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_494)));
+        poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
         std____ostream_insert_char_std__char_traits_char(poVar3,"[",1);
         poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,iVar22 + -1));
         std____ostream_insert_char_std__char_traits_char(poVar3,"]handle=",8);
@@ -6154,18 +6154,18 @@ LAB_00193654:
         std____ostream_insert_char_std__char_traits_char(poVar3,",size=",6);
         HintPreloadData(iVar14 + 0x114);
         std__ostream___M_insert_unsigned_long((ulong)poVar3);
-        ceres_24ff84((undefined4 *)(auStack_494));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_6));
       }
       iVar14 = iVar14 + 100;
       iVar22 = iVar22 + 1;
     } while (iVar5 != iVar14);
   }
-  FUN_0004dfb4((undefined4 *)(local_3a0));
+  fs_directory_iterator_dtor((undefined4 *)(local_3a0));
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
   return;
 }
 
-// ---- FUN_00194b18 @ 0x194b18 [between]
+// ---- zlog_pingpong_switch @ 0x194b18 [between]
 /* WARNING: Removing unreachable block (ram,0x00194d90) */
 /* WARNING: Removing unreachable block (ram,0x00194da0) */
 /* WARNING: Removing unreachable block (ram,0x00194dd2) */
@@ -6173,11 +6173,11 @@ LAB_00193654:
 /* WARNING: Removing unreachable block (ram,0x00194d12) */
 /* WARNING: Removing unreachable block (ram,0x00194d18) */
 
-uint FUN_00194b18(uint param_1)
+uint zlog_pingpong_switch(uint param_1)
 
 {
   undefined4 *puVar1;
-  int iVar2;
+  int lock_ret;
   int iVar3;
   undefined4 uVar4;
   undefined4 *puVar5;
@@ -6197,11 +6197,11 @@ uint FUN_00194b18(uint param_1)
   undefined4 local_3c;
   undefined4 local_38 [5];
   
-  iVar2 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
   iVar3 = (*(int *)&DAT_004cfdcc);
-  if (iVar2 != 0) {
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar2);
+    std____throw_system_error(lock_ret);
   }
   if (DAT_004cfd35 != '\0') {
     bVar8 = (*(uint *)&DAT_004cfd6c) <= DAT_004cfd54;
@@ -6232,7 +6232,7 @@ uint FUN_00194b18(uint param_1)
       std____cxx11__string___M_assign((string *)&local_70);
       std____cxx11__string___M_assign((string *)&local_58);
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
-      FUN_0019325c((char *)(local_58));
+      zlog_parse_dir((char *)(local_58));
       iVar3 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
       if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
@@ -6253,9 +6253,9 @@ uint FUN_00194b18(uint param_1)
           }
           if (-1 < *(int *)(psVar6 + 0x18)) {
             if (0 < *(int *)(psVar6 + 0x24)) {
-              FUN_0018f26c((int)((int)puVar7));
+              zlog_flush_handle_locked((int)((int)puVar7));
             }
-            FUN_00191e2c((undefined4 *)(puVar7));
+            zlog_release_buffer((undefined4 *)(puVar7));
             if (psVar6[0x2d] == (string)0x0) {
               psVar6[0x2d] = (string)0x1;
               *(int *)(psVar6 + -8) = *(int *)(psVar6 + -8) + 1;
@@ -6265,7 +6265,7 @@ uint FUN_00194b18(uint param_1)
               iVar3 = *(int *)(psVar6 + -4) + 1;
             }
             *(int *)(psVar6 + -4) = iVar3;
-            FUN_0019127c((int *)((int *)&local_40),(undefined4 *)((undefined4 *)&local_58),(undefined4 *)(puVar7 + 2));
+            zlog_make_file_name((int *)((int *)&local_40),(undefined4 *)((undefined4 *)&local_58),(undefined4 *)(puVar7 + 2));
             puVar5 = (__typeof__(puVar5))(*(undefined4 **)psVar6);
             if (local_40 == local_38) {
               std____cxx11__string___M_assign(psVar6);
@@ -6296,7 +6296,7 @@ LAB_00194c7e:
               operator_delete(local_40);
             }
             *(undefined4 *)(psVar6 + 0x1c) = 0;
-            uVar4 = FUN_0018e2c8();
+            uVar4 = zlog_get_pingpong();
             *(undefined4 *)(psVar6 + 0x18) = uVar4;
           }
           pthread_mutex_unlock(__mutex);
@@ -6329,14 +6329,14 @@ LAB_00194c7e:
   return 0;
 }
 
-// ---- FUN_00194e7c @ 0x194e7c [between]
+// ---- zlog_write @ 0x194e7c [between]
 /* WARNING: Removing unreachable block (ram,0x00195410) */
 /* WARNING: Removing unreachable block (ram,0x00195418) */
 /* WARNING: Removing unreachable block (ram,0x001953c0) */
 /* WARNING: Removing unreachable block (ram,0x00195374) */
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-size_t FUN_00194e7c(int param_1,int param_2,size_t param_3)
+size_t zlog_write(int param_1,int param_2,size_t param_3)
 
 {
   _List_node_base _Var1;
@@ -6464,7 +6464,7 @@ size_t FUN_00194e7c(int param_1,int param_2,size_t param_3)
             }
             iVar3 = (*(int *)&DAT_004cfd9c);
             iVar20 = (*(int *)&DAT_004cfd9c) + iVar8;
-            iVar17 = FUN_001909ac((int)(iVar7),(uint)(local_80));
+            iVar17 = zlog_remove_history((int)(iVar7),(uint)(local_80));
             if (iVar17 != 0) {
               if (DAT_004cfd5c == 0 && DAT_004cfd58 < local_80 + *(int *)(iVar20 + 0x4c)) {
                 iVar17 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
@@ -6568,7 +6568,7 @@ LAB_001953fe:
                 *(undefined4 *)((*(int *)&DAT_004cfd94) + 0x50) = 0xffffffff;
                 pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
                 *(int *)(iVar20 + 0x2c) = *(int *)(iVar20 + 0x2c) + 1;
-                FUN_00191a3c((int *)((int *)&local_40),(undefined4 *)((undefined4 *)(iVar20 + 8)));
+                zlog_next_file_name((int *)((int *)&local_40),(undefined4 *)((undefined4 *)(iVar20 + 8)));
                 puVar18 = (__typeof__(puVar18))(*(undefined4 **)(iVar20 + 0x30));
                 if (local_40 == local_38) {
                   std____cxx11__string___M_assign((string *)(iVar20 + 0x30));
@@ -6599,18 +6599,18 @@ LAB_00195316:
                   operator_delete(local_40);
                 }
                 *(undefined4 *)(iVar20 + 0x4c) = 0;
-                FUN_0018e2f0();
-                uVar6 = FUN_0018e2c8();
+                zlog_get_buffer_size();
+                uVar6 = zlog_get_pingpong();
                 *(undefined4 *)(iVar20 + 0x48) = uVar6;
                 iVar3 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
                 if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
                   std____throw_system_error(iVar3);
                 }
-                FUN_0018f7ec((char *)("check single size"));
+                zlog_info((char *)("check single size"));
                 pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
               }
-              uVar4 = FUN_0018e2dc();
+              uVar4 = zlog_get_handle_limit();
               if (0 < (int)uVar4) {
                 iVar3 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
                 if (iVar3 != 0) {
@@ -6636,38 +6636,38 @@ LAB_00195316:
       }
 LAB_00195120:
       pthread_mutex_unlock(__mutex);
-      FUN_00194b18((uint)(0));
+      zlog_pingpong_switch((uint)(0));
       return param_3;
     }
   }
   return 0xffffffff;
 }
 
-// ---- FUN_0019551c @ 0x19551c [anchor]
-undefined4 FUN_0019551c(void)
+// ---- zlog_pingpong_flush @ 0x19551c [anchor]
+undefined4 zlog_pingpong_flush(void)
 
 {
-  ostream *poVar1;
+  ostream *log_stream;
   uint uVar2;
   int va0;
-  undefined4 auStack_18 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_18),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x386)
               );
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-  std____ostream_insert_char_std__char_traits_char(poVar1,"zlog: pingpong flush",0x14);
-  ceres_24ff84((undefined4 *)(auStack_18));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"zlog: pingpong flush",0x14);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   va0 = 0;
   if (DAT_004cfd35 != '\0') {
-    uVar2 = FUN_00194b18((uint)(1));
+    uVar2 = zlog_pingpong_switch((uint)(1));
     if (uVar2 != 0) {
-      ceres_24f8a8((undefined4 *)(auStack_18),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                    (undefined4)(0x38b));
-      poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-      std____ostream_insert_char_std__char_traits_char(poVar1,"zlog: pingpong flush end",0x18);
-      ceres_24ff84((undefined4 *)(auStack_18));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"zlog: pingpong flush end",0x18);
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       return 0;
     }
     va0 = (int)DAT_004cfd35;
@@ -6676,13 +6676,13 @@ undefined4 FUN_0019551c(void)
   return 0xffffffff;
 }
 
-// ---- FUN_001955c8 @ 0x1955c8 [anchor]
-undefined4 FUN_001955c8(void)
+// ---- zlog_resume @ 0x1955c8 [anchor]
+undefined4 zlog_resume(void)
 
 {
   char cVar1;
   uint __n;
-  ostream *poVar2;
+  ostream *log_stream;
   undefined4 uVar3;
   undefined4 *puVar4;
   int iVar5;
@@ -6699,51 +6699,51 @@ undefined4 FUN_001955c8(void)
   int local_78;
   char local_74;
   int aiStack_70 [10];
-  undefined4 *local_48;
+  undefined4 *log_msg;
   uint local_44;
   undefined4 local_40 [8];
   
   if (DAT_004cfd34 == '\0') {
     return 0xffffffff;
   }
-  ceres_24f8a8((undefined4 *)(&local_48),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),(undefined4)(0x362)
               );
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_48)));
-  std____ostream_insert_char_std__char_traits_char(poVar2,"zlog_resume()",0xd);
-  ceres_24ff84((undefined4 *)(&local_48));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"zlog_resume()",0xd);
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   cVar1 = DAT_004cfd35;
   if (DAT_004cfda8 == 0) {
-    ceres_24f8a8((undefined4 *)(&local_48),
+    glog_LogMessage_ctor((undefined4 *)(&log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                  (undefined4)(0x364));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_48)));
-    std____ostream_insert_char_std__char_traits_char(poVar2," alreay running",0xf);
-    ceres_24ff84((undefined4 *)(&local_48));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream," alreay running",0xf);
+    glog_LogMessage_dtor((undefined4 *)(&log_msg));
     return 0xffffffff;
   }
   iVar5 = (int)DAT_004cfd35;
   if (iVar5 != 0) {
-    FUN_0019325c((char *)((*(char **)&DAT_004cfdb0)));
-    FUN_001909ac((int)(-1),(uint)(0));
+    zlog_parse_dir((char *)((*(char **)&DAT_004cfdb0)));
+    zlog_remove_history((int)(-1),(uint)(0));
     goto LAB_001956a4;
   }
   local_98[0] = (__typeof__(local_98[0]))(auStack_90);
-  FUN_0018f0e4((uint *)((uint *)local_98),(undefined1 *)((*(char **)&DAT_004cfdb0)),(int)((int)((*(char **)&DAT_004cfdb0) + (*(int *)&DAT_004cfdb4))));
+  string_assign_range((uint *)((uint *)local_98),(undefined1 *)((*(char **)&DAT_004cfdb0)),(int)((int)((*(char **)&DAT_004cfdb0) + (*(int *)&DAT_004cfdb4))));
   local_74 = cVar1;
   local_80 = iVar5;
   local_7c = iVar5;
   local_78 = iVar5;
   libbacktrace_libstdcxx_3c83d4((int *)((int *)local_98));
   libbacktrace_libstdcxx_3c8c80((int *)(aiStack_70),(int)((int)local_98));
-  libbacktrace_libstdcxx_3c8c80((int *)((int *)&local_48),(int)((int)aiStack_70));
+  libbacktrace_libstdcxx_3c8c80((int *)((int *)&log_msg),(int)((int)aiStack_70));
   __n = local_44;
-  puVar4 = (__typeof__(puVar4))(local_48);
+  puVar4 = (__typeof__(puVar4))(log_msg);
   local_b4 = local_44;
   local_b0 = (__typeof__(local_b0))(local_a8);
   if (local_44 < 0x10) {
     if (local_44 == 1) {
-      local_a8[0] = CONCAT31(PARTIAL3(local_a8[0],1),*(undefined1 *)local_48);
+      local_a8[0] = CONCAT31(PARTIAL3(local_a8[0],1),*(undefined1 *)log_msg);
     }
     else if (local_44 != 0) goto LAB_001957a2;
   }
@@ -6755,15 +6755,15 @@ LAB_001957a2:
   }
   *(undefined1 *)((int)local_b0 + local_b4) = 0;
   local_ac = local_b4;
-  FUN_0004dfb4((undefined4 *)(&local_48));
-  FUN_0004dfb4((undefined4 *)(aiStack_70));
-  FUN_0004dfb4((undefined4 *)(local_98));
-  FUN_0019325c((char *)((char *)local_b0));
+  fs_directory_iterator_dtor((undefined4 *)(&log_msg));
+  fs_directory_iterator_dtor((undefined4 *)(aiStack_70));
+  fs_directory_iterator_dtor((undefined4 *)(local_98));
+  zlog_parse_dir((char *)((char *)local_b0));
   if (local_b0 != local_a8) {
     operator_delete(local_b0);
   }
 LAB_001956a4:
-  FUN_001909ac((int)(-1),(uint)(0));
+  zlog_remove_history((int)(-1),(uint)(0));
   iVar5 = (*(int *)&DAT_004cfda0);
   DAT_004cfda8 = 0;
   if ((*(int *)&DAT_004cfda0) != (*(int *)&DAT_004cfd9c)) {
@@ -6776,107 +6776,107 @@ LAB_001956a4:
       }
       *(undefined4 *)(iVar6 + 0x2c) = 0;
       *(int *)(iVar6 + 0x28) = *(int *)(iVar6 + 0x28) + 1;
-      FUN_00191a3c((int *)((int *)&local_48),(undefined4 *)((undefined4 *)(iVar6 + 8)));
+      zlog_next_file_name((int *)((int *)&log_msg),(undefined4 *)((undefined4 *)(iVar6 + 8)));
       puVar4 = (__typeof__(puVar4))(*(undefined4 **)(iVar6 + 0x30));
-      if (local_48 == local_40) {
+      if (log_msg == local_40) {
         std____cxx11__string___M_assign((string *)(iVar6 + 0x30));
       }
       else {
         if ((undefined4 *)(iVar6 + 0x38) == puVar4) {
-          *(undefined4 **)(iVar6 + 0x30) = (__typeof__(*(undefined4 **)(iVar6 + 0x30)))(local_48);
+          *(undefined4 **)(iVar6 + 0x30) = (__typeof__(*(undefined4 **)(iVar6 + 0x30)))(log_msg);
           *(uint *)(iVar6 + 0x34) = local_44;
           *(undefined4 *)(iVar6 + 0x38) = local_40[0];
         }
         else {
-          *(undefined4 **)(iVar6 + 0x30) = (__typeof__(*(undefined4 **)(iVar6 + 0x30)))(local_48);
+          *(undefined4 **)(iVar6 + 0x30) = (__typeof__(*(undefined4 **)(iVar6 + 0x30)))(log_msg);
           uVar3 = *(undefined4 *)(iVar6 + 0x38);
           *(uint *)(iVar6 + 0x34) = local_44;
           *(undefined4 *)(iVar6 + 0x38) = local_40[0];
           if (puVar4 != (undefined4 *)0x0) {
-            local_48 = (__typeof__(local_48))(puVar4);
+            log_msg = (__typeof__(log_msg))(puVar4);
             local_40[0] = uVar3;
             goto LAB_00195710;
           }
         }
-        local_48 = (__typeof__(local_48))(local_40);
+        log_msg = (__typeof__(log_msg))(local_40);
       }
 LAB_00195710:
       local_44 = 0;
-      *(undefined1 *)local_48 = 0;
-      if (local_48 != local_40) {
-        operator_delete(local_48);
+      *(undefined1 *)log_msg = 0;
+      if (log_msg != local_40) {
+        operator_delete(log_msg);
       }
       *(undefined4 *)(iVar6 + 0x4c) = 0;
       iVar7 = iVar6 + 100;
-      uVar3 = FUN_0018e2c8();
+      uVar3 = zlog_get_pingpong();
       *(undefined1 *)(iVar6 + 0x5c) = 1;
       *(undefined4 *)(iVar6 + 0x48) = uVar3;
       iVar6 = iVar7;
     } while (iVar5 != iVar7);
   }
 LAB_0019573a:
-  FUN_000f2370();
+  adebug_set_mode_local();
   iVar5 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
   if (iVar5 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar5);
   }
-  FUN_0018f7ec((char *)("zlog_resume"));
+  zlog_info((char *)("zlog_resume"));
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
   return 0;
 }
 
-// ---- FUN_00195890 @ 0x195890 [anchor]
-void FUN_00195890(undefined4 *param_1)
+// ---- zlog_check_mount_point @ 0x195890 [anchor]
+void zlog_check_mount_point(undefined4 *param_1)
 
 {
   bool bVar1;
   int iVar2;
   ostream *poVar3;
-  longlong lVar4;
-  longlong lVar5;
+  longlong t_start;
+  longlong t_end;
   ulonglong uVar6;
-  undefined4 auStack_28 [3];
+  undefined4 log_msg [3];
   
-  lVar4 = FUN_0004be44();
-  while (iVar2 = FUN_0004b548((char *)((char *)*param_1)), iVar2 == 0) {
-    lVar5 = FUN_0004be44();
-    iVar2 = (int)((ulonglong)(lVar5 - lVar4) >> 0x20);
+  t_start = now_ms();
+  while (iVar2 = IsMountPoint((char *)((char *)*param_1)), iVar2 == 0) {
+    t_end = now_ms();
+    iVar2 = (int)((ulonglong)(t_end - t_start) >> 0x20);
     bVar1 = iVar2 == 0;
     if (iVar2 == 0) {
-      bVar1 = (uint)(lVar5 - lVar4) < 30000000;
+      bVar1 = (uint)(t_end - t_start) < 30000000;
     }
     if (!bVar1) break;
-    FUN_0004be64((int)(200));
+    sleep_ms((int)(200));
   }
-  iVar2 = FUN_0004b548((char *)((char *)*param_1));
-  lVar5 = FUN_0004be44();
-  uVar6 = __aeabi_uldivmod(lVar5 - lVar4,1000);
+  iVar2 = IsMountPoint((char *)((char *)*param_1));
+  t_end = now_ms();
+  uVar6 = __aeabi_uldivmod(t_end - t_start,1000);
   printf("check_mount_point(ms=%d,ret=%d)\n",(int)uVar6,iVar2);
   if (iVar2 == 0) {
     return;
   }
-  bVar1 = FUN_0004cf20((char *)((*(char **)&DAT_004cfdb0)));
+  bVar1 = AmMkdirRecursive((char *)((*(char **)&DAT_004cfdb0)));
   if (bVar1) {
-    FUN_001955c8();
-    ceres_24f8a8((undefined4 *)(auStack_28),
+    zlog_resume();
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/zlog.cc"),
                  (undefined4)(0x2c5));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar3,"check_mount_point(ms=",0x15);
-    lVar5 = FUN_0004be44();
-    uVar6 = __aeabi_uldivmod(lVar5 - lVar4,1000);
+    t_end = now_ms();
+    uVar6 = __aeabi_uldivmod(t_end - t_start,1000);
     poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,(int)uVar6));
     std____ostream_insert_char_std__char_traits_char(poVar3,")",1);
-    ceres_24ff84((undefined4 *)(auStack_28));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     return;
   }
   printf("create %s fail",(*(char **)&DAT_004cfdb0));
   return;
 }
 
-// ---- FUN_00195998 @ 0x195998 [boundary]
-undefined4 FUN_00195998(void)
+// ---- zlog_resume_wrapper @ 0x195998 [boundary]
+undefined4 zlog_resume_wrapper(void)
 
 {
   undefined4 uVar1;
@@ -6884,11 +6884,11 @@ undefined4 FUN_00195998(void)
   if (DAT_004cfd35 == '\0') {
     return 0xffffffff;
   }
-  uVar1 = FUN_001955c8();
+  uVar1 = zlog_resume();
   return uVar1;
 }
 
-// ---- FUN_001959b0 @ 0x1959b0 [boundary]
+// ---- zlog_init @ 0x1959b0 [boundary]
 /* REVIEW(float-cast): pcode has 0 int->float and 2 float->int reinterpret casts; rewrote 0 and 0 */
 
 /* WARNING: Removing unreachable block (ram,0x0019664a) */
@@ -6897,7 +6897,7 @@ undefined4 FUN_00195998(void)
 /* WARNING: Removing unreachable block (ram,0x00196436) */
 /* WARNING: Type propagation algorithm not settling */
 
-undefined4 FUN_001959b0(void)
+undefined4 zlog_init(void)
 
 {
   undefined1 uVar1;
@@ -6906,11 +6906,11 @@ undefined4 FUN_001959b0(void)
   undefined1 *puVar4;
   char cVar5;
   bool bVar6;
-  uint uVar7;
+  uint env_flag;
   int iVar8;
   undefined4 *puVar9;
   int extraout_r0 = 0; /* register value undefined in the original */
-  undefined4 *puVar10;
+  undefined4 *new_obj;
   undefined4 *puVar11;
   uint ******ppppppuVar12;
   uint ******ppppppuVar13;
@@ -6990,11 +6990,11 @@ undefined4 FUN_001959b0(void)
   undefined4 local_38;
   undefined1 local_34;
   
-  uVar7 = FUN_0004badc((char *)("HOSLAM_ENABLE_ZLOG"),(uint)(0));
-  DAT_004cfd34 = (char)uVar7;
-  uVar7 = FUN_0004badc((char *)("HOSLAM_ENABLE_ZLOG_PINGPONG"),(uint)(0));
-  DAT_004cfd35 = (char)uVar7;
-  printf("zlog enable=%d, pingpong=%d\n",(int)DAT_004cfd34,uVar7);
+  env_flag = getenv_bool((char *)("HOSLAM_ENABLE_ZLOG"),(uint)(0));
+  DAT_004cfd34 = (char)env_flag;
+  env_flag = getenv_bool((char *)("HOSLAM_ENABLE_ZLOG_PINGPONG"),(uint)(0));
+  DAT_004cfd35 = (char)env_flag;
+  printf("zlog enable=%d, pingpong=%d\n",(int)DAT_004cfd34,env_flag);
   if (DAT_004cfd34 == '\0') {
     DAT_004cfd38 = (__typeof__(DAT_004cfd38))((code *)&LAB_0018f0ac_1);
     DAT_004cfd3c = (__typeof__(DAT_004cfd3c))((code *)&LAB_0018f0a8_1);
@@ -7003,18 +7003,18 @@ undefined4 FUN_001959b0(void)
     DAT_004cfd48 = (__typeof__(DAT_004cfd48))((code *)&LAB_0018f068_1);
     return 0;
   }
-  DAT_004cfd38 = (__typeof__(DAT_004cfd38))(FUN_00192b38);
-  DAT_004cfd3c = (__typeof__(DAT_004cfd3c))(FUN_00194e7c);
-  DAT_004cfd40 = (__typeof__(DAT_004cfd40))(FUN_0019202c);
-  DAT_004cfd44 = (__typeof__(DAT_004cfd44))(FUN_0018f414);
-  DAT_004cfd48 = (__typeof__(DAT_004cfd48))(FUN_0018f464);
-  bVar6 = FUN_0004be1c();
-  if ((bVar6) && (uVar7 = FUN_0004d7fc(), uVar7 == 0)) {
+  DAT_004cfd38 = (__typeof__(DAT_004cfd38))(zlog_open);
+  DAT_004cfd3c = (__typeof__(DAT_004cfd3c))(zlog_write);
+  DAT_004cfd40 = (__typeof__(DAT_004cfd40))(zlog_close);
+  DAT_004cfd44 = (__typeof__(DAT_004cfd44))(zlog_flush);
+  DAT_004cfd48 = (__typeof__(DAT_004cfd48))(zlog_remove);
+  bVar6 = is_debug_enabled();
+  if ((bVar6) && (env_flag = log_dir_ok(), env_flag == 0)) {
     puts("zlog log dir fail");
     return 0xffffffff;
   }
   if (DAT_004cfd35 == '\0') {
-    FUN_0004d808((uint *)((uint *)&local_58));
+    get_debug_dir((uint *)((uint *)&local_58));
     pppppuVar25 = (__typeof__(pppppuVar25))((*(uint ******)&DAT_004cfdb8));
     ppppppuVar12 = (__typeof__(ppppppuVar12))((*(uint *******)&DAT_004cfdb0));
     if (local_58 == (uint ******)&local_50) {
@@ -7075,10 +7075,10 @@ LAB_0019660a:
     libbacktrace_libstdcxx_3c8c80((int *)((int *)&local_80),(int)((int)&local_a8));
     libbacktrace_libstdcxx_3c8c80((int *)((int *)local_1b0),(int)((int)&local_80));
     local_f8 = (__typeof__(local_f8))(local_f0);
-    FUN_0018f1d8((uint *)((uint *)&local_f8),(undefined1 *)((undefined1 *)local_58),(int)((int)((int)local_58 + (int)local_54)));
-    FUN_0004dfb4((undefined4 *)(local_1b0));
-    FUN_0004dfb4((undefined4 *)(&local_80));
-    FUN_0004dfb4((undefined4 *)(&local_a8));
+    string_assign_range_2((uint *)((uint *)&local_f8),(undefined1 *)((undefined1 *)local_58),(int)((int)((int)local_58 + (int)local_54)));
+    fs_directory_iterator_dtor((undefined4 *)(local_1b0));
+    fs_directory_iterator_dtor((undefined4 *)(&local_80));
+    fs_directory_iterator_dtor((undefined4 *)(&local_a8));
     pppppuVar25 = (__typeof__(pppppuVar25))(local_f4);
     puVar4 = (__typeof__(puVar4))(local_f8);
     local_58 = (__typeof__(local_58))(local_1a8);
@@ -7111,21 +7111,21 @@ LAB_00196626:
     libbacktrace_libstdcxx_3c83d4((int *)((int *)local_1b0));
     libbacktrace_libstdcxx_3c6588((char *)((char *)&local_160),(undefined4)(local_1b0));
     if ((byte)((char)local_160 + 1U) < 2) {
-      FUN_0004dfb4((undefined4 *)(local_1b0));
+      fs_directory_iterator_dtor((undefined4 *)(local_1b0));
     }
     else {
-      FUN_00191d98((uint *)((uint *)local_1ac),(undefined4 *)(local_1a0));
+      string_copy((uint *)((uint *)local_1ac),(undefined4 *)(local_1a0));
       libbacktrace_libstdcxx_3c6588((char *)((char *)&local_178),(undefined4)(local_1ac));
       cVar5 = (char)local_178;
-      FUN_0004dfb4((undefined4 *)(local_1ac));
-      FUN_0004dfb4((undefined4 *)(local_1b0));
+      fs_directory_iterator_dtor((undefined4 *)(local_1ac));
+      fs_directory_iterator_dtor((undefined4 *)(local_1b0));
       if (cVar5 == '\x02') {
         local_148 = (__typeof__(local_148))((uint *******)0x0);
         local_144 = (__typeof__(local_144))((uint *******)0x0);
         local_140[0] = (__typeof__(local_140[0]))((uint *******)0x0);
-        FUN_00191d98((uint *)((uint *)&local_a8),(undefined4 *)(local_1a0));
+        string_copy((uint *)((uint *)&local_a8),(undefined4 *)(local_1a0));
         libbacktrace_libstdcxx_3c5340((int *)((int *)&local_120),(undefined4 *)(&local_a8),(int)(0),(int *)((int *)0x0));
-        FUN_0004dfb4((undefined4 *)(&local_a8));
+        fs_directory_iterator_dtor((undefined4 *)(&local_a8));
         if (local_11c != (uint *****)0x0) {
           pppppuVar25 = (__typeof__(pppppuVar25))(local_11c + 1);
           DataMemoryBarrier(0x1b);
@@ -7164,11 +7164,11 @@ LAB_00196626:
           if (((char)local_190 == '\x02') &&
              (libbacktrace_libstdcxx_3c6228((undefined4)(puVar9)), extraout_r0 != 0)) {
             if (local_144 == local_140[0]) {
-              FUN_00192608((int *)((int *)&local_148),(undefined4 *)(puVar9));
+              vector_string_realloc_append_2((int *)((int *)&local_148),(undefined4 *)(puVar9));
             }
             else {
               if (local_144 != (uint *******)0x0) {
-                FUN_0018fa90((uint *)((uint *)local_144),(undefined4 *)(puVar9));
+                path_join((uint *)((uint *)local_144),(undefined4 *)(puVar9));
               }
               local_144 = (__typeof__(local_144))(local_144 + 10);
             }
@@ -7202,7 +7202,7 @@ LAB_00196570:
             }
             *(undefined1 *)((int)local_d0 + (int)local_194) = 0;
             local_cc = (__typeof__(local_cc))(local_194);
-            FUN_0018e5d8((char *)((char *)local_d0));
+            ulog_remove_hoslam((char *)((char *)local_d0));
             if ((uint ********)local_d0 != local_c8) {
               operator_delete(local_d0);
             }
@@ -7215,7 +7215,7 @@ LAB_00196570:
           if (local_148 != local_144) {
             do {
               pppppppuVar24 = (__typeof__(pppppppuVar24))(pppppppuVar20 + 10);
-              FUN_0004dfb4((undefined4 *)(pppppppuVar20));
+              fs_directory_iterator_dtor((undefined4 *)(pppppppuVar20));
               pppppppuVar20 = (__typeof__(pppppppuVar20))(pppppppuVar24);
             } while (pppppppuVar23 != pppppppuVar24);
             pppppppuVar24 = (__typeof__(pppppppuVar24))(local_148);
@@ -7230,7 +7230,7 @@ LAB_00196570:
     if (local_f8 == local_f0) goto LAB_00195dae;
   }
   else {
-    FUN_0004b9d4((uint *)((uint *)&local_190));
+    get_log_dir_2((uint *)((uint *)&local_190));
     iVar8 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cfd78);
     puVar4 = (__typeof__(puVar4))(local_190);
     if (iVar8 != 0) {
@@ -7264,13 +7264,13 @@ LAB_001965ea:
     local_144 = (__typeof__(local_144))(local_194);
     libbacktrace_libstdcxx_3c83d4((int *)((int *)&local_148));
     local_120 = (__typeof__(local_120))((uint ******)&local_118);
-    FUN_0018f0e4((uint *)((uint *)&local_120),(undefined1 *)(&DAT_003e0a54),(int)(0x3e0a57));
+    string_assign_range((uint *)((uint *)&local_120),(undefined1 *)(&DAT_003e0a54),(int)(0x3e0a57));
     local_108 = 0;
     local_104 = 0;
     local_100 = 0;
     local_fc = 0;
     libbacktrace_libstdcxx_3c83d4((int *)((int *)&local_120));
-    FUN_0018fa90((uint *)((uint *)&local_80),(undefined4 *)(&local_148));
+    path_join((uint *)((uint *)&local_80),(undefined4 *)(&local_148));
     if ((((local_7c != (uint *****)0x0) &&
          (((undefined1 *)((int)local_80 + (int)local_7c))[-1] != '/')) &&
         (local_11c != (uint *****)0x0)) && (*(char *)local_120 != '/')) {
@@ -7287,10 +7287,10 @@ LAB_001965ea:
     }
     std____cxx11__string___M_append((char *)&local_80,(uint)local_120);
     libbacktrace_libstdcxx_3c83d4((int *)((int *)&local_80));
-    FUN_0018fa90((uint *)((uint *)&local_f8),(undefined4 *)(&local_80));
-    FUN_0004dfb4((undefined4 *)(&local_80));
+    path_join((uint *)((uint *)&local_f8),(undefined4 *)(&local_80));
+    fs_directory_iterator_dtor((undefined4 *)(&local_80));
     local_178 = (__typeof__(local_178))(local_170);
-    FUN_0018f1d8((uint *)((uint *)&local_178),(undefined1 *)(local_f8),(int)((int)((int)local_f4 + (int)local_f8)));
+    string_assign_range_2((uint *)((uint *)&local_178),(undefined1 *)(local_f8),(int)((int)((int)local_f4 + (int)local_f8)));
     pppppuVar25 = (__typeof__(pppppuVar25))((*(uint ******)&DAT_004cfdb8));
     ppppppuVar12 = (__typeof__(ppppppuVar12))((*(uint *******)&DAT_004cfdb0));
     if (local_178 == local_170) {
@@ -7318,16 +7318,16 @@ LAB_00195c5c:
     if (local_178 != local_170) {
       operator_delete(local_178);
     }
-    FUN_0004dfb4((undefined4 *)(&local_f8));
-    FUN_0004dfb4((undefined4 *)(&local_120));
+    fs_directory_iterator_dtor((undefined4 *)(&local_f8));
+    fs_directory_iterator_dtor((undefined4 *)(&local_120));
     local_d0 = (__typeof__(local_d0))((uint *******)local_c8);
-    FUN_0018f0e4((uint *)((uint *)&local_d0),(undefined1 *)(&DAT_003e0a58),(int)(0x3e0a5b));
+    string_assign_range((uint *)((uint *)&local_d0),(undefined1 *)(&DAT_003e0a58),(int)(0x3e0a5b));
     local_b8 = (__typeof__(local_b8))((uint ****)0x0);
     local_b4 = 0;
     local_b0 = 0;
     local_ac = 0;
     libbacktrace_libstdcxx_3c83d4((int *)((int *)&local_d0));
-    FUN_0018fa90((uint *)((uint *)&local_58),(undefined4 *)(&local_148));
+    path_join((uint *)((uint *)&local_58),(undefined4 *)(&local_148));
     if (((local_54 != (uint *****)0x0) && (((char *)((int)local_58 + (int)local_54))[-1] != '/')) &&
        ((local_cc != (uint *******)0x0 && (*(char *)local_d0 != '/')))) {
       pppppuVar25 = (__typeof__(pppppuVar25))((uint *****)((int)local_54 + 1));
@@ -7346,10 +7346,10 @@ LAB_00195c5c:
     }
     std____cxx11__string___M_append((char *)&local_58,(uint)local_d0);
     libbacktrace_libstdcxx_3c83d4((int *)((int *)&local_58));
-    FUN_0018fa90((uint *)((uint *)&local_a8),(undefined4 *)(&local_58));
-    FUN_0004dfb4((undefined4 *)(&local_58));
+    path_join((uint *)((uint *)&local_a8),(undefined4 *)(&local_58));
+    fs_directory_iterator_dtor((undefined4 *)(&local_58));
     local_160 = (__typeof__(local_160))((char *)local_158);
-    FUN_0018f1d8((uint *)((uint *)&local_160),(undefined1 *)((undefined1 *)local_a8),(int)((int)((int)local_a4 + (int)local_a8)));
+    string_assign_range_2((uint *)((uint *)&local_160),(undefined1 *)((undefined1 *)local_a8),(int)((int)((int)local_a4 + (int)local_a8)));
     uVar21 = (*(undefined4 *)&DAT_004cfdd0);
     pcVar3 = (__typeof__(pcVar3))((*(char **)&DAT_004cfdc8));
     if (local_160 == (char *)local_158) {
@@ -7377,27 +7377,27 @@ LAB_00195d3c:
     if (local_160 != (char *)local_158) {
       operator_delete(local_160);
     }
-    FUN_0004dfb4((undefined4 *)(&local_a8));
-    FUN_0004dfb4((undefined4 *)(&local_d0));
+    fs_directory_iterator_dtor((undefined4 *)(&local_a8));
+    fs_directory_iterator_dtor((undefined4 *)(&local_d0));
     printf("zlog: pingpong curr=%s,next=%s\n",(*(uint *******)&DAT_004cfdb0),(*(char **)&DAT_004cfdc8));
-    bVar6 = FUN_0004cf20((char *)((char *)(*(uint *******)&DAT_004cfdb0)));
+    bVar6 = AmMkdirRecursive((char *)((char *)(*(uint *******)&DAT_004cfdb0)));
     if (!bVar6) {
       printf("create %s fail",(*(uint *******)&DAT_004cfdb0));
 LAB_001964b2:
       puts("zlog create curr & next dir fail");
-      FUN_0004dfb4((undefined4 *)(&local_148));
+      fs_directory_iterator_dtor((undefined4 *)(&local_148));
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
       if (local_190 != auStack_188) {
         operator_delete(local_190);
       }
       return 0xffffffff;
     }
-    bVar6 = FUN_0004cf20((char *)((*(char **)&DAT_004cfdc8)));
+    bVar6 = AmMkdirRecursive((char *)((*(char **)&DAT_004cfdc8)));
     if (!bVar6) {
       printf("create %s fail",(*(char **)&DAT_004cfdc8));
       goto LAB_001964b2;
     }
-    FUN_0004dfb4((undefined4 *)(&local_148));
+    fs_directory_iterator_dtor((undefined4 *)(&local_148));
     pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cfd78);
     if (local_190 == auStack_188) goto LAB_00195dae;
   }
@@ -7407,11 +7407,11 @@ LAB_00195dae:
   local_1a8 = (__typeof__(local_1a8))((uint ******)&local_50);
   local_1ac = (__typeof__(local_1ac))((uint *****)&local_80);
   local_1b0 = (__typeof__(local_1b0))((uint ******)&local_58);
-  FUN_0004bb00((char *)("HOSLAM_ZLOG_FILE_SIZE"));
+  getenv_double((char *)("HOSLAM_ZLOG_FILE_SIZE"));
   uVar29 = __aeabi_f2ulz((uint)(extraout_s0 * 1024.0 * 1024.0));
   (*(undefined4 *)&DAT_004cfd5c) = (undefined4)(uVar29 >> 0x20);
   (*(undefined4 *)&DAT_004cfd58) = (undefined4)uVar29;
-  FUN_0004bb00((char *)("HOSLAM_ZLOG_TOTAL_SIZE"));
+  getenv_double((char *)("HOSLAM_ZLOG_TOTAL_SIZE"));
   uVar29 = __aeabi_f2ulz((uint)(extraout_s0_00 * 1024.0 * 1024.0));
   (*(undefined4 *)&DAT_004cfd54) = (undefined4)(uVar29 >> 0x20);
   (*(undefined4 *)&DAT_004cfd50) = (undefined4)uVar29;
@@ -7425,11 +7425,11 @@ LAB_00195dae:
   (*(undefined4 *)&DAT_004cfd70) = 0;
   (*(undefined4 *)&DAT_004cfd74) = 0;
   if ((uint)(((int)(*(undefined4 **)&DAT_004cfda4) - (int)(*(undefined4 **)&DAT_004cfd9c) >> 2) * -0x3d70a3d7) < 0xc) {
-    puVar10 = (__typeof__(puVar10))(operator_new(0x4b0));
+    new_obj = (__typeof__(new_obj))(operator_new(0x4b0));
     if (puVar9 != puVar2) {
       puVar17 = (__typeof__(puVar17))(puVar9 + 0xe);
-      puVar14 = (__typeof__(puVar14))(puVar10 + 0xe);
-      puVar11 = (__typeof__(puVar11))(puVar10);
+      puVar14 = (__typeof__(puVar14))(new_obj + 0xe);
+      puVar11 = (__typeof__(puVar11))(new_obj);
       do {
         if (puVar11 != (undefined4 *)0x0) {
           uVar21 = puVar17[-0xe];
@@ -7552,40 +7552,40 @@ LAB_00195dae:
     if (puVar11 != (undefined4 *)0x0) {
       operator_delete(puVar11);
     }
-    (*(undefined4 **)&DAT_004cfda0) = (undefined4 *)((undefined4 *)((int)puVar10 + ((int)puVar2 - (int)puVar9)));
-    (*(undefined4 **)&DAT_004cfda4) = (undefined4 *)(puVar10 + 300);
-    (*(undefined4 **)&DAT_004cfd9c) = (undefined4 *)(puVar10);
+    (*(undefined4 **)&DAT_004cfda0) = (undefined4 *)((undefined4 *)((int)new_obj + ((int)puVar2 - (int)puVar9)));
+    (*(undefined4 **)&DAT_004cfda4) = (undefined4 *)(new_obj + 300);
+    (*(undefined4 **)&DAT_004cfd9c) = (undefined4 *)(new_obj);
   }
   DAT_004cfda8 = 1;
   local_58 = (__typeof__(local_58))(local_1a8);
   local_54 = (__typeof__(local_54))((uint *****)0x0);
   local_50 = (__typeof__(local_50))((uint *****)((uint)local_50 & 0xffffff00));
-  FUN_0004bb40((uint *)((uint *)local_1a0),(char *)("HOSLAM_ZLOG_MOUNT_POINT"),(undefined4 *)(local_1b0));
+  getenv_string((uint *)((uint *)local_1a0),(char *)("HOSLAM_ZLOG_MOUNT_POINT"),(undefined4 *)(local_1b0));
   if (local_58 != local_1a8) {
     operator_delete(local_58);
   }
   if (local_f4 == (uint *****)0x0) {
-    bVar6 = FUN_0004cf20((char *)((char *)(*(uint *******)&DAT_004cfdb0)));
+    bVar6 = AmMkdirRecursive((char *)((char *)(*(uint *******)&DAT_004cfdb0)));
     if (bVar6) {
       if (DAT_004cfd35 == 0) {
         DAT_004cfda8 = (int)DAT_004cfd35;
-        FUN_00191d98((uint *)((uint *)&local_a8),(undefined4 *)(&DAT_004cfdb0));
+        string_copy((uint *)((uint *)&local_a8),(undefined4 *)(&DAT_004cfdb0));
         libbacktrace_libstdcxx_3c8c80((int *)((int *)local_1ac),(int)((int)&local_a8));
         libbacktrace_libstdcxx_3c8c80((int *)((int *)local_1b0),(int)((int)local_1ac));
         local_d0 = (__typeof__(local_d0))((uint *******)local_c8);
-        FUN_0018f1d8((uint *)((uint *)&local_d0),(undefined1 *)((undefined1 *)local_58),(int)((int)local_54 + (int)local_58));
-        FUN_0004dfb4((undefined4 *)(local_1b0));
-        FUN_0004dfb4((undefined4 *)(local_1ac));
-        FUN_0004dfb4((undefined4 *)(&local_a8));
-        FUN_0019325c((char *)((char *)local_d0));
-        FUN_001909ac((int)(-1),(uint)(0));
+        string_assign_range_2((uint *)((uint *)&local_d0),(undefined1 *)((undefined1 *)local_58),(int)((int)local_54 + (int)local_58));
+        fs_directory_iterator_dtor((undefined4 *)(local_1b0));
+        fs_directory_iterator_dtor((undefined4 *)(local_1ac));
+        fs_directory_iterator_dtor((undefined4 *)(&local_a8));
+        zlog_parse_dir((char *)((char *)local_d0));
+        zlog_remove_history((int)(-1),(uint)(0));
         if ((uint ********)local_d0 != local_c8) {
           operator_delete(local_d0);
         }
       }
       else {
-        FUN_0019325c((char *)((char *)(*(uint *******)&DAT_004cfdb0)));
-        FUN_001909ac((int)(-1),(uint)(0));
+        zlog_parse_dir((char *)((char *)(*(uint *******)&DAT_004cfdb0)));
+        zlog_remove_history((int)(-1),(uint)(0));
       }
     }
     else {
@@ -7596,8 +7596,8 @@ LAB_00195dae:
     pppppppuVar20 = (__typeof__(pppppppuVar20))((uint *******)local_c8);
     local_148 = (__typeof__(local_148))((uint *******)0x0);
     local_d0 = (__typeof__(local_d0))(pppppppuVar20);
-    FUN_0018f0e4((uint *)((uint *)&local_d0),(undefined1 *)(local_f8),(int)((int)((int)local_f4 + (int)local_f8)));
-    local_b8 = (__typeof__(local_b8))((uint ****)(FUN_00195890));
+    string_assign_range((uint *)((uint *)&local_d0),(undefined1 *)(local_f8),(int)((int)((int)local_f4 + (int)local_f8)));
+    local_b8 = (__typeof__(local_b8))((uint ****)(zlog_check_mount_point));
     local_58 = (__typeof__(local_58))(operator_new(0x20));
     pppppppuVar24 = (__typeof__(pppppppuVar24))(&local_a8);
     if (local_d0 == pppppppuVar20) {

@@ -3,8 +3,8 @@
 // Address range 0x18b280-0x18d738, 17 functions; attribution evidence: anchor 5, between 7, boundary 5
 #include "decomp.hpp"
 
-// ---- FUN_0018b280 @ 0x18b280 [boundary]
-void FUN_0018b280(int *param_1,int param_2)
+// ---- SimpleLog_set_file @ 0x18b280 [boundary]
+void SimpleLog_set_file(int *param_1,int param_2)
 
 {
   *(undefined4 *)(param_2 + 0x14) = 0;
@@ -12,8 +12,8 @@ void FUN_0018b280(int *param_1,int param_2)
   return;
 }
 
-// ---- FUN_0018b2cc @ 0x18b2cc [boundary]
-_State * FUN_0018b2cc(_State *param_1)
+// ---- thread_state_deleting_dtor_simplelog @ 0x18b2cc [boundary]
+_State * thread_state_deleting_dtor_simplelog(_State *param_1)
 
 {
   *(undefined1 **)param_1 = (__typeof__(*(undefined1 **)param_1))(&DAT_004646f8);
@@ -25,7 +25,7 @@ _State * FUN_0018b2cc(_State *param_1)
 // ---- SimpleLog_vf00 @ 0x18b2f4 [boundary]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 * SimpleLog_vf00(undefined4 *param_1)
+undefined4 * SimpleLog_vf00(undefined4 *self)
 
 {
   int *piVar1;
@@ -46,61 +46,61 @@ undefined4 * SimpleLog_vf00(undefined4 *param_1)
   bool bVar16;
   bool bVar17;
   
-  *(undefined1 *)(param_1 + 0x17) = 1;
-  *param_1 = &PTR_SimpleLog_vf00_1_00464718;
-  if (param_1[0x18] != 0) {
+  *(undefined1 *)(self + 0x17) = 1;
+  *self = &PTR_SimpleLog_vf00_1_00464718;
+  if (self[0x18] != 0) {
     std__thread__join();
   }
-  param_1[0x70] = &DAT_0046241c;
-  param_1[0x21bc] = &DAT_00462430;
-  param_1[0x93] = &PTR_ulog_filebuf_vf00_1_00463b20;
-  if ((undefined4 *)param_1[0xb5] != param_1 + 0xb7) {
-    operator_delete((undefined4 *)param_1[0xb5]);
+  self[0x70] = &DAT_0046241c;
+  self[0x21bc] = &DAT_00462430;
+  self[0x93] = &PTR_ulog_filebuf_vf00_1_00463b20;
+  if ((undefined4 *)self[0xb5] != self + 0xb7) {
+    operator_delete((undefined4 *)self[0xb5]);
   }
-  param_1[0x93] = std__ios_base__Init__Init;
+  self[0x93] = std__ios_base__Init__Init;
   std__filebuf__close();
-  std____basic_file_char______basic_file((__basic_file_char *)(param_1 + 0xa1));
-  param_1[0x93] = link;
-  std__locale___locale((locale *)(param_1 + 0x9a));
-  param_1[0x71] = std__ios_base__Init__Init;
-  param_1[0x70] = &DAT_004644a8;
-  param_1[0x21bc] = &DAT_004644bc;
+  std____basic_file_char______basic_file((__basic_file_char *)(self + 0xa1));
+  self[0x93] = link;
+  std__locale___locale((locale *)(self + 0x9a));
+  self[0x71] = std__ios_base__Init__Init;
+  self[0x70] = &DAT_004644a8;
+  self[0x21bc] = &DAT_004644bc;
   std__filebuf__close();
-  std____basic_file_char______basic_file((__basic_file_char *)(param_1 + 0x7f));
-  param_1[0x71] = link;
-  std__locale___locale((locale *)(param_1 + 0x78));
-  param_1[0x70] = &DAT_00464480;
-  param_1[0x21bc] = pwrite;
-  std__ios_base___ios_base((ios_base *)(param_1 + 0x21bc));
-  param_1[0x2b] = fprintf;
-  param_1[0x4e] = std__streambuf__setp;
-  param_1[0x2c] = std__ios_base__Init__Init;
+  std____basic_file_char______basic_file((__basic_file_char *)(self + 0x7f));
+  self[0x71] = link;
+  std__locale___locale((locale *)(self + 0x78));
+  self[0x70] = &DAT_00464480;
+  self[0x21bc] = pwrite;
+  std__ios_base___ios_base((ios_base *)(self + 0x21bc));
+  self[0x2b] = fprintf;
+  self[0x4e] = std__streambuf__setp;
+  self[0x2c] = std__ios_base__Init__Init;
   std__filebuf__close();
-  std____basic_file_char______basic_file((__basic_file_char *)(param_1 + 0x3a));
-  param_1[0x2c] = link;
-  std__locale___locale((locale *)(param_1 + 0x33));
+  std____basic_file_char______basic_file((__basic_file_char *)(self + 0x3a));
+  self[0x2c] = link;
+  std__locale___locale((locale *)(self + 0x33));
   uVar2 = cfsetispeed;
   iVar3 = *(int *)(_stringstream + -0xc);
-  param_1[0x2b] = _stringstream;
-  *(undefined4 *)((int)param_1 + iVar3 + 0xac) = uVar2;
-  param_1[0x4e] = pwrite;
-  std__ios_base___ios_base((ios_base *)(param_1 + 0x4e));
-  if ((undefined4 *)param_1[0x20] != param_1 + 0x22) {
-    operator_delete((undefined4 *)param_1[0x20]);
+  self[0x2b] = _stringstream;
+  *(undefined4 *)((int)self + iVar3 + 0xac) = uVar2;
+  self[0x4e] = pwrite;
+  std__ios_base___ios_base((ios_base *)(self + 0x4e));
+  if ((undefined4 *)self[0x20] != self + 0x22) {
+    operator_delete((undefined4 *)self[0x20]);
   }
-  if ((undefined4 *)param_1[0x1a] != param_1 + 0x1c) {
-    operator_delete((undefined4 *)param_1[0x1a]);
+  if ((undefined4 *)self[0x1a] != self + 0x1c) {
+    operator_delete((undefined4 *)self[0x1a]);
   }
-  if (param_1[0x18] != 0) {
+  if (self[0x18] != 0) {
                     /* WARNING: Subroutine does not return */
     std__terminate();
   }
-  piVar4 = (__typeof__(piVar4))((int *)param_1[0x12]);
-  piVar13 = (__typeof__(piVar13))((int *)param_1[0x16]);
-  iVar9 = param_1[0xf];
-  iVar3 = param_1[0x11];
-  iVar14 = param_1[0x13];
-  iVar11 = param_1[0x14];
+  piVar4 = (__typeof__(piVar4))((int *)self[0x12]);
+  piVar13 = (__typeof__(piVar13))((int *)self[0x16]);
+  iVar9 = self[0xf];
+  iVar3 = self[0x11];
+  iVar14 = self[0x13];
+  iVar11 = self[0x14];
   piVar1 = (__typeof__(piVar1))(piVar4);
   while (piVar1 = (int *)(piVar1 + 1), piVar1 < piVar13) {
     iVar5 = *piVar1;
@@ -146,12 +146,12 @@ undefined4 * SimpleLog_vf00(undefined4 *param_1)
       } while (iVar14 != iVar11);
     }
   }
-  pvVar15 = (__typeof__(pvVar15))((void *)param_1[0xd]);
+  pvVar15 = (__typeof__(pvVar15))((void *)self[0xd]);
   if (pvVar15 != (void *)0x0) {
-    puVar8 = (__typeof__(puVar8))((undefined4 *)param_1[0x12]);
-    puVar10 = (__typeof__(puVar10))((undefined4 *)(param_1[0x16] + 4));
+    puVar8 = (__typeof__(puVar8))((undefined4 *)self[0x12]);
+    puVar10 = (__typeof__(puVar10))((undefined4 *)(self[0x16] + 4));
     if (puVar8 < puVar10) {
-      puVar12 = (__typeof__(puVar12))((undefined4 *)(param_1[0x16] + -0x18));
+      puVar12 = (__typeof__(puVar12))((undefined4 *)(self[0x16] + -0x18));
       puVar7 = (__typeof__(puVar7))(puVar8 + 1);
       bVar17 = puVar7 <= puVar12;
       bVar16 = puVar12 == puVar7;
@@ -182,12 +182,12 @@ LAB_0018b54c:
         operator_delete((void *)*puVar8);
         puVar8 = (__typeof__(puVar8))(puVar7);
       }
-      pvVar15 = (__typeof__(pvVar15))((void *)param_1[0xd]);
+      pvVar15 = (__typeof__(pvVar15))((void *)self[0xd]);
     }
     operator_delete(pvVar15);
   }
-  glog_250ae8((undefined4 *)(param_1));
-  return (undefined4 *)(param_1);
+  glog_LogSink_dtor((undefined4 *)(self));
+  return (undefined4 *)(self);
 }
 
 // ---- SimpleLog_vf01 @ 0x18b5c4 [boundary]
@@ -199,8 +199,8 @@ undefined4 * SimpleLog_vf01(undefined4 *param_1)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_0018b5dc @ 0x18b5dc [boundary]
-uint * FUN_0018b5dc(uint *param_1)
+// ---- string_vformat @ 0x18b5dc [boundary]
+uint * string_vformat(uint *param_1)
 
 {
   uint __n;
@@ -234,8 +234,8 @@ LAB_0018b612:
   return (uint *)(param_1);
 }
 
-// ---- FUN_0018b654 @ 0x18b654 [anchor]
-void FUN_0018b654(int param_1)
+// ---- SimpleLog_open_files @ 0x18b654 [anchor]
+void SimpleLog_open_files(int self)
 
 {
   undefined4 *puVar1;
@@ -253,31 +253,31 @@ void FUN_0018b654(int param_1)
   undefined4 uStack_5c;
   undefined1 *local_58 [2];
   undefined1 auStack_50 [16];
-  undefined4 *local_40;
+  undefined4 *log_msg;
   undefined4 local_3c;
   undefined4 local_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  if (*(char *)(param_1 + 100) == '\0') {
+  if (*(char *)(self + 100) == '\0') {
     return;
   }
-  if (0 < *(int *)(param_1 + 0xa4)) {
+  if (0 < *(int *)(self + 0xa4)) {
     iVar4 = 0;
     do {
-      FUN_0018b5dc((uint *)((uint *)local_58));
+      string_vformat((uint *)((uint *)local_58));
       puVar1 = (__typeof__(puVar1))((undefined4 *)
                std____cxx11__string___M_replace
-                         ((uint)local_58,0,(char *)0x0,*(uint *)(param_1 + 0x68)));
+                         ((uint)local_58,0,(char *)0x0,*(uint *)(self + 0x68)));
       puVar5 = (__typeof__(puVar5))(puVar1 + 2);
-      local_40 = (__typeof__(local_40))((undefined4 *)*puVar1);
-      if (local_40 == puVar5) {
+      log_msg = (__typeof__(log_msg))((undefined4 *)*puVar1);
+      if (log_msg == puVar5) {
         local_38 = *puVar5;
         uStack_34 = puVar1[3];
         uStack_30 = puVar1[4];
         uStack_2c = puVar1[5];
-        local_40 = (__typeof__(local_40))(&local_38);
+        log_msg = (__typeof__(log_msg))(&local_38);
       }
       else {
         local_38 = puVar1[2];
@@ -287,7 +287,7 @@ void FUN_0018b654(int param_1)
       *puVar1 = puVar5;
       puVar1[1] = 0;
       puVar1 = (__typeof__(puVar1))((undefined4 *)
-               std____cxx11__string___M_append((char *)&local_40,*(uint *)(param_1 + 0x80)));
+               std____cxx11__string___M_append((char *)&log_msg,*(uint *)(self + 0x80)));
       pcVar3 = (__typeof__(pcVar3))((char *)(puVar1 + 2));
       local_70 = (__typeof__(local_70))((char *)*puVar1);
       if (local_70 == pcVar3) {
@@ -304,28 +304,28 @@ void FUN_0018b654(int param_1)
       *puVar1 = pcVar3;
       *(undefined1 *)(puVar1 + 2) = 0;
       puVar1[1] = 0;
-      if (local_40 != &local_38) {
-        operator_delete(local_40);
+      if (log_msg != &local_38) {
+        operator_delete(log_msg);
       }
       if (local_58[0] != auStack_50) {
         operator_delete(local_58[0]);
       }
-      uVar6 = FUN_0004cce8((undefined4 *)(&local_70));
-      if ((int)(uVar6 >> 0x20) == 0 && (uint)uVar6 < *(uint *)(param_1 + 0xa0)) {
-        *(int *)(param_1 + 0x98) = iVar4;
-        iVar4 = std__filebuf__open(param_1 + 0xb0,local_70,0x15);
+      uVar6 = AmFileSize((undefined4 *)(&local_70));
+      if ((int)(uVar6 >> 0x20) == 0 && (uint)uVar6 < *(uint *)(self + 0xa0)) {
+        *(int *)(self + 0x98) = iVar4;
+        iVar4 = std__filebuf__open(self + 0xb0,local_70,0x15);
         if (iVar4 == 0) {
-          iVar4 = *(int *)(*(int *)(param_1 + 0xac) + -0xc) + param_1 + 0xac;
+          iVar4 = *(int *)(*(int *)(self + 0xac) + -0xc) + self + 0xac;
           std__ios__clear(iVar4,*(uint *)(iVar4 + 0x14) | 4);
         }
         else {
-          std__ios__clear(*(int *)(*(int *)(param_1 + 0xac) + -0xc) + param_1 + 0xac,0);
+          std__ios__clear(*(int *)(*(int *)(self + 0xac) + -0xc) + self + 0xac,0);
         }
         iVar4 = std____basic_file_char___is_open();
-        ceres_24f8a8((undefined4 *)(&local_40),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/simple_log.cc")
                      ,(undefined4)(0xc9));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_40)));
+        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
         std____ostream_insert_char_std__char_traits_char(poVar2,"simplelog: app open ",0x14);
         poVar2 = (__typeof__(poVar2))(std____ostream_insert_char_std__char_traits_char(poVar2,local_70,local_6c));
         if (iVar4 == 0) {
@@ -337,7 +337,7 @@ void FUN_0018b654(int param_1)
           pcVar3 = (__typeof__(pcVar3))(" OK");
         }
         std____ostream_insert_char_std__char_traits_char(poVar2,pcVar3,iVar4);
-        ceres_24ff84((undefined4 *)(&local_40));
+        glog_LogMessage_dtor((undefined4 *)(&log_msg));
         printf("simplelog: app open %s %s\n",local_70,pcVar3);
         goto LAB_0018b932;
       }
@@ -345,21 +345,21 @@ void FUN_0018b654(int param_1)
         operator_delete(local_70);
       }
       iVar4 = iVar4 + 1;
-    } while (iVar4 < *(int *)(param_1 + 0xa4));
+    } while (iVar4 < *(int *)(self + 0xa4));
   }
   local_7c = (__typeof__(local_7c))(auStack_50);
-  *(undefined4 *)(param_1 + 0x98) = 0;
-  FUN_0018b5dc((uint *)((uint *)local_58));
+  *(undefined4 *)(self + 0x98) = 0;
+  string_vformat((uint *)((uint *)local_58));
   puVar1 = (__typeof__(puVar1))((undefined4 *)
-           std____cxx11__string___M_replace((uint)local_58,0,(char *)0x0,*(uint *)(param_1 + 0x68)));
+           std____cxx11__string___M_replace((uint)local_58,0,(char *)0x0,*(uint *)(self + 0x68)));
   puVar5 = (__typeof__(puVar5))(puVar1 + 2);
-  local_40 = (__typeof__(local_40))((undefined4 *)*puVar1);
-  if (local_40 == puVar5) {
+  log_msg = (__typeof__(log_msg))((undefined4 *)*puVar1);
+  if (log_msg == puVar5) {
     local_38 = *puVar5;
     uStack_34 = puVar1[3];
     uStack_30 = puVar1[4];
     uStack_2c = puVar1[5];
-    local_40 = (__typeof__(local_40))(&local_38);
+    log_msg = (__typeof__(log_msg))(&local_38);
   }
   else {
     local_38 = puVar1[2];
@@ -369,7 +369,7 @@ void FUN_0018b654(int param_1)
   *puVar1 = puVar5;
   puVar1[1] = 0;
   puVar1 = (__typeof__(puVar1))((undefined4 *)
-           std____cxx11__string___M_append((char *)&local_40,*(uint *)(param_1 + 0x80)));
+           std____cxx11__string___M_append((char *)&log_msg,*(uint *)(self + 0x80)));
   pcVar3 = (__typeof__(pcVar3))((char *)(puVar1 + 2));
   local_70 = (__typeof__(local_70))((char *)*puVar1);
   if (local_70 == pcVar3) {
@@ -386,25 +386,25 @@ void FUN_0018b654(int param_1)
   *puVar1 = pcVar3;
   *(undefined1 *)(puVar1 + 2) = 0;
   puVar1[1] = 0;
-  if (local_40 != &local_38) {
-    operator_delete(local_40);
+  if (log_msg != &local_38) {
+    operator_delete(log_msg);
   }
   if (local_58[0] != local_7c) {
     operator_delete(local_58[0]);
   }
-  iVar4 = std__filebuf__open(param_1 + 0xb0,local_70,0x16);
+  iVar4 = std__filebuf__open(self + 0xb0,local_70,0x16);
   if (iVar4 == 0) {
-    iVar4 = *(int *)(*(int *)(param_1 + 0xac) + -0xc) + param_1 + 0xac;
+    iVar4 = *(int *)(*(int *)(self + 0xac) + -0xc) + self + 0xac;
     std__ios__clear(iVar4,*(uint *)(iVar4 + 0x14) | 4);
   }
   else {
-    std__ios__clear(*(int *)(*(int *)(param_1 + 0xac) + -0xc) + param_1 + 0xac,0);
+    std__ios__clear(*(int *)(*(int *)(self + 0xac) + -0xc) + self + 0xac,0);
   }
   iVar4 = std____basic_file_char___is_open();
-  ceres_24f8a8((undefined4 *)(&local_40),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/simple_log.cc")
                ,(undefined4)(0xd3));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_40)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"simplelog: ate open ",0x14);
   poVar2 = (__typeof__(poVar2))(std____ostream_insert_char_std__char_traits_char(poVar2,local_70,local_6c));
   if (iVar4 == 0) {
@@ -416,7 +416,7 @@ void FUN_0018b654(int param_1)
     pcVar3 = (__typeof__(pcVar3))(" OK");
   }
   std____ostream_insert_char_std__char_traits_char(poVar2,pcVar3,iVar4);
-  ceres_24ff84((undefined4 *)(&local_40));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   printf("simplelog: ate open %s %s\n",local_70,pcVar3);
 LAB_0018b932:
   if (local_70 != (char *)&local_68) {
@@ -425,8 +425,8 @@ LAB_0018b932:
   return;
 }
 
-// ---- FUN_0018ba24 @ 0x18ba24 [anchor]
-void FUN_0018ba24(int param_1)
+// ---- SimpleLog_rotate @ 0x18ba24 [anchor]
+void SimpleLog_rotate(int self)
 
 {
   int iVar1;
@@ -454,24 +454,24 @@ void FUN_0018ba24(int param_1)
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  if (*(char *)(param_1 + 100) != '\0') {
-    iVar6 = param_1 + 0xac;
+  if (*(char *)(self + 100) != '\0') {
+    iVar6 = self + 0xac;
     iVar1 = std____basic_file_char___is_open();
     if ((iVar1 == 0) ||
-       (std__ostream__tellp(), bVar8 = *(uint *)(param_1 + 0xa0) < local_80,
+       (std__ostream__tellp(), bVar8 = *(uint *)(self + 0xa0) < local_80,
        (int)(-(uint)bVar8 - iStack_7c) < 0 !=
        (SBORROW4(0,iStack_7c) != SBORROW4(-iStack_7c,(uint)bVar8)))) {
       iVar1 = std__filebuf__close();
       if (iVar1 == 0) {
-        iVar1 = *(int *)(*(int *)(param_1 + 0xac) + -0xc) + iVar6;
+        iVar1 = *(int *)(*(int *)(self + 0xac) + -0xc) + iVar6;
         std__ios__clear(iVar1,*(uint *)(iVar1 + 0x14) | 4);
       }
-      lVar9 = __aeabi_idivmod(*(int *)(param_1 + 0x98) + 1,*(int *)(param_1 + 0xa4));
-      *(int *)(param_1 + 0x98) = (int)((ulonglong)lVar9 >> 0x20);
-      FUN_0018b5dc((uint *)((uint *)local_58));
+      lVar9 = __aeabi_idivmod(*(int *)(self + 0x98) + 1,*(int *)(self + 0xa4));
+      *(int *)(self + 0x98) = (int)((ulonglong)lVar9 >> 0x20);
+      string_vformat((uint *)((uint *)local_58));
       puVar2 = (__typeof__(puVar2))((undefined4 *)
                std____cxx11__string___M_replace
-                         ((uint)local_58,0,(char *)0x0,*(uint *)(param_1 + 0x68)));
+                         ((uint)local_58,0,(char *)0x0,*(uint *)(self + 0x68)));
       puVar7 = (__typeof__(puVar7))(puVar2 + 2);
       local_40 = (__typeof__(local_40))((undefined4 *)*puVar2);
       if (local_40 == puVar7) {
@@ -489,7 +489,7 @@ void FUN_0018ba24(int param_1)
       *puVar2 = puVar7;
       puVar2[1] = 0;
       puVar2 = (__typeof__(puVar2))((undefined4 *)
-               std____cxx11__string___M_append((char *)&local_40,*(uint *)(param_1 + 0x80)));
+               std____cxx11__string___M_append((char *)&local_40,*(uint *)(self + 0x80)));
       pcVar5 = (__typeof__(pcVar5))((char *)(puVar2 + 2));
       local_70 = (__typeof__(local_70))((char *)*puVar2);
       if (local_70 == pcVar5) {
@@ -512,19 +512,19 @@ void FUN_0018ba24(int param_1)
       if (local_58[0] != auStack_50) {
         operator_delete(local_58[0]);
       }
-      iVar3 = std__filebuf__open(param_1 + 0xb0,local_70,0x16);
+      iVar3 = std__filebuf__open(self + 0xb0,local_70,0x16);
       if (iVar3 == 0) {
-        iVar6 = *(int *)(*(int *)(param_1 + 0xac) + -0xc) + iVar6;
+        iVar6 = *(int *)(*(int *)(self + 0xac) + -0xc) + iVar6;
         std__ios__clear(iVar6,*(uint *)(iVar6 + 0x14) | 4);
       }
       else {
-        std__ios__clear(*(int *)(*(int *)(param_1 + 0xac) + -0xc) + iVar6,0);
+        std__ios__clear(*(int *)(*(int *)(self + 0xac) + -0xc) + iVar6,0);
       }
       iVar6 = std____basic_file_char___is_open();
-      FUN_0004ca48((undefined4 *)(&local_40),
+      SimpleLog_new_message((undefined4 *)(&local_40),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/simple_log.cc")
                    ,(undefined4)(0xdf),(int)(2));
-      poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)local_40)));
+      poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)local_40)));
       std____ostream_insert_char_std__char_traits_char(poVar4,"simplelog: switch to ",0x15);
       poVar4 = (__typeof__(poVar4))(std____ostream_insert_char_std__char_traits_char(poVar4,local_70,iVar1));
       if (iVar6 == 0) {
@@ -538,7 +538,7 @@ void FUN_0018ba24(int param_1)
       std____ostream_insert_char_std__char_traits_char(poVar4,pcVar5,iVar1);
       puVar2 = (__typeof__(puVar2))(local_40);
       if (local_40 != (undefined4 *)0x0) {
-        ceres_24ff84((undefined4 *)(local_40));
+        glog_LogMessage_dtor((undefined4 *)(local_40));
         operator_delete_ov2(puVar2,8);
       }
       printf("simplelog: switch to %s %s\n",local_70,pcVar5);
@@ -550,11 +550,11 @@ void FUN_0018ba24(int param_1)
   return;
 }
 
-// ---- FUN_0018bc7c @ 0x18bc7c [between]
-void FUN_0018bc7c(int param_1,int *param_2)
+// ---- SimpleLog_write_locked @ 0x18bc7c [between]
+void SimpleLog_write_locked(int self,int *param_2)
 
 {
-  bool bVar1;
+  bool debug_enabled;
   int iVar2;
   int extraout_r0 = 0; /* register value undefined in the original */
   uint uVar3;
@@ -581,39 +581,39 @@ void FUN_0018bc7c(int param_1,int *param_2)
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  iVar2 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x1c));
+  iVar2 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x1c));
   if (iVar2 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar2);
   }
-  if (*(char *)(param_1 + 100) != '\0') {
-    iVar2 = *(int *)(param_1 + 0x9c) + param_2[1];
-    *(int *)(param_1 + 0x9c) = iVar2;
-    if (*(int *)(param_1 + 0xa8) <= iVar2) {
+  if (*(char *)(self + 100) != '\0') {
+    iVar2 = *(int *)(self + 0x9c) + param_2[1];
+    *(int *)(self + 0x9c) = iVar2;
+    if (*(int *)(self + 0xa8) <= iVar2) {
       iVar2 = std____basic_file_char___is_open();
       if (iVar2 != 0) {
         std__ostream__flush();
       }
-      FUN_0018ba24((int)(param_1));
-      *(undefined4 *)(param_1 + 0x9c) = 0;
+      SimpleLog_rotate((int)(self));
+      *(undefined4 *)(self + 0x9c) = 0;
     }
     iVar2 = std____basic_file_char___is_open();
     if (iVar2 != 0) {
-      std__ostream__write((char *)(param_1 + 0xac),*param_2);
+      std__ostream__write((char *)(self + 0xac),*param_2);
     }
   }
-  FUN_0018ff48();
-  uVar3 = FUN_0004badc((char *)("HOSLAM_ENABLE_ZLOG_DEBUG"),(uint)(0));
-  bVar1 = FUN_0004be1c();
-  if (!bVar1) goto LAB_0018bd0a;
+  zlog_is_pingpong();
+  uVar3 = getenv_bool((char *)("HOSLAM_ENABLE_ZLOG_DEBUG"),(uint)(0));
+  debug_enabled = is_debug_enabled();
+  if (!debug_enabled) goto LAB_0018bd0a;
   if (extraout_r0 == 0) {
     uVar3 = uVar3 | 1;
   }
   if ((uVar3 & 0xff) == 0) goto LAB_0018bd0a;
   iVar2 = std____basic_file_char___is_open();
   if (iVar2 == 0) {
-    FUN_0004d808((uint *)((uint *)&local_88));
-    FUN_0004bec4((uint *)((uint *)&local_70));
+    get_debug_dir((uint *)((uint *)&local_88));
+    timestamp_string((uint *)((uint *)&local_70));
     if (local_88 == local_80) {
       local_80[0] = 0xf;
     }
@@ -630,7 +630,7 @@ LAB_0018bd92:
       puVar4 = (__typeof__(puVar4))((undefined4 *)std____cxx11__string___M_append((char *)&local_88,(uint)local_70));
     }
     local_8c = (__typeof__(local_8c))(local_68);
-    local_90 = (__typeof__(local_90))((int *)(param_1 + 0x1c0));
+    local_90 = (__typeof__(local_90))((int *)(self + 0x1c0));
     puVar5 = (__typeof__(puVar5))(puVar4 + 2);
     if ((undefined4 *)*puVar4 == puVar5) {
       local_50 = *puVar5;
@@ -668,7 +668,7 @@ LAB_0018bd92:
     *(undefined1 *)(puVar4 + 2) = 0;
     *puVar4 = puVar5;
     puVar4[1] = 0;
-    FUN_0018e338((int *)(local_90),(undefined4 *)(&local_40),(uint)(0x14));
+    string_append_cstr((int *)(local_90),(undefined4 *)(&local_40),(uint)(0x14));
     if (local_40 != &local_38) {
       operator_delete(local_40);
     }
@@ -684,20 +684,20 @@ LAB_0018bd92:
     iVar2 = std____basic_file_char___is_open();
     if (iVar2 == 0) goto LAB_0018bd0a;
   }
-  local_90 = (__typeof__(local_90))((int *)(param_1 + 0x1c0));
+  local_90 = (__typeof__(local_90))((int *)(self + 0x1c0));
   std__ostream__write((char *)local_90,*param_2);
 LAB_0018bd0a:
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x1c));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x1c));
   return;
 }
 
-// ---- FUN_0018bf00 @ 0x18bf00 [between]
+// ---- SimpleLog_write @ 0x18bf00 [between]
 /* WARNING: Removing unreachable block (ram,0x0018c0d4) */
 /* WARNING: Removing unreachable block (ram,0x0018c0e0) */
 /* WARNING: Removing unreachable block (ram,0x0018c0ec) */
 /* WARNING: Removing unreachable block (ram,0x0018c0ce) */
 
-void FUN_0018bf00(int param_1)
+void SimpleLog_write(int self)
 
 {
   int iVar1;
@@ -713,20 +713,20 @@ void FUN_0018bf00(int param_1)
   int iVar11;
   int iVar12;
   
-  if (*(char *)(param_1 + 100) == '\0') {
+  if (*(char *)(self + 100) == '\0') {
     return;
   }
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 4));
+  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 4));
   if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar1);
   }
-  piVar8 = (__typeof__(piVar8))(*(int **)(param_1 + 0x44));
-  piVar10 = (__typeof__(piVar10))(*(int **)(param_1 + 0x48));
-  piVar7 = (__typeof__(piVar7))(*(int **)(param_1 + 0x4c));
-  piVar5 = (__typeof__(piVar5))(*(int **)(param_1 + 0x3c));
+  piVar8 = (__typeof__(piVar8))(*(int **)(self + 0x44));
+  piVar10 = (__typeof__(piVar10))(*(int **)(self + 0x48));
+  piVar7 = (__typeof__(piVar7))(*(int **)(self + 0x4c));
+  piVar5 = (__typeof__(piVar5))(*(int **)(self + 0x3c));
   while (piVar7 != piVar5) {
-    FUN_0018bc7c((int)(param_1),(int *)(piVar5));
+    SimpleLog_write_locked((int)(self),(int *)(piVar5));
     piVar5 = (__typeof__(piVar5))(piVar5 + 6);
     if (piVar8 == piVar5) {
       piVar10 = (__typeof__(piVar10))(piVar10 + 1);
@@ -734,17 +734,17 @@ void FUN_0018bf00(int param_1)
       piVar8 = (__typeof__(piVar8))(piVar5 + 0x7e);
     }
   }
-  piVar5 = (__typeof__(piVar5))(*(int **)(param_1 + 0x48));
-  piVar7 = (__typeof__(piVar7))(*(int **)(param_1 + 0x58));
-  iVar1 = *(int *)(param_1 + 0x3c);
+  piVar5 = (__typeof__(piVar5))(*(int **)(self + 0x48));
+  piVar7 = (__typeof__(piVar7))(*(int **)(self + 0x58));
+  iVar1 = *(int *)(self + 0x3c);
   piVar10 = (__typeof__(piVar10))(piVar5 + 1);
-  uVar2 = *(undefined4 *)(param_1 + 0x40);
+  uVar2 = *(undefined4 *)(self + 0x40);
   if (piVar10 < piVar7) {
     piVar8 = (__typeof__(piVar8))(piVar10);
   }
-  iVar12 = *(int *)(param_1 + 0x4c);
-  iVar3 = *(int *)(param_1 + 0x44);
-  iVar11 = *(int *)(param_1 + 0x50);
+  iVar12 = *(int *)(self + 0x4c);
+  iVar3 = *(int *)(self + 0x44);
+  iVar11 = *(int *)(self + 0x50);
   piVar9 = (__typeof__(piVar9))(piVar10);
   while (piVar9 < piVar7) {
     piVar9 = (__typeof__(piVar9))(piVar8 + 1);
@@ -794,9 +794,9 @@ void FUN_0018bf00(int param_1)
       } while (iVar12 != iVar11);
     }
   }
-  piVar8 = (__typeof__(piVar8))((int *)(*(int *)(param_1 + 0x58) + 4));
+  piVar8 = (__typeof__(piVar8))((int *)(*(int *)(self + 0x58) + 4));
   if (piVar10 < piVar8) {
-    piVar7 = (__typeof__(piVar7))((int *)(*(int *)(param_1 + 0x58) + -0x18));
+    piVar7 = (__typeof__(piVar7))((int *)(*(int *)(self + 0x58) + -0x18));
     if ((int *)((int)piVar5 + 5) <= piVar8 && (piVar5 + 2 < piVar7 && &DAT_0000001c <= piVar8)) {
       piVar9 = (__typeof__(piVar9))(piVar5 + 9);
       do {
@@ -819,124 +819,124 @@ void FUN_0018bf00(int param_1)
       piVar10 = (__typeof__(piVar10))(piVar7);
     } while (piVar7 < piVar8);
   }
-  *(int *)(param_1 + 0x4c) = iVar1;
-  *(undefined4 *)(param_1 + 0x50) = uVar2;
-  *(int *)(param_1 + 0x54) = iVar3;
-  *(int **)(param_1 + 0x58) = (__typeof__(*(int **)(param_1 + 0x58)))(piVar5);
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 4));
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x1c));
+  *(int *)(self + 0x4c) = iVar1;
+  *(undefined4 *)(self + 0x50) = uVar2;
+  *(int *)(self + 0x54) = iVar3;
+  *(int **)(self + 0x58) = (__typeof__(*(int **)(self + 0x58)))(piVar5);
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 4));
+  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x1c));
   if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar1);
   }
-  if ((*(char *)(param_1 + 100) != '\0') && (iVar1 = std____basic_file_char___is_open(), iVar1 != 0)
+  if ((*(char *)(self + 100) != '\0') && (iVar1 = std____basic_file_char___is_open(), iVar1 != 0)
      ) {
     std__ostream__flush();
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x1c));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x1c));
   return;
 }
 
-// ---- FUN_0018c144 @ 0x18c144 [anchor]
+// ---- SimpleLog_flush_thread @ 0x18c144 [anchor]
 /* WARNING: Removing unreachable block (ram,0x0018c2a8) */
 /* WARNING: Removing unreachable block (ram,0x0018c2ae) */
 /* WARNING: Removing unreachable block (ram,0x0018c2b8) */
 
-void FUN_0018c144(int param_1)
+void SimpleLog_flush_thread(int self)
 
 {
   char cVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   int iVar3;
   undefined4 *puVar4;
   pthread_mutex_t *__mutex;
   bool bVar5;
-  longlong lVar6;
+  longlong t_start;
   longlong local_50;
-  undefined1 *local_40;
+  undefined1 *log_msg;
   undefined4 local_3c;
   undefined1 local_38 [20];
   
   prctl(0xf,"simplelog",0,0,0);
-  local_50 = FUN_0004be44();
-  cVar1 = *(char *)(param_1 + 0x5c);
+  local_50 = now_ms();
+  cVar1 = *(char *)(self + 0x5c);
   do {
     if (cVar1 != '\0') {
       return;
     }
-    lVar6 = FUN_0004be44();
-    iVar3 = (int)((ulonglong)(lVar6 - local_50) >> 0x20);
+    t_start = now_ms();
+    iVar3 = (int)((ulonglong)(t_start - local_50) >> 0x20);
     bVar5 = iVar3 == 0;
     if (iVar3 == 0) {
-      bVar5 = (uint)(lVar6 - local_50) < 0x3938701;
+      bVar5 = (uint)(t_start - local_50) < 0x3938701;
     }
     if (!bVar5) {
-      ceres_24f8a8((undefined4 *)(&local_40),
+      glog_LogMessage_ctor((undefined4 *)(&log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/simple_log.cc")
                    ,(undefined4)(0x60));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_40)));
-      std____ostream_insert_char_std__char_traits_char(poVar2,"flush_file",10);
-      ceres_24ff84((undefined4 *)(&local_40));
-      iVar3 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x1c));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"flush_file",10);
+      glog_LogMessage_dtor((undefined4 *)(&log_msg));
+      iVar3 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x1c));
       if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
         std____throw_system_error(iVar3);
       }
-      if ((*(char *)(param_1 + 100) != '\0') &&
+      if ((*(char *)(self + 100) != '\0') &&
          (iVar3 = std____basic_file_char___is_open(), iVar3 != 0)) {
         std__ostream__flush();
       }
-      pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x1c));
-      local_50 = lVar6;
+      pthread_mutex_unlock((pthread_mutex_t *)(self + 0x1c));
+      local_50 = t_start;
     }
-    __mutex = (__typeof__(__mutex))((pthread_mutex_t *)(param_1 + 4));
+    __mutex = (__typeof__(__mutex))((pthread_mutex_t *)(self + 4));
     while( true ) {
       local_3c = 0;
       local_38[0] = 0;
-      local_40 = (__typeof__(local_40))(local_38);
+      log_msg = (__typeof__(log_msg))(local_38);
       iVar3 = pthread_mutex_lock(__mutex);
       if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
         std____throw_system_error(iVar3);
       }
-      if (*(int *)(param_1 + 0x4c) == *(int *)(param_1 + 0x3c)) break;
-      std____cxx11__string___M_assign((string *)&local_40);
-      puVar4 = (__typeof__(puVar4))(*(undefined4 **)(param_1 + 0x3c));
-      if (puVar4 == (undefined4 *)(*(int *)(param_1 + 0x44) + -0x18)) {
-        if ((void *)*puVar4 != (void *)(*(int *)(param_1 + 0x44) + -0x10)) {
+      if (*(int *)(self + 0x4c) == *(int *)(self + 0x3c)) break;
+      std____cxx11__string___M_assign((string *)&log_msg);
+      puVar4 = (__typeof__(puVar4))(*(undefined4 **)(self + 0x3c));
+      if (puVar4 == (undefined4 *)(*(int *)(self + 0x44) + -0x18)) {
+        if ((void *)*puVar4 != (void *)(*(int *)(self + 0x44) + -0x10)) {
           operator_delete((void *)*puVar4);
         }
-        operator_delete(*(void **)(param_1 + 0x40));
-        iVar3 = *(int *)(*(int *)(param_1 + 0x48) + 4);
-        *(int *)(param_1 + 0x48) = *(int *)(param_1 + 0x48) + 4;
-        *(int *)(param_1 + 0x40) = iVar3;
-        *(int *)(param_1 + 0x3c) = iVar3;
-        *(int *)(param_1 + 0x44) = iVar3 + 0x1f8;
+        operator_delete(*(void **)(self + 0x40));
+        iVar3 = *(int *)(*(int *)(self + 0x48) + 4);
+        *(int *)(self + 0x48) = *(int *)(self + 0x48) + 4;
+        *(int *)(self + 0x40) = iVar3;
+        *(int *)(self + 0x3c) = iVar3;
+        *(int *)(self + 0x44) = iVar3 + 0x1f8;
       }
       else {
         if ((undefined4 *)*puVar4 != puVar4 + 2) {
           operator_delete((undefined4 *)*puVar4);
-          puVar4 = (__typeof__(puVar4))(*(undefined4 **)(param_1 + 0x3c));
+          puVar4 = (__typeof__(puVar4))(*(undefined4 **)(self + 0x3c));
         }
-        *(undefined4 **)(param_1 + 0x3c) = (__typeof__(*(undefined4 **)(param_1 + 0x3c)))(puVar4 + 6);
+        *(undefined4 **)(self + 0x3c) = (__typeof__(*(undefined4 **)(self + 0x3c)))(puVar4 + 6);
       }
       pthread_mutex_unlock(__mutex);
-      FUN_0018bc7c((int)(param_1),(int *)((int *)&local_40));
-      if (local_40 != local_38) {
-        operator_delete(local_40);
+      SimpleLog_write_locked((int)(self),(int *)((int *)&log_msg));
+      if (log_msg != local_38) {
+        operator_delete(log_msg);
       }
     }
     pthread_mutex_unlock(__mutex);
-    if (local_40 != local_38) {
-      operator_delete(local_40);
+    if (log_msg != local_38) {
+      operator_delete(log_msg);
     }
-    FUN_0004be64((int)(500));
-    cVar1 = *(char *)(param_1 + 0x5c);
+    sleep_ms((int)(500));
+    cVar1 = *(char *)(self + 0x5c);
   } while( true );
 }
 
-// ---- FUN_0018c324 @ 0x18c324 [between]
-int * FUN_0018c324(int *param_1)
+// ---- SimpleLog_dtor @ 0x18c324 [between]
+int * SimpleLog_dtor(int *self)
 
 {
   int *piVar1;
@@ -956,12 +956,12 @@ int * FUN_0018c324(int *param_1)
   bool bVar15;
   bool bVar16;
   
-  piVar2 = (__typeof__(piVar2))((int *)param_1[5]);
-  piVar12 = (__typeof__(piVar12))((int *)param_1[9]);
-  iVar3 = param_1[4];
-  iVar8 = param_1[2];
-  iVar13 = param_1[6];
-  iVar10 = param_1[7];
+  piVar2 = (__typeof__(piVar2))((int *)self[5]);
+  piVar12 = (__typeof__(piVar12))((int *)self[9]);
+  iVar3 = self[4];
+  iVar8 = self[2];
+  iVar13 = self[6];
+  iVar10 = self[7];
   piVar1 = (__typeof__(piVar1))(piVar2);
   while (piVar1 = (int *)(piVar1 + 1), piVar1 < piVar12) {
     iVar4 = *piVar1;
@@ -1015,12 +1015,12 @@ int * FUN_0018c324(int *param_1)
       } while (iVar13 != iVar10);
     }
   }
-  pvVar14 = (__typeof__(pvVar14))((void *)*param_1);
+  pvVar14 = (__typeof__(pvVar14))((void *)*self);
   if (pvVar14 != (void *)0x0) {
-    puVar7 = (__typeof__(puVar7))((undefined4 *)param_1[5]);
-    puVar9 = (__typeof__(puVar9))((undefined4 *)(param_1[9] + 4));
+    puVar7 = (__typeof__(puVar7))((undefined4 *)self[5]);
+    puVar9 = (__typeof__(puVar9))((undefined4 *)(self[9] + 4));
     if (puVar7 < puVar9) {
-      puVar11 = (__typeof__(puVar11))((undefined4 *)(param_1[9] + -0x18));
+      puVar11 = (__typeof__(puVar11))((undefined4 *)(self[9] + -0x18));
       puVar5 = (__typeof__(puVar5))(puVar7 + 1);
       bVar16 = puVar5 <= puVar11;
       bVar15 = puVar11 == puVar5;
@@ -1050,24 +1050,24 @@ int * FUN_0018c324(int *param_1)
         puVar5 = (__typeof__(puVar5))(puVar11 + 1);
         puVar7 = (__typeof__(puVar7))(puVar11);
       } while (puVar11 < puVar9);
-      pvVar14 = (__typeof__(pvVar14))((void *)*param_1);
+      pvVar14 = (__typeof__(pvVar14))((void *)*self);
     }
     operator_delete(pvVar14);
   }
-  return (int *)(param_1);
+  return (int *)(self);
 }
 
-// ---- FUN_0018c46c @ 0x18c46c [anchor]
+// ---- SimpleLog_ctor @ 0x18c46c [anchor]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 * FUN_0018c46c(undefined4 *param_1)
+undefined4 * SimpleLog_ctor(undefined4 *self)
 
 {
   undefined4 uVar1;
   undefined1 *__src;
   bool bVar2;
-  void *pvVar3;
-  void *pvVar4;
+  void *new_obj;
+  void *new_obj_2;
   int iVar5;
   ostream *poVar6;
   long lVar7;
@@ -1076,7 +1076,7 @@ undefined4 * FUN_0018c46c(undefined4 *param_1)
   void *pvVar10;
   undefined4 local_68;
   uint local_64;
-  undefined4 auStack_60 [2];
+  undefined4 log_msg [2];
   undefined1 *local_58;
   uint local_54;
   undefined1 auStack_50 [16];
@@ -1084,118 +1084,118 @@ undefined4 * FUN_0018c46c(undefined4 *param_1)
   uint local_3c;
   uint local_38 [5];
   
-  *param_1 = &PTR_SimpleLog_vf00_1_00464718;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
-  param_1[9] = 0;
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  param_1[0xf] = 0;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 0;
-  param_1[0x14] = 0;
-  param_1[0x15] = 0;
-  param_1[0x16] = 0;
-  param_1[0xe] = 8;
-  pvVar3 = (__typeof__(pvVar3))(operator_new(0x20));
-  param_1[0xd] = pvVar3;
-  uVar9 = param_1[0xe] - 1 >> 1;
-  pvVar10 = (__typeof__(pvVar10))((void *)((int)pvVar3 + uVar9 * 4));
-  pvVar4 = (__typeof__(pvVar4))(operator_new(0x1f8));
-  param_1[0x10] = pvVar4;
-  param_1[0x14] = pvVar4;
-  param_1[0xf] = pvVar4;
-  param_1[0x13] = pvVar4;
-  param_1[0x11] = (int)pvVar4 + 0x1f8;
-  param_1[0x15] = (int)pvVar4 + 0x1f8;
-  param_1[0x12] = pvVar10;
-  param_1[0x16] = pvVar10;
-  *(undefined1 *)(param_1 + 0x17) = 0;
-  param_1[0x18] = 0;
-  *(void **)((int)pvVar3 + uVar9 * 4) = (__typeof__(*(void **)((int)pvVar3 + uVar9 * 4)))(pvVar4);
-  bVar2 = FUN_0004cb50();
-  *(bool *)(param_1 + 0x19) = bVar2;
-  param_1[0x1b] = 0;
-  *(undefined1 *)(param_1 + 0x1c) = 0;
-  param_1[0x21] = 0;
-  *(undefined1 *)(param_1 + 0x22) = 0;
-  param_1[0x27] = 0;
-  param_1[0x20] = param_1 + 0x22;
-  param_1[0x1a] = param_1 + 0x1c;
-  std__ios_base__ios_base((ios_base *)(param_1 + 0x4e));
-  *(undefined1 *)(param_1 + 0x6b) = 0;
-  param_1[0x6a] = 0;
-  *(undefined1 *)((int)param_1 + 0x1ad) = 0;
-  param_1[0x6c] = 0;
-  param_1[0x6d] = 0;
-  param_1[0x6e] = 0;
-  param_1[0x6f] = 0;
-  param_1[0x4e] = pwrite;
+  *self = &PTR_SimpleLog_vf00_1_00464718;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  self[4] = 0;
+  self[5] = 0;
+  self[6] = 0;
+  self[7] = 0;
+  self[8] = 0;
+  self[9] = 0;
+  self[10] = 0;
+  self[0xb] = 0;
+  self[0xc] = 0;
+  self[0xd] = 0;
+  self[0xf] = 0;
+  self[0x10] = 0;
+  self[0x11] = 0;
+  self[0x12] = 0;
+  self[0x13] = 0;
+  self[0x14] = 0;
+  self[0x15] = 0;
+  self[0x16] = 0;
+  self[0xe] = 8;
+  new_obj = (__typeof__(new_obj))(operator_new(0x20));
+  self[0xd] = new_obj;
+  uVar9 = self[0xe] - 1 >> 1;
+  pvVar10 = (__typeof__(pvVar10))((void *)((int)new_obj + uVar9 * 4));
+  new_obj_2 = (__typeof__(new_obj_2))(operator_new(0x1f8));
+  self[0x10] = new_obj_2;
+  self[0x14] = new_obj_2;
+  self[0xf] = new_obj_2;
+  self[0x13] = new_obj_2;
+  self[0x11] = (int)new_obj_2 + 0x1f8;
+  self[0x15] = (int)new_obj_2 + 0x1f8;
+  self[0x12] = pvVar10;
+  self[0x16] = pvVar10;
+  *(undefined1 *)(self + 0x17) = 0;
+  self[0x18] = 0;
+  *(void **)((int)new_obj + uVar9 * 4) = (__typeof__(*(void **)((int)new_obj + uVar9 * 4)))(new_obj_2);
+  bVar2 = is_ipc_log_enabled();
+  *(bool *)(self + 0x19) = bVar2;
+  self[0x1b] = 0;
+  *(undefined1 *)(self + 0x1c) = 0;
+  self[0x21] = 0;
+  *(undefined1 *)(self + 0x22) = 0;
+  self[0x27] = 0;
+  self[0x20] = self + 0x22;
+  self[0x1a] = self + 0x1c;
+  std__ios_base__ios_base((ios_base *)(self + 0x4e));
+  *(undefined1 *)(self + 0x6b) = 0;
+  self[0x6a] = 0;
+  *(undefined1 *)((int)self + 0x1ad) = 0;
+  self[0x6c] = 0;
+  self[0x6d] = 0;
+  self[0x6e] = 0;
+  self[0x6f] = 0;
+  self[0x4e] = pwrite;
   uVar1 = cfsetispeed;
   iVar5 = *(int *)(_stringstream + -0xc);
-  param_1[0x2b] = _stringstream;
-  *(undefined4 *)((int)param_1 + iVar5 + 0xac) = uVar1;
-  std__ios__init((streambuf *)((int)param_1 + iVar5 + 0xac));
-  param_1[0x2b] = fprintf;
-  param_1[0x4e] = std__streambuf__setp;
-  std__filebuf__filebuf((filebuf *)(param_1 + 0x2c));
-  std__ios__init((streambuf *)(param_1 + 0x4e));
-  std__ios_base__ios_base((ios_base *)(param_1 + 0x21bc));
-  param_1[0x21d8] = 0;
-  *(undefined1 *)(param_1 + 0x21d9) = 0;
-  *(undefined1 *)((int)param_1 + 0x8765) = 0;
-  param_1[0x21da] = 0;
-  param_1[0x21db] = 0;
-  param_1[0x21dc] = 0;
-  param_1[0x21dd] = 0;
-  param_1[0x21bc] = &DAT_00464494;
-  param_1[0x70] = &DAT_00464480;
-  std__ios__init((streambuf *)(param_1 + 0x21bc));
-  param_1[0x70] = &DAT_004644a8;
-  param_1[0x21bc] = &DAT_004644bc;
-  std__filebuf__filebuf((filebuf *)(param_1 + 0x71));
-  std__ios__init((streambuf *)((int)param_1 + *(int *)(param_1[0x70] + -0xc) + 0x1c0));
-  param_1[0x70] = &DAT_0046241c;
-  param_1[0x21bc] = &DAT_00462430;
-  std__filebuf__filebuf((filebuf *)(param_1 + 0x93));
-  param_1[0xb5] = param_1 + 0xb7;
-  param_1[0xb6] = 0;
-  *(undefined1 *)(param_1 + 0xb7) = 0;
-  param_1[0x93] = &PTR_ulog_filebuf_vf00_1_00463b20;
-  param_1[0x21bb] = 0;
-  uVar9 = FUN_0004c884();
+  self[0x2b] = _stringstream;
+  *(undefined4 *)((int)self + iVar5 + 0xac) = uVar1;
+  std__ios__init((streambuf *)((int)self + iVar5 + 0xac));
+  self[0x2b] = fprintf;
+  self[0x4e] = std__streambuf__setp;
+  std__filebuf__filebuf((filebuf *)(self + 0x2c));
+  std__ios__init((streambuf *)(self + 0x4e));
+  std__ios_base__ios_base((ios_base *)(self + 0x21bc));
+  self[0x21d8] = 0;
+  *(undefined1 *)(self + 0x21d9) = 0;
+  *(undefined1 *)((int)self + 0x8765) = 0;
+  self[0x21da] = 0;
+  self[0x21db] = 0;
+  self[0x21dc] = 0;
+  self[0x21dd] = 0;
+  self[0x21bc] = &DAT_00464494;
+  self[0x70] = &DAT_00464480;
+  std__ios__init((streambuf *)(self + 0x21bc));
+  self[0x70] = &DAT_004644a8;
+  self[0x21bc] = &DAT_004644bc;
+  std__filebuf__filebuf((filebuf *)(self + 0x71));
+  std__ios__init((streambuf *)((int)self + *(int *)(self[0x70] + -0xc) + 0x1c0));
+  self[0x70] = &DAT_0046241c;
+  self[0x21bc] = &DAT_00462430;
+  std__filebuf__filebuf((filebuf *)(self + 0x93));
+  self[0xb5] = self + 0xb7;
+  self[0xb6] = 0;
+  *(undefined1 *)(self + 0xb7) = 0;
+  self[0x93] = &PTR_ulog_filebuf_vf00_1_00463b20;
+  self[0x21bb] = 0;
+  uVar9 = get_board_model();
   if (uVar9 == 1) {
     lVar7 = 0x100000;
   }
   else {
     lVar7 = 0x180000;
   }
-  lVar7 = FUN_0004bb24((char *)("HOSLAM_TMP_LOG_SIZE"),(long)(lVar7));
-  param_1[0x28] = lVar7;
-  lVar7 = FUN_0004bb24((char *)("HOSLAM_TMP_LOG_COUNT"),(long)(2));
+  lVar7 = getenv_long((char *)("HOSLAM_TMP_LOG_SIZE"),(long)(lVar7));
+  self[0x28] = lVar7;
+  lVar7 = getenv_long((char *)("HOSLAM_TMP_LOG_COUNT"),(long)(2));
   local_3c = 0;
   local_38[0] = local_38[0] & 0xffffff00;
-  param_1[0x29] = lVar7;
-  param_1[0x2a] = (uint)param_1[0x28] >> 5;
+  self[0x29] = lVar7;
+  self[0x2a] = (uint)self[0x28] >> 5;
   local_40 = (__typeof__(local_40))(local_38);
-  FUN_0004bb40((uint *)((uint *)&local_58),(char *)("HOSLAM_TMP_LOG_DIR"),(undefined4 *)(&local_40));
+  getenv_string((uint *)((uint *)&local_58),(char *)("HOSLAM_TMP_LOG_DIR"),(undefined4 *)(&local_40));
   if (local_40 != local_38) {
     operator_delete(local_40);
   }
   __src = (__typeof__(__src))(local_58);
   if (local_54 == 0) {
-    std____cxx11__string___M_replace((uint)(param_1 + 0x1a),0,(char *)param_1[0x1b],0x3e042c);
-    std____cxx11__string___M_replace((uint)(param_1 + 0x20),0,(char *)param_1[0x21],0x3d9b9c);
+    std____cxx11__string___M_replace((uint)(self + 0x1a),0,(char *)self[0x1b],0x3e042c);
+    std____cxx11__string___M_replace((uint)(self + 0x20),0,(char *)self[0x21],0x3d9b9c);
     goto LAB_0018c6e8;
   }
   if (local_58 != (undefined1 *)-local_54 && local_58 == (undefined1 *)0x0) {
@@ -1226,21 +1226,21 @@ LAB_0018c80c:
     std____throw_length_error("basic_string::append");
   }
   std____cxx11__string___M_append((char *)&local_40,0x3e0444);
-  puVar8 = (__typeof__(puVar8))((uint *)param_1[0x1a]);
+  puVar8 = (__typeof__(puVar8))((uint *)self[0x1a]);
   if (local_40 == local_38) {
-    std____cxx11__string___M_assign((string *)(param_1 + 0x1a));
+    std____cxx11__string___M_assign((string *)(self + 0x1a));
   }
   else {
-    if (param_1 + 0x1c == puVar8) {
-      param_1[0x1a] = local_40;
-      param_1[0x1b] = local_3c;
-      param_1[0x1c] = local_38[0];
+    if (self + 0x1c == puVar8) {
+      self[0x1a] = local_40;
+      self[0x1b] = local_3c;
+      self[0x1c] = local_38[0];
     }
     else {
-      param_1[0x1a] = local_40;
-      param_1[0x1b] = local_3c;
-      uVar9 = param_1[0x1c];
-      param_1[0x1c] = local_38[0];
+      self[0x1a] = local_40;
+      self[0x1b] = local_3c;
+      uVar9 = self[0x1c];
+      self[0x1c] = local_38[0];
       if (puVar8 != (uint *)0x0) {
         local_40 = (__typeof__(local_40))(puVar8);
         local_38[0] = uVar9;
@@ -1255,30 +1255,30 @@ LAB_0018c852:
   if (local_40 != local_38) {
     operator_delete(local_40);
   }
-  std____cxx11__string___M_replace((uint)(param_1 + 0x20),0,(char *)param_1[0x21],0x3e0454);
+  std____cxx11__string___M_replace((uint)(self + 0x20),0,(char *)self[0x21],0x3e0454);
 LAB_0018c6e8:
-  if (*(char *)(param_1 + 0x19) != '\0') {
-    ceres_24f8a8((undefined4 *)(auStack_60),
+  if (*(char *)(self + 0x19) != '\0') {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/simple_log.cc")
                  ,(undefined4)(0x2c));
-    poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)auStack_60)));
+    poVar6 = (__typeof__(poVar6))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar6,"simplelog: max_size=",0x14);
     poVar6 = (__typeof__(poVar6))(std__ostream___M_insert_unsigned_long((ulong)poVar6));
     std____ostream_insert_char_std__char_traits_char(poVar6,",max_count=",0xb);
-    poVar6 = (__typeof__(poVar6))((ostream *)std__ostream__operator(poVar6,param_1[0x29]));
+    poVar6 = (__typeof__(poVar6))((ostream *)std__ostream__operator(poVar6,self[0x29]));
     std____ostream_insert_char_std__char_traits_char(poVar6,",prefix=",8);
     poVar6 = (__typeof__(poVar6))(std____ostream_insert_char_std__char_traits_char
-                       (poVar6,(char *)param_1[0x1a],param_1[0x1b]));
+                       (poVar6,(char *)self[0x1a],self[0x1b]));
     std____ostream_insert_char_std__char_traits_char(poVar6,",suffix=",8);
-    std____ostream_insert_char_std__char_traits_char(poVar6,(char *)param_1[0x20],param_1[0x21]);
-    ceres_24ff84((undefined4 *)(auStack_60));
-    printf("simplelog: max_size=%d,max_count=%d,prefix=%s,suffix=%s\n",param_1[0x28],param_1[0x29],
-           (void *)param_1[0x1a],(void *)param_1[0x20]);
+    std____ostream_insert_char_std__char_traits_char(poVar6,(char *)self[0x20],self[0x21]);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    printf("simplelog: max_size=%d,max_count=%d,prefix=%s,suffix=%s\n",self[0x28],self[0x29],
+           (void *)self[0x1a],(void *)self[0x20]);
   }
-  FUN_0018b654((int)((int)param_1));
+  SimpleLog_open_files((int)((int)self));
   local_68 = 0;
   local_40 = (__typeof__(local_40))(operator_new(0x10));
-  local_40[1] = (uint)param_1;
+  local_40[1] = (uint)self;
   *local_40 = (uint)&DAT_004646f8;
   local_40[2] = 0x18c145;
   local_40[3] = 0;
@@ -1286,34 +1286,34 @@ LAB_0018c6e8:
   if (local_40 != (uint *)0x0) {
     (**(code **)(*local_40 + 4))();
   }
-  if (param_1[0x18] != 0) {
+  if (self[0x18] != 0) {
                     /* WARNING: Subroutine does not return */
     std__terminate();
   }
-  param_1[0x18] = local_68;
+  self[0x18] = local_68;
   if (local_58 != auStack_50) {
     operator_delete(local_58);
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_0018ca2c @ 0x18ca2c [between]
-undefined1 * FUN_0018ca2c(void)
+// ---- SimpleLog_instance @ 0x18ca2c [between]
+undefined1 * SimpleLog_instance(void)
 
 {
   int iVar1;
   
   DataMemoryBarrier(0x1b);
   if ((-1 < (int)((uint)DAT_004c715c << 0x1f)) && (iVar1 = __cxa_guard_acquire(), iVar1 != 0)) {
-    FUN_0018c46c((undefined4 *)((undefined4 *)&DAT_004c7164));
+    SimpleLog_ctor((undefined4 *)((undefined4 *)&DAT_004c7164));
     __cxa_guard_release(&DAT_004c715c);
     __aeabi_atexit(&DAT_004c7164,0x18b2f5,&DAT_004687e8);
   }
   return (undefined1 *)(&DAT_004c7164);
 }
 
-// ---- FUN_0018ca98 @ 0x18ca98 [between]
-undefined4 FUN_0018ca98(void)
+// ---- SimpleLog_init @ 0x18ca98 [between]
+undefined4 SimpleLog_init(void)
 
 {
   int iVar1;
@@ -1322,14 +1322,14 @@ undefined4 FUN_0018ca98(void)
   if (((int)((uint)DAT_004c715c << 0x1f) < 0) || (iVar1 = __cxa_guard_acquire(), iVar1 == 0)) {
     return 0;
   }
-  FUN_0018c46c((undefined4 *)((undefined4 *)&DAT_004c7164));
+  SimpleLog_ctor((undefined4 *)((undefined4 *)&DAT_004c7164));
   __cxa_guard_release(&DAT_004c715c);
   __aeabi_atexit(&DAT_004c7164,0x18b2f5,&DAT_004687e8);
   return 0;
 }
 
-// ---- FUN_0018cb00 @ 0x18cb00 [between]
-int * FUN_0018cb00(int *param_1,int param_2,int *param_3,int *param_4)
+// ---- SimpleLog_format_line @ 0x18cb00 [between]
+int * SimpleLog_format_line(int *self,int param_2,int *param_3,int *param_4)
 
 {
   undefined4 uVar1;
@@ -1379,11 +1379,11 @@ int * FUN_0018cb00(int *param_1,int param_2,int *param_3,int *param_4)
   if ((int *)iVar7 == local_64) {
     iVar22 = param_3[2];
     iVar3 = param_3[3];
-    param_1[1] = param_3[1];
-    *param_1 = iVar7;
-    param_1[2] = iVar22;
-    param_1[3] = iVar3;
-    return (int *)(param_1);
+    self[1] = param_3[1];
+    *self = iVar7;
+    self[2] = iVar22;
+    self[3] = iVar3;
+    return (int *)(self);
   }
   local_44 = *(int *)(param_2 + 8);
   iVar22 = *(int *)(param_2 + 0x18);
@@ -1476,11 +1476,11 @@ int * FUN_0018cb00(int *param_1,int param_2,int *param_3,int *param_4)
     *(int *)(param_2 + 0x1c) = iVar22;
     *(int *)(param_2 + 0x18) = iVar7;
     *(int **)(param_2 + 0x24) = (__typeof__(*(int **)(param_2 + 0x24)))(piVar17);
-    param_1[1] = iVar22;
-    *param_1 = iVar7;
-    param_1[2] = iVar20;
-    param_1[3] = (int)piVar17;
-    return (int *)(param_1);
+    self[1] = iVar22;
+    *self = iVar7;
+    self[2] = iVar20;
+    self[3] = (int)piVar17;
+    return (int *)(self);
   }
   local_54 = (__typeof__(local_54))((int *)param_3[3]);
   local_58 = (__typeof__(local_58))((int *)param_4[3]);
@@ -1839,11 +1839,11 @@ LAB_0018cff0:
     local_60 = (int)local_64 + 0x1f8;
     local_68 = (int)local_64 + (uVar9 + uVar4 * -0x15) * 0x18;
   }
-  *param_1 = local_68;
-  param_1[1] = (int)local_64;
-  param_1[2] = local_60;
-  param_1[3] = (int)piVar17;
-  return (int *)(param_1);
+  *self = local_68;
+  self[1] = (int)local_64;
+  self[2] = local_60;
+  self[3] = (int)piVar17;
+  return (int *)(self);
 LAB_0018d09a:
   local_44 = *(int *)(param_2 + 8);
   local_2c = *(int *)(param_2 + 0x10);
@@ -1959,11 +1959,11 @@ LAB_0018ceca:
   goto LAB_0018ceea;
 }
 
-// ---- FUN_0018d60c @ 0x18d60c [between]
-void FUN_0018d60c(int *param_1,undefined4 *param_2)
+// ---- vector_string_realloc_append @ 0x18d60c [between]
+void vector_string_realloc_append(int *param_1,undefined4 *param_2)
 
 {
-  void *pvVar1;
+  void *new_obj;
   int *piVar2;
   uint uVar3;
   int iVar4;
@@ -2005,14 +2005,14 @@ void FUN_0018d60c(int *param_1,undefined4 *param_2)
           std____throw_bad_alloc();
         }
       }
-      pvVar1 = (__typeof__(pvVar1))(operator_new(uVar3 << 2));
-      __dest = (__typeof__(__dest))((int *)((int)pvVar1 + (uVar3 - iVar6 >> 1) * 4));
+      new_obj = (__typeof__(new_obj))(operator_new(uVar3 << 2));
+      __dest = (__typeof__(__dest))((int *)((int)new_obj + (uVar3 - iVar6 >> 1) * 4));
       __n = (param_1[9] + 4) - param_1[5];
       if (__n >> 2 != 0) {
         memmove(__dest,(void *)param_1[5],__n);
       }
       operator_delete((void *)*param_1);
-      *param_1 = (int)pvVar1;
+      *param_1 = (int)new_obj;
       param_1[1] = uVar3;
     }
     iVar6 = *__dest;
@@ -2025,8 +2025,8 @@ void FUN_0018d60c(int *param_1,undefined4 *param_2)
     param_1[7] = iVar4;
     param_1[8] = iVar4 + 0x1f8;
   }
-  pvVar1 = (__typeof__(pvVar1))(operator_new(0x1f8));
-  piVar5[1] = (int)pvVar1;
+  new_obj = (__typeof__(new_obj))(operator_new(0x1f8));
+  piVar5[1] = (int)new_obj;
   piVar5 = (__typeof__(piVar5))((int *)param_1[6]);
   if (piVar5 != (int *)0x0) {
     *piVar5 = (int)(piVar5 + 2);
@@ -2058,11 +2058,11 @@ void FUN_0018d60c(int *param_1,undefined4 *param_2)
 }
 
 // ---- SimpleLog_vf02 @ 0x18d738 [anchor]
-void SimpleLog_vf02(int param_1,int param_2,undefined4 param_3,char *param_4,int param_5,
+void SimpleLog_vf02(int self,int param_2,undefined4 param_3,char *param_4,int param_5,
                    int *param_6,char *param_7,uint param_8)
 
 {
-  bool bVar1;
+  bool debug_enabled;
   int iVar2;
   ostream *this_;
   uint uVar3;
@@ -2075,35 +2075,35 @@ void SimpleLog_vf02(int param_1,int param_2,undefined4 param_3,char *param_4,int
   int local_54;
   int local_50;
   int *local_4c;
-  uint *local_40;
+  uint *log_msg;
   int local_3c;
   uint local_38;
   int *local_34;
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  bVar1 = FUN_0004be1c();
-  if ((bVar1) || (*(char *)(param_1 + 100) != '\0')) {
-    iVar2 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 4));
+  debug_enabled = is_debug_enabled();
+  if ((debug_enabled) || (*(char *)(self + 100) != '\0')) {
+    iVar2 = pthread_mutex_lock((pthread_mutex_t *)(self + 4));
     if (iVar2 != 0) {
                     /* WARNING: Subroutine does not return */
       std____throw_system_error(iVar2);
     }
-    if (499 < (uint)((*(int *)(param_1 + 0x44) - *(int *)(param_1 + 0x3c) >> 3) * -0x55555555 +
-                    (*(int *)(param_1 + 0x4c) - *(int *)(param_1 + 0x50) >> 3) * -0x55555555 +
-                    ((*(int *)(param_1 + 0x58) - *(int *)(param_1 + 0x48) >> 2) + -1) * 0x15)) {
-      ceres_24f8a8((undefined4 *)(&local_40),
+    if (499 < (uint)((*(int *)(self + 0x44) - *(int *)(self + 0x3c) >> 3) * -0x55555555 +
+                    (*(int *)(self + 0x4c) - *(int *)(self + 0x50) >> 3) * -0x55555555 +
+                    ((*(int *)(self + 0x58) - *(int *)(self + 0x48) >> 2) + -1) * 0x15)) {
+      glog_LogMessage_ctor((undefined4 *)(&log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/simple_log.cc")
                    ,(undefined4)(0x40));
-      this_ = (__typeof__(this_))((ostream *)ceres_24ffcc((int)((int)&local_40)));
+      this_ = (__typeof__(this_))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
       std____ostream_insert_char_std__char_traits_char(this_,"simplelog: drop ",0x10);
       std__ostream__operator(this_,200);
-      ceres_24ff84((undefined4 *)(&local_40));
-      local_58 = (__typeof__(local_58))(*(int **)(param_1 + 0x3c));
-      local_4c = (__typeof__(local_4c))(*(int **)(param_1 + 0x48));
-      uVar3 = ((int)local_58 - *(int *)(param_1 + 0x40) >> 3) * -0x55555555 + 200;
+      glog_LogMessage_dtor((undefined4 *)(&log_msg));
+      local_58 = (__typeof__(local_58))(*(int **)(self + 0x3c));
+      local_4c = (__typeof__(local_4c))(*(int **)(self + 0x48));
+      uVar3 = ((int)local_58 - *(int *)(self + 0x40) >> 3) * -0x55555555 + 200;
       if (uVar3 < 0x15) {
-        local_40 = (__typeof__(local_40))((uint *)(local_58 + 0x4b0));
+        log_msg = (__typeof__(log_msg))((uint *)(local_58 + 0x4b0));
         local_34 = (__typeof__(local_34))(local_4c);
       }
       else {
@@ -2114,53 +2114,53 @@ void SimpleLog_vf02(int param_1,int param_2,undefined4 param_3,char *param_4,int
           uVar5 = (int)uVar3 / 0x15;
         }
         local_34 = (__typeof__(local_34))(local_4c + uVar5);
-        local_40 = (__typeof__(local_40))((uint *)(local_4c[uVar5] + (uVar3 + uVar5 * -0x15) * 0x18));
+        log_msg = (__typeof__(log_msg))((uint *)(local_4c[uVar5] + (uVar3 + uVar5 * -0x15) * 0x18));
       }
       local_54 = *local_4c;
       local_50 = local_54 + 0x1f8;
       local_3c = *local_34;
       local_38 = local_3c + 0x1f8;
-      FUN_0018cb00((int *)(aiStack_68),(int)(param_1 + 0x34),(int *)((int *)&local_58),(int *)((int *)&local_40));
+      SimpleLog_format_line((int *)(aiStack_68),(int)(self + 0x34),(int *)((int *)&local_58),(int *)((int *)&log_msg));
     }
-    glog_250b4c((undefined4)(&local_58),(int)(param_2),(char *)(param_4),(int)(param_5),(int *)(param_6),(char *)(param_7),(uint)(param_8));
+    glog_LogSink_ToString((undefined4)(&local_58),(int)(param_2),(char *)(param_4),(int)(param_5),(int *)(param_6),(char *)(param_7),(uint)(param_8));
     if (local_54 == 0x7fffffff) {
                     /* WARNING: Subroutine does not return */
       std____throw_length_error("basic_string::append");
     }
     puVar4 = (__typeof__(puVar4))((undefined4 *)std____cxx11__string___M_append((char *)&local_58,0x3cc410));
     puVar7 = (__typeof__(puVar7))(puVar4 + 2);
-    local_40 = (__typeof__(local_40))((uint *)*puVar4);
-    if (local_40 == puVar7) {
+    log_msg = (__typeof__(log_msg))((uint *)*puVar4);
+    if (log_msg == puVar7) {
       uStack_30 = puVar4[4];
       uStack_2c = puVar4[5];
       local_38 = *puVar7;
       local_34 = (__typeof__(local_34))((int *)puVar4[3]);
-      local_40 = (__typeof__(local_40))(&local_38);
+      log_msg = (__typeof__(log_msg))(&local_38);
     }
     else {
       local_38 = puVar4[2];
     }
     local_3c = puVar4[1];
     *(undefined1 *)(puVar4 + 2) = 0;
-    iVar2 = *(int *)(param_1 + 0x54);
-    puVar6 = (__typeof__(puVar6))(*(undefined4 **)(param_1 + 0x4c));
+    iVar2 = *(int *)(self + 0x54);
+    puVar6 = (__typeof__(puVar6))(*(undefined4 **)(self + 0x4c));
     *puVar4 = puVar7;
     puVar4[1] = 0;
     if (puVar6 == (undefined4 *)(iVar2 + -0x18)) {
-      FUN_0018d60c((int *)((int *)(param_1 + 0x34)),(undefined4 *)(&local_40));
+      vector_string_realloc_append((int *)((int *)(self + 0x34)),(undefined4 *)(&log_msg));
     }
     else {
       if (puVar6 != (undefined4 *)0x0) {
         *puVar6 = puVar6 + 2;
-        if (local_40 == &local_38) {
+        if (log_msg == &local_38) {
           puVar6[2] = local_38;
           puVar6[3] = local_34;
           puVar6[4] = uStack_30;
           puVar6[5] = uStack_2c;
-          puVar4 = (__typeof__(puVar4))(*(undefined4 **)(param_1 + 0x4c));
+          puVar4 = (__typeof__(puVar4))(*(undefined4 **)(self + 0x4c));
         }
         else {
-          *puVar6 = local_40;
+          *puVar6 = log_msg;
           puVar6[2] = local_38;
           puVar4 = (__typeof__(puVar4))(puVar6);
         }
@@ -2168,17 +2168,17 @@ void SimpleLog_vf02(int param_1,int param_2,undefined4 param_3,char *param_4,int
         local_3c = 0;
         local_38 = local_38 & 0xffffff00;
         puVar6 = (__typeof__(puVar6))(puVar4);
-        local_40 = (__typeof__(local_40))(&local_38);
+        log_msg = (__typeof__(log_msg))(&local_38);
       }
-      *(undefined4 **)(param_1 + 0x4c) = (__typeof__(*(undefined4 **)(param_1 + 0x4c)))(puVar6 + 6);
+      *(undefined4 **)(self + 0x4c) = (__typeof__(*(undefined4 **)(self + 0x4c)))(puVar6 + 6);
     }
-    if (local_40 != &local_38) {
-      operator_delete(local_40);
+    if (log_msg != &local_38) {
+      operator_delete(log_msg);
     }
     if (local_58 != &local_50) {
       operator_delete(local_58);
     }
-    pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 4));
+    pthread_mutex_unlock((pthread_mutex_t *)(self + 4));
   }
   return;
 }

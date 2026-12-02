@@ -3,8 +3,8 @@
 // Address range 0xef234-0xf2b44, 27 functions; attribution evidence: anchor 2, between 3, boundary 22
 #include "decomp.hpp"
 
-// ---- FUN_000ef234 @ 0xef234 [boundary]
-void FUN_000ef234(undefined4 param_1,void *param_2)
+// ---- rb_tree_erase_string_map @ 0xef234 [boundary]
+void rb_tree_erase_string_map(undefined4 param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -40,7 +40,7 @@ void FUN_000ef234(undefined4 param_1,void *param_2)
                       while (pvVar3 != (void *)0x0) {
                         pvVar2 = (__typeof__(pvVar2))(*(void **)((int)pvVar3 + 0xc));
                         while (pvVar2 != (void *)0x0) {
-                          FUN_000ef234((undefined4)(param_1),(void *)(*(void **)((int)pvVar2 + 0xc)));
+                          rb_tree_erase_string_map((undefined4)(param_1),(void *)(*(void **)((int)pvVar2 + 0xc)));
                           pvVar1 = (__typeof__(pvVar1))(*(void **)((int)pvVar2 + 8));
                           if (*(void **)((int)pvVar2 + 0x28) != (void *)((int)pvVar2 + 0x30)) {
                             operator_delete(*(void **)((int)pvVar2 + 0x28));
@@ -137,8 +137,8 @@ void FUN_000ef234(undefined4 param_1,void *param_2)
   return;
 }
 
-// ---- FUN_000ef44c @ 0xef44c [boundary]
-void FUN_000ef44c(undefined4 param_1,void *param_2)
+// ---- rb_tree_erase_string_map_2 @ 0xef44c [boundary]
+void rb_tree_erase_string_map_2(undefined4 param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -174,7 +174,7 @@ void FUN_000ef44c(undefined4 param_1,void *param_2)
                       while (pvVar1 != (void *)0x0) {
                         pvVar6 = (__typeof__(pvVar6))(*(void **)((int)pvVar1 + 0xc));
                         while (pvVar6 != (void *)0x0) {
-                          FUN_000ef44c((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
+                          rb_tree_erase_string_map_2((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
                           pvVar5 = (__typeof__(pvVar5))(*(void **)((int)pvVar6 + 8));
                           if (*(void **)((int)pvVar6 + 0x10) != (void *)((int)pvVar6 + 0x18)) {
                             operator_delete(*(void **)((int)pvVar6 + 0x10));
@@ -244,16 +244,16 @@ void FUN_000ef44c(undefined4 param_1,void *param_2)
   return;
 }
 
-// ---- FUN_000ef5dc @ 0xef5dc [boundary]
-int FUN_000ef5dc(int param_1)
+// ---- SettingsFile_dtor @ 0xef5dc [boundary]
+int SettingsFile_dtor(int self)
 
 {
   void *pvVar1;
   void *pvVar2;
   
-  pvVar1 = (__typeof__(pvVar1))(*(void **)(param_1 + 0x24));
+  pvVar1 = (__typeof__(pvVar1))(*(void **)(self + 0x24));
   while (pvVar1 != (void *)0x0) {
-    FUN_000ef44c((undefined4)(param_1 + 0x1c),(void *)(*(void **)((int)pvVar1 + 0xc)));
+    rb_tree_erase_string_map_2((undefined4)(self + 0x1c),(void *)(*(void **)((int)pvVar1 + 0xc)));
     pvVar2 = (__typeof__(pvVar2))(*(void **)((int)pvVar1 + 8));
     if (*(void **)((int)pvVar1 + 0x10) != (void *)((int)pvVar1 + 0x18)) {
       operator_delete(*(void **)((int)pvVar1 + 0x10));
@@ -261,9 +261,9 @@ int FUN_000ef5dc(int param_1)
     operator_delete(pvVar1);
     pvVar1 = (__typeof__(pvVar1))(pvVar2);
   }
-  pvVar1 = (__typeof__(pvVar1))(*(void **)(param_1 + 0xc));
+  pvVar1 = (__typeof__(pvVar1))(*(void **)(self + 0xc));
   while (pvVar1 != (void *)0x0) {
-    FUN_000ef234((undefined4)(param_1 + 4),(void *)(*(void **)((int)pvVar1 + 0xc)));
+    rb_tree_erase_string_map((undefined4)(self + 4),(void *)(*(void **)((int)pvVar1 + 0xc)));
     pvVar2 = (__typeof__(pvVar2))(*(void **)((int)pvVar1 + 8));
     if (*(void **)((int)pvVar1 + 0x28) != (void *)((int)pvVar1 + 0x30)) {
       operator_delete(*(void **)((int)pvVar1 + 0x28));
@@ -274,11 +274,11 @@ int FUN_000ef5dc(int param_1)
     operator_delete(pvVar1);
     pvVar1 = (__typeof__(pvVar1))(pvVar2);
   }
-  return param_1;
+  return self;
 }
 
-// ---- FUN_000ef648 @ 0xef648 [boundary]
-int * FUN_000ef648(int *param_1,int param_2,undefined4 *param_3)
+// ---- settings_map_find_or_insert @ 0xef648 [boundary]
+int * settings_map_find_or_insert(int *param_1,int param_2,undefined4 *param_3)
 
 {
   int iVar1;
@@ -415,8 +415,8 @@ LAB_000ef73c:
   return (int *)(param_1);
 }
 
-// ---- FUN_000ef7b4 @ 0xef7b4 [boundary]
-int * FUN_000ef7b4(int *param_1,int param_2,ushort *param_3)
+// ---- adebug_map_tile_insert @ 0xef7b4 [boundary]
+int * adebug_map_tile_insert(int *param_1,int param_2,ushort *param_3)
 
 {
   _Rb_tree_node_base *p_Var1;
@@ -530,14 +530,14 @@ LAB_000ef80e:
   return (int *)(param_1);
 }
 
-// ---- FUN_000ef8f4 @ 0xef8f4 [boundary]
-void FUN_000ef8f4(int param_1,ushort *param_2)
+// ---- AdebugHelper_send_map @ 0xef8f4 [boundary]
+void AdebugHelper_send_map(int self,ushort *param_2)
 
 {
   ushort uVar1;
   ushort uVar2;
   byte bVar3;
-  undefined4 *puVar4;
+  undefined4 *new_obj;
   int *piVar5;
   byte *pbVar6;
   uint uVar7;
@@ -576,8 +576,8 @@ void FUN_000ef8f4(int param_1,ushort *param_2)
     fVar18 = *(float *)(param_2 + 4);
     fVar16 = *(float *)(param_2 + 6);
     fVar19 = *(float *)(param_2 + 8);
-    puVar4 = (__typeof__(puVar4))(operator_new(0x1c));
-    FUN_000f72f8((undefined4 *)(puVar4));
+    new_obj = (__typeof__(new_obj))(operator_new(0x1c));
+    AdebugHelper_send_map_helper_3((undefined4 *)(new_obj));
     fVar15 = BITCAST(float, VCVT_S32_TO_F32(uVar14,(byte)(in_fpscr >> 0x16) & 3));
     fVar17 = BITCAST(float, VCVT_S32_TO_F32(uVar7,(byte)(in_fpscr >> 0x16) & 3));
     if (uVar9 == 0) {
@@ -612,33 +612,33 @@ LAB_000ef9ba:
           bVar3 = (byte)uVar2;
           if (bVar3 == 0x80) {
 LAB_000efb20:
-            FUN_000f40a4((byte *)(pbVar6),(undefined4)(0),(int)(3),(int)(1));
+            AdebugHelper_send_map_helper((byte *)(pbVar6),(undefined4)(0),(int)(3),(int)(1));
           }
           else if (bVar3 < 0xc9) {
             if (bVar3 < 0x8b) {
               if (bVar3 < 0x82) {
                 if (0x4f < bVar3) goto LAB_000efb20;
-                FUN_000f40a4((byte *)(pbVar6),(undefined4)(2),(int)(3),(int)(1));
+                AdebugHelper_send_map_helper((byte *)(pbVar6),(undefined4)(2),(int)(3),(int)(1));
               }
               else {
-                FUN_000f40a4((byte *)(pbVar6),(undefined4)(1),(int)(1),(int)(1));
+                AdebugHelper_send_map_helper((byte *)(pbVar6),(undefined4)(1),(int)(1),(int)(1));
               }
             }
             else {
-              FUN_000f40a4((byte *)(pbVar6),(undefined4)(1),(int)(2),(int)(1));
+              AdebugHelper_send_map_helper((byte *)(pbVar6),(undefined4)(1),(int)(2),(int)(1));
             }
           }
           else {
-            FUN_000f40a4((byte *)(pbVar6),(undefined4)(1),(int)(3),(int)(1));
+            AdebugHelper_send_map_helper((byte *)(pbVar6),(undefined4)(1),(int)(3),(int)(1));
           }
           uVar9 = (uint)(uVar2 >> 8);
           if ((int)(uVar9 << 0x1e) < 0) {
-            FUN_000f40a4((byte *)(pbVar6),(undefined4)(2),(int)(3),(int)(1));
+            AdebugHelper_send_map_helper((byte *)(pbVar6),(undefined4)(2),(int)(3),(int)(1));
             if ((int)(uVar9 << 0x1c) < 0) goto LAB_000efa02;
 LAB_000ef9ae:
             if (-1 < (int)(uVar9 << 0x1a)) goto LAB_000ef9b2;
 LAB_000efa12:
-            FUN_000f4114((byte *)(pbVar6));
+            AdebugHelper_send_map_helper_2((byte *)(pbVar6));
             pbVar6 = (__typeof__(pbVar6))(pbVar6 + 1);
             iVar11 = iVar11 + uVar7 * -2;
             if (pbVar12 == pbVar6) break;
@@ -646,7 +646,7 @@ LAB_000efa12:
           }
           if (-1 < (int)(uVar9 << 0x1c)) goto LAB_000ef9ae;
 LAB_000efa02:
-          FUN_000f40a4((byte *)(pbVar6),(undefined4)(3),(int)(3),(int)(1));
+          AdebugHelper_send_map_helper((byte *)(pbVar6),(undefined4)(3),(int)(3),(int)(1));
           if ((int)(uVar9 << 0x1a) < 0) goto LAB_000efa12;
 LAB_000ef9b2:
           pbVar6 = (__typeof__(pbVar6))(pbVar6 + 1);
@@ -688,31 +688,31 @@ LAB_000efa2c:
       } while (pbVar12 != local_78);
       local_40 = (__typeof__(local_40))(local_44 + ((int)pbVar12 - (int)local_84));
     }
-    FUN_000ef7b4((int *)(aiStack_68),(int)((int)(puVar4 + 1)),(ushort *)(local_60));
+    adebug_map_tile_insert((int *)(aiStack_68),(int)((int)(new_obj + 1)),(ushort *)(local_60));
     if (local_44 != (byte *)0x0) {
       operator_delete(local_44);
     }
-    ppVar10 = (__typeof__(ppVar10))((pthread_mutex_t *)(param_1 + 0xc));
+    ppVar10 = (__typeof__(ppVar10))((pthread_mutex_t *)(self + 0xc));
     FUN_000f38a0((pthread_mutex_t *)(ppVar10));
-    iVar8 = *(int *)(param_1 + 0x2c);
-    if ((iVar8 == 0) || (*(char *)(param_1 + 0x28) != '\0')) {
-      *(undefined1 *)(param_1 + 0x28) = 0;
-      FUN_000f38d8((pthread_mutex_t *)(ppVar10));
+    iVar8 = *(int *)(self + 0x2c);
+    if ((iVar8 == 0) || (*(char *)(self + 0x28) != '\0')) {
+      *(undefined1 *)(self + 0x28) = 0;
+      pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar10));
       piVar5 = (__typeof__(piVar5))(operator_new(0xc));
-      *(int **)(param_1 + 0x2c) = (__typeof__(*(int **)(param_1 + 0x2c)))(piVar5);
-      *(undefined1 *)(param_1 + 0x28) = 0;
+      *(int **)(self + 0x2c) = (__typeof__(*(int **)(self + 0x2c)))(piVar5);
+      *(undefined1 *)(self + 0x28) = 0;
       piVar5[2] = (int)&ppVar10->__data;
       *piVar5 = (int)&PTR_FUN_000ee024_1_00461ba8;
-      piVar5[1] = (int)puVar4;
-      FUN_000f2b44((int *)(piVar5),(int)(1));
+      piVar5[1] = (int)new_obj;
+      adebug_object_buffer_push((int *)(piVar5),(int)(1));
     }
     else {
       piVar5 = (__typeof__(piVar5))(*(int **)(iVar8 + 4));
-      *(undefined4 **)(iVar8 + 4) = (__typeof__(*(undefined4 **)(iVar8 + 4)))(puVar4);
+      *(undefined4 **)(iVar8 + 4) = (__typeof__(*(undefined4 **)(iVar8 + 4)))(new_obj);
       if (piVar5 != (int *)0x0) {
         (**(code **)(*piVar5 + 4))();
       }
-      FUN_000f38d8((pthread_mutex_t *)(ppVar10));
+      pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar10));
     }
     if (local_84 != (byte *)0x0) {
       operator_delete(local_84);
@@ -722,8 +722,8 @@ LAB_000efa2c:
   return;
 }
 
-// ---- FUN_000efbbc @ 0xefbbc [boundary]
-void FUN_000efbbc(undefined4 *param_1,undefined2 *param_2,undefined2 *param_3,undefined4 *param_4)
+// ---- vector_point16_realloc_append @ 0xefbbc [boundary]
+void vector_point16_realloc_append(undefined4 *param_1,undefined2 *param_2,undefined2 *param_3,undefined4 *param_4)
 
 {
   undefined2 uVar1;
@@ -818,8 +818,8 @@ LAB_000efc0a:
   return;
 }
 
-// ---- FUN_000efccc @ 0xefccc [boundary]
-void FUN_000efccc(undefined4 param_1,void *param_2)
+// ---- rb_tree_erase_points @ 0xefccc [boundary]
+void rb_tree_erase_points(undefined4 param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -855,7 +855,7 @@ void FUN_000efccc(undefined4 param_1,void *param_2)
                       while (pvVar1 != (void *)0x0) {
                         pvVar6 = (__typeof__(pvVar6))(*(void **)((int)pvVar1 + 0xc));
                         while (pvVar6 != (void *)0x0) {
-                          FUN_000efccc((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
+                          rb_tree_erase_points((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
                           pvVar5 = (__typeof__(pvVar5))(*(void **)((int)pvVar6 + 8));
                           operator_delete(pvVar6);
                           pvVar6 = (__typeof__(pvVar6))(pvVar5);
@@ -898,8 +898,8 @@ void FUN_000efccc(undefined4 param_1,void *param_2)
   return;
 }
 
-// ---- FUN_000efdb4 @ 0xefdb4 [boundary]
-int * FUN_000efdb4(int *param_1,int param_2,undefined4 *param_3)
+// ---- settings_map_lower_bound @ 0xefdb4 [boundary]
+int * settings_map_lower_bound(int *param_1,int param_2,undefined4 *param_3)
 
 {
   int iVar1;
@@ -969,8 +969,8 @@ joined_r0x000efe52:
   return (int *)(param_1);
 }
 
-// ---- FUN_000efe6c @ 0xefe6c [boundary]
-_Rb_tree_node_base * FUN_000efe6c(int param_1,_Rb_tree_node_base *param_2,undefined4 *param_3)
+// ---- settings_map_insert_hint @ 0xefe6c [boundary]
+_Rb_tree_node_base * settings_map_insert_hint(int param_1,_Rb_tree_node_base *param_2,undefined4 *param_3)
 
 {
   bool bVar1;
@@ -1045,7 +1045,7 @@ LAB_000f008e:
       }
     }
 LAB_000f004e:
-    FUN_000efdb4((int *)((int *)&local_30),(int)(param_1),(undefined4 *)((undefined4 *)(p_Var2 + 0x10)));
+    settings_map_lower_bound((int *)((int *)&local_30),(int)(param_1),(undefined4 *)((undefined4 *)(p_Var2 + 0x10)));
     p_Var9 = (__typeof__(p_Var9))(local_30);
     if (local_2c == (_Rb_tree_node_base *)0x0) {
       local_3c = (__typeof__(local_3c))(*(_Rb_tree_node_base **)(p_Var2 + 0x10));
@@ -1144,20 +1144,20 @@ LAB_000efffa:
   return (_Rb_tree_node_base *)(p_Var2);
 }
 
-// ---- FUN_000f00d0 @ 0xf00d0 [boundary]
+// ---- SettingsFile_parse_ini @ 0xf00d0 [boundary]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-long FUN_000f00d0(char *param_1,char *param_2,long param_3)
+long SettingsFile_parse_ini(char *param_1,char *param_2,long param_3)
 
 {
   byte bVar1;
   _Rb_tree_node_base **pp_Var2;
   undefined4 *puVar3;
   int iVar4;
-  long lVar5;
-  FILE *__stream;
+  long parsed_value;
+  FILE *fp;
   char *pcVar6;
-  size_t sVar7;
+  size_t len;
   byte *pbVar8;
   uint *puVar9;
   _Rb_tree_node_base *p_Var10;
@@ -1272,8 +1272,8 @@ long FUN_000f00d0(char *param_1,char *param_2,long param_3)
     (*(_Rb_tree_node_base **)&DAT_004a5948) = (_Rb_tree_node_base *)(p_Var10);
     DAT_004a594c = (__typeof__(DAT_004a594c))(p_Var10);
     DAT_004a5958 = (__typeof__(DAT_004a5958))(p_Var10);
-    __stream = (__typeof__(__stream))(fopen((char *)&local_258,"r"));
-    if (__stream == (FILE *)0x0) {
+    fp = (__typeof__(fp))(fopen((char *)&local_258,"r"));
+    if (fp == (FILE *)0x0) {
       local_2c0 = -1;
     }
     else {
@@ -1284,7 +1284,7 @@ long FUN_000f00d0(char *param_1,char *param_2,long param_3)
       memset(&local_120,0,0x2e);
       local_2f8 = 0;
 LAB_000f0612:
-      pcVar6 = (__typeof__(pcVar6))(fgets((char *)&local_f0,200,__stream));
+      pcVar6 = (__typeof__(pcVar6))(fgets((char *)&local_f0,200,fp));
       if (pcVar6 != (char *)0x0) {
         local_2f8 = local_2f8 + 1;
         pbVar14 = (__typeof__(pbVar14))((byte *)&local_f0);
@@ -1293,8 +1293,8 @@ LAB_000f0612:
             pbVar14 = (__typeof__(pbVar14))((byte *)((int)&local_f0 + 3));
             goto LAB_000f0630;
           }
-          sVar7 = strlen((char *)&local_f0);
-          pbVar19 = (__typeof__(pbVar19))((byte *)((int)&local_f0 + sVar7));
+          len = strlen((char *)&local_f0);
+          pbVar19 = (__typeof__(pbVar19))((byte *)((int)&local_f0 + len));
           if (pbVar19 <= &local_f0) {
             uVar20 = 0xef;
             goto LAB_000f065a;
@@ -1309,8 +1309,8 @@ LAB_000f063e:
         }
         else {
 LAB_000f0630:
-          sVar7 = strlen((char *)pbVar14);
-          pbVar19 = (__typeof__(pbVar19))(pbVar14 + sVar7);
+          len = strlen((char *)pbVar14);
+          pbVar19 = (__typeof__(pbVar19))(pbVar14 + len);
           if (pbVar14 < pbVar19) goto LAB_000f063e;
         }
         bVar1 = *pbVar14;
@@ -1352,11 +1352,11 @@ LAB_000f0b10:
         }
         goto LAB_000f0612;
       }
-      fclose(__stream);
+      fclose(fp);
     }
     DAT_004a5928 = local_2c0;
     __cxa_guard_release(&DAT_004a5924);
-    __aeabi_atexit(&DAT_004a5928,FUN_000ef5dc,&DAT_004687e8);
+    __aeabi_atexit(&DAT_004a5928,SettingsFile_dtor,&DAT_004687e8);
     if (local_260 != (_Rb_tree_node_base *)&local_258) {
       operator_delete(local_260);
     }
@@ -1711,9 +1711,9 @@ LAB_000f04d2:
     operator_delete(local_188);
   }
   p_Var10 = (__typeof__(p_Var10))(*pp_Var15);
-  lVar5 = strtol((char *)p_Var10,(char **)&local_f0,0);
+  parsed_value = strtol((char *)p_Var10,(char **)&local_f0,0);
   if (p_Var10 < local_f0) {
-    param_3 = lVar5;
+    param_3 = parsed_value;
   }
   if (*pp_Var15 != local_2e4) {
     operator_delete(*pp_Var15);
@@ -1736,8 +1736,8 @@ LAB_000f0b7e:
   pbVar19 = (__typeof__(pbVar19))(pbVar19 + 1);
   goto LAB_000f0b7e;
 LAB_000f0ba4:
-  sVar7 = strlen((char *)pbVar14);
-  pbVar19 = (__typeof__(pbVar19))(pbVar14 + sVar7);
+  len = strlen((char *)pbVar14);
+  pbVar19 = (__typeof__(pbVar19))(pbVar14 + len);
   if (pbVar14 < pbVar19) {
     do {
       iVar4 = isspace((uint)pbVar19[-1]);
@@ -1770,14 +1770,14 @@ LAB_000f1410:
   *(_Rb_tree_node_base *)((int)pp_Var15 + (int)local_2a8) = (_Rb_tree_node_base)0x0;
   local_218 = (__typeof__(local_218))((_Rb_tree_node_base *)local_210);
   local_1fc = (__typeof__(local_1fc))(local_2a8);
-  sVar7 = strlen((char *)&local_124);
-  local_2a4 = sVar7;
-  if (sVar7 < 0x10) {
+  len = strlen((char *)&local_124);
+  local_2a4 = len;
+  if (len < 0x10) {
     p_Var10 = (__typeof__(p_Var10))((_Rb_tree_node_base *)local_210);
-    if (sVar7 == 1) {
+    if (len == 1) {
       local_210[0] = CONCAT31(PARTIAL3(local_210[0],1),(char)local_124);
     }
-    else if (sVar7 != 0) {
+    else if (len != 0) {
       goto LAB_000f1430;
     }
   }
@@ -1787,7 +1787,7 @@ LAB_000f1410:
     local_210[0] = local_2a4;
     local_218 = (__typeof__(local_218))(p_Var10);
 LAB_000f1430:
-    memcpy(p_Var10,&local_124,sVar7);
+    memcpy(p_Var10,&local_124,len);
     p_Var10 = (__typeof__(p_Var10))(local_218);
   }
   p_Var10[local_2a4] = (_Rb_tree_node_base)0x0;
@@ -1859,7 +1859,7 @@ LAB_000f139c:
     pp_Var15 = (__typeof__(pp_Var15))(&DAT_004a5930);
 LAB_000f12e0:
     local_29c = (__typeof__(local_29c))(&local_248);
-    p_Var10 = (__typeof__(p_Var10))(FUN_000efe6c((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_29c)));
+    p_Var10 = (__typeof__(p_Var10))(settings_map_insert_hint((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_29c)));
     if (*(int *)(p_Var10 + 0x2c) != 0) {
       p_Var10 = (__typeof__(p_Var10))(DAT_004a5934);
       if (DAT_004a5934 == (_Rb_tree_node_base *)0x0) {
@@ -1867,7 +1867,7 @@ LAB_000f12e0:
 LAB_000f130c:
         local_298 = (__typeof__(local_298))(&local_248);
         pp_Var15 = (__typeof__(pp_Var15))((_Rb_tree_node_base **)
-                   FUN_000efe6c((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_298)));
+                   settings_map_insert_hint((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_298)));
       }
       else {
 LAB_000f0f16:
@@ -1919,7 +1919,7 @@ LAB_000f0f16:
 LAB_000f120e:
     local_294 = (__typeof__(local_294))(&local_248);
     pp_Var15 = (__typeof__(pp_Var15))((_Rb_tree_node_base **)
-               FUN_000efe6c((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_294)));
+               settings_map_insert_hint((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_294)));
   }
   else {
     pp_Var15 = (__typeof__(pp_Var15))(&DAT_004a5930);
@@ -1995,21 +1995,21 @@ LAB_000f0f54:
     }
     if (iVar4 < 0) goto LAB_000f120e;
   }
-  sVar7 = strlen((char *)pbVar14);
-  if (0x7fffffffU - (int)*(_Rb_tree_node_base **)((int)pp_Var15 + 0x2c) < sVar7) {
+  len = strlen((char *)pbVar14);
+  if (0x7fffffffU - (int)*(_Rb_tree_node_base **)((int)pp_Var15 + 0x2c) < len) {
                     /* WARNING: Subroutine does not return */
     std____throw_length_error("basic_string::append");
   }
   std____cxx11__string___M_append((char *)((int)pp_Var15 + 0x28),(uint)pbVar14);
   local_230 = (__typeof__(local_230))((_Rb_tree_node_base *)local_228);
-  sVar7 = strlen((char *)&local_158);
-  local_290 = sVar7;
-  if (sVar7 < 0x10) {
+  len = strlen((char *)&local_158);
+  local_290 = len;
+  if (len < 0x10) {
     p_Var10 = (__typeof__(p_Var10))((_Rb_tree_node_base *)local_228);
-    if (sVar7 == 1) {
+    if (len == 1) {
       local_228[0] = CONCAT31(PARTIAL3(local_228[0],1),PARTIAL1(local_158,0));
     }
-    else if (sVar7 != 0) {
+    else if (len != 0) {
       goto LAB_000f1358;
     }
   }
@@ -2019,12 +2019,12 @@ LAB_000f0f54:
     local_228[0] = local_290;
     local_230 = (__typeof__(local_230))(p_Var10);
 LAB_000f1358:
-    memcpy(p_Var10,&local_158,sVar7);
+    memcpy(p_Var10,&local_158,len);
     p_Var10 = (__typeof__(p_Var10))(local_230);
   }
   p_Var10[local_290] = (_Rb_tree_node_base)0x0;
   local_22c = local_290;
-  FUN_000ef648((int *)((int *)local_270),(int)(0x4a5944),(undefined4 *)(&local_230));
+  settings_map_find_or_insert((int *)((int *)local_270),(int)(0x4a5944),(undefined4 *)(&local_230));
   if (local_230 != (_Rb_tree_node_base *)local_228) {
     operator_delete(local_230);
   }
@@ -2062,8 +2062,8 @@ LAB_000f06b4:
        ((iVar4 != 0 && (pcVar6 = (char *)(strchr(";",uVar20)), pcVar6 != (char *)0x0)))) {
       if (uVar20 == 0x3a || uVar20 == 0x3d) {
         *pbVar19 = 0;
-        sVar7 = strlen((char *)pbVar14);
-        pbVar8 = (__typeof__(pbVar8))(pbVar14 + sVar7);
+        len = strlen((char *)pbVar14);
+        pbVar8 = (__typeof__(pbVar8))(pbVar14 + len);
         if (pbVar14 < pbVar8) goto LAB_000f06de;
         goto LAB_000f06ec;
       }
@@ -2096,8 +2096,8 @@ LAB_000f06ec:
     bVar1 = *pbVar8;
   }
 LAB_000f09fc:
-  sVar7 = strlen((char *)pbVar8);
-  pbVar19 = (__typeof__(pbVar19))(pbVar8 + sVar7);
+  len = strlen((char *)pbVar8);
+  pbVar19 = (__typeof__(pbVar19))(pbVar8 + len);
   if (pbVar8 < pbVar19) {
     do {
       iVar4 = isspace((uint)pbVar19[-1]);
@@ -2221,7 +2221,7 @@ LAB_000f137a:
     pp_Var15 = (__typeof__(pp_Var15))(&DAT_004a5930);
 LAB_000f12a2:
     local_280 = (__typeof__(local_280))(&local_1d0);
-    p_Var10 = (__typeof__(p_Var10))(FUN_000efe6c((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_280)));
+    p_Var10 = (__typeof__(p_Var10))(settings_map_insert_hint((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_280)));
     local_30c = (__typeof__(local_30c))(DAT_004a5934);
     if (*(int *)(p_Var10 + 0x2c) != 0) {
       if (DAT_004a5934 == (_Rb_tree_node_base *)0x0) {
@@ -2229,7 +2229,7 @@ LAB_000f12a2:
 LAB_000f12ca:
         local_27c = (__typeof__(local_27c))(&local_1d0);
         pp_Var15 = (__typeof__(pp_Var15))((_Rb_tree_node_base **)
-                   FUN_000efe6c((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_27c)));
+                   settings_map_insert_hint((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_27c)));
       }
       else {
 LAB_000f107a:
@@ -2279,7 +2279,7 @@ LAB_000f107a:
 LAB_000f128a:
     local_278 = (__typeof__(local_278))(&local_1d0);
     pp_Var15 = (__typeof__(pp_Var15))((_Rb_tree_node_base **)
-               FUN_000efe6c((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_278)));
+               settings_map_insert_hint((int)(0x4a592c),(_Rb_tree_node_base *)((_Rb_tree_node_base *)pp_Var15),(undefined4 *)(&local_278)));
   }
   else {
     pp_Var15 = (__typeof__(pp_Var15))(&DAT_004a5930);
@@ -2355,21 +2355,21 @@ LAB_000f10b6:
     }
     if (iVar4 < 0) goto LAB_000f128a;
   }
-  sVar7 = strlen((char *)pbVar8);
-  if (0x7fffffffU - (int)*(_Rb_tree_node_base **)((int)pp_Var15 + 0x2c) < sVar7) {
+  len = strlen((char *)pbVar8);
+  if (0x7fffffffU - (int)*(_Rb_tree_node_base **)((int)pp_Var15 + 0x2c) < len) {
                     /* WARNING: Subroutine does not return */
     std____throw_length_error("basic_string::append");
   }
   std____cxx11__string___M_append((char *)((int)pp_Var15 + 0x28),(uint)pbVar8);
   local_1b8 = (__typeof__(local_1b8))((_Rb_tree_node_base *)local_1b0);
-  sVar7 = strlen((char *)&local_158);
-  local_274 = sVar7;
-  if (sVar7 < 0x10) {
+  len = strlen((char *)&local_158);
+  local_274 = len;
+  if (len < 0x10) {
     p_Var10 = (__typeof__(p_Var10))((_Rb_tree_node_base *)local_1b0);
-    if (sVar7 == 1) {
+    if (len == 1) {
       local_1b0[0] = CONCAT31(PARTIAL3(local_1b0[0],1),PARTIAL1(local_158,0));
     }
-    else if (sVar7 != 0) {
+    else if (len != 0) {
       goto LAB_000f1334;
     }
   }
@@ -2379,12 +2379,12 @@ LAB_000f10b6:
     local_1b0[0] = local_274;
     local_1b8 = (__typeof__(local_1b8))(p_Var10);
 LAB_000f1334:
-    memcpy(p_Var10,&local_158,sVar7);
+    memcpy(p_Var10,&local_158,len);
     p_Var10 = (__typeof__(p_Var10))(local_1b8);
   }
   p_Var10[local_274] = (_Rb_tree_node_base)0x0;
   local_1b4 = local_274;
-  FUN_000ef648((int *)((int *)local_268),(int)(0x4a5944),(undefined4 *)(&local_1b8));
+  settings_map_find_or_insert((int *)((int *)local_268),(int)(0x4a5944),(undefined4 *)(&local_1b8));
   if (local_1b8 != (_Rb_tree_node_base *)local_1b0) {
     operator_delete(local_1b8);
   }
@@ -2405,158 +2405,158 @@ LAB_000f0712:
   goto LAB_000f0712;
 }
 
-// ---- FUN_000f15d0 @ 0xf15d0 [boundary]
-void FUN_000f15d0(void)
+// ---- AdebugHelper_init @ 0xf15d0 [boundary]
+void AdebugHelper_init(void)
 
 {
-  bool bVar1;
+  bool debug_enabled;
   bool bVar2;
-  uint uVar3;
-  undefined4 *puVar4;
+  uint env_flag;
+  undefined4 *new_obj;
   int iVar5;
   
-  bVar1 = FUN_0004be1c();
-  if (!bVar1) {
+  debug_enabled = is_debug_enabled();
+  if (!debug_enabled) {
     return;
   }
-  FUN_000f00d0((char *)("hoslam"),(char *)("adbg_port"),(long)(9999));
-  FUN_000f3fbc();
-  FUN_000f2a1c();
-  FUN_000f2acc();
-  FUN_000f2e94((undefined1 *)(&DAT_004a5c78),(undefined4)(3));
-  FUN_000f305c((char *)(&DAT_004a595c),(undefined4)(&DAT_004a5c78));
-  FUN_000f2fcc((int)(0x4a595c));
-  FUN_000f3510((int)(0x4a595c),(char *)("log"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("robot_pos"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("wriggle"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("cln_area"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("waypoint"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("wp_target"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("wriggle_start"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("rank"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("wriggle_cur_pos"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("coverage"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("carpet_drift"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("pf_current_target"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("path_point"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("des_vel"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("cur_vel"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("mq_vels"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("low_bat_slowdown"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("odom_t"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("bumped"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("slipped"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("sensors"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("motor_currents"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("wheel_dropped"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("robot_is_stopped"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("battery_meas_voltage"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("battery_corr_voltage"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("battery_charge"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("gyro_data"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("gyro_null"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("gyro_time"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("adc_missed"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("cycle_time"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("lm_covar"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("wall_ir"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("wall_flap"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("vslam_data"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("mq_ts"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("clean_region"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("dot_string"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("ir_dock_real_pose"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("ir_dock_guess_pose"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("ir_dock_target_pose"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("time"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("eslam_position"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("virtual_wall"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("line_info"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("euler_angle"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("dock_startup_pose"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("dock_ahead_pose"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("eslam_vels"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("clean_line"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("lidar"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("laser_follow"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("laser_line"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("laser_obstacles"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("room_segment"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("room_vw"),(int)(1),(byte)(8));
-  FUN_000f3510((int)(0x4a595c),(char *)("vw_info"),(int)(1),(byte)(8));
-  FUN_000f32e0((int)(0x4a595c),(undefined4)(&DAT_004a5c78));
-  uVar3 = FUN_0004badc((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
-  bVar1 = FUN_0004be1c();
-  bVar2 = FUN_000f2e7c();
-  if ((uVar3 & bVar1 & (uint)bVar2) != 0) {
+  SettingsFile_parse_ini((char *)("hoslam"),(char *)("adbg_port"),(long)(9999));
+  nop_f3fbc();
+  adebug_create_channel();
+  adebug_create_queue();
+  AdebugHelper_init_helper((undefined1 *)(&DAT_004a5c78),(undefined4)(3));
+  AdebugHelper_init_helper_3((char *)(&DAT_004a595c),(undefined4)(&DAT_004a5c78));
+  AdebugHelper_init_helper_2((int)(0x4a595c));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("log"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("robot_pos"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("wriggle"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("cln_area"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("waypoint"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("wp_target"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("wriggle_start"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("rank"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("wriggle_cur_pos"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("coverage"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("carpet_drift"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("pf_current_target"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("path_point"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("des_vel"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("cur_vel"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("mq_vels"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("low_bat_slowdown"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("odom_t"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("bumped"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("slipped"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("sensors"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("motor_currents"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("wheel_dropped"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("robot_is_stopped"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("battery_meas_voltage"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("battery_corr_voltage"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("battery_charge"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("gyro_data"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("gyro_null"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("gyro_time"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("adc_missed"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("cycle_time"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("lm_covar"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("wall_ir"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("wall_flap"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("vslam_data"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("mq_ts"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("clean_region"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("dot_string"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("ir_dock_real_pose"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("ir_dock_guess_pose"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("ir_dock_target_pose"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("time"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("eslam_position"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("virtual_wall"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("line_info"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("euler_angle"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("dock_startup_pose"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("dock_ahead_pose"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("eslam_vels"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("clean_line"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("lidar"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("laser_follow"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("laser_line"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("laser_obstacles"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("room_segment"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("room_vw"),(int)(1),(byte)(8));
+  AdebugHelper_init_helper_4((int)(0x4a595c),(char *)("vw_info"),(int)(1),(byte)(8));
+  set_field_0x10_f32e0((int)(0x4a595c),(undefined4)(&DAT_004a5c78));
+  env_flag = getenv_bool((char *)("HOSLAM_SAVE_ADEBUG"),(uint)(1));
+  debug_enabled = is_debug_enabled();
+  bVar2 = tiny_leaf_f2e7c();
+  if ((env_flag & debug_enabled & (uint)bVar2) != 0) {
     DataMemoryBarrier(0x1b);
     if ((-1 < (int)((uint)DAT_004a5970 << 0x1f)) && (iVar5 = __cxa_guard_acquire(), iVar5 != 0)) {
-      FUN_000ee2e4((undefined1 *)(&DAT_004a5b80));
+      AdebugHelper_ctor((undefined1 *)(&DAT_004a5b80));
       __cxa_guard_release(&DAT_004a5970);
       __aeabi_atexit(&DAT_004a5b80,0xedf79,&DAT_004687e8);
     }
   }
-  puVar4 = (__typeof__(puVar4))(operator_new(4));
-  *puVar4 = &PTR_ADebugLogSink_vf00_1_0046415c;
-  glog_250e28((undefined4)(puVar4));
+  new_obj = (__typeof__(new_obj))(operator_new(4));
+  *new_obj = &PTR_ADebugLogSink_vf00_1_0046415c;
+  glog_250e28((undefined4)(new_obj));
   return;
 }
 
-// ---- FUN_000f1afc @ 0xf1afc [boundary]
+// ---- adebug_point_list_insert @ 0xf1afc [boundary]
 undefined4 *
-FUN_000f1afc(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
+adebug_point_list_insert(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  undefined4 *puVar1;
-  undefined4 *puVar2;
+  undefined4 *new_obj;
+  undefined4 *new_obj_2;
   undefined4 *puVar3;
   undefined4 uVar4;
   undefined4 *puVar5;
   undefined4 *puVar6;
   undefined4 uVar7;
   
-  puVar1 = (__typeof__(puVar1))(operator_new(0x18));
+  new_obj = (__typeof__(new_obj))(operator_new(0x18));
   puVar6 = (__typeof__(puVar6))((undefined4 *)param_2[3]);
   uVar7 = *param_2;
   uVar4 = param_2[5];
-  puVar1[4] = param_2[4];
-  puVar1[5] = uVar4;
-  *puVar1 = uVar7;
-  puVar1[1] = param_3;
-  puVar1[2] = 0;
-  puVar1[3] = 0;
+  new_obj[4] = param_2[4];
+  new_obj[5] = uVar4;
+  *new_obj = uVar7;
+  new_obj[1] = param_3;
+  new_obj[2] = 0;
+  new_obj[3] = 0;
   if (puVar6 != (undefined4 *)0x0) {
-    puVar6 = (__typeof__(puVar6))(FUN_000f1afc((undefined4)(param_1),(undefined4 *)(puVar6),(undefined4)(puVar1),(undefined4)(param_4)));
-    puVar1[3] = puVar6;
+    puVar6 = (__typeof__(puVar6))(adebug_point_list_insert((undefined4)(param_1),(undefined4 *)(puVar6),(undefined4)(new_obj),(undefined4)(param_4)));
+    new_obj[3] = puVar6;
   }
   puVar6 = (__typeof__(puVar6))((undefined4 *)param_2[2]);
   if (puVar6 != (undefined4 *)0x0) {
-    puVar3 = (__typeof__(puVar3))(puVar1);
+    puVar3 = (__typeof__(puVar3))(new_obj);
     do {
-      puVar2 = (__typeof__(puVar2))(operator_new(0x18));
+      new_obj_2 = (__typeof__(new_obj_2))(operator_new(0x18));
       uVar4 = puVar6[5];
       uVar7 = *puVar6;
-      puVar2[4] = puVar6[4];
-      puVar2[5] = uVar4;
-      puVar2[3] = 0;
+      new_obj_2[4] = puVar6[4];
+      new_obj_2[5] = uVar4;
+      new_obj_2[3] = 0;
       puVar5 = (__typeof__(puVar5))((undefined4 *)puVar6[3]);
-      *puVar2 = uVar7;
-      puVar2[2] = 0;
-      puVar3[2] = puVar2;
-      puVar2[1] = puVar3;
+      *new_obj_2 = uVar7;
+      new_obj_2[2] = 0;
+      puVar3[2] = new_obj_2;
+      new_obj_2[1] = puVar3;
       if (puVar5 != (undefined4 *)0x0) {
-        puVar3 = (__typeof__(puVar3))(FUN_000f1afc((undefined4)(param_1),(undefined4 *)(puVar5),(undefined4)(puVar2),(undefined4)(param_4)));
-        puVar2[3] = puVar3;
+        puVar3 = (__typeof__(puVar3))(adebug_point_list_insert((undefined4)(param_1),(undefined4 *)(puVar5),(undefined4)(new_obj_2),(undefined4)(param_4)));
+        new_obj_2[3] = puVar3;
       }
       puVar6 = (__typeof__(puVar6))((undefined4 *)puVar6[2]);
-      puVar3 = (__typeof__(puVar3))(puVar2);
+      puVar3 = (__typeof__(puVar3))(new_obj_2);
     } while (puVar6 != (undefined4 *)0x0);
   }
-  return (undefined4 *)(puVar1);
+  return (undefined4 *)(new_obj);
 }
 
-// ---- FUN_000f1ba8 @ 0xf1ba8 [boundary]
-void FUN_000f1ba8(int param_1,int *param_2,int *param_3)
+// ---- AdebugHelper_send_scan @ 0xf1ba8 [boundary]
+void AdebugHelper_send_scan(int self,int *param_2,int *param_3)
 
 {
   short sVar1;
@@ -2616,23 +2616,23 @@ void FUN_000f1ba8(int param_1,int *param_2,int *param_3)
   if (iVar16 == 0) {
     return;
   }
-  *(short *)(param_1 + 100) = (short)iVar16 + -1;
-  *(undefined4 *)(param_1 + 0x50) = *(undefined4 *)(param_1 + 0x4c);
-  *(undefined4 *)(param_1 + 0x5c) = *(undefined4 *)(param_1 + 0x58);
-  *(undefined4 *)(param_1 + 0x68) = 100;
-  p_Var31 = (__typeof__(p_Var31))((_Rb_tree_node_base *)(param_1 + 0x70));
-  FUN_000efccc((undefined4)(param_1 + 0x6c),(void *)(*(void **)(param_1 + 0x74)));
+  *(short *)(self + 100) = (short)iVar16 + -1;
+  *(undefined4 *)(self + 0x50) = *(undefined4 *)(self + 0x4c);
+  *(undefined4 *)(self + 0x5c) = *(undefined4 *)(self + 0x58);
+  *(undefined4 *)(self + 0x68) = 100;
+  p_Var31 = (__typeof__(p_Var31))((_Rb_tree_node_base *)(self + 0x70));
+  rb_tree_erase_points((undefined4)(self + 0x6c),(void *)(*(void **)(self + 0x74)));
   iVar16 = *param_2;
   iVar21 = param_2[1];
-  *(_Rb_tree_node_base **)(param_1 + 0x78) = (__typeof__(*(_Rb_tree_node_base **)(param_1 + 0x78)))(p_Var31);
-  *(_Rb_tree_node_base **)(param_1 + 0x7c) = (__typeof__(*(_Rb_tree_node_base **)(param_1 + 0x7c)))(p_Var31);
+  *(_Rb_tree_node_base **)(self + 0x78) = (__typeof__(*(_Rb_tree_node_base **)(self + 0x78)))(p_Var31);
+  *(_Rb_tree_node_base **)(self + 0x7c) = (__typeof__(*(_Rb_tree_node_base **)(self + 0x7c)))(p_Var31);
   uVar22 = iVar21 - iVar16 >> 4;
-  *(undefined4 *)(param_1 + 0x74) = 0;
-  *(undefined4 *)(param_1 + 0x80) = 0;
+  *(undefined4 *)(self + 0x74) = 0;
+  *(undefined4 *)(self + 0x80) = 0;
   if (uVar22 < 0x924924a) {
-    puVar13 = (__typeof__(puVar13))(*(undefined2 **)(param_1 + 0x4c));
-    if ((uint)((*(int *)(param_1 + 0x54) - (int)puVar13 >> 2) * -0x49249249) < uVar22) {
-      puVar29 = (__typeof__(puVar29))(*(undefined2 **)(param_1 + 0x50));
+    puVar13 = (__typeof__(puVar13))(*(undefined2 **)(self + 0x4c));
+    if ((uint)((*(int *)(self + 0x54) - (int)puVar13 >> 2) * -0x49249249) < uVar22) {
+      puVar29 = (__typeof__(puVar29))(*(undefined2 **)(self + 0x50));
       iVar16 = (int)puVar29 - (int)puVar13;
       if (uVar22 == 0) {
         uVar22 = 0;
@@ -2644,7 +2644,7 @@ void FUN_000f1ba8(int param_1,int *param_2,int *param_3)
         uVar22 = uVar22 * 0x1c;
         puVar38 = (__typeof__(puVar38))(operator_new(uVar22));
         puVar14 = (__typeof__(puVar14))(puVar38);
-        puVar19 = (__typeof__(puVar19))(*(undefined2 **)(param_1 + 0x4c));
+        puVar19 = (__typeof__(puVar19))(*(undefined2 **)(self + 0x4c));
       }
       for (; puVar13 != puVar29; puVar13 = (undefined2 *)(puVar13 + 0xe)) {
         if (puVar38 != (undefined2 *)0x0) {
@@ -2665,23 +2665,23 @@ void FUN_000f1ba8(int param_1,int *param_2,int *param_3)
       if (puVar19 != (undefined2 *)0x0) {
         operator_delete(puVar19);
       }
-      *(int *)(param_1 + 0x50) = iVar16 + (int)puVar14;
-      *(uint *)(param_1 + 0x54) = uVar22 + (int)puVar14;
-      *(undefined2 **)(param_1 + 0x4c) = (__typeof__(*(undefined2 **)(param_1 + 0x4c)))(puVar14);
+      *(int *)(self + 0x50) = iVar16 + (int)puVar14;
+      *(uint *)(self + 0x54) = uVar22 + (int)puVar14;
+      *(undefined2 **)(self + 0x4c) = (__typeof__(*(undefined2 **)(self + 0x4c)))(puVar14);
     }
     uVar33 = param_3[1] - *param_3;
     uVar22 = ((int)uVar33 >> 1) * -0x55555555;
     if (uVar22 < 0x2aaaaaab) {
-      puVar23 = (__typeof__(puVar23))(*(undefined4 **)(param_1 + 0x58));
-      if ((uint)((*(int *)(param_1 + 0x60) - (int)puVar23 >> 1) * -0x55555555) < uVar22) {
-        puVar15 = (__typeof__(puVar15))(*(undefined4 **)(param_1 + 0x5c));
+      puVar23 = (__typeof__(puVar23))(*(undefined4 **)(self + 0x58));
+      if ((uint)((*(int *)(self + 0x60) - (int)puVar23 >> 1) * -0x55555555) < uVar22) {
+        puVar15 = (__typeof__(puVar15))(*(undefined4 **)(self + 0x5c));
         iVar16 = (int)puVar15 - (int)puVar23;
         puVar9 = (__typeof__(puVar9))((undefined4 *)0x0);
         puVar26 = (__typeof__(puVar26))(puVar9);
         puVar30 = (__typeof__(puVar30))(puVar23);
         if (uVar22 != 0) {
           puVar9 = (__typeof__(puVar9))(operator_new(uVar33));
-          puVar30 = (__typeof__(puVar30))(*(undefined4 **)(param_1 + 0x58));
+          puVar30 = (__typeof__(puVar30))(*(undefined4 **)(self + 0x58));
           puVar26 = (__typeof__(puVar26))(puVar9);
         }
         for (; puVar23 != puVar15; puVar23 = (undefined4 *)((undefined4 *)((int)puVar23 + 6))) {
@@ -2694,9 +2694,9 @@ void FUN_000f1ba8(int param_1,int *param_2,int *param_3)
         if (puVar30 != (undefined4 *)0x0) {
           operator_delete(puVar30);
         }
-        *(int *)(param_1 + 0x5c) = iVar16 + (int)puVar26;
-        *(uint *)(param_1 + 0x60) = (int)puVar26 + uVar33;
-        *(undefined4 **)(param_1 + 0x58) = (__typeof__(*(undefined4 **)(param_1 + 0x58)))(puVar26);
+        *(int *)(self + 0x5c) = iVar16 + (int)puVar26;
+        *(uint *)(self + 0x60) = (int)puVar26 + uVar33;
+        *(undefined4 **)(self + 0x58) = (__typeof__(*(undefined4 **)(self + 0x58)))(puVar26);
       }
       puVar24 = (__typeof__(puVar24))((ushort *)*param_2);
       puVar28 = (__typeof__(puVar28))((ushort *)param_2[1]);
@@ -2707,27 +2707,27 @@ void FUN_000f1ba8(int param_1,int *param_2,int *param_3)
           uVar33 = (uint)local_5c;
           if (puVar24[1] == 0) {
             local_5a = 2;
-            p_Var8 = (__typeof__(p_Var8))(*(_Rb_tree_node_base **)(param_1 + 0x74));
+            p_Var8 = (__typeof__(p_Var8))(*(_Rb_tree_node_base **)(self + 0x74));
             p_Var12 = (__typeof__(p_Var12))(p_Var31);
-            if (*(_Rb_tree_node_base **)(param_1 + 0x74) == (_Rb_tree_node_base *)0x0) {
+            if (*(_Rb_tree_node_base **)(self + 0x74) == (_Rb_tree_node_base *)0x0) {
 LAB_000f1cd2:
               p_Var8 = (__typeof__(p_Var8))(operator_new(0x18));
               *(uint *)(p_Var8 + 0x10) = uVar22;
               *(undefined4 *)(p_Var8 + 0x14) = 0;
               if (p_Var31 == p_Var12) {
-                if ((*(int *)(param_1 + 0x80) != 0) &&
-                   (p_Var17 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(param_1 + 0x7c)),
+                if ((*(int *)(self + 0x80) != 0) &&
+                   (p_Var17 = (_Rb_tree_node_base *)(*(_Rb_tree_node_base **)(self + 0x7c)),
                    *(uint *)(p_Var17 + 0x10) < uVar22)) {
 LAB_000f229c:
                   p_Var34 = (__typeof__(p_Var34))((_Rb_tree_node_base *)0x0);
                   p_Var12 = (__typeof__(p_Var12))(p_Var17);
                   goto LAB_000f1d16;
                 }
-                p_Var34 = (__typeof__(p_Var34))(*(_Rb_tree_node_base **)(param_1 + 0x74));
-                if (*(_Rb_tree_node_base **)(param_1 + 0x74) == (_Rb_tree_node_base *)0x0) {
+                p_Var34 = (__typeof__(p_Var34))(*(_Rb_tree_node_base **)(self + 0x74));
+                if (*(_Rb_tree_node_base **)(self + 0x74) == (_Rb_tree_node_base *)0x0) {
                   p_Var34 = (__typeof__(p_Var34))(p_Var31);
 LAB_000f22e4:
-                  p_Var17 = (__typeof__(p_Var17))(*(_Rb_tree_node_base **)(param_1 + 0x78));
+                  p_Var17 = (__typeof__(p_Var17))(*(_Rb_tree_node_base **)(self + 0x78));
                   if (p_Var17 == p_Var34) goto LAB_000f229c;
 LAB_000f22ec:
                   p_Var12 = (__typeof__(p_Var12))((_Rb_tree_node_base *)std___Rb_tree_decrement(p_Var34));
@@ -2762,12 +2762,12 @@ LAB_000f2170:
               else {
                 uVar33 = *(uint *)(p_Var12 + 0x10);
                 if (uVar22 < uVar33) {
-                  p_Var34 = (__typeof__(p_Var34))(*(_Rb_tree_node_base **)(param_1 + 0x78));
+                  p_Var34 = (__typeof__(p_Var34))(*(_Rb_tree_node_base **)(self + 0x78));
                   if (p_Var12 != p_Var34) {
                     p_Var17 = (__typeof__(p_Var17))((_Rb_tree_node_base *)std___Rb_tree_decrement(p_Var12));
                     if (uVar22 <= *(uint *)(p_Var17 + 0x10)) {
-                      p_Var17 = (__typeof__(p_Var17))(*(_Rb_tree_node_base **)(param_1 + 0x74));
-                      if (*(_Rb_tree_node_base **)(param_1 + 0x74) == (_Rb_tree_node_base *)0x0) {
+                      p_Var17 = (__typeof__(p_Var17))(*(_Rb_tree_node_base **)(self + 0x74));
+                      if (*(_Rb_tree_node_base **)(self + 0x74) == (_Rb_tree_node_base *)0x0) {
                         p_Var17 = (__typeof__(p_Var17))(p_Var31);
 LAB_000f22ce:
                         if (p_Var34 == p_Var17) goto LAB_000f2292;
@@ -2809,7 +2809,7 @@ LAB_000f1d16:
                 }
                 else {
                   if (uVar22 == uVar33) goto LAB_000f2170;
-                  if (p_Var12 != *(_Rb_tree_node_base **)(param_1 + 0x7c)) {
+                  if (p_Var12 != *(_Rb_tree_node_base **)(self + 0x7c)) {
                     p_Var34 = (__typeof__(p_Var34))((_Rb_tree_node_base *)std___Rb_tree_increment(p_Var12));
                     if (uVar22 < *(uint *)(p_Var34 + 0x10)) {
                       if (*(int *)(p_Var12 + 0xc) != 0) {
@@ -2818,8 +2818,8 @@ LAB_000f1d16:
                       }
                       goto LAB_000f1d2e;
                     }
-                    p_Var34 = (__typeof__(p_Var34))(*(_Rb_tree_node_base **)(param_1 + 0x74));
-                    if (*(_Rb_tree_node_base **)(param_1 + 0x74) == (_Rb_tree_node_base *)0x0) {
+                    p_Var34 = (__typeof__(p_Var34))(*(_Rb_tree_node_base **)(self + 0x74));
+                    if (*(_Rb_tree_node_base **)(self + 0x74) == (_Rb_tree_node_base *)0x0) {
                       p_Var34 = (__typeof__(p_Var34))(p_Var31);
                     }
                     else {
@@ -2836,7 +2836,7 @@ LAB_000f1d16:
                       }
                       if (uVar22 >= uVar33) goto LAB_000f2168;
                     }
-                    if (p_Var34 != *(_Rb_tree_node_base **)(param_1 + 0x78)) goto LAB_000f22ec;
+                    if (p_Var34 != *(_Rb_tree_node_base **)(self + 0x78)) goto LAB_000f22ec;
                     goto LAB_000f2292;
                   }
 LAB_000f1d2e:
@@ -2848,7 +2848,7 @@ LAB_000f1d2e:
                   }
                 }
                 std___Rb_tree_insert_and_rebalance(bVar7,p_Var8,p_Var12,p_Var31);
-                *(int *)(param_1 + 0x80) = *(int *)(param_1 + 0x80) + 1;
+                *(int *)(self + 0x80) = *(int *)(self + 0x80) + 1;
                 p_Var12 = (__typeof__(p_Var12))(p_Var8);
               }
               uVar33 = (uint)local_5c;
@@ -2891,12 +2891,12 @@ LAB_000f1d2e:
             local_50 = local_68;
           }
           local_48 = -local_4c;
-          puVar13 = (__typeof__(puVar13))(*(undefined2 **)(param_1 + 0x50));
+          puVar13 = (__typeof__(puVar13))(*(undefined2 **)(self + 0x50));
           local_58 = (__typeof__(local_58))(BITCAST(undefined4 *, -(local_50 * fVar41 + 0.0 + local_4c * fVar40)));
           local_54 = -(local_48 * fVar41 + 0.0 + local_50 * fVar40);
           local_44 = local_50;
-          if (puVar13 == *(undefined2 **)(param_1 + 0x54)) {
-            FUN_000efbbc((undefined4 *)((undefined4 *)(param_1 + 0x4c)),(undefined2 *)(&local_5c),(undefined2 *)(&local_5a),(undefined4 *)(&local_58));
+          if (puVar13 == *(undefined2 **)(self + 0x54)) {
+            vector_point16_realloc_append((undefined4 *)((undefined4 *)(self + 0x4c)),(undefined2 *)(&local_5c),(undefined2 *)(&local_5a),(undefined4 *)(&local_58));
           }
           else {
             if (puVar13 != (undefined2 *)0x0) {
@@ -2909,7 +2909,7 @@ LAB_000f1d2e:
               *(float *)(puVar13 + 10) = local_48;
               *(float *)(puVar13 + 0xc) = local_50;
             }
-            *(undefined2 **)(param_1 + 0x50) = (__typeof__(*(undefined2 **)(param_1 + 0x50)))(puVar13 + 0xe);
+            *(undefined2 **)(self + 0x50) = (__typeof__(*(undefined2 **)(self + 0x50)))(puVar13 + 0xe);
           }
           puVar24 = (__typeof__(puVar24))(puVar24 + 8);
         } while (puVar28 != puVar24);
@@ -2917,12 +2917,12 @@ LAB_000f1d2e:
       psVar25 = (__typeof__(psVar25))((short *)*param_3);
       psVar35 = (__typeof__(psVar35))((short *)param_3[1]);
       if (psVar25 != psVar35) {
-        puVar28 = (__typeof__(puVar28))(*(ushort **)(param_1 + 0x5c));
-        puVar24 = (__typeof__(puVar24))(*(ushort **)(param_1 + 0x60));
+        puVar28 = (__typeof__(puVar28))(*(ushort **)(self + 0x5c));
+        puVar24 = (__typeof__(puVar24))(*(ushort **)(self + 0x60));
         do {
           sVar1 = *psVar25;
           if (puVar24 == puVar28) {
-            puVar11 = (__typeof__(puVar11))(*(ushort **)(param_1 + 0x58));
+            puVar11 = (__typeof__(puVar11))(*(ushort **)(self + 0x58));
             iVar16 = (int)puVar24 - (int)puVar11;
             iVar21 = iVar16 >> 1;
             uVar22 = iVar21 * -0x55555555;
@@ -2930,9 +2930,9 @@ LAB_000f1d2e:
               uVar22 = 6;
 LAB_000f20c2:
               puVar23 = (__typeof__(puVar23))(operator_new(uVar22));
-              puVar24 = (__typeof__(puVar24))(*(ushort **)(param_1 + 0x5c));
+              puVar24 = (__typeof__(puVar24))(*(ushort **)(self + 0x5c));
               puVar32 = (__typeof__(puVar32))((ushort *)(uVar22 + (int)puVar23));
-              puVar11 = (__typeof__(puVar11))(*(ushort **)(param_1 + 0x58));
+              puVar11 = (__typeof__(puVar11))(*(ushort **)(self + 0x58));
               puVar28 = (__typeof__(puVar28))((ushort *)((int)puVar23 + 6));
               iVar16 = (int)puVar24 - (int)puVar11;
             }
@@ -2976,9 +2976,9 @@ LAB_000f20c2:
             if (puVar11 != (ushort *)0x0) {
               operator_delete(puVar11);
             }
-            *(undefined4 **)(param_1 + 0x58) = (__typeof__(*(undefined4 **)(param_1 + 0x58)))(puVar23);
-            *(ushort **)(param_1 + 0x5c) = (__typeof__(*(ushort **)(param_1 + 0x5c)))(puVar28);
-            *(ushort **)(param_1 + 0x60) = (__typeof__(*(ushort **)(param_1 + 0x60)))(puVar32);
+            *(undefined4 **)(self + 0x58) = (__typeof__(*(undefined4 **)(self + 0x58)))(puVar23);
+            *(ushort **)(self + 0x5c) = (__typeof__(*(ushort **)(self + 0x5c)))(puVar28);
+            *(ushort **)(self + 0x60) = (__typeof__(*(ushort **)(self + 0x60)))(puVar32);
           }
           else {
             uVar2 = psVar25[1];
@@ -2989,7 +2989,7 @@ LAB_000f20c2:
               puVar28[2] = uVar3;
             }
             puVar28 = (__typeof__(puVar28))(puVar28 + 3);
-            *(ushort **)(param_1 + 0x5c) = (__typeof__(*(ushort **)(param_1 + 0x5c)))(puVar28);
+            *(ushort **)(self + 0x5c) = (__typeof__(*(ushort **)(self + 0x5c)))(puVar28);
             puVar32 = (__typeof__(puVar32))(puVar24);
           }
           psVar25 = (__typeof__(psVar25))(psVar25 + 3);
@@ -2997,20 +2997,20 @@ LAB_000f20c2:
         } while (psVar35 != psVar25);
       }
       puVar23 = (__typeof__(puVar23))(operator_new(0x54));
-      puVar29 = (__typeof__(puVar29))(*(undefined2 **)(param_1 + 0x50));
-      puVar38 = (__typeof__(puVar38))(*(undefined2 **)(param_1 + 0x4c));
-      uVar36 = *(undefined4 *)(param_1 + 0x34);
+      puVar29 = (__typeof__(puVar29))(*(undefined2 **)(self + 0x50));
+      puVar38 = (__typeof__(puVar38))(*(undefined2 **)(self + 0x4c));
+      uVar36 = *(undefined4 *)(self + 0x34);
       uVar33 = (int)puVar29 - (int)puVar38;
       puVar23[7] = 0;
       *puVar23 = &PTR_ReducedSLAMData_vf00_1_00462254;
       uVar22 = ((int)uVar33 >> 2) * -0x49249249;
       puVar23[1] = uVar36;
-      uVar36 = *(undefined4 *)(param_1 + 0x3c);
-      uVar37 = *(undefined4 *)(param_1 + 0x38);
-      puVar23[4] = *(undefined4 *)(param_1 + 0x40);
+      uVar36 = *(undefined4 *)(self + 0x3c);
+      uVar37 = *(undefined4 *)(self + 0x38);
+      puVar23[4] = *(undefined4 *)(self + 0x40);
       puVar23[3] = uVar36;
-      uVar18 = *(undefined4 *)(param_1 + 0x48);
-      uVar36 = *(undefined4 *)(param_1 + 0x44);
+      uVar18 = *(undefined4 *)(self + 0x48);
+      uVar36 = *(undefined4 *)(self + 0x44);
       puVar23[2] = uVar37;
       puVar23[6] = uVar18;
       puVar23[5] = uVar36;
@@ -3023,8 +3023,8 @@ LAB_000f20c2:
           std____throw_bad_alloc();
         }
         puVar13 = (__typeof__(puVar13))(operator_new(uVar33));
-        puVar38 = (__typeof__(puVar38))(*(undefined2 **)(param_1 + 0x4c));
-        puVar29 = (__typeof__(puVar29))(*(undefined2 **)(param_1 + 0x50));
+        puVar38 = (__typeof__(puVar38))(*(undefined2 **)(self + 0x4c));
+        puVar29 = (__typeof__(puVar29))(*(undefined2 **)(self + 0x50));
       }
       puVar23[7] = puVar13;
       puVar23[9] = uVar33 + (int)puVar13;
@@ -3052,8 +3052,8 @@ LAB_000f20c2:
         puVar13 = (__typeof__(puVar13))(puVar13 + ((((uint)((int)puVar19 - (int)(puVar38 + 0xe)) >> 2) * 0x36db6db7 &
                              0x3fffffff) + 1) * 0xe);
       }
-      puVar26 = (__typeof__(puVar26))(*(undefined4 **)(param_1 + 0x5c));
-      puVar30 = (__typeof__(puVar30))(*(undefined4 **)(param_1 + 0x58));
+      puVar26 = (__typeof__(puVar26))(*(undefined4 **)(self + 0x5c));
+      puVar30 = (__typeof__(puVar30))(*(undefined4 **)(self + 0x58));
       puVar23[8] = puVar13;
       puVar23[10] = 0;
       uVar33 = (int)puVar26 - (int)puVar30;
@@ -3067,8 +3067,8 @@ LAB_000f20c2:
           std____throw_bad_alloc();
         }
         puVar9 = (__typeof__(puVar9))(operator_new(uVar33));
-        puVar30 = (__typeof__(puVar30))(*(undefined4 **)(param_1 + 0x58));
-        puVar26 = (__typeof__(puVar26))(*(undefined4 **)(param_1 + 0x5c));
+        puVar30 = (__typeof__(puVar30))(*(undefined4 **)(self + 0x58));
+        puVar26 = (__typeof__(puVar26))(*(undefined4 **)(self + 0x5c));
       }
       puVar23[10] = puVar9;
       puVar23[0xc] = (int)puVar9 + uVar33;
@@ -3089,10 +3089,10 @@ LAB_000f20c2:
                  ((((uint)((int)puVar20 - ((int)puVar30 + 6)) >> 1) * 0x2aaaaaab & 0x7fffffff) + 1)
                  * 6));
       }
-      puVar26 = (__typeof__(puVar26))(*(undefined4 **)(param_1 + 0x74));
-      uVar4 = *(undefined2 *)(param_1 + 100);
+      puVar26 = (__typeof__(puVar26))(*(undefined4 **)(self + 0x74));
+      uVar4 = *(undefined2 *)(self + 100);
       puVar30 = (__typeof__(puVar30))(puVar23 + 0x10);
-      uVar36 = *(undefined4 *)(param_1 + 0x68);
+      uVar36 = *(undefined4 *)(self + 0x68);
       puVar23[0xb] = puVar9;
       *(undefined2 *)(puVar23 + 0xd) = uVar4;
       puVar23[0xe] = uVar36;
@@ -3103,7 +3103,7 @@ LAB_000f20c2:
       puVar23[0x13] = puVar30;
       if (puVar26 != (undefined4 *)0x0) {
         local_58 = (__typeof__(local_58))(puVar23 + 0xf);
-        puVar9 = (__typeof__(puVar9))(FUN_000f1afc((undefined4)(puVar23 + 0xf),(undefined4 *)(puVar26),(undefined4)(puVar30),(undefined4)(&local_58)));
+        puVar9 = (__typeof__(puVar9))(adebug_point_list_insert((undefined4)(puVar23 + 0xf),(undefined4 *)(puVar26),(undefined4)(puVar30),(undefined4)(&local_58)));
         puVar23[0x11] = puVar9;
         puVar26 = (__typeof__(puVar26))(puVar9);
         while ((undefined4 *)puVar26[2] != (undefined4 *)0x0) {
@@ -3113,23 +3113,23 @@ LAB_000f20c2:
         while ((undefined4 *)puVar9[3] != (undefined4 *)0x0) {
           puVar9 = (__typeof__(puVar9))((undefined4 *)puVar9[3]);
         }
-        uVar36 = *(undefined4 *)(param_1 + 0x80);
+        uVar36 = *(undefined4 *)(self + 0x80);
         puVar23[0x13] = puVar9;
         puVar23[0x14] = uVar36;
       }
-      ppVar27 = (__typeof__(ppVar27))((pthread_mutex_t *)(param_1 + 0x84));
+      ppVar27 = (__typeof__(ppVar27))((pthread_mutex_t *)(self + 0x84));
       FUN_000f38a0((pthread_mutex_t *)(ppVar27));
-      iVar16 = *(int *)(param_1 + 0xa4);
-      if ((iVar16 == 0) || (*(char *)(param_1 + 0xa0) != '\0')) {
-        *(undefined1 *)(param_1 + 0xa0) = 0;
-        FUN_000f38d8((pthread_mutex_t *)(ppVar27));
+      iVar16 = *(int *)(self + 0xa4);
+      if ((iVar16 == 0) || (*(char *)(self + 0xa0) != '\0')) {
+        *(undefined1 *)(self + 0xa0) = 0;
+        pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar27));
         piVar10 = (__typeof__(piVar10))(operator_new(0xc));
-        *(undefined1 *)(param_1 + 0xa0) = 0;
-        *(int **)(param_1 + 0xa4) = (__typeof__(*(int **)(param_1 + 0xa4)))(piVar10);
+        *(undefined1 *)(self + 0xa0) = 0;
+        *(int **)(self + 0xa4) = (__typeof__(*(int **)(self + 0xa4)))(piVar10);
         *piVar10 = (int)&PTR_FUN_000ee08c_1_00461bc4;
         piVar10[1] = (int)puVar23;
         piVar10[2] = (int)&ppVar27->__data;
-        FUN_000f2b44((int *)(piVar10),(int)(1));
+        adebug_object_buffer_push((int *)(piVar10),(int)(1));
         return;
       }
       piVar10 = (__typeof__(piVar10))(*(int **)(iVar16 + 4));
@@ -3137,7 +3137,7 @@ LAB_000f20c2:
       if (piVar10 != (int *)0x0) {
         (**(code **)(*piVar10 + 4))();
       }
-      FUN_000f38d8((pthread_mutex_t *)(ppVar27));
+      pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar27));
       return;
     }
   }
@@ -3145,37 +3145,37 @@ LAB_000f20c2:
   std____throw_length_error("vector::reserve");
 }
 
-// ---- FUN_000f2358 @ 0xf2358 [boundary]
-void FUN_000f2358(undefined4 param_1)
+// ---- adebug_set_mode_remote @ 0xf2358 [boundary]
+void adebug_set_mode_remote(undefined4 param_1)
 
 {
-  DAT_004a5d10 = 0;
-  DAT_004a5d14 = param_1;
+  g_adebug_mode_local = 0;
+  g_adebug_remote_handle = param_1;
   return;
 }
 
-// ---- FUN_000f2370 @ 0xf2370 [boundary]
-void FUN_000f2370(void)
+// ---- adebug_set_mode_local @ 0xf2370 [boundary]
+void adebug_set_mode_local(void)
 
 {
-  DAT_004a5d10 = 1;
-  DAT_004a5d14 = 0;
+  g_adebug_mode_local = 1;
+  g_adebug_remote_handle = 0;
   return;
 }
 
-// ---- FUN_000f238c @ 0xf238c [boundary]
-void FUN_000f238c(short *param_1)
+// ---- adebug_handle_incoming_msg @ 0xf238c [boundary]
+void adebug_handle_incoming_msg(short *param_1)
 
 {
   void *pvVar1;
-  undefined4 *puVar2;
+  undefined4 *buf;
   short sVar3;
   undefined4 *puVar4;
   int iVar5;
   short local_28 [6];
   undefined1 local_1c;
   
-  if ((*(int *)&DAT_004a5d10) == 0) {
+  if ((*(int *)&g_adebug_mode_local) == 0) {
     sVar3 = 0x5300;
     local_28[0] = 0x5300;
     local_1c = 1;
@@ -3183,26 +3183,26 @@ LAB_000f23ac:
     param_1 = (__typeof__(param_1))(local_28);
   }
   else {
-    if ((*(int *)&DAT_004a5d10) == 1) {
+    if ((*(int *)&g_adebug_mode_local) == 1) {
       sVar3 = 0x4d00;
       local_28[0] = 0x4d00;
       local_1c = 5;
       goto LAB_000f23ac;
     }
-    if ((*(int *)&DAT_004a5d10) % 400 == 0) {
+    if ((*(int *)&g_adebug_mode_local) % 400 == 0) {
       sVar3 = 0x7200;
       local_28[0] = 0x7200;
       goto LAB_000f23ac;
     }
     if (param_1 == (short *)0x0) {
-      (*(int *)&DAT_004a5d10) = (*(int *)&DAT_004a5d10) + 1;
+      (*(int *)&g_adebug_mode_local) = (*(int *)&g_adebug_mode_local) + 1;
       return;
     }
     sVar3 = *param_1;
   }
-  (*(int *)&DAT_004a5d10) = (*(int *)&DAT_004a5d10) + 1;
+  (*(int *)&g_adebug_mode_local) = (*(int *)&g_adebug_mode_local) + 1;
   if (sVar3 == 0x5300) {
-    FUN_000f2e48((int)((uint)*(byte *)(param_1 + 6)));
+    check_serialization_version((int)((uint)*(byte *)(param_1 + 6)));
     return;
   }
   if (sVar3 == 0x7200) {
@@ -3213,17 +3213,17 @@ LAB_000f23ac:
     case '\0':
       goto switchD_000f248c_caseD_0;
     case '\x01':
-      FUN_000f341c((int)((int)&DAT_004a595c),(int)(0));
-      FUN_000f2fc4((int)((int)&DAT_004a5c78));
+      adebug_handle_incoming_msg_helper_2((int)((int)&DAT_004a595c),(int)(0));
+      tiny_leaf_f2fc4((int)((int)&DAT_004a5c78));
       return;
     case '\x02':
-      FUN_000f34a4((int)((int)&DAT_004a595c),(short *)(param_1));
+      adebug_handle_incoming_msg_helper_3((int)((int)&DAT_004a595c),(short *)(param_1));
       return;
     default:
       return;
     case '\x05':
-      FUN_000f32e4((int)((int)&DAT_004a595c),(undefined4)(DAT_004a5d14));
-      DAT_004a5d14 = 0;
+      handle_manifest((int)((int)&DAT_004a595c),(undefined4)(g_adebug_remote_handle));
+      g_adebug_remote_handle = 0;
       FUN_000f3958((int)(100));
       return;
     }
@@ -3241,28 +3241,28 @@ LAB_000f23ac:
       goto LAB_000f2410;
     }
   }
-  puVar2 = (__typeof__(puVar2))(malloc(8));
-  *puVar2 = pvVar1;
-  puVar2[1] = 0;
+  buf = (__typeof__(buf))(malloc(8));
+  *buf = pvVar1;
+  buf[1] = 0;
   FUN_000f38a0((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
   puVar4 = (__typeof__(puVar4))(DAT_004a5d18);
   if (DAT_004a5d18 == (undefined4 *)0x0) {
-    DAT_004a5d18 = (__typeof__(DAT_004a5d18))(puVar2);
+    DAT_004a5d18 = (__typeof__(DAT_004a5d18))(buf);
   }
   else {
     while ((undefined4 *)puVar4[1] != (undefined4 *)0x0) {
       puVar4 = (__typeof__(puVar4))((undefined4 *)puVar4[1]);
     }
-    puVar4[1] = puVar2;
+    puVar4[1] = buf;
   }
   DAT_004a5d38 = DAT_004a5d38 + 1;
-  FUN_000f38d8((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
+  pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
 LAB_000f2410:
   while( true ) {
     FUN_000f38a0((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
     puVar4 = (__typeof__(puVar4))(DAT_004a5d18);
     if (DAT_004a5d18 == (undefined4 *)0x0) {
-      FUN_000f38d8((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
+      pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
       return;
     }
     pvVar1 = (__typeof__(pvVar1))((void *)*DAT_004a5d18);
@@ -3270,19 +3270,19 @@ LAB_000f2410:
     if (pvVar1 == (void *)0x0) break;
     free(puVar4);
     DAT_004a5d38 = DAT_004a5d38 - 1;
-    FUN_000f38d8((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
+    pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
     free(pvVar1);
   }
   puts("!!!msg\r");
   free(puVar4);
   DAT_004a5d38 = DAT_004a5d38 - 1;
-  FUN_000f38d8((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
+  pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)((pthread_mutex_t *)&DAT_004a5d1c));
   return;
 switchD_000f248c_caseD_0:
-  FUN_000f34a4((int)((int)&DAT_004a595c),(short *)(param_1));
-  iVar5 = FUN_000f2f44((undefined1 *)(&DAT_004a5c78));
+  adebug_handle_incoming_msg_helper_3((int)((int)&DAT_004a595c),(short *)(param_1));
+  iVar5 = adebug_handle_incoming_msg_helper((undefined1 *)(&DAT_004a5c78));
   if (iVar5 == 0) {
-    FUN_000f341c((int)((int)&DAT_004a595c),(int)(1));
+    adebug_handle_incoming_msg_helper_2((int)((int)&DAT_004a595c),(int)(1));
     return;
   }
   return;
@@ -3299,7 +3299,7 @@ undefined4 MHStream_vf00(void)
 undefined4 MHStream_vf04(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_000f3794((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)(param_2),(uint)(2));
+  adebug_stream_write((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)(param_2),(uint)(2));
   return 1;
 }
 
@@ -3307,7 +3307,7 @@ undefined4 MHStream_vf04(undefined4 param_1,int param_2,undefined4 param_3,undef
 undefined4 MHStream_vf03(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_000f3794((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)(param_2),(uint)(4));
+  adebug_stream_write((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)(param_2),(uint)(4));
   return 1;
 }
 
@@ -3315,7 +3315,7 @@ undefined4 MHStream_vf03(undefined4 param_1,int param_2,undefined4 param_3,undef
 undefined4 MHStream_vf02(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_000f3794((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)(param_2),(uint)(8));
+  adebug_stream_write((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)(param_2),(uint)(8));
   return 1;
 }
 
@@ -3326,16 +3326,16 @@ undefined4 MHStream_vf01(void)
   int in_r1 = 0; /* register value undefined in the original */
   uint in_r2 = 0; /* register value undefined in the original */
   
-  FUN_000f3794((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)(in_r1),(uint)(in_r2));
+  adebug_stream_write((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)(in_r1),(uint)(in_r2));
   return 1;
 }
 
-// ---- FUN_000f2618 @ 0xf2618 [anchor]
-void FUN_000f2618(void)
+// ---- adebug_serial_thread @ 0xf2618 [anchor]
+void adebug_serial_thread(void)
 
 {
   uint uVar1;
-  int iVar2;
+  int rss_kb;
   _List_node_base *p_Var3;
   ostream *poVar4;
   int iVar5;
@@ -3350,11 +3350,11 @@ void FUN_000f2618(void)
   int iVar14;
   bool bVar15;
   bool bVar16;
-  float fVar17;
+  float robot_width_mm;
   undefined4 local_54;
   code *local_50;
   undefined4 local_4c;
-  undefined4 auStack_48 [5];
+  undefined4 log_msg [5];
   
   prctl(0xf,"adb_serial",0,0,0);
   iVar14 = 0;
@@ -3386,26 +3386,26 @@ void FUN_000f2618(void)
         *(undefined4 **)(iVar14 + 200) = (__typeof__(*(undefined4 **)(iVar14 + 200)))(puVar10);
         *(undefined4 **)(iVar14 + 0xcc) = (__typeof__(*(undefined4 **)(iVar14 + 0xcc)))(puVar10);
         *(undefined4 *)(iVar14 + 0xd0) = 0;
-        FUN_000f38d8((pthread_mutex_t *)(ppVar11));
-        FUN_000f3788((undefined4 *)((undefined4 *)(DAT_004a5d3c + 0xdc)));
-        fVar17 = FUN_000a2ae0();
+        pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar11));
+        tiny_leaf_f3788((undefined4 *)((undefined4 *)(DAT_004a5d3c + 0xdc)));
+        robot_width_mm = robot_cfg_width_mm();
         piVar7 = (__typeof__(piVar7))(operator_new(0x18));
-        FUN_000f72d0((undefined4)((fVar17 / 2000.0) * 5.0),(undefined4)(0x3dcccccd),(undefined4 *)(piVar7),(undefined4)(1));
+        FUN_000f72d0((undefined4)((robot_width_mm / 2000.0) * 5.0),(undefined4)(0x3dcccccd),(undefined4 *)(piVar7),(undefined4)(1));
         *(undefined4 *)(DAT_004a5d3c + 0xf4) = 1;
-        uVar1 = FUN_0004c884();
-        iVar2 = FUN_0004bc04();
+        uVar1 = get_board_model();
+        rss_kb = get_process_rss_kb();
         iVar5 = DAT_004a5d3c;
         bVar16 = SBORROW4(uVar1,1);
         iVar14 = uVar1 - 1;
         bVar15 = uVar1 != 1;
         if (bVar15) {
-          bVar16 = SBORROW4(iVar2,0x45);
-          iVar14 = iVar2 + -0x45;
+          bVar16 = SBORROW4(rss_kb,0x45);
+          iVar14 = rss_kb + -0x45;
         }
-        if ((bVar15 && iVar2 != 0x45) && iVar14 < 0 == bVar16) {
+        if ((bVar15 && rss_kb != 0x45) && iVar14 < 0 == bVar16) {
           uVar1 = 1;
         }
-        if ((!bVar15 || iVar2 == 0x45) || iVar14 < 0 != bVar16) {
+        if ((!bVar15 || rss_kb == 0x45) || iVar14 < 0 != bVar16) {
           uVar1 = 0;
         }
         iVar14 = *(int *)(DAT_004a5d3c + 0xd0);
@@ -3437,20 +3437,20 @@ void FUN_000f2618(void)
           *(undefined4 **)(iVar5 + 200) = (__typeof__(*(undefined4 **)(iVar5 + 200)))(puVar10);
           *(undefined4 *)(iVar5 + 0xd0) = 0;
           *(undefined4 **)(iVar5 + 0xcc) = (__typeof__(*(undefined4 **)(iVar5 + 0xcc)))(puVar10);
-          FUN_000f38d8((pthread_mutex_t *)(ppVar11));
-          iVar5 = FUN_0004bc04();
-          ceres_24f8a8((undefined4 *)(auStack_48),
+          pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar11));
+          iVar5 = get_process_rss_kb();
+          glog_LogMessage_ctor((undefined4 *)(log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/adebug/comm/communication.cpp")
                        ,(undefined4)(0x150));
-          poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_48)));
+          poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
           std____ostream_insert_char_std__char_traits_char
                     (poVar4,"clear adebug object buffer, size=",0x21);
           poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,iVar14));
           std____ostream_insert_char_std__char_traits_char(poVar4,", rss=",6);
-          poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,iVar2));
+          poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,rss_kb));
           std____ostream_insert_char_std__char_traits_char(poVar4,"->",2);
           std__ostream__operator(poVar4,iVar5);
-          ceres_24ff84((undefined4 *)(auStack_48));
+          glog_LogMessage_dtor((undefined4 *)(log_msg));
         }
         iVar14 = DAT_004a5d48 + 1;
         DAT_004a5d44 = DAT_004a5d44 + 1;
@@ -3461,17 +3461,17 @@ void FUN_000f2618(void)
         if (iVar14 == 1) {
           local_4c = 0;
           local_50 = (__typeof__(local_50))(FUN_002501f4);
-          ceres_24f7da((undefined4 *)(auStack_48),
+          glog_LogMessage_ctor_every_n((undefined4 *)(log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/adebug/comm/communication.cpp")
                        ,(undefined4)(0x153),(undefined4)(0),(undefined4)(DAT_004a5d44),(undefined4)(FUN_002501f4),(undefined4)(0));
-          poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_48)));
+          poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
           std____ostream_insert_char_std__char_traits_char
                     (poVar4,"adebug object buffer, size=",0x1b);
           poVar4 = (__typeof__(poVar4))(std__ostream___M_insert_unsigned_long((ulong)poVar4));
           std____ostream_insert_char_std__char_traits_char(poVar4,"rss=",4);
-          iVar14 = FUN_0004bc04();
+          iVar14 = get_process_rss_kb();
           std__ostream__operator(poVar4,iVar14);
-          ceres_24ff84((undefined4 *)(auStack_48));
+          glog_LogMessage_dtor((undefined4 *)(log_msg));
         }
         iVar14 = DAT_004a5d3c;
         ppVar11 = (__typeof__(ppVar11))((pthread_mutex_t *)(DAT_004a5d3c + 8));
@@ -3481,13 +3481,13 @@ void FUN_000f2618(void)
           *(int **)(p_Var3 + 8) = (__typeof__(*(int **)(p_Var3 + 8)))(piVar7);
           std____detail___List_node_base___M_hook(p_Var3);
           *(int *)(iVar14 + 0xd0) = *(int *)(iVar14 + 0xd0) + 1;
-          FUN_000f3854((int)(iVar14 + 0x78));
-          FUN_000f38d8((pthread_mutex_t *)(ppVar11));
+          adebug_shared_helper_2((int)(iVar14 + 0x78));
+          pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar11));
         }
         else {
-          FUN_000f38d8((pthread_mutex_t *)(ppVar11));
+          pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar11));
           *(int *)(DAT_004a5d3c + 0xe8) = *(int *)(DAT_004a5d3c + 0xe8) + 1;
-          FUN_000f30cc();
+          adebug_shared_helper();
           (**(code **)(*piVar7 + 4))(piVar7);
         }
       }
@@ -3497,7 +3497,7 @@ void FUN_000f2618(void)
       puVar10 = (__typeof__(puVar10))(*(undefined4 **)(iVar5 + 200));
       iVar14 = iVar13;
       if (puVar10 != (undefined4 *)(iVar5 + 200)) break;
-      FUN_000f38d8((pthread_mutex_t *)(ppVar11));
+      pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar11));
 LAB_000f26e0:
       FUN_000f3958((int)(10));
     }
@@ -3505,15 +3505,15 @@ LAB_000f26e0:
     *(int *)(iVar5 + 0xd0) = *(int *)(iVar5 + 0xd0) + -1;
     std____detail___List_node_base___M_unhook();
     operator_delete(puVar10);
-    FUN_000f3854((int)(iVar5 + 0x28));
-    FUN_000f38d8((pthread_mutex_t *)(ppVar11));
+    adebug_shared_helper_2((int)(iVar5 + 0x28));
+    pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar11));
     iVar13 = DAT_004a5d3c;
     if (piVar7 == (int *)0x0) goto LAB_000f26e0;
     piVar12 = (__typeof__(piVar12))(*(int **)(DAT_004a5d3c + 0xd8));
     local_54 = (**(code **)(*piVar7 + 0x10))(piVar7);
     pcVar6 = (__typeof__(pcVar6))(*(code **)(*piVar12 + 0xc));
     if (pcVar6 == MHStream_vf03) {
-      FUN_000f3794((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)((int)&local_54),(uint)(4));
+      adebug_stream_write((int *)((int *)(DAT_004a5d3c + 0xdc)),(int)((int)&local_54),(uint)(4));
     }
     else {
       (*pcVar6)(piVar12,&local_54);
@@ -3523,43 +3523,43 @@ LAB_000f26e0:
   } while( true );
 }
 
-// ---- FUN_000f2a00 @ 0xf2a00 [between]
-bool FUN_000f2a00(void)
+// ---- adebug_link_is_connected @ 0xf2a00 [between]
+bool adebug_link_is_connected(void)
 
 {
   return *(int *)(DAT_004a5d3c + 0xf4) == 2;
 }
 
-// ---- FUN_000f2a1c @ 0xf2a1c [between]
-int FUN_000f2a1c(void)
+// ---- adebug_create_channel @ 0xf2a1c [between]
+int adebug_create_channel(void)
 
 {
-  undefined4 *puVar1;
+  undefined4 *new_obj;
   clock_t cVar2;
   
-  puVar1 = (__typeof__(puVar1))(operator_new(0xf8));
-  *puVar1 = &PTR_MHStream_vf00_1_00461be0;
-  FUN_000f3874((pthread_mutex_t *)((pthread_mutex_t *)(puVar1 + 2)));
-  FUN_000f3814((int)((int)(puVar1 + 10)));
-  FUN_000f3814((int)((int)(puVar1 + 0x1e)));
-  puVar1[0x36] = puVar1;
-  puVar1[0x32] = puVar1 + 0x32;
-  puVar1[0x33] = puVar1 + 0x32;
-  puVar1[0x34] = 0;
-  puVar1[0x35] = 100;
-  FUN_000f3764((undefined4 *)(puVar1 + 0x37));
-  *(undefined1 *)(puVar1 + 0x39) = 0;
-  puVar1[0x3a] = 0;
-  puVar1[0x3d] = 0;
+  new_obj = (__typeof__(new_obj))(operator_new(0xf8));
+  *new_obj = &PTR_MHStream_vf00_1_00461be0;
+  FUN_000f3874((pthread_mutex_t *)((pthread_mutex_t *)(new_obj + 2)));
+  adebug_create_channel_helper((int)((int)(new_obj + 10)));
+  adebug_create_channel_helper((int)((int)(new_obj + 0x1e)));
+  new_obj[0x36] = new_obj;
+  new_obj[0x32] = new_obj + 0x32;
+  new_obj[0x33] = new_obj + 0x32;
+  new_obj[0x34] = 0;
+  new_obj[0x35] = 100;
+  container_copy_f3764((undefined4 *)(new_obj + 0x37));
+  *(undefined1 *)(new_obj + 0x39) = 0;
+  new_obj[0x3a] = 0;
+  new_obj[0x3d] = 0;
   cVar2 = clock();
-  puVar1[0x3c] = 0;
-  (*(undefined4 **)&DAT_004a5d3c) = (undefined4 *)(puVar1);
-  puVar1[0x3b] = cVar2 / 1000;
+  new_obj[0x3c] = 0;
+  (*(undefined4 **)&DAT_004a5d3c) = (undefined4 *)(new_obj);
+  new_obj[0x3b] = cVar2 / 1000;
   return cVar2 * 0x10624dd3;
 }
 
-// ---- FUN_000f2acc @ 0xf2acc [between]
-void FUN_000f2acc(void)
+// ---- adebug_create_queue @ 0xf2acc [between]
+void adebug_create_queue(void)
 
 {
   int local_20;
@@ -3581,14 +3581,14 @@ void FUN_000f2acc(void)
   return;
 }
 
-// ---- FUN_000f2b44 @ 0xf2b44 [anchor]
-int FUN_000f2b44(int *param_1,int param_2)
+// ---- adebug_object_buffer_push @ 0xf2b44 [anchor]
+int adebug_object_buffer_push(int *param_1,int param_2)
 
 {
   undefined4 *puVar1;
   int iVar2;
   uint uVar3;
-  int iVar4;
+  int rss_kb;
   _List_node_base *p_Var5;
   ostream *poVar6;
   int iVar7;
@@ -3597,8 +3597,8 @@ int FUN_000f2b44(int *param_1,int param_2)
   undefined4 *puVar10;
   bool bVar11;
   bool bVar12;
-  undefined4 auStack_38 [2];
-  code *local_30;
+  undefined4 log_msg_2 [2];
+  code *log_msg;
   undefined4 local_2c;
   
   iVar2 = DAT_004a5d3c;
@@ -3615,7 +3615,7 @@ int FUN_000f2b44(int *param_1,int param_2)
         FUN_000f38a0((pthread_mutex_t *)(ppVar8));
         if ((-1 < *(int *)(iVar2 + 0xd4)) && (*(int *)(iVar2 + 0xd4) < *(int *)(iVar2 + 0xd0))) {
           do {
-            FUN_000f38d8((pthread_mutex_t *)(ppVar8));
+            pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar8));
             FUN_000f3830((int)(iVar2 + 0x28));
             FUN_000f38a0((pthread_mutex_t *)(ppVar8));
           } while (*(int *)(iVar2 + 0xd4) < *(int *)(iVar2 + 0xd0));
@@ -3624,24 +3624,24 @@ int FUN_000f2b44(int *param_1,int param_2)
         *(int **)(p_Var5 + 8) = (__typeof__(*(int **)(p_Var5 + 8)))(param_1);
         std____detail___List_node_base___M_hook(p_Var5);
         *(int *)(iVar2 + 0xd0) = *(int *)(iVar2 + 0xd0) + 1;
-        FUN_000f3854((int)(iVar2 + 0x78));
-        FUN_000f38d8((pthread_mutex_t *)(ppVar8));
+        adebug_shared_helper_2((int)(iVar2 + 0x78));
+        pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar8));
         return 1;
       }
-      uVar3 = FUN_0004c884();
-      iVar4 = FUN_0004bc04();
+      uVar3 = get_board_model();
+      rss_kb = get_process_rss_kb();
       iVar7 = DAT_004a5d3c;
       bVar12 = SBORROW4(uVar3,1);
       iVar2 = uVar3 - 1;
       bVar11 = uVar3 != 1;
       if (bVar11) {
-        bVar12 = SBORROW4(iVar4,0x45);
-        iVar2 = iVar4 + -0x45;
+        bVar12 = SBORROW4(rss_kb,0x45);
+        iVar2 = rss_kb + -0x45;
       }
-      if ((bVar11 && iVar4 != 0x45) && iVar2 < 0 == bVar12) {
+      if ((bVar11 && rss_kb != 0x45) && iVar2 < 0 == bVar12) {
         uVar3 = 1;
       }
-      if ((!bVar11 || iVar4 == 0x45) || iVar2 < 0 != bVar12) {
+      if ((!bVar11 || rss_kb == 0x45) || iVar2 < 0 != bVar12) {
         uVar3 = 0;
       }
       iVar2 = *(int *)(DAT_004a5d3c + 0xd0);
@@ -3673,20 +3673,20 @@ int FUN_000f2b44(int *param_1,int param_2)
         *(undefined4 **)(iVar7 + 200) = (__typeof__(*(undefined4 **)(iVar7 + 200)))(puVar1);
         *(undefined4 *)(iVar7 + 0xd0) = 0;
         *(undefined4 **)(iVar7 + 0xcc) = (__typeof__(*(undefined4 **)(iVar7 + 0xcc)))(puVar1);
-        FUN_000f38d8((pthread_mutex_t *)(ppVar8));
-        iVar7 = FUN_0004bc04();
-        ceres_24f8a8((undefined4 *)(&local_30),
+        pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar8));
+        iVar7 = get_process_rss_kb();
+        glog_LogMessage_ctor((undefined4 *)(&log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/adebug/comm/communication.cpp")
                      ,(undefined4)(0x150));
-        poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)&local_30)));
+        poVar6 = (__typeof__(poVar6))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar6,"clear adebug object buffer, size=",0x21);
         poVar6 = (__typeof__(poVar6))((ostream *)std__ostream__operator(poVar6,iVar2));
         std____ostream_insert_char_std__char_traits_char(poVar6,", rss=",6);
-        poVar6 = (__typeof__(poVar6))((ostream *)std__ostream__operator(poVar6,iVar4));
+        poVar6 = (__typeof__(poVar6))((ostream *)std__ostream__operator(poVar6,rss_kb));
         std____ostream_insert_char_std__char_traits_char(poVar6,"->",2);
         std__ostream__operator(poVar6,iVar7);
-        ceres_24ff84((undefined4 *)(&local_30));
+        glog_LogMessage_dtor((undefined4 *)(&log_msg));
       }
       iVar2 = DAT_004a5d48 + 1;
       DAT_004a5d44 = DAT_004a5d44 + 1;
@@ -3696,18 +3696,18 @@ int FUN_000f2b44(int *param_1,int param_2)
       DAT_004a5d48 = iVar2;
       if (iVar2 == 1) {
         local_2c = 0;
-        local_30 = (__typeof__(local_30))(FUN_002501f4);
-        ceres_24f7da((undefined4 *)(auStack_38),
+        log_msg = (__typeof__(log_msg))(FUN_002501f4);
+        glog_LogMessage_ctor_every_n((undefined4 *)(log_msg_2),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/adebug/comm/communication.cpp")
                      ,(undefined4)(0x153),(undefined4)(0),(undefined4)(DAT_004a5d44),(undefined4)(FUN_002501f4),(undefined4)(0));
-        poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)auStack_38)));
+        poVar6 = (__typeof__(poVar6))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar6,"adebug object buffer, size=",0x1b);
         poVar6 = (__typeof__(poVar6))(std__ostream___M_insert_unsigned_long((ulong)poVar6));
         std____ostream_insert_char_std__char_traits_char(poVar6,"rss=",4);
-        iVar2 = FUN_0004bc04();
+        iVar2 = get_process_rss_kb();
         std__ostream__operator(poVar6,iVar2);
-        ceres_24ff84((undefined4 *)(auStack_38));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_2));
       }
       iVar2 = DAT_004a5d3c;
       ppVar8 = (__typeof__(ppVar8))((pthread_mutex_t *)(DAT_004a5d3c + 8));
@@ -3717,18 +3717,18 @@ int FUN_000f2b44(int *param_1,int param_2)
         *(int **)(p_Var5 + 8) = (__typeof__(*(int **)(p_Var5 + 8)))(param_1);
         std____detail___List_node_base___M_hook(p_Var5);
         *(int *)(iVar2 + 0xd0) = *(int *)(iVar2 + 0xd0) + 1;
-        FUN_000f3854((int)(iVar2 + 0x78));
-        FUN_000f38d8((pthread_mutex_t *)(ppVar8));
+        adebug_shared_helper_2((int)(iVar2 + 0x78));
+        pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar8));
         return param_2;
       }
-      FUN_000f38d8((pthread_mutex_t *)(ppVar8));
+      pthread_mutex_unlock_thunk_f38d8((pthread_mutex_t *)(ppVar8));
       iVar2 = *(int *)(DAT_004a5d3c + 0xe8);
     }
     else {
       iVar2 = *(int *)(DAT_004a5d3c + 0xe8);
     }
     *(int *)(DAT_004a5d3c + 0xe8) = iVar2 + 1;
-    FUN_000f30cc();
+    adebug_shared_helper();
     if (param_1 != (int *)0x0) {
       (**(code **)(*param_1 + 4))(param_1);
     }

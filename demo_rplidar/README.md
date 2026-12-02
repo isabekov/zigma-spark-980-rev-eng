@@ -72,7 +72,12 @@ Each function header comment gives its address and attribution evidence, for exa
 | `comm_vslam_log_5f75c` | per-file `printf`-style log helper (`char *fmt, ...`). 49 functions. |
 | `opencv_2829f4`, `cartographer_…`, `glog_…` | library function called from vendor code, named after the library range it lies in. 178 functions. |
 | `std__…`, `operator_delete` | import, with C++ names turned into identifiers (originals in comments in `prototypes.h`). |
-| `FUN_xxxxxxxx`, `DAT_xxxxxxxx` | not named |
+| `Relocation_requestEmployer`, `world_to_cell`, `rpc_SendCtrlCommand`, … | readable names from `re/renames.tsv`: 4,526 of the 4,989 `FUN_` functions (91%) and 66 globals. Locals get pattern-based names (`self`, `log_msg`, `t_start`, …). Every naming form, how each kind was inferred and how far to trust it are in [RENAMING.md](RENAMING.md). |
+| `FUN_xxxxxxxx`, `DAT_xxxxxxxx` | not named (463 functions, most globals) |
+
+`src_raw/` (not committed; `make regen` recreates it) holds the generator output before
+renaming. Renaming does not change the code: `.text` is byte-identical between the two
+builds.
 
 ## How it was produced (re/)
 
@@ -102,9 +107,13 @@ Each function header comment gives its address and attribution evidence, for exa
    - groups functions by file and orders the headers;
    - applies generic rewrites for Ghidra syntax (partial pieces, combined locals, labels…);
    - applies 3 hand patches (`re/patches.tsv`), each annotated.
+8. **Naming** (`gen_local_renames.py`, `apply_renames.py`): replaces Ghidra's generic names
+   with the names in `re/renames.tsv` plus pattern-based local names, keeping the pre-rename
+   output in `src_raw/` ([RENAMING.md](RENAMING.md)).
 
 `re/run_ghidra.sh` reruns steps 1–7 from the binary, in about an hour.
-`make regen` reruns step 7 only.
+`make regen` reruns step 7, then applies the readable names (step 8, `apply_renames.py`; see
+[RENAMING.md](RENAMING.md)).
 
 ## Known limitations
 

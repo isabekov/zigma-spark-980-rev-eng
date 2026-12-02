@@ -3,16 +3,16 @@
 // Address range 0xaccec-0xc9dfc, 246 functions; attribution evidence: anchor 83, between 159, boundary 4
 #include "decomp.hpp"
 
-// ---- FUN_000accec @ 0xaccec [boundary]
-undefined4 FUN_000accec(undefined4 param_1,undefined1 *param_2)
+// ---- std_function_invoke_reloc_cb @ 0xaccec [boundary]
+undefined4 std_function_invoke_reloc_cb(undefined4 param_1,undefined1 *param_2)
 
 {
   *param_2 = 0;
   return 1;
 }
 
-// ---- FUN_000accf4 @ 0xaccf4 [boundary]
-undefined4 FUN_000accf4(undefined4 *param_1,undefined4 param_2,int param_3)
+// ---- std_function_manager_reloc_cb @ 0xaccf4 [boundary]
+undefined4 std_function_manager_reloc_cb(undefined4 *param_1,undefined4 param_2,int param_3)
 
 {
   if (param_3 == 0) {
@@ -25,8 +25,8 @@ undefined4 FUN_000accf4(undefined4 *param_1,undefined4 param_2,int param_3)
   return 0;
 }
 
-// ---- FUN_000acd3c @ 0xacd3c [boundary]
-void FUN_000acd3c(int *param_1,uint *param_2,uint param_3,int param_4,int param_5)
+// ---- bitset_range_test @ 0xacd3c [boundary]
+void bitset_range_test(int *param_1,uint *param_2,uint param_3,int param_4,int param_5)
 
 {
   uint *puVar1;
@@ -157,27 +157,27 @@ LAB_000ace40:
   return;
 }
 
-// ---- FUN_000ace90 @ 0xace90 [anchor]
-undefined4 FUN_000ace90(undefined4 *param_1,float *param_2,float *param_3)
+// ---- Relocation_check_remove_area_ratio @ 0xace90 [anchor]
+undefined4 Relocation_check_remove_area_ratio(undefined4 *param_1,float *param_2,float *param_3)
 
 {
   undefined4 uVar1;
   ostream *poVar2;
   float fVar3;
-  undefined4 auStack_28 [3];
+  undefined4 log_msg [3];
   
   fVar3 = *param_2 + *param_3;
   if ((fVar3 < 0.1) || (*param_2 / fVar3 < *(float *)*param_1)) {
-    ceres_24f8a8((undefined4 *)(auStack_28),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xbb9));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar2,"remove, area ratio:",0x13);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)*param_2));
     std____ostream_insert_char_std__char_traits_char(poVar2,"/",1);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)*param_3));
     std____ostream_insert_char_std__char_traits_char(poVar2,"=",1);
     std__ostream___M_insert_double((double)(*param_2 / fVar3));
-    ceres_24ff84((undefined4 *)(auStack_28));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     uVar1 = 1;
   }
   else {
@@ -186,8 +186,8 @@ undefined4 FUN_000ace90(undefined4 *param_1,float *param_2,float *param_3)
   return uVar1;
 }
 
-// ---- FUN_000acf64 @ 0xacf64 [between]
-void FUN_000acf64(void *param_1)
+// ---- ProbabilityGrid_deleting_dtor @ 0xacf64 [between]
+void ProbabilityGrid_deleting_dtor(void *param_1)
 
 {
   if (param_1 == (void *)0x0) {
@@ -198,8 +198,8 @@ void FUN_000acf64(void *param_1)
   return;
 }
 
-// ---- FUN_000acf7c @ 0xacf7c [between]
-void FUN_000acf7c(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_submap_dtor @ 0xacf7c [between]
+void vector_submap_dtor(undefined4 *param_1,undefined4 *param_2)
 
 {
   void *pvVar1;
@@ -224,8 +224,8 @@ void FUN_000acf7c(undefined4 *param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000acfb0 @ 0xacfb0 [between]
-bool FUN_000acfb0(uint *param_1,uint param_2,int param_3,int param_4)
+// ---- bitset_range_any_set @ 0xacfb0 [between]
+bool bitset_range_any_set(uint *param_1,uint param_2,int param_3,int param_4)
 
 {
   int local_30;
@@ -235,15 +235,15 @@ bool FUN_000acfb0(uint *param_1,uint param_2,int param_3,int param_4)
   
   local_20 = (__typeof__(local_20))(param_1);
   local_1c = param_2;
-  FUN_000acd3c((int *)(&local_30),(uint *)(param_1),(uint)(param_2),(int)(param_3),(int)(param_4));
+  bitset_range_test((int *)(&local_30),(uint *)(param_1),(uint)(param_2),(int)(param_3),(int)(param_4));
   if (local_30 == param_3) {
     return local_2c != param_4;
   }
   return true;
 }
 
-// ---- FUN_000acff8 @ 0xacff8 [between]
-bool FUN_000acff8(uint *param_1,uint param_2,int param_3,int param_4)
+// ---- bitset_range_any_set_2 @ 0xacff8 [between]
+bool bitset_range_any_set_2(uint *param_1,uint param_2,int param_3,int param_4)
 
 {
   int local_30;
@@ -253,15 +253,15 @@ bool FUN_000acff8(uint *param_1,uint param_2,int param_3,int param_4)
   
   local_20 = (__typeof__(local_20))(param_1);
   local_1c = param_2;
-  FUN_000acd3c((int *)(&local_30),(uint *)(param_1),(uint)(param_2),(int)(param_3),(int)(param_4));
+  bitset_range_test((int *)(&local_30),(uint *)(param_1),(uint)(param_2),(int)(param_3),(int)(param_4));
   if (local_30 == param_3) {
     return local_2c != param_4;
   }
   return true;
 }
 
-// ---- FUN_000ad040 @ 0xad040 [between]
-void FUN_000ad040(uint *param_1,undefined1 *param_2,int param_3)
+// ---- string_assign_range_4 @ 0xad040 [between]
+void string_assign_range_4(uint *param_1,undefined1 *param_2,int param_3)
 
 {
   undefined1 *__dest;
@@ -299,25 +299,25 @@ void FUN_000ad040(uint *param_1,undefined1 *param_2,int param_3)
   return;
 }
 
-// ---- FUN_000ad0b4 @ 0xad0b4 [between]
-uint * FUN_000ad0b4(uint *param_1,char *param_2)
+// ---- std_string_from_cstr_4 @ 0xad0b4 [between]
+uint * std_string_from_cstr_4(uint *param_1,char *param_2)
 
 {
-  size_t sVar1;
+  size_t len;
   char *pcVar2;
   
   pcVar2 = (__typeof__(pcVar2))((char *)0xffffffff);
   *param_1 = (uint)(param_1 + 2);
   if (param_2 != (char *)0x0) {
-    sVar1 = strlen(param_2);
-    pcVar2 = (__typeof__(pcVar2))(param_2 + sVar1);
+    len = strlen(param_2);
+    pcVar2 = (__typeof__(pcVar2))(param_2 + len);
   }
-  FUN_000ad040((uint *)(param_1),(undefined1 *)(param_2),(int)((int)pcVar2));
+  string_assign_range_4((uint *)(param_1),(undefined1 *)(param_2),(int)((int)pcVar2));
   return (uint *)(param_1);
 }
 
-// ---- FUN_000ad0dc @ 0xad0dc [between]
-void FUN_000ad0dc(int param_1,int param_2,uint param_3,undefined4 *param_4)
+// ---- Relocation_bitset_mark_rows @ 0xad0dc [between]
+void Relocation_bitset_mark_rows(int param_1,int param_2,uint param_3,undefined4 *param_4)
 
 {
   string *psVar1;
@@ -432,8 +432,8 @@ void FUN_000ad0dc(int param_1,int param_2,uint param_3,undefined4 *param_4)
   return;
 }
 
-// ---- FUN_000ad2e4 @ 0xad2e4 [between]
-uint * FUN_000ad2e4(uint *param_1,undefined4 param_2,size_t param_3,char *param_4,undefined1 param_5
+// ---- string_format @ 0xad2e4 [between]
+uint * string_format(uint *param_1,undefined4 param_2,size_t param_3,char *param_4,undefined1 param_5
                    )
 
 {
@@ -444,12 +444,12 @@ uint * FUN_000ad2e4(uint *param_1,undefined4 param_2,size_t param_3,char *param_
   iVar1 = -(param_3 + 0xe & 0xfffffff8);
   iVar2 = vsnprintf(acStack_20 + iVar1,param_3,param_4,&param_5);
   *param_1 = (uint)(param_1 + 2);
-  FUN_000ad040((uint *)(param_1),(undefined1 *)(acStack_20 + iVar1),(int)((int)(acStack_20 + iVar2 + iVar1)));
+  string_assign_range_4((uint *)(param_1),(undefined1 *)(acStack_20 + iVar1),(int)((int)(acStack_20 + iVar2 + iVar1)));
   return (uint *)(param_1);
 }
 
-// ---- FUN_000ad330 @ 0xad330 [between]
-void FUN_000ad330(undefined4 *param_1)
+// ---- rb_tree_erase_candidates @ 0xad330 [between]
+void rb_tree_erase_candidates(undefined4 *param_1)
 
 {
   float *pfVar1;
@@ -509,8 +509,8 @@ void FUN_000ad330(undefined4 *param_1)
   return;
 }
 
-// ---- FUN_000ad414 @ 0xad414 [between]
-void FUN_000ad414(undefined4 *param_1,undefined4 *param_2)
+// ---- map_candidates_clear @ 0xad414 [between]
+void map_candidates_clear(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -541,7 +541,7 @@ LAB_000ad448:
     fVar15 = BITCAST(float, puVar6[-7]);
     HintPreloadData(puVar6 + 0xd);
     if (fVar15 <= BITCAST(float, param_1[3])) {
-      FUN_000ad330((undefined4 *)(puVar6 + -10));
+      rb_tree_erase_candidates((undefined4 *)(puVar6 + -10));
     }
     else {
       HintPreloadData(puVar6 + 10);
@@ -629,8 +629,8 @@ LAB_000ad546:
   } while( true );
 }
 
-// ---- FUN_000ad5cc @ 0xad5cc [between]
-undefined4 * FUN_000ad5cc(undefined4 *param_1,undefined4 *******param_2)
+// ---- cv_Mat_ctor_copy @ 0xad5cc [between]
+undefined4 * cv_Mat_ctor_copy(undefined4 *param_1,undefined4 *******param_2)
 
 {
   undefined4 extraout_s0 = 0; /* register value undefined in the original */
@@ -656,27 +656,27 @@ undefined4 * FUN_000ad5cc(undefined4 *param_1,undefined4 *******param_2)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000ad620 @ 0xad620 [between]
+// ---- Relocation_unlock_after_clear @ 0xad620 [between]
 /* WARNING: Removing unreachable block (ram,0x000ad64e) */
 
-void FUN_000ad620(int param_1)
+void Relocation_unlock_after_clear(int self)
 
 {
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xcf4)));
-  std____cxx11__string___M_assign((string *)(param_1 + 0xcdc));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xcf4));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xcf4)));
+  std____cxx11__string___M_assign((string *)(self + 0xcdc));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xcf4));
   return;
 }
 
-// ---- FUN_000ad668 @ 0xad668 [anchor]
-undefined4 FUN_000ad668(float *param_1,float *param_2,float *param_3,float *param_4)
+// ---- Relocation_constraint_match @ 0xad668 [anchor]
+undefined4 Relocation_constraint_match(float *param_1,float *param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
   ostream *poVar2;
-  float fVar3;
+  float dist;
   float fVar4;
-  undefined4 auStack_48 [2];
+  undefined4 log_msg [2];
   float local_40;
   float local_3c;
   float local_38;
@@ -684,19 +684,19 @@ undefined4 FUN_000ad668(float *param_1,float *param_2,float *param_3,float *para
   float local_30;
   float local_2c;
   
-  FUN_001fbadc((float *)(param_1),(float *)(param_2),(float *)(&local_40));
-  FUN_001fbadc((float *)(param_3),(float *)(param_4),(float *)(&local_34));
-  fVar3 = hypotf(local_40 - local_34,local_3c - local_30);
+  map_to_world_xy((float *)(param_1),(float *)(param_2),(float *)(&local_40));
+  map_to_world_xy((float *)(param_3),(float *)(param_4),(float *)(&local_34));
+  dist = hypotf(local_40 - local_34,local_3c - local_30);
   fVar4 = FUN_00029504(local_38,local_2c);
   fVar4 = ABS(fVar4);
   fVar1 = 0.65;
   if (0.034906585 <= fVar4) {
     fVar1 = 0.45;
   }
-  if ((fVar3 < fVar1) && (fVar4 < 0.13962634)) {
-    ceres_24f8a8((undefined4 *)(auStack_48),
+  if ((dist < fVar1) && (fVar4 < 0.13962634)) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1d54));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_48)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar2,"constraint match(",0x11);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)*param_3));
     std____ostream_insert_char_std__char_traits_char(poVar2,",",1);
@@ -710,12 +710,12 @@ undefined4 FUN_000ad668(float *param_1,float *param_2,float *param_3,float *para
     std____ostream_insert_char_std__char_traits_char(poVar2,",",1);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)param_4[2]));
     std__operator(poVar2,")");
-    ceres_24ff84((undefined4 *)(auStack_48));
-    ceres_24f8a8((undefined4 *)(auStack_48),
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1d55));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_48)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar2,"  dist=",7);
-    poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)fVar3));
+    poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)dist));
     std____ostream_insert_char_std__char_traits_char(poVar2,"/",1);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)fVar1));
     std____ostream_insert_char_std__char_traits_char(poVar2,",theta=",7);
@@ -723,14 +723,14 @@ undefined4 FUN_000ad668(float *param_1,float *param_2,float *param_3,float *para
     std____ostream_insert_char_std__char_traits_char(poVar2,"(",1);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)((fVar4 * 180.0) / 3.1415927)));
     std__operator(poVar2,")");
-    ceres_24ff84((undefined4 *)(auStack_48));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     return 1;
   }
   return 0;
 }
 
-// ---- FUN_000ad8a0 @ 0xad8a0 [between]
-undefined4 * FUN_000ad8a0(undefined4 *param_1,undefined4 *param_2)
+// ---- RelocationCandidates_dtor @ 0xad8a0 [between]
+undefined4 * RelocationCandidates_dtor(undefined4 *self,undefined4 *param_2)
 
 {
   void *pvVar1;
@@ -738,82 +738,82 @@ undefined4 * FUN_000ad8a0(undefined4 *param_1,undefined4 *param_2)
   undefined4 uVar3;
   undefined4 uVar4;
   
-  pvVar1 = (__typeof__(pvVar1))((void *)*param_1);
-  param_1[2] = 0;
-  param_1[1] = 0;
-  *param_1 = 0;
-  *param_1 = *param_2;
+  pvVar1 = (__typeof__(pvVar1))((void *)*self);
+  self[2] = 0;
+  self[1] = 0;
+  *self = 0;
+  *self = *param_2;
   *param_2 = 0;
-  uVar3 = param_1[1];
-  param_1[1] = param_2[1];
+  uVar3 = self[1];
+  self[1] = param_2[1];
   param_2[1] = uVar3;
-  uVar3 = param_1[2];
-  param_1[2] = param_2[2];
+  uVar3 = self[2];
+  self[2] = param_2[2];
   param_2[2] = uVar3;
   if (pvVar1 != (void *)0x0) {
     operator_delete(pvVar1);
   }
-  pvVar1 = (__typeof__(pvVar1))((void *)param_1[3]);
-  param_1[5] = 0;
-  param_1[4] = 0;
-  param_1[3] = 0;
-  param_1[3] = param_2[3];
+  pvVar1 = (__typeof__(pvVar1))((void *)self[3]);
+  self[5] = 0;
+  self[4] = 0;
+  self[3] = 0;
+  self[3] = param_2[3];
   param_2[3] = 0;
-  uVar3 = param_1[4];
-  param_1[4] = param_2[4];
+  uVar3 = self[4];
+  self[4] = param_2[4];
   param_2[4] = uVar3;
-  uVar3 = param_1[5];
-  param_1[5] = param_2[5];
+  uVar3 = self[5];
+  self[5] = param_2[5];
   param_2[5] = uVar3;
   if (pvVar1 != (void *)0x0) {
     operator_delete(pvVar1);
   }
-  pvVar1 = (__typeof__(pvVar1))((void *)param_1[6]);
-  param_1[8] = 0;
-  param_1[7] = 0;
-  param_1[6] = 0;
-  param_1[6] = param_2[6];
+  pvVar1 = (__typeof__(pvVar1))((void *)self[6]);
+  self[8] = 0;
+  self[7] = 0;
+  self[6] = 0;
+  self[6] = param_2[6];
   param_2[6] = 0;
-  uVar3 = param_1[7];
-  param_1[7] = param_2[7];
+  uVar3 = self[7];
+  self[7] = param_2[7];
   param_2[7] = uVar3;
-  uVar3 = param_1[8];
-  param_1[8] = param_2[8];
+  uVar3 = self[8];
+  self[8] = param_2[8];
   param_2[8] = uVar3;
   if (pvVar1 != (void *)0x0) {
     operator_delete(pvVar1);
   }
   uVar3 = param_2[9];
   uVar4 = param_2[0xd];
-  uVar2 = param_1[0xd];
-  param_2[9] = param_1[9];
-  param_1[9] = uVar3;
+  uVar2 = self[0xd];
+  param_2[9] = self[9];
+  self[9] = uVar3;
   uVar3 = param_2[10];
-  param_2[10] = param_1[10];
-  param_1[10] = uVar3;
+  param_2[10] = self[10];
+  self[10] = uVar3;
   uVar3 = param_2[0xb];
-  param_2[0xb] = param_1[0xb];
-  param_1[0xb] = uVar3;
+  param_2[0xb] = self[0xb];
+  self[0xb] = uVar3;
   uVar3 = param_2[0xc];
-  param_2[0xc] = param_1[0xc];
-  param_1[0xc] = uVar3;
+  param_2[0xc] = self[0xc];
+  self[0xc] = uVar3;
   param_2[0xd] = uVar2;
   uVar3 = param_2[0xf];
   uVar2 = param_2[0x10];
-  param_1[0xd] = uVar4;
+  self[0xd] = uVar4;
   uVar4 = param_2[0xe];
-  param_2[0xe] = param_1[0xe];
-  param_1[0xf] = uVar3;
-  param_1[0x10] = uVar2;
-  param_1[0xe] = uVar4;
-  return (undefined4 *)(param_1);
+  param_2[0xe] = self[0xe];
+  self[0xf] = uVar3;
+  self[0x10] = uVar2;
+  self[0xe] = uVar4;
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_000ad954 @ 0xad954 [between]
-undefined4 FUN_000ad954(void)
+// ---- Relocation_get_employer_maps @ 0xad954 [between]
+undefined4 Relocation_get_employer_maps(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *multiple_map;
   int iVar2;
   int iVar3;
   int *piVar4;
@@ -825,10 +825,10 @@ undefined4 FUN_000ad954(void)
   local_14 = (__typeof__(local_14))((int *)0x0);
   local_10 = (__typeof__(local_10))((int *)0x0);
   local_c = 0;
-  puVar1 = (__typeof__(puVar1))(FUN_00060c94());
-  iVar2 = FUN_001723c0((int)((int)puVar1));
-  puVar1 = (__typeof__(puVar1))(FUN_00060c94());
-  FUN_00172610((int)((int)puVar1),(int *)((int *)&local_14));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  iVar2 = MultipleMap_employer((int)((int)multiple_map));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_gets((int)((int)multiple_map),(int *)((int *)&local_14));
   if (local_14 == local_10) {
 LAB_000ad994:
     uVar5 = 0;
@@ -849,11 +849,11 @@ LAB_000ad994:
   return uVar5;
 }
 
-// ---- FUN_000ad9b4 @ 0xad9b4 [between]
-bool FUN_000ad9b4(void)
+// ---- Relocation_has_maps @ 0xad9b4 [between]
+bool Relocation_has_maps(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *multiple_map;
   uint uVar2;
   void *local_14;
   int local_10;
@@ -862,8 +862,8 @@ bool FUN_000ad9b4(void)
   local_14 = (__typeof__(local_14))((void *)0x0);
   local_10 = 0;
   local_c = 0;
-  puVar1 = (__typeof__(puVar1))(FUN_00060c94());
-  FUN_00172610((int)((int)puVar1),(int *)((int *)&local_14));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_gets((int)((int)multiple_map),(int *)((int *)&local_14));
   uVar2 = local_10 - (int)local_14;
   if (local_14 != (void *)0x0) {
     operator_delete(local_14);
@@ -871,125 +871,125 @@ bool FUN_000ad9b4(void)
   return uVar2 >> 4 != 0;
 }
 
-// ---- FUN_000ad9f0 @ 0xad9f0 [anchor]
-void FUN_000ad9f0(int param_1)
+// ---- Relocation_clear_anchor_points @ 0xad9f0 [anchor]
+void Relocation_clear_anchor_points(int self)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_18 [3];
+  ostream *log_stream;
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x443));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-  std__operator(poVar1,"clear_anchor_points");
-  ceres_24ff84((undefined4 *)(auStack_18));
-  *(undefined4 *)(param_1 + 0x47bc) = *(undefined4 *)(param_1 + 0x47b8);
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"clear_anchor_points");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *(undefined4 *)(self + 0x47bc) = *(undefined4 *)(self + 0x47b8);
   return;
 }
 
-// ---- FUN_000ada3c @ 0xada3c [anchor]
-undefined4 FUN_000ada3c(int param_1,undefined4 param_2,char *param_3)
+// ---- Relocation_setReEmployMap @ 0xada3c [anchor]
+undefined4 Relocation_setReEmployMap(int self,undefined4 param_2,char *param_3)
 
 {
   ostream *poVar1;
-  undefined1 *local_30 [2];
+  undefined1 *log_msg [2];
   undefined1 auStack_28 [16];
   
   if (param_3 == (char *)0x0) {
     return 0;
   }
-  ceres_24f8a8((undefined4 *)(local_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x47e));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_30)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar1,"Relocation::setReEmployMap(),employee=",0x26);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,",path=",6);
   std__operator(poVar1,param_3);
-  ceres_24ff84((undefined4 *)(local_30));
-  *(undefined4 *)(param_1 + 0xd70) = param_2;
-  FUN_000ad0b4((uint *)((uint *)local_30),(char *)(param_3));
-  std____cxx11__string__operator((string *)(param_1 + 0xd74),(string *)local_30);
-  if (local_30[0] != auStack_28) {
-    operator_delete(local_30[0]);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *(undefined4 *)(self + 0xd70) = param_2;
+  std_string_from_cstr_4((uint *)((uint *)log_msg),(char *)(param_3));
+  std____cxx11__string__operator((string *)(self + 0xd74),(string *)log_msg);
+  if (log_msg[0] != auStack_28) {
+    operator_delete(log_msg[0]);
   }
-  *(undefined1 *)(param_1 + 0xd6c) = 1;
+  *(undefined1 *)(self + 0xd6c) = 1;
   return 1;
 }
 
-// ---- FUN_000adadc @ 0xadadc [anchor]
-void FUN_000adadc(void)
+// ---- Relocation_sendMapEmployer @ 0xadadc [anchor]
+void Relocation_sendMapEmployer(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *multiple_map;
   undefined4 uVar2;
-  ostream *poVar3;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  puVar1 = (__typeof__(puVar1))(FUN_00060c94());
-  uVar2 = FUN_001723c0((int)((int)puVar1));
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  uVar2 = MultipleMap_employer((int)((int)multiple_map));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x4db));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar3,"Relocation::sendMapEmployer(),employer=",0x27);
-  std__ostream___M_insert_unsigned_long((ulong)poVar3);
-  ceres_24ff84((undefined4 *)(auStack_18));
-  FUN_00062648((undefined4)(uVar2));
+            (log_stream,"Relocation::sendMapEmployer(),employer=",0x27);
+  std__ostream___M_insert_unsigned_long((ulong)log_stream);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  send_current_map_id_info_to_wifi_app((undefined4)(uVar2));
   return;
 }
 
-// ---- FUN_000adb38 @ 0xadb38 [between]
+// ---- Relocation_set_map_flags_locked @ 0xadb38 [between]
 /* WARNING: Removing unreachable block (ram,0x000adb66) */
 
-void FUN_000adb38(int param_1,uint param_2)
+void Relocation_set_map_flags_locked(int self,uint param_2)
 
 {
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd90)));
-  *(uint *)(param_1 + 0xd8c) = *(uint *)(param_1 + 0xd8c) | param_2;
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd90));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd90)));
+  *(uint *)(self + 0xd8c) = *(uint *)(self + 0xd8c) | param_2;
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd90));
   return;
 }
 
-// ---- FUN_000adb70 @ 0xadb70 [between]
-void FUN_000adb70(int param_1)
+// ---- Relocation_reload_maps @ 0xadb70 [between]
+void Relocation_reload_maps(int self)
 
 {
-  uint *puVar1;
-  undefined1 *puVar2;
+  uint *multiple_map;
+  undefined1 *multiple_map_2;
   undefined4 uVar3;
   
-  puVar1 = (__typeof__(puVar1))((uint *)FUN_00060c94());
-  FUN_00172a00((uint *)(puVar1));
-  puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-  uVar3 = FUN_00171fd0((int)((int)puVar2));
-  *(undefined4 *)(param_1 + 0xd68) = uVar3;
+  multiple_map = (__typeof__(multiple_map))((uint *)MultipleMap_instance());
+  MultipleMap_reload((uint *)(multiple_map));
+  multiple_map_2 = (__typeof__(multiple_map_2))(MultipleMap_instance());
+  uVar3 = MultipleMap_get_unique_map_id((int)((int)multiple_map_2));
+  *(undefined4 *)(self + 0xd68) = uVar3;
   return;
 }
 
-// ---- FUN_000adb8c @ 0xadb8c [between]
-void FUN_000adb8c(int param_1)
+// ---- Relocation_save_maps_file @ 0xadb8c [between]
+void Relocation_save_maps_file(int self)
 
 {
-  undefined1 *puVar1;
+  undefined1 *multiple_map;
   
-  puVar1 = (__typeof__(puVar1))(FUN_00060c94());
-  FUN_00171fd4((int)((int)puVar1),(undefined4)(*(undefined4 *)(param_1 + 0xd68)));
-  puVar1 = (__typeof__(puVar1))(FUN_00060c94());
-  FUN_00172738((int)((int)puVar1));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_set_unique_map_id((int)((int)multiple_map),(undefined4)(*(undefined4 *)(self + 0xd68)));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_saveMapsFile((int)((int)multiple_map));
   return;
 }
 
-// ---- FUN_000adba8 @ 0xadba8 [anchor]
-void FUN_000adba8(int param_1)
+// ---- Relocation_syncRoomInfo @ 0xadba8 [anchor]
+void Relocation_syncRoomInfo(int self)
 
 {
   void *pvVar1;
   ostream *poVar2;
-  undefined4 *puVar3;
+  undefined4 *room_cleaning;
   void *pvVar4;
-  undefined4 auStack_40 [2];
-  uint local_38;
+  undefined4 log_msg_2 [2];
+  uint log_msg;
   undefined4 uStack_34;
   undefined4 uStack_30;
   undefined4 uStack_2c;
@@ -998,282 +998,282 @@ void FUN_000adba8(int param_1)
   undefined4 local_20;
   undefined4 local_1c;
   
-  ceres_24f8a8((undefined4 *)(&local_38),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x597));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_38)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar2,"Relocation::syncRoomInfo(),begin(",0x21);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
   std__operator(poVar2,")");
-  ceres_24ff84((undefined4 *)(&local_38));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-  puVar3 = (__typeof__(puVar3))(FUN_00029eac());
-  FUN_0010a64c((uint *)(&local_38),(int)((int)puVar3));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+  room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+  RoomCleaning_get_rooms_copy((uint *)(&log_msg),(int)((int)room_cleaning));
   pvVar1 = (__typeof__(pvVar1))(local_24);
-  pvVar4 = (__typeof__(pvVar4))(*(void **)(param_1 + 0xc98));
-  *(uint *)(param_1 + 0xc84) = local_38;
-  *(undefined4 *)(param_1 + 0xc88) = uStack_34;
-  *(undefined4 *)(param_1 + 0xc8c) = uStack_30;
-  *(undefined4 *)(param_1 + 0xc90) = uStack_2c;
-  *(undefined4 *)(param_1 + 0xc94) = local_28;
+  pvVar4 = (__typeof__(pvVar4))(*(void **)(self + 0xc98));
+  *(uint *)(self + 0xc84) = log_msg;
+  *(undefined4 *)(self + 0xc88) = uStack_34;
+  *(undefined4 *)(self + 0xc8c) = uStack_30;
+  *(undefined4 *)(self + 0xc90) = uStack_2c;
+  *(undefined4 *)(self + 0xc94) = local_28;
   local_24 = (__typeof__(local_24))((void *)0x0);
-  *(void **)(param_1 + 0xc98) = (__typeof__(*(void **)(param_1 + 0xc98)))(pvVar1);
-  *(undefined4 *)(param_1 + 0xc9c) = local_20;
-  *(undefined4 *)(param_1 + 0xca0) = local_1c;
+  *(void **)(self + 0xc98) = (__typeof__(*(void **)(self + 0xc98)))(pvVar1);
+  *(undefined4 *)(self + 0xc9c) = local_20;
+  *(undefined4 *)(self + 0xca0) = local_1c;
   local_20 = 0;
   local_1c = 0;
   if ((pvVar4 != (void *)0x0) && (operator_delete(pvVar4), local_24 != (void *)0x0)) {
     operator_delete(local_24);
   }
-  ceres_24f8a8((undefined4 *)(auStack_40),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg_2),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x59a));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_40)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"Relocation::syncRoomInfo(),end(",0x1f);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
   std__operator(poVar2,")");
-  ceres_24ff84((undefined4 *)(auStack_40));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_2));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
   return;
 }
 
-// ---- FUN_000add00 @ 0xadd00 [anchor]
-void FUN_000add00(int param_1,undefined1 param_2)
+// ---- Relocation_setMultipleMapMatchEnable @ 0xadd00 [anchor]
+void Relocation_setMultipleMapMatchEnable(int self,undefined1 param_2)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_20 [3];
+  ostream *log_stream;
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x59f));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar1,"Relocation::setMultipleMapMatchEnable(),enable=",0x2f);
-  std__ostream___M_insert_bool(SUB41(poVar1,0));
-  ceres_24ff84((undefined4 *)(auStack_20));
-  *(undefined1 *)(param_1 + 0xda8) = param_2;
+            (log_stream,"Relocation::setMultipleMapMatchEnable(),enable=",0x2f);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *(undefined1 *)(self + 0xda8) = param_2;
   return;
 }
 
-// ---- FUN_000add54 @ 0xadd54 [between]
-undefined1 FUN_000add54(int param_1)
+// ---- Relocation_get_field_0xda9 @ 0xadd54 [between]
+undefined1 Relocation_get_field_0xda9(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0xda9);
+  return *(undefined1 *)(self + 0xda9);
 }
 
-// ---- FUN_000add5c @ 0xadd5c [anchor]
-undefined1 FUN_000add5c(int param_1)
+// ---- Relocation_isMultipleMapMatchEnable @ 0xadd5c [anchor]
+undefined1 Relocation_isMultipleMapMatchEnable(int self)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x5bf));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar1,"Relocation::isMultipleMapMatchEnable(),enable=",0x2e);
-  std__ostream___M_insert_bool(SUB41(poVar1,0));
-  ceres_24ff84((undefined4 *)(auStack_18));
-  return *(undefined1 *)(param_1 + 0xda8);
+            (log_stream,"Relocation::isMultipleMapMatchEnable(),enable=",0x2e);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  return *(undefined1 *)(self + 0xda8);
 }
 
-// ---- FUN_000addb0 @ 0xaddb0 [anchor]
-void FUN_000addb0(int param_1,undefined1 param_2)
+// ---- Relocation_setTriggerRelocationFlag @ 0xaddb0 [anchor]
+void Relocation_setTriggerRelocationFlag(int self,undefined1 param_2)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_20 [3];
+  ostream *log_stream;
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x5c5));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar1,"Relocation::setTriggerRelocationFlag(),flag=",0x2c);
-  std__ostream___M_insert_bool(SUB41(poVar1,0));
-  ceres_24ff84((undefined4 *)(auStack_20));
-  *(undefined1 *)(param_1 + 0xdd0) = param_2;
+            (log_stream,"Relocation::setTriggerRelocationFlag(),flag=",0x2c);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *(undefined1 *)(self + 0xdd0) = param_2;
   return;
 }
 
-// ---- FUN_000ade04 @ 0xade04 [anchor]
-undefined1 FUN_000ade04(int param_1)
+// ---- Relocation_getTriggerRelocationFlag @ 0xade04 [anchor]
+undefined1 Relocation_getTriggerRelocationFlag(int self)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x5cb));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar1,"Relocation::getTriggerRelocationFlag(),flag=",0x2c);
-  std__ostream___M_insert_bool(SUB41(poVar1,0));
-  ceres_24ff84((undefined4 *)(auStack_18));
-  return *(undefined1 *)(param_1 + 0xdd0);
+            (log_stream,"Relocation::getTriggerRelocationFlag(),flag=",0x2c);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  return *(undefined1 *)(self + 0xdd0);
 }
 
-// ---- FUN_000ade58 @ 0xade58 [anchor]
-void FUN_000ade58(int param_1,undefined1 param_2)
+// ---- Relocation_setRelocationReconstructionMapFlag @ 0xade58 [anchor]
+void Relocation_setRelocationReconstructionMapFlag(int self,undefined1 param_2)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_20 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x5d1));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar1,"Relocation::setRelocationReconstructionMapFlag(),flag=",0x36);
-  std__ostream___M_insert_bool(SUB41(poVar1,0));
-  ceres_24ff84((undefined4 *)(auStack_20));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xdd4)));
-  *(undefined1 *)(param_1 + 0xdd1) = param_2;
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xdd4));
+            (log_stream,"Relocation::setRelocationReconstructionMapFlag(),flag=",0x36);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xdd4)));
+  *(undefined1 *)(self + 0xdd1) = param_2;
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xdd4));
   return;
 }
 
-// ---- FUN_000aded0 @ 0xaded0 [anchor]
-undefined1 FUN_000aded0(int param_1)
+// ---- Relocation_getRelocationReconstructionMapFlag @ 0xaded0 [anchor]
+undefined1 Relocation_getRelocationReconstructionMapFlag(int self)
 
 {
   undefined1 uVar1;
-  ostream *poVar2;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x5d8));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar2,"Relocation::getRelocationReconstructionMapFlag(),flag=",0x36);
-  std__ostream___M_insert_bool(SUB41(poVar2,0));
-  ceres_24ff84((undefined4 *)(auStack_18));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xdd4)));
-  uVar1 = *(undefined1 *)(param_1 + 0xdd1);
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xdd4));
+            (log_stream,"Relocation::getRelocationReconstructionMapFlag(),flag=",0x36);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xdd4)));
+  uVar1 = *(undefined1 *)(self + 0xdd1);
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xdd4));
   return uVar1;
 }
 
-// ---- FUN_000adf48 @ 0xadf48 [anchor]
-void FUN_000adf48(int param_1,undefined1 param_2)
+// ---- Relocation_setMapSavingTriggerFlag @ 0xadf48 [anchor]
+void Relocation_setMapSavingTriggerFlag(int self,undefined1 param_2)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_20 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x5df));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar1,"Relocation::setMapSavingTriggerFlag(),flag=",0x2b);
-  std__ostream___M_insert_bool(SUB41(poVar1,0));
-  ceres_24ff84((undefined4 *)(auStack_20));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xdf0)));
-  *(undefined1 *)(param_1 + 0xdec) = param_2;
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xdf0));
+            (log_stream,"Relocation::setMapSavingTriggerFlag(),flag=",0x2b);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xdf0)));
+  *(undefined1 *)(self + 0xdec) = param_2;
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xdf0));
   return;
 }
 
-// ---- FUN_000adfc0 @ 0xadfc0 [anchor]
-undefined1 FUN_000adfc0(int param_1)
+// ---- Relocation_getMapSavingTriggerFlag @ 0xadfc0 [anchor]
+undefined1 Relocation_getMapSavingTriggerFlag(int self)
 
 {
   undefined1 uVar1;
-  ostream *poVar2;
-  undefined4 auStack_18 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x5e6));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar2,"Relocation::getMapSavingTriggerFlag(),flag=",0x2b);
-  std__ostream___M_insert_bool(SUB41(poVar2,0));
-  ceres_24ff84((undefined4 *)(auStack_18));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xdf0)));
-  uVar1 = *(undefined1 *)(param_1 + 0xdec);
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xdf0));
+            (log_stream,"Relocation::getMapSavingTriggerFlag(),flag=",0x2b);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xdf0)));
+  uVar1 = *(undefined1 *)(self + 0xdec);
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xdf0));
   return uVar1;
 }
 
-// ---- FUN_000ae038 @ 0xae038 [between]
-undefined1 FUN_000ae038(int param_1)
+// ---- Relocation_get_field_0x56d @ 0xae038 [between]
+undefined1 Relocation_get_field_0x56d(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0x56d);
+  return *(undefined1 *)(self + 0x56d);
 }
 
-// ---- FUN_000ae040 @ 0xae040 [between]
-void FUN_000ae040(int param_1,undefined1 param_2)
+// ---- Relocation_set_field_0x56c @ 0xae040 [between]
+void Relocation_set_field_0x56c(int self,undefined1 param_2)
 
 {
-  *(undefined1 *)(param_1 + 0x56c) = param_2;
+  *(undefined1 *)(self + 0x56c) = param_2;
   return;
 }
 
-// ---- FUN_000ae048 @ 0xae048 [anchor]
-void FUN_000ae048(int param_1,int param_2,int param_3)
+// ---- Relocation_ClearMemoryCleanInfo @ 0xae048 [anchor]
+void Relocation_ClearMemoryCleanInfo(int self,int param_2,int param_3)
 
 {
-  ostream *poVar1;
-  int *piVar2;
-  undefined4 *puVar3;
+  ostream *log_stream;
+  int *comm_vslam;
+  undefined4 *room_cleaning;
   undefined1 *puVar4;
-  undefined4 auStack_20 [2];
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x70b));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-  std__operator(poVar1,"Relocation::ClearMemoryCleanInfo");
-  ceres_24ff84((undefined4 *)(auStack_20));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"Relocation::ClearMemoryCleanInfo");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   if (param_2 != 0) {
-    FUN_000a8c44();
-    FUN_0002f51c();
-    puVar4 = (__typeof__(puVar4))(FUN_0002a36c());
-    FUN_00062f48((int)((int)puVar4));
+    SpotWfLoop_clear();
+    Relocation_ClearMemoryCleanInfo_helper();
+    puVar4 = (__typeof__(puVar4))(CommVSLAM_instance());
+    CommVSLAM_field_accessor_62f48((int)((int)puVar4));
   }
   if (param_3 == 0) {
     return;
   }
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0x554)));
-  piVar2 = (__typeof__(piVar2))((int *)FUN_0002a36c());
-  (**(code **)(*piVar2 + 0x10))();
-  puVar3 = (__typeof__(puVar3))(FUN_00029eac());
-  FUN_0010424c((int)((int)puVar3));
-  puVar4 = (__typeof__(puVar4))(FUN_00029f14());
-  FUN_001087ec((int)((int)puVar4));
-  FUN_000a8c44();
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x554));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0x554)));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  (**(code **)(*comm_vslam + 0x10))();
+  room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+  reset_all_cleaned((int)((int)room_cleaning));
+  puVar4 = (__typeof__(puVar4))(RoomCleaningManager_instance());
+  DynamicCleaning_reset((int)((int)puVar4));
+  SpotWfLoop_clear();
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x554));
   return;
 }
 
-// ---- FUN_000ae104 @ 0xae104 [anchor]
-void FUN_000ae104(int param_1)
+// ---- Relocation_ResetMemoryAllInfo @ 0xae104 [anchor]
+void Relocation_ResetMemoryAllInfo(int param_1)
 
 {
-  ostream *poVar1;
-  undefined4 *puVar2;
-  int iVar3;
+  ostream *log_stream;
+  undefined4 *room_cleaning;
+  int guard_acquired;
   uint uVar4;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x71b));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-  std__operator(poVar1,"Relocation::ResetMemoryAllInfo");
-  ceres_24ff84((undefined4 *)(auStack_20));
-  puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-  FUN_00109384((int)((int)puVar2),(int)(0));
-  FUN_000a3eb4();
-  FUN_000ae048((int)(param_1),(int)(1),(int)(1));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"Relocation::ResetMemoryAllInfo");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+  RoomCleaning_reset((int)((int)room_cleaning),(int)(0));
+  VirtualWall_instance_clear();
+  Relocation_ClearMemoryCleanInfo((int)(param_1),(int)(1),(int)(1));
   DataMemoryBarrier(0x1b);
   uVar4 = DAT_00480c40 & 1;
   if ((DAT_00480c40 & 1) != 0) {
-    FUN_000a2ffc((int)((int)&DAT_00480c44));
+    VirtualWall_clear_map_limit((int)((int)&DAT_00480c44));
     return;
   }
-  iVar3 = __cxa_guard_acquire(&DAT_00480c40);
-  if (iVar3 == 0) {
-    FUN_000a2ffc((int)((int)&DAT_00480c44));
+  guard_acquired = __cxa_guard_acquire(&DAT_00480c40);
+  if (guard_acquired == 0) {
+    VirtualWall_clear_map_limit((int)((int)&DAT_00480c44));
     return;
   }
   DAT_00480c80 = (__typeof__(DAT_00480c80))(&DAT_00480c78);
@@ -1312,110 +1312,110 @@ void FUN_000ae104(int param_1)
   DAT_00480d08 = uVar4;
   __cxa_guard_release(&DAT_00480c40);
   __aeabi_atexit(&DAT_00480c44,FUN_0002fd5c,&DAT_004687e8);
-  FUN_000a2ffc((int)((int)&DAT_00480c44));
+  VirtualWall_clear_map_limit((int)((int)&DAT_00480c44));
   return;
 }
 
-// ---- FUN_000ae22c @ 0xae22c [between]
+// ---- Relocation_finish_trajectory_locked @ 0xae22c [between]
 /* WARNING: Removing unreachable block (ram,0x000ae25e) */
 
-void FUN_000ae22c(int param_1)
+void Relocation_finish_trajectory_locked(int self)
 
 {
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd14)));
-  if (*(int *)(param_1 + 0xd2c) != 0) {
-    cartographer_20a044((int)(*(int *)(param_1 + 0xd2c)));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd14)));
+  if (*(int *)(self + 0xd2c) != 0) {
+    cartographer_20a044((int)(*(int *)(self + 0xd2c)));
   }
-  *(undefined1 *)(param_1 + 0xd30) = 1;
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd14));
+  *(undefined1 *)(self + 0xd30) = 1;
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd14));
   return;
 }
 
-// ---- FUN_000ae278 @ 0xae278 [between]
+// ---- Relocation_start_trajectory_locked @ 0xae278 [between]
 /* WARNING: Removing unreachable block (ram,0x000ae2aa) */
 
-void FUN_000ae278(int param_1)
+void Relocation_start_trajectory_locked(int self)
 
 {
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd14)));
-  *(undefined1 *)(param_1 + 0xd30) = 0;
-  if (*(int *)(param_1 + 0xd2c) != 0) {
-    cartographer_20a08c((int)(*(int *)(param_1 + 0xd2c)));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd14)));
+  *(undefined1 *)(self + 0xd30) = 0;
+  if (*(int *)(self + 0xd2c) != 0) {
+    cartographer_20a08c((int)(*(int *)(self + 0xd2c)));
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd14));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd14));
   return;
 }
 
-// ---- FUN_000ae2c4 @ 0xae2c4 [between]
-int FUN_000ae2c4(int param_1)
+// ---- Relocation_backup_dtor @ 0xae2c4 [between]
+int Relocation_backup_dtor(int self)
 
 {
-  if (*(void **)(param_1 + 0x14) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 0x14));
+  if (*(void **)(self + 0x14) != (void *)0x0) {
+    operator_delete(*(void **)(self + 0x14));
   }
-  if (*(void **)(param_1 + 8) != (void *)0x0) {
-    operator_delete(*(void **)(param_1 + 8));
+  if (*(void **)(self + 8) != (void *)0x0) {
+    operator_delete(*(void **)(self + 8));
   }
-  return param_1;
+  return self;
 }
 
-// ---- FUN_000ae2dc @ 0xae2dc [between]
-char FUN_000ae2dc(int param_1,undefined4 *param_2,undefined4 *param_3,float *param_4)
+// ---- Relocation_get_breakpoint_pose @ 0xae2dc [between]
+char Relocation_get_breakpoint_pose(int self,undefined4 *param_2,undefined4 *param_3,float *param_4)
 
 {
   char cVar1;
   float fVar2;
   
-  cVar1 = *(char *)(param_1 + 0x56e);
+  cVar1 = *(char *)(self + 0x56e);
   if (cVar1 != '\0') {
-    *param_2 = *(undefined4 *)(param_1 + 0x570);
-    *param_3 = *(undefined4 *)(param_1 + 0x574);
-    fVar2 = FUN_00029504(*(float *)(param_1 + 0x578),-*(float *)(param_1 + 0x588));
+    *param_2 = *(undefined4 *)(self + 0x570);
+    *param_3 = *(undefined4 *)(self + 0x574);
+    fVar2 = FUN_00029504(*(float *)(self + 0x578),-*(float *)(self + 0x588));
     *param_4 = fVar2;
   }
   return cVar1;
 }
 
-// ---- FUN_000ae318 @ 0xae318 [anchor]
-void FUN_000ae318(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4)
+// ---- Relocation_GetBreakpointRobotPosition @ 0xae318 [anchor]
+void Relocation_GetBreakpointRobotPosition(int self,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_28 [3];
+  ostream *log_stream;
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0xf00));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar1,"Relocation::GetBreakpointRobotPosition, valid=",0x2e);
-  std__ostream___M_insert_bool(SUB41(poVar1,0));
-  ceres_24ff84((undefined4 *)(auStack_28));
-  if (*(char *)(param_1 + 0x56d) != '\0') {
-    *param_2 = *(undefined4 *)(param_1 + 0x11c);
-    *param_3 = *(undefined4 *)(param_1 + 0x120);
-    *param_4 = *(undefined4 *)(param_1 + 0x124);
+            (log_stream,"Relocation::GetBreakpointRobotPosition, valid=",0x2e);
+  std__ostream___M_insert_bool(SUB41(log_stream,0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  if (*(char *)(self + 0x56d) != '\0') {
+    *param_2 = *(undefined4 *)(self + 0x11c);
+    *param_3 = *(undefined4 *)(self + 0x120);
+    *param_4 = *(undefined4 *)(self + 0x124);
   }
   return;
 }
 
-// ---- FUN_000ae38c @ 0xae38c [anchor]
-void FUN_000ae38c(float param_1,int param_2,int param_3)
+// ---- Relocation_SetRotateAngle @ 0xae38c [anchor]
+void Relocation_SetRotateAngle(float param_1,int param_2,int param_3)
 
 {
   ostream *poVar1;
   float fVar2;
-  undefined4 auStack_28 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0xf0a));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar1,"Relocation::SetRotateAngle(which=",0x21);
   poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,param_3));
   std____ostream_insert_char_std__char_traits_char(poVar1,",theta=",7);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)param_1));
   std__operator(poVar1,")");
-  ceres_24ff84((undefined4 *)(auStack_28));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   switch(param_3) {
   case 0:
     *(float *)(param_2 + 0x580) = param_1;
@@ -1435,8 +1435,8 @@ void FUN_000ae38c(float param_1,int param_2,int param_3)
   return;
 }
 
-// ---- FUN_000ae468 @ 0xae468 [between]
-void FUN_000ae468(int param_1,undefined4 param_2)
+// ---- relocation_OnResult_helper @ 0xae468 [between]
+void relocation_OnResult_helper(int param_1,undefined4 param_2)
 
 {
   *(undefined4 *)(param_1 + 0xc30) = param_2;
@@ -1448,47 +1448,47 @@ void FUN_000ae468(int param_1,undefined4 param_2)
   return;
 }
 
-// ---- FUN_000ae498 @ 0xae498 [between]
-char FUN_000ae498(int param_1,float *param_2,float *param_3,float *param_4)
+// ---- Relocation_get_kidnap_pose @ 0xae498 [between]
+char Relocation_get_kidnap_pose(int self,float *param_2,float *param_3,float *param_4)
 
 {
   char cVar1;
   double dVar2;
   double dVar3;
   
-  cVar1 = *(char *)(param_1 + 0xc0c);
+  cVar1 = *(char *)(self + 0xc0c);
   if (cVar1 != '\0') {
-    dVar2 = *(double *)(param_1 + 0xc18);
-    dVar3 = *(double *)(param_1 + 0xc20);
-    *param_2 = (float)*(double *)(param_1 + 0xc10);
+    dVar2 = *(double *)(self + 0xc18);
+    dVar3 = *(double *)(self + 0xc20);
+    *param_2 = (float)*(double *)(self + 0xc10);
     *param_3 = (float)dVar2;
     for (; 3.141592653589793 < dVar3; dVar3 = dVar3 - 6.283185307179586) {
     }
     for (; dVar3 < -3.141592653589793; dVar3 = dVar3 + 6.283185307179586) {
     }
     *param_4 = (float)dVar3;
-    *(undefined1 *)(param_1 + 0xc0c) = 0;
+    *(undefined1 *)(self + 0xc0c) = 0;
   }
   return cVar1;
 }
 
-// ---- FUN_000ae538 @ 0xae538 [anchor]
-void FUN_000ae538(void)
+// ---- Relocation_RunTest @ 0xae538 [anchor]
+void Relocation_RunTest(void)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_10 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_10),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1018));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_10)));
-  std__operator(poVar1,"RunTest OK");
-  ceres_24ff84((undefined4 *)(auStack_10));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"RunTest OK");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_000ae578 @ 0xae578 [between]
-undefined4 * FUN_000ae578(undefined4 *param_1,undefined4 *param_2)
+// ---- RelocationBackup_copy @ 0xae578 [between]
+undefined4 * RelocationBackup_copy(undefined4 *self,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -1502,68 +1502,68 @@ undefined4 * FUN_000ae578(undefined4 *param_1,undefined4 *param_2)
   uVar2 = param_2[1];
   uVar3 = param_2[2];
   uVar4 = param_2[3];
-  pvVar7 = (__typeof__(pvVar7))((void *)param_1[5]);
-  *param_1 = *param_2;
-  param_1[1] = uVar2;
-  param_1[2] = uVar3;
-  param_1[3] = uVar4;
-  param_1[4] = param_2[4];
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[5] = 0;
-  param_1[5] = param_2[5];
+  pvVar7 = (__typeof__(pvVar7))((void *)self[5]);
+  *self = *param_2;
+  self[1] = uVar2;
+  self[2] = uVar3;
+  self[3] = uVar4;
+  self[4] = param_2[4];
+  self[6] = 0;
+  self[7] = 0;
+  self[5] = 0;
+  self[5] = param_2[5];
   param_2[5] = 0;
-  uVar2 = param_1[6];
-  param_1[6] = param_2[6];
+  uVar2 = self[6];
+  self[6] = param_2[6];
   param_2[6] = uVar2;
-  uVar2 = param_1[7];
-  param_1[7] = param_2[7];
+  uVar2 = self[7];
+  self[7] = param_2[7];
   param_2[7] = uVar2;
   if (pvVar7 != (void *)0x0) {
     operator_delete(pvVar7);
   }
-  pvVar7 = (__typeof__(pvVar7))((void *)param_1[8]);
-  param_1[10] = 0;
-  param_1[9] = 0;
-  param_1[8] = 0;
-  param_1[8] = param_2[8];
+  pvVar7 = (__typeof__(pvVar7))((void *)self[8]);
+  self[10] = 0;
+  self[9] = 0;
+  self[8] = 0;
+  self[8] = param_2[8];
   param_2[8] = 0;
-  uVar2 = param_1[9];
-  param_1[9] = param_2[9];
+  uVar2 = self[9];
+  self[9] = param_2[9];
   param_2[9] = uVar2;
-  uVar2 = param_1[10];
-  param_1[10] = param_2[10];
+  uVar2 = self[10];
+  self[10] = param_2[10];
   param_2[10] = uVar2;
   if (pvVar7 != (void *)0x0) {
     operator_delete(pvVar7);
   }
-  pvVar7 = (__typeof__(pvVar7))((void *)param_1[0xb]);
-  param_1[0xd] = 0;
-  param_1[0xc] = 0;
-  param_1[0xb] = 0;
-  param_1[0xb] = param_2[0xb];
+  pvVar7 = (__typeof__(pvVar7))((void *)self[0xb]);
+  self[0xd] = 0;
+  self[0xc] = 0;
+  self[0xb] = 0;
+  self[0xb] = param_2[0xb];
   param_2[0xb] = 0;
-  uVar2 = param_1[0xc];
-  param_1[0xc] = param_2[0xc];
+  uVar2 = self[0xc];
+  self[0xc] = param_2[0xc];
   param_2[0xc] = uVar2;
-  uVar2 = param_1[0xd];
-  param_1[0xd] = param_2[0xd];
+  uVar2 = self[0xd];
+  self[0xd] = param_2[0xd];
   param_2[0xd] = uVar2;
   if (pvVar7 != (void *)0x0) {
     operator_delete(pvVar7);
   }
-  pvVar6 = (__typeof__(pvVar6))((void *)param_1[0xe]);
-  param_1[0x10] = 0;
-  param_1[0xe] = 0;
-  pvVar5 = (__typeof__(pvVar5))((void *)param_1[0xf]);
-  param_1[0xf] = 0;
-  param_1[0xe] = param_2[0xe];
+  pvVar6 = (__typeof__(pvVar6))((void *)self[0xe]);
+  self[0x10] = 0;
+  self[0xe] = 0;
+  pvVar5 = (__typeof__(pvVar5))((void *)self[0xf]);
+  self[0xf] = 0;
+  self[0xe] = param_2[0xe];
   param_2[0xe] = 0;
-  uVar2 = param_1[0xf];
-  param_1[0xf] = param_2[0xf];
+  uVar2 = self[0xf];
+  self[0xf] = param_2[0xf];
   param_2[0xf] = uVar2;
-  uVar2 = param_1[0x10];
-  param_1[0x10] = param_2[0x10];
+  uVar2 = self[0x10];
+  self[0x10] = param_2[0x10];
   param_2[0x10] = uVar2;
   pvVar7 = (__typeof__(pvVar7))(pvVar6);
   while (pvVar7 != pvVar5) {
@@ -1576,39 +1576,39 @@ undefined4 * FUN_000ae578(undefined4 *param_1,undefined4 *param_2)
   if (pvVar6 != (void *)0x0) {
     operator_delete(pvVar6);
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_000ae654 @ 0xae654 [between]
-void FUN_000ae654(undefined4 param_1,undefined4 *param_2,int param_3)
+// ---- Relocation_write_debug_stream @ 0xae654 [between]
+void Relocation_write_debug_stream(undefined4 param_1,undefined4 *param_2,int param_3)
 
 {
-  bool bVar1;
+  bool debug_enabled;
   int aiStack_ca70 [12923];
   int iStack_84;
   
-  bVar1 = FUN_0004be1c();
-  if (!bVar1) {
+  debug_enabled = is_debug_enabled();
+  if (!debug_enabled) {
     return;
   }
-  FUN_0018fff0((int *)(aiStack_ca70),(undefined4 *)(param_2),(uint)(0x14));
+  zlog_stream_write((int *)(aiStack_ca70),(undefined4 *)(param_2),(uint)(0x14));
   if (iStack_84 == 0) {
     std__ostream__write((char *)aiStack_ca70,param_3);
-    FUN_00190648((int *)(aiStack_ca70));
+    zlog_stream_flush((int *)(aiStack_ca70));
   }
   ofstream_vf00((undefined4 *)(aiStack_ca70));
   return;
 }
 
-// ---- FUN_000ae6b0 @ 0xae6b0 [anchor]
-int FUN_000ae6b0(undefined4 param_1,int *param_2)
+// ---- Relocation_grid_known_cells_ratio @ 0xae6b0 [anchor]
+int Relocation_grid_known_cells_ratio(undefined4 param_1,int *param_2)
 
 {
   uint uVar1;
   byte bVar2;
   int *piVar3;
   bool bVar4;
-  ostream *poVar5;
+  ostream *log_stream;
   float fVar6;
   float fVar7;
   int iVar8;
@@ -1628,7 +1628,7 @@ int FUN_000ae6b0(undefined4 param_1,int *param_2)
   uint local_68;
   int iStack_64;
   int *local_5c;
-  int local_58;
+  int log_msg;
   int local_54;
   int local_50;
   undefined4 local_4c;
@@ -1734,13 +1734,13 @@ LAB_000ae880:
                   if (-1 < iVar11) {
                     bVar4 = piVar3[0xc] == iVar12;
                   }
-                  local_58 = iVar12;
+                  log_msg = iVar12;
                   local_54 = iVar11;
                   if ((bVar4 || (-1 >= iVar11 || piVar3[0xc] < iVar12)) || (piVar3[0xd] <= iVar11))
                   goto LAB_000ae880;
-                  bVar4 = cartographer_203720((int)((int)piVar3),(int *)(&local_58));
+                  bVar4 = cartographer_203720((int)((int)piVar3),(int *)(&log_msg));
                   if (bVar4) {
-                    fVar6 = cartographer_206d50((int)((int)piVar3),(int *)(&local_58));
+                    fVar6 = cartographer_206d50((int)((int)piVar3),(int *)(&log_msg));
                     uVar1 = in_fpscr & 0xfffffff | (uint)(fVar6 < 0.6) << 0x1f |
                             (uint)(fVar6 == 0.6) << 0x1e;
                     in_fpscr = uVar1 | (uint)GH_ISNAN(fVar6) << 0x1c;
@@ -1806,19 +1806,19 @@ LAB_000ae764:
     if (local_40 == 0) goto LAB_000ae77c;
     if (-1 < local_40) goto LAB_000ae708;
 LAB_000ae71a:
-    glog_2524a8((undefined4 *)(&local_58),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+    glog_LogMessageFatal_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                 (undefined4)(0x16c2));
-    poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_58)));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
     std____ostream_insert_char_std__char_traits_char
-              (poVar5,"Check failed: probability_grid->limits().Contains(xy_index) ",0x3c);
-    glog_2524ee((undefined4)(&local_58));
+              (log_stream,"Check failed: probability_grid->limits().Contains(xy_index) ",0x3c);
+    glog_LogMessageFatal_dtor((undefined4)(&log_msg));
   } while( true );
 }
 
-// ---- FUN_000ae96c @ 0xae96c [between]
+// ---- Relocation_angle_bin @ 0xae96c [between]
 /* WARNING: Removing unreachable block (ram,0x000ae9a6) */
 
-int FUN_000ae96c(undefined4 param_1,float *param_2)
+int Relocation_angle_bin(undefined4 param_1,float *param_2)
 
 {
   int iVar1;
@@ -1893,8 +1893,8 @@ LAB_000aea00:
   return (int)fVar2;
 }
 
-// ---- FUN_000aeae8 @ 0xaeae8 [between]
-float FUN_000aeae8(undefined4 param_1,int param_2)
+// ---- Relocation_heading_from_ranges @ 0xaeae8 [between]
+float Relocation_heading_from_ranges(undefined4 param_1,int param_2)
 
 {
   uint uVar1;
@@ -1953,8 +1953,8 @@ float FUN_000aeae8(undefined4 param_1,int param_2)
   return 0.0;
 }
 
-// ---- FUN_000aebd0 @ 0xaebd0 [between]
-float FUN_000aebd0(undefined4 param_1,int *param_2)
+// ---- Relocation_average_score @ 0xaebd0 [between]
+float Relocation_average_score(undefined4 param_1,int *param_2)
 
 {
   float *pfVar1;
@@ -1997,42 +1997,42 @@ float FUN_000aebd0(undefined4 param_1,int *param_2)
   return 0.0;
 }
 
-// ---- FUN_000aec64 @ 0xaec64 [between]
-void FUN_000aec64(int param_1,undefined1 param_2)
+// ---- Relocation_set_field_0xd0c @ 0xaec64 [between]
+void Relocation_set_field_0xd0c(int self,undefined1 param_2)
 
 {
-  *(undefined1 *)(param_1 + 0xd0c) = param_2;
+  *(undefined1 *)(self + 0xd0c) = param_2;
   return;
 }
 
-// ---- FUN_000aec6c @ 0xaec6c [between]
-undefined1 FUN_000aec6c(int param_1)
+// ---- Relocation_get_field_0xd0c @ 0xaec6c [between]
+undefined1 Relocation_get_field_0xd0c(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0xd0c);
+  return *(undefined1 *)(self + 0xd0c);
 }
 
-// ---- FUN_000aec74 @ 0xaec74 [between]
-void FUN_000aec74(int param_1,undefined4 param_2)
+// ---- Relocation_set_field_0xd10 @ 0xaec74 [between]
+void Relocation_set_field_0xd10(int self,undefined4 param_2)
 
 {
-  *(undefined4 *)(param_1 + 0xd10) = param_2;
+  *(undefined4 *)(self + 0xd10) = param_2;
   return;
 }
 
-// ---- FUN_000aec7c @ 0xaec7c [between]
-undefined4 FUN_000aec7c(int param_1)
+// ---- Relocation_get_field_0xd10 @ 0xaec7c [between]
+undefined4 Relocation_get_field_0xd10(int self)
 
 {
-  return *(undefined4 *)(param_1 + 0xd10);
+  return *(undefined4 *)(self + 0xd10);
 }
 
-// ---- FUN_000aec84 @ 0xaec84 [between]
-void FUN_000aec84(undefined4 param_1,undefined4 *param_2,int param_3,int *param_4)
+// ---- Relocation_pack_debug_ranges @ 0xaec84 [between]
+void Relocation_pack_debug_ranges(undefined4 param_1,undefined4 *param_2,int param_3,int *param_4)
 
 {
-  bool bVar1;
-  uint uVar2;
+  bool debug_enabled;
+  uint env_flag;
   int iStack_ca9c;
   undefined1 *apuStack_ca98 [2];
   undefined1 auStack_ca90 [16];
@@ -2059,8 +2059,8 @@ void FUN_000aec84(undefined4 param_1,undefined4 *param_2,int param_3,int *param_
   undefined4 uStack_24;
   
   iStack_ca9c = (param_4[1] - *param_4 >> 3) * 0x265b7d4d;
-  bVar1 = FUN_0004be1c();
-  if (!bVar1) {
+  debug_enabled = is_debug_enabled();
+  if (!debug_enabled) {
     return;
   }
   std__ios_base__ios_base((ios_base *)apcStack_a8);
@@ -2090,21 +2090,21 @@ void FUN_000aec84(undefined4 param_1,undefined4 *param_2,int param_3,int *param_
   appuStack_4550[0] = (__typeof__(appuStack_4550[0]))(&PTR_zlog_filebuf_vf00_1_00463b60);
   uStack_ac = 0;
   uStack_44b0 = 0xffffffff;
-  uVar2 = FUN_0004badc((char *)("HOSLAM_PACK_DEBUG_INFO"),(uint)(1));
-  if (uVar2 == 0) {
-    FUN_001903a0((int *)((int *)apuStack_ca80),(undefined4 *)(param_2),(uint)(0x34));
+  env_flag = getenv_bool((char *)("HOSLAM_PACK_DEBUG_INFO"),(uint)(1));
+  if (env_flag == 0) {
+    zlog_stream_write_string((int *)((int *)apuStack_ca80),(undefined4 *)(param_2),(uint)(0x34));
     if (iStack_94 != 0) goto LAB_000aee04;
 LAB_000aee5a:
     std__ostream__write((char *)apuStack_ca80,(int)&iStack_ca9c);
     std__ostream__write((char *)apuStack_ca80,param_3);
     std__ostream__write((char *)apuStack_ca80,*param_4);
-    FUN_00190648((int *)((int *)apuStack_ca80));
-    if (uVar2 == 0) goto LAB_000aee04;
+    zlog_stream_flush((int *)((int *)apuStack_ca80));
+    if (env_flag == 0) goto LAB_000aee04;
   }
   else {
-    FUN_0004bf3c();
-    FUN_0004da90((uint *)((uint *)apuStack_ca98));
-    FUN_001903a0((int *)((int *)apuStack_ca80),(undefined4 *)(apuStack_ca98),(uint)(0x15));
+    debug_info_lock();
+    make_debug_file_name((uint *)((uint *)apuStack_ca98));
+    zlog_stream_write_string((int *)((int *)apuStack_ca80),(undefined4 *)(apuStack_ca98),(uint)(0x15));
     if (apuStack_ca98[0] != auStack_ca90) {
       operator_delete(apuStack_ca98[0]);
     }
@@ -2118,68 +2118,68 @@ LAB_000aee5a:
       if (iStack_94 == 0) goto LAB_000aee5a;
     }
   }
-  FUN_0004bf64();
+  debug_info_unlock();
 LAB_000aee04:
   ofstream_vf00((undefined4 *)((undefined4 *)apuStack_ca80));
   return;
 }
 
-// ---- FUN_000aef98 @ 0xaef98 [between]
+// ---- Relocation_append_virtual_walls_locked @ 0xaef98 [between]
 /* WARNING: Removing unreachable block (ram,0x000aefcc) */
 
-void FUN_000aef98(int param_1,undefined4 *param_2,undefined4 param_3)
+void Relocation_append_virtual_walls_locked(int self,undefined4 *param_2,undefined4 param_3)
 
 {
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-  FUN_000a4a88((undefined4 *)(param_2),(undefined4)(param_3),(int)(param_1 + 0xc40));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+  VirtualWall_instance_append((undefined4 *)(param_2),(undefined4)(param_3),(int)(self + 0xc40));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
   return;
 }
 
-// ---- FUN_000aefe8 @ 0xaefe8 [between]
+// ---- Relocation_get_spot_loops_locked @ 0xaefe8 [between]
 /* WARNING: Removing unreachable block (ram,0x000af01c) */
 
-void FUN_000aefe8(int param_1,int *param_2,int param_3)
+void Relocation_get_spot_loops_locked(int self,int *param_2,int param_3)
 
 {
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-  FUN_000a8b1c((int *)(param_2),(int)(param_3),(int)(param_1 + 0xc40));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+  SpotWfLoop_get_instance((int *)(param_2),(int)(param_3),(int)(self + 0xc40));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
   return;
 }
 
-// ---- FUN_000af038 @ 0xaf038 [anchor]
-void FUN_000af038(int param_1)
+// ---- Relocation_ClearAllVwBackups @ 0xaf038 [anchor]
+void Relocation_ClearAllVwBackups(int self)
 
 {
-  ostream *poVar1;
+  ostream *log_stream;
   undefined4 *puVar2;
   undefined1 *puVar3;
   undefined1 *puVar4;
   bool bVar5;
-  undefined4 auStack_28 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x19e1));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-  std__operator(poVar1,"  Relocation::ClearAllVwBackups");
-  ceres_24ff84((undefined4 *)(auStack_28));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-  puVar4 = (__typeof__(puVar4))(*(undefined1 **)(param_1 + 0xc78));
-  puVar3 = (__typeof__(puVar3))(*(undefined1 **)(param_1 + 0xc7c));
-  *(undefined4 *)(param_1 + 0xc40) = 0;
-  *(undefined4 *)(param_1 + 0xc44) = 0;
-  *(undefined4 *)(param_1 + 0xc48) = 0;
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"  Relocation::ClearAllVwBackups");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+  puVar4 = (__typeof__(puVar4))(*(undefined1 **)(self + 0xc78));
+  puVar3 = (__typeof__(puVar3))(*(undefined1 **)(self + 0xc7c));
+  *(undefined4 *)(self + 0xc40) = 0;
+  *(undefined4 *)(self + 0xc44) = 0;
+  *(undefined4 *)(self + 0xc48) = 0;
   bVar5 = puVar4 != puVar3;
-  *(undefined4 *)(param_1 + 0xc4c) = 0;
-  puVar2 = (__typeof__(puVar2))(auStack_28);
+  *(undefined4 *)(self + 0xc4c) = 0;
+  puVar2 = (__typeof__(puVar2))(log_msg);
   if (bVar5) {
     puVar2 = (__typeof__(puVar2))((undefined4 *)puVar4);
   }
-  *(undefined4 *)(param_1 + 0xc50) = 0;
-  *(undefined4 *)(param_1 + 0xc58) = *(undefined4 *)(param_1 + 0xc54);
-  *(undefined4 *)(param_1 + 0xc64) = *(undefined4 *)(param_1 + 0xc60);
-  *(undefined4 *)(param_1 + 0xc70) = *(undefined4 *)(param_1 + 0xc6c);
+  *(undefined4 *)(self + 0xc50) = 0;
+  *(undefined4 *)(self + 0xc58) = *(undefined4 *)(self + 0xc54);
+  *(undefined4 *)(self + 0xc64) = *(undefined4 *)(self + 0xc60);
+  *(undefined4 *)(self + 0xc70) = *(undefined4 *)(self + 0xc6c);
   while (bVar5) {
     if (*(void **)((int)puVar2 + 8) != (void *)0x0) {
       operator_delete(*(void **)((int)puVar2 + 8));
@@ -2187,13 +2187,13 @@ void FUN_000af038(int param_1)
     puVar2 = (__typeof__(puVar2))((undefined4 *)((int)puVar2 + 0x14));
     bVar5 = (undefined4 *)puVar3 != puVar2;
   }
-  *(undefined1 **)(param_1 + 0xc7c) = (__typeof__(*(undefined1 **)(param_1 + 0xc7c)))(puVar4);
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+  *(undefined1 **)(self + 0xc7c) = (__typeof__(*(undefined1 **)(self + 0xc7c)))(puVar4);
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
   return;
 }
 
-// ---- FUN_000af0f0 @ 0xaf0f0 [between]
-int FUN_000af0f0(int param_1)
+// ---- Relocation_set_virtual_walls_from_buf @ 0xaf0f0 [between]
+int Relocation_set_virtual_walls_from_buf(int self)
 
 {
   int iVar1;
@@ -2201,54 +2201,54 @@ int FUN_000af0f0(int param_1)
   undefined4 extraout_r2 = 0; /* register value undefined in the original */
   undefined4 extraout_r3 = 0; /* register value undefined in the original */
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-  iVar1 = FUN_000a49b8((int)(param_1 + 0xc40),(undefined4)(extraout_r1),(undefined4)(extraout_r2),(undefined4)(extraout_r3));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+  iVar1 = VirtualWall_instance_set_from_buf((int)(self + 0xc40),(undefined4)(extraout_r1),(undefined4)(extraout_r2),(undefined4)(extraout_r3));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
   return iVar1;
 }
 
-// ---- FUN_000af134 @ 0xaf134 [between]
-undefined4 FUN_000af134(int param_1,int *param_2)
+// ---- Relocation_get_virtual_walls_buf @ 0xaf134 [between]
+undefined4 Relocation_get_virtual_walls_buf(int self,int *param_2)
 
 {
   undefined4 extraout_r0 = 0; /* register value undefined in the original */
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-  FUN_000a48cc((int)(param_1 + 0xc40),(int *)(param_2));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+  VirtualWall_instance_get_buf_from_vw_info((int)(self + 0xc40),(int *)(param_2));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
   return extraout_r0 = 0; /* register value undefined in the original */
 }
 
-// ---- FUN_000af17c @ 0xaf17c [between]
-undefined4 FUN_000af17c(int param_1,undefined4 *param_2)
+// ---- Relocation_copy_virtual_wall_lines @ 0xaf17c [between]
+undefined4 Relocation_copy_virtual_wall_lines(int self,undefined4 *param_2)
 
 {
   undefined4 extraout_r0 = 0; /* register value undefined in the original */
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-  FUN_000a4c9c((undefined4 *)((undefined4 *)(param_1 + 0xc40)),(undefined4 *)(param_2));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+  VirtualWall_instance_copy_lines((undefined4 *)((undefined4 *)(self + 0xc40)),(undefined4 *)(param_2));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
   return extraout_r0 = 0; /* register value undefined in the original */
 }
 
-// ---- FUN_000af1c4 @ 0xaf1c4 [between]
-undefined4 FUN_000af1c4(int param_1,undefined4 *param_2)
+// ---- Relocation_copy_virtual_wall_quads @ 0xaf1c4 [between]
+undefined4 Relocation_copy_virtual_wall_quads(int self,undefined4 *param_2)
 
 {
   undefined4 extraout_r0 = 0; /* register value undefined in the original */
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-  FUN_000a4d88((undefined4 *)((undefined4 *)(param_1 + 0xc40)),(undefined4 *)(param_2));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+  VirtualWall_instance_copy_quads((undefined4 *)((undefined4 *)(self + 0xc40)),(undefined4 *)(param_2));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
   return extraout_r0 = 0; /* register value undefined in the original */
 }
 
-// ---- FUN_000af210 @ 0xaf210 [between]
-void FUN_000af210(void *param_1,undefined4 *param_2,undefined4 param_3)
+// ---- Relocation_write_map_file @ 0xaf210 [between]
+void Relocation_write_map_file(void *self,undefined4 *param_2,undefined4 param_3)
 
 {
   int iVar1;
-  undefined4 *puVar2;
+  undefined4 *room_cleaning;
   int iVar3;
   int iVar4;
   int iVar5;
@@ -2284,24 +2284,24 @@ void FUN_000af210(void *param_1,undefined4 *param_2,undefined4 param_3)
   int aiStack_ca88 [12923];
   int iStack_9c;
   
-  if (*(char *)((int)param_1 + 0x56d) != '\0') {
-    iVar1 = cartographer_205c1c((int)((int)param_1));
-    puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-    FUN_0010a64c((uint *)(auStack_cb44),(int)((int)puVar2));
-    puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-    iVar3 = FUN_00104478((undefined4)(puVar2),(int)((int)auStack_cb44));
-    puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-    iVar4 = FUN_00104490((undefined4)(puVar2),(int)((int)auStack_cb44));
-    puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-    iVar5 = FUN_001044a8((undefined4)(puVar2),(int)((int)auStack_cb44));
-    puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-    iVar6 = FUN_0010446c((undefined4)(puVar2),(int)((int)auStack_cb44));
-    __mutex = (__typeof__(__mutex))((pthread_mutex_t *)((int)param_1 + 0xd4c));
-    FUN_000294b0((pthread_mutex_t *)(__mutex));
-    iVar7 = FUN_000a4e74((int)((int)param_1 + 0xc40),(undefined4)(extraout_r1),(undefined4)(extraout_r2),(undefined4)(extraout_r3));
+  if (*(char *)((int)self + 0x56d) != '\0') {
+    iVar1 = cartographer_205c1c((int)((int)self));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    RoomCleaning_get_rooms_copy((uint *)(auStack_cb44),(int)((int)room_cleaning));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    iVar3 = RoomCleaning_field_accessor_104478((undefined4)(room_cleaning),(int)((int)auStack_cb44));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    iVar4 = RoomCleaning_field_accessor_104490((undefined4)(room_cleaning),(int)((int)auStack_cb44));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    iVar5 = RoomCleaning_field_accessor_1044a8((undefined4)(room_cleaning),(int)((int)auStack_cb44));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    iVar6 = RoomCleaning_field_accessor_10446c((undefined4)(room_cleaning),(int)((int)auStack_cb44));
+    __mutex = (__typeof__(__mutex))((pthread_mutex_t *)((int)self + 0xd4c));
+    mutex_lock_or_throw((pthread_mutex_t *)(__mutex));
+    iVar7 = VirtualWall_instance_line_count((int)((int)self + 0xc40),(undefined4)(extraout_r1),(undefined4)(extraout_r2),(undefined4)(extraout_r3));
     pthread_mutex_unlock(__mutex);
-    FUN_000294b0((pthread_mutex_t *)(__mutex));
-    iVar8 = FUN_000a4f64((int)((int)param_1 + 0xc40),(undefined4)(extraout_r1_00),(undefined4)(extraout_r2_00),(undefined4)(extraout_r3_00));
+    mutex_lock_or_throw((pthread_mutex_t *)(__mutex));
+    iVar8 = VirtualWall_instance_quad_count((int)((int)self + 0xc40),(undefined4)(extraout_r1_00),(undefined4)(extraout_r2_00),(undefined4)(extraout_r3_00));
     pthread_mutex_unlock(__mutex);
     uVar10 = iVar1 + 0xcc + iVar3 + iVar4 + iVar5 + iVar6 + iVar7 + iVar8;
     memset(&uStack_cb24,0,0x9c);
@@ -2311,20 +2311,20 @@ void FUN_000af210(void *param_1,undefined4 *param_2,undefined4 param_3)
     std__chrono___V2__system_clock__now();
     lVar16 = __aeabi_ldivmod(lStack_cb50,1000000000);
     local_cb18 = (undefined4)lVar16;
-    local_cb14 = *(int *)((int)param_1 + 0xbf8) + 1;
+    local_cb14 = *(int *)((int)self + 0xbf8) + 1;
     local_cb10 = param_3;
-    __dest = (__typeof__(__dest))(operator_new_26d738(uVar10));
+    __dest = (__typeof__(__dest))(operator_new_array(uVar10));
     memcpy(__dest,&uStack_cb24,0x9c);
     *(char *)((int)__dest + 0x9c) = (char)iVar7;
     *(char *)((int)__dest + 0x9d) = (char)((uint)iVar7 >> 8);
     *(char *)((int)__dest + 0x9e) = (char)((uint)iVar7 >> 0x10);
     *(char *)((int)__dest + 0x9f) = (char)((uint)iVar7 >> 0x18);
-    FUN_000af17c((int)((int)param_1),(undefined4 *)((undefined4 *)((int)__dest + 0xa0)));
-    uVar13 = *(undefined4 *)((int)param_1 + 0xc30);
-    uVar15 = *(undefined4 *)((int)param_1 + 0xc34);
+    Relocation_copy_virtual_wall_lines((int)((int)self),(undefined4 *)((undefined4 *)((int)__dest + 0xa0)));
+    uVar13 = *(undefined4 *)((int)self + 0xc30);
+    uVar15 = *(undefined4 *)((int)self + 0xc34);
     *(undefined4 *)((int)__dest + iVar7 + 0xa0) = 0x10;
-    uVar9 = *(undefined4 *)((int)param_1 + 0xc38);
-    uVar14 = *(undefined4 *)((int)param_1 + 0xc3c);
+    uVar9 = *(undefined4 *)((int)self + 0xc38);
+    uVar14 = *(undefined4 *)((int)self + 0xc3c);
     *(undefined4 *)((int)__dest + iVar7 + 0xa4) = uVar13;
     *(undefined4 *)((int)__dest + iVar7 + 0xa8) = uVar15;
     *(undefined4 *)((int)__dest + iVar7 + 0xac) = uVar9;
@@ -2333,43 +2333,43 @@ void FUN_000af210(void *param_1,undefined4 *param_2,undefined4 param_3)
     *(char *)((int)__dest + iVar7 + 0xb5) = (char)((uint)iVar1 >> 8);
     *(char *)((int)__dest + iVar7 + 0xb6) = (char)((uint)iVar1 >> 0x10);
     *(char *)((int)__dest + iVar7 + 0xb7) = (char)((uint)iVar1 >> 0x18);
-    FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd34)));
-    FUN_00205d40((void *)(param_1),(void *)((void *)((int)__dest + iVar7 + 0xb8)),(int)(iVar1),(undefined4)(extraout_r3_01));
-    pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd34));
+    mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd34)));
+    FUN_00205d40((void *)(self),(void *)((void *)((int)__dest + iVar7 + 0xb8)),(int)(iVar1),(undefined4)(extraout_r3_01));
+    pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd34));
     iVar1 = iVar7 + 0xb8 + iVar1;
     *(char *)((int)__dest + iVar1) = (char)iVar3;
     *(char *)((int)__dest + iVar1 + 1) = (char)((uint)iVar3 >> 8);
     *(char *)((int)__dest + iVar1 + 2) = (char)((uint)iVar3 >> 0x10);
     *(char *)((int)__dest + iVar1 + 3) = (char)((uint)iVar3 >> 0x18);
-    puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-    FUN_001044fc((undefined4)(puVar2),(undefined4 *)((undefined4 *)((int)__dest + iVar1 + 4)),(undefined4 *)(auStack_cb44));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    container_dtor_1044fc((undefined4)(room_cleaning),(undefined4 *)((undefined4 *)((int)__dest + iVar1 + 4)),(undefined4 *)(auStack_cb44));
     iVar3 = iVar3 + iVar1 + 4;
     *(char *)((int)__dest + iVar3) = (char)iVar4;
     *(char *)((int)__dest + iVar3 + 1) = (char)((uint)iVar4 >> 8);
     *(char *)((int)__dest + iVar3 + 2) = (char)((uint)iVar4 >> 0x10);
     *(char *)((int)__dest + iVar3 + 3) = (char)((uint)iVar4 >> 0x18);
-    puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-    FUN_00104580((undefined4)(puVar2),(undefined4 *)((undefined4 *)((int)__dest + iVar3 + 4)),(undefined4 *)(auStack_cb44));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    container_dtor_104580((undefined4)(room_cleaning),(undefined4 *)((undefined4 *)((int)__dest + iVar3 + 4)),(undefined4 *)(auStack_cb44));
     iVar4 = iVar4 + iVar3 + 4;
     *(char *)((int)__dest + iVar4) = (char)iVar5;
     *(char *)((int)__dest + iVar4 + 1) = (char)((uint)iVar5 >> 8);
     *(char *)((int)__dest + iVar4 + 2) = (char)((uint)iVar5 >> 0x10);
     *(char *)((int)__dest + iVar4 + 3) = (char)((uint)iVar5 >> 0x18);
-    puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-    FUN_00104624((undefined4)(puVar2),(undefined4 *)((undefined4 *)((int)__dest + iVar4 + 4)),(undefined4 *)(auStack_cb44));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    container_dtor_104624((undefined4)(room_cleaning),(undefined4 *)((undefined4 *)((int)__dest + iVar4 + 4)),(undefined4 *)(auStack_cb44));
     iVar5 = iVar5 + iVar4 + 4;
     *(char *)((int)__dest + iVar5) = (char)iVar6;
     *(char *)((int)__dest + iVar5 + 1) = (char)((uint)iVar6 >> 8);
     *(char *)((int)__dest + iVar5 + 2) = (char)((uint)iVar6 >> 0x10);
     *(char *)((int)__dest + iVar5 + 3) = (char)((uint)iVar6 >> 0x18);
-    puVar2 = (__typeof__(puVar2))(FUN_00029eac());
-    FUN_001044c0((undefined4)(puVar2),(undefined4 *)((undefined4 *)((int)__dest + iVar5 + 4)),(undefined4 *)(auStack_cb44));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    container_dtor_1044c0((undefined4)(room_cleaning),(undefined4 *)((undefined4 *)((int)__dest + iVar5 + 4)),(undefined4 *)(auStack_cb44));
     iVar6 = iVar5 + 4 + iVar6;
     *(char *)((int)__dest + iVar6) = (char)iVar8;
     *(char *)((int)__dest + iVar6 + 1) = (char)((uint)iVar8 >> 8);
     *(char *)((int)__dest + iVar6 + 2) = (char)((uint)iVar8 >> 0x10);
     *(char *)((int)__dest + iVar6 + 3) = (char)((uint)iVar8 >> 0x18);
-    FUN_000af1c4((int)((int)param_1),(undefined4 *)((undefined4 *)(iVar6 + 4 + (int)__dest)));
+    Relocation_copy_virtual_wall_quads((int)((int)self),(undefined4 *)((undefined4 *)(iVar6 + 4 + (int)__dest)));
     if ((int)uVar10 < 1) {
       iVar1 = 0;
     }
@@ -2412,12 +2412,12 @@ void FUN_000af210(void *param_1,undefined4 *param_2,undefined4 param_3)
       } while ((int)pbVar11 - (int)__dest < (int)uVar10);
     }
     *(int *)((int)__dest + 0x98) = iVar1;
-    FUN_0018fff0((int *)(aiStack_ca88),(undefined4 *)(param_2),(uint)(0x14));
+    zlog_stream_write((int *)(aiStack_ca88),(undefined4 *)(param_2),(uint)(0x14));
     if (iStack_9c == 0) {
       std__ostream__write((char *)aiStack_ca88,(int)__dest);
-      FUN_00190648((int *)(aiStack_ca88));
+      zlog_stream_flush((int *)(aiStack_ca88));
     }
-    operator_delete_f71457(__dest);
+    operator_delete_array(__dest);
     ofstream_vf00((undefined4 *)(aiStack_ca88));
     if (local_cb30 != (void *)0x0) {
       operator_delete(local_cb30);
@@ -2427,11 +2427,11 @@ void FUN_000af210(void *param_1,undefined4 *param_2,undefined4 param_3)
   return;
 }
 
-// ---- FUN_000af640 @ 0xaf640 [anchor]
-undefined4 * FUN_000af640(undefined4 *param_1,int param_2)
+// ---- Relocation_GetRoomInfoFromBackups @ 0xaf640 [anchor]
+undefined4 * Relocation_GetRoomInfoFromBackups(undefined4 *self,int param_2)
 
 {
-  ostream *poVar1;
+  ostream *log_stream;
   void *__dest;
   undefined4 uVar2;
   undefined4 uVar3;
@@ -2439,28 +2439,28 @@ undefined4 * FUN_000af640(undefined4 *param_1,int param_2)
   uint uVar5;
   size_t __n;
   uint uVar6;
-  undefined4 auStack_28 [2];
+  undefined4 log_msg [2];
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_2 + 0xd4c)));
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(param_2 + 0xd4c)));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1a06));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-  std____ostream_insert_char_std__char_traits_char(poVar1,"GetRoomInfoFromBackups,rooms=",0x1d);
-  std__ostream___M_insert_unsigned_long((ulong)poVar1);
-  ceres_24ff84((undefined4 *)(auStack_28));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"GetRoomInfoFromBackups,rooms=",0x1d);
+  std__ostream___M_insert_unsigned_long((ulong)log_stream);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   uVar2 = *(undefined4 *)(param_2 + 0xc88);
   uVar3 = *(undefined4 *)(param_2 + 0xc8c);
   uVar4 = *(undefined4 *)(param_2 + 0xc90);
   uVar6 = *(int *)(param_2 + 0xc9c) - *(int *)(param_2 + 0xc98);
-  *param_1 = *(undefined4 *)(param_2 + 0xc84);
-  param_1[1] = uVar2;
-  param_1[2] = uVar3;
-  param_1[3] = uVar4;
+  *self = *(undefined4 *)(param_2 + 0xc84);
+  self[1] = uVar2;
+  self[2] = uVar3;
+  self[3] = uVar4;
   uVar5 = ((int)uVar6 >> 2) * -0x2b1da461;
-  param_1[4] = *(undefined4 *)(param_2 + 0xc94);
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
+  self[4] = *(undefined4 *)(param_2 + 0xc94);
+  self[5] = 0;
+  self[6] = 0;
+  self[7] = 0;
   __dest = (__typeof__(__dest))((void *)0x0);
   if (uVar5 != 0) {
     if (0xac7691 < uVar5) {
@@ -2469,95 +2469,95 @@ undefined4 * FUN_000af640(undefined4 *param_1,int param_2)
     }
     __dest = (__typeof__(__dest))(operator_new(uVar6));
   }
-  param_1[5] = __dest;
-  param_1[7] = uVar6 + (int)__dest;
-  param_1[6] = __dest;
+  self[5] = __dest;
+  self[7] = uVar6 + (int)__dest;
+  self[6] = __dest;
   __n = *(int *)(param_2 + 0xc9c) - (int)*(void **)(param_2 + 0xc98);
   if (((int)__n >> 2) * -0x2b1da461 != 0) {
     __dest = (__typeof__(__dest))(memmove(__dest,*(void **)(param_2 + 0xc98),__n));
   }
-  param_1[6] = (int)__dest + __n;
+  self[6] = (int)__dest + __n;
   pthread_mutex_unlock((pthread_mutex_t *)(param_2 + 0xd4c));
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_000af760 @ 0xaf760 [anchor]
-void FUN_000af760(int param_1,uint param_2)
+// ---- Relocation_SetAutoDetectLevel @ 0xaf760 [anchor]
+void Relocation_SetAutoDetectLevel(int self,uint param_2)
 
 {
   ostream *poVar1;
-  undefined4 auStack_18 [2];
+  undefined4 log_msg [2];
   
   if (param_2 < 3) {
-    *(uint *)(param_1 + 0xe18) = param_2;
+    *(uint *)(self + 0xe18) = param_2;
   }
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1a15));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"SetAutoDetectLevel(",0x13);
-  poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,*(int *)(param_1 + 0xe18)));
+  poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,*(int *)(self + 0xe18)));
   std__operator(poVar1,")");
-  ceres_24ff84((undefined4 *)(auStack_18));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_000af7c4 @ 0xaf7c4 [between]
-undefined1 FUN_000af7c4(int param_1)
+// ---- Relocation_get_field_0xe1d @ 0xaf7c4 [between]
+undefined1 Relocation_get_field_0xe1d(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0xe1d);
+  return *(undefined1 *)(self + 0xe1d);
 }
 
-// ---- FUN_000af7cc @ 0xaf7cc [between]
-undefined1 FUN_000af7cc(int param_1)
+// ---- Relocation_get_field_0xe28 @ 0xaf7cc [between]
+undefined1 Relocation_get_field_0xe28(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0xe28);
+  return *(undefined1 *)(self + 0xe28);
 }
 
-// ---- FUN_000af7d4 @ 0xaf7d4 [between]
-void FUN_000af7d4(int param_1,undefined1 param_2)
+// ---- Relocation_set_field_0xe28 @ 0xaf7d4 [between]
+void Relocation_set_field_0xe28(int self,undefined1 param_2)
 
 {
-  *(undefined1 *)(param_1 + 0xe28) = param_2;
+  *(undefined1 *)(self + 0xe28) = param_2;
   return;
 }
 
-// ---- FUN_000af7dc @ 0xaf7dc [between]
-void FUN_000af7dc(int param_1,undefined1 param_2)
+// ---- Relocation_set_field_0xe29 @ 0xaf7dc [between]
+void Relocation_set_field_0xe29(int self,undefined1 param_2)
 
 {
-  *(undefined1 *)(param_1 + 0xe29) = param_2;
+  *(undefined1 *)(self + 0xe29) = param_2;
   return;
 }
 
-// ---- FUN_000af7e4 @ 0xaf7e4 [between]
-void FUN_000af7e4(int param_1,void *param_2)
+// ---- Relocation_set_field_0xe80 @ 0xaf7e4 [between]
+void Relocation_set_field_0xe80(int self,void *param_2)
 
 {
-  memcpy((void *)(param_1 + 0xe80),param_2,0x1c28);
+  memcpy((void *)(self + 0xe80),param_2,0x1c28);
   return;
 }
 
-// ---- FUN_000af7f4 @ 0xaf7f4 [between]
-void FUN_000af7f4(int param_1,void *param_2)
+// ---- Relocation_set_field_0x2aa8 @ 0xaf7f4 [between]
+void Relocation_set_field_0x2aa8(int self,void *param_2)
 
 {
-  memcpy((void *)(param_1 + 0x2aa8),param_2,0x1c28);
+  memcpy((void *)(self + 0x2aa8),param_2,0x1c28);
   return;
 }
 
-// ---- FUN_000af808 @ 0xaf808 [between]
-undefined4 FUN_000af808(int param_1)
+// ---- Relocation_get_field_0x46d8 @ 0xaf808 [between]
+undefined4 Relocation_get_field_0x46d8(int self)
 
 {
-  return *(undefined4 *)(param_1 + 0x46d8);
+  return *(undefined4 *)(self + 0x46d8);
 }
 
-// ---- FUN_000af814 @ 0xaf814 [between]
+// ---- Relocation_reset_range_registration @ 0xaf814 [between]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_000af814(int param_1,undefined4 *param_2)
+void Relocation_reset_range_registration(int self,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -2581,8 +2581,8 @@ void FUN_000af814(int param_1,undefined4 *param_2)
   undefined4 local_2c;
   
   memset(&local_184,0,0x48);
-  local_184 = *(undefined4 *)(param_1 + 0x46d0);
-  local_180 = *(undefined4 *)(param_1 + 0x46d4);
+  local_184 = *(undefined4 *)(self + 0x46d0);
+  local_180 = *(undefined4 *)(self + 0x46d4);
   std__ios_base__ios_base((ios_base *)local_b0);
   uVar1 = cfsetispeed;
   pcVar3 = (__typeof__(pcVar3))((*(undefined1 **)&_stringstream));
@@ -2612,8 +2612,8 @@ void FUN_000af814(int param_1,undefined4 *param_2)
   }
   if (local_9c == 0) {
     std__ostream__write((char *)&local_13c,(int)&local_184);
-    std__ostream__write((char *)&local_13c,param_1 + 0xe80);
-    std__ostream__write((char *)&local_13c,param_1 + 0x2aa8);
+    std__ostream__write((char *)&local_13c,self + 0xe80);
+    std__ostream__write((char *)&local_13c,self + 0x2aa8);
     iVar2 = std__filebuf__close();
     if (iVar2 == 0) {
       std__ios__clear((char *)((int)&local_13c + *(int *)(local_13c + -0xc)),
@@ -2634,22 +2634,22 @@ void FUN_000af814(int param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000af9cc @ 0xaf9cc [between]
-void FUN_000af9cc(int param_1,undefined4 *param_2,undefined4 *param_3)
+// ---- Relocation_set_dock_pose @ 0xaf9cc [between]
+void Relocation_set_dock_pose(int self,undefined4 *param_2,undefined4 *param_3)
 
 {
-  *(undefined4 *)(param_1 + 0xe48) = *param_3;
-  *(undefined4 *)(param_1 + 0xe4c) = param_3[1];
-  *(undefined4 *)(param_1 + 0xe50) = param_3[2];
-  *(undefined4 *)(param_1 + 0xe54) = *param_2;
-  *(undefined4 *)(param_1 + 0xe58) = param_2[1];
-  *(undefined4 *)(param_1 + 0xe5c) = param_2[2];
-  *(undefined1 *)(param_1 + 0xe60) = 1;
+  *(undefined4 *)(self + 0xe48) = *param_3;
+  *(undefined4 *)(self + 0xe4c) = param_3[1];
+  *(undefined4 *)(self + 0xe50) = param_3[2];
+  *(undefined4 *)(self + 0xe54) = *param_2;
+  *(undefined4 *)(self + 0xe58) = param_2[1];
+  *(undefined4 *)(self + 0xe5c) = param_2[2];
+  *(undefined1 *)(self + 0xe60) = 1;
   return;
 }
 
-// ---- FUN_000afa0c @ 0xafa0c [between]
-void FUN_000afa0c(int param_1)
+// ---- Relocation_clear_candidates @ 0xafa0c [between]
+void Relocation_clear_candidates(int self)
 
 {
   void *pvVar1;
@@ -2664,8 +2664,8 @@ void FUN_000afa0c(int param_1)
   int iVar10;
   int local_34;
   
-  iVar10 = *(int *)(param_1 + 0xe68);
-  iVar8 = *(int *)(param_1 + 0xe64);
+  iVar10 = *(int *)(self + 0xe68);
+  iVar8 = *(int *)(self + 0xe64);
   for (iVar9 = iVar8; iVar9 != iVar10; iVar9 = iVar9 + 0x20) {
     pvVar5 = (__typeof__(pvVar5))(*(void **)(iVar9 + 0x14));
     pvVar7 = (__typeof__(pvVar7))(*(void **)(iVar9 + 0x18));
@@ -2695,9 +2695,9 @@ void FUN_000afa0c(int param_1)
       operator_delete(pvVar7);
     }
   }
-  iVar10 = *(int *)(param_1 + 0xe70);
-  iVar9 = *(int *)(param_1 + 0xe74);
-  *(int *)(param_1 + 0xe68) = iVar8;
+  iVar10 = *(int *)(self + 0xe70);
+  iVar9 = *(int *)(self + 0xe74);
+  *(int *)(self + 0xe68) = iVar8;
   if (iVar10 != iVar9) {
     iVar8 = iVar10 + 0x28;
     local_34 = iVar10;
@@ -2745,12 +2745,12 @@ void FUN_000afa0c(int param_1)
       local_34 = local_34 + 0xc;
     } while (iVar9 != local_34);
   }
-  *(int *)(param_1 + 0xe74) = iVar10;
+  *(int *)(self + 0xe74) = iVar10;
   return;
 }
 
-// ---- FUN_000afb18 @ 0xafb18 [anchor]
-void FUN_000afb18(int param_1)
+// ---- Relocation_dump_constraint @ 0xafb18 [anchor]
+void Relocation_dump_constraint(int self)
 
 {
   ostream *poVar1;
@@ -2759,23 +2759,23 @@ void FUN_000afb18(int param_1)
   char *pcVar4;
   uint uVar5;
   int iVar6;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1bf6));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"constraint, c=",0xe);
   std__ostream___M_insert_unsigned_long((ulong)poVar1);
-  ceres_24ff84((undefined4 *)(auStack_30));
-  iVar3 = *(int *)(param_1 + 0xe64);
-  if ((uint)(*(int *)(param_1 + 0xe68) - iVar3) >> 5 != 0) {
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  iVar3 = *(int *)(self + 0xe64);
+  if ((uint)(*(int *)(self + 0xe68) - iVar3) >> 5 != 0) {
     uVar5 = 0;
     do {
       pcVar4 = (__typeof__(pcVar4))((char *)(iVar3 + uVar5 * 0x20));
-      ceres_24f8a8((undefined4 *)(auStack_30),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1bf9))
       ;
-      poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+      poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar1,"RelocationConstraintResult c",0x1c)
       ;
       poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
@@ -2797,13 +2797,13 @@ void FUN_000afb18(int param_1)
       poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)(pcVar4 + 0x10)));
       std____ostream_insert_char_std__char_traits_char
                 (poVar1,", std::vector<relocation_candidates_t>() };",0x2b);
-      ceres_24ff84((undefined4 *)(auStack_30));
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       iVar6 = *(int *)(pcVar4 + 0x18);
       for (iVar3 = *(int *)(pcVar4 + 0x14); iVar3 != iVar6; iVar3 = iVar3 + 0x2c) {
-        ceres_24f8a8((undefined4 *)(auStack_30),
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                      (undefined4)(0x1bfb));
-        poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+        poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
         std____ostream_insert_char_std__char_traits_char(poVar1,"  c",3);
         poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
         std____ostream_insert_char_std__char_traits_char(poVar1,".ests.emplace_back(",0x13);
@@ -2821,17 +2821,17 @@ void FUN_000afb18(int param_1)
         std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
         poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)(iVar3 + 0x18)));
         std____ostream_insert_char_std__char_traits_char(poVar1,");",2);
-        ceres_24ff84((undefined4 *)(auStack_30));
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
       }
       uVar5 = uVar5 + 1;
-      iVar3 = *(int *)(param_1 + 0xe64);
-    } while (uVar5 < (uint)(*(int *)(param_1 + 0xe68) - iVar3 >> 5));
+      iVar3 = *(int *)(self + 0xe64);
+    } while (uVar5 < (uint)(*(int *)(self + 0xe68) - iVar3 >> 5));
   }
   return;
 }
 
-// ---- FUN_000afd9c @ 0xafd9c [anchor]
-void FUN_000afd9c(int param_1)
+// ---- Relocation_dump_constraint_2 @ 0xafd9c [anchor]
+void Relocation_dump_constraint_2(int self)
 
 {
   int *piVar1;
@@ -2843,36 +2843,36 @@ void FUN_000afd9c(int param_1)
   uint uVar7;
   int iVar8;
   int *local_40;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1d12));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std__operator(poVar2,"dump_constraint:");
-  ceres_24ff84((undefined4 *)(auStack_30));
-  piVar4 = (__typeof__(piVar4))(*(int **)(param_1 + 0xe74));
-  local_40 = (__typeof__(local_40))(*(int **)(param_1 + 0xe70));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  piVar4 = (__typeof__(piVar4))(*(int **)(self + 0xe74));
+  local_40 = (__typeof__(local_40))(*(int **)(self + 0xe70));
   while (piVar1 = (int *)(local_40), piVar1 != piVar4) {
     local_40 = (__typeof__(local_40))(piVar1 + 3);
-    ceres_24f8a8((undefined4 *)(auStack_30),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1d14));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar2,"constraint, c=",0xe);
     HintPreloadData(local_40);
     HintPreloadData(piVar1 + 4);
     poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
     std____ostream_insert_char_std__char_traits_char(poVar2,",map_id=",8);
     std__ostream___M_insert_unsigned_long((ulong)poVar2);
-    ceres_24ff84((undefined4 *)(auStack_30));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     iVar5 = *piVar1;
     if ((uint)(piVar1[1] - iVar5) >> 5 != 0) {
       uVar7 = 0;
       do {
         pcVar6 = (__typeof__(pcVar6))((char *)(iVar5 + uVar7 * 0x20));
-        ceres_24f8a8((undefined4 *)(auStack_30),
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                      (undefined4)(0x1d17));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar2,"RelocationConstraintResult c",0x1c);
         poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
@@ -2896,13 +2896,13 @@ void FUN_000afd9c(int param_1)
         poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)*(float *)(pcVar6 + 0x10)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar2,", std::vector<relocation_candidates_t>() };",0x2b);
-        ceres_24ff84((undefined4 *)(auStack_30));
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
         iVar8 = *(int *)(pcVar6 + 0x18);
         for (iVar5 = *(int *)(pcVar6 + 0x14); iVar5 != iVar8; iVar5 = iVar5 + 0x2c) {
-          ceres_24f8a8((undefined4 *)(auStack_30),
+          glog_LogMessage_ctor((undefined4 *)(log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0x1d19));
-          poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+          poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
           std____ostream_insert_char_std__char_traits_char(poVar2,"  c",3);
           poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
           std____ostream_insert_char_std__char_traits_char(poVar2,".ests.emplace_back(",0x13);
@@ -2920,7 +2920,7 @@ void FUN_000afd9c(int param_1)
           std____ostream_insert_char_std__char_traits_char(poVar2,",",1);
           poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)*(float *)(iVar5 + 0x18)));
           std____ostream_insert_char_std__char_traits_char(poVar2,");",2);
-          ceres_24ff84((undefined4 *)(auStack_30));
+          glog_LogMessage_dtor((undefined4 *)(log_msg));
         }
         uVar7 = uVar7 + 1;
         iVar5 = *piVar1;
@@ -2930,7 +2930,7 @@ void FUN_000afd9c(int param_1)
   return;
 }
 
-// ---- FUN_000b00b8 @ 0xb00b8 [anchor]
+// ---- Relocation_get_centroid @ 0xb00b8 [anchor]
 /* WARNING: Removing unreachable block (ram,0x000b01c4) */
 /* WARNING: Removing unreachable block (ram,0x000b01da) */
 /* WARNING: Removing unreachable block (ram,0x000b01f0) */
@@ -2940,30 +2940,30 @@ void FUN_000afd9c(int param_1)
 /* WARNING: Removing unreachable block (ram,0x000b0216) */
 /* WARNING: Removing unreachable block (ram,0x000b01d4) */
 
-undefined8 FUN_000b00b8(undefined4 param_1,undefined4 param_2,float param_3,int param_4,int param_5)
+undefined8 Relocation_get_centroid(undefined4 param_1,undefined4 param_2,float param_3,int param_4,int param_5)
 
 {
   int iVar1;
-  ostream *poVar2;
-  undefined4 *puVar3;
+  ostream *log_stream;
+  undefined4 *new_obj;
   pthread_mutex_t *__mutex;
   bool bVar4;
-  longlong lVar5;
+  longlong t_start;
   longlong lVar6;
   float local_4c;
   float local_48 [4];
-  float local_38;
+  float log_msg;
   float local_34;
   
   __mutex = (__typeof__(__mutex))((pthread_mutex_t *)(param_4 + 0x46f0));
-  lVar5 = FUN_0004be44();
+  t_start = now_ms();
   while( true ) {
     iVar1 = pthread_mutex_lock(__mutex);
     if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
       std____throw_system_error(iVar1);
     }
-    lVar6 = FUN_0004be44();
+    lVar6 = now_ms();
     lVar6 = lVar6 - *(longlong *)(param_4 + 0x46e8);
     iVar1 = (int)((ulonglong)lVar6 >> 0x20);
     bVar4 = iVar1 == 0;
@@ -2972,79 +2972,79 @@ undefined8 FUN_000b00b8(undefined4 param_1,undefined4 param_2,float param_3,int 
     }
     if (bVar4) break;
     pthread_mutex_unlock(__mutex);
-    lVar6 = FUN_0004be44();
-    iVar1 = (int)((ulonglong)(lVar6 - lVar5) >> 0x20);
+    lVar6 = now_ms();
+    iVar1 = (int)((ulonglong)(lVar6 - t_start) >> 0x20);
     bVar4 = iVar1 == 0;
     if (iVar1 == 0) {
-      bVar4 = (uint)(lVar6 - lVar5) < 0x2dc6c1;
+      bVar4 = (uint)(lVar6 - t_start) < 0x2dc6c1;
     }
     if (!bVar4) {
-      ceres_24f8a8((undefined4 *)(&local_38),
+      glog_LogMessage_ctor((undefined4 *)(&log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1daf))
       ;
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_38)));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
       std____ostream_insert_char_std__char_traits_char
-                (poVar2,"Relocation::Get Centroid over time!",0x23);
-      std__endl_char_std__char_traits_char(poVar2);
-      ceres_24ff84((undefined4 *)(&local_38));
+                (log_stream,"Relocation::Get Centroid over time!",0x23);
+      std__endl_char_std__char_traits_char(log_stream);
+      glog_LogMessage_dtor((undefined4 *)(&log_msg));
       goto joined_r0x000b0152;
     }
-    FUN_0004be64((int)(200));
+    sleep_ms((int)(200));
   }
   pthread_mutex_unlock(__mutex);
 joined_r0x000b0152:
   if (param_5 != 0) {
     sincosf(param_3,local_48,&local_4c);
-    local_38 = *(float *)(param_4 + 0x46dc) * local_4c - *(float *)(param_4 + 0x46e0) * local_48[0];
+    log_msg = *(float *)(param_4 + 0x46dc) * local_4c - *(float *)(param_4 + 0x46e0) * local_48[0];
     local_34 = *(float *)(param_4 + 0x46e0) * local_4c + *(float *)(param_4 + 0x46dc) * local_48[0];
-    if ((1e-05 < ABS(local_38)) || (1e-05 < ABS(local_34))) {
+    if ((1e-05 < ABS(log_msg)) || (1e-05 < ABS(local_34))) {
       if (DAT_004c66c4 == (undefined4 *)0x0) {
-        puVar3 = (__typeof__(puVar3))(operator_new(0x110));
-        FUN_00176d14((undefined4 *)(puVar3));
-        DAT_004c66c4 = (__typeof__(DAT_004c66c4))(puVar3);
+        new_obj = (__typeof__(new_obj))(operator_new(0x110));
+        RRT_get_instance((undefined4 *)(new_obj));
+        DAT_004c66c4 = (__typeof__(DAT_004c66c4))(new_obj);
       }
-      FUN_001782f0((int)((int)DAT_004c66c4),(float *)(&local_38));
+      RRT_add_seed((int)((int)DAT_004c66c4),(float *)(&log_msg));
     }
   }
   return *(undefined8 *)(param_4 + 0x46dc);
 }
 
-// ---- FUN_000b02c8 @ 0xb02c8 [between]
+// ---- Relocation_set_timestamp_locked @ 0xb02c8 [between]
 /* WARNING: Removing unreachable block (ram,0x000b0314) */
 
-void FUN_000b02c8(undefined4 param_1,undefined4 param_2,int param_3)
+void Relocation_set_timestamp_locked(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
-  longlong lVar1;
+  longlong t_start;
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_3 + 0x46f0)));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(param_3 + 0x46f0)));
   *(undefined4 *)(param_3 + 0x46dc) = param_1;
   *(undefined4 *)(param_3 + 0x46e0) = param_2;
-  lVar1 = FUN_0004be44();
-  *(longlong *)(param_3 + 0x46e8) = lVar1;
+  t_start = now_ms();
+  *(longlong *)(param_3 + 0x46e8) = t_start;
   pthread_mutex_unlock((pthread_mutex_t *)(param_3 + 0x46f0));
   return;
 }
 
-// ---- FUN_000b0330 @ 0xb0330 [between]
-undefined1 FUN_000b0330(int param_1)
+// ---- Relocation_get_field_0x4720 @ 0xb0330 [between]
+undefined1 Relocation_get_field_0x4720(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0x4720);
+  return *(undefined1 *)(self + 0x4720);
 }
 
-// ---- FUN_000b0338 @ 0xb0338 [between]
-void FUN_000b0338(int param_1,undefined1 param_2)
+// ---- Relocation_set_field_0x4720 @ 0xb0338 [between]
+void Relocation_set_field_0x4720(int self,undefined1 param_2)
 
 {
-  *(undefined1 *)(param_1 + 0x4720) = param_2;
+  *(undefined1 *)(self + 0x4720) = param_2;
   return;
 }
 
-// ---- FUN_000b0340 @ 0xb0340 [anchor]
+// ---- Relocation_SetOffset @ 0xb0340 [anchor]
 /* REVIEW(float-cast): pcode has 0 int->float and 0 float->int reinterpret casts; rewrote 2 and 0 */
 
-void FUN_000b0340(float param_1,int param_2)
+void Relocation_SetOffset(float param_1,int param_2)
 
 {
   ostream *poVar1;
@@ -3053,7 +3053,7 @@ void FUN_000b0340(float param_1,int param_2)
   float fVar4;
   undefined8 in_d0 = 0; /* register value undefined in the original */
   float __y;
-  undefined4 auStack_54 [2];
+  undefined4 log_msg [2];
   float local_4c;
   float local_48;
   float local_44;
@@ -3073,10 +3073,10 @@ void FUN_000b0340(float param_1,int param_2)
   local_40 = fVar4;
   local_3c = __y;
   local_38 = param_1;
-  FUN_001fba14((float *)(&local_4c),(float *)(&local_40),(float *)(&local_34));
-  ceres_24f8a8((undefined4 *)(auStack_54),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  world_to_map_xy((float *)(&local_4c),(float *)(&local_40),(float *)(&local_34));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1e86));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_54)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"Relocation:SetOffset(",0x15);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)fVar4));
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
@@ -3084,10 +3084,10 @@ void FUN_000b0340(float param_1,int param_2)
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)param_1));
   std__operator(poVar1,")");
-  ceres_24ff84((undefined4 *)(auStack_54));
-  ceres_24f8a8((undefined4 *)(auStack_54),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1e87));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_54)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"  (",3);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*pfVar3));
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
@@ -3097,7 +3097,7 @@ void FUN_000b0340(float param_1,int param_2)
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)-local_34));
   std__operator(poVar1,")");
-  ceres_24ff84((undefined4 *)(auStack_54));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   *pfVar3 = local_30;
   *pfVar2 = -local_34;
   fVar4 = hypotf(fVar4,__y);
@@ -3105,22 +3105,22 @@ void FUN_000b0340(float param_1,int param_2)
   return;
 }
 
-// ---- FUN_000b04f8 @ 0xb04f8 [between]
-void FUN_000b04f8(int param_1)
+// ---- Relocation_set_field_0x4724 @ 0xb04f8 [between]
+void Relocation_set_field_0x4724(int self)
 
 {
-  *(undefined4 *)(param_1 + 0x4724) = 0;
+  *(undefined4 *)(self + 0x4724) = 0;
   return;
 }
 
-// ---- FUN_000b0504 @ 0xb0504 [between]
-float FUN_000b0504(int param_1)
+// ---- Relocation_get_field_0x4724 @ 0xb0504 [between]
+float Relocation_get_field_0x4724(int self)
 
 {
   float fVar1;
   
-  if (0.0 < *(float *)(param_1 + 0x4724)) {
-    fVar1 = *(float *)(param_1 + 0x4724) * 0.052407783 + 0.15;
+  if (0.0 < *(float *)(self + 0x4724)) {
+    fVar1 = *(float *)(self + 0x4724) * 0.052407783 + 0.15;
   }
   else {
     fVar1 = 0.0;
@@ -3128,8 +3128,8 @@ float FUN_000b0504(int param_1)
   return fVar1;
 }
 
-// ---- FUN_000b0534 @ 0xb0534 [between]
-void FUN_000b0534(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
+// ---- Relocation_set_offset_xyt @ 0xb0534 [between]
+void Relocation_set_offset_xyt(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   *(undefined4 *)(param_4 + 0x4748) = param_1;
@@ -3138,10 +3138,10 @@ void FUN_000b0534(undefined4 param_1,undefined4 param_2,undefined4 param_3,int p
   return;
 }
 
-// ---- FUN_000b054c @ 0xb054c [anchor]
+// ---- Relocation_is_safe @ 0xb054c [anchor]
 /* REVIEW(float-cast): pcode has 3 int->float and 0 float->int reinterpret casts; rewrote 6 and 0 */
 
-undefined4 FUN_000b054c(int param_1,int *param_2)
+undefined4 Relocation_is_safe(int self,int *param_2)
 
 {
   ostream *poVar1;
@@ -3156,18 +3156,18 @@ undefined4 FUN_000b054c(int param_1,int *param_2)
   int iVar7;
   float fVar8;
   int iVar9;
-  undefined4 auStack_30 [2];
+  undefined4 log_msg [2];
   
-  if (*(char *)(param_1 + 0x4790) == '\0') {
-    ceres_24f8a8((undefined4 *)(auStack_30),
+  if (*(char *)(self + 0x4790) == '\0') {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1f59));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+    poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std__operator(poVar1,"invalid safe gridmap");
-    ceres_24ff84((undefined4 *)(auStack_30));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     return 1;
   }
-  iVar2 = *(int *)(param_1 + 0x4788);
-  fVar6 = BITCAST(float, VCVT_S32_TO_F32((int)*(float *)(param_1 + 0x4780),(byte)(in_fpscr >> 0x16) & 3))
+  iVar2 = *(int *)(self + 0x4788);
+  fVar6 = BITCAST(float, VCVT_S32_TO_F32((int)*(float *)(self + 0x4780),(byte)(in_fpscr >> 0x16) & 3))
   ;
   iVar7 = (int)(fVar6 + BITCAST(float, in_d0) / (float)*(double *)(*param_2 + 0x10));
   bVar4 = iVar7 < 0;
@@ -3182,10 +3182,10 @@ undefined4 FUN_000b054c(int param_1,int *param_2)
     unaff_r6 = 0;
   }
   if (!bVar5 && (!bVar4 && iVar7 <= iVar2)) {
-    iVar3 = *(int *)(param_1 + 0x478c);
+    iVar3 = *(int *)(self + 0x478c);
     fVar6 = BITCAST(float, ((ulonglong)in_d0 >> 0x20));
     fVar8 = BITCAST(float, VCVT_S32_TO_F32(iVar3 + -1,(byte)(in_fpscr >> 0x16) & 3));
-    fVar8 = BITCAST(float, VCVT_S32_TO_F32((int)(fVar8 - *(float *)(param_1 + 0x4784)),
+    fVar8 = BITCAST(float, VCVT_S32_TO_F32((int)(fVar8 - *(float *)(self + 0x4784)),
                                        (byte)(in_fpscr >> 0x16) & 3));
     iVar9 = (int)(fVar8 + -fVar6 / (float)*(double *)(*param_2 + 0x10));
     bVar4 = iVar9 < 0;
@@ -3200,11 +3200,11 @@ undefined4 FUN_000b054c(int param_1,int *param_2)
       unaff_r6 = 0;
     }
     if (!bVar5 && (!bVar4 && iVar9 <= iVar3)) {
-      if (*(char *)(iVar9 * iVar2 + *(int *)(param_1 + 0x4774) + iVar7) != '\0') {
-        ceres_24f8a8((undefined4 *)(auStack_30),
+      if (*(char *)(iVar9 * iVar2 + *(int *)(self + 0x4774) + iVar7) != '\0') {
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                      (undefined4)(0x1f66));
-        poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+        poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
         std____ostream_insert_char_std__char_traits_char(poVar1,"is_safe(",8);
         poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)BITCAST(float, in_d0)));
         std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
@@ -3218,7 +3218,7 @@ undefined4 FUN_000b054c(int param_1,int *param_2)
         std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
         poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,iVar3));
         std__operator(poVar1,")");
-        ceres_24ff84((undefined4 *)(auStack_30));
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
         return unaff_r6;
       }
       unaff_r6 = 0;
@@ -3227,45 +3227,45 @@ undefined4 FUN_000b054c(int param_1,int *param_2)
   return unaff_r6 = 0; /* register value undefined in the original */
 }
 
-// ---- FUN_000b0720 @ 0xb0720 [anchor]
-undefined4 FUN_000b0720(float param_1,undefined4 param_2,int param_3,float *param_4,float *param_5)
+// ---- Relocation_is_safe_pose @ 0xb0720 [anchor]
+undefined4 Relocation_is_safe_pose(float param_1,undefined4 param_2,int param_3,float *param_4,float *param_5)
 
 {
   undefined4 uVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   float local_3c;
   undefined4 local_38;
   undefined4 local_34;
   float afStack_30 [3];
-  float local_24 [4];
+  float log_msg [4];
   
   if (*(int *)(param_3 + 0x4740) == 0) {
-    ceres_24f8a8((undefined4 *)(local_24),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                  (undefined4)(0x1eaf));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)local_24)));
-    std__operator(poVar2,"current gridmap fail");
-    ceres_24ff84((undefined4 *)(local_24));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,"current gridmap fail");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     return 0;
   }
   local_34 = 0;
   local_3c = param_1;
   local_38 = param_2;
-  FUN_001fbadc((float *)(param_4),(float *)(&local_3c),(float *)(afStack_30));
-  FUN_001fba14((float *)(param_5),(float *)(afStack_30),(float *)(local_24));
-  uVar1 = FUN_000b054c((int)(param_3),(int *)((int *)(param_3 + 0x4740)));
+  map_to_world_xy((float *)(param_4),(float *)(&local_3c),(float *)(afStack_30));
+  world_to_map_xy((float *)(param_5),(float *)(afStack_30),(float *)(log_msg));
+  uVar1 = Relocation_is_safe((int)(param_3),(int *)((int *)(param_3 + 0x4740)));
   return uVar1;
 }
 
-// ---- FUN_000b07ac @ 0xb07ac [between]
-void FUN_000b07ac(undefined4 param_1,undefined4 param_2,int param_3)
+// ---- Relocation_is_safe_pose_2 @ 0xb07ac [between]
+void Relocation_is_safe_pose_2(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
-  FUN_000b0720((undefined4)(param_1),(undefined4)(param_2),(int)(param_3),(undefined4)(param_3 + 0x4728),(undefined4)(param_3 + 0x4734));
+  Relocation_is_safe_pose((undefined4)(param_1),(undefined4)(param_2),(int)(param_3),(undefined4)(param_3 + 0x4728),(undefined4)(param_3 + 0x4734));
   return;
 }
 
-// ---- FUN_000b07bc @ 0xb07bc [between]
-undefined4 FUN_000b07bc(undefined4 param_1,undefined4 param_2,int param_3)
+// ---- Relocation_is_safe_pose_3 @ 0xb07bc [between]
+undefined4 Relocation_is_safe_pose_3(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -3273,228 +3273,228 @@ undefined4 FUN_000b07bc(undefined4 param_1,undefined4 param_2,int param_3)
   if (*(int *)(param_3 + 0x4740) == 0) {
     return 1;
   }
-  uVar1 = FUN_000b0720((undefined4)(param_1),(undefined4)(param_2),(int)(param_3),(undefined4)(param_3 + 0x4728),(undefined4)(param_3 + 0x4734));
+  uVar1 = Relocation_is_safe_pose((undefined4)(param_1),(undefined4)(param_2),(int)(param_3),(undefined4)(param_3 + 0x4728),(undefined4)(param_3 + 0x4734));
   return uVar1;
 }
 
-// ---- FUN_000b07d8 @ 0xb07d8 [anchor]
+// ---- Relocation_check_near_kidnap_place @ 0xb07d8 [anchor]
 /* REVIEW(float-cast): pcode has 0 int->float and 0 float->int reinterpret casts; rewrote 4 and 0 */
 
-bool FUN_000b07d8(int param_1)
+bool Relocation_check_near_kidnap_place(int self)
 
 {
   bool bVar1;
   ostream *poVar2;
   char *pcVar3;
   int iVar4;
-  float fVar5;
+  float dist;
   float fVar6;
-  undefined4 auStack_20 [2];
+  undefined4 log_msg [2];
   
-  if (((*(char *)(param_1 + 0x56d) == '\0') ||
-      (pcVar3 = (char *)(*(char **)(param_1 + 0xe64)), *(char **)(param_1 + 0xe68) == pcVar3)) ||
+  if (((*(char *)(self + 0x56d) == '\0') ||
+      (pcVar3 = (char *)(*(char **)(self + 0xe64)), *(char **)(self + 0xe68) == pcVar3)) ||
      (*pcVar3 == '\0')) {
     return false;
   }
   fVar6 = *(float *)(*(int *)(pcVar3 + 0x14) + 4);
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1f79));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar2,"Relocation::check_near_kidnap_place score:",0x2a);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)fVar6));
   std__endl_char_std__char_traits_char(poVar2);
-  ceres_24ff84((undefined4 *)(auStack_20));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   if (fVar6 < 0.55) {
     bVar1 = false;
   }
   else {
-    iVar4 = *(int *)(*(int *)(param_1 + 0xe64) + 0x14);
-    fVar6 = hypotf(-*(float *)(param_1 + 0x120) - *(float *)(iVar4 + 8),
-                   *(float *)(param_1 + 0x11c) - *(float *)(iVar4 + 0xc));
-    fVar5 = hypotf(BITCAST(float, *(undefined8 *)(param_1 + 0x4748)),
-                   BITCAST(float, ((ulonglong)*(undefined8 *)(param_1 + 0x4748) >> 0x20)));
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    iVar4 = *(int *)(*(int *)(self + 0xe64) + 0x14);
+    fVar6 = hypotf(-*(float *)(self + 0x120) - *(float *)(iVar4 + 8),
+                   *(float *)(self + 0x11c) - *(float *)(iVar4 + 0xc));
+    dist = hypotf(BITCAST(float, *(undefined8 *)(self + 0x4748)),
+                   BITCAST(float, ((ulonglong)*(undefined8 *)(self + 0x4748) >> 0x20)));
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1f8c));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
               (poVar2,"Relocation::check_near_kidnap_place dis:",0x28);
-    poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double(BITCAST(double, ABS(fVar5 - fVar6))));
+    poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double(BITCAST(double, ABS(dist - fVar6))));
     std__endl_char_std__char_traits_char(poVar2);
-    ceres_24ff84((undefined4 *)(auStack_20));
-    bVar1 = BITCAST(double, ABS(fVar5 - fVar6)) < 0.3;
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    bVar1 = BITCAST(double, ABS(dist - fVar6)) < 0.3;
   }
   return bVar1;
 }
 
-// ---- FUN_000b0914 @ 0xb0914 [anchor]
-bool FUN_000b0914(int param_1)
+// ---- Relocation_check_kidnap_place_result @ 0xb0914 [anchor]
+bool Relocation_check_kidnap_place_result(int self)
 
 {
   ostream *poVar1;
-  float fVar2;
-  undefined4 auStack_20 [2];
+  float dist;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1f98));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar1,"check_kidnap_place_result, m_valid_info=",0x28);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_bool(SUB41(poVar1,0)));
   std____ostream_insert_char_std__char_traits_char(poVar1,", m_valid_pose=",0xf);
   std__ostream___M_insert_bool(SUB41(poVar1,0));
-  ceres_24ff84((undefined4 *)(auStack_20));
-  if ((*(char *)(param_1 + 0x56d) == '\0') || (*(char *)(param_1 + 0x56e) == '\0')) {
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  if ((*(char *)(self + 0x56d) == '\0') || (*(char *)(self + 0x56e) == '\0')) {
     return false;
   }
-  fVar2 = hypotf(*(float *)(param_1 + 0x11c) - *(float *)(param_1 + 0x570),
-                 *(float *)(param_1 + 0x120) - *(float *)(param_1 + 0x574));
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  dist = hypotf(*(float *)(self + 0x11c) - *(float *)(self + 0x570),
+                 *(float *)(self + 0x120) - *(float *)(self + 0x574));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1f9e));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar1,"check_kidnap_place_result, score=",0x21);
-  poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x57c)));
+  poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)(self + 0x57c)));
   std____ostream_insert_char_std__char_traits_char(poVar1,", dis_linear=",0xd);
-  std__ostream___M_insert_double((double)fVar2);
-  ceres_24ff84((undefined4 *)(auStack_20));
-  return 0.55 < *(float *)(param_1 + 0x57c);
+  std__ostream___M_insert_double((double)dist);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  return 0.55 < *(float *)(self + 0x57c);
 }
 
-// ---- FUN_000b0a38 @ 0xb0a38 [between]
-undefined1 FUN_000b0a38(int param_1)
+// ---- Relocation_get_field_0x47a1 @ 0xb0a38 [between]
+undefined1 Relocation_get_field_0x47a1(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0x47a1);
+  return *(undefined1 *)(self + 0x47a1);
 }
 
-// ---- FUN_000b0a40 @ 0xb0a40 [between]
-void FUN_000b0a40(int param_1,undefined1 param_2)
+// ---- Relocation_set_field_0x47a1 @ 0xb0a40 [between]
+void Relocation_set_field_0x47a1(int self,undefined1 param_2)
 
 {
-  *(undefined1 *)(param_1 + 0x47a1) = param_2;
+  *(undefined1 *)(self + 0x47a1) = param_2;
   return;
 }
 
-// ---- FUN_000b0a48 @ 0xb0a48 [anchor]
-void FUN_000b0a48(int param_1)
+// ---- Relocation_SetCurrentToUniqueMapID @ 0xb0a48 [anchor]
+void Relocation_SetCurrentToUniqueMapID(int self)
 
 {
   ostream *poVar1;
-  undefined4 auStack_18 [2];
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1fb7));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"SetCurrentToUniqueMapID ",0x18);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,"->",2);
   std__ostream__operator(poVar1,0);
-  ceres_24ff84((undefined4 *)(auStack_18));
-  *(undefined4 *)(param_1 + 0xd64) = 0;
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *(undefined4 *)(self + 0xd64) = 0;
   return;
 }
 
-// ---- FUN_000b0ab4 @ 0xb0ab4 [between]
-void FUN_000b0ab4(int param_1,int param_2)
+// ---- Relocation_sack_map @ 0xb0ab4 [between]
+void Relocation_sack_map(int self,int param_2)
 
 {
-  undefined1 *puVar1;
+  undefined1 *multiple_map;
   undefined1 *local_30 [2];
   undefined1 auStack_28 [20];
   
   if (param_2 == 0) {
-    puVar1 = (__typeof__(puVar1))(FUN_00060c94());
-    FUN_0017246c((int)((int)puVar1));
-    FUN_000b0a48((int)(param_1));
-    FUN_000ad0b4((uint *)((uint *)local_30),(char *)(""));
-    FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xcf4)));
-    std____cxx11__string___M_assign((string *)(param_1 + 0xcdc));
-    pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xcf4));
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    MultipleMap_sack((int)((int)multiple_map));
+    Relocation_SetCurrentToUniqueMapID((int)(self));
+    std_string_from_cstr_4((uint *)((uint *)local_30),(char *)(""));
+    mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xcf4)));
+    std____cxx11__string___M_assign((string *)(self + 0xcdc));
+    pthread_mutex_unlock((pthread_mutex_t *)(self + 0xcf4));
     if (local_30[0] != auStack_28) {
       operator_delete(local_30[0]);
     }
   }
-  FUN_000adadc();
+  Relocation_sendMapEmployer();
   return;
 }
 
-// ---- FUN_000b0b38 @ 0xb0b38 [between]
-void FUN_000b0b38(int param_1,undefined4 param_2)
+// ---- Relocation_set_field_0x47a4 @ 0xb0b38 [between]
+void Relocation_set_field_0x47a4(int self,undefined4 param_2)
 
 {
-  *(undefined4 *)(param_1 + 0x47a4) = param_2;
+  *(undefined4 *)(self + 0x47a4) = param_2;
   return;
 }
 
-// ---- FUN_000b0b40 @ 0xb0b40 [between]
-void FUN_000b0b40(int param_1,undefined1 param_2)
+// ---- Relocation_set_field_0x47a8 @ 0xb0b40 [between]
+void Relocation_set_field_0x47a8(int self,undefined1 param_2)
 
 {
-  *(undefined1 *)(param_1 + 0x47a8) = param_2;
+  *(undefined1 *)(self + 0x47a8) = param_2;
   return;
 }
 
-// ---- FUN_000b0b48 @ 0xb0b48 [between]
-undefined1 FUN_000b0b48(int param_1)
+// ---- Relocation_get_field_0x47a8 @ 0xb0b48 [between]
+undefined1 Relocation_get_field_0x47a8(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0x47a8);
+  return *(undefined1 *)(self + 0x47a8);
 }
 
-// ---- FUN_000b0b50 @ 0xb0b50 [between]
-undefined1 FUN_000b0b50(int param_1)
+// ---- Relocation_get_field_0x47a9 @ 0xb0b50 [between]
+undefined1 Relocation_get_field_0x47a9(int self)
 
 {
-  return *(undefined1 *)(param_1 + 0x47a9);
+  return *(undefined1 *)(self + 0x47a9);
 }
 
-// ---- FUN_000b0b58 @ 0xb0b58 [between]
-void FUN_000b0b58(int param_1,undefined1 param_2)
+// ---- Relocation_set_field_0x47a9 @ 0xb0b58 [between]
+void Relocation_set_field_0x47a9(int self,undefined1 param_2)
 
 {
-  *(undefined1 *)(param_1 + 0x47a9) = param_2;
+  *(undefined1 *)(self + 0x47a9) = param_2;
   return;
 }
 
-// ---- FUN_000b0b60 @ 0xb0b60 [anchor]
-void FUN_000b0b60(int param_1)
+// ---- Relocation_log_rrmi @ 0xb0b60 [anchor]
+void Relocation_log_rrmi(int self)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_18 [3];
+  ostream *log_stream;
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x2165));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-  std__operator(poVar1,"rrmi");
-  ceres_24ff84((undefined4 *)(auStack_18));
-  *(undefined1 *)(param_1 + 0x4754) = 0;
-  *(undefined4 *)(param_1 + 0x475c) = *(undefined4 *)(param_1 + 0x4758);
-  *(undefined1 *)(param_1 + 0x4756) = 0;
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"rrmi");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *(undefined1 *)(self + 0x4754) = 0;
+  *(undefined4 *)(self + 0x475c) = *(undefined4 *)(self + 0x4758);
+  *(undefined1 *)(self + 0x4756) = 0;
   return;
 }
 
-// ---- FUN_000b0bbc @ 0xb0bbc [between]
-int FUN_000b0bbc(int param_1)
+// ---- Relocation_get_field_0x4754 @ 0xb0bbc [between]
+int Relocation_get_field_0x4754(int self)
 
 {
-  return param_1 + 0x4754;
+  return self + 0x4754;
 }
 
-// ---- FUN_000b0bd4 @ 0xb0bd4 [between]
-undefined8 FUN_000b0bd4(int param_1)
+// ---- Relocation_get_pose_xy @ 0xb0bd4 [between]
+undefined8 Relocation_get_pose_xy(int self)
 
 {
-  if (*(char *)(param_1 + 0x47b4) == '\0') {
+  if (*(char *)(self + 0x47b4) == '\0') {
     return 0;
   }
-  *(undefined1 *)(param_1 + 0x47b4) = 0;
-  return *(undefined8 *)(param_1 + 0x47ac);
+  *(undefined1 *)(self + 0x47b4) = 0;
+  return *(undefined8 *)(self + 0x47ac);
 }
 
-// ---- FUN_000b0c10 @ 0xb0c10 [anchor]
-undefined4 FUN_000b0c10(int *param_1)
+// ---- Relocation_check_wrong_map @ 0xb0c10 [anchor]
+undefined4 Relocation_check_wrong_map(int *self)
 
 {
   ostream *poVar1;
@@ -3504,26 +3504,26 @@ undefined4 FUN_000b0c10(int *param_1)
   int iVar2;
   int iVar3;
   int iVar4;
-  undefined4 auStack_28 [2];
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x2322));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"wrong map, warning=",0x13);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_bool(SUB41(poVar1,0)));
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1,poVar1)));
   std____ostream_insert_char_std__char_traits_char(poVar1,",cur=",5);
   std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1_00,poVar1));
-  ceres_24ff84((undefined4 *)(auStack_28));
-  iVar4 = param_1[1];
-  if (iVar4 != *param_1) {
-    iVar3 = *param_1 + 0x3c;
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  iVar4 = self[1];
+  if (iVar4 != *self) {
+    iVar3 = *self + 0x3c;
     do {
-      ceres_24f8a8((undefined4 *)(auStack_28),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x2324))
       ;
-      poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+      poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar1,"  ",2);
       poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1_01,poVar1)));
       std____ostream_insert_char_std__char_traits_char(poVar1,"(",1);
@@ -3534,7 +3534,7 @@ undefined4 FUN_000b0c10(int *param_1)
       std____ostream_insert_char_std__char_traits_char(poVar1,", ",2);
       poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,*(int *)(iVar3 + -0x2c)));
       std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-      ceres_24ff84((undefined4 *)(auStack_28));
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       iVar2 = iVar3 + -0x24;
       iVar3 = iVar3 + 0x18;
     } while (iVar4 != iVar2);
@@ -3542,13 +3542,13 @@ undefined4 FUN_000b0c10(int *param_1)
   return 0;
 }
 
-// ---- FUN_000b0d58 @ 0xb0d58 [anchor]
-void * FUN_000b0d58(void *param_1,undefined4 param_2,void *param_3,int *param_4,undefined4 param_5,
+// ---- Relocation_merge_history_ranges @ 0xb0d58 [anchor]
+void * Relocation_merge_history_ranges(void *self,undefined4 param_2,void *param_3,int *param_4,undefined4 param_5,
                    char param_6)
 
 {
   float *__s;
-  ostream *poVar1;
+  ostream *log_stream;
   string *psVar2;
   float *pfVar3;
   float *pfVar4;
@@ -3565,20 +3565,20 @@ void * FUN_000b0d58(void *param_1,undefined4 param_2,void *param_3,int *param_4,
   undefined1 *local_40 [2];
   undefined1 auStack_38 [20];
   
-  memcpy(param_1,param_3,0x1c28);
+  memcpy(self,param_3,0x1c28);
   if (param_6 != '\0') {
-    ceres_24f8a8((undefined4 *)((undefined4 *)local_40),
+    glog_LogMessage_ctor((undefined4 *)((undefined4 *)local_40),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x197e));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_40)));
-    std____ostream_insert_char_std__char_traits_char(poVar1,"merge history ranges, size=",0x1b);
-    std__ostream___M_insert_unsigned_long((ulong)poVar1);
-    ceres_24ff84((undefined4 *)((undefined4 *)local_40));
-    FUN_0004d808((uint *)((uint *)local_88));
-    FUN_0004bec4((uint *)((uint *)local_70));
-    FUN_0002c208((int *)((int *)local_58),(char *)((char *)local_88),(uint *)((uint *)local_70));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)local_40)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"merge history ranges, size=",0x1b);
+    std__ostream___M_insert_unsigned_long((ulong)log_stream);
+    glog_LogMessage_dtor((undefined4 *)((undefined4 *)local_40));
+    get_debug_dir((uint *)((uint *)local_88));
+    timestamp_string((uint *)((uint *)local_70));
+    path_join_2((int *)((int *)local_58),(char *)((char *)local_88),(uint *)((uint *)local_70));
     psVar2 = (__typeof__(psVar2))((string *)std____cxx11__string__append((char *)local_58));
     std____cxx11__string__string((string *)local_40,psVar2);
-    FUN_000aec84((undefined4)(param_2),(undefined4 *)((undefined4 *)local_40),(int)((int)param_3),(int *)(param_4));
+    Relocation_pack_debug_ranges((undefined4)(param_2),(undefined4 *)((undefined4 *)local_40),(int)((int)param_3),(int *)(param_4));
     if (local_40[0] != auStack_38) {
       operator_delete(local_40[0]);
     }
@@ -3594,7 +3594,7 @@ void * FUN_000b0d58(void *param_1,undefined4 param_2,void *param_3,int *param_4,
   }
   iVar5 = param_4[1];
   if (*param_4 != iVar5) {
-    __s = (__typeof__(__s))((float *)((int)param_1 + 0x24));
+    __s = (__typeof__(__s))((float *)((int)self + 0x24));
     memset(__s,0,0x5a0);
     pfVar4 = (__typeof__(pfVar4))((float *)(iVar5 + -0x1c04));
     pfVar3 = (__typeof__(pfVar3))((float *)((int)param_3 + 0x24));
@@ -3629,13 +3629,13 @@ LAB_000b0dce:
       }
       __s = (__typeof__(__s))(__s + 1);
       pfVar4 = (__typeof__(pfVar4))(pfVar4 + 1);
-    } while (__s != (float *)((int)param_1 + 0x5c4));
+    } while (__s != (float *)((int)self + 0x5c4));
   }
-  return (void *)(param_1);
+  return (void *)(self);
 }
 
-// ---- FUN_000b0f18 @ 0xb0f18 [anchor]
-void FUN_000b0f18(int param_1)
+// ---- Relocation_register_ranges @ 0xb0f18 [anchor]
+void Relocation_register_ranges(int self)
 
 {
   uint uVar1;
@@ -3662,12 +3662,12 @@ void FUN_000b0f18(int param_1)
   undefined1 *local_38 [2];
   undefined1 auStack_30 [16];
   
-  FUN_0004d808((uint *)((uint *)local_80));
-  FUN_0004bec4((uint *)((uint *)local_68));
-  FUN_0002c208((int *)((int *)local_50),(char *)((char *)local_80),(uint *)((uint *)local_68));
+  get_debug_dir((uint *)((uint *)local_80));
+  timestamp_string((uint *)((uint *)local_68));
+  path_join_2((int *)((int *)local_50),(char *)((char *)local_80),(uint *)((uint *)local_68));
   psVar4 = (__typeof__(psVar4))((string *)std____cxx11__string__append((char *)local_50));
   std____cxx11__string__string((string *)local_38,psVar4);
-  FUN_000af814((int)(param_1),(undefined4 *)((undefined4 *)local_38));
+  Relocation_reset_range_registration((int)(self),(undefined4 *)((undefined4 *)local_38));
   if (local_38[0] != auStack_30) {
     operator_delete(local_38[0]);
   }
@@ -3680,17 +3680,17 @@ void FUN_000b0f18(int param_1)
   if (local_80[0] != auStack_78) {
     operator_delete(local_80[0]);
   }
-  ceres_24f8a8((undefined4 *)((undefined4 *)local_38),
+  glog_LogMessage_ctor((undefined4 *)((undefined4 *)local_38),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1a73));
-  poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)local_38)));
+  poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)local_38)));
   std__operator(poVar5,"register_ranges");
-  ceres_24ff84((undefined4 *)((undefined4 *)local_38));
+  glog_LogMessage_dtor((undefined4 *)((undefined4 *)local_38));
   fVar11 = 3.4028235e+38;
   iVar10 = 0;
   iVar9 = 0;
   do {
     fVar13 = 0.0;
-    pfVar6 = (__typeof__(pfVar6))((float *)(param_1 + 0x2acc));
+    pfVar6 = (__typeof__(pfVar6))((float *)(self + 0x2acc));
     iVar8 = iVar9;
     do {
       while( true ) {
@@ -3698,7 +3698,7 @@ void FUN_000b0f18(int param_1)
         if (0x168 < iVar8) {
           iVar7 = iVar8 + -0x168;
         }
-        fVar14 = *(float *)(param_1 + iVar7 * 4 + 0xea4);
+        fVar14 = *(float *)(self + iVar7 * 4 + 0xea4);
         uVar1 = in_fpscr & 0xfffffff;
         uVar2 = uVar1 | (uint)(fVar14 < 0.0) << 0x1f | (uint)(fVar14 == 0.0) << 0x1e;
         in_fpscr = uVar2 | (uint)GH_ISNAN(fVar14) << 0x1c;
@@ -3708,7 +3708,7 @@ LAB_000b1024:
         pfVar6 = (__typeof__(pfVar6))(pfVar6 + 1);
         fVar13 = fVar13 + 0.5;
         iVar8 = iVar8 + 1;
-        if (pfVar6 == (float *)(param_1 + 0x306c)) goto LAB_000b1036;
+        if (pfVar6 == (float *)(self + 0x306c)) goto LAB_000b1036;
       }
       fVar12 = *pfVar6;
       uVar2 = uVar1 | (uint)(fVar12 < 0.0) << 0x1f | (uint)(fVar12 == 0.0) << 0x1e;
@@ -3725,7 +3725,7 @@ LAB_000b1024:
         fVar14 = 0.5;
       }
       fVar13 = fVar13 + fVar14;
-    } while (pfVar6 != (float *)(param_1 + 0x306c));
+    } while (pfVar6 != (float *)(self + 0x306c));
 LAB_000b1036:
     in_fpscr = in_fpscr & 0xfffffff;
     if (fVar13 < fVar11) {
@@ -3736,58 +3736,58 @@ LAB_000b1036:
     }
     iVar9 = iVar9 + 1;
     if (iVar9 == 0x168) {
-      ceres_24f8a8((undefined4 *)((undefined4 *)local_38),
+      glog_LogMessage_ctor((undefined4 *)((undefined4 *)local_38),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1a61))
       ;
-      poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)local_38)));
+      poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)local_38)));
       std____ostream_insert_char_std__char_traits_char(poVar5,"min_dist=",9);
       std__ostream___M_insert_double((double)fVar11);
-      ceres_24ff84((undefined4 *)((undefined4 *)local_38));
+      glog_LogMessage_dtor((undefined4 *)((undefined4 *)local_38));
       fVar11 = BITCAST(float, VCVT_S32_TO_F32(iVar10,(byte)(in_fpscr >> 0x16) & 3));
       fVar13 = (fVar11 * 3.1415927) / 180.0;
-      fVar11 = FUN_00029504(*(float *)(param_1 + 0x46d0),*(float *)(param_1 + 0x46d4));
+      fVar11 = FUN_00029504(*(float *)(self + 0x46d0),*(float *)(self + 0x46d4));
       fVar11 = FUN_00029504(fVar13,fVar11);
-      *(float *)(param_1 + 0x46d8) = fVar11;
-      ceres_24f8a8((undefined4 *)((undefined4 *)local_38),
+      *(float *)(self + 0x46d8) = fVar11;
+      glog_LogMessage_ctor((undefined4 *)((undefined4 *)local_38),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1a77))
       ;
-      poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)local_38)));
+      poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)local_38)));
       std____ostream_insert_char_std__char_traits_char(poVar5,"drift_theta=",0xc);
       poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)fVar13));
       std____ostream_insert_char_std__char_traits_char(poVar5,"/",1);
-      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x46d0)));
+      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x46d0)));
       std____ostream_insert_char_std__char_traits_char(poVar5,"/",1);
-      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x46d4)));
+      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x46d4)));
       std____ostream_insert_char_std__char_traits_char(poVar5,"/",1);
-      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x46d8)));
+      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x46d8)));
       std__endl_char_std__char_traits_char(poVar5);
-      ceres_24ff84((undefined4 *)((undefined4 *)local_38));
+      glog_LogMessage_dtor((undefined4 *)((undefined4 *)local_38));
       return;
     }
   } while( true );
 }
 
-// ---- FUN_000b11e0 @ 0xb11e0 [anchor]
-void FUN_000b11e0(int param_1)
+// ---- Relocation_requestEmployer @ 0xb11e0 [anchor]
+void Relocation_requestEmployer(int self)
 
 {
   bool bVar1;
   ostream *poVar2;
-  undefined1 *puVar3;
+  undefined1 *multiple_map;
   int iVar4;
   int iVar5;
   string *psVar6;
-  undefined1 *puVar7;
-  int *piVar8;
+  undefined1 *state_control;
+  int *comm_vslam;
   uint va1;
   undefined4 *puVar9;
-  undefined4 auStack_2e8 [2];
-  undefined4 auStack_2e0 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
   undefined4 auStack_2d8 [2];
   undefined4 auStack_2d0 [2];
-  undefined4 auStack_2c8 [2];
-  undefined4 auStack_2c0 [2];
-  undefined4 auStack_2b8 [2];
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_4 [2];
+  undefined4 log_msg_5 [2];
   undefined1 local_2b0 [16];
   undefined1 *local_2a0;
   undefined4 local_29c;
@@ -3843,35 +3843,35 @@ void FUN_000b11e0(int param_1)
   local_280[0] = 0;
   local_2a0 = (__typeof__(local_2a0))(local_298);
   local_288 = (__typeof__(local_288))(local_280);
-  ceres_24f8a8((undefined4 *)(auStack_2e8),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                ,(undefined4)(0x685));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_2e8)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std__operator(poVar2,"Relocation::requestEmployer(), begin");
-  ceres_24ff84((undefined4 *)(auStack_2e8));
-  ceres_24f8a8((undefined4 *)(auStack_2e0),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  glog_LogMessage_ctor((undefined4 *)(log_msg_2),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                ,(undefined4)(0x686));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_2e0)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
   std____ostream_insert_char_std__char_traits_char
             (poVar2,"Relocation::requestEmployer(), m_valid_info=",0x2c);
   std__ostream___M_insert_bool(SUB41(poVar2,0));
-  ceres_24ff84((undefined4 *)(auStack_2e0));
-  if (*(char *)(param_1 + 0x56d) != '\0') {
-    puVar3 = (__typeof__(puVar3))(FUN_00060c94());
-    bVar1 = FUN_00172410((int)((int)puVar3));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_2));
+  if (*(char *)(self + 0x56d) != '\0') {
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    bVar1 = MultipleMap_employed((int)((int)multiple_map));
     if (bVar1) {
-      puVar3 = (__typeof__(puVar3))(FUN_00060c94());
-      iVar4 = FUN_001723c0((int)((int)puVar3));
-      puVar3 = (__typeof__(puVar3))(FUN_00060c94());
-      iVar5 = FUN_0017200c((int)((int)puVar3),(int)(iVar4),(int *)((int *)local_2b0));
+      multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+      iVar4 = MultipleMap_employer((int)((int)multiple_map));
+      multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+      iVar5 = MultipleMap_get((int)((int)multiple_map),(int)(iVar4),(int *)((int *)local_2b0));
       if (iVar5 == 0) {
-        ceres_24f8a8((undefined4 *)(auStack_2c8),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x69f)
                     );
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_2c8)));
+        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar2,"Relocation::requestEmployer(), current mapfile=",0x2f);
-        FUN_000ad0b4((uint *)((uint *)local_270),(char *)("./MAP_"));
-        FUN_0004c670((string *)((string *)&local_258),(uint *)((uint *)local_270),(undefined1)(local_2b0[0]));
+        std_string_from_cstr_4((uint *)((uint *)local_270),(char *)("./MAP_"));
+        string_from_uint((string *)((string *)&local_258),(uint *)((uint *)local_270),(undefined1)(local_2b0[0]));
         std____ostream_insert_char_std__char_traits_char(poVar2,local_258,iStack_254);
         if (local_258 != acStack_250) {
           operator_delete(local_258);
@@ -3879,10 +3879,10 @@ void FUN_000b11e0(int param_1)
         if (local_270[0] != auStack_268) {
           operator_delete(local_270[0]);
         }
-        ceres_24ff84((undefined4 *)(auStack_2c8));
-        FUN_000ad0b4((uint *)((uint *)local_240),(char *)("./MAP_"));
-        FUN_0004c670((string *)((string *)local_228),(uint *)((uint *)local_240),(undefined1)(local_2b0[0]));
-        bVar1 = FUN_0004e134((undefined4 *)((undefined4 *)local_228));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_3));
+        std_string_from_cstr_4((uint *)((uint *)local_240),(char *)("./MAP_"));
+        string_from_uint((string *)((string *)local_228),(uint *)((uint *)local_240),(undefined1)(local_2b0[0]));
+        bVar1 = AmFileExists((undefined4 *)((undefined4 *)local_228));
         if (local_228[0] != auStack_220) {
           operator_delete(local_228[0]);
         }
@@ -3891,8 +3891,8 @@ void FUN_000b11e0(int param_1)
         }
         if (bVar1) {
           memset(acStack_a8,0,0x80);
-          FUN_000ad0b4((uint *)((uint *)local_210),(char *)("./MAP_"));
-          FUN_0004c670((string *)((string *)local_1f8),(uint *)((uint *)local_210),(undefined1)(local_2b0[0]));
+          std_string_from_cstr_4((uint *)((uint *)local_210),(char *)("./MAP_"));
+          string_from_uint((string *)((string *)local_1f8),(uint *)((uint *)local_210),(undefined1)(local_2b0[0]));
           std____cxx11__string__operator((string *)&local_288,(string *)local_1f8);
           if (local_1f8[0] != auStack_1f0) {
             operator_delete(local_1f8[0]);
@@ -3900,9 +3900,9 @@ void FUN_000b11e0(int param_1)
           if (local_210[0] != auStack_208) {
             operator_delete(local_210[0]);
           }
-          FUN_000ad0b4((uint *)((uint *)local_1e0),(char *)("/"));
-          FUN_000ad0b4((uint *)((uint *)local_1c8),(char *)("\\"));
-          FUN_0004bf84((char *)((char *)&local_288),(uint *)((uint *)local_1e0),(uint *)((uint *)local_1c8));
+          std_string_from_cstr_4((uint *)((uint *)local_1e0),(char *)("/"));
+          std_string_from_cstr_4((uint *)((uint *)local_1c8),(char *)("\\"));
+          string_check_pos((char *)((char *)&local_288),(uint *)((uint *)local_1e0),(uint *)((uint *)local_1c8));
           if (local_1c8[0] != auStack_1c0) {
             operator_delete(local_1c8[0]);
           }
@@ -3923,14 +3923,14 @@ void FUN_000b11e0(int param_1)
             operator_delete(local_1b0[0]);
           }
           snprintf(acStack_a8,0x80,"%s%s","/tmp/",local_2a0);
-          ceres_24f8a8((undefined4 *)(auStack_2c0),
+          glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0x6ae));
-          poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_2c0)));
+          poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
           std____ostream_insert_char_std__char_traits_char
                     (poVar2,"Relocation::requestEmployer(), copy file, cp ",0x2d);
-          FUN_000ad0b4((uint *)((uint *)local_198),(char *)("./MAP_"));
-          FUN_0004c670((string *)((string *)&local_180),(uint *)((uint *)local_198),(undefined1)(local_2b0[0]));
+          std_string_from_cstr_4((uint *)((uint *)local_198),(char *)("./MAP_"));
+          string_from_uint((string *)((string *)&local_180),(uint *)((uint *)local_198),(undefined1)(local_2b0[0]));
           poVar2 = (__typeof__(poVar2))(std____ostream_insert_char_std__char_traits_char(poVar2,local_180,iStack_17c));
           std____ostream_insert_char_std__char_traits_char(poVar2," ",1);
           std__operator(poVar2,acStack_a8);
@@ -3940,11 +3940,11 @@ void FUN_000b11e0(int param_1)
           if (local_198[0] != auStack_190) {
             operator_delete(local_198[0]);
           }
-          ceres_24ff84((undefined4 *)(auStack_2c0));
-          FUN_000ad0b4((uint *)((uint *)local_168),(char *)("./MAP_"));
-          FUN_0004c670((string *)((string *)local_150),(uint *)((uint *)local_168),(undefined1)(local_2b0[0]));
-          FUN_000ad0b4((uint *)((uint *)local_c0),(char *)(acStack_a8));
-          bVar1 = FUN_0004e840((undefined4 *)((undefined4 *)local_150),(undefined4 *)((undefined4 *)local_c0));
+          glog_LogMessage_dtor((undefined4 *)(log_msg_4));
+          std_string_from_cstr_4((uint *)((uint *)local_168),(char *)("./MAP_"));
+          string_from_uint((string *)((string *)local_150),(uint *)((uint *)local_168),(undefined1)(local_2b0[0]));
+          std_string_from_cstr_4((uint *)((uint *)local_c0),(char *)(acStack_a8));
+          bVar1 = AmCopyFile((undefined4 *)((undefined4 *)local_150),(undefined4 *)((undefined4 *)local_c0));
           if (local_c0[0] != auStack_b8) {
             operator_delete(local_c0[0]);
           }
@@ -3955,27 +3955,27 @@ void FUN_000b11e0(int param_1)
             operator_delete(local_168[0]);
           }
           if (bVar1) {
-            FUN_000626e4((undefined4)(iVar4),(char *)(acStack_a8));
-            FUN_000adadc();
-            puVar7 = (__typeof__(puVar7))(FUN_000298bc());
-            if (*(int *)(puVar7 + 0x38) == 0) {
-              piVar8 = (__typeof__(piVar8))((int *)FUN_0002a36c());
-              (**(code **)(*piVar8 + 0xd0))();
+            hoslam_send_current_map_msg((undefined4)(iVar4),(char *)(acStack_a8));
+            Relocation_sendMapEmployer();
+            state_control = (__typeof__(state_control))(StateControl_instance());
+            if (*(int *)(state_control + 0x38) == 0) {
+              comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+              (**(code **)(*comm_vslam + 0xd0))();
             }
           }
           else {
-            FUN_000626e4((undefined4)(0),(char *)((char *)0x0));
+            hoslam_send_current_map_msg((undefined4)(0),(char *)((char *)0x0));
           }
-          bVar1 = FUN_0004be1c();
+          bVar1 = is_debug_enabled();
           if (bVar1) {
-            FUN_000ad0b4((uint *)((uint *)local_138),(char *)("./MAP_"));
-            FUN_0004c670((string *)((string *)local_120),(uint *)((uint *)local_138),(undefined1)(local_2b0[0]));
-            FUN_0004d808((uint *)((uint *)local_108));
-            FUN_0004bec4((uint *)((uint *)local_f0));
-            FUN_0002c208((int *)((int *)local_d8),(char *)((char *)local_108),(uint *)((uint *)local_f0));
+            std_string_from_cstr_4((uint *)((uint *)local_138),(char *)("./MAP_"));
+            string_from_uint((string *)((string *)local_120),(uint *)((uint *)local_138),(undefined1)(local_2b0[0]));
+            get_debug_dir((uint *)((uint *)local_108));
+            timestamp_string((uint *)((uint *)local_f0));
+            path_join_2((int *)((int *)local_d8),(char *)((char *)local_108),(uint *)((uint *)local_f0));
             psVar6 = (__typeof__(psVar6))((string *)std____cxx11__string__append((char *)local_d8));
             std____cxx11__string__string((string *)local_c0,psVar6);
-            FUN_001906d0((undefined4 *)((undefined4 *)local_120),(undefined4 *)((undefined4 *)local_c0));
+            zlog_copy((undefined4 *)((undefined4 *)local_120),(undefined4 *)((undefined4 *)local_c0));
             if (local_c0[0] != auStack_b8) {
               operator_delete(local_c0[0]);
             }
@@ -3997,34 +3997,34 @@ void FUN_000b11e0(int param_1)
           }
         }
         else {
-          FUN_000626e4((undefined4)(0),(char *)((char *)0x0));
+          hoslam_send_current_map_msg((undefined4)(0),(char *)((char *)0x0));
         }
-        ceres_24f8a8((undefined4 *)(auStack_2b8),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x6cb)
                     );
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_2b8)));
+        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
         std__operator(poVar2,"Relocation::requestEmployer() end");
-        ceres_24ff84((undefined4 *)(auStack_2b8));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_5));
         goto joined_r0x000b161e;
       }
       puVar9 = (__typeof__(puVar9))(auStack_2d0);
-      ceres_24f8a8((undefined4 *)(puVar9),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+      glog_LogMessage_ctor((undefined4 *)(puVar9),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                    (undefined4)(0x698));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)puVar9)));
+      poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)puVar9)));
       std____ostream_insert_char_std__char_traits_char
                 (poVar2,"Relocation::requestEmployer(), get employer info failed,employer=",0x41);
       std__ostream___M_insert_unsigned_long((ulong)poVar2);
     }
     else {
       puVar9 = (__typeof__(puVar9))(auStack_2d8);
-      ceres_24f8a8((undefined4 *)(puVar9),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+      glog_LogMessage_ctor((undefined4 *)(puVar9),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                    (undefined4)(0x68f));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)puVar9)));
+      poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)puVar9)));
       std__operator(poVar2,"Relocation::requestEmployer(), no employer");
     }
-    ceres_24ff84((undefined4 *)(puVar9));
+    glog_LogMessage_dtor((undefined4 *)(puVar9));
   }
-  FUN_000626e4((undefined4)(0),(char *)((char *)0x0));
+  hoslam_send_current_map_msg((undefined4)(0),(char *)((char *)0x0));
 joined_r0x000b161e:
   if (local_288 != local_280) {
     operator_delete(local_288);
@@ -4035,28 +4035,28 @@ joined_r0x000b161e:
   return;
 }
 
-// ---- FUN_000b1878 @ 0xb1878 [between]
-undefined4 * FUN_000b1878(undefined4 *param_1)
+// ---- Timer_start @ 0xb1878 [between]
+undefined4 * Timer_start(undefined4 *self)
 
 {
   ulonglong uVar1;
   
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  uVar1 = FUN_0004be44();
+  *self = 0;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  self[4] = 0;
+  self[5] = 0;
+  uVar1 = now_ms();
   uVar1 = __aeabi_uldivmod(uVar1,1000);
-  *(ulonglong *)(param_1 + 6) = uVar1;
-  param_1[8] = 0;
-  param_1[9] = 0;
-  return (undefined4 *)(param_1);
+  *(ulonglong *)(self + 6) = uVar1;
+  self[8] = 0;
+  self[9] = 0;
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_000b18bc @ 0xb18bc [between]
-undefined4 * FUN_000b18bc(undefined4 *param_1)
+// ---- vector_dtor_5 @ 0xb18bc [between]
+undefined4 * vector_dtor_5(undefined4 *param_1)
 
 {
   void *pvVar1;
@@ -4081,8 +4081,8 @@ undefined4 * FUN_000b18bc(undefined4 *param_1)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000b18e8 @ 0xb18e8 [between]
-void FUN_000b18e8(int *param_1,undefined4 *param_2,undefined4 *param_3)
+// ---- heap_adjust_candidates @ 0xb18e8 [between]
+void heap_adjust_candidates(int *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -4194,8 +4194,8 @@ LAB_000b1b1e:
             local_3c = 0;
             local_38 = 0;
             local_30 = local_54;
-            FUN_0002d9d4((int *)(&local_34));
-            FUN_0002d9d4((int *)(&local_40));
+            container_dtor_2d9d4((int *)(&local_34));
+            container_dtor_2d9d4((int *)(&local_40));
             return;
           }
           iVar13 = 0;
@@ -4370,8 +4370,8 @@ LAB_000b1a5e:
   } while( true );
 }
 
-// ---- FUN_000b1c88 @ 0xb1c88 [between]
-void FUN_000b1c88(int *param_1,int *param_2,undefined4 *param_3,int *param_4)
+// ---- sort_candidates_introsort @ 0xb1c88 [between]
+void sort_candidates_introsort(int *param_1,int *param_2,undefined4 *param_3,int *param_4)
 
 {
   int iVar1;
@@ -4406,7 +4406,7 @@ void FUN_000b1c88(int *param_1,int *param_2,undefined4 *param_3,int *param_4)
       iVar7 = *(int *)(*param_1 + 4);
       if (*param_4 == iVar7) {
 LAB_000b204e:
-        FUN_000b18e8((int *)(local_6c + -3),(undefined4 *)(param_3),(undefined4 *)(param_4));
+        heap_adjust_candidates((int *)(local_6c + -3),(undefined4 *)(param_3),(undefined4 *)(param_4));
       }
       else {
         piVar5 = (__typeof__(piVar5))((int *)*param_3);
@@ -4685,8 +4685,8 @@ LAB_000b1db0:
   return;
 }
 
-// ---- FUN_000b209c @ 0xb209c [between]
-void FUN_000b209c(int param_1,void *param_2,uint param_3,int *param_4,undefined4 *param_5,
+// ---- heap_adjust_candidates_2 @ 0xb209c [between]
+void heap_adjust_candidates_2(int param_1,void *param_2,uint param_3,int *param_4,undefined4 *param_5,
                  int *param_6)
 
 {
@@ -5001,7 +5001,7 @@ LAB_000b21f6:
     iVar6 = piVar17[2];
     piVar17[2] = piVar7[2];
     piVar7[2] = iVar6;
-    FUN_0002d9d4((int *)(&local_34));
+    container_dtor_2d9d4((int *)(&local_34));
   }
   else {
     piVar7 = (__typeof__(piVar7))(piVar17);
@@ -5260,18 +5260,18 @@ LAB_000b22f0:
   local_40 = 0;
   local_3c = 0;
   local_38 = 0;
-  FUN_0002d9d4((int *)(local_58));
-  FUN_0002d9d4((int *)(&local_40));
+  container_dtor_2d9d4((int *)(local_58));
+  container_dtor_2d9d4((int *)(&local_40));
   return;
 code_r0x000b263c:
   local_5c = (__typeof__(local_5c))((int *)local_40);
   goto LAB_000b22f0;
 }
 
-// ---- FUN_000b2830 @ 0xb2830 [between]
+// ---- sort_candidates_introsort_2 @ 0xb2830 [between]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void FUN_000b2830(int *param_1,int *param_2,int param_3,int *param_4,int *param_5)
+void sort_candidates_introsort_2(int *param_1,int *param_2,int param_3,int *param_4,int *param_5)
 
 {
   int iVar1;
@@ -6548,7 +6548,7 @@ LAB_000b2eae:
           iVar24 = *(int *)(*param_1 + 4);
           goto LAB_000b2eee;
         }
-        FUN_000b2830((int *)(piVar8),(int *)(local_5c),(int)(local_58),(int *)(param_4),(int *)(param_5));
+        sort_candidates_introsort_2((int *)(piVar8),(int *)(local_5c),(int)(local_58),(int *)(param_4),(int *)(param_5));
         iVar3 = (int)piVar8 - (int)param_1;
         if (iVar3 < 0xcc) {
           return;
@@ -6572,7 +6572,7 @@ LAB_000b2eae:
       local_48 = (__typeof__(local_48))((int *)0x0);
       local_44 = (__typeof__(local_44))((int *)0x0);
       local_40 = 0;
-      FUN_000b209c((int)((int)param_1),(void *)(local_78),(uint)(uVar11),(int *)((int *)&local_3c),(undefined4 *)(param_4),(int *)(param_5));
+      heap_adjust_candidates_2((int)((int)param_1),(void *)(local_78),(uint)(uVar11),(int *)((int *)&local_3c),(undefined4 *)(param_4),(int *)(param_5));
       pvVar18 = (__typeof__(pvVar18))(local_38);
       if (local_3c != local_38) {
         pvVar23 = (__typeof__(pvVar23))(local_3c);
@@ -6654,7 +6654,7 @@ LAB_000b2eae:
       piVar4 = (__typeof__(piVar4))(piVar4 + -3);
     }
     local_5c = (__typeof__(local_5c))(local_5c + -9);
-    FUN_0002d9d4((int *)((int *)&local_48));
+    container_dtor_2d9d4((int *)((int *)&local_48));
     do {
       local_34 = local_5c[8];
       local_44 = (__typeof__(local_44))(param_5);
@@ -6675,7 +6675,7 @@ LAB_000b2eae:
       local_5c[8] = param_1[2];
       param_1[2] = iVar3;
       local_48 = (__typeof__(local_48))(param_4);
-      FUN_000b209c((int)((int)param_1),(void *)((void *)0x0),(uint)((iVar7 >> 2) * -0x55555555),(int *)((int *)&local_3c),(undefined4 *)(param_4),
+      heap_adjust_candidates_2((int)((int)param_1),(void *)((void *)0x0),(uint)((iVar7 >> 2) * -0x55555555),(int *)((int *)&local_3c),(undefined4 *)(param_4),
                    (int *)(param_5));
       pvVar18 = (__typeof__(pvVar18))(local_38);
       if (local_3c != local_38) {
@@ -6721,8 +6721,8 @@ LAB_000b2eae:
   return;
 }
 
-// ---- FUN_000b3d08 @ 0xb3d08 [between]
-undefined4 * FUN_000b3d08(undefined4 *param_1)
+// ---- vector_dtor_6 @ 0xb3d08 [between]
+undefined4 * vector_dtor_6(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
@@ -6743,8 +6743,8 @@ undefined4 * FUN_000b3d08(undefined4 *param_1)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000b3d40 @ 0xb3d40 [between]
-int * FUN_000b3d40(int *param_1)
+// ---- vector_submap_list_dtor @ 0xb3d40 [between]
+int * vector_submap_list_dtor(int *param_1)
 
 {
   void *pvVar1;
@@ -6782,8 +6782,8 @@ int * FUN_000b3d40(int *param_1)
   return (int *)(param_1);
 }
 
-// ---- FUN_000b3d88 @ 0xb3d88 [between]
-void FUN_000b3d88(void *param_1,void *param_2)
+// ---- Relocation_copy_backup @ 0xb3d88 [between]
+void Relocation_copy_backup(void *self,void *param_2)
 
 {
   void *pvVar1;
@@ -6796,39 +6796,39 @@ void FUN_000b3d88(void *param_1,void *param_2)
   undefined4 uVar8;
   undefined1 auStack_b8 [148];
   
-  memcpy(auStack_b8,param_1,0x78);
-  uVar3 = *(undefined4 *)((int)param_1 + 0x84);
-  uVar6 = *(undefined4 *)((int)param_1 + 0x78);
-  uVar8 = *(undefined4 *)((int)param_1 + 0x7c);
-  uVar4 = *(undefined4 *)((int)param_1 + 0x8c);
-  uVar7 = *(undefined4 *)((int)param_1 + 0x80);
-  uVar5 = *(undefined4 *)((int)param_1 + 0x88);
-  *(undefined4 *)((int)param_1 + 0x78) = 0;
-  *(undefined4 *)((int)param_1 + 0x7c) = 0;
-  *(undefined4 *)((int)param_1 + 0x80) = 0;
-  *(undefined4 *)((int)param_1 + 0x84) = 0;
-  *(undefined4 *)((int)param_1 + 0x88) = 0;
-  *(undefined4 *)((int)param_1 + 0x8c) = 0;
-  memcpy(param_1,param_2,0x78);
-  *(undefined4 *)((int)param_1 + 0x78) = *(undefined4 *)((int)param_2 + 0x78);
+  memcpy(auStack_b8,self,0x78);
+  uVar3 = *(undefined4 *)((int)self + 0x84);
+  uVar6 = *(undefined4 *)((int)self + 0x78);
+  uVar8 = *(undefined4 *)((int)self + 0x7c);
+  uVar4 = *(undefined4 *)((int)self + 0x8c);
+  uVar7 = *(undefined4 *)((int)self + 0x80);
+  uVar5 = *(undefined4 *)((int)self + 0x88);
+  *(undefined4 *)((int)self + 0x78) = 0;
+  *(undefined4 *)((int)self + 0x7c) = 0;
+  *(undefined4 *)((int)self + 0x80) = 0;
+  *(undefined4 *)((int)self + 0x84) = 0;
+  *(undefined4 *)((int)self + 0x88) = 0;
+  *(undefined4 *)((int)self + 0x8c) = 0;
+  memcpy(self,param_2,0x78);
+  *(undefined4 *)((int)self + 0x78) = *(undefined4 *)((int)param_2 + 0x78);
   *(undefined4 *)((int)param_2 + 0x78) = 0;
-  uVar2 = *(undefined4 *)((int)param_1 + 0x7c);
-  *(undefined4 *)((int)param_1 + 0x7c) = *(undefined4 *)((int)param_2 + 0x7c);
+  uVar2 = *(undefined4 *)((int)self + 0x7c);
+  *(undefined4 *)((int)self + 0x7c) = *(undefined4 *)((int)param_2 + 0x7c);
   *(undefined4 *)((int)param_2 + 0x7c) = uVar2;
-  uVar2 = *(undefined4 *)((int)param_1 + 0x80);
-  *(undefined4 *)((int)param_1 + 0x80) = *(undefined4 *)((int)param_2 + 0x80);
+  uVar2 = *(undefined4 *)((int)self + 0x80);
+  *(undefined4 *)((int)self + 0x80) = *(undefined4 *)((int)param_2 + 0x80);
   *(undefined4 *)((int)param_2 + 0x80) = uVar2;
-  *(undefined4 *)((int)param_1 + 0x88) = 0;
-  *(undefined4 *)((int)param_1 + 0x8c) = 0;
-  pvVar1 = (__typeof__(pvVar1))(*(void **)((int)param_1 + 0x84));
-  *(undefined4 *)((int)param_1 + 0x84) = 0;
-  *(undefined4 *)((int)param_1 + 0x84) = *(undefined4 *)((int)param_2 + 0x84);
+  *(undefined4 *)((int)self + 0x88) = 0;
+  *(undefined4 *)((int)self + 0x8c) = 0;
+  pvVar1 = (__typeof__(pvVar1))(*(void **)((int)self + 0x84));
+  *(undefined4 *)((int)self + 0x84) = 0;
+  *(undefined4 *)((int)self + 0x84) = *(undefined4 *)((int)param_2 + 0x84);
   *(undefined4 *)((int)param_2 + 0x84) = 0;
-  uVar2 = *(undefined4 *)((int)param_1 + 0x88);
-  *(undefined4 *)((int)param_1 + 0x88) = *(undefined4 *)((int)param_2 + 0x88);
+  uVar2 = *(undefined4 *)((int)self + 0x88);
+  *(undefined4 *)((int)self + 0x88) = *(undefined4 *)((int)param_2 + 0x88);
   *(undefined4 *)((int)param_2 + 0x88) = uVar2;
-  uVar2 = *(undefined4 *)((int)param_1 + 0x8c);
-  *(undefined4 *)((int)param_1 + 0x8c) = *(undefined4 *)((int)param_2 + 0x8c);
+  uVar2 = *(undefined4 *)((int)self + 0x8c);
+  *(undefined4 *)((int)self + 0x8c) = *(undefined4 *)((int)param_2 + 0x8c);
   *(undefined4 *)((int)param_2 + 0x8c) = uVar2;
   if (pvVar1 != (void *)0x0) {
     operator_delete(pvVar1);
@@ -6852,20 +6852,20 @@ void FUN_000b3d88(void *param_1,void *param_2)
   return;
 }
 
-// ---- FUN_000b3e80 @ 0xb3e80 [between]
-undefined4 * FUN_000b3e80(undefined4 *param_1)
+// ---- ProbabilityGrid_new @ 0xb3e80 [between]
+undefined4 * ProbabilityGrid_new(undefined4 *param_1)
 
 {
-  undefined4 *puVar1;
+  undefined4 *new_obj;
   
-  puVar1 = (__typeof__(puVar1))(operator_new(0x90));
-  cartographer_206ce8((undefined4 *)(puVar1));
-  *param_1 = puVar1;
+  new_obj = (__typeof__(new_obj))(operator_new(0x90));
+  cartographer_206ce8((undefined4 *)(new_obj));
+  *param_1 = new_obj;
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000b3ea8 @ 0xb3ea8 [between]
-undefined4 * FUN_000b3ea8(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_anchor_copy @ 0xb3ea8 [between]
+undefined4 * vector_anchor_copy(undefined4 *param_1,undefined4 *param_2)
 
 {
   uint uVar1;
@@ -6990,54 +6990,54 @@ undefined4 * FUN_000b3ea8(undefined4 *param_1,undefined4 *param_2)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000b3fbc @ 0xb3fbc [anchor]
-void FUN_000b3fbc(int param_1,undefined4 *param_2)
+// ---- Relocation_set_anchor_points @ 0xb3fbc [anchor]
+void Relocation_set_anchor_points(int self,undefined4 *param_2)
 
 {
   ostream *poVar1;
-  undefined4 auStack_20 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x436));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"set_anchor_points(",0x12);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1," -> ",4);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std__operator(poVar1,")");
-  ceres_24ff84((undefined4 *)(auStack_20));
-  FUN_000b3ea8((undefined4 *)((undefined4 *)(param_1 + 0x47b8)),(undefined4 *)(param_2));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  vector_anchor_copy((undefined4 *)((undefined4 *)(self + 0x47b8)),(undefined4 *)(param_2));
   return;
 }
 
-// ---- FUN_000b4048 @ 0xb4048 [anchor]
-void FUN_000b4048(int param_1,int *param_2)
+// ---- Relocation_SetRoomInfoToBackups @ 0xb4048 [anchor]
+void Relocation_SetRoomInfoToBackups(int self,int *param_2)
 
 {
   ostream *poVar1;
   int iVar2;
   int iVar3;
-  undefined4 auStack_20 [2];
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1a0b));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"SetRoomInfoToBackups(rooms=",0x1b);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std__operator(poVar1,")");
-  ceres_24ff84((undefined4 *)(auStack_20));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
   iVar2 = param_2[1];
   iVar3 = *param_2;
-  *(undefined4 *)(param_1 + 0xc84) = 1;
-  *(int *)(param_1 + 0xc94) = (iVar2 - iVar3 >> 2) * -0x2b1da461;
-  FUN_0006caac((int *)((int *)(param_1 + 0xc98)),(int *)(param_2));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+  *(undefined4 *)(self + 0xc84) = 1;
+  *(int *)(self + 0xc94) = (iVar2 - iVar3 >> 2) * -0x2b1da461;
+  vector_realloc_insert_6caac((int *)((int *)(self + 0xc98)),(int *)(param_2));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
   return;
 }
 
-// ---- FUN_000b4118 @ 0xb4118 [between]
-int * FUN_000b4118(int *param_1,int *param_2)
+// ---- vector_room_copy @ 0xb4118 [between]
+int * vector_room_copy(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -7110,8 +7110,8 @@ LAB_000b417c:
   return (int *)(param_1);
 }
 
-// ---- FUN_000b4210 @ 0xb4210 [between]
-int * FUN_000b4210(int *param_1,int *param_2)
+// ---- vector_copy_2 @ 0xb4210 [between]
+int * vector_copy_2(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -7184,8 +7184,8 @@ LAB_000b4274:
   return (int *)(param_1);
 }
 
-// ---- FUN_000b4308 @ 0xb4308 [between]
-int * FUN_000b4308(int *param_1,int *param_2)
+// ---- vector_copy_3 @ 0xb4308 [between]
+int * vector_copy_3(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -7258,8 +7258,8 @@ LAB_000b436c:
   return (int *)(param_1);
 }
 
-// ---- FUN_000b4400 @ 0xb4400 [between]
-int * FUN_000b4400(int *param_1,int *param_2)
+// ---- vector_copy_4 @ 0xb4400 [between]
+int * vector_copy_4(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -7332,8 +7332,8 @@ LAB_000b4464:
   return (int *)(param_1);
 }
 
-// ---- FUN_000b44f8 @ 0xb44f8 [between]
-int * FUN_000b44f8(int *param_1,int *param_2)
+// ---- vector_point_copy_4 @ 0xb44f8 [between]
+int * vector_point_copy_4(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -7403,8 +7403,8 @@ LAB_000b4536:
   return (int *)(param_1);
 }
 
-// ---- FUN_000b45b8 @ 0xb45b8 [between]
-undefined4 * FUN_000b45b8(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_point_list_copy @ 0xb45b8 [between]
+undefined4 * vector_point_list_copy(undefined4 *param_1,undefined4 *param_2)
 
 {
   void *pvVar1;
@@ -7498,7 +7498,7 @@ undefined4 * FUN_000b45b8(undefined4 *param_1,undefined4 *param_2)
   if (uVar8 < uVar10) {
     if (0 < (int)uVar8) {
       do {
-        FUN_000b44f8((int *)(piVar6),(int *)(piVar5));
+        vector_point_copy_4((int *)(piVar6),(int *)(piVar5));
         uVar8 = uVar8 - 1;
         piVar5 = (__typeof__(piVar5))(piVar5 + 3);
         piVar6 = (__typeof__(piVar6))(piVar6 + 3);
@@ -7549,7 +7549,7 @@ undefined4 * FUN_000b45b8(undefined4 *param_1,undefined4 *param_2)
     if (0 < (int)uVar10) {
       piVar11 = (__typeof__(piVar11))(piVar6);
       do {
-        FUN_000b44f8((int *)(piVar11),(int *)(piVar5));
+        vector_point_copy_4((int *)(piVar11),(int *)(piVar5));
         uVar10 = uVar10 - 1;
         piVar5 = (__typeof__(piVar5))(piVar5 + 3);
         piVar11 = (__typeof__(piVar11))(piVar11 + 3);
@@ -7571,8 +7571,8 @@ LAB_000b4644:
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000b4824 @ 0xb4824 [anchor]
-void FUN_000b4824(undefined4 param_1,void *param_2,byte param_3)
+// ---- Relocation_ClearCleanInfoInGridMap @ 0xb4824 [anchor]
+void Relocation_ClearCleanInfoInGridMap(undefined4 param_1,void *param_2,byte param_3)
 
 {
   ostream *this_;
@@ -7584,7 +7584,7 @@ void FUN_000b4824(undefined4 param_1,void *param_2,byte param_3)
   undefined1 **local_150 [24];
   int local_f0;
   int local_ec;
-  undefined4 auStack_b0 [30];
+  undefined4 log_msg [30];
   undefined4 local_38;
   undefined4 local_34;
   undefined4 local_30;
@@ -7592,14 +7592,14 @@ void FUN_000b4824(undefined4 param_1,void *param_2,byte param_3)
   undefined4 local_28;
   undefined4 local_24;
   
-  ceres_24f8a8((undefined4 *)(auStack_b0),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x730));
-  this_ = (__typeof__(this_))((ostream *)ceres_24ffcc((int)((int)auStack_b0)));
+  this_ = (__typeof__(this_))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (this_,"Relocation::ClearCleanInfoInGridMap(),size=",0x2b);
   iVar1 = cartographer_205c38((int)((int)param_2));
   std__ostream__operator(this_,iVar1);
-  ceres_24ff84((undefined4 *)(auStack_b0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   iVar1 = cartographer_205c38((int)((int)param_2));
   if (0 < iVar1) {
     cartographer_206ce8((undefined4 *)(local_150));
@@ -7617,8 +7617,8 @@ void FUN_000b4824(undefined4 param_1,void *param_2,byte param_3)
         uVar4 = uVar4 + 1;
       } while (uVar4 < (uint)(local_ec - local_f0));
     }
-    cartographer_206a08((undefined4)(auStack_b0));
-    memcpy(param_2,auStack_b0,0x78);
+    cartographer_206a08((undefined4)(log_msg));
+    memcpy(param_2,log_msg,0x78);
     pvVar2 = (__typeof__(pvVar2))(*(void **)((int)param_2 + 0x78));
     *(undefined4 *)((int)param_2 + 0x78) = local_38;
     *(undefined4 *)((int)param_2 + 0x7c) = local_34;
@@ -7639,56 +7639,56 @@ void FUN_000b4824(undefined4 param_1,void *param_2,byte param_3)
     if (pvVar2 != (void *)0x0) {
       operator_delete(pvVar2);
     }
-    FUN_0002a948((int)((int)auStack_b0));
+    container_dtor_2a948((int)((int)log_msg));
     local_150[0] = (__typeof__(local_150[0]))(&PTR_FUN_00206afc_1_004649e4);
-    FUN_0006e3b0((undefined4 *)(local_150));
+    container_dtor_6e3b0((undefined4 *)(local_150));
   }
   return;
 }
 
-// ---- FUN_000b4964 @ 0xb4964 [anchor]
-void FUN_000b4964(int param_1,int param_2)
+// ---- Relocation_set_map_from_backup @ 0xb4964 [anchor]
+void Relocation_set_map_from_backup(int self,int param_2)
 
 {
   ostream *poVar1;
   int iVar2;
   undefined1 **local_d0 [41];
-  void *local_2c;
+  void *log_msg;
   undefined4 local_28;
   undefined4 local_24;
   
-  ceres_24f8a8((undefined4 *)(&local_2c),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x2155));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_2c)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"srmi=",5);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_bool(SUB41(poVar1,0)));
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
   std__ostream___M_insert_bool(SUB41(poVar1,0));
-  ceres_24ff84((undefined4 *)(&local_2c));
-  if ((param_2 != 0) || (*(char *)(param_1 + 0x4754) != '\0')) {
-    FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd34)));
-    if ((*(char *)(param_1 + 0x56d) != '\0') && (iVar2 = cartographer_205c38((int)(param_1)), 0 < iVar2)) {
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  if ((param_2 != 0) || (*(char *)(self + 0x4754) != '\0')) {
+    mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd34)));
+    if ((*(char *)(self + 0x56d) != '\0') && (iVar2 = cartographer_205c38((int)(self)), 0 < iVar2)) {
       cartographer_206ce8((undefined4 *)(local_d0));
-      local_2c = (__typeof__(local_2c))((void *)0x0);
+      log_msg = (__typeof__(log_msg))((void *)0x0);
       local_28 = 0;
       local_24 = 0;
-      cartographer_207eac((undefined4)(local_d0),(undefined4)(param_1 + 0x4758),(undefined4)(&local_2c),(undefined4)(param_1 + 0x4764),(undefined4)(param_1 + 0x476c));
-      *(undefined1 *)(param_1 + 0x4756) = 1;
-      *(char *)(param_1 + 0x4755) = (char)param_2;
-      if (local_2c != (void *)0x0) {
-        operator_delete(local_2c);
+      cartographer_207eac((undefined4)(local_d0),(undefined4)(self + 0x4758),(undefined4)(&log_msg),(undefined4)(self + 0x4764),(undefined4)(self + 0x476c));
+      *(undefined1 *)(self + 0x4756) = 1;
+      *(char *)(self + 0x4755) = (char)param_2;
+      if (log_msg != (void *)0x0) {
+        operator_delete(log_msg);
       }
       local_d0[0] = (__typeof__(local_d0[0]))(&PTR_FUN_00206afc_1_004649e4);
-      FUN_0006e3b0((undefined4 *)(local_d0));
+      container_dtor_6e3b0((undefined4 *)(local_d0));
     }
-    pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd34));
+    pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd34));
   }
-  *(undefined1 *)(param_1 + 0x4754) = 0;
+  *(undefined1 *)(self + 0x4754) = 0;
   return;
 }
 
-// ---- FUN_000b4ab0 @ 0xb4ab0 [anchor]
-char FUN_000b4ab0(int param_1,int param_2)
+// ---- Relocation_GetMapFromBackup @ 0xb4ab0 [anchor]
+char Relocation_GetMapFromBackup(int self,int param_2)
 
 {
   ostream *poVar1;
@@ -7699,20 +7699,20 @@ char FUN_000b4ab0(int param_1,int param_2)
   float fVar5;
   undefined1 **local_d0 [4];
   double local_c0;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd34)));
-  ceres_24f8a8((undefined4 *)(auStack_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd34)));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x19bd));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"GetMapFromBackup, m_valid_info=",0x1f);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_bool(SUB41(poVar1,0)));
   std____ostream_insert_char_std__char_traits_char(poVar1,",size=",6);
-  iVar2 = cartographer_205c38((int)(param_1));
+  iVar2 = cartographer_205c38((int)(self));
   std__ostream__operator(poVar1,iVar2);
-  ceres_24ff84((undefined4 *)(auStack_30));
-  cVar3 = *(char *)(param_1 + 0x56d);
-  if ((cVar3 == '\0') || (iVar2 = cartographer_205c38((int)(param_1)), iVar2 < 1)) {
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  cVar3 = *(char *)(self + 0x56d);
+  if ((cVar3 == '\0') || (iVar2 = cartographer_205c38((int)(self)), iVar2 < 1)) {
     cVar3 = '\0';
   }
   else {
@@ -7720,24 +7720,24 @@ char FUN_000b4ab0(int param_1,int param_2)
     cartographer_207eac((undefined4)(local_d0),(undefined4)(param_2),(undefined4)(param_2 + 0xc),(undefined4)(param_2 + 0x2c),(undefined4)(param_2 + 0x34));
     fVar5 = BITCAST(float, VCVT_S32_TO_F32(*(undefined4 *)(param_2 + 0x38),(byte)(in_fpscr >> 0x16) & 3))
     ;
-    *(float *)(param_2 + 0x24) = *(float *)(param_1 + 0xca4) / 0.05 + *(float *)(param_2 + 0x2c);
-    fVar4 = *(float *)(param_1 + 0xca8);
+    *(float *)(param_2 + 0x24) = *(float *)(self + 0xca4) / 0.05 + *(float *)(param_2 + 0x2c);
+    fVar4 = *(float *)(self + 0xca8);
     *(float *)(param_2 + 0x3c) = (float)local_c0;
     *(undefined4 *)(param_2 + 0x40) = 0;
     *(float *)(param_2 + 0x28) = (fVar5 - fVar4 / 0.05) - *(float *)(param_2 + 0x30);
     local_d0[0] = (__typeof__(local_d0[0]))(&PTR_FUN_00206afc_1_004649e4);
-    FUN_0006e3b0((undefined4 *)(local_d0));
+    container_dtor_6e3b0((undefined4 *)(local_d0));
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd34));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd34));
   return cVar3;
 }
 
-// ---- FUN_000b4c1c @ 0xb4c1c [anchor]
-void FUN_000b4c1c(int param_1,undefined4 *param_2)
+// ---- Relocation_GetCleanInfo @ 0xb4c1c [anchor]
+void Relocation_GetCleanInfo(int self,undefined4 *param_2)
 
 {
   undefined4 uVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   undefined1 *puVar3;
   undefined4 *puVar4;
   void *pvVar5;
@@ -7777,15 +7777,15 @@ void FUN_000b4c1c(int param_1,undefined4 *param_2)
   undefined4 local_30;
   undefined4 local_2c;
   
-  ceres_24f8a8((undefined4 *)(&uStack_58),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&uStack_58),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x6ef));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&uStack_58)));
-  std__operator(poVar2,"Relocation::GetCleanInfo");
-  ceres_24ff84((undefined4 *)(&uStack_58));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0x554)));
-  puVar3 = (__typeof__(puVar3))(FUN_0002a36c());
-  FUN_0007e83c((int)((int)puVar3),(undefined4 *)(param_2));
-  FUN_000a8cd8((undefined4 *)(&local_84));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&uStack_58)));
+  std__operator(log_stream,"Relocation::GetCleanInfo");
+  glog_LogMessage_dtor((undefined4 *)(&uStack_58));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0x554)));
+  puVar3 = (__typeof__(puVar3))(CommVSLAM_instance());
+  Relocation_GetCleanInfo_helper((int)((int)puVar3),(undefined4 *)(param_2));
+  SpotWfLoop_get_points((undefined4 *)(&local_84));
   param_2[0x28] = local_84;
   pvVar5 = (__typeof__(pvVar5))((void *)param_2[0x2d]);
   param_2[0x2a] = local_7c;
@@ -7843,9 +7843,9 @@ void FUN_000b4c1c(int param_1,undefined4 *param_2)
   if (local_70 != (void *)0x0) {
     operator_delete(local_70);
   }
-  puVar4 = (__typeof__(puVar4))(FUN_00029eac());
+  puVar4 = (__typeof__(puVar4))(RoomCleaning_instance());
   ppvVar8 = (__typeof__(ppvVar8))(&local_ac);
-  FUN_0010ad7c((int *)((int *)ppvVar8),(int)((int)puVar4));
+  RoomCleaning_get_room_candidate_info((int *)((int *)ppvVar8),(int)((int)puVar4));
   pvVar5 = (__typeof__(pvVar5))((void *)param_2[0x3f]);
   param_2[0x3f] = local_ac;
   param_2[0x40] = local_a8;
@@ -7884,8 +7884,8 @@ void FUN_000b4c1c(int param_1,undefined4 *param_2)
   if (local_ac != (void *)0x0) {
     operator_delete(local_ac);
   }
-  FUN_00036570((int)((int)&uStack_58));
-  FUN_0002f410((undefined4)(param_2 + 0x33),(void *)((void *)param_2[0x35]));
+  Relocation_GetCleanInfo_helper_2((int)((int)&uStack_58));
+  container_dtor_2f410((undefined4)(param_2 + 0x33),(void *)((void *)param_2[0x35]));
   uVar1 = local_44;
   puVar4 = (__typeof__(puVar4))(param_2 + 0x34);
   param_2[0x35] = 0;
@@ -7909,15 +7909,15 @@ void FUN_000b4c1c(int param_1,undefined4 *param_2)
   param_2[0x3c] = uStack_34;
   param_2[0x3d] = local_30;
   param_2[0x3e] = local_2c;
-  FUN_0002f410((undefined4)(&uStack_58),(void *)((void *)0x0));
-  puVar3 = (__typeof__(puVar3))(FUN_00029f14());
-  FUN_001133ac((int)((int)puVar3),(undefined4 *)(param_2 + 0x49));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x554));
+  container_dtor_2f410((undefined4)(&uStack_58),(void *)((void *)0x0));
+  puVar3 = (__typeof__(puVar3))(RoomCleaningManager_instance());
+  RoomCleaning_backup_clean_info((int)((int)puVar3),(undefined4 *)(param_2 + 0x49));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x554));
   return;
 }
 
-// ---- FUN_000b4e70 @ 0xb4e70 [between]
-void FUN_000b4e70(undefined4 param_1,void *param_2)
+// ---- RelocationResult_dtor @ 0xb4e70 [between]
+void RelocationResult_dtor(undefined4 param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -7953,7 +7953,7 @@ void FUN_000b4e70(undefined4 param_1,void *param_2)
                       while (pvVar1 != (void *)0x0) {
                         pvVar6 = (__typeof__(pvVar6))(*(void **)((int)pvVar1 + 0xc));
                         while (pvVar6 != (void *)0x0) {
-                          FUN_000b4e70((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
+                          RelocationResult_dtor((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
                           pvVar5 = (__typeof__(pvVar5))(*(void **)((int)pvVar6 + 8));
                           operator_delete(pvVar6);
                           pvVar6 = (__typeof__(pvVar6))(pvVar5);
@@ -7996,8 +7996,8 @@ void FUN_000b4e70(undefined4 param_1,void *param_2)
   return;
 }
 
-// ---- FUN_000b4f58 @ 0xb4f58 [between]
-void FUN_000b4f58(int *param_1,undefined4 *param_2)
+// ---- vector_string_realloc_insert @ 0xb4f58 [between]
+void vector_string_realloc_insert(int *param_1,undefined4 *param_2)
 
 {
   void *pvVar1;
@@ -8051,7 +8051,7 @@ LAB_000b4f9c:
     puVar7[1] = uVar3;
     puVar7[2] = uVar5;
     puVar7[3] = uVar12;
-    FUN_000ad040((uint *)(puVar7 + 4),(undefined1 *)(puVar10),(int)((int)(puVar10 + iVar4)));
+    string_assign_range_4((uint *)(puVar7 + 4),(undefined1 *)(puVar10),(int)((int)(puVar10 + iVar4)));
     psVar9 = (__typeof__(psVar9))((string *)*param_1);
     psVar11 = (__typeof__(psVar11))((string *)param_1[1]);
   }
@@ -8103,8 +8103,8 @@ LAB_000b4f9c:
   return;
 }
 
-// ---- FUN_000b50ac @ 0xb50ac [between]
-void FUN_000b50ac(int *param_1,undefined4 *param_2,float *param_3)
+// ---- vector_anchor_realloc_insert @ 0xb50ac [between]
+void vector_anchor_realloc_insert(int *param_1,undefined4 *param_2,float *param_3)
 
 {
   uint uVar1;
@@ -8201,8 +8201,8 @@ LAB_000b50f6:
   return;
 }
 
-// ---- FUN_000b5194 @ 0xb5194 [between]
-void FUN_000b5194(int param_1,int *param_2)
+// ---- Relocation_build_anchor_points @ 0xb5194 [between]
+void Relocation_build_anchor_points(int param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -8225,7 +8225,7 @@ void FUN_000b5194(int param_1,int *param_2)
   local_3c = (__typeof__(local_3c))((undefined4 *)0x0);
   if (iVar3 == iVar4) {
 LAB_000b528a:
-    FUN_000b3fbc((int)(param_1),(undefined4 *)(&local_44));
+    Relocation_set_anchor_points((int)(param_1),(undefined4 *)(&local_44));
     if (local_44 != (void *)0x0) {
       operator_delete(local_44);
     }
@@ -8261,57 +8261,57 @@ LAB_000b5206:
       local_48 = (fVar6 - fVar5 * 6.2831855) - 3.1415927;
       if (puVar1 != puVar2) goto LAB_000b5206;
 LAB_000b527a:
-      FUN_000b50ac((int *)((int *)&local_44),(undefined4 *)((undefined4 *)&local_60),(float *)(&local_48));
+      vector_anchor_realloc_insert((int *)((int *)&local_44),(undefined4 *)((undefined4 *)&local_60),(float *)(&local_48));
     }
     if (iVar4 == iVar3 + 0x20) goto LAB_000b528a;
     iVar3 = iVar3 + 0x20;
   } while( true );
 }
 
-// ---- FUN_000b52c0 @ 0xb52c0 [anchor]
-void FUN_000b52c0(int param_1,int *param_2,int param_3)
+// ---- Relocation_LoadCleanInfo @ 0xb52c0 [anchor]
+void Relocation_LoadCleanInfo(int self,int *param_2,int param_3)
 
 {
-  ostream *poVar1;
-  int *piVar2;
+  ostream *log_stream;
+  int *comm_vslam;
   undefined1 *puVar3;
-  undefined4 *puVar4;
+  undefined4 *room_cleaning;
   int *piVar5;
   code *pcVar6;
-  undefined4 auStack_38 [2];
+  undefined4 log_msg [2];
   void *local_30;
   
-  ceres_24f8a8((undefined4 *)(auStack_38),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x6f9));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_38)));
-  std__operator(poVar1,"Relocation::LoadCleanInfo");
-  ceres_24ff84((undefined4 *)(auStack_38));
-  piVar2 = (__typeof__(piVar2))((int *)FUN_0002a36c());
-  pcVar6 = (__typeof__(pcVar6))(*(code **)(*piVar2 + 0x1c));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"Relocation::LoadCleanInfo");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  pcVar6 = (__typeof__(pcVar6))(*(code **)(*comm_vslam + 0x1c));
   if (*(code **)(*param_2 + 0x28) == MapBuilder_vf10) {
     piVar5 = (__typeof__(piVar5))((int *)param_2[0x70]);
   }
   else {
     piVar5 = (__typeof__(piVar5))((int *)(**(code **)(*param_2 + 0x28))(param_2));
   }
-  (**(code **)(*piVar5 + 0x4c))(auStack_38,piVar5,1);
-  (*pcVar6)(piVar2,auStack_38);
-  FUN_00032354((undefined4)(auStack_38),(void *)(local_30));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0x554)));
-  puVar3 = (__typeof__(puVar3))(FUN_0002a36c());
-  FUN_0007e9c0((int)((int)puVar3),(int)(param_3));
-  FUN_000a95b8((undefined4 *)((undefined4 *)(param_3 + 0xa0)));
-  puVar4 = (__typeof__(puVar4))(FUN_00029eac());
-  FUN_00110864((int)((int)puVar4),(int *)((int *)(param_3 + 0xfc)));
-  FUN_00034374((undefined1 *)((undefined1 *)(param_3 + 0xcc)));
-  puVar3 = (__typeof__(puVar3))(FUN_00029f14());
-  FUN_001134f8((int)((int)puVar3),(undefined4 *)((undefined4 *)(param_3 + 0x124)));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x554));
+  (**(code **)(*piVar5 + 0x4c))(log_msg,piVar5,1);
+  (*pcVar6)(comm_vslam,log_msg);
+  container_dtor_32354((undefined4)(log_msg),(void *)(local_30));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0x554)));
+  puVar3 = (__typeof__(puVar3))(CommVSLAM_instance());
+  Relocation_LoadCleanInfo_helper((int)((int)puVar3),(int)(param_3));
+  SpotWfLoop_save_loops((undefined4 *)((undefined4 *)(param_3 + 0xa0)));
+  room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+  RoomCleaning_set_room_candidate_info((int)((int)room_cleaning),(int *)((int *)(param_3 + 0xfc)));
+  Relocation_LoadCleanInfo_helper_2((undefined1 *)((undefined1 *)(param_3 + 0xcc)));
+  puVar3 = (__typeof__(puVar3))(RoomCleaningManager_instance());
+  RoomCleaning_restore_clean_info((int)((int)puVar3),(undefined4 *)((undefined4 *)(param_3 + 0x124)));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x554));
   return;
 }
 
-// ---- FUN_000b53bc @ 0xb53bc [between]
-void FUN_000b53bc(int *param_1,undefined4 *param_2)
+// ---- vector_point2f_realloc_insert @ 0xb53bc [between]
+void vector_point2f_realloc_insert(int *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -8391,8 +8391,8 @@ LAB_000b5414:
   return;
 }
 
-// ---- FUN_000b54b8 @ 0xb54b8 [between]
-void FUN_000b54b8(int *param_1,undefined4 *param_2)
+// ---- vector_point2f_push_back @ 0xb54b8 [between]
+void vector_point2f_push_back(int *param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -8401,7 +8401,7 @@ void FUN_000b54b8(int *param_1,undefined4 *param_2)
   
   puVar3 = (__typeof__(puVar3))((undefined4 *)param_1[1]);
   if (puVar3 == (undefined4 *)param_1[2]) {
-    FUN_000b53bc((int *)(param_1),(undefined4 *)(param_2));
+    vector_point2f_realloc_insert((int *)(param_1),(undefined4 *)(param_2));
     return;
   }
   if (puVar3 != (undefined4 *)0x0) {
@@ -8415,12 +8415,12 @@ void FUN_000b54b8(int *param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000b54dc @ 0xb54dc [anchor]
-undefined4 * FUN_000b54dc(undefined4 *param_1,undefined4 param_2,int param_3)
+// ---- Relocation_ranges_to_point_cloud @ 0xb54dc [anchor]
+undefined4 * Relocation_ranges_to_point_cloud(undefined4 *self,undefined4 param_2,int param_3)
 
 {
   void *pvVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   float *pfVar3;
   float fVar4;
   float fVar5;
@@ -8430,14 +8430,14 @@ undefined4 * FUN_000b54dc(undefined4 *param_1,undefined4 param_2,int param_3)
   float __x;
   float local_78;
   float local_74;
-  undefined4 auStack_70 [2];
+  undefined4 log_msg [2];
   void *local_68;
   float *local_64;
   float *local_60;
   void *local_5c;
   undefined4 local_58;
   undefined4 local_54;
-  float local_50;
+  float log_msg_2;
   undefined4 *local_4c;
   float local_48;
   undefined4 local_44;
@@ -8454,7 +8454,7 @@ undefined4 * FUN_000b54dc(undefined4 *param_1,undefined4 param_2,int param_3)
   do {
     fVar8 = *pfVar3;
     pfVar3 = (__typeof__(pfVar3))(pfVar3 + 1);
-    fVar4 = FUN_000a2ae0();
+    fVar4 = robot_cfg_width_mm();
     if ((fVar8 <= fVar4 / 2000.0) || (*(float *)(param_3 + 0x20) < fVar8)) {
 LAB_000b5518:
       fVar4 = *(float *)(param_3 + 0x18);
@@ -8468,29 +8468,29 @@ LAB_000b5518:
       fVar5 = (local_74 * 0.0 + fVar5) * fVar7;
       local_4c = (__typeof__(local_4c))(
                  BITCAST(undefined4 *, (fVar4 * fVar7 + (local_78 + fVar6) * fVar7 + (local_74 + fVar6) * fVar8)));
-      local_50 = fVar5 + (fVar6 - local_74) * fVar7 + fVar8 * (local_78 + fVar6);
+      log_msg_2 = fVar5 + (fVar6 - local_74) * fVar7 + fVar8 * (local_78 + fVar6);
       local_48 = fVar5 + (local_78 + (1.0 - local_78)) * fVar7 + fVar8 * fVar4;
       if (local_64 != local_60) {
         if (local_64 != (float *)0x0) {
-          *local_64 = local_50;
+          *local_64 = log_msg_2;
           local_64[1] = BITCAST(float, local_4c);
           local_64[2] = local_48;
         }
         local_64 = (__typeof__(local_64))(local_64 + 3);
         goto LAB_000b5518;
       }
-      FUN_000b53bc((int *)((int *)&local_68),(undefined4 *)(&local_50));
+      vector_point2f_realloc_insert((int *)((int *)&local_68),(undefined4 *)(&log_msg_2));
       fVar4 = *(float *)(param_3 + 0x18);
     }
     __x = __x + fVar4;
     if (pfVar3 == (float *)(param_3 + 0x5c4)) {
-      ceres_24f8a8((undefined4 *)(auStack_70),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x800));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_70)));
-      std____ostream_insert_char_std__char_traits_char(poVar2,",xcount=",8);
-      std__ostream___M_insert_unsigned_long((ulong)poVar2);
-      ceres_24ff84((undefined4 *)(auStack_70));
-      local_50 = 0.075;
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,",xcount=",8);
+      std__ostream___M_insert_unsigned_long((ulong)log_stream);
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
+      log_msg_2 = 0.075;
       local_48 = 1.4013e-45;
       local_3c = 0x3f800000;
       local_4c = (__typeof__(local_4c))(local_34);
@@ -8498,7 +8498,7 @@ LAB_000b5518:
       local_40 = 0;
       local_38 = 0;
       local_34[0] = 0;
-      cartographer_218d10((undefined4 *)(&local_5c),(int)((int)&local_50),(int *)((int *)&local_68),(int)(1));
+      cartographer_218d10((undefined4 *)(&local_5c),(int)((int)&log_msg_2),(int *)((int *)&local_68),(int)(1));
       pvVar1 = (__typeof__(pvVar1))(local_68);
       local_64 = (__typeof__(local_64))((float *)local_58);
       local_68 = (__typeof__(local_68))(local_5c);
@@ -8509,23 +8509,23 @@ LAB_000b5518:
       if ((pvVar1 != (void *)0x0) && (operator_delete(pvVar1), local_5c != (void *)0x0)) {
         operator_delete(local_5c);
       }
-      FUN_000b3d08((undefined4 *)(&local_4c));
-      ceres_24f8a8((undefined4 *)(&local_50),
+      vector_dtor_6((undefined4 *)(&local_4c));
+      glog_LogMessage_ctor((undefined4 *)(&log_msg_2),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x812));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_50)));
-      std____ostream_insert_char_std__char_traits_char(poVar2,"point_cloud size=",0x11);
-      std__ostream___M_insert_unsigned_long((ulong)poVar2);
-      ceres_24ff84((undefined4 *)(&local_50));
-      *param_1 = local_68;
-      param_1[1] = local_64;
-      param_1[2] = local_60;
-      return (undefined4 *)(param_1);
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_2)));
+      std____ostream_insert_char_std__char_traits_char(log_stream,"point_cloud size=",0x11);
+      std__ostream___M_insert_unsigned_long((ulong)log_stream);
+      glog_LogMessage_dtor((undefined4 *)(&log_msg_2));
+      *self = local_68;
+      self[1] = local_64;
+      self[2] = local_60;
+      return (undefined4 *)(self);
     }
   } while( true );
 }
 
-// ---- FUN_000b5700 @ 0xb5700 [between]
-undefined8 FUN_000b5700(undefined4 param_1,int param_2)
+// ---- Relocation_point_cloud_extent @ 0xb5700 [between]
+undefined8 Relocation_point_cloud_extent(undefined4 param_1,int param_2)
 
 {
   uint uVar1;
@@ -8588,7 +8588,7 @@ LAB_000b5734:
       local_50 = fVar7 + (fVar8 - local_6c) * fVar9 + fVar10 * (local_70 + fVar8);
       local_48 = fVar7 + (local_70 + (1.0 - local_70)) * fVar9 + fVar10 * fVar6;
       if (local_64 == local_60) {
-        FUN_000b53bc((int *)((int *)&local_68),(undefined4 *)(&local_50));
+        vector_point2f_realloc_insert((int *)((int *)&local_68),(undefined4 *)(&local_50));
         goto LAB_000b5734;
       }
       if (local_64 != (float *)0x0) {
@@ -8620,7 +8620,7 @@ LAB_000b5734:
       if ((pfVar5 != (float *)0x0) && (operator_delete(pfVar5), local_5c != (float *)0x0)) {
         operator_delete(local_5c);
       }
-      FUN_000b3d08((undefined4 *)(&local_4c));
+      vector_dtor_6((undefined4 *)(&local_4c));
       local_50 = 0.0;
       fVar11 = local_50;
       if (local_68 != local_64) {
@@ -8645,8 +8645,8 @@ LAB_000b5734:
   } while( true );
 }
 
-// ---- FUN_000b58dc @ 0xb58dc [between]
-void FUN_000b58dc(int *param_1,undefined4 *param_2)
+// ---- vector_scored_pose_realloc_insert @ 0xb58dc [between]
+void vector_scored_pose_realloc_insert(int *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -8777,8 +8777,8 @@ LAB_000b5934:
   return;
 }
 
-// ---- FUN_000b5a60 @ 0xb5a60 [between]
-void FUN_000b5a60(int *param_1,undefined4 *param_2)
+// ---- vector_scored_pose_push_back @ 0xb5a60 [between]
+void vector_scored_pose_push_back(int *param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -8795,7 +8795,7 @@ void FUN_000b5a60(int *param_1,undefined4 *param_2)
   
   puVar5 = (__typeof__(puVar5))((undefined4 *)param_1[1]);
   if (puVar5 == (undefined4 *)param_1[2]) {
-    FUN_000b58dc((int *)(param_1),(undefined4 *)(param_2));
+    vector_scored_pose_realloc_insert((int *)(param_1),(undefined4 *)(param_2));
     return;
   }
   if (puVar5 != (undefined4 *)0x0) {
@@ -8832,8 +8832,8 @@ void FUN_000b5a60(int *param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000b5ac0 @ 0xb5ac0 [between]
-void FUN_000b5ac0(int *param_1,undefined4 *param_2)
+// ---- vector_pose_realloc_insert_3 @ 0xb5ac0 [between]
+void vector_pose_realloc_insert_3(int *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -8917,8 +8917,8 @@ LAB_000b5b08:
   return;
 }
 
-// ---- FUN_000b5ba8 @ 0xb5ba8 [between]
-void FUN_000b5ba8(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+// ---- transform_point @ 0xb5ba8 [between]
+void transform_point(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 uVar1;
@@ -8926,7 +8926,7 @@ void FUN_000b5ba8(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
   
   puVar2 = (__typeof__(puVar2))((undefined4 *)param_1[1]);
   if (puVar2 == (undefined4 *)param_1[2]) {
-    FUN_000719f4((undefined4 *)(param_1),(undefined4 *)(param_2),(undefined4 *)(param_3));
+    vector_realloc_insert_719f4((undefined4 *)(param_1),(undefined4 *)(param_2),(undefined4 *)(param_3));
     return;
   }
   uVar1 = *param_3;
@@ -8938,8 +8938,8 @@ void FUN_000b5ba8(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
   return;
 }
 
-// ---- FUN_000b5bcc @ 0xb5bcc [between]
-void FUN_000b5bcc(int *param_1,undefined4 *param_2)
+// ---- vector_cell_realloc_insert_3 @ 0xb5bcc [between]
+void vector_cell_realloc_insert_3(int *param_1,undefined4 *param_2)
 
 {
   void *pvVar1;
@@ -9010,8 +9010,8 @@ LAB_000b5c14:
   return;
 }
 
-// ---- FUN_000b5c94 @ 0xb5c94 [between]
-void FUN_000b5c94(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_line_realloc_insert_3 @ 0xb5c94 [between]
+void vector_line_realloc_insert_3(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -9076,8 +9076,8 @@ LAB_000b5cd8:
   return;
 }
 
-// ---- FUN_000b5d30 @ 0xb5d30 [between]
-void FUN_000b5d30(undefined4 *param_1,uint param_2)
+// ---- vector_constraint_default_append @ 0xb5d30 [between]
+void vector_constraint_default_append(undefined4 *param_1,uint param_2)
 
 {
   undefined4 uVar1;
@@ -9203,8 +9203,8 @@ LAB_000b5dd2:
   return;
 }
 
-// ---- FUN_000b5edc @ 0xb5edc [between]
-void FUN_000b5edc(undefined4 param_1,void *param_2)
+// ---- ConstraintResults_dtor @ 0xb5edc [between]
+void ConstraintResults_dtor(undefined4 param_1,void *param_2)
 
 {
   void *pvVar1;
@@ -9240,7 +9240,7 @@ void FUN_000b5edc(undefined4 param_1,void *param_2)
                       while (pvVar1 != (void *)0x0) {
                         pvVar6 = (__typeof__(pvVar6))(*(void **)((int)pvVar1 + 0xc));
                         while (pvVar6 != (void *)0x0) {
-                          FUN_000b5edc((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
+                          ConstraintResults_dtor((undefined4)(param_1),(void *)(*(void **)((int)pvVar6 + 0xc)));
                           pvVar5 = (__typeof__(pvVar5))(*(void **)((int)pvVar6 + 8));
                           operator_delete(pvVar6);
                           pvVar6 = (__typeof__(pvVar6))(pvVar5);
@@ -9283,8 +9283,8 @@ void FUN_000b5edc(undefined4 param_1,void *param_2)
   return;
 }
 
-// ---- FUN_000b5fc4 @ 0xb5fc4 [between]
-void FUN_000b5fc4(int *param_1)
+// ---- vector_constraint_grow @ 0xb5fc4 [between]
+void vector_constraint_grow(int *param_1)
 
 {
   int iVar1;
@@ -9419,8 +9419,8 @@ LAB_000b601e:
   return;
 }
 
-// ---- FUN_000b6188 @ 0xb6188 [between]
-void FUN_000b6188(int *param_1,undefined4 *param_2)
+// ---- vector_int_push_back_4 @ 0xb6188 [between]
+void vector_int_push_back_4(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -9473,8 +9473,8 @@ LAB_000b61e0:
   return;
 }
 
-// ---- FUN_000b6208 @ 0xb6208 [between]
-int * FUN_000b6208(int *param_1,int param_2)
+// ---- vector_int_push_back_wrapper @ 0xb6208 [between]
+int * vector_int_push_back_wrapper(int *param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -9496,7 +9496,7 @@ int * FUN_000b6208(int *param_1,int param_2)
       local_20 = *(undefined4 *)(iVar3 + 8);
       local_1c = *(undefined4 *)(iVar3 + 0xc);
       if (puVar2 == puVar1) {
-        FUN_000b6188((int *)(param_1),(undefined4 *)(&local_20));
+        vector_int_push_back_4((int *)(param_1),(undefined4 *)(&local_20));
       }
       else {
         if (puVar2 != (undefined4 *)0x0) {
@@ -9514,8 +9514,8 @@ int * FUN_000b6208(int *param_1,int param_2)
   return (int *)(param_1);
 }
 
-// ---- FUN_000b626c @ 0xb626c [between]
-void FUN_000b626c(int *param_1,undefined4 *param_2)
+// ---- vector_area_realloc_insert @ 0xb626c [between]
+void vector_area_realloc_insert(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -9583,10 +9583,10 @@ LAB_000b62f4:
   return;
 }
 
-// ---- FUN_000b6324 @ 0xb6324 [anchor]
+// ---- Relocation_check_wrong_map_area @ 0xb6324 [anchor]
 /* REVIEW(float-cast): pcode has 0 int->float and 2 float->int reinterpret casts; rewrote 2 and 2 */
 
-int FUN_000b6324(int *param_1,uint param_2,uint *param_3)
+int Relocation_check_wrong_map_area(int *self,uint param_2,uint *param_3)
 
 {
   float *pfVar1;
@@ -9609,7 +9609,7 @@ int FUN_000b6324(int *param_1,uint param_2,uint *param_3)
   float fVar16;
   uint *local_58;
   uint local_54;
-  uint local_48;
+  uint log_msg;
   uint uStack_44;
   float local_40;
   float local_3c;
@@ -9618,26 +9618,26 @@ int FUN_000b6324(int *param_1,uint param_2,uint *param_3)
   
   fVar2 = BITCAST(float, in_d0);
   fVar16 = BITCAST(float, ((ulonglong)in_d0 >> 0x20));
-  ceres_24f8a8((undefined4 *)(&local_48),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x22e0));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_48)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"check area=",0xb);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_double((double)fVar16));
   std____ostream_insert_char_std__char_traits_char(poVar3,", count=",8);
   std__ostream__operator(poVar3,param_2);
-  ceres_24ff84((undefined4 *)(&local_48));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   uVar4 = *param_3;
   uVar6 = param_3[1];
   if (0.59 <= fVar2) {
-    local_58 = (__typeof__(local_58))((uint *)param_1[1]);
-    local_48 = uVar4;
+    local_58 = (__typeof__(local_58))((uint *)self[1]);
+    log_msg = uVar4;
     uStack_44 = uVar6;
     local_40 = fVar2;
     local_3c = fVar16;
     local_38 = param_2;
-    if (local_58 == (uint *)param_1[2]) {
-      FUN_000b626c((int *)(param_1),(undefined4 *)(&local_48));
-      local_58 = (__typeof__(local_58))((uint *)param_1[1]);
+    if (local_58 == (uint *)self[2]) {
+      vector_area_realloc_insert((int *)(self),(undefined4 *)(&log_msg));
+      local_58 = (__typeof__(local_58))((uint *)self[1]);
     }
     else {
       if (local_58 != (uint *)0x0) {
@@ -9649,9 +9649,9 @@ int FUN_000b6324(int *param_1,uint param_2,uint *param_3)
         local_58[5] = uStack_34;
       }
       local_58 = (__typeof__(local_58))(local_58 + 6);
-      param_1[1] = (int)local_58;
+      self[1] = (int)local_58;
     }
-    __dest = (__typeof__(__dest))((uint *)*param_1);
+    __dest = (__typeof__(__dest))((uint *)*self);
     local_54 = ((int)local_58 - (int)__dest >> 3) * -0x55555555;
     iVar10 = (int)local_54 >> 2;
     puVar11 = (__typeof__(puVar11))(__dest);
@@ -9789,19 +9789,19 @@ LAB_000b660a:
           } while (puVar13 != puVar14);
           if (puVar11 == local_58) goto LAB_000b667e;
         }
-        param_1[1] = (int)puVar11;
+        self[1] = (int)puVar11;
         local_54 = ((int)puVar11 - (int)__dest >> 3) * -0x55555555;
       }
     }
 LAB_000b667e:
     if ((10 < local_54) && (puVar11 = (uint *)(puVar11 + -0x3c), __dest != puVar11)) {
       memmove(__dest,puVar11,0xf0);
-      param_1[1] = (int)__dest + (param_1[1] - (int)puVar11);
+      self[1] = (int)__dest + (self[1] - (int)puVar11);
     }
   }
-  if ((char)param_1[3] == '\0') {
-    iVar8 = *param_1;
-    iVar10 = param_1[1];
+  if ((char)self[3] == '\0') {
+    iVar8 = *self;
+    iVar10 = self[1];
     if (((iVar10 - iVar8 >> 3) * -0x55555555 == 10) && (fVar2 < 0.58)) {
       fVar16 = 0.0;
       if (iVar10 != iVar8) {
@@ -9813,17 +9813,17 @@ LAB_000b667e:
         fVar16 = (fVar16 / 10.0) * 0.9;
       }
       if (fVar2 < fVar16) {
-        ceres_24f8a8((undefined4 *)(&local_48),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                      (undefined4)(0x2305));
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_48)));
+        poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
         std__operator(poVar3,"wrong map trigger warning");
-        ceres_24ff84((undefined4 *)(&local_48));
-        FUN_000b0c10((int *)(param_1));
-        *(undefined1 *)(param_1 + 3) = 1;
+        glog_LogMessage_dtor((undefined4 *)(&log_msg));
+        Relocation_check_wrong_map((int *)(self));
+        *(undefined1 *)(self + 3) = 1;
         uVar5 = uVar6 + (0xffd2393f < uVar4);
-        param_1[4] = uVar4;
-        param_1[5] = uVar6;
+        self[4] = uVar4;
+        self[5] = uVar6;
         bVar15 = uVar5 <= uVar6;
         if (uVar6 == uVar5) {
           bVar15 = uVar4 + 3000000 <= uVar4;
@@ -9837,8 +9837,8 @@ LAB_000b667e:
     }
   }
   else {
-    uVar5 = param_1[4] + 3000000;
-    uVar7 = param_1[5] + (uint)(0xffd2393f < (uint)param_1[4]);
+    uVar5 = self[4] + 3000000;
+    uVar7 = self[5] + (uint)(0xffd2393f < (uint)self[4]);
     bVar15 = uVar6 <= uVar7;
     if (uVar7 == uVar6) {
       bVar15 = uVar4 <= uVar5;
@@ -9854,46 +9854,46 @@ LAB_000b6498:
         if (0.4 <= fVar2) {
           return iVar10 << 1;
         }
-        ceres_24f8a8((undefined4 *)(&local_48),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                      (undefined4)(0x2311));
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_48)));
+        poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
         std__operator(poVar3,"wrong map trigger error");
-        ceres_24ff84((undefined4 *)(&local_48));
+        glog_LogMessage_dtor((undefined4 *)(&log_msg));
         if (iVar10 == 0) {
           iVar10 = 4;
         }
         else {
           iVar10 = 6;
         }
-        *(undefined1 *)(param_1 + 3) = 0;
-        param_1[1] = *param_1;
-        param_1[4] = 0;
-        param_1[5] = 0;
+        *(undefined1 *)(self + 3) = 0;
+        self[1] = *self;
+        self[4] = 0;
+        self[5] = 0;
         return iVar10;
       }
     }
     else {
-      *(undefined1 *)(param_1 + 3) = 0;
-      param_1[4] = 0;
-      param_1[5] = 0;
-      param_1[1] = *param_1;
+      *(undefined1 *)(self + 3) = 0;
+      self[4] = 0;
+      self[5] = 0;
+      self[1] = *self;
     }
   }
   return 0;
 }
 
-// ---- FUN_000b67a0 @ 0xb67a0 [anchor]
+// ---- Relocation_check_point_cloud @ 0xb67a0 [anchor]
 /* REVIEW(float-cast): pcode has 2 int->float and 0 float->int reinterpret casts; rewrote 11 and 0 */
 
-float FUN_000b67a0(undefined4 param_1,int *param_2,int param_3)
+float Relocation_check_point_cloud(undefined4 param_1,int *param_2,int param_3)
 
 {
   int *piVar1;
   byte bVar2;
   uint uVar3;
   int *piVar4;
-  ostream *poVar5;
+  ostream *log_stream;
   float *pfVar6;
   int iVar7;
   int iVar8;
@@ -9919,8 +9919,8 @@ float FUN_000b67a0(undefined4 param_1,int *param_2,int param_3)
   float fVar26;
   int local_a4;
   int local_a0;
-  undefined4 auStack_9c [2];
-  int local_94 [2];
+  undefined4 log_msg [2];
+  int log_msg_2 [2];
   void *local_8c;
   int local_88;
   undefined4 local_84;
@@ -9968,9 +9968,9 @@ float FUN_000b67a0(undefined4 param_1,int *param_2,int param_3)
       piVar13 = (__typeof__(piVar13))(local_70);
       if (uVar3 == 0) {
         if (uVar10 == 0) {
-          FUN_000b54b8((int *)((int *)&local_8c),(undefined4 *)(pfVar17));
+          vector_point2f_push_back((int *)((int *)&local_8c),(undefined4 *)(pfVar17));
           if (local_64 == local_60) {
-            FUN_00033a18((int *)((int *)&local_68),(undefined4 *)(&local_a0));
+            vector_realloc_insert_33a18((int *)((int *)&local_68),(undefined4 *)(&local_a0));
           }
           else {
             if (local_64 != (int *)0x0) {
@@ -9994,10 +9994,10 @@ float FUN_000b67a0(undefined4 param_1,int *param_2,int param_3)
         fVar21 = *(float *)(iVar18 + -0xc) - *pfVar17;
         in_fpscr = in_fpscr & 0xfffffff;
         if (fVar22 * fVar22 + fVar21 * fVar21 < 0.275625) {
-          FUN_000b54b8((int *)((int *)&local_80),(undefined4 *)(pfVar17));
+          vector_point2f_push_back((int *)((int *)&local_80),(undefined4 *)(pfVar17));
           local_a4 = local_a4 + 1;
           if (local_70 == local_6c) {
-            FUN_00033a18((int *)((int *)&local_74),(undefined4 *)(&local_a4));
+            vector_realloc_insert_33a18((int *)((int *)&local_74),(undefined4 *)(&local_a4));
             iVar19 = local_88 - (int)local_8c;
             goto LAB_000b6c50;
           }
@@ -10033,9 +10033,9 @@ float FUN_000b67a0(undefined4 param_1,int *param_2,int param_3)
           bVar20 = true;
         }
         if (bVar20) {
-          FUN_000b54b8((int *)((int *)&local_8c),(undefined4 *)(pfVar17));
+          vector_point2f_push_back((int *)((int *)&local_8c),(undefined4 *)(pfVar17));
           if (local_64 == local_60) {
-            FUN_00033a18((int *)((int *)&local_68),(undefined4 *)(&local_a0));
+            vector_realloc_insert_33a18((int *)((int *)&local_68),(undefined4 *)(&local_a0));
           }
           else {
             if (local_64 != (int *)0x0) {
@@ -10254,11 +10254,11 @@ LAB_000b6ca0:
   uVar10 = uVar3 | (uint)(BITCAST(float, uVar24) <= 0.0) << 0x1d;
   if (!(bool)((byte)(uVar10 >> 0x1d) & 1) || SUB41(uVar3 >> 0x1e,0)) {
 LAB_000b6e1e:
-    ceres_24f8a8((undefined4 *)(auStack_9c),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1863));
-    poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)auStack_9c)));
-    std__operator(poVar5,"1.check_point_cloud:area check failed!!!");
-    ceres_24ff84((undefined4 *)(auStack_9c));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,"1.check_point_cloud:area check failed!!!");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     if (param_3 == 0) {
       fVar21 = -1.0;
       goto LAB_000b6d76;
@@ -10286,18 +10286,18 @@ LAB_000b6cb0:
       bVar2 = (byte)(uVar14 >> 0x18);
       if (((bool)(bVar2 >> 6 & 1) || bVar2 >> 7 != ((byte)(uVar10 >> 0x1c) & 1)) &&
          (uVar10 = uVar3, 0.0225 <= fVar22)) {
-        local_94[0] = 0x169;
-        local_94[0] = FUN_000ae96c((undefined4)(param_1),(float *)(pfVar17));
+        log_msg_2[0] = 0x169;
+        log_msg_2[0] = Relocation_angle_bin((undefined4)(param_1),(float *)(pfVar17));
         uVar10 = uVar3;
-        if (local_94[0] != -1) {
+        if (log_msg_2[0] != -1) {
           if (local_54 == piVar13) {
-            FUN_00033a18((int *)((int *)&local_5c),(undefined4 *)(local_94));
+            vector_realloc_insert_33a18((int *)((int *)&local_5c),(undefined4 *)(log_msg_2));
             piVar13 = (__typeof__(piVar13))(local_58);
             uVar10 = uVar3;
           }
           else {
             if (piVar13 != (int *)0x0) {
-              *piVar13 = local_94[0];
+              *piVar13 = log_msg_2[0];
             }
             local_58 = (__typeof__(local_58))(piVar13 + 1);
             piVar13 = (__typeof__(piVar13))(local_58);
@@ -10316,13 +10316,13 @@ LAB_000b6cb0:
                             (((int)pfVar17 - (int)pfVar12 >> 2) * -0x55555555,
                              (byte)(uVar10 >> 0x16) & 3));
   if ((BITCAST(float, (in_d0 >> 0x20)) <= fVar22 / fVar23) && (fVar21 < 20.0)) {
-    ceres_24f8a8((undefined4 *)(local_94),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                  (undefined4)(0x1887));
-    poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)local_94)));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
     std____ostream_insert_char_std__char_traits_char
-              (poVar5,"2.check_point_cloud:Nearby_point rate",0x25);
+              (log_stream,"2.check_point_cloud:Nearby_point rate",0x25);
     std__ostream___M_insert_double((double)(fVar22 / fVar23));
-    ceres_24ff84((undefined4 *)(local_94));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
     if (param_3 == 0) {
       fVar21 = -1.0;
     }
@@ -10346,8 +10346,8 @@ LAB_000b6d76:
   return fVar21;
 }
 
-// ---- FUN_000b6ef4 @ 0xb6ef4 [between]
-float FUN_000b6ef4(undefined4 param_1,int param_2)
+// ---- Relocation_point_cloud_quality @ 0xb6ef4 [between]
+float Relocation_point_cloud_quality(undefined4 param_1,int param_2)
 
 {
   void *pvVar1;
@@ -10400,7 +10400,7 @@ LAB_000b6f2a:
     local_50 = fVar4 + (fVar5 - local_6c) * fVar6 + fVar7 * (local_70 + fVar5);
     local_48 = fVar4 + (local_70 + (1.0 - local_70)) * fVar6 + fVar7 * fVar3;
     if (local_64 == local_60) {
-      FUN_000b53bc((int *)((int *)&local_68),(undefined4 *)(&local_50));
+      vector_point2f_realloc_insert((int *)((int *)&local_68),(undefined4 *)(&local_50));
       goto LAB_000b6f2a;
     }
     if (local_64 != (float *)0x0) {
@@ -10431,8 +10431,8 @@ LAB_000b6fea:
   if ((pvVar1 != (void *)0x0) && (operator_delete(pvVar1), local_5c != (void *)0x0)) {
     operator_delete(local_5c);
   }
-  FUN_000b3d08((undefined4 *)(&local_4c));
-  fVar8 = FUN_000b67a0((undefined4)(param_1),(int *)((int *)&local_68),(int)(0));
+  vector_dtor_6((undefined4 *)(&local_4c));
+  fVar8 = Relocation_check_point_cloud((undefined4)(param_1),(int *)((int *)&local_68),(int)(0));
   if ((uint)(((int)local_64 - (int)local_68 >> 2) * -0x55555555) < 0x5a) {
     fVar8 = -1.0;
   }
@@ -10442,12 +10442,12 @@ LAB_000b6fea:
   return fVar8;
 }
 
-// ---- FUN_000b70b8 @ 0xb70b8 [anchor]
+// ---- Relocation_calc_score_with_dda @ 0xb70b8 [anchor]
 /* WARNING: Instruction at (ram,0x000b7698) overlaps instruction at (ram,0x000b7696)
     */
 
 undefined4
-FUN_000b70b8(float param_1,undefined4 param_2,int *param_3,int param_4,double *param_5,
+Relocation_calc_score_with_dda(float param_1,undefined4 param_2,int *param_3,int param_4,double *param_5,
             float *param_6,undefined4 *param_7)
 
 {
@@ -10460,7 +10460,7 @@ FUN_000b70b8(float param_1,undefined4 param_2,int *param_3,int param_4,double *p
   undefined1 uVar7;
   uint uVar8;
   void *pvVar9;
-  ostream *poVar10;
+  ostream *log_stream;
   long lVar11;
   string *psVar12;
   uint uVar13;
@@ -10607,7 +10607,7 @@ FUN_000b70b8(float param_1,undefined4 param_2,int *param_3,int param_4,double *p
   do {
     fVar37 = *pfVar23;
     pfVar23 = (__typeof__(pfVar23))(pfVar23 + 1);
-    fVar29 = FUN_000a2ae0();
+    fVar29 = robot_cfg_width_mm();
     uVar28 = uVar28 & 0xfffffff;
     if ((fVar29 / 2000.0 <= fVar37) &&
        (uVar13 = uVar28 | (uint)(fVar37 < 6.0) << 0x1f | (uint)(fVar37 == 6.0) << 0x1e,
@@ -10620,7 +10620,7 @@ FUN_000b70b8(float param_1,undefined4 param_2,int *param_3,int param_4,double *p
       local_f8 = (__typeof__(local_f8))((undefined8 *)(int)((local_168 * fVar37) / fVar44 + fVar29));
       local_d8 = (uint)(-(fVar37 * local_164) / fVar44 + fVar41);
       if (local_138 == local_134) {
-        FUN_000719f4((undefined4 *)(&local_13c),(undefined4 *)(&local_f8),(undefined4 *)(&local_d8));
+        vector_realloc_insert_719f4((undefined4 *)(&local_13c),(undefined4 *)(&local_f8),(undefined4 *)(&local_d8));
       }
       else {
         if (local_138 != (undefined4 *)0x0) {
@@ -10661,7 +10661,7 @@ FUN_000b70b8(float param_1,undefined4 param_2,int *param_3,int param_4,double *p
             fVar40 = hypotf(fVar32 - fVar29,fVar38 - fVar41);
             uVar13 = uVar28 & 0xfffffff;
             if (1.0 - fVar36 < 0.5) {
-              fVar36 = FUN_000a2ae0();
+              fVar36 = robot_cfg_width_mm();
               fVar36 = fVar36 / 2000.0 + fVar36 / 2000.0;
               uVar28 = uVar13 & 0xfffffff;
               uVar15 = uVar28 | (uint)(fVar40 < fVar36) << 0x1f | (uint)(fVar40 == fVar36) << 0x1e;
@@ -10669,14 +10669,14 @@ FUN_000b70b8(float param_1,undefined4 param_2,int *param_3,int param_4,double *p
               bVar2 = (byte)(uVar15 >> 0x18);
               if (!(bool)(bVar2 >> 6 & 1) && bVar2 >> 7 == ((byte)(uVar13 >> 0x1c) & 1)) {
                 if (fVar39 <= fVar37) {
-                  FUN_000b5ba8((undefined4 *)(&local_148),(undefined4 *)(&local_a0),(undefined4 *)(&local_9c));
+                  transform_point((undefined4 *)(&local_148),(undefined4 *)(&local_a0),(undefined4 *)(&local_9c));
                 }
                 else {
-                  FUN_000b5ba8((undefined4 *)(&local_148),(undefined4 *)(&local_f8),(undefined4 *)(&local_d8));
+                  transform_point((undefined4 *)(&local_148),(undefined4 *)(&local_f8),(undefined4 *)(&local_d8));
                 }
                 unaff_r8 = (__typeof__(unaff_r8))(&local_f8);
-                FUN_000b5ba8((undefined4 *)(&local_154),(undefined4 *)(unaff_r8),(undefined4 *)(&local_d8));
-                FUN_000b5ba8((undefined4 *)(&local_160),(undefined4 *)(&local_a0),(undefined4 *)(&local_9c));
+                transform_point((undefined4 *)(&local_154),(undefined4 *)(unaff_r8),(undefined4 *)(&local_d8));
+                transform_point((undefined4 *)(&local_160),(undefined4 *)(&local_a0),(undefined4 *)(&local_9c));
                 break;
               }
             }
@@ -10868,7 +10868,7 @@ LAB_000b779c:
           local_130 = (__typeof__(local_130))((void *)0x0);
           local_12c = (__typeof__(local_12c))((undefined1 *)0x0);
           local_128 = (__typeof__(local_128))((undefined1 *)0x0);
-          FUN_0002daec((undefined4 *)(ppvVar24),(uint)(*(int *)(uVar8 + 0x34) * *(int *)(uVar8 + 0x30)));
+          vector_realloc_insert_2daec((undefined4 *)(ppvVar24),(uint)(*(int *)(uVar8 + 0x34) * *(int *)(uVar8 + 0x30)));
           pvVar22 = (__typeof__(pvVar22))(*(void **)(uVar8 + 0x34));
           local_a0 = (__typeof__(local_a0))((void *)0x0);
           local_98 = *(int *)(uVar8 + 0x30) + -1;
@@ -10903,7 +10903,7 @@ LAB_000b78de:
               local_d8 = CONCAT31(PARTIAL3(local_d8,1),0x80);
               if (local_12c != local_128) goto LAB_000b78de;
 LAB_000b7bac:
-              FUN_00033be4((int *)((int *)ppvVar24),(undefined1 *)((undefined1 *)&local_d8));
+              vector_emplace_back_aux_33be4((int *)((int *)ppvVar24),(undefined1 *)((undefined1 *)&local_d8));
             }
             if ((int)local_90 < local_98) {
               local_90 = (__typeof__(local_90))((void *)((int)local_90 + 1));
@@ -10994,7 +10994,7 @@ LAB_000b7bac:
           local_e8 = 0;
           local_e0 = 0;
           opencv_2c5194((uint *)(&local_d8),(uint *)((uint *)&local_110),(uint)(3),(undefined4)((string *)&local_f8),(int)(-1),(int)(8),(uint)(0));
-          FUN_000ad2e4((uint *)((uint *)&local_110),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)((char)*param_7));
+          string_format((uint *)((uint *)&local_110),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)((char)*param_7));
           psVar12 = (__typeof__(psVar12))((string *)std____cxx11__string__insert((uint)&local_110,(char *)0x0));
           std____cxx11__string__string((string *)&local_f8,psVar12);
           opencv_28297c((undefined4 *)(aiStack_124),(undefined4)(&local_d8));
@@ -11005,16 +11005,16 @@ LAB_000b7bac:
           if (local_110 != &local_108) {
             operator_delete(local_110);
           }
-          ceres_24f8a8((undefined4 *)((undefined4 *)&local_f8),
+          glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_f8),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0xa35));
-          poVar10 = (__typeof__(poVar10))((ostream *)ceres_24ffcc((int)((int)&local_f8)));
+          log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&local_f8)));
           std____ostream_insert_char_std__char_traits_char
-                    (poVar10,"calc_score_with_dda score: ",0x1b);
+                    (log_stream,"calc_score_with_dda score: ",0x1b);
           std__ostream___M_insert_double((double)*param_6);
-          ceres_24ff84((undefined4 *)((undefined4 *)&local_f8));
-          FUN_00050150((int)((int)&local_a0));
-          FUN_00050150((int)((int)&local_d8));
+          glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_f8));
+          cv_Mat_release_2((int)((int)&local_a0));
+          cv_Mat_release_2((int)((int)&local_d8));
           if (local_130 != (void *)0x0) {
             operator_delete(local_130);
           }
@@ -11038,19 +11038,19 @@ LAB_000b7bac:
   } while( true );
   if ((int)local_90 < 0) {
 LAB_000b7696_plus2:
-    glog_2524a8((undefined4 *)(aiStack_124),
+    glog_LogMessageFatal_ctor((undefined4 *)(aiStack_124),
                 (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xa26));
-    poVar10 = (__typeof__(poVar10))((ostream *)ceres_24ffcc((int)((int)aiStack_124)));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)aiStack_124)));
     std____ostream_insert_char_std__char_traits_char
-              (poVar10,"Check failed: probability_grid->limits().Contains(xy_index) ",0x3c);
-    glog_2524ee((undefined4)(aiStack_124));
+              (log_stream,"Check failed: probability_grid->limits().Contains(xy_index) ",0x3c);
+    glog_LogMessageFatal_dtor((undefined4)(aiStack_124));
     goto LAB_000b74a4;
   }
   goto LAB_000b785a;
 }
 
-// ---- FUN_000b7c68 @ 0xb7c68 [anchor]
-undefined4 * FUN_000b7c68(undefined4 *param_1,undefined4 param_2,int param_3,int param_4)
+// ---- Relocation_create_probability_grid @ 0xb7c68 [anchor]
+undefined4 * Relocation_create_probability_grid(undefined4 *self,undefined4 param_2,int param_3,int param_4)
 
 {
   int *piVar1;
@@ -11058,7 +11058,7 @@ undefined4 * FUN_000b7c68(undefined4 *param_1,undefined4 param_2,int param_3,int
   bool bVar3;
   int iVar4;
   long lVar5;
-  ostream *poVar6;
+  ostream *log_stream;
   int *piVar7;
   undefined4 uVar8;
   undefined4 uVar9;
@@ -11075,32 +11075,32 @@ undefined4 * FUN_000b7c68(undefined4 *param_1,undefined4 param_2,int param_3,int
   int *local_5c;
   undefined1 *local_58;
   undefined1 *local_54;
-  int local_50 [3];
+  int log_msg [3];
   int local_44;
   int local_40;
   int local_3c;
   
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
+  *self = 0;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  self[4] = 0;
+  self[5] = 0;
+  self[6] = 0;
+  self[7] = 0;
+  self[8] = 0;
+  self[0xd] = 0;
+  self[0xe] = 0;
   iVar4 = cartographer_205c38((int)(param_3));
   if (iVar4 == 0) {
-    ceres_24f8a8((undefined4 *)(local_50),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                  (undefined4)(0x418));
-    poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)local_50)));
-    std__operator(poVar6," empty gridmap");
-    ceres_24ff84((undefined4 *)(local_50));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream," empty gridmap");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
   else {
-    FUN_000b3e80((undefined4 *)(&local_5c));
+    ProbabilityGrid_new((undefined4 *)(&local_5c));
     piVar2 = (__typeof__(piVar2))(local_5c);
     if (param_4 != 0) {
       cartographer_2057f8((int)((int)local_5c));
@@ -11113,12 +11113,12 @@ undefined4 * FUN_000b7c68(undefined4 *param_1,undefined4 param_2,int param_3,int
       local_5c = (__typeof__(local_5c))((int *)0x0);
       local_58 = (__typeof__(local_58))((undefined1 *)0x0);
       local_54 = (__typeof__(local_54))((undefined1 *)0x0);
-      FUN_0002daec((undefined4 *)(&local_5c),(uint)(iVar10 * iVar11));
+      vector_realloc_insert_2daec((undefined4 *)(&local_5c),(uint)(iVar10 * iVar11));
       iVar4 = piVar1[0xd];
-      local_50[2] = piVar1[0xc] + -1;
+      log_msg[2] = piVar1[0xc] + -1;
       local_44 = iVar4 + -1;
-      local_50[0] = 0;
-      local_50[1] = 0;
+      log_msg[0] = 0;
+      log_msg[1] = 0;
       local_40 = 0;
       local_3c = 0;
       do {
@@ -11126,18 +11126,18 @@ undefined4 * FUN_000b7c68(undefined4 *param_1,undefined4 param_2,int param_3,int
           dVar13 = *(double *)(piVar1 + 8);
           dVar14 = *(double *)(piVar1 + 10);
           dVar16 = BITCAST(double, VCVT_S32_TO_F64(iVar10,(byte)(in_fpscr >> 0x16) & 3));
-          piVar7 = (__typeof__(piVar7))((int *)*param_1);
+          piVar7 = (__typeof__(piVar7))((int *)*self);
           dVar15 = (double)(float)*(double *)(piVar1 + 4);
-          param_1[0xf] = (float)*(double *)(piVar1 + 4);
-          uVar8 = param_1[1];
-          uVar9 = param_1[2];
-          param_1[0xd] = iVar11;
-          param_1[0xe] = iVar10;
-          *param_1 = local_5c;
-          param_1[1] = local_58;
-          param_1[2] = local_54;
-          param_1[0xb] = (float)(dVar14 / dVar15);
-          param_1[0xc] = (float)(dVar16 - dVar13 / dVar15);
+          self[0xf] = (float)*(double *)(piVar1 + 4);
+          uVar8 = self[1];
+          uVar9 = self[2];
+          self[0xd] = iVar11;
+          self[0xe] = iVar10;
+          *self = local_5c;
+          self[1] = local_58;
+          self[2] = local_54;
+          self[0xb] = (float)(dVar14 / dVar15);
+          self[0xc] = (float)(dVar16 - dVar13 / dVar15);
           local_5c = (__typeof__(local_5c))(piVar7);
           local_58 = (__typeof__(local_58))((undefined1 *)uVar8);
           local_54 = (__typeof__(local_54))((undefined1 *)uVar9);
@@ -11148,7 +11148,7 @@ undefined4 * FUN_000b7c68(undefined4 *param_1,undefined4 param_2,int param_3,int
             (**(code **)(*local_60 + 4))();
           }
           (**(code **)(*piVar2 + 4))(piVar2);
-          return (undefined4 *)(param_1);
+          return (undefined4 *)(self);
         }
         bVar3 = cartographer_203720((int)((int)piVar1),(int *)(&local_40));
         if (bVar3) {
@@ -11157,7 +11157,7 @@ undefined4 * FUN_000b7c68(undefined4 *param_1,undefined4 param_2,int param_3,int
           local_61 = (undefined1)lVar5;
           if (local_58 != local_54) goto LAB_000b7d38;
 LAB_000b7d68:
-          FUN_00033be4((int *)((int *)&local_5c),(undefined1 *)(&local_61));
+          vector_emplace_back_aux_33be4((int *)((int *)&local_5c),(undefined1 *)(&local_61));
         }
         else {
           local_61 = 0x80;
@@ -11168,21 +11168,21 @@ LAB_000b7d38:
           }
           local_58 = (__typeof__(local_58))(local_58 + 1);
         }
-        if (local_40 < local_50[2]) {
+        if (local_40 < log_msg[2]) {
           local_40 = local_40 + 1;
         }
         else {
           local_3c = local_3c + 1;
-          local_40 = local_50[0];
+          local_40 = log_msg[0];
         }
       } while( true );
     }
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_000b7e80 @ 0xb7e80 [anchor]
-void FUN_000b7e80(int param_1,int *param_2,int *param_3,float *param_4,int *param_5,float *param_6)
+// ---- Relocation_GetMapFromBackups @ 0xb7e80 [anchor]
+void Relocation_GetMapFromBackups(int self,int *param_2,int *param_3,float *param_4,int *param_5,float *param_6)
 
 {
   ostream *poVar1;
@@ -11193,16 +11193,16 @@ void FUN_000b7e80(int param_1,int *param_2,int *param_3,float *param_4,int *para
   undefined1 **local_d0 [38];
   int local_38;
   pthread_mutex_t *local_34;
-  undefined4 local_30 [3];
+  undefined4 log_msg [3];
   
-  local_34 = (__typeof__(local_34))((pthread_mutex_t *)(param_1 + 0xd34));
-  FUN_000294b0((pthread_mutex_t *)(local_34));
-  if ((*(char *)(param_1 + 0x56d) == '\0') || (iVar3 = cartographer_205c38((int)(param_1)), iVar3 < 1)) {
+  local_34 = (__typeof__(local_34))((pthread_mutex_t *)(self + 0xd34));
+  mutex_lock_or_throw((pthread_mutex_t *)(local_34));
+  if ((*(char *)(self + 0x56d) == '\0') || (iVar3 = cartographer_205c38((int)(self)), iVar3 < 1)) {
     puVar2 = (__typeof__(puVar2))((undefined1 *)*param_2);
-    PARTIAL1(local_30[0],0) = 0x80;
+    PARTIAL1(log_msg[0],0) = 0x80;
     param_2[1] = (int)puVar2;
     if (puVar2 == (undefined1 *)param_2[2]) {
-      FUN_00033be4((int *)(param_2),(undefined1 *)((undefined1 *)local_30));
+      vector_emplace_back_aux_33be4((int *)(param_2),(undefined1 *)((undefined1 *)log_msg));
     }
     else {
       iVar3 = 0;
@@ -11213,10 +11213,10 @@ void FUN_000b7e80(int param_1,int *param_2,int *param_3,float *param_4,int *para
       param_2[1] = iVar3 + 1;
     }
     puVar2 = (__typeof__(puVar2))((undefined1 *)*param_3);
-    PARTIAL1(local_30[0],0) = 0;
+    PARTIAL1(log_msg[0],0) = 0;
     param_3[1] = (int)puVar2;
     if (puVar2 == (undefined1 *)param_3[2]) {
-      FUN_00033be4((int *)(param_3),(undefined1 *)((undefined1 *)local_30));
+      vector_emplace_back_aux_33be4((int *)(param_3),(undefined1 *)((undefined1 *)log_msg));
     }
     else {
       iVar3 = 0;
@@ -11236,28 +11236,28 @@ void FUN_000b7e80(int param_1,int *param_2,int *param_3,float *param_4,int *para
   else {
     cartographer_206ce8((undefined4 *)(local_d0));
     cartographer_207eac((undefined4)(local_d0),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(undefined4)(param_5));
-    if (*(int *)(param_1 + 0xcb0) == 0) {
+    if (*(int *)(self + 0xcb0) == 0) {
       fVar4 = -1.0;
       *param_6 = -1.0;
     }
     else {
       local_38 = param_5[1];
       fVar4 = BITCAST(float, VCVT_S32_TO_F32(local_38,(byte)(in_fpscr >> 0x16) & 3));
-      *param_6 = *(float *)(param_1 + 0xca4) / 0.05 + *param_4;
-      fVar4 = (fVar4 - *(float *)(param_1 + 0xca8) / 0.05) - param_4[1];
+      *param_6 = *(float *)(self + 0xca4) / 0.05 + *param_4;
+      fVar4 = (fVar4 - *(float *)(self + 0xca8) / 0.05) - param_4[1];
     }
     param_6[1] = fVar4;
     local_d0[0] = (__typeof__(local_d0[0]))(&PTR_FUN_00206afc_1_004649e4);
-    FUN_0006e3b0((undefined4 *)(local_d0));
+    container_dtor_6e3b0((undefined4 *)(local_d0));
   }
-  ceres_24f8a8((undefined4 *)(local_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x19b8));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_30)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar1,"GetMapFromBackups:  m_valid_info=",0x21);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_bool(SUB41(poVar1,0)));
   std____ostream_insert_char_std__char_traits_char(poVar1,", gridmap size=",0xf);
-  iVar3 = cartographer_205c38((int)(param_1));
+  iVar3 = cartographer_205c38((int)(self));
   poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,iVar3));
   std____ostream_insert_char_std__char_traits_char(poVar1,",w=",3);
   poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,*param_5));
@@ -11267,34 +11267,34 @@ void FUN_000b7e80(int param_1,int *param_2,int *param_3,float *param_4,int *para
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*param_6));
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
   std__ostream___M_insert_double((double)param_6[1]);
-  ceres_24ff84((undefined4 *)(local_30));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   pthread_mutex_unlock(local_34);
   return;
 }
 
-// ---- FUN_000b80e0 @ 0xb80e0 [between]
-void FUN_000b80e0(int param_1)
+// ---- Relocation_reset_safe_gridmap @ 0xb80e0 [between]
+void Relocation_reset_safe_gridmap(int self)
 
 {
   int *piVar1;
   
-  piVar1 = (__typeof__(piVar1))(*(int **)(param_1 + 0x4740));
-  *(undefined4 *)(param_1 + 0x4740) = 0;
+  piVar1 = (__typeof__(piVar1))(*(int **)(self + 0x4740));
+  *(undefined4 *)(self + 0x4740) = 0;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 4))();
   }
-  *(int *)(param_1 + 0x4778) = *(int *)(param_1 + 0x4774);
-  *(undefined4 *)(param_1 + 0x4744) = 0xffffffff;
-  if (*(int *)(param_1 + 0x477c) == *(int *)(param_1 + 0x4774)) {
+  *(int *)(self + 0x4778) = *(int *)(self + 0x4774);
+  *(undefined4 *)(self + 0x4744) = 0xffffffff;
+  if (*(int *)(self + 0x477c) == *(int *)(self + 0x4774)) {
     return;
   }
-  FUN_000741c0((undefined4 *)((undefined4 *)(param_1 + 0x4774)));
+  vector_realloc_insert_741c0((undefined4 *)((undefined4 *)(self + 0x4774)));
   return;
 }
 
-// ---- FUN_000b8124 @ 0xb8124 [between]
+// ---- vector_clean_item_ctor @ 0xb8124 [between]
 undefined4 *
-FUN_000b8124(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined4 *param_4)
+vector_clean_item_ctor(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined4 *param_4)
 
 {
   undefined4 uVar1;
@@ -11348,7 +11348,7 @@ FUN_000b8124(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined
   puVar7[1] = param_3;
   puVar7[2] = 0;
   if (puVar5 != (undefined4 *)0x0) {
-    puVar5 = (__typeof__(puVar5))(FUN_000b8124((undefined4)(param_1),(undefined4 *)(puVar5),(undefined4)(puVar7),(undefined4 *)(param_4)));
+    puVar5 = (__typeof__(puVar5))(vector_clean_item_ctor((undefined4)(param_1),(undefined4 *)(puVar5),(undefined4)(puVar7),(undefined4 *)(param_4)));
     puVar7[3] = puVar5;
   }
   puVar5 = (__typeof__(puVar5))((undefined4 *)param_2[2]);
@@ -11398,7 +11398,7 @@ FUN_000b8124(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined
       puVar2[2] = puVar8;
       puVar8[1] = puVar2;
       if (puVar6 != (undefined4 *)0x0) {
-        puVar2 = (__typeof__(puVar2))(FUN_000b8124((undefined4)(param_1),(undefined4 *)(puVar6),(undefined4)(puVar8),(undefined4 *)(param_4)));
+        puVar2 = (__typeof__(puVar2))(vector_clean_item_ctor((undefined4)(param_1),(undefined4 *)(puVar6),(undefined4)(puVar8),(undefined4 *)(param_4)));
         puVar8[3] = puVar2;
       }
       puVar5 = (__typeof__(puVar5))((undefined4 *)puVar5[2]);
@@ -11408,8 +11408,8 @@ FUN_000b8124(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined
   return (undefined4 *)(puVar7);
 }
 
-// ---- FUN_000b825c @ 0xb825c [between]
-int FUN_000b825c(int param_1,int param_2)
+// ---- Relocation_copy_clean_items @ 0xb825c [between]
+int Relocation_copy_clean_items(int self,int param_2)
 
 {
   undefined4 *puVar1;
@@ -11420,9 +11420,9 @@ int FUN_000b825c(int param_1,int param_2)
   int local_18;
   int local_14;
   
-  if (param_1 != param_2) {
-    local_1c = (__typeof__(local_1c))(*(void **)(param_1 + 8));
-    local_18 = *(int *)(param_1 + 0x10);
+  if (self != param_2) {
+    local_1c = (__typeof__(local_1c))(*(void **)(self + 8));
+    local_18 = *(int *)(self + 0x10);
     if (local_1c == (void *)0x0) {
       local_18 = 0;
     }
@@ -11433,38 +11433,38 @@ int FUN_000b825c(int param_1,int param_2)
         local_18 = iVar3;
       }
     }
-    iVar3 = param_1 + 4;
-    *(undefined4 *)(param_1 + 8) = 0;
-    *(int *)(param_1 + 0xc) = iVar3;
-    *(int *)(param_1 + 0x10) = iVar3;
+    iVar3 = self + 4;
+    *(undefined4 *)(self + 8) = 0;
+    *(int *)(self + 0xc) = iVar3;
+    *(int *)(self + 0x10) = iVar3;
     puVar1 = (__typeof__(puVar1))(*(undefined4 **)(param_2 + 8));
-    *(undefined4 *)(param_1 + 0x14) = 0;
-    local_14 = param_1;
+    *(undefined4 *)(self + 0x14) = 0;
+    local_14 = self;
     if (puVar1 != (undefined4 *)0x0) {
-      puVar1 = (__typeof__(puVar1))(FUN_000b8124((undefined4)(param_1),(undefined4 *)(puVar1),(undefined4)(iVar3),(undefined4 *)(&local_1c)));
-      *(undefined4 **)(param_1 + 8) = (__typeof__(*(undefined4 **)(param_1 + 8)))(puVar1);
+      puVar1 = (__typeof__(puVar1))(vector_clean_item_ctor((undefined4)(self),(undefined4 *)(puVar1),(undefined4)(iVar3),(undefined4 *)(&local_1c)));
+      *(undefined4 **)(self + 8) = (__typeof__(*(undefined4 **)(self + 8)))(puVar1);
       puVar2 = (__typeof__(puVar2))(puVar1);
       while ((undefined4 *)puVar2[2] != (undefined4 *)0x0) {
         puVar2 = (__typeof__(puVar2))((undefined4 *)puVar2[2]);
       }
-      *(undefined4 **)(param_1 + 0xc) = (__typeof__(*(undefined4 **)(param_1 + 0xc)))(puVar2);
+      *(undefined4 **)(self + 0xc) = (__typeof__(*(undefined4 **)(self + 0xc)))(puVar2);
       while ((undefined4 *)puVar1[3] != (undefined4 *)0x0) {
         puVar1 = (__typeof__(puVar1))((undefined4 *)puVar1[3]);
       }
       uVar4 = *(undefined4 *)(param_2 + 0x14);
-      *(undefined4 **)(param_1 + 0x10) = (__typeof__(*(undefined4 **)(param_1 + 0x10)))(puVar1);
-      *(undefined4 *)(param_1 + 0x14) = uVar4;
+      *(undefined4 **)(self + 0x10) = (__typeof__(*(undefined4 **)(self + 0x10)))(puVar1);
+      *(undefined4 *)(self + 0x14) = uVar4;
     }
-    FUN_0002fc74((undefined4)(local_14),(void *)(local_1c));
+    container_dtor_2fc74((undefined4)(local_14),(void *)(local_1c));
   }
-  return param_1;
+  return self;
 }
 
-// ---- FUN_000b82dc @ 0xb82dc [anchor]
-void FUN_000b82dc(undefined4 param_1,int *param_2)
+// ---- Relocation_ClearCleanInfo @ 0xb82dc [anchor]
+void Relocation_ClearCleanInfo(undefined4 param_1,int *param_2)
 
 {
-  ostream *poVar1;
+  ostream *log_stream;
   undefined4 *puVar2;
   void *pvVar3;
   void *__dest;
@@ -11481,7 +11481,7 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
   void *local_4e0;
   int local_4dc;
   int *local_4d8;
-  void *local_4d4;
+  void *log_msg;
   undefined4 local_4d0;
   undefined4 local_4cc;
   void *local_4c8;
@@ -11620,13 +11620,13 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
   int iStack_30;
   int iStack_2c;
   
-  ceres_24f8a8((undefined4 *)(&local_4d4),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x705));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_4d4)));
-  std__operator(poVar1,"Relocation::ClearCleanInfo");
-  ceres_24ff84((undefined4 *)(&local_4d4));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+  std__operator(log_stream,"Relocation::ClearCleanInfo");
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   local_440 = (__typeof__(local_440))(&local_448);
-  local_4d4 = (__typeof__(local_4d4))((void *)0x0);
+  log_msg = (__typeof__(log_msg))((void *)0x0);
   local_4d0 = 0;
   local_4cc = 0;
   local_4c8 = (__typeof__(local_4c8))((void *)0x0);
@@ -11713,9 +11713,9 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
   local_c0 = (__typeof__(local_c0))(local_c4);
   local_a8 = (__typeof__(local_a8))(local_ac);
   local_90 = (__typeof__(local_90))(local_94);
-  FUN_0002dc6c((int *)(param_2),(int *)((int *)&local_4d4));
-  FUN_0002dc6c((int *)(param_2 + 3),(int *)((int *)&local_4c8));
-  FUN_0002dc6c((int *)(param_2 + 6),(int *)((int *)&local_4bc));
+  vector_realloc_insert_2dc6c((int *)(param_2),(int *)((int *)&log_msg));
+  vector_realloc_insert_2dc6c((int *)(param_2 + 3),(int *)((int *)&local_4c8));
+  vector_realloc_insert_2dc6c((int *)(param_2 + 6),(int *)((int *)&local_4bc));
   param_2[9] = local_4b0;
   param_2[0xb] = local_4a8;
   param_2[0xc] = local_4a4;
@@ -11762,7 +11762,7 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
     param_2[0x26] = (int)piVar5;
     local_4e4 = (__typeof__(local_4e4))(piVar8);
     if (local_444 != (undefined4 *)0x0) {
-      puVar2 = (__typeof__(puVar2))(FUN_0007e668((undefined4)(piVar8),(undefined4 *)(local_444),(undefined4)(piVar5),(undefined4 *)(&local_4ec)));
+      puVar2 = (__typeof__(puVar2))(container_helper_7e668((undefined4)(piVar8),(undefined4 *)(local_444),(undefined4)(piVar5),(undefined4 *)(&local_4ec)));
       param_2[0x24] = (int)puVar2;
       puVar9 = (__typeof__(puVar9))(puVar2);
       while ((undefined4 *)puVar9[2] != (undefined4 *)0x0) {
@@ -11775,15 +11775,15 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
       param_2[0x26] = (int)puVar2;
       param_2[0x27] = local_438;
     }
-    FUN_000308dc((undefined4)(local_4e4),(void *)(local_4ec));
+    container_dtor_308dc((undefined4)(local_4e4),(void *)(local_4ec));
   }
   param_2[0x29] = local_430;
   param_2[0x28] = local_434;
   param_2[0x2a] = local_42c;
   param_2[0x2b] = local_428;
   param_2[0x2c] = iStack_424;
-  FUN_0009d0e0((int *)(param_2 + 0x2d),(int *)((int *)&local_420));
-  FUN_000a92e4((int *)(param_2 + 0x30),(int *)((int *)&local_414));
+  vector_point_copy((int *)(param_2 + 0x2d),(int *)((int *)&local_420));
+  vector_loop_copy((int *)(param_2 + 0x30),(int *)((int *)&local_414));
   piVar8 = (__typeof__(piVar8))(param_2 + 0x33);
   if (piVar8 != &iStack_408) {
     local_4e0 = (__typeof__(local_4e0))((void *)param_2[0x35]);
@@ -11805,7 +11805,7 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
     param_2[0x37] = (int)piVar5;
     local_4d8 = (__typeof__(local_4d8))(piVar8);
     if (local_400 != (undefined4 *)0x0) {
-      puVar2 = (__typeof__(puVar2))(FUN_00034220((undefined4)(piVar8),(undefined4 *)(local_400),(undefined4)(piVar5),(undefined4 *)(&local_4e0)));
+      puVar2 = (__typeof__(puVar2))(container_helper_34220((undefined4)(piVar8),(undefined4 *)(local_400),(undefined4)(piVar5),(undefined4 *)(&local_4e0)));
       param_2[0x35] = (int)puVar2;
       puVar9 = (__typeof__(puVar9))(puVar2);
       while ((undefined4 *)puVar9[2] != (undefined4 *)0x0) {
@@ -11818,7 +11818,7 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
       param_2[0x37] = (int)puVar2;
       param_2[0x38] = local_3f4;
     }
-    FUN_0002f410((undefined4)(local_4d8),(void *)(local_4e0));
+    container_dtor_2f410((undefined4)(local_4d8),(void *)(local_4e0));
   }
   param_2[0x39] = local_3f0;
   param_2[0x3a] = iStack_3ec;
@@ -11826,26 +11826,26 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
   param_2[0x3c] = iStack_3e4;
   param_2[0x3d] = local_3e0;
   param_2[0x3e] = local_3dc;
-  FUN_000b4118((int *)(param_2 + 0x3f),(int *)((int *)&local_3d8));
-  FUN_000b4210((int *)(param_2 + 0x42),(int *)(&local_3cc));
-  FUN_000b4210((int *)(param_2 + 0x45),(int *)(&local_3c0));
+  vector_room_copy((int *)(param_2 + 0x3f),(int *)((int *)&local_3d8));
+  vector_copy_2((int *)(param_2 + 0x42),(int *)(&local_3cc));
+  vector_copy_2((int *)(param_2 + 0x45),(int *)(&local_3c0));
   param_2[0x48] = local_3b4;
   param_2[0x49] = local_3b0;
-  FUN_000b4308((int *)(param_2 + 0x4a),(int *)((int *)&local_3ac));
-  FUN_000b4308((int *)(param_2 + 0x4d),(int *)((int *)&local_3a0));
-  FUN_000b4400((int *)(param_2 + 0x50),(int *)((int *)&local_394));
-  FUN_000b44f8((int *)(param_2 + 0x53),(int *)((int *)&local_388));
-  FUN_000b45b8((undefined4 *)(param_2 + 0x56),(undefined4 *)(&local_37c));
+  vector_copy_3((int *)(param_2 + 0x4a),(int *)((int *)&local_3ac));
+  vector_copy_3((int *)(param_2 + 0x4d),(int *)((int *)&local_3a0));
+  vector_copy_4((int *)(param_2 + 0x50),(int *)((int *)&local_394));
+  vector_point_copy_4((int *)(param_2 + 0x53),(int *)((int *)&local_388));
+  vector_point_list_copy((undefined4 *)(param_2 + 0x56),(undefined4 *)(&local_37c));
   memcpy(param_2 + 0x59,auStack_370,0x288);
-  FUN_000b825c((int)((int)(param_2 + 0xfb)),(int)((int)auStack_e8));
-  FUN_000b825c((int)((int)(param_2 + 0x101)),(int)((int)auStack_d0));
-  FUN_000b825c((int)((int)(param_2 + 0x107)),(int)((int)auStack_b8));
-  FUN_000b825c((int)((int)(param_2 + 0x10d)),(int)((int)auStack_a0));
+  Relocation_copy_clean_items((int)((int)(param_2 + 0xfb)),(int)((int)auStack_e8));
+  Relocation_copy_clean_items((int)((int)(param_2 + 0x101)),(int)((int)auStack_d0));
+  Relocation_copy_clean_items((int)((int)(param_2 + 0x107)),(int)((int)auStack_b8));
+  Relocation_copy_clean_items((int)((int)(param_2 + 0x10d)),(int)((int)auStack_a0));
   param_2[0x113] = local_88;
   param_2[0x114] = local_84;
   param_2[0x115] = local_80;
   param_2[0x116] = local_7c;
-  FUN_0002dc6c((int *)(param_2 + 0x117),(int *)((int *)&local_78));
+  vector_realloc_insert_2dc6c((int *)(param_2 + 0x117),(int *)((int *)&local_78));
   pvVar7 = (__typeof__(pvVar7))(local_6c);
   if (&local_6c != (void **)(param_2 + 0x11a)) {
     pvVar3 = (__typeof__(pvVar3))((void *)param_2[0x11a]);
@@ -11893,9 +11893,9 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
     }
     param_2[0x11b] = (int)pvVar3;
   }
-  FUN_000956e0((int *)(param_2 + 0x11d),(int *)((int *)&local_60));
-  FUN_0002dc6c((int *)(param_2 + 0x120),(int *)((int *)&local_54));
-  FUN_0002dc6c((int *)(param_2 + 0x123),(int *)((int *)&local_48));
+  vector_realloc_insert_956e0((int *)(param_2 + 0x11d),(int *)((int *)&local_60));
+  vector_realloc_insert_2dc6c((int *)(param_2 + 0x120),(int *)((int *)&local_54));
+  vector_realloc_insert_2dc6c((int *)(param_2 + 0x123),(int *)((int *)&local_48));
   param_2[0x126] = local_3c;
   param_2[0x127] = iStack_38;
   param_2[0x128] = iStack_34;
@@ -11916,10 +11916,10 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
   if (local_78 != (void *)0x0) {
     operator_delete(local_78);
   }
-  FUN_0002fc74((undefined4)(auStack_a0),(void *)(local_98));
-  FUN_0002fc74((undefined4)(auStack_b8),(void *)(local_b0));
-  FUN_0002fc74((undefined4)(auStack_d0),(void *)(local_c8));
-  FUN_0002fc74((undefined4)(auStack_e8),(void *)(local_e0));
+  container_dtor_2fc74((undefined4)(auStack_a0),(void *)(local_98));
+  container_dtor_2fc74((undefined4)(auStack_b8),(void *)(local_b0));
+  container_dtor_2fc74((undefined4)(auStack_d0),(void *)(local_c8));
+  container_dtor_2fc74((undefined4)(auStack_e8),(void *)(local_e0));
   puVar2 = (__typeof__(puVar2))(local_378);
   puVar9 = (__typeof__(puVar9))(local_37c);
   if (local_37c != local_378) {
@@ -11963,7 +11963,7 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
     puVar2 = (__typeof__(puVar2))(local_400);
   }
   while (local_414 = (void *)(pvVar7), local_410 = (void *)(pvVar3), puVar2 != (undefined4 *)0x0) {
-    FUN_0002f410((undefined4)(&iStack_408),(void *)((void *)puVar2[3]));
+    container_dtor_2f410((undefined4)(&iStack_408),(void *)((void *)puVar2[3]));
     puVar9 = (__typeof__(puVar9))((undefined4 *)puVar2[2]);
     operator_delete(puVar2);
     pvVar7 = (__typeof__(pvVar7))(local_414);
@@ -11988,7 +11988,7 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
     puVar2 = (__typeof__(puVar2))(local_444);
   }
   while (puVar2 != (undefined4 *)0x0) {
-    FUN_000308dc((undefined4)(&iStack_44c),(void *)((void *)puVar2[3]));
+    container_dtor_308dc((undefined4)(&iStack_44c),(void *)((void *)puVar2[3]));
     puVar9 = (__typeof__(puVar9))((undefined4 *)puVar2[2]);
     operator_delete(puVar2);
     puVar2 = (__typeof__(puVar2))(puVar9);
@@ -11999,14 +11999,14 @@ void FUN_000b82dc(undefined4 param_1,int *param_2)
   if (local_4c8 != (void *)0x0) {
     operator_delete(local_4c8);
   }
-  if (local_4d4 != (void *)0x0) {
-    operator_delete(local_4d4);
+  if (log_msg != (void *)0x0) {
+    operator_delete(log_msg);
   }
   return;
 }
 
-// ---- FUN_000b8a04 @ 0xb8a04 [between]
-void FUN_000b8a04(undefined4 param_1,void *param_2,int param_3,int *param_4,undefined4 *param_5,
+// ---- Relocation_reset_info @ 0xb8a04 [between]
+void Relocation_reset_info(undefined4 param_1,void *param_2,int param_3,int *param_4,undefined4 *param_5,
                  undefined4 *param_6,undefined4 *param_7)
 
 {
@@ -12049,13 +12049,13 @@ void FUN_000b8a04(undefined4 param_1,void *param_2,int param_3,int *param_4,unde
   if (pvVar2 != (void *)0x0) {
     operator_delete(pvVar2);
   }
-  FUN_0002a948((int)((int)auStack_b8));
-  FUN_000307f4((undefined4)(param_3),(void *)(*(void **)(param_3 + 8)));
+  container_dtor_2a948((int)((int)auStack_b8));
+  container_dtor_307f4((undefined4)(param_3),(void *)(*(void **)(param_3 + 8)));
   *(undefined4 *)(param_3 + 8) = 0;
   *(undefined4 *)(param_3 + 0x14) = 0;
   *(int *)(param_3 + 0xc) = param_3 + 4;
   *(int *)(param_3 + 0x10) = param_3 + 4;
-  FUN_000b82dc((undefined4)(param_1),(int *)(param_4));
+  Relocation_ClearCleanInfo((undefined4)(param_1),(int *)(param_4));
   *param_6 = 0;
   param_6[1] = 0;
   param_6[2] = 0;
@@ -12096,53 +12096,53 @@ void FUN_000b8a04(undefined4 param_1,void *param_2,int param_3,int *param_4,unde
   return;
 }
 
-// ---- FUN_000b8aec @ 0xb8aec [anchor]
-void FUN_000b8aec(int param_1)
+// ---- Relocation_wrong_map_reset @ 0xb8aec [anchor]
+void Relocation_wrong_map_reset(int self)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_28 [3];
+  ostream *log_stream;
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0xf90));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-  std__operator(poVar1," wrong_map_reset, begin");
-  ceres_24ff84((undefined4 *)(auStack_28));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0x4708)));
-  *(undefined1 *)(param_1 + 0xbd4) = 0;
-  *(undefined4 *)(param_1 + 0xbcc) = *(undefined4 *)(param_1 + 0xbc8);
-  *(undefined4 *)(param_1 + 0xbd8) = 0;
-  *(undefined4 *)(param_1 + 0xbdc) = 0;
-  FUN_000b8a04((undefined4)(param_1),(void *)((void *)(param_1 + 0x5e0)),(int)(param_1 + 0x670),(int *)((int *)(param_1 + 0x688)),
-               (undefined4 *)((undefined4 *)(param_1 + 0xb34)),(undefined4 *)((undefined4 *)(param_1 + 0xb78)),
-               (undefined4 *)((undefined4 *)(param_1 + 3000)));
-  *(undefined1 *)(param_1 + 0xbe0) = 0;
-  *(undefined4 *)(param_1 + 0xbe8) = 0;
-  *(undefined4 *)(param_1 + 0xbec) = 0;
-  *(undefined4 *)(param_1 + 0xbf0) = 0;
-  *(undefined4 *)(param_1 + 0xbf4) = 0;
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream," wrong_map_reset, begin");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0x4708)));
+  *(undefined1 *)(self + 0xbd4) = 0;
+  *(undefined4 *)(self + 0xbcc) = *(undefined4 *)(self + 0xbc8);
+  *(undefined4 *)(self + 0xbd8) = 0;
+  *(undefined4 *)(self + 0xbdc) = 0;
+  Relocation_reset_info((undefined4)(self),(void *)((void *)(self + 0x5e0)),(int)(self + 0x670),(int *)((int *)(self + 0x688)),
+               (undefined4 *)((undefined4 *)(self + 0xb34)),(undefined4 *)((undefined4 *)(self + 0xb78)),
+               (undefined4 *)((undefined4 *)(self + 3000)));
+  *(undefined1 *)(self + 0xbe0) = 0;
+  *(undefined4 *)(self + 0xbe8) = 0;
+  *(undefined4 *)(self + 0xbec) = 0;
+  *(undefined4 *)(self + 0xbf0) = 0;
+  *(undefined4 *)(self + 0xbf4) = 0;
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0xf97));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-  std__operator(poVar1," wrong_map_reset, end");
-  ceres_24ff84((undefined4 *)(auStack_28));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x4708));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream," wrong_map_reset, end");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x4708));
   return;
 }
 
-// ---- FUN_000b8bf4 @ 0xb8bf4 [between]
-void FUN_000b8bf4(int param_1)
+// ---- Relocation_wrong_map_reset_2 @ 0xb8bf4 [between]
+void Relocation_wrong_map_reset_2(int self)
 
 {
-  FUN_000b8aec((int)(param_1));
-  *(undefined4 *)(param_1 + 0xc08) = 0;
-  *(undefined1 *)(param_1 + 0xc0c) = 0;
-  *(undefined4 *)(param_1 + 0xbf8) = 0;
+  Relocation_wrong_map_reset((int)(self));
+  *(undefined4 *)(self + 0xc08) = 0;
+  *(undefined1 *)(self + 0xc0c) = 0;
+  *(undefined4 *)(self + 0xbf8) = 0;
   return;
 }
 
-// ---- FUN_000b8c0c @ 0xb8c0c [between]
-void FUN_000b8c0c(int param_1)
+// ---- Relocation_DeleteInfo @ 0xb8c0c [between]
+void Relocation_DeleteInfo(int self)
 
 {
   undefined1 *local_50 [2];
@@ -12150,156 +12150,156 @@ void FUN_000b8c0c(int param_1)
   undefined1 *local_38 [2];
   undefined1 auStack_30 [20];
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd34)));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-  FUN_000ad0b4((uint *)((uint *)local_50),(char *)("Relocation::DeleteInfo begin"));
-  FUN_0004ad6c((undefined4 *)(local_50));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd34)));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+  std_string_from_cstr_4((uint *)((uint *)local_50),(char *)("Relocation::DeleteInfo begin"));
+  log_process_memory_status((undefined4 *)(local_50));
   if (local_50[0] != auStack_48) {
     operator_delete(local_50[0]);
   }
-  *(undefined1 *)(param_1 + 0x56d) = 0;
-  *(undefined1 *)(param_1 + 0x56e) = 0;
-  *(undefined1 *)(param_1 + 0x4754) = 0;
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0x554)));
-  FUN_000b8a04((undefined4)(param_1),(void *)((void *)param_1),(int)(param_1 + 0x90),(int *)((int *)(param_1 + 0xa8)),
-               (undefined4 *)((undefined4 *)(param_1 + 0xc40)),(undefined4 *)((undefined4 *)(param_1 + 0xc84)),
-               (undefined4 *)((undefined4 *)(param_1 + 0xcb4)));
-  FUN_000b8aec((int)(param_1));
-  *(undefined4 *)(param_1 + 0xe14) = 0;
-  *(undefined4 *)(param_1 + 0xe10) = 0;
-  *(undefined4 *)(param_1 + 0xe0c) = 0;
-  *(undefined4 *)(param_1 + 0xe08) = 0;
-  *(undefined4 *)(param_1 + 0xca4) = 0;
-  *(undefined4 *)(param_1 + 0xca8) = 0;
-  *(undefined4 *)(param_1 + 0xcac) = 0;
-  *(undefined4 *)(param_1 + 0xcb0) = 0;
-  *(undefined4 *)(param_1 + 0x47c4) = 0;
-  FUN_000ad0b4((uint *)((uint *)local_38),(char *)("Relocation::DeleteInfo end"));
-  FUN_0004ad6c((undefined4 *)(local_38));
+  *(undefined1 *)(self + 0x56d) = 0;
+  *(undefined1 *)(self + 0x56e) = 0;
+  *(undefined1 *)(self + 0x4754) = 0;
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0x554)));
+  Relocation_reset_info((undefined4)(self),(void *)((void *)self),(int)(self + 0x90),(int *)((int *)(self + 0xa8)),
+               (undefined4 *)((undefined4 *)(self + 0xc40)),(undefined4 *)((undefined4 *)(self + 0xc84)),
+               (undefined4 *)((undefined4 *)(self + 0xcb4)));
+  Relocation_wrong_map_reset((int)(self));
+  *(undefined4 *)(self + 0xe14) = 0;
+  *(undefined4 *)(self + 0xe10) = 0;
+  *(undefined4 *)(self + 0xe0c) = 0;
+  *(undefined4 *)(self + 0xe08) = 0;
+  *(undefined4 *)(self + 0xca4) = 0;
+  *(undefined4 *)(self + 0xca8) = 0;
+  *(undefined4 *)(self + 0xcac) = 0;
+  *(undefined4 *)(self + 0xcb0) = 0;
+  *(undefined4 *)(self + 0x47c4) = 0;
+  std_string_from_cstr_4((uint *)((uint *)local_38),(char *)("Relocation::DeleteInfo end"));
+  log_process_memory_status((undefined4 *)(local_38));
   if (local_38[0] != auStack_30) {
     operator_delete(local_38[0]);
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x554));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd34));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x554));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd34));
   return;
 }
 
-// ---- FUN_000b8d5c @ 0xb8d5c [anchor]
-void FUN_000b8d5c(int param_1)
+// ---- Relocation_localMapsDelete @ 0xb8d5c [anchor]
+void Relocation_localMapsDelete(int self)
 
 {
-  ostream *poVar1;
-  undefined1 *puVar2;
-  undefined1 *local_30 [2];
+  ostream *log_stream;
+  undefined1 *multiple_map;
+  undefined1 *log_msg [2];
   undefined1 auStack_28 [16];
   
-  ceres_24f8a8((undefined4 *)(local_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x4f1));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_30)));
-  std__operator(poVar1,"Relocation::localMapsDelete(),start");
-  ceres_24ff84((undefined4 *)(local_30));
-  FUN_000ad0b4((uint *)((uint *)local_30),(char *)("./map"));
-  FUN_0004ed20((undefined4 *)(local_30));
-  if (local_30[0] != auStack_28) {
-    operator_delete(local_30[0]);
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"Relocation::localMapsDelete(),start");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  std_string_from_cstr_4((uint *)((uint *)log_msg),(char *)("./map"));
+  AmRemoveFile((undefined4 *)(log_msg));
+  if (log_msg[0] != auStack_28) {
+    operator_delete(log_msg[0]);
   }
-  puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-  FUN_0017246c((int)((int)puVar2));
-  puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-  FUN_001721b4((int)((int)puVar2));
-  FUN_000adb8c((int)(param_1));
-  FUN_000adadc();
-  FUN_000b8c0c((int)(param_1));
-  ceres_24f8a8((undefined4 *)(local_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_sack((int)((int)multiple_map));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_delete((int)((int)multiple_map));
+  Relocation_save_maps_file((int)(self));
+  Relocation_sendMapEmployer();
+  Relocation_DeleteInfo((int)(self));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x2165));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_30)));
-  std__operator(poVar1,"rrmi");
-  ceres_24ff84((undefined4 *)(local_30));
-  *(undefined1 *)(param_1 + 0x4754) = 0;
-  *(undefined4 *)(param_1 + 0x475c) = *(undefined4 *)(param_1 + 0x4758);
-  *(undefined1 *)(param_1 + 0x4756) = 0;
-  FUN_000ad0b4((uint *)((uint *)local_30),(char *)(""));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xcf4)));
-  std____cxx11__string___M_assign((string *)(param_1 + 0xcdc));
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xcf4));
-  if (local_30[0] != auStack_28) {
-    operator_delete(local_30[0]);
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"rrmi");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  *(undefined1 *)(self + 0x4754) = 0;
+  *(undefined4 *)(self + 0x475c) = *(undefined4 *)(self + 0x4758);
+  *(undefined1 *)(self + 0x4756) = 0;
+  std_string_from_cstr_4((uint *)((uint *)log_msg),(char *)(""));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xcf4)));
+  std____cxx11__string___M_assign((string *)(self + 0xcdc));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xcf4));
+  if (log_msg[0] != auStack_28) {
+    operator_delete(log_msg[0]);
   }
-  ceres_24f8a8((undefined4 *)(local_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x506));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_30)));
-  std__operator(poVar1,"Relocation::localMapsDelete() end");
-  ceres_24ff84((undefined4 *)(local_30));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"Relocation::localMapsDelete() end");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_000b8ec0 @ 0xb8ec0 [anchor]
-undefined4 FUN_000b8ec0(int param_1,int param_2)
+// ---- Relocation_localMapDelete @ 0xb8ec0 [anchor]
+undefined4 Relocation_localMapDelete(int self,int param_2)
 
 {
-  ostream *poVar1;
-  undefined1 *puVar2;
+  ostream *log_stream;
+  undefined1 *multiple_map;
   int iVar3;
   undefined4 uVar4;
-  undefined1 *local_30 [2];
+  undefined1 *log_msg [2];
   undefined1 auStack_28 [20];
   
-  ceres_24f8a8((undefined4 *)(local_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x50d));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_30)));
-  std____ostream_insert_char_std__char_traits_char(poVar1,"Relocation::localMapDelete(),id=",0x20)
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"Relocation::localMapDelete(),id=",0x20)
   ;
-  std__ostream___M_insert_unsigned_long((ulong)poVar1);
-  ceres_24ff84((undefined4 *)(local_30));
+  std__ostream___M_insert_unsigned_long((ulong)log_stream);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   if (param_2 == 0) {
     return 0xfffffffe;
   }
-  puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-  iVar3 = FUN_001723c0((int)((int)puVar2));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  iVar3 = MultipleMap_employer((int)((int)multiple_map));
   if (param_2 == iVar3) {
-    puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-    iVar3 = FUN_00173cb0((int)((int)puVar2),(int)(param_2));
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    iVar3 = MultipleMap_remove((int)((int)multiple_map),(int)(param_2));
     if (iVar3 == 0) {
-      *(undefined4 *)(param_1 + 0xd64) = 0;
-      puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-      FUN_0017246c((int)((int)puVar2));
-      FUN_000b8c0c((int)(param_1));
-      FUN_000adb8c((int)(param_1));
-      FUN_000adadc();
-      FUN_000ad0b4((uint *)((uint *)local_30),(char *)(""));
-      FUN_000ad620((int)(param_1));
+      *(undefined4 *)(self + 0xd64) = 0;
+      multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+      MultipleMap_sack((int)((int)multiple_map));
+      Relocation_DeleteInfo((int)(self));
+      Relocation_save_maps_file((int)(self));
+      Relocation_sendMapEmployer();
+      std_string_from_cstr_4((uint *)((uint *)log_msg),(char *)(""));
+      Relocation_unlock_after_clear((int)(self));
       uVar4 = 0;
-      if (local_30[0] != auStack_28) {
-        operator_delete(local_30[0]);
+      if (log_msg[0] != auStack_28) {
+        operator_delete(log_msg[0]);
       }
       goto LAB_000b8f1c;
     }
   }
   else {
-    puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-    iVar3 = FUN_00173cb0((int)((int)puVar2),(int)(param_2));
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    iVar3 = MultipleMap_remove((int)((int)multiple_map),(int)(param_2));
     if (iVar3 == 0) {
-      FUN_000adb8c((int)(param_1));
+      Relocation_save_maps_file((int)(self));
       uVar4 = 0;
       goto LAB_000b8f1c;
     }
   }
   uVar4 = 0xfffffffd;
 LAB_000b8f1c:
-  ceres_24f8a8((undefined4 *)(local_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x530));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_30)));
-  std__operator(poVar1,"Relocation::localMapDelete() end");
-  ceres_24ff84((undefined4 *)(local_30));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"Relocation::localMapDelete() end");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return uVar4;
 }
 
-// ---- FUN_000b8fd0 @ 0xb8fd0 [anchor]
+// ---- Relocation_match_centroid @ 0xb8fd0 [anchor]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 undefined4
-FUN_000b8fd0(int param_1,int *param_2,undefined4 param_3,int *param_4,double *param_5,int *param_6,
+Relocation_match_centroid(int self,int *param_2,undefined4 param_3,int *param_4,double *param_5,int *param_6,
             int *param_7,int *param_8,int *param_9,int *param_10,undefined1 param_11,char param_12)
 
 {
@@ -12351,8 +12351,8 @@ FUN_000b8fd0(int param_1,int *param_2,undefined4 param_3,int *param_4,double *pa
   int local_f8;
   int local_f4;
   int local_f0;
-  undefined4 auStack_ec [2];
-  int local_e4;
+  undefined4 log_msg_2 [2];
+  int log_msg;
   int local_e0;
   uint *local_dc;
   uint uStack_d8;
@@ -12400,7 +12400,7 @@ FUN_000b8fd0(int param_1,int *param_2,undefined4 param_3,int *param_4,double *pa
   dVar32 = *(double *)(iVar24 + 0x28);
   dVar33 = *(double *)(iVar24 + 0x20);
   fVar36 = (float)*(double *)(iVar24 + 0x10);
-  FUN_000ad2e4((uint *)((uint *)&local_80),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)(param_11));
+  string_format((uint *)((uint *)&local_80),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)(param_11));
   psVar4 = (__typeof__(psVar4))((string *)std____cxx11__string__append((char *)&local_80));
   std____cxx11__string__string((string *)local_98,psVar4);
   if (local_80 != &local_78) {
@@ -12427,7 +12427,7 @@ FUN_000b8fd0(int param_1,int *param_2,undefined4 param_3,int *param_4,double *pa
       local_80 = (__typeof__(local_80))((uint **)(int)((*pfVar10 * fVar29 - pfVar10[1] * fVar28) / fVar36));
       local_7c = (uint)(-(pfVar10[1] * fVar29 + *pfVar10 * fVar28) / fVar36);
       if (puVar7 == puVar20) {
-        FUN_000b5bcc((int *)((int *)&local_d4),(undefined4 *)(&local_80));
+        vector_cell_realloc_insert_3((int *)((int *)&local_d4),(undefined4 *)(&local_80));
         puVar7 = (__typeof__(puVar7))(local_d0);
         puVar20 = (__typeof__(puVar20))(local_cc);
       }
@@ -12485,9 +12485,9 @@ FUN_000b8fd0(int param_1,int *param_2,undefined4 param_3,int *param_4,double *pa
         iVar11 = -iVar35;
         do {
           iVar15 = iVar11 + (int)(longlong)dVar34;
-          local_e4 = iVar16;
+          log_msg = iVar16;
           local_e0 = iVar15;
-          bVar3 = cartographer_203720((int)(iVar24),(int *)(&local_e4));
+          bVar3 = cartographer_203720((int)(iVar24),(int *)(&log_msg));
           fVar29 = 128.0;
           if (bVar3) {
             local_fc = iVar16;
@@ -12509,10 +12509,10 @@ FUN_000b8fd0(int param_1,int *param_2,undefined4 param_3,int *param_4,double *pa
       } while (local_134 <= iVar35);
       if (128.0 <= fVar28) {
         if (local_b8 == local_b4) {
-          FUN_00033a18((int *)((int *)&local_bc),(undefined4 *)(&local_100));
+          vector_realloc_insert_33a18((int *)((int *)&local_bc),(undefined4 *)(&local_100));
           if (local_a0 != local_9c) goto LAB_000b954c;
 LAB_000b95d2:
-          FUN_000b5bcc((int *)((int *)&local_a4),(undefined4 *)(local_120));
+          vector_cell_realloc_insert_3((int *)((int *)&local_a4),(undefined4 *)(local_120));
         }
         else {
           if (local_b8 != (int *)0x0) {
@@ -12529,9 +12529,9 @@ LAB_000b954c:
           }
           local_a0 = (__typeof__(local_a0))(local_a0 + 2);
         }
-        local_e4 = iVar8;
+        log_msg = iVar8;
         local_e0 = iVar9;
-        bVar3 = cartographer_203720((int)(iVar24),(int *)(&local_e4));
+        bVar3 = cartographer_203720((int)(iVar24),(int *)(&log_msg));
         if (!bVar3) goto LAB_000b9310;
         local_f4 = iVar8;
         local_f0 = iVar9;
@@ -12543,11 +12543,11 @@ LAB_000b954c:
 LAB_000b95aa:
         local_dc = (__typeof__(local_dc))(local_78);
         uStack_d8 = local_74;
-        FUN_00074218((int *)((int *)&local_80),(uint *)(local_78),(uint)(local_74),(int)(0));
+        vector_bool_insert_aux((int *)((int *)&local_80),(uint *)(local_78),(uint)(local_74),(int)(0));
       }
       else {
         if (local_ac == local_a8) {
-          FUN_000b5bcc((int *)((int *)&local_b0),(undefined4 *)(local_120));
+          vector_cell_realloc_insert_3((int *)((int *)&local_b0),(undefined4 *)(local_120));
         }
         else {
           if (local_ac != (uint *)0x0) {
@@ -12558,7 +12558,7 @@ LAB_000b95aa:
           local_ac = (__typeof__(local_ac))(local_ac + 2);
         }
         if (local_c4 == local_c0) {
-          FUN_00033a18((int *)((int *)&local_c8),(undefined4 *)(&local_100));
+          vector_realloc_insert_33a18((int *)((int *)&local_c8),(undefined4 *)(&local_100));
         }
         else {
           if (local_c4 != (int *)0x0) {
@@ -12588,7 +12588,7 @@ LAB_000b931a:
   }
   *param_6 = iVar8;
   *param_7 = iVar24;
-  FUN_0004f234((int *)((int *)&local_80),(int *)(param_9),(int *)(param_10));
+  vector_int_append_range((int *)((int *)&local_80),(int *)(param_9),(int *)(param_10));
   if (param_12 != '\0') {
     iVar24 = *param_4;
     if ((param_4[1] - iVar24 >> 2) * -0x55555555 == (int)local_d0 - (int)local_d4 >> 3) {
@@ -12643,34 +12643,34 @@ LAB_000b931a:
       fVar28 = fVar28 / fVar38;
       fVar36 = fVar36 / fVar38;
       if (((1e-05 < ABS(fVar28)) || (1e-05 < ABS(fVar36))) || (1e-05 < ABS(fVar29 / fVar38))) {
-        ceres_24f8a8((undefined4 *)(&local_e4),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xb46)
                     );
-        poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)&local_e4)));
+        poVar6 = (__typeof__(poVar6))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar6,"Relocation::m_centroid_matched: (",0x21);
         poVar6 = (__typeof__(poVar6))(std__ostream___M_insert_double((double)fVar28));
         std____ostream_insert_char_std__char_traits_char(poVar6," , ",3);
         poVar6 = (__typeof__(poVar6))(std__ostream___M_insert_double((double)fVar36));
         std__operator(poVar6,")");
-        ceres_24ff84((undefined4 *)(&local_e4));
-        *(undefined1 *)(param_1 + 0x47b4) = 1;
-        *(float *)(param_1 + 0x47ac) = fVar28;
-        *(float *)(param_1 + 0x47b0) = fVar36;
+        glog_LogMessage_dtor((undefined4 *)(&log_msg));
+        *(undefined1 *)(self + 0x47b4) = 1;
+        *(float *)(self + 0x47ac) = fVar28;
+        *(float *)(self + 0x47b0) = fVar36;
         goto LAB_000b966c;
       }
     }
     else {
-      ceres_24f8a8((undefined4 *)(auStack_ec),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xb42));
-      poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)auStack_ec)));
+      poVar6 = (__typeof__(poVar6))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
       std__operator(poVar6,"Relocation::Pointcloud size do not match!");
-      ceres_24ff84((undefined4 *)(auStack_ec));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_2));
     }
-    *(undefined1 *)(param_1 + 0x47b4) = 0;
+    *(undefined1 *)(self + 0x47b4) = 0;
   }
 LAB_000b966c:
-  FUN_00035f88((undefined4 *)(&local_80));
+  container_dtor_35f88((undefined4 *)(&local_80));
   if (local_a4 != (void *)0x0) {
     operator_delete(local_a4);
   }
@@ -12692,10 +12692,10 @@ LAB_000b966c:
   return 1;
 }
 
-// ---- FUN_000b97b8 @ 0xb97b8 [anchor]
+// ---- Relocation_check_constraints @ 0xb97b8 [anchor]
 /* WARNING: Removing unreachable block (ram,0x000b995a) */
 
-undefined4 FUN_000b97b8(int param_1)
+undefined4 Relocation_check_constraints(int self)
 
 {
   float *pfVar1;
@@ -12703,7 +12703,7 @@ undefined4 FUN_000b97b8(int param_1)
   bool bVar3;
   uint *puVar4;
   ostream *poVar5;
-  size_t sVar6;
+  size_t len;
   int iVar7;
   uint uVar8;
   int iVar9;
@@ -12747,25 +12747,25 @@ undefined4 FUN_000b97b8(int param_1)
   float local_174;
   undefined4 local_170;
   undefined4 local_16c;
-  float local_168;
+  float log_msg;
   undefined4 local_164;
   undefined4 local_160;
-  float local_15c;
+  float log_msg_4;
   undefined4 local_158;
   undefined4 local_154;
   uint *local_150;
   float local_14c;
   float local_148;
-  float local_144;
+  float log_msg_3;
   int local_140;
   undefined4 local_13c;
-  undefined4 local_138;
+  undefined4 log_msg_2;
   undefined4 local_134;
   undefined4 local_130;
   
-  FUN_000afb18((int)(param_1));
-  pcVar22 = (__typeof__(pcVar22))(*(char **)(param_1 + 0xe64));
-  pcVar26 = (__typeof__(pcVar26))(*(char **)(param_1 + 0xe68));
+  Relocation_dump_constraint((int)(self));
+  pcVar22 = (__typeof__(pcVar22))(*(char **)(self + 0xe64));
+  pcVar26 = (__typeof__(pcVar26))(*(char **)(self + 0xe68));
   if (pcVar26 == pcVar22) {
     return 0;
   }
@@ -12786,9 +12786,9 @@ undefined4 FUN_000b97b8(int param_1)
       iVar7 = (int)puVar16 - *(int *)(iVar24 + 0x20) >> 2;
       uVar8 = iVar7 * -0x33333333;
       if (uVar8 < uVar11) {
-        FUN_000b5d30((undefined4 *)((undefined4 *)(iVar24 + 0x20)),(uint)(uVar11 + iVar7 * 0x33333333));
-        pcVar22 = (__typeof__(pcVar22))(*(char **)(param_1 + 0xe64));
-        iVar14 = *(int *)(param_1 + 0xe68) - (int)pcVar22;
+        vector_constraint_default_append((undefined4 *)((undefined4 *)(iVar24 + 0x20)),(uint)(uVar11 + iVar7 * 0x33333333));
+        pcVar22 = (__typeof__(pcVar22))(*(char **)(self + 0xe64));
+        iVar14 = *(int *)(self + 0xe68) - (int)pcVar22;
       }
       else if (uVar11 < uVar8) {
         puVar20 = (__typeof__(puVar20))((undefined4 *)(*(int *)(iVar24 + 0x20) + uVar11 * 0x14));
@@ -12800,8 +12800,8 @@ undefined4 FUN_000b97b8(int param_1)
             }
             puVar12 = (__typeof__(puVar12))(puVar12 + 5);
           } while (puVar16 != puVar12);
-          pcVar22 = (__typeof__(pcVar22))(*(char **)(param_1 + 0xe64));
-          iVar14 = *(int *)(param_1 + 0xe68) - (int)pcVar22;
+          pcVar22 = (__typeof__(pcVar22))(*(char **)(self + 0xe64));
+          iVar14 = *(int *)(self + 0xe68) - (int)pcVar22;
         }
         *(undefined4 **)(iVar24 + 0x24) = (__typeof__(*(undefined4 **)(iVar24 + 0x24)))(puVar20);
       }
@@ -12835,7 +12835,7 @@ undefined4 FUN_000b97b8(int param_1)
             uVar8 = (puVar4[3] - puVar4[1]) + ((int)puVar4[2] - iVar29) * 8;
             if (uVar8 != uVar27) {
               if (uVar8 < uVar27) {
-                FUN_000377cc((uint *)(puVar4),(uint *)((uint *)puVar4[2]),(uint)(puVar4[3]),(uint)(uVar27 - uVar8),(byte)(0));
+                vector_bool_fill_insert((uint *)(puVar4),(uint *)((uint *)puVar4[2]),(uint)(puVar4[3]),(uint)(uVar27 - uVar8),(byte)(0));
                 iVar14 = *(int *)(pcVar26 + iVar15 + 0x34);
                 iVar30 = *(int *)(pcVar26 + iVar15 + 0x38) - iVar14;
                 iVar9 = *(int *)(pcVar22 + iVar24 + 0x14);
@@ -12881,21 +12881,21 @@ undefined4 FUN_000b97b8(int param_1)
                     puVar4[2] = uVar17;
                   }
                   else {
-                    FUN_000377cc((uint *)(puVar4),(uint *)((uint *)puVar4[2]),(uint)(puVar4[3]),(uint)(uVar17 - uVar28),(byte)(0));
+                    vector_bool_fill_insert((uint *)(puVar4),(uint *)((uint *)puVar4[2]),(uint)(puVar4[3]),(uint)(uVar17 - uVar28),(byte)(0));
                   }
-                  local_15c = *(float *)(pcVar22 + iVar24 + 8);
+                  log_msg_4 = *(float *)(pcVar22 + iVar24 + 8);
                   local_158 = *(undefined4 *)(pcVar22 + iVar24 + 0xc);
                   local_154 = *(undefined4 *)(pcVar22 + iVar24 + 0x10);
                   local_150 = (__typeof__(local_150))(*(uint **)(pcVar26 + iVar15 + 0x28));
                   local_14c = *(float *)(pcVar26 + iVar15 + 0x2c);
                   local_148 = *(float *)(pcVar26 + iVar15 + 0x30);
-                  local_144 = *(float *)(iVar25 + 8);
+                  log_msg_3 = *(float *)(iVar25 + 8);
                   local_140 = *(int *)(iVar25 + 0xc);
                   local_13c = *(undefined4 *)(iVar25 + 0x10);
-                  local_138 = *(float *)(iVar14 + 8);
+                  log_msg_2 = *(float *)(iVar14 + 8);
                   local_134 = *(undefined4 *)(iVar14 + 0xc);
                   local_130 = *(undefined4 *)(iVar14 + 0x10);
-                  iVar7 = FUN_000ad668((undefined4)(&local_15c),(undefined4)(&local_150),(float *)(&local_144),(float *)((float *)&local_138));
+                  iVar7 = Relocation_constraint_match((undefined4)(&log_msg_4),(undefined4)(&local_150),(float *)(&log_msg_3),(float *)((float *)&log_msg_2));
                   uVar28 = 1 << (uVar27 & 0x1f);
                   iVar9 = *(int *)(*(int *)(iVar14 + 0x20) + iVar13);
                   iVar14 = *(int *)(*(int *)(iVar25 + 0x20) + local_1f4);
@@ -12916,15 +12916,15 @@ undefined4 FUN_000b97b8(int param_1)
                   }
                   *(uint *)(iVar14 + (uVar27 >> 5) * 4) = uVar28;
                   if (iVar7 != 0) {
-                    ceres_24f8a8((undefined4 *)(&local_168),
+                    glog_LogMessage_ctor((undefined4 *)(&log_msg),
                                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                                  ,(undefined4)(0x1b09));
-                    poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_168)));
+                    poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
                     std____ostream_insert_char_std__char_traits_char(poVar5,"  c=",4);
                     poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_unsigned_long((ulong)poVar5));
                     std____ostream_insert_char_std__char_traits_char(poVar5,",",1);
                     std__ostream___M_insert_unsigned_long((ulong)poVar5);
-                    ceres_24ff84((undefined4 *)(&local_168));
+                    glog_LogMessage_dtor((undefined4 *)(&log_msg));
                   }
                   uVar27 = uVar27 + 1;
                   iVar14 = *(int *)(pcVar26 + iVar15 + 0x34);
@@ -12936,8 +12936,8 @@ undefined4 FUN_000b97b8(int param_1)
             }
             local_1dc = local_1dc + 1;
           } while (local_1dc < (uint)((iVar7 >> 2) * -0x45d1745d));
-          pcVar26 = (__typeof__(pcVar26))(*(char **)(param_1 + 0xe64));
-          iVar14 = *(int *)(param_1 + 0xe68) - (int)pcVar26;
+          pcVar26 = (__typeof__(pcVar26))(*(char **)(self + 0xe64));
+          iVar14 = *(int *)(self + 0xe68) - (int)pcVar26;
         }
         local_1ec = local_1ec + 1;
         local_1f4 = local_1f4 + 0x14;
@@ -12948,14 +12948,14 @@ undefined4 FUN_000b97b8(int param_1)
     pcVar22 = (__typeof__(pcVar22))(pcVar26);
     uVar8 = uVar11;
   }
-  ceres_24f8a8((undefined4 *)(&local_138),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg_2),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1b11));
-  poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_138)));
+  poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_2)));
   std__operator(poVar5,"constraint links:");
-  ceres_24ff84((undefined4 *)(&local_138));
-  memset(&local_138,0,0x100);
-  pcVar22 = (__typeof__(pcVar22))(*(char **)(param_1 + 0xe64));
-  pcVar26 = (__typeof__(pcVar26))(*(char **)(param_1 + 0xe68));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg_2));
+  memset(&log_msg_2,0,0x100);
+  pcVar22 = (__typeof__(pcVar22))(*(char **)(self + 0xe64));
+  pcVar26 = (__typeof__(pcVar26))(*(char **)(self + 0xe68));
   uVar8 = (int)pcVar26 - (int)pcVar22;
   if ((int)uVar8 >> 5 == 0) {
     uVar11 = 0;
@@ -12969,7 +12969,7 @@ undefined4 FUN_000b97b8(int param_1)
       if (local_204 != iVar14) {
         do {
           HintPreloadData(local_204 + 0x4c);
-          local_138 = BITCAST(float, (BITCAST(uint, local_138) & 0xffffff00));
+          log_msg_2 = BITCAST(float, (BITCAST(uint, log_msg_2) & 0xffffff00));
           iVar24 = *(int *)(local_204 + 0x20);
           HintPreloadData(local_204 + 0x50);
           if ((*(int *)(local_204 + 0x24) - iVar24 >> 2) * -0x33333333 != 0) {
@@ -12977,24 +12977,24 @@ undefined4 FUN_000b97b8(int param_1)
             local_208 = 0;
             local_210 = (__typeof__(local_210))("x");
             do {
-              sVar6 = strlen((char *)&local_138);
+              len = strlen((char *)&log_msg_2);
               iVar15 = iVar24 + local_20c;
-              *(undefined2 *)((int)&local_138 + sVar6) = 0x207c;
-              *(undefined1 *)((int)&local_138 + sVar6 + 2) = 0;
+              *(undefined2 *)((int)&log_msg_2 + len) = 0x207c;
+              *(undefined1 *)((int)&log_msg_2 + len + 2) = 0;
               uVar11 = *(uint *)(iVar15 + 4);
               puVar21 = (__typeof__(puVar21))(*(uint **)(iVar15 + 8));
               uVar8 = *(uint *)(iVar15 + 0xc);
               for (puVar4 = (uint *)(*(uint **)(iVar24 + local_20c)); puVar4 != puVar21 || uVar11 != uVar8;
                   puVar4 = (__typeof__(puVar4))(puVar4 + 1)) {
                 while( true ) {
-                  sVar6 = strlen((char *)&local_138);
+                  len = strlen((char *)&log_msg_2);
                   if ((1 << (uVar11 & 0xff) & *puVar4) == 0) {
                     pcVar26 = (__typeof__(pcVar26))(local_210);
                   }
                   else {
                     pcVar26 = (__typeof__(pcVar26))(local_1e8);
                   }
-                  sprintf((char *)(sVar6 + (int)&local_138),"%s ",pcVar26);
+                  sprintf((char *)(len + (int)&log_msg_2),"%s ",pcVar26);
                   if (uVar11 == 0x1f) break;
                   uVar11 = uVar11 + 1;
                   if (puVar4 == puVar21 && uVar11 == uVar8) goto LAB_000b9d20;
@@ -13008,9 +13008,9 @@ LAB_000b9d20:
                 uVar8 = 0;
                 do {
                   uVar8 = uVar8 + 1;
-                  sVar6 = strlen((char *)&local_138);
-                  *(undefined2 *)((int)&local_138 + sVar6) = 0x202d;
-                  *(undefined1 *)((int)&local_138 + sVar6 + 2) = 0;
+                  len = strlen((char *)&log_msg_2);
+                  *(undefined2 *)((int)&log_msg_2 + len) = 0x202d;
+                  *(undefined1 *)((int)&log_msg_2 + len + 2) = 0;
                 } while (uVar8 < (uint)((*(int *)(pcVar22 + local_200 * 0x20 + 0x18) -
                                          *(int *)(pcVar22 + local_200 * 0x20 + 0x14) >> 2) *
                                        -0x45d1745d));
@@ -13020,18 +13020,18 @@ LAB_000b9d20:
               local_20c = local_20c + 0x14;
             } while (local_208 < (uint)((*(int *)(local_204 + 0x24) - iVar24 >> 2) * -0x33333333));
           }
-          sVar6 = strlen((char *)&local_138);
-          *(undefined2 *)((int)&local_138 + sVar6) = 0x7c;
-          ceres_24f8a8((undefined4 *)(&local_144),
+          len = strlen((char *)&log_msg_2);
+          *(undefined2 *)((int)&log_msg_2 + len) = 0x7c;
+          glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0x1b22));
-          poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_144)));
-          std__operator(poVar5,(char *)&local_138);
+          poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
+          std__operator(poVar5,(char *)&log_msg_2);
           local_204 = local_204 + 0x2c;
-          ceres_24ff84((undefined4 *)(&local_144));
+          glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
         } while (iVar14 != local_204);
-        pcVar22 = (__typeof__(pcVar22))(*(char **)(param_1 + 0xe64));
-        pcVar26 = (__typeof__(pcVar26))(*(char **)(param_1 + 0xe68));
+        pcVar22 = (__typeof__(pcVar22))(*(char **)(self + 0xe64));
+        pcVar26 = (__typeof__(pcVar26))(*(char **)(self + 0xe68));
         uVar8 = (int)pcVar26 - (int)pcVar22;
       }
       uVar11 = (int)uVar8 >> 5;
@@ -13050,10 +13050,10 @@ LAB_000b9d20:
     } while (pcVar18 != pcVar26);
     if (iVar14 < 3) {
       if (2 < uVar11 && iVar14 == 1) {
-        ceres_24f8a8((undefined4 *)(&local_144),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                      (undefined4)(0x1b88));
-        poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_144)));
+        poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
         std__operator(poVar5,"hit fail with too few ok");
         goto LAB_000b9ed2;
       }
@@ -13080,19 +13080,19 @@ LAB_000b9d20:
                       *(uint *)(*(int *)(*(int *)(iVar24 + 0x20) + uVar11 * 0x14) + (uVar8 >> 5) * 4
                                )) != 0) {
                     iVar15 = *(int *)(iVar7 + uVar8 * 0x2c + 0x24);
-                    bVar3 = FUN_000acfb0((uint *)(*(uint **)(iVar15 + -0x14)),(uint)(*(uint *)(iVar15 + -0x10)),
+                    bVar3 = bitset_range_any_set((uint *)(*(uint **)(iVar15 + -0x14)),(uint)(*(uint *)(iVar15 + -0x10)),
                                          (int)(*(int *)(iVar15 + -0xc)),(int)(*(int *)(iVar15 + -8)));
                     if (bVar3) {
-                      ceres_24f8a8((undefined4 *)(&local_144),
+                      glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                                    ,(undefined4)(0x1b31));
-                      poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_144)));
+                      poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
                       std____ostream_insert_char_std__char_traits_char
                                 (poVar5,"hit first..x..last=[",0x14);
                       poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_unsigned_long((ulong)poVar5));
                       std____ostream_insert_char_std__char_traits_char(poVar5,"].",2);
                       std__ostream___M_insert_unsigned_long((ulong)poVar5);
-                      ceres_24ff84((undefined4 *)(&local_144));
+                      glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
                       iVar14 = *(int *)(*(int *)(pcVar23 + uVar11 * 0x20 + 0x14) + uVar8 * 0x2c +
                                        0x24);
                       uVar8 = (*(int *)(iVar14 + -8) - *(int *)(iVar14 + -0x10)) +
@@ -13108,22 +13108,22 @@ LAB_000b9d20:
                           return 1;
                         }
                       }
-                      iVar14 = uVar11 * 0x2c + *(int *)(*(int *)(param_1 + 0xe68) + -0xc);
+                      iVar14 = uVar11 * 0x2c + *(int *)(*(int *)(self + 0xe68) + -0xc);
                       fVar32 = *(float *)(iVar14 + 0x10);
                       fVar31 = *(float *)(iVar14 + 8);
-                      *(float *)(param_1 + 0x570) = *(float *)(iVar14 + 0xc);
-                      *(float *)(param_1 + 0x574) = -fVar31;
-                      *(float *)(param_1 + 0x578) = fVar32 - 1.5707964;
-                      ceres_24f8a8((undefined4 *)(&local_144),
+                      *(float *)(self + 0x570) = *(float *)(iVar14 + 0xc);
+                      *(float *)(self + 0x574) = -fVar31;
+                      *(float *)(self + 0x578) = fVar32 - 1.5707964;
+                      glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                                    ,(undefined4)(0x1b38));
-                      poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_144)));
+                      poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
                       std____ostream_insert_char_std__char_traits_char(poVar5,"  pose=(",8);
-                      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x570)));
+                      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x570)));
                       std____ostream_insert_char_std__char_traits_char(poVar5,",",1);
-                      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x574)));
+                      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x574)));
                       std____ostream_insert_char_std__char_traits_char(poVar5,",",1);
-                      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x578)));
+                      poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x578)));
                       std__operator(poVar5,")");
                       goto LAB_000ba37e;
                     }
@@ -13132,13 +13132,13 @@ LAB_000b9d20:
                   iVar24 = iVar24 + 0x2c;
                 } while (iVar24 != iVar14);
                 iVar15 = *(int *)(pcVar23 + uVar11 * 0x20 + 0x18) - iVar7;
-                pcVar22 = (__typeof__(pcVar22))(*(char **)(param_1 + 0xe64));
+                pcVar22 = (__typeof__(pcVar22))(*(char **)(self + 0xe64));
                 iVar14 = *(int *)(pcVar22 + 0x18);
                 iVar24 = *(int *)(pcVar22 + 0x14);
               }
               uVar8 = uVar8 + 1;
             } while (uVar8 < (uint)((iVar15 >> 2) * -0x45d1745d));
-            pcVar26 = (__typeof__(pcVar26))(*(char **)(param_1 + 0xe68));
+            pcVar26 = (__typeof__(pcVar26))(*(char **)(self + 0xe68));
             uVar8 = (int)pcVar26 - (int)pcVar22;
           }
           uVar11 = uVar11 + 1;
@@ -13153,24 +13153,24 @@ LAB_000b9d20:
             iVar7 = 0;
             do {
               iVar9 = *(int *)(iVar24 + 0x20) + iVar15;
-              bVar3 = FUN_000acfb0((uint *)(*(uint **)(*(int *)(iVar24 + 0x20) + iVar15)),(uint)(*(uint *)(iVar9 + 4))
+              bVar3 = bitset_range_any_set((uint *)(*(uint **)(*(int *)(iVar24 + 0x20) + iVar15)),(uint)(*(uint *)(iVar9 + 4))
                                    ,(int)(*(int *)(iVar9 + 8)),(int)(*(int *)(iVar9 + 0xc)));
               if (bVar3) {
                 iVar7 = iVar7 + 1;
               }
-              pcVar22 = (__typeof__(pcVar22))(*(char **)(param_1 + 0xe64));
+              pcVar22 = (__typeof__(pcVar22))(*(char **)(self + 0xe64));
               uVar11 = uVar11 + 1;
-              pcVar26 = (__typeof__(pcVar26))(*(char **)(param_1 + 0xe68));
+              pcVar26 = (__typeof__(pcVar26))(*(char **)(self + 0xe68));
               iVar15 = iVar15 + 0x14;
               uVar8 = (int)pcVar26 - (int)pcVar22;
             } while (uVar11 < (uint)((int)uVar8 >> 5));
             if (1 < iVar7) {
-              ceres_24f8a8((undefined4 *)(&local_144),
+              glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                            ,(undefined4)(0x1b49));
-              poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_144)));
+              poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
               std__operator(poVar5,"hit with first+2link");
-              ceres_24ff84((undefined4 *)(&local_144));
+              glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
               iVar14 = *(int *)(iVar24 + 0x24);
               puVar4 = (__typeof__(puVar4))(*(uint **)(iVar14 + -0x14));
               uVar8 = (*(int *)(iVar14 + -8) - *(int *)(iVar14 + -0x10)) +
@@ -13191,25 +13191,25 @@ LAB_000b9d20:
               else {
                 iVar14 = 0;
               }
-              iVar14 = *(int *)(*(int *)(param_1 + 0xe68) + -0xc) + iVar14;
+              iVar14 = *(int *)(*(int *)(self + 0xe68) + -0xc) + iVar14;
               fVar32 = *(float *)(iVar14 + 0x10);
               fVar31 = *(float *)(iVar14 + 8);
-              *(float *)(param_1 + 0x570) = *(float *)(iVar14 + 0xc);
-              *(float *)(param_1 + 0x574) = -fVar31;
-              *(float *)(param_1 + 0x578) = fVar32 - 1.5707964;
-              ceres_24f8a8((undefined4 *)(&local_144),
+              *(float *)(self + 0x570) = *(float *)(iVar14 + 0xc);
+              *(float *)(self + 0x574) = -fVar31;
+              *(float *)(self + 0x578) = fVar32 - 1.5707964;
+              glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                            ,(undefined4)(0x1b51));
-              poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_144)));
+              poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
               std____ostream_insert_char_std__char_traits_char(poVar5,"  pose=(",8);
-              poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x570)));
+              poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x570)));
               std____ostream_insert_char_std__char_traits_char(poVar5,",",1);
-              poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x574)));
+              poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x574)));
               std____ostream_insert_char_std__char_traits_char(poVar5,",",1);
-              poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x578)));
+              poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x578)));
               std__operator(poVar5,")");
 LAB_000ba37e:
-              ceres_24ff84((undefined4 *)(&local_144));
+              glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
               return 1;
             }
           }
@@ -13226,18 +13226,18 @@ LAB_000ba37e:
               uVar27 = 1;
               do {
                 iVar7 = *(int *)(iVar14 + 0x20) + iVar15;
-                bVar2 = FUN_000acfb0((uint *)(*(uint **)(*(int *)(iVar14 + 0x20) + iVar15)),
+                bVar2 = bitset_range_any_set((uint *)(*(uint **)(*(int *)(iVar14 + 0x20) + iVar15)),
                                      (uint)(*(uint *)(iVar7 + 4)),(int)(*(int *)(iVar7 + 8)),(int)(*(int *)(iVar7 + 0xc)))
                 ;
-                pcVar22 = (__typeof__(pcVar22))(*(char **)(param_1 + 0xe64));
+                pcVar22 = (__typeof__(pcVar22))(*(char **)(self + 0xe64));
                 if (bVar2) {
-                  pcVar26 = (__typeof__(pcVar26))(*(char **)(param_1 + 0xe68));
+                  pcVar26 = (__typeof__(pcVar26))(*(char **)(self + 0xe68));
                   uVar8 = (int)pcVar26 - (int)pcVar22;
                   uVar11 = (int)uVar8 >> 5;
                   bVar3 = true;
                   break;
                 }
-                pcVar26 = (__typeof__(pcVar26))(*(char **)(param_1 + 0xe68));
+                pcVar26 = (__typeof__(pcVar26))(*(char **)(self + 0xe68));
                 uVar27 = uVar27 + 1;
                 iVar15 = iVar15 + 0x14;
                 uVar8 = (int)pcVar26 - (int)pcVar22;
@@ -13263,25 +13263,25 @@ LAB_000ba37e:
             if (iVar14 != iVar24) {
               do {
                 iVar15 = *(int *)(iVar14 + 0x20) + (int)pcVar18;
-                bVar3 = FUN_000acfb0((uint *)(*(uint **)(*(int *)(iVar14 + 0x20) + (int)pcVar18)),
+                bVar3 = bitset_range_any_set((uint *)(*(uint **)(*(int *)(iVar14 + 0x20) + (int)pcVar18)),
                                      (uint)(*(uint *)(iVar15 + 4)),(int)(*(int *)(iVar15 + 8)),
                                      (int)(*(int *)(iVar15 + 0xc)));
                 if (bVar3) {
                   local_16c = *(undefined4 *)(pcVar22 + uVar27 * 0x20 + 0x10);
                   local_174 = *(float *)(pcVar22 + uVar27 * 0x20 + 8);
                   local_170 = *(undefined4 *)(pcVar22 + uVar27 * 0x20 + 0xc);
-                  local_168 = *(float *)(iVar14 + 8);
-                  iVar24 = *(int *)(param_1 + 0xe64);
+                  log_msg = *(float *)(iVar14 + 8);
+                  iVar24 = *(int *)(self + 0xe64);
                   local_164 = *(undefined4 *)(iVar14 + 0xc);
                   local_160 = *(undefined4 *)(iVar14 + 0x10);
-                  iVar14 = FUN_000b0720((undefined4)(*(undefined4 *)(iVar24 + 8)),(undefined4)(*(undefined4 *)(iVar24 + 0xc)),
-                                        (int)(param_1),(undefined4)(&local_174),(undefined4)(&local_168));
+                  iVar14 = Relocation_is_safe_pose((undefined4)(*(undefined4 *)(iVar24 + 8)),(undefined4)(*(undefined4 *)(iVar24 + 0xc)),
+                                        (int)(self),(undefined4)(&local_174),(undefined4)(&log_msg));
                   if (iVar14 != 0) {
-                    local_15c = *(float *)(iVar24 + 8);
+                    log_msg_4 = *(float *)(iVar24 + 8);
                     local_158 = *(undefined4 *)(iVar24 + 0xc);
                     local_154 = *(undefined4 *)(iVar24 + 0x10);
-                    FUN_001fbadc((float *)(&local_174),(float *)(&local_15c),(float *)(&local_144));
-                    FUN_001fba14((float *)(&local_168),(float *)(&local_144),(float *)((float *)&local_150));
+                    map_to_world_xy((float *)(&local_174),(float *)(&log_msg_4),(float *)(&log_msg_3));
+                    world_to_map_xy((float *)(&log_msg),(float *)(&log_msg_3),(float *)((float *)&local_150));
                     iVar14 = *(int *)(iVar24 + 0x14);
                     iVar24 = *(int *)(iVar24 + 0x18);
                     if (iVar14 != iVar24) goto LAB_000ba664;
@@ -13292,8 +13292,8 @@ LAB_000ba37e:
                 iVar14 = iVar14 + 0x2c;
               } while (iVar24 != iVar14);
 LAB_000ba258:
-              pcVar23 = (__typeof__(pcVar23))(*(char **)(param_1 + 0xe64));
-              pcVar26 = (__typeof__(pcVar26))(*(char **)(param_1 + 0xe68));
+              pcVar23 = (__typeof__(pcVar23))(*(char **)(self + 0xe64));
+              pcVar26 = (__typeof__(pcVar26))(*(char **)(self + 0xe68));
               uVar8 = (int)pcVar26 - (int)pcVar23;
             }
             uVar11 = uVar11 + 1;
@@ -13351,12 +13351,12 @@ LAB_000ba3b8:
 LAB_000ba440:
     fVar32 = *(float *)(iVar14 + 0x10);
     fVar31 = *(float *)(iVar14 + 8);
-    *(float *)(param_1 + 0x570) = *(float *)(iVar14 + 0xc);
-    *(float *)(param_1 + 0x574) = -fVar31;
-    *(float *)(param_1 + 0x578) = fVar32 - 1.5707964;
-    ceres_24f8a8((undefined4 *)(&local_15c),
+    *(float *)(self + 0x570) = *(float *)(iVar14 + 0xc);
+    *(float *)(self + 0x574) = -fVar31;
+    *(float *)(self + 0x578) = fVar32 - 1.5707964;
+    glog_LogMessage_ctor((undefined4 *)(&log_msg_4),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1baf));
-    poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_15c)));
+    poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_4)));
     std____ostream_insert_char_std__char_traits_char(poVar5,"hit with first nice score=",0x1a);
     poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)fVar35));
     std____ostream_insert_char_std__char_traits_char(poVar5,",area=",6);
@@ -13366,18 +13366,18 @@ LAB_000ba440:
     std____ostream_insert_char_std__char_traits_char(poVar5,"=",1);
     std__ostream___M_insert_double((double)(*(float *)(iVar14 + 0x14) / *(float *)(iVar14 + 0x18)))
     ;
-    ceres_24ff84((undefined4 *)(&local_15c));
-    ceres_24f8a8((undefined4 *)(&local_15c),
+    glog_LogMessage_dtor((undefined4 *)(&log_msg_4));
+    glog_LogMessage_ctor((undefined4 *)(&log_msg_4),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1bb0));
-    poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_15c)));
+    poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_4)));
     std____ostream_insert_char_std__char_traits_char(poVar5,"  pose=(",8);
-    poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x570)));
+    poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x570)));
     std____ostream_insert_char_std__char_traits_char(poVar5,",",1);
-    poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x574)));
+    poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x574)));
     std____ostream_insert_char_std__char_traits_char(poVar5,",",1);
-    poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x578)));
+    poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_double((double)*(float *)(self + 0x578)));
     std__operator(poVar5,")");
-    ceres_24ff84((undefined4 *)(&local_15c));
+    glog_LogMessage_dtor((undefined4 *)(&log_msg_4));
     return 1;
   }
 LAB_000ba158:
@@ -13387,9 +13387,9 @@ LAB_000ba158:
       puVar16 = (__typeof__(puVar16))(*(undefined4 **)(iVar15 + 0x20));
       local_150 = (__typeof__(local_150))((uint *)*puVar16);
       local_14c = BITCAST(float, puVar16[1]);
-      local_144 = BITCAST(float, puVar16[2]);
+      log_msg_3 = BITCAST(float, puVar16[2]);
       local_140 = puVar16[3];
-      bVar3 = FUN_000acfb0((uint *)(local_150),(uint)(BITCAST(uint, local_14c)),(int)(BITCAST(int, local_144)),(int)(local_140));
+      bVar3 = bitset_range_any_set((uint *)(local_150),(uint)(BITCAST(uint, local_14c)),(int)(BITCAST(int, log_msg_3)),(int)(local_140));
       if (bVar3) {
         if (cVar19 == '\0') {
           return 0;
@@ -13409,23 +13409,23 @@ LAB_000ba664:
   if (iVar24 == iVar14) goto LAB_000ba6a8;
   goto LAB_000ba664;
 LAB_000ba6a8:
-  ceres_24f8a8((undefined4 *)(&local_144),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg_3),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1b7b));
-  poVar5 = (__typeof__(poVar5))((ostream *)ceres_24ffcc((int)((int)&local_144)));
+  poVar5 = (__typeof__(poVar5))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
   std____ostream_insert_char_std__char_traits_char
             (poVar5,"hit fail with 1 link but first has no link, link=",0x31);
   poVar5 = (__typeof__(poVar5))(std__ostream___M_insert_unsigned_long((ulong)poVar5));
   std____ostream_insert_char_std__char_traits_char(poVar5,"+",1);
   std__ostream___M_insert_unsigned_long((ulong)poVar5);
 LAB_000b9ed2:
-  ceres_24ff84((undefined4 *)(&local_144));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
   return 0xffffffff;
 }
 
-// ---- FUN_000ba758 @ 0xba758 [between]
+// ---- Relocation_flood_fill @ 0xba758 [between]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-int FUN_000ba758(float param_1,int param_2,char *param_3,undefined1 *param_4)
+int Relocation_flood_fill(float param_1,int param_2,char *param_3,undefined1 *param_4)
 
 {
   int iVar1;
@@ -13487,7 +13487,7 @@ LAB_000ba7ce:
               if (iVar13 == iVar6) break;
               goto LAB_000ba7ce;
             }
-            FUN_00035ec8((int *)((int *)unaff_r9),(undefined4 *)(&local_44));
+            vector_realloc_insert_35ec8((int *)((int *)unaff_r9),(undefined4 *)(&local_44));
           }
           iVar6 = iVar6 + 1;
         } while (iVar13 != iVar6);
@@ -13573,18 +13573,18 @@ LAB_000ba7ce:
       local_68 = local_68 + 1;
     } while (local_68 < (uint)((iVar6 >> 1) * -0x55555555));
   }
-  FUN_00035f88((undefined4 *)(&local_44));
+  container_dtor_35f88((undefined4 *)(&local_44));
   if (local_50 != (void *)0x0) {
     operator_delete(local_50);
   }
   return iVar8;
 }
 
-// ---- FUN_000ba9d0 @ 0xba9d0 [between]
+// ---- Relocation_match_area_score @ 0xba9d0 [between]
 /* REVIEW(float-cast): pcode has 56 int->float and 1 float->int reinterpret casts; rewrote 57 and 1 */
 
 undefined4
-FUN_000ba9d0(int param_1,int *param_2,int param_3,double *param_4,float *param_5,float *param_6,
+Relocation_match_area_score(int self,int *param_2,int param_3,double *param_4,float *param_5,float *param_6,
             undefined1 param_7)
 
 {
@@ -13682,7 +13682,7 @@ FUN_000ba9d0(int param_1,int *param_2,int param_3,double *param_4,float *param_5
                ((*(double *)(iVar20 + 0x28) - (double)(float)param_4[1]) / (double)BITCAST(float, puVar41));
   iVar39 = (int)(longlong)
                 ((*(double *)(iVar20 + 0x20) - (double)(float)*param_4) / (double)BITCAST(float, puVar41));
-  FUN_000ad2e4((uint *)((uint *)&local_64),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)(param_7));
+  string_format((uint *)((uint *)&local_64),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)(param_7));
   psVar2 = (__typeof__(psVar2))((string *)std____cxx11__string__append((char *)&local_64));
   std____cxx11__string__string((string *)local_7c,psVar2);
   if (local_64 != &local_5c) {
@@ -13703,7 +13703,7 @@ FUN_000ba9d0(int param_1,int *param_2,int param_3,double *param_4,float *param_5
     local_64 = (__typeof__(local_64))((undefined4 *)(int)((local_a0 * fVar40) / BITCAST(float, puVar41)));
     local_60 = BITCAST(float, (int)(-(fVar40 * local_9c[0]) / BITCAST(float, puVar41)));
     if (puVar5 == puVar4) {
-      FUN_000b5bcc((int *)((int *)&local_88),(undefined4 *)(&local_64));
+      vector_cell_realloc_insert_3((int *)((int *)&local_88),(undefined4 *)(&local_64));
     }
     else {
       if (puVar4 != (undefined8 *)0x0) {
@@ -13941,7 +13941,7 @@ LAB_000baec2:
       local_d4 = (__typeof__(local_d4))(local_d4 + iVar10);
     } while (uVar11 != local_bc + local_b4 + iVar39);
   }
-  if (*(int *)(param_1 + 0xe18) < 2) {
+  if (*(int *)(self + 0xe18) < 2) {
     cVar22 = -1;
   }
   else {
@@ -14022,10 +14022,10 @@ LAB_000baec2:
   local_58 = 0;
   local_64 = (__typeof__(local_64))(puVar41);
   local_54 = iVar10;
-  FUN_000ba758(BITCAST(float, puVar41),(int)((int)&local_64),(char *)(local_94),(undefined1 *)((undefined1 *)&local_90));
+  Relocation_flood_fill(BITCAST(float, puVar41),(int)((int)&local_64),(char *)(local_94),(undefined1 *)((undefined1 *)&local_90));
   local_94[0] = -0x80;
   local_90 = CONCAT31(PARTIAL3(local_90,1),0x80);
-  FUN_000ba758(BITCAST(float, local_64),(int)((int)&local_64),(char *)(local_94),(undefined1 *)((undefined1 *)&local_90));
+  Relocation_flood_fill(BITCAST(float, local_64),(int)((int)&local_64),(char *)(local_94),(undefined1 *)((undefined1 *)&local_90));
   pcVar1 = (__typeof__(pcVar1))(local_48);
   pcVar8 = (__typeof__(pcVar8))(local_4c);
   local_44 = (__typeof__(local_44))((char *)0x0);
@@ -14326,7 +14326,7 @@ LAB_000bb11e:
     fVar36 = BITCAST(float, VCVT_S32_TO_F32(iVar7,(byte)(uVar29 >> 0x16) & 3));
     fVar36 = fVar36 * BITCAST(float, puVar41) * BITCAST(float, puVar41);
   }
-  iVar7 = *(int *)(param_1 + 0xe18);
+  iVar7 = *(int *)(self + 0xe18);
   *param_6 = fVar36;
   if (1 < iVar7) {
     fVar40 = *param_5;
@@ -14334,7 +14334,7 @@ LAB_000bb11e:
     uVar11 = uVar29 | (uint)GH_ISNAN(fVar40) << 0x1c;
     bVar24 = (byte)(uVar29 >> 0x18);
     if (!(bool)(bVar24 >> 6 & 1) && bVar24 >> 7 == ((byte)(uVar11 >> 0x1c) & 1)) {
-      fVar30 = FUN_000a2ae0();
+      fVar30 = robot_cfg_width_mm();
       iVar39 = (int)((fVar30 / 2000.0) / BITCAST(float, puVar41));
       iVar7 = local_ac - iVar39;
       if (iVar7 <= iVar39 - local_b4) {
@@ -14519,11 +14519,11 @@ LAB_000bb11e:
   return 1;
 }
 
-// ---- FUN_000bb7fc @ 0xbb7fc [between]
+// ---- Relocation_restore_backup_from_map @ 0xbb7fc [between]
 /* WARNING: Removing unreachable block (ram,0x000bbb7a) */
 /* WARNING: Removing unreachable block (ram,0x000bbb82) */
 
-void FUN_000bb7fc(void *param_1,int param_2)
+void Relocation_restore_backup_from_map(void *self,int param_2)
 
 {
   undefined1 uVar1;
@@ -14543,29 +14543,29 @@ void FUN_000bb7fc(void *param_1,int param_2)
   undefined1 *local_40 [2];
   undefined1 auStack_38 [20];
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd34)));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd4c)));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd34)));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd4c)));
   uVar1 = *(undefined1 *)(param_2 + 0x160);
-  *(undefined1 *)((int)param_1 + 0x56d) = uVar1;
-  *(undefined1 *)((int)param_1 + 0x4754) = uVar1;
-  memcpy(param_1,(void *)(param_2 + 0x10),0x78);
-  FUN_0002dc6c((int *)((int *)((int)param_1 + 0x78)),(int *)((int *)(param_2 + 0x88)));
-  FUN_0002dc6c((int *)((int *)((int)param_1 + 0x84)),(int *)((int *)(param_2 + 0x94)));
+  *(undefined1 *)((int)self + 0x56d) = uVar1;
+  *(undefined1 *)((int)self + 0x4754) = uVar1;
+  memcpy(self,(void *)(param_2 + 0x10),0x78);
+  vector_realloc_insert_2dc6c((int *)((int *)((int)self + 0x78)),(int *)((int *)(param_2 + 0x88)));
+  vector_realloc_insert_2dc6c((int *)((int *)((int)self + 0x84)),(int *)((int *)(param_2 + 0x94)));
   uVar3 = *(undefined4 *)(param_2 + 0xb4);
   uVar5 = *(undefined4 *)(param_2 + 0xb8);
   uVar8 = *(undefined4 *)(param_2 + 0xbc);
-  *(undefined4 *)((int)param_1 + 0xc40) = *(undefined4 *)(param_2 + 0xb0);
-  *(undefined4 *)((int)param_1 + 0xc44) = uVar3;
-  *(undefined4 *)((int)param_1 + 0xc48) = uVar5;
-  *(undefined4 *)((int)param_1 + 0xc4c) = uVar8;
-  *(undefined4 *)((int)param_1 + 0xc50) = *(undefined4 *)(param_2 + 0xc0);
-  if ((int)param_1 + 0xc54 != param_2 + 0xc4) {
+  *(undefined4 *)((int)self + 0xc40) = *(undefined4 *)(param_2 + 0xb0);
+  *(undefined4 *)((int)self + 0xc44) = uVar3;
+  *(undefined4 *)((int)self + 0xc48) = uVar5;
+  *(undefined4 *)((int)self + 0xc4c) = uVar8;
+  *(undefined4 *)((int)self + 0xc50) = *(undefined4 *)(param_2 + 0xc0);
+  if ((int)self + 0xc54 != param_2 + 0xc4) {
     pvVar12 = (__typeof__(pvVar12))(*(void **)(param_2 + 0xc4));
     iVar2 = *(int *)(param_2 + 200);
-    pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc54));
+    pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc54));
     sVar11 = iVar2 - (int)pvVar12;
     uVar10 = ((int)sVar11 >> 2) * -0x33333333;
-    if ((uint)((*(int *)((int)param_1 + 0xc5c) - (int)pvVar9 >> 2) * -0x33333333) < uVar10) {
+    if ((uint)((*(int *)((int)self + 0xc5c) - (int)pvVar9 >> 2) * -0x33333333) < uVar10) {
       if (uVar10 == 0) {
         pvVar13 = (__typeof__(pvVar13))((void *)0x0);
       }
@@ -14575,7 +14575,7 @@ void FUN_000bb7fc(void *param_1,int param_2)
           std____throw_bad_alloc();
         }
         pvVar13 = (__typeof__(pvVar13))(operator_new(sVar11));
-        pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc54));
+        pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc54));
         if (uVar10 != 0) {
           memmove(pvVar13,pvVar12,sVar11);
         }
@@ -14584,18 +14584,18 @@ void FUN_000bb7fc(void *param_1,int param_2)
         operator_delete(pvVar9);
       }
       iVar2 = sVar11 + (int)pvVar13;
-      *(void **)((int)param_1 + 0xc54) = (__typeof__(*(void **)((int)param_1 + 0xc54)))(pvVar13);
-      *(int *)((int)param_1 + 0xc5c) = iVar2;
+      *(void **)((int)self + 0xc54) = (__typeof__(*(void **)((int)self + 0xc54)))(pvVar13);
+      *(int *)((int)self + 0xc5c) = iVar2;
     }
     else {
-      pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc58));
+      pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc58));
       sVar6 = (int)pvVar13 - (int)pvVar9;
       uVar4 = ((int)sVar6 >> 2) * -0x33333333;
       if (uVar4 < uVar10) {
         if (uVar4 != 0) {
           memmove(pvVar9,pvVar12,sVar6);
-          pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc54));
-          pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc58));
+          pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc54));
+          pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc58));
           pvVar12 = (__typeof__(pvVar12))(*(void **)(param_2 + 0xc4));
           iVar2 = *(int *)(param_2 + 200);
           sVar6 = (int)pvVar13 - (int)pvVar9;
@@ -14603,26 +14603,26 @@ void FUN_000bb7fc(void *param_1,int param_2)
         sVar7 = iVar2 - (int)((int)pvVar12 + sVar6);
         if (((int)sVar7 >> 2) * -0x33333333 != 0) {
           memmove(pvVar13,(void *)((int)pvVar12 + sVar6),sVar7);
-          pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc54));
+          pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc54));
         }
       }
       else if (uVar10 != 0) {
         memmove(pvVar9,pvVar12,sVar11);
-        iVar2 = sVar11 + *(int *)((int)param_1 + 0xc54);
+        iVar2 = sVar11 + *(int *)((int)self + 0xc54);
         goto LAB_000bb8d4;
       }
       iVar2 = sVar11 + (int)pvVar9;
     }
 LAB_000bb8d4:
-    *(int *)((int)param_1 + 0xc58) = iVar2;
+    *(int *)((int)self + 0xc58) = iVar2;
   }
-  if ((int)param_1 + 0xc60 != param_2 + 0xd0) {
+  if ((int)self + 0xc60 != param_2 + 0xd0) {
     pvVar12 = (__typeof__(pvVar12))(*(void **)(param_2 + 0xd0));
     iVar2 = *(int *)(param_2 + 0xd4);
-    pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc60));
+    pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc60));
     sVar11 = iVar2 - (int)pvVar12;
     uVar10 = ((int)sVar11 >> 2) * 0x38e38e39;
-    if ((uint)((*(int *)((int)param_1 + 0xc68) - (int)pvVar9 >> 2) * 0x38e38e39) < uVar10) {
+    if ((uint)((*(int *)((int)self + 0xc68) - (int)pvVar9 >> 2) * 0x38e38e39) < uVar10) {
       if (uVar10 == 0) {
         pvVar13 = (__typeof__(pvVar13))((void *)0x0);
       }
@@ -14632,7 +14632,7 @@ LAB_000bb8d4:
           std____throw_bad_alloc();
         }
         pvVar13 = (__typeof__(pvVar13))(operator_new(sVar11));
-        pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc60));
+        pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc60));
         if (uVar10 != 0) {
           memmove(pvVar13,pvVar12,sVar11);
         }
@@ -14641,18 +14641,18 @@ LAB_000bb8d4:
         operator_delete(pvVar9);
       }
       iVar2 = sVar11 + (int)pvVar13;
-      *(void **)((int)param_1 + 0xc60) = (__typeof__(*(void **)((int)param_1 + 0xc60)))(pvVar13);
-      *(int *)((int)param_1 + 0xc68) = iVar2;
+      *(void **)((int)self + 0xc60) = (__typeof__(*(void **)((int)self + 0xc60)))(pvVar13);
+      *(int *)((int)self + 0xc68) = iVar2;
     }
     else {
-      pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc64));
+      pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc64));
       sVar6 = (int)pvVar13 - (int)pvVar9;
       uVar4 = ((int)sVar6 >> 2) * 0x38e38e39;
       if (uVar4 < uVar10) {
         if (uVar4 != 0) {
           memmove(pvVar9,pvVar12,sVar6);
-          pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc60));
-          pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc64));
+          pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc60));
+          pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc64));
           pvVar12 = (__typeof__(pvVar12))(*(void **)(param_2 + 0xd0));
           iVar2 = *(int *)(param_2 + 0xd4);
           sVar6 = (int)pvVar13 - (int)pvVar9;
@@ -14660,26 +14660,26 @@ LAB_000bb8d4:
         sVar7 = iVar2 - (int)((int)pvVar12 + sVar6);
         if (((int)sVar7 >> 2) * 0x38e38e39 != 0) {
           memmove(pvVar13,(void *)((int)pvVar12 + sVar6),sVar7);
-          pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc60));
+          pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc60));
         }
       }
       else if (uVar10 != 0) {
         memmove(pvVar9,pvVar12,sVar11);
-        iVar2 = sVar11 + *(int *)((int)param_1 + 0xc60);
+        iVar2 = sVar11 + *(int *)((int)self + 0xc60);
         goto LAB_000bb94a;
       }
       iVar2 = sVar11 + (int)pvVar9;
     }
 LAB_000bb94a:
-    *(int *)((int)param_1 + 0xc64) = iVar2;
+    *(int *)((int)self + 0xc64) = iVar2;
   }
-  if ((int)param_1 + 0xc6c == param_2 + 0xdc) goto LAB_000bb9a2;
+  if ((int)self + 0xc6c == param_2 + 0xdc) goto LAB_000bb9a2;
   pvVar12 = (__typeof__(pvVar12))(*(void **)(param_2 + 0xdc));
   iVar2 = *(int *)(param_2 + 0xe0);
-  pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc6c));
+  pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc6c));
   sVar11 = iVar2 - (int)pvVar12;
   uVar10 = (int)sVar11 >> 4;
-  if ((uint)(*(int *)((int)param_1 + 0xc74) - (int)pvVar9 >> 4) < uVar10) {
+  if ((uint)(*(int *)((int)self + 0xc74) - (int)pvVar9 >> 4) < uVar10) {
     if (uVar10 == 0) {
       pvVar13 = (__typeof__(pvVar13))((void *)0x0);
     }
@@ -14689,7 +14689,7 @@ LAB_000bb94a:
         std____throw_bad_alloc();
       }
       pvVar13 = (__typeof__(pvVar13))(operator_new(sVar11));
-      pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc6c));
+      pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc6c));
       if (uVar10 != 0) {
         memmove(pvVar13,pvVar12,sVar11);
       }
@@ -14698,17 +14698,17 @@ LAB_000bb94a:
       operator_delete(pvVar9);
     }
     iVar2 = sVar11 + (int)pvVar13;
-    *(void **)((int)param_1 + 0xc6c) = (__typeof__(*(void **)((int)param_1 + 0xc6c)))(pvVar13);
-    *(int *)((int)param_1 + 0xc74) = iVar2;
+    *(void **)((int)self + 0xc6c) = (__typeof__(*(void **)((int)self + 0xc6c)))(pvVar13);
+    *(int *)((int)self + 0xc74) = iVar2;
   }
   else {
-    pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc70));
+    pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc70));
     sVar6 = (int)pvVar13 - (int)pvVar9;
     if ((uint)((int)sVar6 >> 4) < uVar10) {
       if ((int)sVar6 >> 4 != 0) {
         memmove(pvVar9,pvVar12,sVar6);
-        pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc6c));
-        pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc70));
+        pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc6c));
+        pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc70));
         pvVar12 = (__typeof__(pvVar12))(*(void **)(param_2 + 0xdc));
         iVar2 = *(int *)(param_2 + 0xe0);
         sVar6 = (int)pvVar13 - (int)pvVar9;
@@ -14716,84 +14716,84 @@ LAB_000bb94a:
       uVar10 = iVar2 - (int)(sVar6 + (int)pvVar12);
       if (uVar10 >> 4 != 0) {
         memmove(pvVar13,(void *)(sVar6 + (int)pvVar12),uVar10);
-        pvVar9 = (__typeof__(pvVar9))(*(void **)((int)param_1 + 0xc6c));
+        pvVar9 = (__typeof__(pvVar9))(*(void **)((int)self + 0xc6c));
       }
     }
     else if (uVar10 != 0) {
       memmove(pvVar9,pvVar12,sVar11);
-      iVar2 = sVar11 + *(int *)((int)param_1 + 0xc6c);
+      iVar2 = sVar11 + *(int *)((int)self + 0xc6c);
       goto LAB_000bb99e;
     }
     iVar2 = sVar11 + (int)pvVar9;
   }
 LAB_000bb99e:
-  *(int *)((int)param_1 + 0xc70) = iVar2;
+  *(int *)((int)self + 0xc70) = iVar2;
 LAB_000bb9a2:
-  FUN_0006c71c((int *)((int *)((int)param_1 + 0xc78)),(int *)((int *)(param_2 + 0xe8)));
+  room_list_assign((int *)((int *)((int)self + 0xc78)),(int *)((int *)(param_2 + 0xe8)));
   uVar3 = *(undefined4 *)(param_2 + 0xa4);
   uVar5 = *(undefined4 *)(param_2 + 0xa8);
   uVar8 = *(undefined4 *)(param_2 + 0xac);
   uVar14 = *(undefined4 *)(param_2 + 0x15c);
-  *(undefined4 *)((int)param_1 + 0xc30) = *(undefined4 *)(param_2 + 0xa0);
-  *(undefined4 *)((int)param_1 + 0xc34) = uVar3;
-  *(undefined4 *)((int)param_1 + 0xc38) = uVar5;
-  *(undefined4 *)((int)param_1 + 0xc3c) = uVar8;
-  *(undefined4 *)((int)param_1 + 0xbf8) = uVar14;
+  *(undefined4 *)((int)self + 0xc30) = *(undefined4 *)(param_2 + 0xa0);
+  *(undefined4 *)((int)self + 0xc34) = uVar3;
+  *(undefined4 *)((int)self + 0xc38) = uVar5;
+  *(undefined4 *)((int)self + 0xc3c) = uVar8;
+  *(undefined4 *)((int)self + 0xbf8) = uVar14;
   uVar3 = *(undefined4 *)(param_2 + 0xf8);
   uVar5 = *(undefined4 *)(param_2 + 0xfc);
   uVar8 = *(undefined4 *)(param_2 + 0x100);
-  *(undefined4 *)((int)param_1 + 0xc84) = *(undefined4 *)(param_2 + 0xf4);
-  *(undefined4 *)((int)param_1 + 0xc88) = uVar3;
-  *(undefined4 *)((int)param_1 + 0xc8c) = uVar5;
-  *(undefined4 *)((int)param_1 + 0xc90) = uVar8;
-  *(undefined4 *)((int)param_1 + 0xc94) = *(undefined4 *)(param_2 + 0x104);
-  FUN_0006caac((int *)((int *)((int)param_1 + 0xc98)),(int *)((int *)(param_2 + 0x108)));
+  *(undefined4 *)((int)self + 0xc84) = *(undefined4 *)(param_2 + 0xf4);
+  *(undefined4 *)((int)self + 0xc88) = uVar3;
+  *(undefined4 *)((int)self + 0xc8c) = uVar5;
+  *(undefined4 *)((int)self + 0xc90) = uVar8;
+  *(undefined4 *)((int)self + 0xc94) = *(undefined4 *)(param_2 + 0x104);
+  vector_realloc_insert_6caac((int *)((int *)((int)self + 0xc98)),(int *)((int *)(param_2 + 0x108)));
   uVar3 = *(undefined4 *)(param_2 + 0x114);
   uVar5 = *(undefined4 *)(param_2 + 0x118);
   uVar8 = *(undefined4 *)(param_2 + 0x11c);
   uVar14 = *(undefined4 *)(param_2 + 0x120);
-  *(undefined4 *)((int)param_1 + 0xd64) = *(undefined4 *)(param_2 + 0xc);
-  *(undefined4 *)((int)param_1 + 0xe08) = uVar3;
-  *(undefined4 *)((int)param_1 + 0xe0c) = uVar5;
-  *(undefined4 *)((int)param_1 + 0xe10) = uVar8;
-  *(undefined4 *)((int)param_1 + 0xe14) = uVar14;
+  *(undefined4 *)((int)self + 0xd64) = *(undefined4 *)(param_2 + 0xc);
+  *(undefined4 *)((int)self + 0xe08) = uVar3;
+  *(undefined4 *)((int)self + 0xe0c) = uVar5;
+  *(undefined4 *)((int)self + 0xe10) = uVar8;
+  *(undefined4 *)((int)self + 0xe14) = uVar14;
   uVar3 = *(undefined4 *)(param_2 + 0x128);
   uVar5 = *(undefined4 *)(param_2 + 300);
   uVar8 = *(undefined4 *)(param_2 + 0x130);
-  *(undefined4 *)((int)param_1 + 0xca4) = *(undefined4 *)(param_2 + 0x124);
-  *(undefined4 *)((int)param_1 + 0xca8) = uVar3;
-  *(undefined4 *)((int)param_1 + 0xcac) = uVar5;
-  *(undefined4 *)((int)param_1 + 0xcb0) = uVar8;
+  *(undefined4 *)((int)self + 0xca4) = *(undefined4 *)(param_2 + 0x124);
+  *(undefined4 *)((int)self + 0xca8) = uVar3;
+  *(undefined4 *)((int)self + 0xcac) = uVar5;
+  *(undefined4 *)((int)self + 0xcb0) = uVar8;
   uVar3 = *(undefined4 *)(param_2 + 0x138);
   uVar5 = *(undefined4 *)(param_2 + 0x13c);
   uVar8 = *(undefined4 *)(param_2 + 0x140);
-  *(undefined4 *)((int)param_1 + 0xcb4) = *(undefined4 *)(param_2 + 0x134);
-  *(undefined4 *)((int)param_1 + 0xcb8) = uVar3;
-  *(undefined4 *)((int)param_1 + 0xcbc) = uVar5;
-  *(undefined4 *)((int)param_1 + 0xcc0) = uVar8;
-  std____cxx11__string___M_assign((string *)((int)param_1 + 0xcc4));
-  memcpy((void *)((int)param_1 + 0x47c4),(void *)(param_2 + 0x168),0x1814);
+  *(undefined4 *)((int)self + 0xcb4) = *(undefined4 *)(param_2 + 0x134);
+  *(undefined4 *)((int)self + 0xcb8) = uVar3;
+  *(undefined4 *)((int)self + 0xcbc) = uVar5;
+  *(undefined4 *)((int)self + 0xcc0) = uVar8;
+  std____cxx11__string___M_assign((string *)((int)self + 0xcc4));
+  memcpy((void *)((int)self + 0x47c4),(void *)(param_2 + 0x168),0x1814);
   local_40[0] = (__typeof__(local_40[0]))(auStack_38);
-  FUN_000ad040((uint *)((uint *)local_40),(undefined1 *)(*(undefined1 **)((int)param_1 + 0xcc4)),
-               (int)((int)(*(undefined1 **)((int)param_1 + 0xcc4) + *(int *)((int)param_1 + 0xcc8))));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xcf4)));
-  std____cxx11__string___M_assign((string *)((int)param_1 + 0xcdc));
-  pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xcf4));
+  string_assign_range_4((uint *)((uint *)local_40),(undefined1 *)(*(undefined1 **)((int)self + 0xcc4)),
+               (int)((int)(*(undefined1 **)((int)self + 0xcc4) + *(int *)((int)self + 0xcc8))));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xcf4)));
+  std____cxx11__string___M_assign((string *)((int)self + 0xcdc));
+  pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xcf4));
   if (local_40[0] != auStack_38) {
     operator_delete(local_40[0]);
   }
-  pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd4c));
-  pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd34));
+  pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd4c));
+  pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd34));
   return;
 }
 
-// ---- FUN_000bbcb0 @ 0xbbcb0 [between]
-void FUN_000bbcb0(void *param_1)
+// ---- Relocation_load_all_maps @ 0xbbcb0 [between]
+void Relocation_load_all_maps(void *self)
 
 {
-  char cVar1;
-  undefined1 *puVar2;
-  undefined4 *puVar3;
+  char parse_ok;
+  undefined1 *multiple_map;
+  undefined4 *room_cleaning;
   void *pvVar4;
   bool bVar5;
   void *pvStack_1a14;
@@ -14806,71 +14806,71 @@ void FUN_000bbcb0(void *param_1)
   undefined4 auStack_19d8 [12];
   undefined4 auStack_19a8 [1633];
   
-  FUN_001715bc((undefined4 *)(auStack_19d8));
+  MapsFile_clear((undefined4 *)(auStack_19d8));
   local_1a10 = (__typeof__(local_1a10))((void *)0x0);
   local_1a0c = 0;
   pvStack_1a14 = (__typeof__(pvStack_1a14))((void *)0x0);
-  puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-  FUN_00172610((int)((int)puVar2),(int *)((int *)&pvStack_1a14));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_gets((int)((int)multiple_map),(int *)((int *)&pvStack_1a14));
   if (local_1a10 != pvStack_1a14) {
     pvVar4 = (__typeof__(pvVar4))((void *)((int)pvStack_1a14 + 0x10));
     do {
-      FUN_0016fc30((undefined4 *)(auStack_19a8));
+      MapFileInput_ctor((undefined4 *)(auStack_19a8));
       local_1a08[0] = (__typeof__(local_1a08[0]))(auStack_1a00);
-      FUN_000ad040((uint *)((uint *)local_1a08),(undefined1 *)((undefined1 *)&DAT_003cfff8),(int)(0x3cfffe));
+      string_assign_range_4((uint *)((uint *)local_1a08),(undefined1 *)((undefined1 *)&DAT_003cfff8),(int)(0x3cfffe));
       HintPreloadData((void *)((int)pvVar4 + 0x10));
-      FUN_0004c670((string *)((string *)apuStack_19f0),(uint *)((uint *)local_1a08),
+      string_from_uint((string *)((string *)apuStack_19f0),(uint *)((uint *)local_1a08),
                    (undefined1)((char)*(undefined4 *)((int)pvVar4 + -0x10)));
-      cVar1 = FUN_0016fff4((int)((int)auStack_19a8),(undefined4 *)((undefined4 *)apuStack_19f0));
+      parse_ok = MapFileInput_parse((int)((int)auStack_19a8),(undefined4 *)((undefined4 *)apuStack_19f0));
       if (apuStack_19f0[0] != auStack_19e8) {
         operator_delete(apuStack_19f0[0]);
       }
       if (local_1a08[0] != auStack_1a00) {
         operator_delete(local_1a08[0]);
       }
-      if (cVar1 != '\0') {
-        FUN_000bb7fc((void *)(param_1),(int)((int)auStack_19a8));
-        FUN_0016fe3c((undefined4 *)(auStack_19a8));
+      if (parse_ok != '\0') {
+        Relocation_restore_backup_from_map((void *)(self),(int)((int)auStack_19a8));
+        MapFileInput_dtor((undefined4 *)(auStack_19a8));
         break;
       }
-      FUN_0016fe3c((undefined4 *)(auStack_19a8));
+      MapFileInput_dtor((undefined4 *)(auStack_19a8));
       bVar5 = local_1a10 != pvVar4;
       pvVar4 = (__typeof__(pvVar4))((void *)((int)pvVar4 + 0x10));
     } while (bVar5);
   }
-  puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-  FUN_00174934((int)((int)puVar2),(int)(*(int *)((int)param_1 + 0xd64)));
-  FUN_000adadc();
-  if (*(int *)((int)param_1 + 0xd64) != 0) {
-    puVar3 = (__typeof__(puVar3))(FUN_00029eac());
-    FUN_00123490((int)((int)puVar3),(int *)((int *)((int)param_1 + 0xc84)));
-    puVar3 = (__typeof__(puVar3))(FUN_00029eac());
-    FUN_001107fc((int)((int)puVar3),(int)((int)param_1 + 0xc84));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_employ((int)((int)multiple_map),(int)(*(int *)((int)self + 0xd64)));
+  Relocation_sendMapEmployer();
+  if (*(int *)((int)self + 0xd64) != 0) {
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    set_rooms_info((int)((int)room_cleaning),(int *)((int *)((int)self + 0xc84)));
+    room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+    set_stashed_room_info((int)((int)room_cleaning),(int)((int)self + 0xc84));
   }
   if (pvStack_1a14 != (void *)0x0) {
     operator_delete(pvStack_1a14);
   }
-  FUN_001715e0((int)((int)auStack_19d8));
+  MapsFile_dtor((int)((int)auStack_19d8));
   return;
 }
 
-// ---- FUN_000bbe08 @ 0xbbe08 [anchor]
-void FUN_000bbe08(void *param_1,undefined4 *param_2)
+// ---- Relocation_reEmploy @ 0xbbe08 [anchor]
+void Relocation_reEmploy(void *self,undefined4 *param_2)
 
 {
-  char cVar1;
+  char parse_ok;
   bool bVar2;
   string *psVar3;
-  ostream *poVar4;
-  undefined1 *puVar5;
-  undefined4 *puVar6;
-  pthread_mutex_t *ppVar7;
+  ostream *log_stream;
+  undefined1 *multiple_map;
+  undefined4 *room_cleaning;
+  pthread_mutex_t *topo_graph;
   int iVar8;
-  longlong lVar9;
-  longlong lVar10;
-  undefined4 auStack_1ac8 [2];
-  undefined4 auStack_1ac0 [2];
-  undefined4 auStack_1ab8 [2];
+  longlong t_start;
+  longlong t_end;
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3 [2];
   undefined1 *puStack_1ab0;
   undefined4 local_1aac;
   undefined1 local_1aa8 [16];
@@ -14895,37 +14895,37 @@ void FUN_000bbe08(void *param_1,undefined4 *param_2)
   undefined4 auStack_19a8 [3];
   int local_199c;
   
-  FUN_001715bc((undefined4 *)(auStack_19d8));
-  FUN_0016fc30((undefined4 *)(auStack_19a8));
+  MapsFile_clear((undefined4 *)(auStack_19d8));
+  MapFileInput_ctor((undefined4 *)(auStack_19a8));
   local_1aac = 0;
   local_1aa8[0] = 0;
   puStack_1ab0 = (__typeof__(puStack_1ab0))(local_1aa8);
   if (param_2 == (undefined4 *)0x0) {
-    ceres_24f8a8((undefined4 *)(auStack_1ac8),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x48f));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_1ac8)));
-    std__operator(poVar4,"result null");
-    ceres_24ff84((undefined4 *)(auStack_1ac8));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,"result null");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
   else {
-    if (*(int *)((int)param_1 + 0xd70) == 0) {
+    if (*(int *)((int)self + 0xd70) == 0) {
       *param_2 = 1;
       goto LAB_000bbe4c;
     }
     apuStack_1a98[0] = (__typeof__(apuStack_1a98[0]))(auStack_1a90);
-    FUN_000ad040((uint *)((uint *)apuStack_1a98),(undefined1 *)(*(undefined1 **)((int)param_1 + 0xd74)),
-                 (int)((int)(*(undefined1 **)((int)param_1 + 0xd74) + *(int *)((int)param_1 + 0xd78))));
-    cVar1 = FUN_0016fff4((int)((int)auStack_19a8),(undefined4 *)(apuStack_1a98));
+    string_assign_range_4((uint *)((uint *)apuStack_1a98),(undefined1 *)(*(undefined1 **)((int)self + 0xd74)),
+                 (int)((int)(*(undefined1 **)((int)self + 0xd74) + *(int *)((int)self + 0xd78))));
+    parse_ok = MapFileInput_parse((int)((int)auStack_19a8),(undefined4 *)(apuStack_1a98));
     if (apuStack_1a98[0] != auStack_1a90) {
       operator_delete(apuStack_1a98[0]);
     }
-    if (cVar1 == '\0') {
+    if (parse_ok == '\0') {
       *param_2 = 3;
     }
-    else if (*(int *)((int)param_1 + 0xd70) == local_199c) {
-      FUN_000ad0b4((uint *)((uint *)&local_1a80),(char *)("./MAP_"));
-      FUN_0004c670((string *)((string *)apuStack_19f0),(uint *)((uint *)&local_1a80),
-                   (undefined1)((char)*(undefined4 *)((int)param_1 + 0xd70)));
+    else if (*(int *)((int)self + 0xd70) == local_199c) {
+      std_string_from_cstr_4((uint *)((uint *)&local_1a80),(char *)("./MAP_"));
+      string_from_uint((string *)((string *)apuStack_19f0),(uint *)((uint *)&local_1a80),
+                   (undefined1)((char)*(undefined4 *)((int)self + 0xd70)));
       std____cxx11__string__operator((string *)&puStack_1ab0,(string *)apuStack_19f0);
       if (apuStack_19f0[0] != auStack_19e8) {
         operator_delete(apuStack_19f0[0]);
@@ -14933,13 +14933,13 @@ void FUN_000bbe08(void *param_1,undefined4 *param_2)
       if (local_1a80 != local_1a78) {
         operator_delete(local_1a80);
       }
-      lVar9 = FUN_0004be44();
+      t_start = now_ms();
       local_1a80 = (__typeof__(local_1a80))(local_1a78);
       local_1a7c = 0;
       local_1a78[0] = 0;
-      FUN_0004c770((string *)((string *)&local_1a80));
-      FUN_000ad0b4((uint *)((uint *)apuStack_1a68),(char *)("/MAP_"));
-      FUN_0004c670((string *)((string *)apuStack_1a50),(uint *)((uint *)apuStack_1a68),(undefined1)((undefined1)local_199c));
+      AmGetCwd((string *)((string *)&local_1a80));
+      std_string_from_cstr_4((uint *)((uint *)apuStack_1a68),(char *)("/MAP_"));
+      string_from_uint((string *)((string *)apuStack_1a50),(uint *)((uint *)apuStack_1a68),(undefined1)((undefined1)local_199c));
       psVar3 = (__typeof__(psVar3))((string *)
                std____cxx11__string__replace((uint)apuStack_1a50,0,(char *)0x0,(uint)local_1a80));
       std____cxx11__string__string((string *)apuStack_19f0,psVar3);
@@ -14953,58 +14953,58 @@ void FUN_000bbe08(void *param_1,undefined4 *param_2)
       if (apuStack_1a68[0] != auStack_1a60) {
         operator_delete(apuStack_1a68[0]);
       }
-      if (((local_1a7c == *(size_t *)((int)param_1 + 0xd78)) &&
+      if (((local_1a7c == *(size_t *)((int)self + 0xd78)) &&
           (((local_1a7c == 0 ||
-            (iVar8 = memcmp(local_1a80,*(void **)((int)param_1 + 0xd74),local_1a7c), iVar8 == 0)) &&
-           (bVar2 = FUN_0004e134((undefined4 *)((undefined4 *)&local_1a80)), bVar2)))) ||
-         (bVar2 = FUN_0004e840((undefined4 *)((undefined4 *)((int)param_1 + 0xd74)),(undefined4 *)((undefined4 *)&puStack_1ab0)),
+            (iVar8 = memcmp(local_1a80,*(void **)((int)self + 0xd74),local_1a7c), iVar8 == 0)) &&
+           (bVar2 = AmFileExists((undefined4 *)((undefined4 *)&local_1a80)), bVar2)))) ||
+         (bVar2 = AmCopyFile((undefined4 *)((undefined4 *)((int)self + 0xd74)),(undefined4 *)((undefined4 *)&puStack_1ab0)),
          bVar2)) {
-        ceres_24f8a8((undefined4 *)(auStack_1ac0),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x4a5)
                     );
-        poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_1ac0)));
-        std__operator(poVar4,"Relocation::reEmploy(),waitting...");
-        ceres_24ff84((undefined4 *)(auStack_1ac0));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
+        std__operator(log_stream,"Relocation::reEmploy(),waitting...");
+        glog_LogMessage_dtor((undefined4 *)(log_msg_2));
         do {
-          bVar2 = FUN_0004e134((undefined4 *)((undefined4 *)&puStack_1ab0));
+          bVar2 = AmFileExists((undefined4 *)((undefined4 *)&puStack_1ab0));
           if (bVar2) break;
-          lVar10 = FUN_0004be44();
-          iVar8 = (int)((ulonglong)(lVar10 - lVar9) >> 0x20);
+          t_end = now_ms();
+          iVar8 = (int)((ulonglong)(t_end - t_start) >> 0x20);
           bVar2 = iVar8 == 0;
           if (iVar8 == 0) {
-            bVar2 = (uint)(lVar10 - lVar9) < 1000000;
+            bVar2 = (uint)(t_end - t_start) < 1000000;
           }
         } while (bVar2);
-        ceres_24f8a8((undefined4 *)(auStack_1ab8),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x4ac)
                     );
-        poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_1ab8)));
-        std____ostream_insert_char_std__char_traits_char(poVar4,"Relocation::reEmploy(),ct=",0x1a)
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
+        std____ostream_insert_char_std__char_traits_char(log_stream,"Relocation::reEmploy(),ct=",0x1a)
         ;
-        lVar9 = FUN_0004be44();
+        t_start = now_ms();
         std__ostream___M_insert_unsigned_long_long
-                  (CONCAT44((int)((ulonglong)lVar9 >> 0x20),poVar4));
-        ceres_24ff84((undefined4 *)(auStack_1ab8));
-        puVar5 = (__typeof__(puVar5))(FUN_00060c94());
-        FUN_00174934((int)((int)puVar5),(int)(*(int *)((int)param_1 + 0xd70)));
-        FUN_000adb8c((int)((int)param_1));
-        FUN_000adadc();
-        FUN_000b8c0c((int)((int)param_1));
-        FUN_000bb7fc((void *)(param_1),(int)((int)auStack_19a8));
-        puVar6 = (__typeof__(puVar6))(FUN_00029eac());
-        FUN_00123490((int)((int)puVar6),(int *)((int *)((int)param_1 + 0xc84)));
-        puVar6 = (__typeof__(puVar6))(FUN_00029eac());
-        FUN_001107fc((int)((int)puVar6),(int)((int)param_1 + 0xc84));
-        ppVar7 = (__typeof__(ppVar7))((pthread_mutex_t *)FUN_00149c1c());
-        FUN_00149dc4((pthread_mutex_t *)(ppVar7),(void *)((void *)((int)param_1 + 0x47c4)));
-        bVar2 = FUN_0004be1c();
+                  (CONCAT44((int)((ulonglong)t_start >> 0x20),log_stream));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_3));
+        multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+        MultipleMap_employ((int)((int)multiple_map),(int)(*(int *)((int)self + 0xd70)));
+        Relocation_save_maps_file((int)((int)self));
+        Relocation_sendMapEmployer();
+        Relocation_DeleteInfo((int)((int)self));
+        Relocation_restore_backup_from_map((void *)(self),(int)((int)auStack_19a8));
+        room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+        set_rooms_info((int)((int)room_cleaning),(int *)((int *)((int)self + 0xc84)));
+        room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+        set_stashed_room_info((int)((int)room_cleaning),(int)((int)self + 0xc84));
+        topo_graph = (__typeof__(topo_graph))((pthread_mutex_t *)TopoGraph_instance());
+        TopoGraph_LoadTopo((pthread_mutex_t *)(topo_graph),(void *)((void *)((int)self + 0x47c4)));
+        bVar2 = is_debug_enabled();
         if (bVar2) {
-          FUN_0004d808((uint *)((uint *)apuStack_1a38));
-          FUN_0004bec4((uint *)((uint *)apuStack_1a20));
-          FUN_0002c208((int *)((int *)apuStack_1a08),(char *)((char *)apuStack_1a38),(uint *)((uint *)apuStack_1a20));
+          get_debug_dir((uint *)((uint *)apuStack_1a38));
+          timestamp_string((uint *)((uint *)apuStack_1a20));
+          path_join_2((int *)((int *)apuStack_1a08),(char *)((char *)apuStack_1a38),(uint *)((uint *)apuStack_1a20));
           psVar3 = (__typeof__(psVar3))((string *)std____cxx11__string__append((char *)apuStack_1a08));
           std____cxx11__string__string((string *)apuStack_19f0,psVar3);
-          FUN_001906d0((undefined4 *)((undefined4 *)&puStack_1ab0),(undefined4 *)((undefined4 *)apuStack_19f0));
+          zlog_copy((undefined4 *)((undefined4 *)&puStack_1ab0),(undefined4 *)((undefined4 *)apuStack_19f0));
           if (apuStack_19f0[0] != auStack_19e8) {
             operator_delete(apuStack_19f0[0]);
           }
@@ -15035,73 +15035,73 @@ void FUN_000bbe08(void *param_1,undefined4 *param_2)
     operator_delete(puStack_1ab0);
   }
 LAB_000bbe4c:
-  FUN_0016fe3c((undefined4 *)(auStack_19a8));
-  FUN_001715e0((int)((int)auStack_19d8));
+  MapFileInput_dtor((undefined4 *)(auStack_19a8));
+  MapsFile_dtor((int)((int)auStack_19d8));
   return;
 }
 
-// ---- FUN_000bc27c @ 0xbc27c [anchor]
-void FUN_000bc27c(void *param_1)
+// ---- Relocation_reEmployMap @ 0xbc27c [anchor]
+void Relocation_reEmployMap(void *self)
 
 {
-  ostream *poVar1;
-  undefined1 *puVar2;
-  int *piVar3;
+  ostream *log_stream;
+  undefined1 *comm_vslam_2;
+  int *comm_vslam;
   int local_1c;
-  undefined4 auStack_18 [2];
+  undefined4 log_msg [2];
   
   local_1c = 1;
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x538));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
-  std__operator(poVar1,"Relocation::reEmployMap() begin");
-  ceres_24ff84((undefined4 *)(auStack_18));
-  if (*(char *)((int)param_1 + 0xd6c) != '\0') {
-    *(undefined1 *)((int)param_1 + 0xd6c) = 0;
-    FUN_000bbe08((void *)(param_1),(undefined4 *)(&local_1c));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"Relocation::reEmployMap() begin");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  if (*(char *)((int)self + 0xd6c) != '\0') {
+    *(undefined1 *)((int)self + 0xd6c) = 0;
+    Relocation_reEmploy((void *)(self),(undefined4 *)(&local_1c));
     if (local_1c == 0) {
-      FUN_000618f8();
-      piVar3 = (__typeof__(piVar3))((int *)FUN_0002a36c());
-      (**(code **)(*piVar3 + 0xd0))();
-      FUN_0006e61c();
-      FUN_000ade58((int)((int)param_1),(undefined1)(0));
+      hoslam_send_reset_map_msg();
+      comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+      (**(code **)(*comm_vslam + 0xd0))();
+      send_backup_vw_to_wifi_app();
+      Relocation_setRelocationReconstructionMapFlag((int)((int)self),(undefined1)(0));
     }
-    FUN_000627c4((undefined4)(local_1c));
-    puVar2 = (__typeof__(puVar2))(FUN_0002a36c());
-    FUN_00064b78((undefined4)(puVar2),(undefined4)(1),(undefined4)(0));
+    hoslam_send_saving_map_result_msg((undefined4)(local_1c));
+    comm_vslam_2 = (__typeof__(comm_vslam_2))(CommVSLAM_instance());
+    Relocation_reEmployMap_helper((undefined4)(comm_vslam_2),(undefined4)(1),(undefined4)(0));
   }
-  ceres_24f8a8((undefined4 *)(auStack_18),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x552));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_18)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar1,"Relocation::reEmployMap() end,result=",0x25);
-  std__ostream___M_insert_unsigned_long((ulong)poVar1);
-  ceres_24ff84((undefined4 *)(auStack_18));
+            (log_stream,"Relocation::reEmployMap() end,result=",0x25);
+  std__ostream___M_insert_unsigned_long((ulong)log_stream);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_000bc344 @ 0xbc344 [anchor]
-undefined4 FUN_000bc344(void *param_1,int param_2)
+// ---- Relocation_mapChoice @ 0xbc344 [anchor]
+undefined4 Relocation_mapChoice(void *self,int param_2)
 
 {
   bool bVar1;
-  char cVar2;
+  char parse_ok;
   ostream *poVar3;
-  undefined1 *puVar4;
+  undefined1 *state_control;
   int iVar5;
-  undefined1 *puVar6;
-  undefined4 *puVar7;
-  pthread_mutex_t *ppVar8;
+  undefined1 *multiple_map;
+  undefined4 *room_cleaning;
+  pthread_mutex_t *topo_graph;
   string *psVar9;
   undefined1 uVar10;
   undefined4 local_1b58;
-  undefined4 auStack_1b48 [2];
-  undefined4 auStack_1b40 [2];
-  undefined4 auStack_1b38 [2];
-  undefined4 auStack_1b30 [2];
-  undefined4 auStack_1b28 [2];
-  undefined4 auStack_1b20 [2];
-  undefined4 auStack_1b18 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_7 [2];
+  undefined4 log_msg_4 [2];
+  undefined4 log_msg_6 [2];
+  undefined4 log_msg_5 [2];
   undefined1 *apuStack_1b10 [2];
   undefined1 auStack_1b08 [16];
   undefined1 *apuStack_1af8 [2];
@@ -15136,39 +15136,39 @@ undefined4 FUN_000bc344(void *param_1,int param_2)
   char acStack_19b8 [16];
   undefined4 auStack_19a8 [1633];
   
-  FUN_0016fc30((undefined4 *)(auStack_19a8));
-  ceres_24f8a8((undefined4 *)(auStack_1b48),
+  MapFileInput_ctor((undefined4 *)(auStack_19a8));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x5ef));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1b48)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"mapChoice,map_id=",0x11);
   std__ostream___M_insert_unsigned_long((ulong)poVar3);
-  ceres_24ff84((undefined4 *)(auStack_1b48));
-  puVar4 = (__typeof__(puVar4))(FUN_000298bc());
-  iVar5 = FUN_0009bd08((int)((int)puVar4));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  state_control = (__typeof__(state_control))(StateControl_instance());
+  iVar5 = StateControl_is_state_1_2_or_4((int)((int)state_control));
   if (iVar5 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_1b40),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x5f1));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1b40)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
     std__operator(poVar3,"mapChoice,robot running");
-    ceres_24ff84((undefined4 *)(auStack_1b40));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
     local_1b58 = 0xffffffff;
   }
   else {
-    puVar6 = (__typeof__(puVar6))(FUN_00060c94());
-    iVar5 = FUN_001720e8((int)((int)puVar6),(int)(param_2));
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    iVar5 = MultipleMap_member((int)((int)multiple_map),(int)(param_2));
     if (iVar5 == 0) {
-      ceres_24f8a8((undefined4 *)(auStack_1b38),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x5f6));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1b38)));
+      poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
       std__operator(poVar3,"mapChoice,not a member");
-      ceres_24ff84((undefined4 *)(auStack_1b38));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_3));
       local_1b58 = 0xfffffffe;
     }
     else {
-      FUN_000ad0b4((uint *)((uint *)apuStack_1b10),(char *)("./MAP_"));
+      std_string_from_cstr_4((uint *)((uint *)apuStack_1b10),(char *)("./MAP_"));
       uVar10 = (undefined1)param_2;
-      FUN_0004c670((string *)((string *)apuStack_1af8),(uint *)((uint *)apuStack_1b10),(undefined1)(uVar10));
-      bVar1 = FUN_0004e134((undefined4 *)((undefined4 *)apuStack_1af8));
+      string_from_uint((string *)((string *)apuStack_1af8),(uint *)((uint *)apuStack_1b10),(undefined1)(uVar10));
+      bVar1 = AmFileExists((undefined4 *)((undefined4 *)apuStack_1af8));
       if (apuStack_1af8[0] != auStack_1af0) {
         operator_delete(apuStack_1af8[0]);
       }
@@ -15176,23 +15176,23 @@ undefined4 FUN_000bc344(void *param_1,int param_2)
         operator_delete(apuStack_1b10[0]);
       }
       if (bVar1) {
-        FUN_000ad0b4((uint *)((uint *)apuStack_1ab0),(char *)("./MAP_"));
-        FUN_0004c670((string *)((string *)apuStack_1a98),(uint *)((uint *)apuStack_1ab0),(undefined1)(uVar10));
-        cVar2 = FUN_0016fff4((int)((int)auStack_19a8),(undefined4 *)((undefined4 *)apuStack_1a98));
+        std_string_from_cstr_4((uint *)((uint *)apuStack_1ab0),(char *)("./MAP_"));
+        string_from_uint((string *)((string *)apuStack_1a98),(uint *)((uint *)apuStack_1ab0),(undefined1)(uVar10));
+        parse_ok = MapFileInput_parse((int)((int)auStack_19a8),(undefined4 *)((undefined4 *)apuStack_1a98));
         if (apuStack_1a98[0] != auStack_1a90) {
           operator_delete(apuStack_1a98[0]);
         }
         if (apuStack_1ab0[0] != auStack_1aa8) {
           operator_delete(apuStack_1ab0[0]);
         }
-        if (cVar2 == '\0') {
-          ceres_24f8a8((undefined4 *)(auStack_1b28),
+        if (parse_ok == '\0') {
+          glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0x600));
-          poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1b28)));
+          poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
           std____ostream_insert_char_std__char_traits_char(poVar3,"mapChoice,parse ",0x10);
-          FUN_000ad0b4((uint *)((uint *)apuStack_1a08),(char *)("./MAP_"));
-          FUN_0004c670((string *)((string *)&pcStack_19c0),(uint *)((uint *)apuStack_1a08),(undefined1)(uVar10));
+          std_string_from_cstr_4((uint *)((uint *)apuStack_1a08),(char *)("./MAP_"));
+          string_from_uint((string *)((string *)&pcStack_19c0),(uint *)((uint *)apuStack_1a08),(undefined1)(uVar10));
           poVar3 = (__typeof__(poVar3))(std____ostream_insert_char_std__char_traits_char
                              (poVar3,pcStack_19c0,local_19bc));
           std__operator(poVar3,",error");
@@ -15203,35 +15203,35 @@ undefined4 FUN_000bc344(void *param_1,int param_2)
             operator_delete(apuStack_1a08[0]);
           }
           local_1b58 = 0xfffffffc;
-          ceres_24ff84((undefined4 *)(auStack_1b28));
+          glog_LogMessage_dtor((undefined4 *)(log_msg_4));
         }
         else {
-          puVar6 = (__typeof__(puVar6))(FUN_00060c94());
-          iVar5 = FUN_00174934((int)((int)puVar6),(int)(param_2));
+          multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+          iVar5 = MultipleMap_employ((int)((int)multiple_map),(int)(param_2));
           if (iVar5 == 0) {
-            FUN_000adb8c((int)((int)param_1));
-            FUN_000b8c0c((int)((int)param_1));
-            FUN_000bb7fc((void *)(param_1),(int)((int)auStack_19a8));
-            puVar7 = (__typeof__(puVar7))(FUN_00029eac());
-            FUN_00123490((int)((int)puVar7),(int *)((int *)((int)param_1 + 0xc84)));
-            puVar7 = (__typeof__(puVar7))(FUN_00029eac());
-            FUN_001107fc((int)((int)puVar7),(int)((int)param_1 + 0xc84));
-            ppVar8 = (__typeof__(ppVar8))((pthread_mutex_t *)FUN_00149c1c());
-            FUN_00149dc4((pthread_mutex_t *)(ppVar8),(void *)((void *)((int)param_1 + 0x47c4)));
-            bVar1 = FUN_0004be1c();
+            Relocation_save_maps_file((int)((int)self));
+            Relocation_DeleteInfo((int)((int)self));
+            Relocation_restore_backup_from_map((void *)(self),(int)((int)auStack_19a8));
+            room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+            set_rooms_info((int)((int)room_cleaning),(int *)((int *)((int)self + 0xc84)));
+            room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+            set_stashed_room_info((int)((int)room_cleaning),(int)((int)self + 0xc84));
+            topo_graph = (__typeof__(topo_graph))((pthread_mutex_t *)TopoGraph_instance());
+            TopoGraph_LoadTopo((pthread_mutex_t *)(topo_graph),(void *)((void *)((int)self + 0x47c4)));
+            bVar1 = is_debug_enabled();
             if (bVar1) {
-              FUN_000ad0b4((uint *)((uint *)apuStack_1a80),(char *)("./MAP_"));
-              FUN_0004c670((string *)((string *)apuStack_1a68),(uint *)((uint *)apuStack_1a80),(undefined1)(uVar10));
-              FUN_0004d808((uint *)((uint *)apuStack_1a50));
-              FUN_0004bec4((uint *)((uint *)apuStack_1a38));
-              FUN_0002c208((int *)((int *)apuStack_1a20),(char *)((char *)apuStack_1a50),(uint *)((uint *)apuStack_1a38));
+              std_string_from_cstr_4((uint *)((uint *)apuStack_1a80),(char *)("./MAP_"));
+              string_from_uint((string *)((string *)apuStack_1a68),(uint *)((uint *)apuStack_1a80),(undefined1)(uVar10));
+              get_debug_dir((uint *)((uint *)apuStack_1a50));
+              timestamp_string((uint *)((uint *)apuStack_1a38));
+              path_join_2((int *)((int *)apuStack_1a20),(char *)((char *)apuStack_1a50),(uint *)((uint *)apuStack_1a38));
               psVar9 = (__typeof__(psVar9))((string *)std____cxx11__string__append((char *)apuStack_1a20));
               std____cxx11__string__string((string *)apuStack_1a08,psVar9);
-              FUN_000ad2e4((uint *)((uint *)apuStack_19f0),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%u"),(undefined1)(uVar10));
-              FUN_0002c208((int *)((int *)apuStack_19d8),(char *)((char *)apuStack_1a08),(uint *)((uint *)apuStack_19f0));
+              string_format((uint *)((uint *)apuStack_19f0),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%u"),(undefined1)(uVar10));
+              path_join_2((int *)((int *)apuStack_19d8),(char *)((char *)apuStack_1a08),(uint *)((uint *)apuStack_19f0));
               psVar9 = (__typeof__(psVar9))((string *)std____cxx11__string__append((char *)apuStack_19d8));
               std____cxx11__string__string((string *)&pcStack_19c0,psVar9);
-              FUN_001906d0((undefined4 *)((undefined4 *)apuStack_1a68),(undefined4 *)((undefined4 *)&pcStack_19c0));
+              zlog_copy((undefined4 *)((undefined4 *)apuStack_1a68),(undefined4 *)((undefined4 *)&pcStack_19c0));
               if (pcStack_19c0 != acStack_19b8) {
                 operator_delete(pcStack_19c0);
               }
@@ -15260,37 +15260,37 @@ undefined4 FUN_000bc344(void *param_1,int param_2)
                 operator_delete(apuStack_1a80[0]);
               }
             }
-            ceres_24f8a8((undefined4 *)(auStack_1b18),
+            glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                          (undefined4)(0x61d));
-            poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1b18)));
+            poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
             std____ostream_insert_char_std__char_traits_char
                       (poVar3,"mapChoice,employ end,employer=",0x1e);
             poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long((ulong)poVar3));
             std____ostream_insert_char_std__char_traits_char(poVar3,",m_valid_info",0xd);
             std__ostream___M_insert_bool(SUB41(poVar3,0));
-            ceres_24ff84((undefined4 *)(auStack_1b18));
+            glog_LogMessage_dtor((undefined4 *)(log_msg_5));
             local_1b58 = 0;
           }
           else {
-            ceres_24f8a8((undefined4 *)(auStack_1b20),
+            glog_LogMessage_ctor((undefined4 *)(log_msg_6),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                          (undefined4)(0x606));
-            poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1b20)));
+            poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
             std__operator(poVar3,"mapChoice,employ map failed");
-            ceres_24ff84((undefined4 *)(auStack_1b20));
+            glog_LogMessage_dtor((undefined4 *)(log_msg_6));
             local_1b58 = 0xfffffffb;
           }
         }
       }
       else {
-        ceres_24f8a8((undefined4 *)(auStack_1b30),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_7),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x5fb)
                     );
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1b30)));
+        poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
         std____ostream_insert_char_std__char_traits_char(poVar3,"mapChoice,file=",0xf);
-        FUN_000ad0b4((uint *)((uint *)apuStack_1ae0),(char *)("./MAP_"));
-        FUN_0004c670((string *)((string *)&local_1ac8),(uint *)((uint *)apuStack_1ae0),(undefined1)(uVar10));
+        std_string_from_cstr_4((uint *)((uint *)apuStack_1ae0),(char *)("./MAP_"));
+        string_from_uint((string *)((string *)&local_1ac8),(uint *)((uint *)apuStack_1ae0),(undefined1)(uVar10));
         poVar3 = (__typeof__(poVar3))(std____ostream_insert_char_std__char_traits_char(poVar3,local_1ac8,iStack_1ac4));
         std__operator(poVar3,",not exist");
         if (local_1ac8 != acStack_1ac0) {
@@ -15300,82 +15300,82 @@ undefined4 FUN_000bc344(void *param_1,int param_2)
           operator_delete(apuStack_1ae0[0]);
         }
         local_1b58 = 0xfffffffd;
-        ceres_24ff84((undefined4 *)(auStack_1b30));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_7));
       }
     }
   }
-  FUN_0016fe3c((undefined4 *)(auStack_19a8));
+  MapFileInput_dtor((undefined4 *)(auStack_19a8));
   return local_1b58;
 }
 
-// ---- FUN_000bc958 @ 0xbc958 [anchor]
-void FUN_000bc958(void *param_1,int *param_2)
+// ---- Relocation_load_constraint_map @ 0xbc958 [anchor]
+void Relocation_load_constraint_map(void *self,int *param_2)
 
 {
   ostream *poVar1;
-  undefined1 *puVar2;
+  undefined1 *multiple_map;
   float fVar3;
   float fVar4;
   undefined1 *apuStack_19d0 [2];
   undefined1 auStack_19c8 [16];
   undefined1 *apuStack_19b8 [2];
   undefined1 auStack_19b0 [16];
-  undefined4 auStack_19a0 [3];
+  undefined4 log_msg [3];
   int local_1994;
   
   fVar4 = BITCAST(float, param_2[4]);
   fVar3 = BITCAST(float, param_2[2]);
-  *(float *)((int)param_1 + 0x570) = BITCAST(float, param_2[3]);
-  *(float *)((int)param_1 + 0x574) = -fVar3;
-  *(float *)((int)param_1 + 0x578) = fVar4 - 1.5707964;
-  *(undefined1 *)((int)param_1 + 0x56e) = 1;
-  ceres_24f8a8((undefined4 *)(auStack_19a0),
+  *(float *)((int)self + 0x570) = BITCAST(float, param_2[3]);
+  *(float *)((int)self + 0x574) = -fVar3;
+  *(float *)((int)self + 0x578) = fVar4 - 1.5707964;
+  *(undefined1 *)((int)self + 0x56e) = 1;
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1fc0));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_19a0)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"  pose=(",8);
-  poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)((int)param_1 + 0x570)));
+  poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)((int)self + 0x570)));
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
-  poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)((int)param_1 + 0x574)));
+  poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)((int)self + 0x574)));
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
-  poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)((int)param_1 + 0x578)));
+  poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)*(float *)((int)self + 0x578)));
   std__operator(poVar1,")");
-  ceres_24ff84((undefined4 *)(auStack_19a0));
-  ceres_24f8a8((undefined4 *)(auStack_19a0),
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1fc1));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_19a0)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"  map ",6);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,"->",2);
   std__ostream___M_insert_unsigned_long((ulong)poVar1);
-  ceres_24ff84((undefined4 *)(auStack_19a0));
-  if (*(int *)((int)param_1 + 0xd64) != *param_2) {
-    FUN_0016fc30((undefined4 *)(auStack_19a0));
-    FUN_000ad0b4((uint *)((uint *)apuStack_19d0),(char *)("./MAP_"));
-    FUN_0004c670((string *)((string *)apuStack_19b8),(uint *)((uint *)apuStack_19d0),(undefined1)((char)*param_2));
-    FUN_0016fff4((int)((int)auStack_19a0),(undefined4 *)((undefined4 *)apuStack_19b8));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  if (*(int *)((int)self + 0xd64) != *param_2) {
+    MapFileInput_ctor((undefined4 *)(log_msg));
+    std_string_from_cstr_4((uint *)((uint *)apuStack_19d0),(char *)("./MAP_"));
+    string_from_uint((string *)((string *)apuStack_19b8),(uint *)((uint *)apuStack_19d0),(undefined1)((char)*param_2));
+    MapFileInput_parse((int)((int)log_msg),(undefined4 *)((undefined4 *)apuStack_19b8));
     if (apuStack_19b8[0] != auStack_19b0) {
       operator_delete(apuStack_19b8[0]);
     }
     if (apuStack_19d0[0] != auStack_19c8) {
       operator_delete(apuStack_19d0[0]);
     }
-    FUN_000bb7fc((void *)(param_1),(int)((int)auStack_19a0));
-    puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-    FUN_00174934((int)((int)puVar2),(int)(local_1994));
-    FUN_000adb8c((int)((int)param_1));
-    *(undefined1 *)((int)param_1 + 0x47a1) = 1;
-    FUN_0016fe3c((undefined4 *)(auStack_19a0));
+    Relocation_restore_backup_from_map((void *)(self),(int)((int)log_msg));
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    MultipleMap_employ((int)((int)multiple_map),(int)(local_1994));
+    Relocation_save_maps_file((int)((int)self));
+    *(undefined1 *)((int)self + 0x47a1) = 1;
+    MapFileInput_dtor((undefined4 *)(log_msg));
   }
   return;
 }
 
-// ---- FUN_000bcb38 @ 0xbcb38 [anchor]
+// ---- Relocation_check_constraints_2 @ 0xbcb38 [anchor]
 /* REVIEW(float-cast): pcode has 6 int->float and 4 float->int reinterpret casts; rewrote 8 and 4 */
 
 /* WARNING: Removing unreachable block (ram,0x000bccfa) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined4 FUN_000bcb38(void *param_1)
+undefined4 Relocation_check_constraints_2(void *self)
 
 {
   float *pfVar1;
@@ -15385,7 +15385,7 @@ undefined4 FUN_000bcb38(void *param_1)
   int iVar5;
   uint *puVar6;
   ostream *poVar7;
-  size_t sVar8;
+  size_t len;
   int iVar9;
   uint uVar10;
   char *pcVar11;
@@ -15429,7 +15429,7 @@ undefined4 FUN_000bcb38(void *param_1)
   int *local_1dc;
   int local_1d8;
   int local_1d4;
-  undefined4 auStack_1c4 [2];
+  undefined4 log_msg [2];
   uint *local_1bc;
   uint uStack_1b8;
   int local_1b4;
@@ -15457,19 +15457,19 @@ undefined4 FUN_000bcb38(void *param_1)
   undefined4 local_15c;
   undefined4 local_158;
   undefined4 local_154;
-  undefined4 local_150;
+  undefined4 log_msg_4;
   undefined4 local_14c;
   undefined4 local_148;
-  float local_144;
+  float log_msg_3;
   int local_140;
   int local_13c;
-  undefined4 local_138;
+  undefined4 log_msg_2;
   undefined4 local_134;
   undefined4 local_130;
   
-  FUN_000afd9c((int)((int)param_1));
-  piVar14 = (__typeof__(piVar14))(*(int **)((int)param_1 + 0xe74));
-  local_1dc = (__typeof__(local_1dc))(*(int **)((int)param_1 + 0xe70));
+  Relocation_dump_constraint_2((int)((int)self));
+  piVar14 = (__typeof__(piVar14))(*(int **)((int)self + 0xe74));
+  local_1dc = (__typeof__(local_1dc))(*(int **)((int)self + 0xe70));
   if (piVar14 == local_1dc) {
     return 0xffffffff;
   }
@@ -15497,7 +15497,7 @@ undefined4 FUN_000bcb38(void *param_1)
           iVar9 = (int)puVar15 - *(int *)(iVar33 + 0x20) >> 2;
           uVar10 = iVar9 * -0x33333333;
           if (uVar10 < uVar16) {
-            FUN_000b5d30((undefined4 *)((undefined4 *)(iVar33 + 0x20)),(uint)(uVar16 + iVar9 * 0x33333333));
+            vector_constraint_default_append((undefined4 *)((undefined4 *)(iVar33 + 0x20)),(uint)(uVar16 + iVar9 * 0x33333333));
             iVar36 = *piVar22;
             iVar5 = piVar22[1] - iVar36;
           }
@@ -15551,7 +15551,7 @@ undefined4 FUN_000bcb38(void *param_1)
                 if (uVar10 < uVar34) {
                   local_16c = (__typeof__(local_16c))(puVar17);
                   local_168 = uVar16;
-                  FUN_000377cc((uint *)(puVar6),(uint *)(puVar17),(uint)(uVar16),(uint)(uVar34 - uVar10),(byte)(0));
+                  vector_bool_fill_insert((uint *)(puVar6),(uint *)(puVar17),(uint)(uVar16),(uint)(uVar34 - uVar10),(byte)(0));
                   iVar36 = *(int *)(iVar27 + 0x14);
                   iVar5 = *(int *)(iVar27 + 0x18) - iVar36;
                   iVar31 = *(int *)(iVar26 + 0x14);
@@ -15601,21 +15601,21 @@ undefined4 FUN_000bcb38(void *param_1)
                     else {
                       local_164 = (__typeof__(local_164))(puVar17);
                       local_160 = uVar37;
-                      FUN_000377cc((uint *)(puVar6),(uint *)(puVar17),(uint)(uVar37),(uint)(uVar34 - uVar35),(byte)(0));
+                      vector_bool_fill_insert((uint *)(puVar6),(uint *)(puVar17),(uint)(uVar37),(uint)(uVar34 - uVar35),(byte)(0));
                     }
                     local_154 = *(undefined4 *)(iVar26 + 0x10);
                     local_15c = *(undefined4 *)(iVar26 + 8);
                     local_158 = *(undefined4 *)(iVar26 + 0xc);
-                    local_150 = *(undefined4 *)(iVar27 + 8);
+                    log_msg_4 = *(undefined4 *)(iVar27 + 8);
                     local_14c = *(undefined4 *)(iVar27 + 0xc);
                     local_148 = *(undefined4 *)(iVar27 + 0x10);
-                    local_144 = *(float *)(iVar29 + 8);
+                    log_msg_3 = *(float *)(iVar29 + 8);
                     local_140 = *(int *)(iVar29 + 0xc);
                     local_13c = *(int *)(iVar29 + 0x10);
-                    local_138 = *(float *)(iVar36 + 8);
+                    log_msg_2 = *(float *)(iVar36 + 8);
                     local_134 = *(undefined4 *)(iVar36 + 0xc);
                     local_130 = *(undefined4 *)(iVar36 + 0x10);
-                    iVar5 = FUN_000ad668((undefined4)(&local_15c),(undefined4)(&local_150),(float *)(&local_144),(float *)((float *)&local_138));
+                    iVar5 = Relocation_constraint_match((undefined4)(&local_15c),(undefined4)(&log_msg_4),(float *)(&log_msg_3),(float *)((float *)&log_msg_2));
                     uVar35 = 1 << (uVar16 & 0x1f);
                     iVar33 = *(int *)(*(int *)(iVar36 + 0x20) + iVar9);
                     iVar36 = *(int *)(*(int *)(iVar29 + 0x20) + local_204);
@@ -15636,15 +15636,15 @@ undefined4 FUN_000bcb38(void *param_1)
                     }
                     *(uint *)(iVar36 + (uVar16 >> 5) * 4) = uVar35;
                     if (iVar5 != 0) {
-                      ceres_24f8a8((undefined4 *)(auStack_1c4),
+                      glog_LogMessage_ctor((undefined4 *)(log_msg),
                                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                                    ,(undefined4)(0x1c26));
-                      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1c4)));
+                      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
                       std____ostream_insert_char_std__char_traits_char(poVar7,"  c=",4);
                       poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,local_1fc));
                       std____ostream_insert_char_std__char_traits_char(poVar7,",",1);
                       std__ostream__operator(poVar7,local_1f8);
-                      ceres_24ff84((undefined4 *)(auStack_1c4));
+                      glog_LogMessage_dtor((undefined4 *)(log_msg));
                     }
                     uVar16 = uVar16 + 1;
                     iVar36 = *(int *)(iVar27 + 0x14);
@@ -15668,14 +15668,14 @@ undefined4 FUN_000bcb38(void *param_1)
       local_1d4 = local_1d4 + 0x14;
       local_1fc = iVar23;
     }
-    ceres_24f8a8((undefined4 *)(&local_138),
+    glog_LogMessage_ctor((undefined4 *)(&log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1c2e));
-    poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_138)));
+    poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_2)));
     std____ostream_insert_char_std__char_traits_char(poVar7,"constraint links",0x10);
     poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long((ulong)poVar7));
     std__operator(poVar7,":");
-    ceres_24ff84((undefined4 *)(&local_138));
-    memset(&local_138,0,0x100);
+    glog_LogMessage_dtor((undefined4 *)(&log_msg_2));
+    memset(&log_msg_2,0,0x100);
     pcVar18 = (__typeof__(pcVar18))((char *)*piVar22);
     pcVar11 = (__typeof__(pcVar11))((char *)piVar22[1]);
     iVar36 = (int)pcVar11 - (int)pcVar18;
@@ -15692,7 +15692,7 @@ undefined4 FUN_000bcb38(void *param_1)
         if (local_20c != iVar23) {
           do {
             HintPreloadData(local_20c + 0x4c);
-            local_138 = BITCAST(float, (BITCAST(uint, local_138) & 0xffffff00));
+            log_msg_2 = BITCAST(float, (BITCAST(uint, log_msg_2) & 0xffffff00));
             iVar36 = *(int *)(local_20c + 0x20);
             HintPreloadData(local_20c + 0x50);
             if ((*(int *)(local_20c + 0x24) - iVar36 >> 2) * -0x33333333 != 0) {
@@ -15700,24 +15700,24 @@ undefined4 FUN_000bcb38(void *param_1)
               local_210 = 0;
               local_21c = (__typeof__(local_21c))("x");
               do {
-                sVar8 = strlen((char *)&local_138);
+                len = strlen((char *)&log_msg_2);
                 iVar26 = iVar36 + local_214;
-                *(undefined2 *)((int)&local_138 + sVar8) = 0x207c;
-                *(undefined1 *)((int)&local_138 + sVar8 + 2) = 0;
+                *(undefined2 *)((int)&log_msg_2 + len) = 0x207c;
+                *(undefined1 *)((int)&log_msg_2 + len + 2) = 0;
                 puVar6 = (__typeof__(puVar6))(*(uint **)(iVar36 + local_214));
                 puVar17 = (__typeof__(puVar17))(*(uint **)(iVar26 + 8));
                 uVar10 = *(uint *)(iVar26 + 0xc);
                 uVar16 = *(uint *)(iVar26 + 4);
                 while (uVar10 != uVar16 || puVar6 != puVar17) {
                   while( true ) {
-                    sVar8 = strlen((char *)&local_138);
+                    len = strlen((char *)&log_msg_2);
                     if ((1 << (uVar16 & 0xff) & *puVar6) == 0) {
                       pcVar11 = (__typeof__(pcVar11))(local_21c);
                     }
                     else {
                       pcVar11 = (__typeof__(pcVar11))("o");
                     }
-                    sprintf((char *)(sVar8 + (int)&local_138),"%s ",pcVar11);
+                    sprintf((char *)(len + (int)&log_msg_2),"%s ",pcVar11);
                     if (uVar16 == 0x1f) break;
                     uVar16 = uVar16 + 1;
                     if (uVar10 == uVar16 && puVar6 == puVar17) goto LAB_000bd0d6;
@@ -15732,9 +15732,9 @@ LAB_000bd0d6:
                   uVar10 = 0;
                   do {
                     uVar10 = uVar10 + 1;
-                    sVar8 = strlen((char *)&local_138);
-                    *(undefined2 *)((int)&local_138 + sVar8) = 0x202d;
-                    *(undefined1 *)((int)&local_138 + sVar8 + 2) = 0;
+                    len = strlen((char *)&log_msg_2);
+                    *(undefined2 *)((int)&log_msg_2 + len) = 0x202d;
+                    *(undefined1 *)((int)&log_msg_2 + len + 2) = 0;
                   } while (uVar10 < (uint)((*(int *)(pcVar18 + local_1fc * 0x20 + 0x18) -
                                             *(int *)(pcVar18 + local_1fc * 0x20 + 0x14) >> 2) *
                                           -0x45d1745d));
@@ -15745,15 +15745,15 @@ LAB_000bd0d6:
               } while (local_210 < (uint)((*(int *)(local_20c + 0x24) - iVar36 >> 2) * -0x33333333))
               ;
             }
-            sVar8 = strlen((char *)&local_138);
-            *(undefined2 *)((int)&local_138 + sVar8) = 0x7c;
-            ceres_24f8a8((undefined4 *)(&local_144),
+            len = strlen((char *)&log_msg_2);
+            *(undefined2 *)((int)&log_msg_2 + len) = 0x7c;
+            glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                          (undefined4)(0x1c3f));
-            poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_144)));
-            std__operator(poVar7,(char *)&local_138);
+            poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
+            std__operator(poVar7,(char *)&log_msg_2);
             local_20c = local_20c + 0x2c;
-            ceres_24ff84((undefined4 *)(&local_144));
+            glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
           } while (iVar23 != local_20c);
           pcVar18 = (__typeof__(pcVar18))((char *)*piVar22);
           pcVar11 = (__typeof__(pcVar11))((char *)piVar22[1]);
@@ -15800,18 +15800,18 @@ LAB_000bd214:
                         uStack_1b8 = *(uint *)(iVar36 + -0x10);
                         local_1b4 = *(int *)(iVar36 + -0xc);
                         local_1b0 = *(int *)(iVar36 + -8);
-                        bVar3 = FUN_000acff8((uint *)(local_1bc),(uint)(uStack_1b8),(int)(local_1b4),(int)(local_1b0));
+                        bVar3 = bitset_range_any_set_2((uint *)(local_1bc),(uint)(uStack_1b8),(int)(local_1b4),(int)(local_1b0));
                         if (bVar3) {
-                          ceres_24f8a8((undefined4 *)(&local_144),
+                          glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                                        ,(undefined4)(0x1c4e));
-                          poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_144)));
+                          poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
                           std____ostream_insert_char_std__char_traits_char
                                     (poVar7,"hit first..x..last=[",0x14);
                           poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,iVar26));
                           std____ostream_insert_char_std__char_traits_char(poVar7,"].",2);
                           std__ostream___M_insert_unsigned_long((ulong)poVar7);
-                          ceres_24ff84((undefined4 *)(&local_144));
+                          glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
                           iVar36 = *(int *)(*(int *)(pcVar21 + iVar26 * 0x20 + 0x14) + uVar10 * 0x2c
                                            + 0x24);
                           uVar10 = (*(int *)(iVar36 + -8) - *(int *)(iVar36 + -0x10)) +
@@ -15823,7 +15823,7 @@ LAB_000bd214:
                           do {
                             if ((1 << (uVar16 & 0x1f) &
                                 *(uint *)(*(int *)(iVar36 + -0x14) + (uVar16 >> 5) * 4)) != 0) {
-                              FUN_000bc958((void *)(param_1),(int *)((int *)(uVar16 * 0x2c +
+                              Relocation_load_constraint_map((void *)(self),(int *)((int *)(uVar16 * 0x2c +
                                                           *(int *)(local_1dc[1] + -0xc))));
                               return 1;
                             }
@@ -15863,7 +15863,7 @@ LAB_000bd214:
                   uStack_1a8 = *(uint *)(iVar36 + 4);
                   local_1a4 = *(int *)(iVar36 + 8);
                   iStack_1a0 = *(int *)(iVar36 + 0xc);
-                  bVar3 = FUN_000acff8((uint *)(local_1ac),(uint)(uStack_1a8),(int)(local_1a4),(int)(iStack_1a0));
+                  bVar3 = bitset_range_any_set_2((uint *)(local_1ac),(uint)(uStack_1a8),(int)(local_1a4),(int)(iStack_1a0));
                   if (bVar3) {
                     iVar5 = iVar5 + 1;
                   }
@@ -15875,12 +15875,12 @@ LAB_000bd214:
                   uVar10 = iVar36 >> 5;
                 } while (uVar16 < uVar10);
                 if (1 < iVar5) {
-                  ceres_24f8a8((undefined4 *)(&local_144),
+                  glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                                ,(undefined4)(0x1c63));
-                  poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_144)));
+                  poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
                   std__operator(poVar7,"hit with first+2link");
-                  ceres_24ff84((undefined4 *)(&local_144));
+                  glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
                   iVar36 = *(int *)(iVar23 + 0x24);
                   puVar6 = (__typeof__(puVar6))(*(uint **)(iVar36 + -0x14));
                   uVar10 = (*(int *)(iVar36 + -8) - *(int *)(iVar36 + -0x10)) +
@@ -15901,7 +15901,7 @@ LAB_000bd214:
                   else {
                     iVar36 = 0;
                   }
-                  FUN_000bc958((void *)(param_1),(int *)((int *)(*(int *)(local_1dc[1] + -0xc) + iVar36)));
+                  Relocation_load_constraint_map((void *)(self),(int *)((int *)(*(int *)(local_1dc[1] + -0xc) + iVar36)));
                   return 1;
                 }
               }
@@ -15940,11 +15940,11 @@ LAB_000bd344:
         if (uVar10 == 1) {
           if (bVar3) {
 LAB_000bd582:
-            FUN_000bc958((void *)(param_1),(int *)(piVar30));
-            ceres_24f8a8((undefined4 *)(&local_144),
+            Relocation_load_constraint_map((void *)(self),(int *)(piVar30));
+            glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                          (undefined4)(0x1ccc));
-            poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_144)));
+            poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
             std____ostream_insert_char_std__char_traits_char
                       (poVar7,"hit with first nice score=",0x1a);
             poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)fVar38));
@@ -15956,7 +15956,7 @@ LAB_000bd582:
             std__ostream___M_insert_double
                       ((double)(BITCAST(float, *(undefined8 *)(piVar30 + 5)) /
                                BITCAST(float, ((ulonglong)*(undefined8 *)(piVar30 + 5) >> 0x20))));
-            ceres_24ff84((undefined4 *)(&local_144));
+            glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
             return 1;
           }
           goto LAB_000bd184;
@@ -15969,7 +15969,7 @@ LAB_000bd582:
             uStack_198 = puVar15[1];
             local_194 = puVar15[2];
             iStack_190 = puVar15[3];
-            bVar4 = FUN_000acff8((uint *)(local_19c),(uint)(uStack_198),(int)(local_194),(int)(iStack_190));
+            bVar4 = bitset_range_any_set_2((uint *)(local_19c),(uint)(uStack_198),(int)(local_194),(int)(iStack_190));
             if (bVar4) {
               if (bVar3) goto LAB_000bd582;
               break;
@@ -15982,7 +15982,7 @@ LAB_000bd582:
       }
       if (uVar10 == 3) {
         iVar36 = 0;
-        local_144 = 0.0;
+        log_msg_3 = 0.0;
         local_140 = 0;
         local_13c = 0;
         while( true ) {
@@ -16001,7 +16001,7 @@ LAB_000bd582:
                 iVar5 = iVar5 + 0x14;
                 local_184 = *(int *)(iVar33 + 8);
                 iStack_180 = *(int *)(iVar33 + 0xc);
-                bVar3 = FUN_000acff8((uint *)(local_18c),(uint)(uStack_188),(int)(local_184),(int)(iStack_180));
+                bVar3 = bitset_range_any_set_2((uint *)(local_18c),(uint)(uStack_188),(int)(local_184),(int)(iStack_180));
                 fVar28 = BITCAST(float, (BITCAST(int, fVar28) + (uint)bVar3));
               } while (iVar5 != 0x3c);
               iVar26 = iVar26 + 0x2c;
@@ -16009,7 +16009,7 @@ LAB_000bd582:
                 fVar38 = fVar28;
               }
             }
-            (&local_144)[iVar36] = fVar38;
+            (&log_msg_3)[iVar36] = fVar38;
           }
           iVar26 = local_13c;
           iVar23 = local_140;
@@ -16017,26 +16017,26 @@ LAB_000bd582:
           if (iVar36 == 3) break;
           pcVar18 = (__typeof__(pcVar18))((char *)*piVar22);
         }
-        if (((local_144 == 0.0) && (0 < local_140)) && (0 < local_13c)) {
-          ceres_24f8a8((undefined4 *)(&local_150),
+        if (((log_msg_3 == 0.0) && (0 < local_140)) && (0 < local_13c)) {
+          glog_LogMessage_ctor((undefined4 *)(&log_msg_4),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0x1ce5));
-          poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_150)));
+          poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_4)));
           std____ostream_insert_char_std__char_traits_char(poVar7,"check origin constraint",0x17);
           poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,0));
           std____ostream_insert_char_std__char_traits_char(poVar7," ",1);
           poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,iVar23));
           std____ostream_insert_char_std__char_traits_char(poVar7," ",1);
           std__ostream__operator(poVar7,iVar26);
-          ceres_24ff84((undefined4 *)(&local_150));
-          *(undefined4 *)((int)param_1 + 0x47a4) = 1;
+          glog_LogMessage_dtor((undefined4 *)(&log_msg_4));
+          *(undefined4 *)((int)self + 0x47a4) = 1;
           return 2;
         }
         pcVar18 = (__typeof__(pcVar18))((char *)*piVar22);
         uVar10 = piVar22[1] - (int)pcVar18 >> 5;
       }
-      if (((uVar10 == 4) && (*(int *)((int)param_1 + 0x47a4) != 0)) &&
-         (cVar2 = pcVar18[0x60], *(undefined4 *)((int)param_1 + 0x47a4) = 0, cVar2 != '\0')) {
+      if (((uVar10 == 4) && (*(int *)((int)self + 0x47a4) != 0)) &&
+         (cVar2 = pcVar18[0x60], *(undefined4 *)((int)self + 0x47a4) = 0, cVar2 != '\0')) {
         piVar30 = (__typeof__(piVar30))(*(int **)(pcVar18 + 0x78));
         for (piVar22 = (int *)(*(int **)(pcVar18 + 0x74)); piVar22 != piVar30; piVar22 = (int *)(piVar22 + 0xb)) {
           iVar36 = 0x14;
@@ -16046,9 +16046,9 @@ LAB_000bd582:
             uStack_178 = *(uint *)(iVar23 + 4);
             local_174 = *(int *)(iVar23 + 8);
             iStack_170 = *(int *)(iVar23 + 0xc);
-            bVar3 = FUN_000acff8((uint *)(local_17c),(uint)(uStack_178),(int)(local_174),(int)(iStack_170));
+            bVar3 = bitset_range_any_set_2((uint *)(local_17c),(uint)(uStack_178),(int)(local_174),(int)(iStack_170));
             if (bVar3) {
-              FUN_000bc958((void *)(param_1),(int *)(piVar22));
+              Relocation_load_constraint_map((void *)(self),(int *)(piVar22));
               return 1;
             }
             iVar36 = iVar36 + 0x14;
@@ -16065,10 +16065,10 @@ LAB_000bd184:
   } while( true );
 }
 
-// ---- FUN_000bd7c8 @ 0xbd7c8 [between]
+// ---- Relocation_backup_to_map @ 0xbd7c8 [between]
 /* WARNING: Removing unreachable block (ram,0x000bdb00) */
 
-void FUN_000bd7c8(void *param_1,int param_2)
+void Relocation_backup_to_map(void *self,int param_2)
 
 {
   int iVar1;
@@ -16086,22 +16086,22 @@ void FUN_000bd7c8(void *param_1,int param_2)
   void *pvVar13;
   void *pvVar14;
   
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd34)));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd4c)));
-  memcpy((void *)(param_2 + 0x10),param_1,0x78);
-  FUN_0002dc6c((int *)((int *)(param_2 + 0x88)),(int *)((int *)((int)param_1 + 0x78)));
-  FUN_0002dc6c((int *)((int *)(param_2 + 0x94)),(int *)((int *)((int)param_1 + 0x84)));
-  uVar2 = *(undefined4 *)((int)param_1 + 0xc44);
-  uVar4 = *(undefined4 *)((int)param_1 + 0xc48);
-  uVar7 = *(undefined4 *)((int)param_1 + 0xc4c);
-  *(undefined4 *)(param_2 + 0xb0) = *(undefined4 *)((int)param_1 + 0xc40);
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd34)));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd4c)));
+  memcpy((void *)(param_2 + 0x10),self,0x78);
+  vector_realloc_insert_2dc6c((int *)((int *)(param_2 + 0x88)),(int *)((int *)((int)self + 0x78)));
+  vector_realloc_insert_2dc6c((int *)((int *)(param_2 + 0x94)),(int *)((int *)((int)self + 0x84)));
+  uVar2 = *(undefined4 *)((int)self + 0xc44);
+  uVar4 = *(undefined4 *)((int)self + 0xc48);
+  uVar7 = *(undefined4 *)((int)self + 0xc4c);
+  *(undefined4 *)(param_2 + 0xb0) = *(undefined4 *)((int)self + 0xc40);
   *(undefined4 *)(param_2 + 0xb4) = uVar2;
   *(undefined4 *)(param_2 + 0xb8) = uVar4;
   *(undefined4 *)(param_2 + 0xbc) = uVar7;
-  *(undefined4 *)(param_2 + 0xc0) = *(undefined4 *)((int)param_1 + 0xc50);
-  if (param_2 + 0xc4 != (int)param_1 + 0xc54) {
-    pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc54));
-    iVar1 = *(int *)((int)param_1 + 0xc58);
+  *(undefined4 *)(param_2 + 0xc0) = *(undefined4 *)((int)self + 0xc50);
+  if (param_2 + 0xc4 != (int)self + 0xc54) {
+    pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc54));
+    iVar1 = *(int *)((int)self + 0xc58);
     pvVar8 = (__typeof__(pvVar8))(*(void **)(param_2 + 0xc4));
     sVar12 = iVar1 - (int)pvVar13;
     uVar10 = ((int)sVar12 >> 2) * -0x33333333;
@@ -16136,8 +16136,8 @@ void FUN_000bd7c8(void *param_1,int param_2)
           memmove(pvVar8,pvVar13,sVar5);
           pvVar8 = (__typeof__(pvVar8))(*(void **)(param_2 + 0xc4));
           pvVar14 = (__typeof__(pvVar14))(*(void **)(param_2 + 200));
-          pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc54));
-          iVar1 = *(int *)((int)param_1 + 0xc58);
+          pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc54));
+          iVar1 = *(int *)((int)self + 0xc58);
           sVar5 = (int)pvVar14 - (int)pvVar8;
         }
         sVar6 = iVar1 - (int)((int)pvVar13 + sVar5);
@@ -16156,9 +16156,9 @@ void FUN_000bd7c8(void *param_1,int param_2)
 LAB_000bd892:
     *(int *)(param_2 + 200) = iVar1;
   }
-  if (param_2 + 0xd0 != (int)param_1 + 0xc60) {
-    pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc60));
-    iVar1 = *(int *)((int)param_1 + 0xc64);
+  if (param_2 + 0xd0 != (int)self + 0xc60) {
+    pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc60));
+    iVar1 = *(int *)((int)self + 0xc64);
     pvVar8 = (__typeof__(pvVar8))(*(void **)(param_2 + 0xd0));
     sVar12 = iVar1 - (int)pvVar13;
     uVar10 = ((int)sVar12 >> 2) * 0x38e38e39;
@@ -16193,8 +16193,8 @@ LAB_000bd892:
           memmove(pvVar8,pvVar13,sVar5);
           pvVar8 = (__typeof__(pvVar8))(*(void **)(param_2 + 0xd0));
           pvVar14 = (__typeof__(pvVar14))(*(void **)(param_2 + 0xd4));
-          pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc60));
-          iVar1 = *(int *)((int)param_1 + 0xc64);
+          pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc60));
+          iVar1 = *(int *)((int)self + 0xc64);
           sVar5 = (int)pvVar14 - (int)pvVar8;
         }
         sVar6 = iVar1 - (int)((int)pvVar13 + sVar5);
@@ -16213,9 +16213,9 @@ LAB_000bd892:
 LAB_000bd908:
     *(int *)(param_2 + 0xd4) = iVar1;
   }
-  if (param_2 + 0xdc == (int)param_1 + 0xc6c) goto LAB_000bd95e;
-  pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc6c));
-  iVar1 = *(int *)((int)param_1 + 0xc70);
+  if (param_2 + 0xdc == (int)self + 0xc6c) goto LAB_000bd95e;
+  pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc6c));
+  iVar1 = *(int *)((int)self + 0xc70);
   pvVar8 = (__typeof__(pvVar8))(*(void **)(param_2 + 0xdc));
   sVar12 = iVar1 - (int)pvVar13;
   uVar10 = (int)sVar12 >> 4;
@@ -16249,8 +16249,8 @@ LAB_000bd908:
         memmove(pvVar8,pvVar13,sVar5);
         pvVar8 = (__typeof__(pvVar8))(*(void **)(param_2 + 0xdc));
         pvVar14 = (__typeof__(pvVar14))(*(void **)(param_2 + 0xe0));
-        pvVar13 = (__typeof__(pvVar13))(*(void **)((int)param_1 + 0xc6c));
-        iVar1 = *(int *)((int)param_1 + 0xc70);
+        pvVar13 = (__typeof__(pvVar13))(*(void **)((int)self + 0xc6c));
+        iVar1 = *(int *)((int)self + 0xc70);
         sVar5 = (int)pvVar14 - (int)pvVar8;
       }
       uVar10 = iVar1 - (int)(sVar5 + (int)pvVar13);
@@ -16269,69 +16269,69 @@ LAB_000bd908:
 LAB_000bd95a:
   *(int *)(param_2 + 0xe0) = iVar1;
 LAB_000bd95e:
-  FUN_0006c71c((int *)((int *)(param_2 + 0xe8)),(int *)((int *)((int)param_1 + 0xc78)));
-  uVar2 = *(undefined4 *)((int)param_1 + 0xc30);
-  uVar4 = *(undefined4 *)((int)param_1 + 0xc34);
-  uVar7 = *(undefined4 *)((int)param_1 + 0xc38);
-  uVar9 = *(undefined4 *)((int)param_1 + 0xc3c);
-  uVar11 = *(undefined4 *)((int)param_1 + 0xd64);
-  *(undefined1 *)(param_2 + 0x160) = *(undefined1 *)((int)param_1 + 0x56d);
+  room_list_assign((int *)((int *)(param_2 + 0xe8)),(int *)((int *)((int)self + 0xc78)));
+  uVar2 = *(undefined4 *)((int)self + 0xc30);
+  uVar4 = *(undefined4 *)((int)self + 0xc34);
+  uVar7 = *(undefined4 *)((int)self + 0xc38);
+  uVar9 = *(undefined4 *)((int)self + 0xc3c);
+  uVar11 = *(undefined4 *)((int)self + 0xd64);
+  *(undefined1 *)(param_2 + 0x160) = *(undefined1 *)((int)self + 0x56d);
   *(undefined4 *)(param_2 + 0xc) = uVar11;
   *(undefined4 *)(param_2 + 0xa0) = uVar2;
   *(undefined4 *)(param_2 + 0xa4) = uVar4;
   *(undefined4 *)(param_2 + 0xa8) = uVar7;
   *(undefined4 *)(param_2 + 0xac) = uVar9;
-  uVar2 = *(undefined4 *)((int)param_1 + 0xc84);
-  uVar4 = *(undefined4 *)((int)param_1 + 0xc88);
-  uVar7 = *(undefined4 *)((int)param_1 + 0xc8c);
-  uVar9 = *(undefined4 *)((int)param_1 + 0xc90);
-  *(undefined4 *)(param_2 + 0x15c) = *(undefined4 *)((int)param_1 + 0xbf8);
+  uVar2 = *(undefined4 *)((int)self + 0xc84);
+  uVar4 = *(undefined4 *)((int)self + 0xc88);
+  uVar7 = *(undefined4 *)((int)self + 0xc8c);
+  uVar9 = *(undefined4 *)((int)self + 0xc90);
+  *(undefined4 *)(param_2 + 0x15c) = *(undefined4 *)((int)self + 0xbf8);
   *(undefined4 *)(param_2 + 0xf4) = uVar2;
   *(undefined4 *)(param_2 + 0xf8) = uVar4;
   *(undefined4 *)(param_2 + 0xfc) = uVar7;
   *(undefined4 *)(param_2 + 0x100) = uVar9;
-  *(undefined4 *)(param_2 + 0x104) = *(undefined4 *)((int)param_1 + 0xc94);
-  FUN_0006caac((int *)((int *)(param_2 + 0x108)),(int *)((int *)((int)param_1 + 0xc98)));
-  uVar2 = *(undefined4 *)((int)param_1 + 0xe0c);
-  uVar4 = *(undefined4 *)((int)param_1 + 0xe10);
-  uVar7 = *(undefined4 *)((int)param_1 + 0xe14);
-  *(undefined4 *)(param_2 + 0x114) = *(undefined4 *)((int)param_1 + 0xe08);
+  *(undefined4 *)(param_2 + 0x104) = *(undefined4 *)((int)self + 0xc94);
+  vector_realloc_insert_6caac((int *)((int *)(param_2 + 0x108)),(int *)((int *)((int)self + 0xc98)));
+  uVar2 = *(undefined4 *)((int)self + 0xe0c);
+  uVar4 = *(undefined4 *)((int)self + 0xe10);
+  uVar7 = *(undefined4 *)((int)self + 0xe14);
+  *(undefined4 *)(param_2 + 0x114) = *(undefined4 *)((int)self + 0xe08);
   *(undefined4 *)(param_2 + 0x118) = uVar2;
   *(undefined4 *)(param_2 + 0x11c) = uVar4;
   *(undefined4 *)(param_2 + 0x120) = uVar7;
-  uVar2 = *(undefined4 *)((int)param_1 + 0xca8);
-  uVar4 = *(undefined4 *)((int)param_1 + 0xcac);
-  uVar7 = *(undefined4 *)((int)param_1 + 0xcb0);
-  *(undefined4 *)(param_2 + 0x124) = *(undefined4 *)((int)param_1 + 0xca4);
+  uVar2 = *(undefined4 *)((int)self + 0xca8);
+  uVar4 = *(undefined4 *)((int)self + 0xcac);
+  uVar7 = *(undefined4 *)((int)self + 0xcb0);
+  *(undefined4 *)(param_2 + 0x124) = *(undefined4 *)((int)self + 0xca4);
   *(undefined4 *)(param_2 + 0x128) = uVar2;
   *(undefined4 *)(param_2 + 300) = uVar4;
   *(undefined4 *)(param_2 + 0x130) = uVar7;
-  uVar2 = *(undefined4 *)((int)param_1 + 0xcb8);
-  uVar4 = *(undefined4 *)((int)param_1 + 0xcbc);
-  uVar7 = *(undefined4 *)((int)param_1 + 0xcc0);
-  *(undefined4 *)(param_2 + 0x134) = *(undefined4 *)((int)param_1 + 0xcb4);
+  uVar2 = *(undefined4 *)((int)self + 0xcb8);
+  uVar4 = *(undefined4 *)((int)self + 0xcbc);
+  uVar7 = *(undefined4 *)((int)self + 0xcc0);
+  *(undefined4 *)(param_2 + 0x134) = *(undefined4 *)((int)self + 0xcb4);
   *(undefined4 *)(param_2 + 0x138) = uVar2;
   *(undefined4 *)(param_2 + 0x13c) = uVar4;
   *(undefined4 *)(param_2 + 0x140) = uVar7;
   std____cxx11__string___M_assign((string *)(param_2 + 0x144));
-  memcpy((void *)(param_2 + 0x168),(void *)((int)param_1 + 0x47c4),0x1814);
-  pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd4c));
-  pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd34));
+  memcpy((void *)(param_2 + 0x168),(void *)((int)self + 0x47c4),0x1814);
+  pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd4c));
+  pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd34));
   return;
 }
 
-// ---- FUN_000bdc0c @ 0xbdc0c [anchor]
-void FUN_000bdc0c(void *param_1)
+// ---- Relocation_saveToFlash @ 0xbdc0c [anchor]
+void Relocation_saveToFlash(void *self)
 
 {
   bool bVar1;
-  ostream *poVar2;
-  undefined1 *puVar3;
+  ostream *log_stream;
+  undefined1 *multiple_map;
   uint uVar4;
   string *psVar5;
   int iVar6;
-  undefined4 auStack_1a90 [2];
-  undefined4 auStack_1a88 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
   undefined1 *puStack_1a80;
   int local_1a7c;
   undefined1 local_1a78 [16];
@@ -16350,30 +16350,30 @@ void FUN_000bdc0c(void *param_1)
   undefined4 auStack_19d8 [12];
   undefined4 auStack_19a8 [1633];
   
-  FUN_001715bc((undefined4 *)(auStack_19d8));
+  MapsFile_clear((undefined4 *)(auStack_19d8));
   puStack_1a80 = (__typeof__(puStack_1a80))(local_1a78);
   local_1a7c = 0;
   local_1a78[0] = 0;
-  FUN_0016ebc4((undefined4 *)(auStack_19a8));
-  ceres_24f8a8((undefined4 *)(auStack_1a90),
+  MapFileOutput_ctor((undefined4 *)(auStack_19a8));
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x44f));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_1a90)));
-  std__operator(poVar2,"Relocation::saveToFlash() begin");
-  ceres_24ff84((undefined4 *)(auStack_1a90));
-  puVar3 = (__typeof__(puVar3))(FUN_00060c94());
-  bVar1 = FUN_00172410((int)((int)puVar3));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"Relocation::saveToFlash() begin");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  bVar1 = MultipleMap_employed((int)((int)multiple_map));
   if (bVar1) {
-    puVar3 = (__typeof__(puVar3))(FUN_00060c94());
-    iVar6 = FUN_001723c0((int)((int)puVar3));
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    iVar6 = MultipleMap_employer((int)((int)multiple_map));
   }
   else {
-    iVar6 = *(int *)((int)param_1 + 0xd68);
-    *(int *)((int)param_1 + 0xd68) = iVar6 + 1;
+    iVar6 = *(int *)((int)self + 0xd68);
+    *(int *)((int)self + 0xd68) = iVar6 + 1;
   }
-  *(int *)((int)param_1 + 0xd64) = iVar6;
-  FUN_000bd7c8((void *)(param_1),(int)((int)auStack_19a8));
-  FUN_000ad0b4((uint *)((uint *)apuStack_1a68),(char *)("./MAP_"));
-  FUN_0004c670((string *)((string *)apuStack_1a50),(uint *)((uint *)apuStack_1a68),(undefined1)((char)iVar6));
+  *(int *)((int)self + 0xd64) = iVar6;
+  Relocation_backup_to_map((void *)(self),(int)((int)auStack_19a8));
+  std_string_from_cstr_4((uint *)((uint *)apuStack_1a68),(char *)("./MAP_"));
+  string_from_uint((string *)((string *)apuStack_1a50),(uint *)((uint *)apuStack_1a68),(undefined1)((char)iVar6));
   std____cxx11__string__operator((string *)&puStack_1a80,(string *)apuStack_1a50);
   if (apuStack_1a50[0] != auStack_1a48) {
     operator_delete(apuStack_1a50[0]);
@@ -16382,24 +16382,24 @@ void FUN_000bdc0c(void *param_1)
     operator_delete(apuStack_1a68[0]);
   }
   apuStack_19f0[0] = (__typeof__(apuStack_19f0[0]))(auStack_19e8);
-  FUN_000ad040((uint *)((uint *)apuStack_19f0),(undefined1 *)(puStack_1a80),(int)((int)(puStack_1a80 + local_1a7c)));
-  uVar4 = FUN_0016ef88((int)((int)auStack_19a8),(undefined4 *)((undefined4 *)apuStack_19f0),(uint)(0));
+  string_assign_range_4((uint *)((uint *)apuStack_19f0),(undefined1 *)(puStack_1a80),(int)((int)(puStack_1a80 + local_1a7c)));
+  uVar4 = MapFileOutput_write((int)((int)auStack_19a8),(undefined4 *)((undefined4 *)apuStack_19f0),(uint)(0));
   if (apuStack_19f0[0] != auStack_19e8) {
     operator_delete(apuStack_19f0[0]);
   }
   if (uVar4 != 0) {
-    puVar3 = (__typeof__(puVar3))(FUN_00060c94());
-    FUN_00174934((int)((int)puVar3),(int)(iVar6));
-    FUN_000adb8c((int)((int)param_1));
-    FUN_000adadc();
-    bVar1 = FUN_0004be1c();
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    MultipleMap_employ((int)((int)multiple_map),(int)(iVar6));
+    Relocation_save_maps_file((int)((int)self));
+    Relocation_sendMapEmployer();
+    bVar1 = is_debug_enabled();
     if (bVar1) {
-      FUN_0004d808((uint *)((uint *)apuStack_1a38));
-      FUN_0004bec4((uint *)((uint *)apuStack_1a20));
-      FUN_0002c208((int *)((int *)apuStack_1a08),(char *)((char *)apuStack_1a38),(uint *)((uint *)apuStack_1a20));
+      get_debug_dir((uint *)((uint *)apuStack_1a38));
+      timestamp_string((uint *)((uint *)apuStack_1a20));
+      path_join_2((int *)((int *)apuStack_1a08),(char *)((char *)apuStack_1a38),(uint *)((uint *)apuStack_1a20));
       psVar5 = (__typeof__(psVar5))((string *)std____cxx11__string__append((char *)apuStack_1a08));
       std____cxx11__string__string((string *)apuStack_19f0,psVar5);
-      FUN_001906d0((undefined4 *)((undefined4 *)&puStack_1a80),(undefined4 *)((undefined4 *)apuStack_19f0));
+      zlog_copy((undefined4 *)((undefined4 *)&puStack_1a80),(undefined4 *)((undefined4 *)apuStack_19f0));
       if (apuStack_19f0[0] != auStack_19e8) {
         operator_delete(apuStack_19f0[0]);
       }
@@ -16414,23 +16414,23 @@ void FUN_000bdc0c(void *param_1)
       }
     }
   }
-  ceres_24f8a8((undefined4 *)(auStack_1a88),
+  glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x475));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_1a88)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar2,"Relocation::saveToFlash() end,employer=",0x27);
-  std__ostream___M_insert_unsigned_long((ulong)poVar2);
-  ceres_24ff84((undefined4 *)(auStack_1a88));
-  FUN_0016edd4((undefined4 *)(auStack_19a8));
+            (log_stream,"Relocation::saveToFlash() end,employer=",0x27);
+  std__ostream___M_insert_unsigned_long((ulong)log_stream);
+  glog_LogMessage_dtor((undefined4 *)(log_msg_2));
+  MapFileOutput_dtor((undefined4 *)(auStack_19a8));
   if (puStack_1a80 != local_1a78) {
     operator_delete(puStack_1a80);
   }
-  FUN_001715e0((int)((int)auStack_19d8));
+  MapsFile_dtor((int)((int)auStack_19d8));
   return;
 }
 
-// ---- FUN_000bdea0 @ 0xbdea0 [between]
-undefined4 * FUN_000bdea0(undefined4 *param_1,undefined4 *param_2)
+// ---- candidate_pose_copy @ 0xbdea0 [between]
+undefined4 * candidate_pose_copy(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -16480,8 +16480,8 @@ undefined4 * FUN_000bdea0(undefined4 *param_1,undefined4 *param_2)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000bdefc @ 0xbdefc [between]
-void FUN_000bdefc(int *param_1,undefined4 *param_2)
+// ---- vector_candidate_pose_realloc_insert @ 0xbdefc [between]
+void vector_candidate_pose_realloc_insert(int *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -16496,7 +16496,7 @@ void FUN_000bdefc(int *param_1,undefined4 *param_2)
   if (puVar1 != (undefined4 *)param_1[2]) {
     iVar2 = 0;
     if (puVar1 != (undefined4 *)0x0) {
-      FUN_000bdea0((undefined4 *)(puVar1),(undefined4 *)(param_2));
+      candidate_pose_copy((undefined4 *)(puVar1),(undefined4 *)(param_2));
       iVar2 = param_1[1];
     }
     param_1[1] = iVar2 + 0x50;
@@ -16524,7 +16524,7 @@ LAB_000bdf54:
   puVar6 = (__typeof__(puVar6))((undefined4 *)*param_1);
   puVar4 = (__typeof__(puVar4))((undefined4 *)((int)puVar3 + ((int)puVar1 - (int)puVar6)));
   if (puVar4 != (undefined4 *)0x0) {
-    FUN_000bdea0((undefined4 *)(puVar4),(undefined4 *)(param_2));
+    candidate_pose_copy((undefined4 *)(puVar4),(undefined4 *)(param_2));
     puVar6 = (__typeof__(puVar6))((undefined4 *)*param_1);
     puVar1 = (__typeof__(puVar1))((undefined4 *)param_1[1]);
   }
@@ -16533,7 +16533,7 @@ LAB_000bdf54:
     do {
       puVar7 = (__typeof__(puVar7))(puVar6 + 0x14);
       if (puVar4 != (undefined4 *)0x0) {
-        FUN_000bdea0((undefined4 *)(puVar4),(undefined4 *)(puVar6));
+        candidate_pose_copy((undefined4 *)(puVar4),(undefined4 *)(puVar6));
       }
       puVar4 = (__typeof__(puVar4))(puVar4 + 0x14);
       puVar6 = (__typeof__(puVar6))(puVar7);
@@ -16549,8 +16549,8 @@ LAB_000bdf54:
   return;
 }
 
-// ---- FUN_000bdfb4 @ 0xbdfb4 [between]
-undefined4 * FUN_000bdfb4(undefined4 *param_1,int *param_2)
+// ---- vector_point_vec_copy @ 0xbdfb4 [between]
+undefined4 * vector_point_vec_copy(undefined4 *param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -16598,16 +16598,16 @@ undefined4 * FUN_000bdfb4(undefined4 *param_1,int *param_2)
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000be018 @ 0xbe018 [anchor]
+// ---- Relocation_create_safe_gridmap @ 0xbe018 [anchor]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-int FUN_000be018(int param_1,int *param_2)
+int Relocation_create_safe_gridmap(int self,int *param_2)
 
 {
   byte *pbVar1;
   int ****ppppiVar2;
   int iVar3;
-  ostream *poVar4;
+  ostream *log_stream;
   undefined4 *puVar5;
   byte bVar6;
   size_t sVar7;
@@ -16637,8 +16637,8 @@ int FUN_000be018(int param_1,int *param_2)
   undefined4 local_214;
   int local_210;
   int local_20c;
-  undefined4 auStack_208 [2];
-  undefined4 auStack_200 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
   byte *local_1f8;
   byte *local_1f4;
   undefined4 local_1f0;
@@ -16706,7 +16706,7 @@ int FUN_000be018(int param_1,int *param_2)
   undefined4 local_48;
   undefined4 local_44;
   
-  FUN_000b1878((undefined4 *)(local_148));
+  Timer_start((undefined4 *)(local_148));
   local_1f8 = (__typeof__(local_1f8))((byte *)0x0);
   local_1f4 = (__typeof__(local_1f4))((byte *)0x0);
   local_1f0 = 0;
@@ -16716,23 +16716,23 @@ int FUN_000be018(int param_1,int *param_2)
   iVar3 = (**(code **)(*(int *)*param_2 + 0x24))
                     ((int *)*param_2,&local_1f8,&local_1ec,&local_218,&local_210);
   if (iVar3 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_208),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1f07));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_208)));
-    std__operator(poVar4,"relocation: create safe gridmap fail");
-    ceres_24ff84((undefined4 *)(auStack_208));
-    *(undefined1 *)(param_1 + 0x4790) = 0;
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,"relocation: create safe gridmap fail");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    *(undefined1 *)(self + 0x4790) = 0;
     goto LAB_000be0a6;
   }
-  FUN_000ad0b4((uint *)((uint *)&local_1c8),(char *)("1"));
-  FUN_000723e8((int *)((int *)local_148),(undefined4 *)(&local_1c8));
+  std_string_from_cstr_4((uint *)((uint *)&local_1c8),(char *)("1"));
+  debug_path_from_timestamp((int *)((int *)local_148),(undefined4 *)(&local_1c8));
   if (local_1c8 != auStack_1c0) {
     operator_delete(local_1c8);
   }
   local_1e8 = (__typeof__(local_1e8))(local_1ec);
   pbVar1 = (__typeof__(pbVar1))(local_1f8);
   if (local_1e4 != local_1ec) {
-    FUN_000741c0((undefined4 *)(&local_1ec));
+    vector_realloc_insert_741c0((undefined4 *)(&local_1ec));
     pbVar1 = (__typeof__(pbVar1))(local_1f8);
   }
   for (; local_1f4 != pbVar1; pbVar1 = (byte *)(pbVar1 + 1)) {
@@ -16756,8 +16756,8 @@ int FUN_000be018(int param_1,int *param_2)
   local_110 = (__typeof__(local_110))(local_1f8);
   local_108 = (__typeof__(local_108))(local_1f8);
   local_100 = (__typeof__(local_100))(local_104);
-  FUN_000ad0b4((uint *)((uint *)&local_1b0),(char *)("2"));
-  FUN_000723e8((int *)((int *)local_148),(undefined4 *)(&local_1b0));
+  std_string_from_cstr_4((uint *)((uint *)&local_1b0),(char *)("2"));
+  debug_path_from_timestamp((int *)((int *)local_148),(undefined4 *)(&local_1b0));
   if (local_1b0 != auStack_1a8) {
     operator_delete(local_1b0);
   }
@@ -16802,7 +16802,7 @@ int FUN_000be018(int param_1,int *param_2)
   local_150 = 0xffffffff;
   puStack_14c = (__typeof__(puStack_14c))(&DAT_7fefffff);
   opencv_36b028((undefined4)(&local_1b0),(undefined4)(&local_198),(undefined4)(&local_180),(undefined4 *)(&local_1c8),(undefined4)(1),(undefined4)(0),(undefined4)(&local_168));
-  FUN_00050150((int)((int)&local_78));
+  cv_Mat_release_2((int)((int)&local_78));
   opencv_28297c((undefined4 *)(&local_198),(undefined4)(&local_120));
   opencv_2829f4((undefined4 *)(&local_180),(undefined4)(&local_120));
   opencv_28297c((undefined4 *)(&local_168),(undefined4)(auStack_e8));
@@ -16823,7 +16823,7 @@ int FUN_000be018(int param_1,int *param_2)
   local_1d4 = 0;
   local_1d0 = (__typeof__(local_1d0))((undefined4 *)0x0);
   local_1cc = (__typeof__(local_1cc))((undefined4 *)0x0);
-  FUN_000ad5cc((undefined4 *)(&local_78),(undefined4 *******)(&local_120));
+  cv_Mat_ctor_copy((undefined4 *)(&local_78),(undefined4 *******)(&local_120));
   opencv_2829f4((undefined4 *)(&local_180),(undefined4)(&local_78));
   local_164 = (__typeof__(local_164))((int ***)0x8004000c);
   local_15c = (__typeof__(local_15c))((undefined1 *)0x0);
@@ -16846,11 +16846,11 @@ int FUN_000be018(int param_1,int *param_2)
       uVar14 = opencv_35c1c8((undefined4 *)(&local_168),(undefined4)(0));
       if (BITCAST(double, CONCAT44(extraout_s1,uVar14)) < 100.0) {
         if (local_1d0 == local_1cc) {
-          FUN_000542d8((undefined4 *)(&local_1d4),(undefined4 *)(ppppiVar10));
+          vector_contour_realloc_insert((undefined4 *)(&local_1d4),(undefined4 *)(ppppiVar10));
         }
         else {
           if (local_1d0 != (undefined4 *)0x0) {
-            FUN_000bdfb4((undefined4 *)(local_1d0),(int *)((int *)ppppiVar10));
+            vector_point_vec_copy((undefined4 *)(local_1d0),(int *)((int *)ppppiVar10));
           }
           local_1d0 = (__typeof__(local_1d0))(local_1d0 + 3);
         }
@@ -16889,41 +16889,41 @@ int FUN_000be018(int param_1,int *param_2)
   local_150 = 0xffffffff;
   puStack_14c = (__typeof__(puStack_14c))(&DAT_7fefffff);
   opencv_36b028((undefined4)(&local_1b0),(undefined4)(&local_198),(undefined4)(&local_180),(undefined4 *)(&local_1c8),(undefined4)(1),(undefined4)(0),(undefined4)(&local_168));
-  FUN_000ad0b4((uint *)((uint *)&local_198),(char *)("3"));
-  FUN_000723e8((int *)((int *)local_148),(undefined4 *)(&local_198));
+  std_string_from_cstr_4((uint *)((uint *)&local_198),(char *)("3"));
+  debug_path_from_timestamp((int *)((int *)local_148),(undefined4 *)(&local_198));
   if (local_198 != auStack_190) {
     operator_delete(local_198);
   }
   pbVar1 = (__typeof__(pbVar1))(local_110);
-  pcVar8 = (__typeof__(pcVar8))(*(char **)(param_1 + 0x4774));
-  if ((uint)(*(int *)(param_1 + 0x477c) - (int)pcVar8) < sVar7) {
+  pcVar8 = (__typeof__(pcVar8))(*(char **)(self + 0x4774));
+  if ((uint)(*(int *)(self + 0x477c) - (int)pcVar8) < sVar7) {
     __dest = (__typeof__(__dest))(operator_new(sVar7));
     if (sVar7 != 0) {
       memmove(__dest,pbVar1,sVar7);
     }
-    if (*(void **)(param_1 + 0x4774) != (void *)0x0) {
-      operator_delete(*(void **)(param_1 + 0x4774));
+    if (*(void **)(self + 0x4774) != (void *)0x0) {
+      operator_delete(*(void **)(self + 0x4774));
     }
     pcVar8 = (__typeof__(pcVar8))(__dest + sVar7);
-    *(char **)(param_1 + 0x4774) = (__typeof__(*(char **)(param_1 + 0x4774)))(__dest);
-    *(char **)(param_1 + 0x4778) = (__typeof__(*(char **)(param_1 + 0x4778)))(pcVar8);
-    *(char **)(param_1 + 0x477c) = (__typeof__(*(char **)(param_1 + 0x477c)))(pcVar8);
+    *(char **)(self + 0x4774) = (__typeof__(*(char **)(self + 0x4774)))(__dest);
+    *(char **)(self + 0x4778) = (__typeof__(*(char **)(self + 0x4778)))(pcVar8);
+    *(char **)(self + 0x477c) = (__typeof__(*(char **)(self + 0x477c)))(pcVar8);
   }
   else {
-    __dest_00 = (__typeof__(__dest_00))(*(void **)(param_1 + 0x4778));
+    __dest_00 = (__typeof__(__dest_00))(*(void **)(self + 0x4778));
     __n = (int)__dest_00 - (int)pcVar8;
     if (__n < sVar7) {
       if (__n != 0) {
         memmove(pcVar8,local_110,__n);
-        __dest_00 = (__typeof__(__dest_00))(*(void **)(param_1 + 0x4778));
+        __dest_00 = (__typeof__(__dest_00))(*(void **)(self + 0x4778));
       }
       sVar7 = sVar7 - __n;
       if (sVar7 != 0) {
         memmove(__dest_00,pbVar1 + __n,sVar7);
       }
       pcVar8 = (__typeof__(pcVar8))((char *)((int)__dest_00 + sVar7));
-      *(char **)(param_1 + 0x4778) = (__typeof__(*(char **)(param_1 + 0x4778)))(pcVar8);
-      __dest = (__typeof__(__dest))(*(char **)(param_1 + 0x4774));
+      *(char **)(self + 0x4778) = (__typeof__(*(char **)(self + 0x4778)))(pcVar8);
+      __dest = (__typeof__(__dest))(*(char **)(self + 0x4774));
     }
     else {
       if (sVar7 == 0) {
@@ -16931,17 +16931,17 @@ int FUN_000be018(int param_1,int *param_2)
       }
       else {
         pcVar8 = (__typeof__(pcVar8))(memmove(pcVar8,local_110,sVar7));
-        __dest = (__typeof__(__dest))(*(char **)(param_1 + 0x4774));
+        __dest = (__typeof__(__dest))(*(char **)(self + 0x4774));
       }
       pcVar8 = (__typeof__(pcVar8))(pcVar8 + sVar7);
-      *(char **)(param_1 + 0x4778) = (__typeof__(*(char **)(param_1 + 0x4778)))(pcVar8);
+      *(char **)(self + 0x4778) = (__typeof__(*(char **)(self + 0x4778)))(pcVar8);
     }
   }
   iVar12 = (int)pcVar8 - (int)__dest;
-  *(undefined4 *)(param_1 + 0x4784) = local_214;
-  *(undefined4 *)(param_1 + 0x4780) = local_218;
-  *(int *)(param_1 + 0x4788) = local_210;
-  *(int *)(param_1 + 0x478c) = local_20c;
+  *(undefined4 *)(self + 0x4784) = local_214;
+  *(undefined4 *)(self + 0x4780) = local_218;
+  *(int *)(self + 0x4788) = local_210;
+  *(int *)(self + 0x478c) = local_20c;
   if (iVar12 >> 2 < 1) {
 LAB_000be602:
     if (iVar12 == 2) {
@@ -17010,28 +17010,28 @@ LAB_000be72c:
     bVar13 = __dest != pcVar8;
   }
 LAB_000be61a:
-  *(bool *)(param_1 + 0x4790) = bVar13;
-  FUN_000ad0b4((uint *)((uint *)&local_180),(char *)("4"));
-  FUN_000723e8((int *)((int *)local_148),(undefined4 *)(&local_180));
+  *(bool *)(self + 0x4790) = bVar13;
+  std_string_from_cstr_4((uint *)((uint *)&local_180),(char *)("4"));
+  debug_path_from_timestamp((int *)((int *)local_148),(undefined4 *)(&local_180));
   if (local_180 != &local_178) {
     operator_delete(local_180);
   }
-  ceres_24f8a8((undefined4 *)(auStack_200),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
+  glog_LogMessage_ctor((undefined4 *)(log_msg_2),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                ,(undefined4)(0x1f4e));
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_200)));
-  std____ostream_insert_char_std__char_traits_char(poVar4,"create_safe_gridmap, t=",0x17);
-  FUN_00029584((uint *)((uint *)&local_168),(int *)((int *)local_148));
-  std____ostream_insert_char_std__char_traits_char(poVar4,(char *)local_168,(int)local_164);
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"create_safe_gridmap, t=",0x17);
+  string_append_number((uint *)((uint *)&local_168),(int *)((int *)local_148));
+  std____ostream_insert_char_std__char_traits_char(log_stream,(char *)local_168,(int)local_164);
   if ((int *****)local_168 != &local_160) {
     operator_delete(local_168);
   }
-  ceres_24ff84((undefined4 *)(auStack_200));
-  FUN_00050150((int)((int)&local_78));
-  FUN_00051af0((undefined4 *)(&local_1d4));
-  FUN_00051af0((undefined4 *)(&local_1e0));
-  FUN_00050150((int)((int)&local_b0));
-  FUN_00050150((int)((int)auStack_e8));
-  FUN_00050150((int)((int)&local_120));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_2));
+  cv_Mat_release_2((int)((int)&local_78));
+  vector_dtor_4((undefined4 *)(&local_1d4));
+  vector_dtor_4((undefined4 *)(&local_1e0));
+  cv_Mat_release_2((int)((int)&local_b0));
+  cv_Mat_release_2((int)((int)auStack_e8));
+  cv_Mat_release_2((int)((int)&local_120));
 LAB_000be0a6:
   if (local_1ec != (void *)0x0) {
     operator_delete(local_1ec);
@@ -17039,15 +17039,15 @@ LAB_000be0a6:
   if (local_1f8 != (byte *)0x0) {
     operator_delete(local_1f8);
   }
-  FUN_0002cfb8((int *)(aiStack_13c));
+  container_dtor_2cfb8((int *)(aiStack_13c));
   if (local_148[0] != (void *)0x0) {
     operator_delete(local_148[0]);
   }
   return iVar3;
 }
 
-// ---- FUN_000be84c @ 0xbe84c [anchor]
-void FUN_000be84c(int param_1,float *param_2,float *param_3,int param_4)
+// ---- Relocation_set_inside_relocation_info @ 0xbe84c [anchor]
+void Relocation_set_inside_relocation_info(int self,float *param_2,float *param_3,int param_4)
 
 {
   int *piVar1;
@@ -17056,11 +17056,11 @@ void FUN_000be84c(int param_1,float *param_2,float *param_3,int param_4)
   float fVar4;
   float fVar5;
   int *local_2c;
-  int *local_28 [3];
+  int *log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(local_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1ebf));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)local_28)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar2,"constraint: set_inside_relocation_info(",0x27);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)*param_2));
@@ -17075,40 +17075,40 @@ void FUN_000be84c(int param_1,float *param_2,float *param_3,int param_4)
   std____ostream_insert_char_std__char_traits_char(poVar2,",",1);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)param_3[2]));
   std__operator(poVar2,")");
-  ceres_24ff84((undefined4 *)(local_28));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   fVar4 = param_2[1];
   fVar5 = param_2[2];
-  *(float *)(param_1 + 0x4728) = *param_2;
-  *(float *)(param_1 + 0x472c) = fVar4;
-  *(float *)(param_1 + 0x4730) = fVar5;
+  *(float *)(self + 0x4728) = *param_2;
+  *(float *)(self + 0x472c) = fVar4;
+  *(float *)(self + 0x4730) = fVar5;
   fVar4 = param_3[1];
   fVar5 = param_3[2];
-  *(float *)(param_1 + 0x4734) = *param_3;
-  *(float *)(param_1 + 0x4738) = fVar4;
-  *(float *)(param_1 + 0x473c) = fVar5;
-  if (*(int *)(param_1 + 0x4744) != param_4) {
-    ceres_24f8a8((undefined4 *)(local_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  *(float *)(self + 0x4734) = *param_3;
+  *(float *)(self + 0x4738) = fVar4;
+  *(float *)(self + 0x473c) = fVar5;
+  if (*(int *)(self + 0x4744) != param_4) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                  (undefined4)(0x1ec4));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)local_28)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar2,"  map_id=",9);
-    poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,*(int *)(param_1 + 0x4744)));
+    poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,*(int *)(self + 0x4744)));
     std____ostream_insert_char_std__char_traits_char(poVar2,"->",2);
     std__ostream___M_insert_unsigned_long((ulong)poVar2);
-    ceres_24ff84((undefined4 *)(local_28));
-    FUN_000b3e80((undefined4 *)(&local_2c));
-    (**(code **)(*local_2c + 0x10))(local_28);
-    piVar1 = (__typeof__(piVar1))(local_28[0]);
-    piVar3 = (__typeof__(piVar3))(*(int **)(param_1 + 0x4740));
-    local_28[0] = (__typeof__(local_28[0]))((int *)0x0);
-    *(int **)(param_1 + 0x4740) = (__typeof__(*(int **)(param_1 + 0x4740)))(piVar1);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    ProbabilityGrid_new((undefined4 *)(&local_2c));
+    (**(code **)(*local_2c + 0x10))(log_msg);
+    piVar1 = (__typeof__(piVar1))(log_msg[0]);
+    piVar3 = (__typeof__(piVar3))(*(int **)(self + 0x4740));
+    log_msg[0] = (__typeof__(log_msg[0]))((int *)0x0);
+    *(int **)(self + 0x4740) = (__typeof__(*(int **)(self + 0x4740)))(piVar1);
     if (piVar3 != (int *)0x0) {
       (**(code **)(*piVar3 + 4))();
-      if (local_28[0] != (int *)0x0) {
-        (**(code **)(*local_28[0] + 4))();
+      if (log_msg[0] != (int *)0x0) {
+        (**(code **)(*log_msg[0] + 4))();
       }
     }
-    *(int *)(param_1 + 0x4744) = param_4;
-    FUN_000be018((int)(param_1),(int *)((int *)(param_1 + 0x4740)));
+    *(int *)(self + 0x4744) = param_4;
+    Relocation_create_safe_gridmap((int)(self),(int *)((int *)(self + 0x4740)));
     if (local_2c != (int *)0x0) {
       (**(code **)(*local_2c + 4))();
     }
@@ -17116,8 +17116,8 @@ void FUN_000be84c(int param_1,float *param_2,float *param_3,int param_4)
   return;
 }
 
-// ---- FUN_000bea28 @ 0xbea28 [anchor]
-undefined4 FUN_000bea28(int param_1)
+// ---- Relocation_check_inside_pairs @ 0xbea28 [anchor]
+undefined4 Relocation_check_inside_pairs(int self)
 
 {
   char cVar1;
@@ -17125,7 +17125,7 @@ undefined4 FUN_000bea28(int param_1)
   char *pcVar4;
   char *pcVar3;
   uint uVar5;
-  ostream *poVar6;
+  ostream *log_stream;
   int iVar7;
   uint uVar8;
   char *pcVar9;
@@ -17137,7 +17137,7 @@ undefined4 FUN_000bea28(int param_1)
   int iVar15;
   uint local_6c;
   int local_5c;
-  undefined4 auStack_58 [2];
+  undefined4 log_msg [2];
   float local_50;
   int local_4c;
   uint *local_48;
@@ -17149,8 +17149,8 @@ undefined4 FUN_000bea28(int param_1)
   int local_30;
   undefined4 local_2c;
   
-  pcVar9 = (__typeof__(pcVar9))(*(char **)(param_1 + 0xe64));
-  pcVar10 = (__typeof__(pcVar10))(*(char **)(param_1 + 0xe68));
+  pcVar9 = (__typeof__(pcVar9))(*(char **)(self + 0xe64));
+  pcVar10 = (__typeof__(pcVar10))(*(char **)(self + 0xe68));
   if (pcVar9 != pcVar10) {
     iVar7 = 0;
     pcVar4 = (__typeof__(pcVar4))(pcVar9);
@@ -17187,7 +17187,7 @@ undefined4 FUN_000bea28(int param_1)
                   iVar7 = *(int *)(iVar7 + 0xc);
                   local_50 = fVar13;
                   local_4c = iVar7;
-                  FUN_000acd3c((int *)((int *)&local_34),(uint *)(local_48),(uint)(local_44),(int)(BITCAST(int, fVar13)),(int)(iVar7));
+                  bitset_range_test((int *)((int *)&local_34),(uint *)(local_48),(uint)(local_44),(int)(BITCAST(int, fVar13)),(int)(iVar7));
                   if ((fVar13 != local_34) || (iVar7 != local_30)) {
                     local_40 = *(float *)(pcVar10 + uVar12 * 0x20 + 8);
                     local_3c = *(undefined4 *)(pcVar10 + uVar12 * 0x20 + 0xc);
@@ -17195,22 +17195,22 @@ undefined4 FUN_000bea28(int param_1)
                     local_34 = *(float *)(iVar11 + 8);
                     local_30 = *(int *)(iVar11 + 0xc);
                     local_2c = *(undefined4 *)(iVar11 + 0x10);
-                    ceres_24f8a8((undefined4 *)(auStack_58),
+                    glog_LogMessage_ctor((undefined4 *)(log_msg),
                                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                                  ,(undefined4)(0x1bc7));
-                    poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)auStack_58)));
-                    std____ostream_insert_char_std__char_traits_char(poVar6,"pairs inside",0xc);
+                    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+                    std____ostream_insert_char_std__char_traits_char(log_stream,"pairs inside",0xc);
                     bVar2 = true;
-                    ceres_24ff84((undefined4 *)(auStack_58));
-                    FUN_000be84c((int)(param_1),(float *)(&local_40),(float *)(&local_34),(int)(*(int *)(param_1 + 0xd64)));
-                    pcVar9 = (__typeof__(pcVar9))(*(char **)(param_1 + 0xe64));
-                    iVar7 = *(int *)(param_1 + 0xe68) - (int)pcVar9;
+                    glog_LogMessage_dtor((undefined4 *)(log_msg));
+                    Relocation_set_inside_relocation_info((int)(self),(float *)(&local_40),(float *)(&local_34),(int)(*(int *)(self + 0xd64)));
+                    pcVar9 = (__typeof__(pcVar9))(*(char **)(self + 0xe64));
+                    iVar7 = *(int *)(self + 0xe68) - (int)pcVar9;
                     goto LAB_000beaec;
                   }
                   iVar11 = iVar11 + 0x2c;
                 } while (iVar15 != iVar11);
-                pcVar9 = (__typeof__(pcVar9))(*(char **)(param_1 + 0xe64));
-                iVar7 = *(int *)(param_1 + 0xe68) - (int)pcVar9;
+                pcVar9 = (__typeof__(pcVar9))(*(char **)(self + 0xe64));
+                iVar7 = *(int *)(self + 0xe68) - (int)pcVar9;
               }
 LAB_000beaec:
               iVar14 = iVar14 + 0x14;
@@ -17251,21 +17251,21 @@ LAB_000beb98:
     local_2c = *(undefined4 *)(iVar14 + 0x10);
     *(undefined1 *)(iVar14 + 0x1c) = 1;
   }
-  ceres_24f8a8((undefined4 *)(auStack_58),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1be5));
-  poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)auStack_58)));
-  std__operator(poVar6,"single inside");
-  ceres_24ff84((undefined4 *)(auStack_58));
-  FUN_000be84c((int)(param_1),(float *)(&local_40),(float *)(&local_34),(int)(*(int *)(param_1 + 0xd64)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"single inside");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  Relocation_set_inside_relocation_info((int)(self),(float *)(&local_40),(float *)(&local_34),(int)(*(int *)(self + 0xd64)));
   return 0;
 }
 
-// ---- FUN_000bec10 @ 0xbec10 [anchor]
-undefined4 FUN_000bec10(int param_1)
+// ---- Relocation_set_inside_info @ 0xbec10 [anchor]
+undefined4 Relocation_set_inside_info(int self)
 
 {
-  char cVar1;
-  ostream *poVar2;
+  char parse_ok;
+  ostream *log_stream;
   int iVar3;
   int *piVar4;
   int iVar5;
@@ -17279,10 +17279,10 @@ undefined4 FUN_000bec10(int param_1)
   undefined1 auStack_19d0 [16];
   undefined1 *apuStack_19c0 [2];
   undefined1 auStack_19b8 [16];
-  undefined4 auStack_19a8 [1633];
+  undefined4 log_msg [1633];
   
-  piVar4 = (__typeof__(piVar4))(*(int **)(param_1 + 0xe70));
-  if ((*(int **)(param_1 + 0xe74) != piVar4) && (iVar5 = piVar4[1], iVar5 != *piVar4)) {
+  piVar4 = (__typeof__(piVar4))(*(int **)(self + 0xe70));
+  if ((*(int **)(self + 0xe74) != piVar4) && (iVar5 = piVar4[1], iVar5 != *piVar4)) {
     local_19f0 = *(float *)(iVar5 + -0x18);
     iVar3 = *(int *)(iVar5 + -0xc);
     local_19ec = *(undefined4 *)(iVar5 + -0x14);
@@ -17290,41 +17290,41 @@ undefined4 FUN_000bec10(int param_1)
     local_19e8 = *(undefined4 *)(iVar5 + -0x10);
     fStack_19e4 = *(float *)(iVar3 + 8);
     local_19dc = *(undefined4 *)(iVar3 + 0x10);
-    ceres_24f8a8((undefined4 *)(auStack_19a8),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1d03));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_19a8)));
-    std____ostream_insert_char_std__char_traits_char(poVar2,"set inside info, map_id=",0x18);
-    std__ostream___M_insert_unsigned_long((ulong)poVar2);
-    ceres_24ff84((undefined4 *)(auStack_19a8));
-    if ((*(char *)(param_1 + 0x56d) == '\0') ||
-       (*(int *)(iVar5 + -0x1c) != *(int *)(param_1 + 0xd64))) {
-      FUN_0016fc30((undefined4 *)(auStack_19a8));
-      FUN_000ad0b4((uint *)((uint *)apuStack_19d8),(char *)("./MAP_"));
-      FUN_0004c670((string *)((string *)apuStack_19c0),(uint *)((uint *)apuStack_19d8),
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"set inside info, map_id=",0x18);
+    std__ostream___M_insert_unsigned_long((ulong)log_stream);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    if ((*(char *)(self + 0x56d) == '\0') ||
+       (*(int *)(iVar5 + -0x1c) != *(int *)(self + 0xd64))) {
+      MapFileInput_ctor((undefined4 *)(log_msg));
+      std_string_from_cstr_4((uint *)((uint *)apuStack_19d8),(char *)("./MAP_"));
+      string_from_uint((string *)((string *)apuStack_19c0),(uint *)((uint *)apuStack_19d8),
                    (undefined1)((char)*(undefined4 *)(iVar5 + -0x1c)));
-      cVar1 = FUN_0016fff4((int)((int)auStack_19a8),(undefined4 *)((undefined4 *)apuStack_19c0));
+      parse_ok = MapFileInput_parse((int)((int)log_msg),(undefined4 *)((undefined4 *)apuStack_19c0));
       if (apuStack_19c0[0] != auStack_19b8) {
         operator_delete(apuStack_19c0[0]);
       }
       if (apuStack_19d8[0] != auStack_19d0) {
         operator_delete(apuStack_19d8[0]);
       }
-      if (cVar1 != '\0') {
-        FUN_000be84c((int)(param_1),(float *)(&local_19f0),(float *)(&fStack_19e4),(int)(*(int *)(iVar5 + -0x1c)));
+      if (parse_ok != '\0') {
+        Relocation_set_inside_relocation_info((int)(self),(float *)(&local_19f0),(float *)(&fStack_19e4),(int)(*(int *)(iVar5 + -0x1c)));
       }
-      FUN_0016fe3c((undefined4 *)(auStack_19a8));
+      MapFileInput_dtor((undefined4 *)(log_msg));
     }
     else {
-      FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd34)));
-      FUN_000be84c((int)(param_1),(float *)(&local_19f0),(float *)(&fStack_19e4),(int)(*(int *)(iVar5 + -0x1c)));
-      pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd34));
+      mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd34)));
+      Relocation_set_inside_relocation_info((int)(self),(float *)(&local_19f0),(float *)(&fStack_19e4),(int)(*(int *)(iVar5 + -0x1c)));
+      pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd34));
     }
   }
   return 0;
 }
 
-// ---- FUN_000bedb4 @ 0xbedb4 [between]
-void FUN_000bedb4(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_contour_realloc_insert_2 @ 0xbedb4 [between]
+void vector_contour_realloc_insert_2(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined1 uVar1;
@@ -17370,8 +17370,8 @@ LAB_000bee06:
     uVar9 = param_2[1];
     *(undefined4 *)((int)puVar2 + iVar6) = *param_2;
     *(undefined4 *)(iVar4 + 4) = uVar9;
-    FUN_000bdfb4((undefined4 *)((undefined4 *)(iVar4 + 8)),(int *)(param_2 + 2));
-    FUN_000bdfb4((undefined4 *)((undefined4 *)(iVar4 + 0x14)),(int *)(param_2 + 5));
+    vector_point_vec_copy((undefined4 *)((undefined4 *)(iVar4 + 8)),(int *)(param_2 + 2));
+    vector_point_vec_copy((undefined4 *)((undefined4 *)(iVar4 + 0x14)),(int *)(param_2 + 5));
     puVar12 = (__typeof__(puVar12))((undefined4 *)*param_1);
     local_2c = (__typeof__(local_2c))((undefined4 *)param_1[1]);
     *(undefined1 *)(iVar4 + 0x20) = *(undefined1 *)(param_2 + 8);
@@ -17484,13 +17484,13 @@ LAB_000bee06:
   return;
 }
 
-// ---- FUN_000bf028 @ 0xbf028 [anchor]
+// ---- Relocation_check_result @ 0xbf028 [anchor]
 /* REVIEW(float-cast): pcode has 34 int->float and 2 float->int reinterpret casts; rewrote 38 and 2 */
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 undefined4
-FUN_000bf028(undefined4 param_1,int *param_2,void *param_3,int *param_4,double *param_5,
+Relocation_check_result(undefined4 param_1,int *param_2,void *param_3,int *param_4,double *param_5,
             undefined4 param_6,char param_7)
 
 {
@@ -17556,10 +17556,10 @@ FUN_000bf028(undefined4 param_1,int *param_2,void *param_3,int *param_4,double *
   float fStack_2030;
   float afStack_202c [2];
   size_t asStack_2024 [2];
-  undefined4 local_201c [2];
-  undefined4 auStack_2014 [2];
-  undefined4 auStack_200c [2];
-  undefined4 auStack_2004 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_4 [2];
   size_t sStack_1ffc;
   undefined4 local_1ff8;
   size_t asStack_1ff4 [11];
@@ -17575,7 +17575,7 @@ FUN_000bf028(undefined4 param_1,int *param_2,void *param_3,int *param_4,double *
   float *local_1f98;
   float *local_1f94;
   size_t asStack_1f90 [5];
-  undefined4 auStack_1f7c [5];
+  undefined4 log_msg_5 [5];
   undefined4 ******local_1f68;
   undefined4 local_1f64;
   ulonglong *local_1f60;
@@ -17732,7 +17732,7 @@ LAB_000bf0e0:
   psVar23[1] = 0;
   psVar23[2] = 0;
   piVar14[-7] = 0;
-  FUN_0002daec((undefined4 *)(psVar8),(uint)(uVar13));
+  vector_realloc_insert_2daec((undefined4 *)(psVar8),(uint)(uVar13));
   iVar32 = *(int *)(iVar27 + 0x34);
   local_1f54 = 0;
   piVar29 = (__typeof__(piVar29))((int *)&local_1c80);
@@ -17758,7 +17758,7 @@ LAB_000bf21a:
         puVar17 = (__typeof__(puVar17))((undefined1 *)psVar23[1]);
         local_1cc8 = CONCAT71(PARTIAL7(local_1cc8,1),uVar6);
         if (puVar17 == (undefined1 *)psVar23[2]) {
-          FUN_00033be4((int *)((int *)psVar23),(undefined1 *)((undefined1 *)&local_1cc8));
+          vector_emplace_back_aux_33be4((int *)((int *)psVar23),(undefined1 *)((undefined1 *)&local_1cc8));
         }
         else {
           sVar18 = 0;
@@ -17780,13 +17780,13 @@ LAB_000bf21a:
         if (-1 < local_1f54) break;
 LAB_000bf164:
         psVar23 = (__typeof__(psVar23))(asStack_2024);
-        glog_2524a8((undefined4 *)(psVar23),
+        glog_LogMessageFatal_ctor((undefined4 *)(psVar23),
                     (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xbfd))
         ;
-        poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)psVar23)));
+        poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)psVar23)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar7,"Check failed: probability_grid->limits().Contains(xy_index) ",0x3c);
-        psVar8 = (__typeof__(psVar8))(glog_2524ee((undefined4)(psVar23)));
+        psVar8 = (__typeof__(psVar8))(glog_LogMessageFatal_dtor((undefined4)(psVar23)));
         uVar6 = SUB41(psVar23,0);
         *(undefined1 *)((int)psVar8 + extraout_r1) = uVar6;
         *(undefined1 *)((int)psVar8 + 0xfb) = uVar6;
@@ -17820,7 +17820,7 @@ LAB_000bf164:
   local_1f48 = local_1f4c;
   local_1f44 = local_1f54;
   local_1f38 = iVar11;
-  FUN_000ad5cc((undefined4 *)(auStack_1f30),(undefined4 *******)(&local_1f68));
+  cv_Mat_ctor_copy((undefined4 *)(auStack_1f30),(undefined4 *******)(&local_1f68));
   local_1cc8 = 0;
   opencv_2829a4((undefined4 *)((undefined4 *)&local_1c90),(undefined4)(&local_1cc8));
   puVar10 = (__typeof__(puVar10))(opencv_282bf4());
@@ -18042,7 +18042,7 @@ LAB_000bf164:
         local_1cf0 = local_1cf0 & 0xffffffff00000000;
         local_1d00 = 0x8003000c004651c8;
         opencv_29b314((undefined4 *)(&local_1d38),(int *)((int *)&local_1d00));
-        FUN_0006b020((int *)((int *)((int)&local_1cb8 + 4)),(int *)((int *)&local_1e50));
+        vector_realloc_insert_6b020((int *)((int *)((int)&local_1cb8 + 4)),(int *)((int *)&local_1e50));
         local_1e4c = (__typeof__(local_1e4c))(local_1e50);
         opencv_28297c((undefined4 *)(&sStack_1e18),(undefined4)(auStack_1f30));
         local_1cf8 = 0;
@@ -18071,19 +18071,19 @@ LAB_000bf164:
         local_1cf8 = ZEXT48(&local_1e50);
         local_1cf0 = local_1cf0 & 0xffffffff00000000;
         opencv_29b314((undefined4 *)(&local_1d38),(int *)((int *)&local_1d00));
-        FUN_0006b020((int *)((int *)&local_1cc0),(int *)((int *)&local_1e50));
+        vector_realloc_insert_6b020((int *)((int *)&local_1cc0),(int *)((int *)&local_1e50));
         local_1ca8 = 0;
         puVar30 = (__typeof__(puVar30))((uint *)piVar16[-3]);
         if (puVar30 == (uint *)piVar16[-2]) {
-          FUN_000bedb4((undefined4 *)(piVar16 + -4),(undefined4 *)((undefined4 *)&local_1cc8));
+          vector_contour_realloc_insert_2((undefined4 *)(piVar16 + -4),(undefined4 *)((undefined4 *)&local_1cc8));
         }
         else {
           iVar31 = 0;
           if (puVar30 != (uint *)0x0) {
             *puVar30 = (uint)(undefined1 **)local_1cc8;
             puVar30[1] = (uint)PARTIAL4(local_1cc8,4);
-            FUN_000bdfb4((undefined4 *)(puVar30 + 2),(int *)((int *)&local_1cc0));
-            FUN_000bdfb4((undefined4 *)(puVar30 + 5),(int *)((int *)((int)&local_1cb8 + 4)));
+            vector_point_vec_copy((undefined4 *)(puVar30 + 2),(int *)((int *)&local_1cc0));
+            vector_point_vec_copy((undefined4 *)(puVar30 + 5),(int *)((int *)((int)&local_1cb8 + 4)));
             *(undefined1 *)(puVar30 + 8) = local_1ca8;
             iVar31 = piVar16[-3];
           }
@@ -18092,7 +18092,7 @@ LAB_000bf164:
         if (local_1e50 != (void *)0x0) {
           operator_delete(local_1e50);
         }
-        FUN_00050150((int)((int)&local_1c90));
+        cv_Mat_release_2((int)((int)&local_1c90));
         puVar10 = (__typeof__(puVar10))(PARTIAL4(local_1cb8,4));
 LAB_000bf96a:
         if (puVar10 != (undefined4 *)0x0) {
@@ -18104,7 +18104,7 @@ LAB_000c05a4:
         local_1ca8 = 1;
         puVar30 = (__typeof__(puVar30))((uint *)piVar16[-3]);
         if (puVar30 == (uint *)piVar16[-2]) {
-          FUN_000bedb4((undefined4 *)(piVar16 + -4),(undefined4 *)((undefined4 *)&local_1cc8));
+          vector_contour_realloc_insert_2((undefined4 *)(piVar16 + -4),(undefined4 *)((undefined4 *)&local_1cc8));
           puVar10 = (__typeof__(puVar10))(PARTIAL4(local_1cb8,4));
           goto LAB_000bf96a;
         }
@@ -18233,26 +18233,26 @@ LAB_000c05a4:
   fVar38 = BITCAST(float, VCVT_U32_TO_F32
                             (((int)piVar20 - (int)piVar29 >> 2) * 0x38e38e39,
                              (byte)(uVar36 >> 0x16) & 3));
-  ceres_24f8a8((undefined4 *)(local_201c),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0xcb1));
-  poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)local_201c)));
+  poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar7,"Relocation:check result-across ratio",0x24);
   dVar43 = (double)(fVar37 / fVar38);
   poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(dVar43));
   std__endl_char_std__char_traits_char(poVar7);
-  ceres_24ff84((undefined4 *)(local_201c));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   if (param_7 == '\0') {
-    FUN_00060490((int)((int)auStack_1f30));
+    cv_Mat_helper_60490((int)((int)auStack_1f30));
   }
-  FUN_000ad5cc((undefined4 *)(auStack_1e88),(undefined4 *******)(&local_1f68));
+  cv_Mat_ctor_copy((undefined4 *)(auStack_1e88),(undefined4 *******)(&local_1f68));
   local_1cc8 = 0;
   opencv_2829a4((undefined4 *)((undefined4 *)&local_1c90),(undefined4)(&local_1cc8));
   puVar10 = (__typeof__(puVar10))(opencv_282bf4());
   opencv_29d180((uint *)(auStack_1e88),(int *)((int *)&local_1c90),(undefined4 *)(puVar10));
   memcpy(&local_1c90,param_3,0x1c28);
-  FUN_000fb0a8((undefined4)(0x3e800000),(undefined4 *)(piVar16 + -1),(void *)(&local_1c6c));
-  FUN_000c9dfc((int *)((int *)apvStack_1fc0),(int *)(piVar16 + -1));
+  fit_weighted_lines((undefined4)(0x3e800000),(undefined4 *)(piVar16 + -1),(void *)(&local_1c6c));
+  line_from_points((int *)((int *)apvStack_1fc0),(int *)(piVar16 + -1));
   iVar31 = *piVar16;
   if (iVar31 != piVar16[-1]) {
     iVar27 = piVar16[-1] + 0x30;
@@ -18296,7 +18296,7 @@ LAB_000c05a4:
   local_1cb0 = 0x7fefffffffffffff;
   opencv_36b028((undefined4)(piVar14),(undefined4)(&local_1d38),(undefined4)(&local_1d00),(undefined4 *)(&local_1da8),(undefined4)(1),(undefined4)(0),(undefined4)(&local_1cc8));
   iVar31 = 0;
-  FUN_00050150((int)((int)&local_1e50));
+  cv_Mat_release_2((int)((int)&local_1e50));
   iVar27 = param_4[1];
   local_1fb0 = (__typeof__(local_1fb0))((float *)0x0);
   pfStack_1fb4 = (__typeof__(pfStack_1fb4))((float *)0x0);
@@ -18349,7 +18349,7 @@ LAB_000bfdd2:
       if (*(char *)(*local_1e5c * (int)dVar39 + local_1e78 + (int)dVar40) == -1) {
         local_206c = local_206c + 1;
         if (local_1fb0 == local_1fac) {
-          FUN_000b5c94((undefined4 *)(&pfStack_1fb4),(undefined4 *)((undefined4 *)&local_1cc8));
+          vector_line_realloc_insert_3((undefined4 *)(&pfStack_1fb4),(undefined4 *)((undefined4 *)&local_1cc8));
         }
         else {
           if (local_1fb0 != (float *)0x0) {
@@ -18362,7 +18362,7 @@ LAB_000bfdd2:
       else {
         iVar31 = iVar31 + 1;
         if (local_1fa4 == local_1fa0) {
-          FUN_000b5c94((undefined4 *)(&local_1fa8),(undefined4 *)((undefined4 *)&local_1cc8));
+          vector_line_realloc_insert_3((undefined4 *)(&local_1fa8),(undefined4 *)((undefined4 *)&local_1cc8));
         }
         else {
           if (local_1fa4 != (float *)0x0) {
@@ -18379,20 +18379,20 @@ LAB_000bfde0:
     fVar38 = BITCAST(float, VCVT_S32_TO_F32(local_206c,(byte)(uVar36 >> 0x16) & 3));
     fVar37 = BITCAST(float, VCVT_S32_TO_F32(iVar31 + local_206c,(byte)(uVar36 >> 0x16) & 3));
   }
-  ceres_24f8a8((undefined4 *)(auStack_2014),
+  glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xcf4));
-  poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_2014)));
+  poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
   std____ostream_insert_char_std__char_traits_char
             (poVar7,"Relocation:check result-match line coverage:",0x2c);
   dVar39 = (double)(fVar38 / fVar37);
   poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(dVar39));
   std__endl_char_std__char_traits_char(poVar7);
-  ceres_24ff84((undefined4 *)(auStack_2014));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_2));
   pfVar3 = (__typeof__(pfVar3))(local_1fb0);
   pfVar19 = (__typeof__(pfVar19))(pfStack_1fb4);
   pfVar34 = (__typeof__(pfVar34))(local_1fa4);
   if (param_7 == '\0') {
-    FUN_00060490((int)((int)auStack_1e88));
+    cv_Mat_helper_60490((int)((int)auStack_1e88));
   }
   else {
     for (; local_1fa4 = (float *)(pfVar34), pfVar3 != pfVar19; pfVar19 = (float *)(pfVar19 + 2)) {
@@ -18432,7 +18432,7 @@ LAB_000bfde0:
   local_1e10[2] = 0;
   local_1e10[3] = 0;
   local_1e10[7] = 0;
-  FUN_000ad5cc((undefined4 *)(&local_1de0),(undefined4 *******)(&local_1f68));
+  cv_Mat_ctor_copy((undefined4 *)(&local_1de0),(undefined4 *******)(&local_1f68));
   opencv_28297c((undefined4 *)((undefined4 *)&local_1d00),(undefined4)(&local_1de0));
   opencv_2829f4((undefined4 *)((undefined4 *)&local_1cc8),(undefined4)(&sStack_1e18));
   opencv_3154e8(&local_1d00,&local_1cc8,8,0);
@@ -18467,7 +18467,7 @@ LAB_000bfde0:
   local_1d88 = local_1d8c;
   local_1d78[0] = iVar11;
   local_1d48 = (__typeof__(local_1d48))(&local_1d68);
-  opencv_28297c((undefined4 *)(auStack_1f7c),(undefined4)(&local_1de0));
+  opencv_28297c((undefined4 *)(log_msg_5),(undefined4)(&local_1de0));
   opencv_2829f4((undefined4 *)(&local_1e50),(undefined4)(&local_1de0));
   asStack_1ff4[2] = 0xffffffff;
   psVar23 = (__typeof__(psVar23))(asStack_1ff4 + 2);
@@ -18484,8 +18484,8 @@ LAB_000bfde0:
   local_1cc0 = 0x7fefffffffffffff;
   local_1cb8 = 0x7fefffffffffffff;
   local_1cb0 = 0x7fefffffffffffff;
-  opencv_36aff4((undefined4)(auStack_1f7c),(undefined4)(&local_1e50),(undefined4)(&local_1d00),(undefined4 *)(asStack_1f90),(undefined4)(1),(undefined4)(0),(undefined4)(&local_1cc8));
-  FUN_00050150((int)((int)&local_1d38));
+  opencv_36aff4((undefined4)(log_msg_5),(undefined4)(&local_1e50),(undefined4)(&local_1d00),(undefined4 *)(asStack_1f90),(undefined4)(1),(undefined4)(0),(undefined4)(&local_1cc8));
+  cv_Mat_release_2((int)((int)&local_1d38));
   pfVar19 = (__typeof__(pfVar19))((float *)*param_4);
   pfVar34 = (__typeof__(pfVar34))((float *)param_4[1]);
   if (pfVar19 == pfVar34) {
@@ -18506,7 +18506,7 @@ LAB_000bfde0:
              (undefined1 **)(
              BITCAST(undefined1 **, (float)((double)(-(pfVar19[1] * fVar37 + *pfVar19 * fVar38) / fVar46) + dVar49)));
         if (local_1f98 == local_1f94) {
-          FUN_000b5c94((undefined4 *)(&pvStack_1f9c),(undefined4 *)((undefined4 *)&local_1cc8));
+          vector_line_realloc_insert_3((undefined4 *)(&pvStack_1f9c),(undefined4 *)((undefined4 *)&local_1cc8));
         }
         else {
           if (local_1f98 != (float *)0x0) {
@@ -18548,15 +18548,15 @@ LAB_000c01e0:
     fVar38 = BITCAST(float, VCVT_S32_TO_F32(local_2068,(byte)(uVar36 >> 0x16) & 3));
     fVar37 = BITCAST(float, VCVT_S32_TO_F32(iVar31 + local_2068,(byte)(uVar36 >> 0x16) & 3));
   }
-  ceres_24f8a8((undefined4 *)(auStack_200c),
+  glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xd3b));
-  poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_200c)));
+  poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
   std____ostream_insert_char_std__char_traits_char
             (poVar7,"Relocation:check result-match score new:",0x28);
   dVar40 = (double)(fVar38 / fVar37);
   poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(dVar40));
   std__endl_char_std__char_traits_char(poVar7);
-  ceres_24ff84((undefined4 *)(auStack_200c));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_3));
   uVar13 = uVar36 & 0xfffffff | (uint)(dVar39 < 0.8) << 0x1f | (uint)(dVar39 == 0.8) << 0x1e;
   bVar2 = (byte)(uVar13 >> 0x18);
   if ((bool)(bVar2 >> 6 & 1) || (bool)(bVar2 >> 7) != GH_ISNAN(dVar39)) {
@@ -18572,36 +18572,36 @@ LAB_000c01e0:
   }
   uVar13 = uVar13 & 0xfffffff;
   if ((fVar42 < fVar38 / fVar37) && (dVar43 < 0.4)) {
-    ceres_24f8a8((undefined4 *)(auStack_2004),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xd47));
-    poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_2004)));
+    poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
     std____ostream_insert_char_std__char_traits_char
               (poVar7,"Relocation:check result success!",0x20);
     std__endl_char_std__char_traits_char(poVar7);
     uVar24 = 1;
-    ceres_24ff84((undefined4 *)(auStack_2004));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_4));
     goto LAB_000c04a8;
   }
   if (dVar40 < 0.55) {
-    ceres_24f8a8((undefined4 *)(&sStack_1ffc),
+    glog_LogMessage_ctor((undefined4 *)(&sStack_1ffc),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xd4b));
-    poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&sStack_1ffc)));
+    poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&sStack_1ffc)));
     std____ostream_insert_char_std__char_traits_char
               (poVar7,"Relocation:check result failed!",0x1f);
     std__endl_char_std__char_traits_char(poVar7);
     uVar24 = 0;
-    ceres_24ff84((undefined4 *)(&sStack_1ffc));
+    glog_LogMessage_dtor((undefined4 *)(&sStack_1ffc));
     goto LAB_000c04a8;
   }
   if (param_7 == '\0') {
-    FUN_00060490((int)((int)&local_1de0));
-    FUN_00060490((int)((int)piVar14));
-    FUN_00060490((int)((int)&local_1da8));
-    FUN_00060490((int)((int)&sStack_1e18));
+    cv_Mat_helper_60490((int)((int)&local_1de0));
+    cv_Mat_helper_60490((int)((int)piVar14));
+    cv_Mat_helper_60490((int)((int)&local_1da8));
+    cv_Mat_helper_60490((int)((int)&sStack_1e18));
   }
-  FUN_000ad5cc((undefined4 *)((undefined4 *)&local_1d00),(undefined4 *******)(&local_1f68));
+  cv_Mat_ctor_copy((undefined4 *)((undefined4 *)&local_1d00),(undefined4 *******)(&local_1f68));
   opencv_28297c((undefined4 *)(asStack_1f90),(undefined4)(&local_1d00));
-  opencv_2829f4((undefined4 *)(auStack_1f7c),(undefined4)(&local_1d00));
+  opencv_2829f4((undefined4 *)(log_msg_5),(undefined4)(&local_1d00));
   local_1ff8 = 5;
   sStack_1ffc = 5;
   asStack_1ff4[0] = 0xffffffff;
@@ -18616,8 +18616,8 @@ LAB_000c01e0:
   local_1d30 = 0x7fefffffffffffff;
   local_1d28 = 0x7fefffffffffffff;
   local_1d20 = 0x7fefffffffffffff;
-  opencv_36aff4((undefined4)(asStack_1f90),(undefined4)(auStack_1f7c),(undefined4)(&local_1e50),(undefined4 *)(psVar23),(undefined4)(1),(undefined4)(0),(undefined4)(&local_1d38));
-  FUN_00050150((int)((int)&local_1cc8));
+  opencv_36aff4((undefined4)(asStack_1f90),(undefined4)(log_msg_5),(undefined4)(&local_1e50),(undefined4 *)(psVar23),(undefined4)(1),(undefined4)(0),(undefined4)(&local_1d38));
+  cv_Mat_release_2((int)((int)&local_1cc8));
   iVar31 = *param_4;
   iVar27 = param_4[1];
   if (iVar31 == iVar27) {
@@ -18669,15 +18669,15 @@ LAB_000c0400:
     fVar47 = BITCAST(float, VCVT_S32_TO_F32(iVar11,(byte)(uVar13 >> 0x16) & 3));
     fVar46 = BITCAST(float, VCVT_S32_TO_F32(iVar32 + iVar11,(byte)(uVar13 >> 0x16) & 3));
   }
-  ceres_24f8a8((undefined4 *)(asStack_1ff4),
+  glog_LogMessage_ctor((undefined4 *)(asStack_1ff4),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xdc0));
-  poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)asStack_1ff4)));
+  poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)asStack_1ff4)));
   std____ostream_insert_char_std__char_traits_char
             (poVar7,"Relocation:check result-match score 55:",0x27);
   dVar40 = (double)(fVar47 / fVar46);
   poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(dVar40));
   std__endl_char_std__char_traits_char(poVar7);
-  ceres_24ff84((undefined4 *)(asStack_1ff4));
+  glog_LogMessage_dtor((undefined4 *)(asStack_1ff4));
   fVar37 = 0.85;
   if (dVar39 <= 0.8) {
     fVar37 = 0.8;
@@ -18688,46 +18688,46 @@ LAB_000c0400:
     }
     else {
       if (((0.55 < BITCAST(float, ((ulonglong)in_d0 >> 0x20))) || (0.55 < BITCAST(float, in_d0))) && (dVar43 < 0.4)) {
-        ceres_24f8a8((undefined4 *)(asStack_1f90),
+        glog_LogMessage_ctor((undefined4 *)(asStack_1f90),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xdd6)
                     );
-        poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)asStack_1f90)));
+        poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)asStack_1f90)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar7,"Relocation:check result success!",0x20);
         std__endl_char_std__char_traits_char(poVar7);
         psVar23 = (__typeof__(psVar23))(asStack_1f90);
         goto LAB_000c084c;
       }
-      ceres_24f8a8((undefined4 *)(auStack_1f7c),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xdda));
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1f7c)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
       std____ostream_insert_char_std__char_traits_char
                 (poVar7,"Relocation:check result failed!",0x1f);
       std__endl_char_std__char_traits_char(poVar7);
       uVar24 = 0;
-      ceres_24ff84((undefined4 *)(auStack_1f7c));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_5));
     }
   }
   else {
-    ceres_24f8a8((undefined4 *)(psVar23),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+    glog_LogMessage_ctor((undefined4 *)(psVar23),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                  (undefined4)(0xdcc));
-    poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)psVar23)));
+    poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)psVar23)));
     std____ostream_insert_char_std__char_traits_char
               (poVar7,"Relocation:check result success!",0x20);
     std__endl_char_std__char_traits_char(poVar7);
 LAB_000c084c:
     uVar24 = 1;
-    ceres_24ff84((undefined4 *)(psVar23));
+    glog_LogMessage_dtor((undefined4 *)(psVar23));
   }
-  FUN_00050150((int)((int)&local_1d00));
+  cv_Mat_release_2((int)((int)&local_1d00));
 LAB_000c04a8:
   if (pvStack_1f9c != (void *)0x0) {
     operator_delete(pvStack_1f9c);
   }
-  FUN_00050150((int)((int)piVar14));
-  FUN_00050150((int)((int)&local_1da8));
-  FUN_00050150((int)((int)&local_1de0));
-  FUN_00050150((int)((int)&sStack_1e18));
+  cv_Mat_release_2((int)((int)piVar14));
+  cv_Mat_release_2((int)((int)&local_1da8));
+  cv_Mat_release_2((int)((int)&local_1de0));
+  cv_Mat_release_2((int)((int)&sStack_1e18));
   if (local_1fa8 != (float *)0x0) {
     operator_delete(local_1fa8);
   }
@@ -18740,7 +18740,7 @@ LAB_000c04a8:
   if ((void *)piVar16[-1] != (void *)0x0) {
     operator_delete((void *)piVar16[-1]);
   }
-  FUN_00050150((int)((int)auStack_1e88));
+  cv_Mat_release_2((int)((int)auStack_1e88));
   pvVar28 = (__typeof__(pvVar28))((void *)piVar16[-3]);
   pvVar26 = (__typeof__(pvVar26))((void *)piVar16[-4]);
   if (pvVar26 != pvVar28) {
@@ -18758,18 +18758,18 @@ LAB_000c04a8:
   if (pvVar28 != (void *)0x0) {
     operator_delete(pvVar28);
   }
-  FUN_00050150((int)((int)&local_1ec0));
-  FUN_00050150((int)((int)&local_1ef8));
-  FUN_00050150((int)((int)auStack_1f30));
-  FUN_00050150((int)((int)&local_1f68));
+  cv_Mat_release_2((int)((int)&local_1ec0));
+  cv_Mat_release_2((int)((int)&local_1ef8));
+  cv_Mat_release_2((int)((int)auStack_1f30));
+  cv_Mat_release_2((int)((int)&local_1f68));
   if ((void *)piVar16[-7] != (void *)0x0) {
     operator_delete((void *)piVar16[-7]);
   }
   return uVar24;
 }
 
-// ---- FUN_000c0a7c @ 0xc0a7c [between]
-undefined4 * FUN_000c0a7c(undefined4 *param_1,int param_2,undefined4 *param_3)
+// ---- candidate_pose_uninitialized_copy @ 0xc0a7c [between]
+undefined4 * candidate_pose_uninitialized_copy(undefined4 *param_1,int param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -18818,8 +18818,8 @@ undefined4 * FUN_000c0a7c(undefined4 *param_1,int param_2,undefined4 *param_3)
   return (undefined4 *)(param_3);
 }
 
-// ---- FUN_000c0b14 @ 0xc0b14 [between]
-int * FUN_000c0b14(int *param_1,int *param_2)
+// ---- vector_candidate_pose_assign @ 0xc0b14 [between]
+int * vector_candidate_pose_assign(int *param_1,int *param_2)
 
 {
   uint uVar1;
@@ -18895,7 +18895,7 @@ int * FUN_000c0b14(int *param_1,int *param_2)
       param_1[2] = iVar9;
     }
     else if ((uint)((param_1[1] - (int)puVar15 >> 4) * -0x33333333) < uVar1) {
-      FUN_000c0a7c((undefined4 *)(puVar7),(int)((param_1[1] - (int)puVar15) + (int)puVar7),(undefined4 *)(puVar15));
+      candidate_pose_uninitialized_copy((undefined4 *)(puVar7),(int)((param_1[1] - (int)puVar15) + (int)puVar7),(undefined4 *)(puVar15));
       puVar7 = (__typeof__(puVar7))((undefined4 *)param_1[1]);
       iVar9 = *param_1;
       puVar15 = (__typeof__(puVar15))((undefined4 *)param_2[1]);
@@ -18934,7 +18934,7 @@ int * FUN_000c0b14(int *param_1,int *param_2)
       iVar9 = uVar8 + iVar9;
     }
     else {
-      FUN_000c0a7c((undefined4 *)(puVar7),(int)((int)puVar10),(undefined4 *)(puVar15));
+      candidate_pose_uninitialized_copy((undefined4 *)(puVar7),(int)((int)puVar10),(undefined4 *)(puVar15));
       iVar9 = uVar8 + *param_1;
     }
     param_1[1] = iVar9;
@@ -18942,8 +18942,8 @@ int * FUN_000c0b14(int *param_1,int *param_2)
   return (int *)(param_1);
 }
 
-// ---- FUN_000c0c5c @ 0xc0c5c [between]
-undefined4 * FUN_000c0c5c(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+// ---- map_constraint_node_copy @ 0xc0c5c [between]
+undefined4 * map_constraint_node_copy(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined1 uVar1;
@@ -19075,8 +19075,8 @@ undefined4 * FUN_000c0c5c(undefined4 *param_1,undefined4 *param_2,undefined4 *pa
   return (undefined4 *)(local_40);
 }
 
-// ---- FUN_000c0eb0 @ 0xc0eb0 [between]
-void FUN_000c0eb0(undefined4 *param_1,undefined1 *param_2)
+// ---- map_constraint_insert @ 0xc0eb0 [between]
+void map_constraint_insert(undefined4 *param_1,undefined1 *param_2)
 
 {
   undefined1 uVar1;
@@ -19152,7 +19152,7 @@ LAB_000c0ef8:
     *(undefined4 **)(puVar9 + 0x14) = (__typeof__(*(undefined4 **)(puVar9 + 0x14)))(puVar4);
     *(uint *)(puVar9 + 0x1c) = uVar11 + (int)puVar4;
     *(undefined4 **)(puVar9 + 0x18) = (__typeof__(*(undefined4 **)(puVar9 + 0x18)))(puVar4);
-    puVar4 = (__typeof__(puVar4))(FUN_000c0c5c((undefined4 *)(puVar3),(undefined4 *)(puVar5),(undefined4 *)(puVar4)));
+    puVar4 = (__typeof__(puVar4))(map_constraint_node_copy((undefined4 *)(puVar3),(undefined4 *)(puVar5),(undefined4 *)(puVar4)));
     *(undefined4 **)(puVar9 + 0x18) = (__typeof__(*(undefined4 **)(puVar9 + 0x18)))(puVar4);
     puVar14 = (__typeof__(puVar14))((undefined1 *)*param_1);
     puVar2 = (__typeof__(puVar2))((undefined1 *)param_1[1]);
@@ -19234,12 +19234,12 @@ LAB_000c0ef8:
   return;
 }
 
-// ---- FUN_000c1090 @ 0xc1090 [between]
+// ---- Relocation_add_constraint @ 0xc1090 [between]
 /* WARNING: Removing unreachable block (ram,0x000c10ee) */
 /* WARNING: Removing unreachable block (ram,0x000c10fa) */
 /* WARNING: Removing unreachable block (ram,0x000c1134) */
 
-void FUN_000c1090(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
+void Relocation_add_constraint(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -19262,7 +19262,7 @@ void FUN_000c1090(undefined4 param_1,undefined4 param_2,undefined4 param_3,int p
   local_2c = param_2;
   local_28 = param_3;
   if (puVar2 == *(undefined1 **)(param_4 + 0xe6c)) {
-    FUN_000c0eb0((undefined4 *)((undefined4 *)(param_4 + 0xe64)),(undefined1 *)(local_38));
+    map_constraint_insert((undefined4 *)((undefined4 *)(param_4 + 0xe64)),(undefined1 *)(local_38));
   }
   else {
     iVar3 = 0;
@@ -19278,18 +19278,18 @@ void FUN_000c1090(undefined4 param_1,undefined4 param_2,undefined4 param_3,int p
       *(undefined4 *)(puVar2 + 0x14) = 0;
       *(undefined4 *)(puVar2 + 0x18) = 0;
       *(undefined4 *)(puVar2 + 0x1c) = 0;
-      puVar1 = (__typeof__(puVar1))(FUN_000c0c5c((undefined4 *)((undefined4 *)0x0),(undefined4 *)((undefined4 *)0x0),(undefined4 *)((undefined4 *)0x0)));
+      puVar1 = (__typeof__(puVar1))(map_constraint_node_copy((undefined4 *)((undefined4 *)0x0),(undefined4 *)((undefined4 *)0x0),(undefined4 *)((undefined4 *)0x0)));
       *(undefined4 **)(puVar2 + 0x18) = (__typeof__(*(undefined4 **)(puVar2 + 0x18)))(puVar1);
       iVar3 = *(int *)(param_4 + 0xe68);
     }
     *(int *)(param_4 + 0xe68) = iVar3 + 0x20;
   }
-  FUN_000b3d40((int *)(local_24));
+  vector_submap_list_dtor((int *)(local_24));
   return;
 }
 
-// ---- FUN_000c1150 @ 0xc1150 [between]
-undefined4 * FUN_000c1150(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+// ---- estimate_uninitialized_copy @ 0xc1150 [between]
+undefined4 * estimate_uninitialized_copy(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined1 uVar1;
@@ -19337,8 +19337,8 @@ undefined4 * FUN_000c1150(undefined4 *param_1,undefined4 *param_2,undefined4 *pa
                    0xb + 0xb);
 }
 
-// ---- FUN_000c11d4 @ 0xc11d4 [between]
-void FUN_000c11d4(int *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
+// ---- vector_estimate_realloc_insert @ 0xc11d4 [between]
+void vector_estimate_realloc_insert(int *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
                  undefined4 *param_5,undefined4 *param_6,undefined4 *param_7)
 
 {
@@ -19421,14 +19421,14 @@ LAB_000c1258:
     *(undefined4 *)(iVar7 + 0x14) = uVar5;
     *(undefined4 *)(iVar7 + 0x18) = uVar3;
   }
-  puVar8 = (__typeof__(puVar8))(FUN_000c1150((undefined4 *)(puVar2),(undefined4 *)(puVar8),(undefined4 *)(puVar1)));
+  puVar8 = (__typeof__(puVar8))(estimate_uninitialized_copy((undefined4 *)(puVar2),(undefined4 *)(puVar8),(undefined4 *)(puVar1)));
   pvVar9 = (__typeof__(pvVar9))((void *)*param_1);
   pvVar11 = (__typeof__(pvVar11))((void *)param_1[1]);
   if (pvVar9 != pvVar11) {
     do {
       puVar2 = (__typeof__(puVar2))((undefined4 *)((int)pvVar9 + 0x20));
       pvVar9 = (__typeof__(pvVar9))((void *)((int)pvVar9 + 0x2c));
-      FUN_000b18bc((undefined4 *)(puVar2));
+      vector_dtor_5((undefined4 *)(puVar2));
     } while (pvVar11 != pvVar9);
     pvVar11 = (__typeof__(pvVar11))((void *)*param_1);
   }
@@ -19441,9 +19441,9 @@ LAB_000c1258:
   return;
 }
 
-// ---- FUN_000c12fc @ 0xc12fc [between]
+// ---- candidate_pose_move_backward @ 0xc12fc [between]
 undefined4 *
-FUN_000c12fc(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,undefined4 *param_4)
+candidate_pose_move_backward(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
   undefined4 uVar1;
@@ -19498,8 +19498,8 @@ FUN_000c12fc(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,undefine
                    1) * 0x14);
 }
 
-// ---- FUN_000c137c @ 0xc137c [between]
-void FUN_000c137c(undefined4 *param_1,undefined4 *param_2)
+// ---- rb_tree_erase_bitsets @ 0xc137c [between]
+void rb_tree_erase_bitsets(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -19537,8 +19537,8 @@ void FUN_000c137c(undefined4 *param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000c140c @ 0xc140c [between]
-void FUN_000c140c(undefined4 *param_1,undefined4 *param_2,int param_3,undefined1 param_4)
+// ---- Relocation_build_bitsets @ 0xc140c [between]
+void Relocation_build_bitsets(undefined4 *self,undefined4 *param_2,int param_3,undefined1 param_4)
 
 {
   undefined4 uVar1;
@@ -19577,16 +19577,16 @@ void FUN_000c140c(undefined4 *param_1,undefined4 *param_2,int param_3,undefined1
   undefined4 uStack_30;
   undefined4 uStack_2c;
   
-  iVar3 = (int)param_2 - (int)param_1;
+  iVar3 = (int)param_2 - (int)self;
   if (0x2a7 < iVar3) {
     if (param_3 != 0) {
       puVar13 = (__typeof__(puVar13))(param_2);
       local_90 = param_3;
 LAB_000c1448:
-      fVar16 = BITCAST(float, param_1[0xd]);
+      fVar16 = BITCAST(float, self[0xd]);
       fVar15 = BITCAST(float, puVar13[-7]);
       local_90 = local_90 + -1;
-      fVar17 = BITCAST(float, (param_1 + ((((int)puVar13 - (int)param_1 >> 3) * -0x33333333) / 2) * 10)[3]);
+      fVar17 = BITCAST(float, (self + ((((int)puVar13 - (int)self >> 3) * -0x33333333) / 2) * 10)[3]);
       if (fVar16 <= fVar17) {
         if (fVar16 <= fVar15) {
           if (fVar15 < fVar17) goto LAB_000c187e;
@@ -19596,21 +19596,21 @@ LAB_000c1448:
       else {
         if (fVar15 < fVar17) {
 LAB_000c1876:
-          FUN_000c137c((undefined4 *)(param_1),(undefined4 *)(param_1 + ((((int)puVar13 - (int)param_1 >> 3) * -0x33333333) / 2) *
+          rb_tree_erase_bitsets((undefined4 *)(self),(undefined4 *)(self + ((((int)puVar13 - (int)self >> 3) * -0x33333333) / 2) *
                                          10));
           goto LAB_000c14a4;
         }
         if (fVar15 < fVar16) {
 LAB_000c187e:
-          FUN_000c137c((undefined4 *)(param_1),(undefined4 *)(puVar13 + -10));
+          rb_tree_erase_bitsets((undefined4 *)(self),(undefined4 *)(puVar13 + -10));
           goto LAB_000c14a4;
         }
       }
-      FUN_000c137c((undefined4 *)(param_1),(undefined4 *)(param_1 + 10));
+      rb_tree_erase_bitsets((undefined4 *)(self),(undefined4 *)(self + 10));
 LAB_000c14a4:
-      fVar15 = BITCAST(float, param_1[3]);
+      fVar15 = BITCAST(float, self[3]);
       puVar9 = (__typeof__(puVar9))(puVar13);
-      puVar12 = (__typeof__(puVar12))(param_1 + 0x14);
+      puVar12 = (__typeof__(puVar12))(self + 0x14);
       psVar11 = (__typeof__(psVar11))((string *)&local_38);
       do {
         fVar16 = BITCAST(float, puVar12[-7]);
@@ -19730,7 +19730,7 @@ LAB_000c15f2:
           if (local_40 != (string *)&local_38) {
             operator_delete(local_40);
           }
-          fVar15 = BITCAST(float, param_1[3]);
+          fVar15 = BITCAST(float, self[3]);
         }
         puVar12 = (__typeof__(puVar12))(puVar12 + 10);
         puVar9 = (__typeof__(puVar9))(puVar10);
@@ -19739,7 +19739,7 @@ LAB_000c15f2:
 LAB_000c163e:
     uVar6 = (iVar3 >> 3) * -0x33333333;
     iVar3 = (int)(uVar6 - 2) >> 1;
-    psVar11 = (__typeof__(psVar11))((string *)(param_1 + iVar3 * 10 + 4));
+    psVar11 = (__typeof__(psVar11))((string *)(self + iVar3 * 10 + 4));
     while( true ) {
       uVar5 = *(undefined4 *)(psVar11 + -0x10);
       uVar2 = *(undefined4 *)(psVar11 + -0xc);
@@ -19752,7 +19752,7 @@ LAB_000c163e:
       local_44 = fVar15;
       std____cxx11__string__string((string *)&local_40,(string *)&local_68);
       psVar8 = (__typeof__(psVar8))((string *)0xc16e7);
-      FUN_000ad0dc((int)((int)param_1),(int)(iVar3),(uint)(uVar6),(undefined4 *)(&local_50));
+      Relocation_bitset_mark_rows((int)((int)self),(int)(iVar3),(uint)(uVar6),(undefined4 *)(&local_50));
       if (local_40 != (string *)&local_38) {
         psVar8 = (__typeof__(psVar8))((string *)0xc16f1);
         operator_delete(local_40);
@@ -19772,7 +19772,7 @@ LAB_000c163e:
     do {
       uVar5 = *(undefined4 *)(psVar11 + -0x14);
       uVar2 = *(undefined4 *)(psVar11 + -0x18);
-      iVar3 = (int)(psVar11 + -0x18) - (int)param_1;
+      iVar3 = (int)(psVar11 + -0x18) - (int)self;
       uVar18 = *(undefined4 *)(psVar11 + -0x18);
       psVar7 = (__typeof__(psVar7))(*(string **)(psVar11 + -8));
       fVar15 = *(float *)(psVar11 + -0xc);
@@ -19797,7 +19797,7 @@ LAB_000c163e:
         *(uint *)(psVar8 + 8) = uVar6;
         *(string **)(psVar8 + 0xc) = (__typeof__(*(string **)(psVar8 + 0xc)))(psVar7);
       }
-      uVar2 = *param_1;
+      uVar2 = *self;
       local_68 = (__typeof__(local_68))((string *)&local_60);
       if (!bVar14) {
         local_68 = (__typeof__(local_68))(psVar7);
@@ -19805,16 +19805,16 @@ LAB_000c163e:
       *(string **)(psVar11 + -8) = (__typeof__(*(string **)(psVar11 + -8)))(psVar11);
       local_64 = *(undefined4 *)(psVar11 + -4);
       *(undefined4 *)(psVar11 + -4) = 0;
-      *param_1 = uVar18;
+      *self = uVar18;
       *(undefined4 *)(psVar11 + -0x18) = uVar2;
-      uVar2 = param_1[1];
-      param_1[1] = *(undefined4 *)(psVar11 + -0x14);
+      uVar2 = self[1];
+      self[1] = *(undefined4 *)(psVar11 + -0x14);
       *(undefined4 *)(psVar11 + -0x14) = uVar2;
-      uVar2 = param_1[2];
-      param_1[2] = *(undefined4 *)(psVar11 + -0x10);
+      uVar2 = self[2];
+      self[2] = *(undefined4 *)(psVar11 + -0x10);
       *(undefined4 *)(psVar11 + -0x10) = uVar2;
-      *(undefined4 *)(psVar11 + -0xc) = param_1[3];
-      std____cxx11__string__operator(psVar11 + -8,(string *)(param_1 + 4));
+      *(undefined4 *)(psVar11 + -0xc) = self[3];
+      std____cxx11__string__operator(psVar11 + -8,(string *)(self + 4));
       if (local_68 == (string *)&local_60) {
         uStack_34 = uStack_5c;
         uStack_30 = uStack_58;
@@ -19834,7 +19834,7 @@ LAB_000c163e:
       local_4c = uVar5;
       local_48 = uVar4;
       local_44 = fVar15;
-      FUN_000ad0dc((int)((int)param_1),(int)(0),(uint)((iVar3 >> 3) * -0x33333333),(undefined4 *)(&local_50));
+      Relocation_bitset_mark_rows((int)((int)self),(int)(0),(uint)((iVar3 >> 3) * -0x33333333),(undefined4 *)(&local_50));
       if (local_40 != (string *)&local_38) {
         psVar8 = (__typeof__(psVar8))((string *)0xc1825);
         operator_delete(local_40);
@@ -19848,8 +19848,8 @@ LAB_000c163e:
   }
   return;
 LAB_000c1618:
-  FUN_000c140c((undefined4 *)(param_2),(undefined4 *)(puVar13),(int)(local_90),(undefined1)(param_4));
-  iVar3 = (int)param_2 - (int)param_1;
+  Relocation_build_bitsets((undefined4 *)(param_2),(undefined4 *)(puVar13),(int)(local_90),(undefined1)(param_4));
+  iVar3 = (int)param_2 - (int)self;
   if (iVar3 < 0x2a8) {
     return;
   }
@@ -19858,8 +19858,8 @@ LAB_000c1618:
   goto LAB_000c1448;
 }
 
-// ---- FUN_000c1888 @ 0xc1888 [between]
-undefined4 * FUN_000c1888(int *param_1,int *param_2,undefined4 *param_3)
+// ---- map_estimate_node_copy @ 0xc1888 [between]
+undefined4 * map_estimate_node_copy(int *param_1,int *param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -19941,8 +19941,8 @@ undefined4 * FUN_000c1888(int *param_1,int *param_2,undefined4 *param_3)
   return (undefined4 *)(param_3);
 }
 
-// ---- FUN_000c19f0 @ 0xc19f0 [between]
-void FUN_000c19f0(int *param_1,undefined4 *param_2)
+// ---- vector_estimate_list_realloc_insert @ 0xc19f0 [between]
+void vector_estimate_list_realloc_insert(int *param_1,undefined4 *param_2)
 
 {
   undefined1 uVar1;
@@ -20022,12 +20022,12 @@ LAB_000c1a38:
     *(undefined4 **)(iVar5 + 0x20) = (__typeof__(*(undefined4 **)(iVar5 + 0x20)))(puVar2);
     *(uint *)(iVar5 + 0x28) = uVar13 + (int)puVar2;
     *(undefined4 **)(iVar5 + 0x24) = (__typeof__(*(undefined4 **)(iVar5 + 0x24)))(puVar2);
-    puVar2 = (__typeof__(puVar2))(FUN_000c1888((int *)(piVar4),(int *)(piVar6),(undefined4 *)(puVar2)));
+    puVar2 = (__typeof__(puVar2))(map_estimate_node_copy((int *)(piVar4),(int *)(piVar6),(undefined4 *)(puVar2)));
     *(undefined4 **)(iVar5 + 0x24) = (__typeof__(*(undefined4 **)(iVar5 + 0x24)))(puVar2);
     puVar2 = (__typeof__(puVar2))((undefined4 *)*param_1);
     puVar12 = (__typeof__(puVar12))((undefined4 *)param_1[1]);
   }
-  puVar2 = (__typeof__(puVar2))(FUN_000c1150((undefined4 *)(puVar2),(undefined4 *)(puVar12),(undefined4 *)(puVar3)));
+  puVar2 = (__typeof__(puVar2))(estimate_uninitialized_copy((undefined4 *)(puVar2),(undefined4 *)(puVar12),(undefined4 *)(puVar3)));
   pvVar14 = (__typeof__(pvVar14))((void *)*param_1);
   pvVar15 = (__typeof__(pvVar15))((void *)param_1[1]);
   if (pvVar14 != pvVar15) {
@@ -20059,7 +20059,7 @@ LAB_000c1a38:
   return;
 }
 
-// ---- FUN_000c1b70 @ 0xc1b70 [anchor]
+// ---- Relocation_Add_Estimate_Pose_Constraint_Result @ 0xc1b70 [anchor]
 /* WARNING: Removing unreachable block (ram,0x000c1e14) */
 /* WARNING: Removing unreachable block (ram,0x000c249c) */
 /* WARNING: Removing unreachable block (ram,0x000c1e1c) */
@@ -20099,7 +20099,7 @@ LAB_000c1a38:
 /* WARNING: Removing unreachable block (ram,0x000c1fd4) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void FUN_000c1b70(int param_1,int param_2,int *param_3)
+void Relocation_Add_Estimate_Pose_Constraint_Result(int self,int param_2,int *param_3)
 
 {
   ostream *poVar1;
@@ -20137,7 +20137,7 @@ void FUN_000c1b70(int param_1,int param_2,int *param_3)
   _Rb_tree_node_base *local_54;
   _Rb_tree_node_base *local_50;
   int local_4c;
-  int *local_48;
+  int *log_msg;
   int *local_44;
   undefined4 local_40;
   undefined4 local_3c;
@@ -20147,15 +20147,15 @@ void FUN_000c1b70(int param_1,int param_2,int *param_3)
   undefined4 local_2c;
   
   local_74[0] = param_2;
-  ceres_24f8a8((undefined4 *)(&local_48),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x1d73));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_48)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar1,"Add_Estimate_Pose_Constraint_Result, count=",0x2b);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,", cur_map_id=",0xd);
   std__ostream___M_insert_unsigned_long((ulong)poVar1);
-  ceres_24ff84((undefined4 *)(&local_48));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   puVar6 = (__typeof__(puVar6))((uint *)param_3[1]);
   local_ac = (__typeof__(local_ac))((uint *)*param_3);
   local_58 = (__typeof__(local_58))((_Rb_tree_node_base *)0x0);
@@ -20167,10 +20167,10 @@ void FUN_000c1b70(int param_1,int param_2,int *param_3)
     puVar16 = (__typeof__(puVar16))(local_ac);
     do {
       local_b4 = (__typeof__(local_b4))(puVar16 + 0xb);
-      ceres_24f8a8((undefined4 *)(&local_48),
+      glog_LogMessage_ctor((undefined4 *)(&log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1d77))
       ;
-      poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_48)));
+      poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar1,"  c map=",8);
       HintPreloadData(local_b4);
       poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
@@ -20184,9 +20184,9 @@ void FUN_000c1b70(int param_1,int param_2,int *param_3)
       std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
       poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)BITCAST(float, puVar16[4])));
       std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-      ceres_24ff84((undefined4 *)(&local_48));
-      puVar20 = (__typeof__(puVar20))(*(undefined4 **)(param_1 + 0xe70));
-      puVar3 = (__typeof__(puVar3))(*(undefined4 **)(param_1 + 0xe74));
+      glog_LogMessage_dtor((undefined4 *)(&log_msg));
+      puVar20 = (__typeof__(puVar20))(*(undefined4 **)(self + 0xe70));
+      puVar3 = (__typeof__(puVar3))(*(undefined4 **)(self + 0xe74));
       iVar11 = ((int)puVar3 - (int)puVar20 >> 2) * -0x55555555;
       if (0 < iVar11 >> 2) {
         puVar7 = (__typeof__(puVar7))(puVar20 + (iVar11 >> 2) * 0xc);
@@ -20245,9 +20245,9 @@ LAB_000c1d84:
         }
         if (iVar11 == 1) goto LAB_000c2322;
 LAB_000c22bc:
-        if (*(undefined4 **)(param_1 + 0xe78) == puVar3) {
-          FUN_000b5fc4((int *)((int *)(param_1 + 0xe70)));
-          puVar3 = (__typeof__(puVar3))(*(undefined4 **)(param_1 + 0xe74));
+        if (*(undefined4 **)(self + 0xe78) == puVar3) {
+          vector_constraint_grow((int *)((int *)(self + 0xe70)));
+          puVar3 = (__typeof__(puVar3))(*(undefined4 **)(self + 0xe74));
           local_bc = (__typeof__(local_bc))((undefined1 *)puVar3[-2]);
         }
         else {
@@ -20261,24 +20261,24 @@ LAB_000c22bc:
             puVar3[2] = 0;
           }
           puVar3 = (__typeof__(puVar3))(puVar3 + 3);
-          *(undefined4 **)(param_1 + 0xe74) = (__typeof__(*(undefined4 **)(param_1 + 0xe74)))(puVar3);
+          *(undefined4 **)(self + 0xe74) = (__typeof__(*(undefined4 **)(self + 0xe74)))(puVar3);
         }
         puVar20 = (__typeof__(puVar20))(puVar3 + -3);
         piVar12 = (__typeof__(piVar12))((int *)*puVar16);
       }
       if (local_58 == (_Rb_tree_node_base *)0x0) {
 LAB_000c1db0:
-        iVar11 = *(int *)(param_1 + 0xe68);
+        iVar11 = *(int *)(self + 0xe68);
         local_40 = *(undefined4 *)(iVar11 + -0x18);
         local_3c = *(undefined4 *)(iVar11 + -0x14);
         local_38 = *(undefined4 *)(iVar11 + -0x10);
         local_34 = 0;
         local_30 = 0;
         local_2c = 0;
-        local_48 = (__typeof__(local_48))((int *)CONCAT31(PARTIAL3(local_48,1),1));
+        log_msg = (__typeof__(log_msg))((int *)CONCAT31(PARTIAL3(log_msg,1),1));
         local_44 = (__typeof__(local_44))(piVar12);
         if (local_bc == (undefined1 *)puVar20[2]) {
-          FUN_000c0eb0((undefined4 *)(puVar20),(undefined1 *)((undefined1 *)&local_48));
+          map_constraint_insert((undefined4 *)(puVar20),(undefined1 *)((undefined1 *)&log_msg));
         }
         else {
           if (local_bc != (undefined1 *)0x0) {
@@ -20344,7 +20344,7 @@ LAB_000c2348:
 LAB_000c2028:
           if ((uVar9 < uVar4) && (p_Var2 != (_Rb_tree_node_base *)0x0)) goto LAB_000c2348;
         }
-        FUN_000b3d40((int *)(&local_34));
+        vector_submap_list_dtor((int *)(&local_34));
         local_bc = (__typeof__(local_bc))((undefined1 *)puVar20[1]);
       }
       else {
@@ -20365,7 +20365,7 @@ LAB_000c2028:
       }
       local_c0 = (__typeof__(local_c0))(*(uint **)(local_bc + -8));
       if (local_c0 == *(uint **)(local_bc + -4)) {
-        FUN_000c19f0((int *)((int *)(local_bc + -0xc)),(undefined4 *)(local_ac));
+        vector_estimate_list_realloc_insert((int *)((int *)(local_bc + -0xc)),(undefined4 *)(local_ac));
       }
       else {
         if (local_c0 != (uint *)0x0) {
@@ -20476,33 +20476,33 @@ LAB_000c2028:
       puVar16 = (__typeof__(puVar16))(local_b4);
     } while (puVar6 != local_ac);
   }
-  piVar12 = (__typeof__(piVar12))(*(int **)(param_1 + 0xe70));
-  piVar19 = (__typeof__(piVar19))(*(int **)(param_1 + 0xe74));
+  piVar12 = (__typeof__(piVar12))(*(int **)(self + 0xe70));
+  piVar19 = (__typeof__(piVar19))(*(int **)(self + 0xe74));
   if (piVar19 != piVar12) {
-    FUN_000b2830((int *)(piVar12),(int *)(piVar19),
+    sort_candidates_introsort_2((int *)(piVar12),(int *)(piVar19),
                  (int)((0x1f - LZCOUNT(((int)piVar19 - (int)piVar12 >> 2) * -0x55555555)) * 2),(int *)(param_3),
                  (int *)(local_74));
     local_68 = (__typeof__(local_68))(param_3);
     local_64 = (__typeof__(local_64))(local_74);
     if ((int)piVar19 - (int)piVar12 < 0xcc) {
-      FUN_000b1c88((int *)(piVar12),(int *)(piVar19),(undefined4 *)(param_3),(int *)(local_74));
+      sort_candidates_introsort((int *)(piVar12),(int *)(piVar19),(undefined4 *)(param_3),(int *)(local_74));
     }
     else {
       piVar17 = (__typeof__(piVar17))(piVar12 + 0x30);
-      FUN_000b1c88((int *)(piVar12),(int *)(piVar17),(undefined4 *)(param_3),(int *)(local_74));
+      sort_candidates_introsort((int *)(piVar12),(int *)(piVar17),(undefined4 *)(param_3),(int *)(local_74));
       for (; piVar19 != piVar17; piVar17 = (int *)(piVar17 + 3)) {
-        local_48 = (__typeof__(local_48))(param_3);
+        log_msg = (__typeof__(log_msg))(param_3);
         local_44 = (__typeof__(local_44))(local_74);
-        FUN_000b18e8((int *)(piVar17),(undefined4 *)(param_3),(undefined4 *)(local_74));
+        heap_adjust_candidates((int *)(piVar17),(undefined4 *)(param_3),(undefined4 *)(local_74));
       }
     }
   }
-  FUN_000b5edc((undefined4)(auStack_60),(void *)(local_58));
+  ConstraintResults_dtor((undefined4)(auStack_60),(void *)(local_58));
   return;
 }
 
-// ---- FUN_000c2504 @ 0xc2504 [between]
-undefined4 * FUN_000c2504(undefined4 *param_1,undefined4 *param_2)
+// ---- rb_tree_copy_estimates @ 0xc2504 [between]
+undefined4 * rb_tree_copy_estimates(undefined4 *param_1,undefined4 *param_2)
 
 {
   uint *puVar1;
@@ -20545,7 +20545,7 @@ undefined4 * FUN_000c2504(undefined4 *param_1,undefined4 *param_2)
       }
       puVar2 = (__typeof__(puVar2))(operator_new(uVar3));
     }
-    FUN_000c1888((int *)(piVar8),(int *)(local_3c),(undefined4 *)(puVar2));
+    map_estimate_node_copy((int *)(piVar8),(int *)(local_3c),(undefined4 *)(puVar2));
     puVar9 = (__typeof__(puVar9))((undefined4 *)*param_1);
     puVar11 = (__typeof__(puVar11))((undefined4 *)param_1[1]);
     if (puVar9 != puVar11) {
@@ -20584,7 +20584,7 @@ undefined4 * FUN_000c2504(undefined4 *param_1,undefined4 *param_2)
           uVar4 = (int)puVar14 - (int)pvVar5;
           if ((uint)((piVar13[-1] - (int)pvVar7) * 8 - piVar13[-4]) <
               (iVar10 - piVar8[-0xc]) + uVar4 * 8) {
-            FUN_00035f88((undefined4 *)(piVar12));
+            container_dtor_35f88((undefined4 *)(piVar12));
             uVar18 = (piVar8[-10] - piVar8[-0xc]) + (piVar8[-0xb] - piVar8[-0xd]) * 8;
             uVar17 = (uVar18 + 0x1f >> 5) * 4;
             pvVar7 = (__typeof__(pvVar7))(operator_new(uVar17));
@@ -20737,7 +20737,7 @@ undefined4 * FUN_000c2504(undefined4 *param_1,undefined4 *param_2)
           HintPreloadData(piVar8 + -2);
           if ((uint)((piVar16[4] - (int)pvVar7) * 8 - piVar16[1]) <
               (iVar10 - piVar8[-0xc]) + uVar6 * 8) {
-            FUN_00035f88((undefined4 *)(piVar13));
+            container_dtor_35f88((undefined4 *)(piVar13));
             uVar18 = (piVar8[-10] - piVar8[-0xc]) + (piVar8[-0xb] - piVar8[-0xd]) * 8;
             uVar17 = (uVar18 + 0x1f >> 5) * 4;
             pvVar7 = (__typeof__(pvVar7))(operator_new(uVar17));
@@ -20815,8 +20815,8 @@ LAB_000c2644:
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000c29e4 @ 0xc29e4 [between]
-int * FUN_000c29e4(int *param_1,int *param_2)
+// ---- map_estimates_assign @ 0xc29e4 [between]
+int * map_estimates_assign(int *param_1,int *param_2)
 
 {
   undefined1 uVar1;
@@ -20863,7 +20863,7 @@ int * FUN_000c29e4(int *param_1,int *param_2)
       }
       puVar12 = (__typeof__(puVar12))(operator_new(uVar4));
     }
-    FUN_000c0c5c((undefined4 *)(local_44),(undefined4 *)(local_38),(undefined4 *)(puVar12));
+    map_constraint_node_copy((undefined4 *)(local_44),(undefined4 *)(local_38),(undefined4 *)(puVar12));
     pvVar2 = (__typeof__(pvVar2))((void *)*param_1);
     pvVar5 = (__typeof__(pvVar5))((void *)param_1[1]);
     if (pvVar2 != pvVar5) {
@@ -20914,7 +20914,7 @@ int * FUN_000c29e4(int *param_1,int *param_2)
         uVar7 = puVar8[-2];
         *(undefined1 *)(puVar12 + -1) = uVar1;
         puVar12[-2] = uVar7;
-        FUN_000c2504((undefined4 *)(puVar12),(undefined4 *)(puVar8));
+        rb_tree_copy_estimates((undefined4 *)(puVar12),(undefined4 *)(puVar8));
         uVar13 = uVar13 - 1;
         puVar8 = (__typeof__(puVar8))(puVar8 + 0xb);
         puVar12 = (__typeof__(puVar12))(puVar12 + 0xb);
@@ -21052,7 +21052,7 @@ int * FUN_000c29e4(int *param_1,int *param_2)
         uVar7 = puVar14[-2];
         *(undefined1 *)(puVar8 + -1) = uVar1;
         puVar8[-2] = uVar7;
-        FUN_000c2504((undefined4 *)(puVar8),(undefined4 *)(puVar14));
+        rb_tree_copy_estimates((undefined4 *)(puVar8),(undefined4 *)(puVar14));
         uVar17 = uVar17 - 1;
         puVar8 = (__typeof__(puVar8))(puVar8 + 0xb);
         puVar14 = (__typeof__(puVar14))(puVar14 + 0xb);
@@ -21085,49 +21085,49 @@ LAB_000c2ad2:
   return (int *)(param_1);
 }
 
-// ---- FUN_000c2df8 @ 0xc2df8 [anchor]
+// ---- Relocation_RestoreInfo @ 0xc2df8 [anchor]
 /* WARNING: Removing unreachable block (ram,0x000c2fd6) */
 
-void FUN_000c2df8(int param_1,int *param_2,int param_3,pthread_mutex_t *param_4,char param_5,
+void Relocation_RestoreInfo(int self,int *param_2,int param_3,pthread_mutex_t *param_4,char param_5,
                  char param_6)
 
 {
   char cVar1;
   bool bVar2;
-  ostream *poVar3;
+  ostream *log_stream;
   int iVar4;
   undefined4 *puVar5;
   int *piVar6;
-  pthread_mutex_t *ppVar7;
+  pthread_mutex_t *topo_graph;
   int *piVar8;
   undefined4 uVar9;
   undefined4 uVar10;
-  undefined4 auStack_6c [2];
+  undefined4 log_msg_2 [2];
   _Rb_tree_node_base *local_64;
   _Rb_tree_node_base *local_60;
   _Rb_tree_node_base *local_5c;
   undefined1 auStack_58 [8];
   void *local_50;
-  undefined1 *local_40 [2];
+  undefined1 *log_msg [2];
   undefined1 auStack_38 [20];
   
-  ceres_24f8a8((undefined4 *)(local_40),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x6cf));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)local_40)));
-  std__operator(poVar3,"Relocation::RestoreInfo");
-  ceres_24ff84((undefined4 *)(local_40));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd34)));
-  iVar4 = cartographer_205c38((int)(param_1));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"Relocation::RestoreInfo");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd34)));
+  iVar4 = cartographer_205c38((int)(self));
   if (iVar4 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_6c),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x6d2));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_6c)));
-    std__operator(poVar3,"  empty gridmap");
-    ceres_24ff84((undefined4 *)(auStack_6c));
-    cVar1 = *(char *)(param_1 + 0x56d);
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
+    std__operator(log_stream,"  empty gridmap");
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
+    cVar1 = *(char *)(self + 0x56d);
   }
   else {
-    cVar1 = *(char *)(param_1 + 0x56d);
+    cVar1 = *(char *)(self + 0x56d);
   }
   if (cVar1 != '\0') {
     if (*(code **)(*param_2 + 0x28) == MapBuilder_vf10) {
@@ -21137,7 +21137,7 @@ void FUN_000c2df8(int param_1,int *param_2,int param_3,pthread_mutex_t *param_4,
       piVar8 = (__typeof__(piVar8))((int *)(**(code **)(*param_2 + 0x28))(param_2));
     }
     (**(code **)(*piVar8 + 0xc))(auStack_58);
-    FUN_00034668((int *)((int *)&local_64),(int)((int)auStack_58),(int)(param_3 + 1));
+    trajectory_get_node((int *)((int *)&local_64),(int)((int)auStack_58),(int)(param_3 + 1));
     while ((local_60 == local_64 || (*(_Rb_tree_node_base **)(local_64 + 0x24) == local_5c))) {
       local_64 = (__typeof__(local_64))((_Rb_tree_node_base *)std___Rb_tree_decrement(local_64));
       local_5c = (__typeof__(local_5c))(local_64 + 0x1c);
@@ -21153,7 +21153,7 @@ void FUN_000c2df8(int param_1,int *param_2,int param_3,pthread_mutex_t *param_4,
     iVar4 = *(int *)(iVar4 + 0x20);
     if (piVar8 == (int *)0x0) {
       operator_delete_ov2(puVar5,0xc);
-      FUN_0003c440((undefined4)(auStack_58),(void *)(local_50));
+      trajectory_nodes_snapshot((undefined4)(auStack_58),(void *)(local_50));
     }
     else {
       piVar6 = (__typeof__(piVar6))(piVar8 + 1);
@@ -21165,7 +21165,7 @@ void FUN_000c2df8(int param_1,int *param_2,int param_3,pthread_mutex_t *param_4,
       *piVar6 = *piVar6 + 1;
       DataMemoryBarrier(0x1b);
       operator_delete_ov2(puVar5,0xc);
-      FUN_0003c440((undefined4)(auStack_58),(void *)(local_50));
+      trajectory_nodes_snapshot((undefined4)(auStack_58),(void *)(local_50));
       DataMemoryBarrier(0x1b);
       do {
         ExclusiveAccess(piVar6);
@@ -21174,29 +21174,29 @@ void FUN_000c2df8(int param_1,int *param_2,int param_3,pthread_mutex_t *param_4,
       *piVar6 = *piVar6 + 1;
       DataMemoryBarrier(0x1b);
     }
-    FUN_000294b0((pthread_mutex_t *)(param_4));
+    mutex_lock_or_throw((pthread_mutex_t *)(param_4));
     cartographer_208834((int)(iVar4));
     pthread_mutex_unlock(param_4);
     if (param_6 != '\0') {
-      FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)(param_1 + 0xd4c)));
-      FUN_000a880c((undefined4 *)((undefined4 *)(param_1 + 0xc40)));
-      puVar5 = (__typeof__(puVar5))(FUN_00029eac());
-      FUN_00123490((int)((int)puVar5),(int *)((int *)(param_1 + 0xc84)));
-      puVar5 = (__typeof__(puVar5))(FUN_0002a2a8());
-      FUN_000a2e2c((int)((int)puVar5),(float *)((float *)(param_1 + 0xe08)));
-      piVar6 = (__typeof__(piVar6))((int *)FUN_0002a36c());
-      (**(code **)(*piVar6 + 0x110))(piVar6,param_1 + 0xca4);
-      ppVar7 = (__typeof__(ppVar7))((pthread_mutex_t *)FUN_00149c1c());
-      FUN_00149dc4((pthread_mutex_t *)(ppVar7),(void *)((void *)(param_1 + 0x47c4)));
-      local_40[0] = (__typeof__(local_40[0]))(auStack_38);
-      FUN_000ad040((uint *)((uint *)local_40),(undefined1 *)(*(undefined1 **)(param_1 + 0xcc4)),
-                   (int)((int)(*(undefined1 **)(param_1 + 0xcc4) + *(int *)(param_1 + 0xcc8))));
-      FUN_000ad620((int)(param_1));
-      if (local_40[0] != auStack_38) {
-        operator_delete(local_40[0]);
+      mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(self + 0xd4c)));
+      VirtualWall_instance_set_all((undefined4 *)((undefined4 *)(self + 0xc40)));
+      puVar5 = (__typeof__(puVar5))(RoomCleaning_instance());
+      set_rooms_info((int)((int)puVar5),(int *)((int *)(self + 0xc84)));
+      puVar5 = (__typeof__(puVar5))(singleton_instance_2a2a8());
+      VirtualWall_set_map_limit((int)((int)puVar5),(float *)((float *)(self + 0xe08)));
+      piVar6 = (__typeof__(piVar6))((int *)CommVSLAM_instance());
+      (**(code **)(*piVar6 + 0x110))(piVar6,self + 0xca4);
+      topo_graph = (__typeof__(topo_graph))((pthread_mutex_t *)TopoGraph_instance());
+      TopoGraph_LoadTopo((pthread_mutex_t *)(topo_graph),(void *)((void *)(self + 0x47c4)));
+      log_msg[0] = (__typeof__(log_msg[0]))(auStack_38);
+      string_assign_range_4((uint *)((uint *)log_msg),(undefined1 *)(*(undefined1 **)(self + 0xcc4)),
+                   (int)((int)(*(undefined1 **)(self + 0xcc4) + *(int *)(self + 0xcc8))));
+      Relocation_unlock_after_clear((int)(self));
+      if (log_msg[0] != auStack_38) {
+        operator_delete(log_msg[0]);
       }
-      FUN_00061724();
-      pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd4c));
+      Relocation_RestoreInfo_helper();
+      pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd4c));
     }
     if (param_5 != '\0') {
       if (*(code **)(*param_2 + 0x28) == MapBuilder_vf10) {
@@ -21205,25 +21205,25 @@ void FUN_000c2df8(int param_1,int *param_2,int param_3,pthread_mutex_t *param_4,
       else {
         piVar6 = (__typeof__(piVar6))((int *)(**(code **)(*param_2 + 0x28))(param_2));
       }
-      (**(code **)(*piVar6 + 0x54))(piVar6,param_1 + 0x90,0);
-      FUN_000ae048((int)(param_1),(int)(1),(int)(1));
-      FUN_000b52c0((int)(param_1),(int *)(param_2),(int)(param_1 + 0xa8));
+      (**(code **)(*piVar6 + 0x54))(piVar6,self + 0x90,0);
+      Relocation_ClearMemoryCleanInfo((int)(self),(int)(1),(int)(1));
+      Relocation_LoadCleanInfo((int)(self),(int *)(param_2),(int)(self + 0xa8));
     }
     if (piVar8 != (int *)0x0) {
-      FUN_0002eee8((int *)(piVar8));
-      FUN_0002eee8((int *)(piVar8));
+      shared_ptr_release((int *)(piVar8));
+      shared_ptr_release((int *)(piVar8));
     }
   }
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0xd34));
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0xd34));
   return;
 }
 
-// ---- FUN_000c3128 @ 0xc3128 [between]
-void FUN_000c3128(undefined4 param_1,int *param_2)
+// ---- Relocation_check_current_trajectory @ 0xc3128 [between]
+void Relocation_check_current_trajectory(undefined4 param_1,int *param_2)
 
 {
   _Rb_tree_node_base *p_Var1;
-  ostream *poVar2;
+  ostream *log_stream;
   int *piVar3;
   _Rb_tree_node_base *extraout_r3 = 0; /* register value undefined in the original */
   _Rb_tree_node_base *p_Var4;
@@ -21234,7 +21234,7 @@ void FUN_000c3128(undefined4 param_1,int *param_2)
   _Rb_tree_node_base *local_54;
   _Rb_tree_node_base *local_50;
   _Rb_tree_node_base *local_4c;
-  undefined4 auStack_48 [2];
+  undefined4 log_msg [2];
   code *local_40;
   undefined4 local_3c;
   undefined1 auStack_38 [8];
@@ -21247,8 +21247,8 @@ void FUN_000c3128(undefined4 param_1,int *param_2)
     piVar3 = (__typeof__(piVar3))((int *)(**(code **)(*param_2 + 0x28))(param_2));
   }
   (**(code **)(*piVar3 + 0xc))(auStack_38);
-  FUN_00034668((int *)((int *)&local_60),(int)((int)auStack_38),(int)(0));
-  FUN_00034668((int *)((int *)&local_54),(int)((int)auStack_38),(int)(0x7fffffff));
+  trajectory_get_node((int *)((int *)&local_60),(int)((int)auStack_38),(int)(0));
+  trajectory_get_node((int *)((int *)&local_54),(int)((int)auStack_38),(int)(0x7fffffff));
   p_Var4 = (__typeof__(p_Var4))(local_5c);
 LAB_000c3174:
   p_Var1 = (__typeof__(p_Var1))(local_60);
@@ -21261,21 +21261,21 @@ LAB_000c3176:
     while( true ) {
       while( true ) {
         local_3c = 0xacced;
-        local_40 = (__typeof__(local_40))(FUN_000accf4);
-        (**(code **)(**(int **)(local_58 + 0x20) + 0x20))(*(int **)(local_58 + 0x20),auStack_48);
+        local_40 = (__typeof__(local_40))(std_function_manager_reloc_cb);
+        (**(code **)(**(int **)(local_58 + 0x20) + 0x20))(*(int **)(local_58 + 0x20),log_msg);
         if (local_40 != (code *)0x0) {
-          (*local_40)(auStack_48,auStack_48,3);
+          (*local_40)(log_msg,log_msg,3);
         }
         p_Var4 = (__typeof__(p_Var4))(local_5c);
         p_Var1 = (__typeof__(p_Var1))(local_60);
         if (local_60 != local_5c) break;
-        glog_2524a8((undefined4 *)(auStack_48),
+        glog_LogMessageFatal_ctor((undefined4 *)(log_msg),
                     (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/cross_build/am580/buildroot/include/cartographer/mapping/id.h")
                     ,(undefined4)(0xb6));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_48)));
+        log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
         std____ostream_insert_char_std__char_traits_char
-                  (poVar2,"Check failed: current_trajectory_ != end_trajectory_ ",0x35);
-        glog_2524ee((undefined4)(auStack_48));
+                  (log_stream,"Check failed: current_trajectory_ != end_trajectory_ ",0x35);
+        glog_LogMessageFatal_dtor((undefined4)(log_msg));
 LAB_000c3238:
         if (local_58 == local_4c) goto LAB_000c3208;
       }
@@ -21290,42 +21290,42 @@ LAB_000c3238:
       if (p_Var1 != p_Var4) break;
 LAB_000c31dc:
       if (p_Var1 == local_54) goto LAB_000c3208;
-      glog_2524a8((undefined4 *)((undefined4 *)a_Stack_68),
+      glog_LogMessageFatal_ctor((undefined4 *)((undefined4 *)a_Stack_68),
                   (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/cross_build/am580/buildroot/include/cartographer/mapping/id.h")
                   ,(undefined4)(0xab));
-      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)a_Stack_68)));
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)a_Stack_68)));
       std____ostream_insert_char_std__char_traits_char
-                (poVar2,"Check failed: current_trajectory_ != end_trajectory_ ",0x35);
-      glog_2524ee((undefined4)(a_Stack_68));
+                (log_stream,"Check failed: current_trajectory_ != end_trajectory_ ",0x35);
+      glog_LogMessageFatal_dtor((undefined4)(a_Stack_68));
       p_Var4 = (__typeof__(p_Var4))(extraout_r3);
       p_Var1 = (__typeof__(p_Var1))(a_Stack_68);
 LAB_000c3204:
       if (p_Var4 == p_Var1) {
 LAB_000c3208:
-        FUN_0003c440((undefined4)(auStack_38),(void *)(local_30));
+        trajectory_nodes_snapshot((undefined4)(auStack_38),(void *)(local_30));
         return;
       }
     }
   } while( true );
 }
 
-// ---- FUN_000c328c @ 0xc328c [anchor]
+// ---- Relocation_save_submaps @ 0xc328c [anchor]
 /* WARNING: Removing unreachable block (ram,0x000c3400) */
 
-undefined4 FUN_000c328c(undefined4 param_1,int *param_2,int param_3,void *param_4)
+undefined4 Relocation_save_submaps(undefined4 param_1,int *param_2,int param_3,void *param_4)
 
 {
   bool bVar1;
   _Rb_tree_node_base *p_Var2;
   int iVar3;
-  undefined4 *puVar4;
+  undefined4 *new_obj;
   void *pvVar5;
-  ostream *poVar6;
+  ostream *log_stream;
   int *piVar7;
   int *piVar8;
   undefined4 uVar9;
   undefined4 uVar10;
-  undefined4 auStack_f0 [2];
+  undefined4 log_msg [2];
   _Rb_tree_node_base *local_e8;
   _Rb_tree_node_base *local_e4;
   _Rb_tree_node_base *local_e0;
@@ -21349,8 +21349,8 @@ undefined4 FUN_000c328c(undefined4 param_1,int *param_2,int param_3,void *param_
     piVar7 = (__typeof__(piVar7))((int *)(**(code **)(*param_2 + 0x28))(param_2));
   }
   (**(code **)(*piVar7 + 0xc))(auStack_d0);
-  FUN_00034668((int *)((int *)&local_e8),(int)((int)auStack_d0),(int)(param_3));
-  FUN_00034668((int *)((int *)&local_dc),(int)((int)auStack_d0),(int)(param_3 + 1));
+  trajectory_get_node((int *)((int *)&local_e8),(int)((int)auStack_d0),(int)(param_3));
+  trajectory_get_node((int *)((int *)&local_dc),(int)((int)auStack_d0),(int)(param_3 + 1));
   if (local_e4 == local_e8) {
     p_Var2 = (__typeof__(p_Var2))(local_dc);
 LAB_000c33cc:
@@ -21364,11 +21364,11 @@ LAB_000c32f0:
       iVar3 = std___Rb_tree_decrement(local_d4);
       uVar10 = *(undefined4 *)(local_dc + 0x10);
       uVar9 = *(undefined4 *)(iVar3 + 0x10);
-      puVar4 = (__typeof__(puVar4))(operator_new(0xc));
+      new_obj = (__typeof__(new_obj))(operator_new(0xc));
       piVar7 = (__typeof__(piVar7))(*(int **)(iVar3 + 0x24));
-      puVar4[2] = iVar3 + 0x20;
-      *puVar4 = uVar10;
-      puVar4[1] = uVar9;
+      new_obj[2] = iVar3 + 0x20;
+      *new_obj = uVar10;
+      new_obj[1] = uVar9;
       iVar3 = *(int *)(iVar3 + 0x20);
       if (piVar7 != (int *)0x0) {
         piVar8 = (__typeof__(piVar8))(piVar7 + 1);
@@ -21380,7 +21380,7 @@ LAB_000c32f0:
         *piVar8 = *piVar8 + 1;
         DataMemoryBarrier(0x1b);
       }
-      operator_delete_ov2(puVar4,0xc);
+      operator_delete_ov2(new_obj,0xc);
       (**(code **)(**(int **)(iVar3 + 0x58) + 0x1c))(auStack_b8);
       memcpy(param_4,auStack_b8,0x78);
       pvVar5 = (__typeof__(pvVar5))(*(void **)((int)param_4 + 0x78));
@@ -21404,10 +21404,10 @@ LAB_000c32f0:
         operator_delete(pvVar5);
       }
       uVar9 = 1;
-      FUN_0002a948((int)((int)auStack_b8));
+      container_dtor_2a948((int)((int)auStack_b8));
       if (piVar7 != (int *)0x0) {
         uVar9 = 1;
-        FUN_0002eee8((int *)(piVar7));
+        shared_ptr_release((int *)(piVar7));
       }
       goto LAB_000c33ba;
     }
@@ -21417,19 +21417,19 @@ LAB_000c32f0:
     if (local_dc == local_d8) goto LAB_000c33cc;
     if ((local_dc != local_e8) || (local_e0 != local_d4)) goto LAB_000c32f0;
   }
-  ceres_24f8a8((undefined4 *)(auStack_f0),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x16a2));
-  poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)auStack_f0)));
-  std__operator(poVar6," submap NULL");
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream," submap NULL");
   uVar9 = 0;
-  ceres_24ff84((undefined4 *)(auStack_f0));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
 LAB_000c33ba:
-  FUN_0003c440((undefined4)(auStack_d0),(void *)(local_c8));
+  trajectory_nodes_snapshot((undefined4)(auStack_d0),(void *)(local_c8));
   return uVar9;
 }
 
-// ---- FUN_000c3450 @ 0xc3450 [anchor]
-int FUN_000c3450(int param_1,int *param_2,int param_3,void *param_4,int param_5,undefined4 *param_6,
+// ---- Relocation_save_info @ 0xc3450 [anchor]
+int Relocation_save_info(int self,int *param_2,int param_3,void *param_4,int param_5,undefined4 *param_6,
                 undefined4 *param_7,undefined4 *param_8,undefined4 *param_9,undefined4 *param_10,
                 undefined4 *param_11,char param_12,char param_13)
 
@@ -21437,7 +21437,7 @@ int FUN_000c3450(int param_1,int *param_2,int param_3,void *param_4,int param_5,
   void *pvVar1;
   char cVar2;
   ostream *poVar3;
-  int iVar4;
+  int rss_kb;
   int iVar5;
   undefined4 *puVar6;
   int *piVar7;
@@ -21447,10 +21447,10 @@ int FUN_000c3450(int param_1,int *param_2,int param_3,void *param_4,int param_5,
   undefined4 extraout_s1 = 0; /* register value undefined in the original */
   undefined4 extraout_s2 = 0; /* register value undefined in the original */
   undefined4 extraout_s3 = 0; /* register value undefined in the original */
-  longlong lVar10;
-  longlong lVar11;
-  longlong lVar12;
-  longlong lVar13;
+  longlong t_start;
+  longlong t_end;
+  longlong t_now;
+  longlong t_now_2;
   ulonglong uVar14;
   uint local_98;
   int iStack_94;
@@ -21469,30 +21469,30 @@ int FUN_000c3450(int param_1,int *param_2,int param_3,void *param_4,int param_5,
   undefined4 *local_5c;
   void *local_58 [13];
   
-  ceres_24f8a8((undefined4 *)((undefined4 *)&local_6c),
+  glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_6c),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1662));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_6c)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&local_6c)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"Relocation::save_info(",0x16);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_bool(SUB41(poVar3,0)));
   std____ostream_insert_char_std__char_traits_char(poVar3,",",1);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_bool(SUB41(poVar3,0)));
   std__operator(poVar3,")");
-  ceres_24ff84((undefined4 *)((undefined4 *)&local_6c));
+  glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_6c));
   if (param_2 == (int *)0x0) {
-    ceres_24f8a8((undefined4 *)((undefined4 *)&local_6c),
+    glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_6c),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1664));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_6c)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&local_6c)));
     std__operator(poVar3," fail, map_build NULL");
-    ceres_24ff84((undefined4 *)((undefined4 *)&local_6c));
+    glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_6c));
     return 0;
   }
-  iVar4 = FUN_0004bc04();
-  lVar10 = FUN_0004be44();
-  iVar5 = FUN_000c328c((undefined4)(param_1),(int *)(param_2),(int)(param_3),(void *)(param_4));
+  rss_kb = get_process_rss_kb();
+  t_start = now_ms();
+  iVar5 = Relocation_save_submaps((undefined4)(self),(int *)(param_2),(int)(param_3),(void *)(param_4));
   if (iVar5 == 0) {
     return 0;
   }
-  lVar11 = FUN_0004be44();
+  t_end = now_ms();
   if (param_12 != '\0') {
     if (*(code **)(*param_2 + 0x28) == MapBuilder_vf10) {
       piVar7 = (__typeof__(piVar7))((int *)param_2[0x70]);
@@ -21501,7 +21501,7 @@ int FUN_000c3450(int param_1,int *param_2,int param_3,void *param_4,int param_5,
       piVar7 = (__typeof__(piVar7))((int *)(**(code **)(*param_2 + 0x28))(param_2));
     }
     (**(code **)(*piVar7 + 0x50))((string *)&local_6c);
-    FUN_000307f4((undefined4)(param_5),(void *)(*(void **)(param_5 + 8)));
+    container_dtor_307f4((undefined4)(param_5),(void *)(*(void **)(param_5 + 8)));
     pvVar1 = (__typeof__(pvVar1))(local_58[0]);
     iVar8 = param_5 + 4;
     *(undefined4 *)(param_5 + 8) = 0;
@@ -21519,361 +21519,361 @@ int FUN_000c3450(int param_1,int *param_2,int param_3,void *param_4,int param_5,
       *(void **)(param_5 + 0x14) = (__typeof__(*(void **)(param_5 + 0x14)))(pvVar1);
       local_5c = (__typeof__(local_5c))(local_60);
     }
-    FUN_000307f4((undefined4)((string *)&local_6c),(void *)((void *)0x0));
+    container_dtor_307f4((undefined4)((string *)&local_6c),(void *)((void *)0x0));
   }
-  lVar12 = FUN_0004be44();
+  t_now = now_ms();
   if (param_13 != '\0') {
-    FUN_000b4c1c((int)(param_1),(undefined4 *)(param_6));
+    Relocation_GetCleanInfo((int)(self),(undefined4 *)(param_6));
   }
-  FUN_000a4500((undefined4 *)((undefined4 *)&local_6c));
-  FUN_000ae578((undefined4 *)(param_7),(undefined4 *)((undefined4 *)&local_6c));
-  FUN_0002a964((int)((int)&local_6c));
-  puVar6 = (__typeof__(puVar6))(FUN_00029eac());
-  FUN_0010a64c((uint *)((uint *)&local_6c),(int)((int)puVar6));
+  VirtualWall_instance_get_all((undefined4 *)((undefined4 *)&local_6c));
+  RelocationBackup_copy((undefined4 *)(param_7),(undefined4 *)((undefined4 *)&local_6c));
+  container_dtor_2a964((int)((int)&local_6c));
+  puVar6 = (__typeof__(puVar6))(RoomCleaning_instance());
+  RoomCleaning_get_rooms_copy((uint *)((uint *)&local_6c),(int)((int)puVar6));
   *param_8 = local_6c;
   param_8[1] = uStack_68;
   param_8[2] = local_64;
   param_8[3] = local_60;
   param_8[4] = local_5c;
-  FUN_000acf7c((undefined4 *)(param_8 + 5),(undefined4 *)(local_58));
+  vector_submap_dtor((undefined4 *)(param_8 + 5),(undefined4 *)(local_58));
   if (local_58[0] != (void *)0x0) {
     operator_delete(local_58[0]);
   }
-  puVar6 = (__typeof__(puVar6))(FUN_0002a2a8());
-  cVar2 = FUN_000a2fa8((int)((int)puVar6),(undefined4 *)(param_9));
+  puVar6 = (__typeof__(puVar6))(singleton_instance_2a2a8());
+  cVar2 = VirtualWall_get_map_limit((int)((int)puVar6),(undefined4 *)(param_9));
   if (cVar2 == '\0') {
     param_9[3] = 0;
     param_9[2] = 0;
     param_9[1] = 0;
     *param_9 = 0;
   }
-  piVar7 = (__typeof__(piVar7))((int *)FUN_0002a36c());
+  piVar7 = (__typeof__(piVar7))((int *)CommVSLAM_instance());
   (**(code **)(*piVar7 + 0x10c))(&local_80,piVar7,0);
   *param_10 = local_80;
   param_10[1] = uStack_7c;
   param_10[2] = uStack_78;
   param_10[3] = uStack_74;
-  piVar7 = (__typeof__(piVar7))((int *)FUN_0002a36c());
+  piVar7 = (__typeof__(piVar7))((int *)CommVSLAM_instance());
   (**(code **)(*piVar7 + 0x114))();
-  puVar9 = (__typeof__(puVar9))(*(undefined1 **)(param_1 + 0xcdc));
-  iVar8 = *(int *)(param_1 + 0xce0);
+  puVar9 = (__typeof__(puVar9))(*(undefined1 **)(self + 0xcdc));
+  iVar8 = *(int *)(self + 0xce0);
   *param_11 = extraout_s0;
   param_11[1] = extraout_s1;
   param_11[2] = extraout_s2;
   param_11[3] = extraout_s3;
   local_6c = (__typeof__(local_6c))(&local_64);
-  FUN_000ad040((uint *)((uint *)&local_6c),(undefined1 *)(puVar9),(int)((int)(puVar9 + iVar8)));
-  std____cxx11__string__operator((string *)(param_1 + 0xcc4),(string *)&local_6c);
+  string_assign_range_4((uint *)((uint *)&local_6c),(undefined1 *)(puVar9),(int)((int)(puVar9 + iVar8)));
+  std____cxx11__string__operator((string *)(self + 0xcc4),(string *)&local_6c);
   if (local_6c != &local_64) {
     operator_delete(local_6c);
   }
-  lVar13 = FUN_0004be44();
-  iVar8 = FUN_0004bc04();
-  ceres_24f8a8((undefined4 *)((undefined4 *)&local_6c),
+  t_now_2 = now_ms();
+  iVar8 = get_process_rss_kb();
+  glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_6c),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x168b));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_6c)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&local_6c)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"  time=",7);
-  uVar14 = __aeabi_uldivmod(lVar13 - lVar10,1000);
+  uVar14 = __aeabi_uldivmod(t_now_2 - t_start,1000);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar14 >> 0x20),poVar3)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"(",1);
-  local_98 = (uint)lVar10;
-  iStack_94 = (int)((ulonglong)lVar10 >> 0x20);
-  local_88 = (uint)lVar11;
-  iStack_84 = (int)((ulonglong)lVar11 >> 0x20);
+  local_98 = (uint)t_start;
+  iStack_94 = (int)((ulonglong)t_start >> 0x20);
+  local_88 = (uint)t_end;
+  iStack_84 = (int)((ulonglong)t_end >> 0x20);
   uVar14 = __aeabi_uldivmod(CONCAT44((iStack_84 - iStack_94) - (uint)(local_88 < local_98),
                                      local_88 - local_98),1000);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar14 >> 0x20),poVar3)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"/",1);
-  local_90 = (uint)lVar12;
-  iStack_8c = (int)((ulonglong)lVar12 >> 0x20);
+  local_90 = (uint)t_now;
+  iStack_8c = (int)((ulonglong)t_now >> 0x20);
   uVar14 = __aeabi_uldivmod(CONCAT44((iStack_8c - iStack_84) - (uint)(local_90 < local_88),
                                      local_90 - local_88),1000);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar14 >> 0x20),poVar3)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"/",1);
-  uVar14 = __aeabi_uldivmod(lVar13 - lVar12,1000);
+  uVar14 = __aeabi_uldivmod(t_now_2 - t_now,1000);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar14 >> 0x20),poVar3)));
   std__operator(poVar3,")");
-  ceres_24ff84((undefined4 *)((undefined4 *)&local_6c));
-  ceres_24f8a8((undefined4 *)((undefined4 *)&local_6c),
+  glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_6c));
+  glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_6c),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1690));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_6c)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&local_6c)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"  rss=",6);
-  poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,iVar4));
+  poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,rss_kb));
   std____ostream_insert_char_std__char_traits_char(poVar3,"/",1);
   std__ostream__operator(poVar3,iVar8);
-  ceres_24ff84((undefined4 *)((undefined4 *)&local_6c));
+  glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_6c));
   return iVar5;
 }
 
-// ---- FUN_000c37e0 @ 0xc37e0 [anchor]
-void FUN_000c37e0(void *param_1,int *param_2,int param_3,pthread_mutex_t *param_4)
+// ---- Relocation_SaveInfo @ 0xc37e0 [anchor]
+void Relocation_SaveInfo(void *self,int *param_2,int param_3,pthread_mutex_t *param_4)
 
 {
   bool bVar1;
   char cVar2;
   ostream *poVar3;
-  undefined1 *puVar4;
+  undefined1 *state_control;
   int iVar5;
-  undefined1 *puVar6;
-  undefined4 *puVar7;
+  undefined1 *multiple_map;
+  undefined4 *room_cleaning;
   undefined4 uVar8;
   uint uVar9;
   int iVar10;
   pthread_mutex_t *ppVar11;
   uint uVar12;
   uint uVar13;
-  longlong lVar14;
-  longlong lVar15;
-  longlong lVar16;
+  longlong t_start;
+  longlong t_end;
+  longlong t_now;
   ulonglong uVar17;
   byte bVar18;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x630));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar3,"Relocation::SaveInfo(m_disk_save=",0x21);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_bool(SUB41(poVar3,0)));
   std__operator(poVar3,")");
-  ceres_24ff84((undefined4 *)(auStack_30));
-  lVar14 = FUN_0004be44();
-  puVar4 = (__typeof__(puVar4))(FUN_000298bc());
-  iVar10 = *(int *)(puVar4 + 4);
-  puVar4 = (__typeof__(puVar4))(FUN_000298bc());
-  if (*(int *)(puVar4 + 0x38) == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  t_start = now_ms();
+  state_control = (__typeof__(state_control))(StateControl_instance());
+  iVar10 = *(int *)(state_control + 4);
+  state_control = (__typeof__(state_control))(StateControl_instance());
+  if (*(int *)(state_control + 0x38) == 0) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x652));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std__operator(poVar3,"relocation:save back_up");
-    ceres_24ff84((undefined4 *)(auStack_30));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
   else {
     if (param_2 == (int *)0x0) {
 LAB_000c38e0:
-      cVar2 = *(char *)((int)param_1 + 0x56d);
+      cVar2 = *(char *)((int)self + 0x56d);
     }
     else {
-      if (*(char *)((int)param_1 + 0xbe0) == '\0') {
+      if (*(char *)((int)self + 0xbe0) == '\0') {
 LAB_000c385e:
-        FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd34)));
-        FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd4c)));
-        FUN_000294b0((pthread_mutex_t *)(param_4));
-        bVar18 = *(byte *)((int)param_1 + 0x56c) ^ 1;
-        iVar5 = FUN_000c3450((int)((int)param_1),(int *)(param_2),(int)(param_3),(void *)(param_1),(int)((int)param_1 + 0x90),
-                             (undefined4 *)((undefined4 *)((int)param_1 + 0xa8)),
-                             (undefined4 *)((undefined4 *)((int)param_1 + 0xc40)),
-                             (undefined4 *)((undefined4 *)((int)param_1 + 0xc84)),
-                             (undefined4 *)((undefined4 *)((int)param_1 + 0xe08)),
-                             (undefined4 *)((undefined4 *)((int)param_1 + 0xca4)),
-                             (undefined4 *)((undefined4 *)((int)param_1 + 0xcb4)),(char)(bVar18),(char)(bVar18));
-        *(char *)((int)param_1 + 0x56d) = (char)iVar5;
+        mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd34)));
+        mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd4c)));
+        mutex_lock_or_throw((pthread_mutex_t *)(param_4));
+        bVar18 = *(byte *)((int)self + 0x56c) ^ 1;
+        iVar5 = Relocation_save_info((int)((int)self),(int *)(param_2),(int)(param_3),(void *)(self),(int)((int)self + 0x90),
+                             (undefined4 *)((undefined4 *)((int)self + 0xa8)),
+                             (undefined4 *)((undefined4 *)((int)self + 0xc40)),
+                             (undefined4 *)((undefined4 *)((int)self + 0xc84)),
+                             (undefined4 *)((undefined4 *)((int)self + 0xe08)),
+                             (undefined4 *)((undefined4 *)((int)self + 0xca4)),
+                             (undefined4 *)((undefined4 *)((int)self + 0xcb4)),(char)(bVar18),(char)(bVar18));
+        *(char *)((int)self + 0x56d) = (char)iVar5;
         pthread_mutex_unlock(param_4);
-        pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd4c));
-        pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd34));
+        pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd4c));
+        pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd34));
         goto LAB_000c38e0;
       }
-      uVar12 = *(uint *)((int)param_1 + 0xbf0);
-      uVar13 = *(int *)((int)param_1 + 0xbf4) + (uint)(0xffd2393f < uVar12);
-      lVar15 = FUN_0004be44();
-      uVar9 = (uint)((ulonglong)lVar15 >> 0x20);
+      uVar12 = *(uint *)((int)self + 0xbf0);
+      uVar13 = *(int *)((int)self + 0xbf4) + (uint)(0xffd2393f < uVar12);
+      t_end = now_ms();
+      uVar9 = (uint)((ulonglong)t_end >> 0x20);
       bVar1 = uVar13 <= uVar9;
       if (uVar9 == uVar13) {
-        bVar1 = uVar12 + 3000000 <= (uint)lVar15;
+        bVar1 = uVar12 + 3000000 <= (uint)t_end;
       }
       if (bVar1) goto LAB_000c385e;
-      ceres_24f8a8((undefined4 *)(auStack_30),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x635));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+      poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
       std__operator(poVar3,"  use aggressive saved map");
-      ceres_24ff84((undefined4 *)(auStack_30));
-      FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd34)));
-      FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd4c)));
-      FUN_000294b0((pthread_mutex_t *)(param_4));
-      bVar18 = *(byte *)((int)param_1 + 0x56c) ^ 1;
-      iVar5 = FUN_000c3450((int)((int)param_1),(int *)(param_2),(int)(param_3),(void *)(param_1),(int)((int)param_1 + 0x90),
-                           (undefined4 *)((undefined4 *)((int)param_1 + 0xa8)),(undefined4 *)((undefined4 *)((int)param_1 + 0xc40)),
-                           (undefined4 *)((undefined4 *)((int)param_1 + 0xc84)),(undefined4 *)((undefined4 *)((int)param_1 + 0xe08))
-                           ,(undefined4 *)((undefined4 *)((int)param_1 + 0xca4)),
-                           (undefined4 *)((undefined4 *)((int)param_1 + 0xcb4)),(char)(bVar18),(char)(bVar18));
-      *(char *)((int)param_1 + 0x56d) = (char)iVar5;
-      FUN_000b3d88((void *)(param_1),(void *)((void *)((int)param_1 + 0x5e0)));
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
+      mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd34)));
+      mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd4c)));
+      mutex_lock_or_throw((pthread_mutex_t *)(param_4));
+      bVar18 = *(byte *)((int)self + 0x56c) ^ 1;
+      iVar5 = Relocation_save_info((int)((int)self),(int *)(param_2),(int)(param_3),(void *)(self),(int)((int)self + 0x90),
+                           (undefined4 *)((undefined4 *)((int)self + 0xa8)),(undefined4 *)((undefined4 *)((int)self + 0xc40)),
+                           (undefined4 *)((undefined4 *)((int)self + 0xc84)),(undefined4 *)((undefined4 *)((int)self + 0xe08))
+                           ,(undefined4 *)((undefined4 *)((int)self + 0xca4)),
+                           (undefined4 *)((undefined4 *)((int)self + 0xcb4)),(char)(bVar18),(char)(bVar18));
+      *(char *)((int)self + 0x56d) = (char)iVar5;
+      Relocation_copy_backup((void *)(self),(void *)((void *)((int)self + 0x5e0)));
       pthread_mutex_unlock(param_4);
-      pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd4c));
-      pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd34));
-      cVar2 = *(char *)((int)param_1 + 0x56d);
+      pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd4c));
+      pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd34));
+      cVar2 = *(char *)((int)self + 0x56d);
     }
     if (cVar2 != '\0') {
-      ppVar11 = (__typeof__(ppVar11))((pthread_mutex_t *)FUN_00149c1c());
-      FUN_00149e6c((pthread_mutex_t *)(ppVar11),(void *)((void *)((int)param_1 + 0x47c4)));
+      ppVar11 = (__typeof__(ppVar11))((pthread_mutex_t *)TopoGraph_instance());
+      TopoGraph_SaveTopo((pthread_mutex_t *)(ppVar11),(void *)((void *)((int)self + 0x47c4)));
     }
   }
-  lVar15 = FUN_0004be44();
-  ceres_24f8a8((undefined4 *)(auStack_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  t_end = now_ms();
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x656));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"relocation: save state(",0x17);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_bool(SUB41(poVar3,0)));
   std____ostream_insert_char_std__char_traits_char(poVar3,",",1);
   poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,iVar10));
   std____ostream_insert_char_std__char_traits_char(poVar3,",",1);
-  puVar4 = (__typeof__(puVar4))(FUN_000298bc());
-  poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,*(int *)(puVar4 + 0x38)));
+  state_control = (__typeof__(state_control))(StateControl_instance());
+  poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,*(int *)(state_control + 0x38)));
   std__operator(poVar3,")");
-  ceres_24ff84((undefined4 *)(auStack_30));
-  if (*(char *)((int)param_1 + 0x56d) == '\0') {
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  if (*(char *)((int)self + 0x56d) == '\0') {
     return;
   }
-  puVar6 = (__typeof__(puVar6))(FUN_00060c94());
-  bVar1 = FUN_00172410((int)((int)puVar6));
-  puVar7 = (__typeof__(puVar7))(FUN_00029eac());
-  FUN_001107fc((int)((int)puVar7),(int)((int)param_1 + 0xc84));
-  if ((*(char *)((int)param_1 + 0x56c) != '\0') &&
-     (cVar2 = FUN_000adfc0((int)((int)param_1)), cVar2 != '\0' || bVar1)) {
-    FUN_000bdc0c((void *)(param_1));
-    FUN_000b4964((int)((int)param_1),(int)(1));
-    puVar6 = (__typeof__(puVar6))(FUN_00060c94());
-    uVar8 = FUN_001723c0((int)((int)puVar6));
-    FUN_000619c8((undefined4)(uVar8));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  bVar1 = MultipleMap_employed((int)((int)multiple_map));
+  room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+  set_stashed_room_info((int)((int)room_cleaning),(int)((int)self + 0xc84));
+  if ((*(char *)((int)self + 0x56c) != '\0') &&
+     (cVar2 = Relocation_getMapSavingTriggerFlag((int)((int)self)), cVar2 != '\0' || bVar1)) {
+    Relocation_saveToFlash((void *)(self));
+    Relocation_set_map_from_backup((int)((int)self),(int)(1));
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    uVar8 = MultipleMap_employer((int)((int)multiple_map));
+    hoslam_send_map_updated_msg((undefined4)(uVar8));
   }
-  iVar10 = *(int *)((int)param_1 + 0xd8c);
+  iVar10 = *(int *)((int)self + 0xd8c);
   if (iVar10 << 0x1f < 0) {
-    ppVar11 = (__typeof__(ppVar11))((pthread_mutex_t *)((int)param_1 + 0xd90));
-    FUN_00062840((undefined4)(1),(undefined4)(0));
-    FUN_000294b0((pthread_mutex_t *)(ppVar11));
-    *(uint *)((int)param_1 + 0xd8c) = *(uint *)((int)param_1 + 0xd8c) & 0xfffffffe;
+    ppVar11 = (__typeof__(ppVar11))((pthread_mutex_t *)((int)self + 0xd90));
+    send_vw_set_result_info_2((undefined4)(1),(undefined4)(0));
+    mutex_lock_or_throw((pthread_mutex_t *)(ppVar11));
+    *(uint *)((int)self + 0xd8c) = *(uint *)((int)self + 0xd8c) & 0xfffffffe;
     pthread_mutex_unlock(ppVar11);
-    uVar9 = *(uint *)((int)param_1 + 0xd8c);
+    uVar9 = *(uint *)((int)self + 0xd8c);
     if ((uVar9 & 2) != 0) {
-      FUN_00062840((undefined4)(2),(undefined4)(0));
-      FUN_000294b0((pthread_mutex_t *)(ppVar11));
-      *(uint *)((int)param_1 + 0xd8c) = *(uint *)((int)param_1 + 0xd8c) & 0xfffffffd;
+      send_vw_set_result_info_2((undefined4)(2),(undefined4)(0));
+      mutex_lock_or_throw((pthread_mutex_t *)(ppVar11));
+      *(uint *)((int)self + 0xd8c) = *(uint *)((int)self + 0xd8c) & 0xfffffffd;
       goto LAB_000c3c1e;
     }
 joined_r0x000c3bc4:
     if (-1 < (int)(uVar9 << 0x1d)) goto LAB_000c3998;
-    FUN_00062840((undefined4)(3),(undefined4)(0));
-    FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd90)));
-    *(uint *)((int)param_1 + 0xd8c) = *(uint *)((int)param_1 + 0xd8c) & 0xfffffffb;
+    send_vw_set_result_info_2((undefined4)(3),(undefined4)(0));
+    mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd90)));
+    *(uint *)((int)self + 0xd8c) = *(uint *)((int)self + 0xd8c) & 0xfffffffb;
   }
   else {
     if (iVar10 << 0x1e < 0) {
-      FUN_00062840((undefined4)(2),(undefined4)(0));
-      FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd90)));
-      *(uint *)((int)param_1 + 0xd8c) = *(uint *)((int)param_1 + 0xd8c) & 0xfffffffd;
+      send_vw_set_result_info_2((undefined4)(2),(undefined4)(0));
+      mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd90)));
+      *(uint *)((int)self + 0xd8c) = *(uint *)((int)self + 0xd8c) & 0xfffffffd;
 LAB_000c3c1e:
-      pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd90));
-      uVar9 = *(uint *)((int)param_1 + 0xd8c);
+      pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd90));
+      uVar9 = *(uint *)((int)self + 0xd8c);
       goto joined_r0x000c3bc4;
     }
     if (-1 < iVar10 << 0x1d) goto LAB_000c3998;
-    FUN_00062840((undefined4)(3),(undefined4)(0));
-    FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd90)));
-    *(uint *)((int)param_1 + 0xd8c) = *(uint *)((int)param_1 + 0xd8c) & 0xfffffffb;
+    send_vw_set_result_info_2((undefined4)(3),(undefined4)(0));
+    mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd90)));
+    *(uint *)((int)self + 0xd8c) = *(uint *)((int)self + 0xd8c) & 0xfffffffb;
   }
-  pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd90));
+  pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd90));
 LAB_000c3998:
-  lVar16 = FUN_0004be44();
-  ceres_24f8a8((undefined4 *)(auStack_30),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  t_now = now_ms();
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x677));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"  time=",7);
-  uVar17 = __aeabi_uldivmod(lVar16 - lVar14,1000);
+  uVar17 = __aeabi_uldivmod(t_now - t_start,1000);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar17 >> 0x20),poVar3)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"(",1);
-  uVar17 = __aeabi_uldivmod(lVar15 - lVar14,1000);
+  uVar17 = __aeabi_uldivmod(t_end - t_start,1000);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar17 >> 0x20),poVar3)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"/",1);
-  uVar17 = __aeabi_uldivmod(lVar16 - lVar15,1000);
+  uVar17 = __aeabi_uldivmod(t_now - t_end,1000);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar17 >> 0x20),poVar3)));
   std__operator(poVar3,")");
-  ceres_24ff84((undefined4 *)(auStack_30));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_000c3d1c @ 0xc3d1c [anchor]
-void FUN_000c3d1c(int param_1,int *param_2,int param_3,undefined4 *param_4)
+// ---- Relocation_wrong_map_save @ 0xc3d1c [anchor]
+void Relocation_wrong_map_save(int self,int *param_2,int param_3,undefined4 *param_4)
 
 {
-  ostream *poVar1;
+  ostream *log_stream;
   int iVar2;
   undefined4 uVar3;
   undefined4 uVar4;
-  longlong lVar5;
-  undefined4 auStack_28 [3];
+  longlong t_start;
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0xf87));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-  std__operator(poVar1," wrong_map_save, begin");
-  ceres_24ff84((undefined4 *)(auStack_28));
-  iVar2 = FUN_000c3450((int)(param_1),(int *)(param_2),(int)(param_3),(void *)((void *)(param_1 + 0x5e0)),(int)(param_1 + 0x670),
-                       (undefined4 *)((undefined4 *)(param_1 + 0x688)),(undefined4 *)((undefined4 *)(param_1 + 0xb34)),
-                       (undefined4 *)((undefined4 *)(param_1 + 0xb78)),(undefined4 *)((undefined4 *)(param_1 + 0xb98)),
-                       (undefined4 *)((undefined4 *)(param_1 + 0xba8)),(undefined4 *)((undefined4 *)(param_1 + 3000)),(char)('\x01'),(char)('\x01'))
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream," wrong_map_save, begin");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  iVar2 = Relocation_save_info((int)(self),(int *)(param_2),(int)(param_3),(void *)((void *)(self + 0x5e0)),(int)(self + 0x670),
+                       (undefined4 *)((undefined4 *)(self + 0x688)),(undefined4 *)((undefined4 *)(self + 0xb34)),
+                       (undefined4 *)((undefined4 *)(self + 0xb78)),(undefined4 *)((undefined4 *)(self + 0xb98)),
+                       (undefined4 *)((undefined4 *)(self + 0xba8)),(undefined4 *)((undefined4 *)(self + 3000)),(char)('\x01'),(char)('\x01'))
   ;
   uVar3 = *param_4;
   uVar4 = param_4[1];
-  *(char *)(param_1 + 0xbe0) = (char)iVar2;
-  *(undefined4 *)(param_1 + 0xbe8) = uVar3;
-  *(undefined4 *)(param_1 + 0xbec) = uVar4;
-  lVar5 = FUN_0004be44();
-  *(longlong *)(param_1 + 0xbf0) = lVar5;
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  *(char *)(self + 0xbe0) = (char)iVar2;
+  *(undefined4 *)(self + 0xbe8) = uVar3;
+  *(undefined4 *)(self + 0xbec) = uVar4;
+  t_start = now_ms();
+  *(longlong *)(self + 0xbf0) = t_start;
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0xf8c));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-  std__operator(poVar1," wrong_map_save, end");
-  ceres_24ff84((undefined4 *)(auStack_28));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream," wrong_map_save, end");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return;
 }
 
-// ---- FUN_000c3df0 @ 0xc3df0 [anchor]
-bool FUN_000c3df0(int param_1,int *param_2,int param_3,int param_4,uint *param_5)
+// ---- Relocation_CheckWrongMap @ 0xc3df0 [anchor]
+bool Relocation_CheckWrongMap(int self,int *param_2,int param_3,int param_4,uint *param_5)
 
 {
   undefined1 uVar1;
   int extraout_r0 = 0; /* register value undefined in the original */
   uint uVar2;
-  ostream *poVar3;
+  ostream *log_stream;
   uint uVar4;
   bool bVar5;
-  undefined4 auStack_28 [3];
+  undefined4 log_msg [3];
   
-  FUN_000aebd0((undefined4)(param_1),(int *)((int *)(param_4 + 0xc)));
-  uVar2 = FUN_000b6324((int *)((int *)(extraout_r0 + 0xbc8)),
+  Relocation_average_score((undefined4)(self),(int *)((int *)(param_4 + 0xc)));
+  uVar2 = Relocation_check_wrong_map_area((int *)((int *)(extraout_r0 + 0xbc8)),
                        (uint)((*(int *)(param_4 + 0x10) - *(int *)(param_4 + 0xc) >> 2) * -0x55555555),
                        (uint *)(param_5));
-  *(uint *)(param_1 + 0xbfc) = uVar2;
+  *(uint *)(self + 0xbfc) = uVar2;
   if ((int)(uVar2 << 0x1e) < 0) {
-    ceres_24f8a8((undefined4 *)(auStack_28),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xf33));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-    std__operator(poVar3,"CheckWrongMap: save map aggressively");
-    ceres_24ff84((undefined4 *)(auStack_28));
-    FUN_000c3d1c((int)(param_1),(int *)(param_2),(int)(param_3),(undefined4 *)(param_5));
-    uVar2 = *(uint *)(param_1 + 0xbfc);
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,"CheckWrongMap: save map aggressively");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    Relocation_wrong_map_save((int)(self),(int *)(param_2),(int)(param_3),(undefined4 *)(param_5));
+    uVar2 = *(uint *)(self + 0xbfc);
   }
   uVar2 = uVar2 & 4;
   if (uVar2 != 0) {
     uVar4 = param_5[1];
-    *(uint *)(param_1 + 0xc00) = *param_5;
-    *(uint *)(param_1 + 0xc04) = uVar4;
-    *(undefined4 *)(param_1 + 0xc08) = 1;
+    *(uint *)(self + 0xc00) = *param_5;
+    *(uint *)(self + 0xc04) = uVar4;
+    *(undefined4 *)(self + 0xc08) = 1;
   }
-  if (*(char *)(param_1 + 0xbe0) != '\0') {
-    uVar4 = *(int *)(param_1 + 0xbec) + (uint)(0xffb3b4bf < *(uint *)(param_1 + 0xbe8));
+  if (*(char *)(self + 0xbe0) != '\0') {
+    uVar4 = *(int *)(self + 0xbec) + (uint)(0xffb3b4bf < *(uint *)(self + 0xbe8));
     bVar5 = param_5[1] <= uVar4;
     if (uVar4 == param_5[1]) {
-      bVar5 = (undefined1 *)*param_5 <= &DAT_004c4b40 + *(uint *)(param_1 + 0xbe8);
+      bVar5 = (undefined1 *)*param_5 <= &DAT_004c4b40 + *(uint *)(self + 0xbe8);
     }
     if (!bVar5) {
-      ceres_24f8a8((undefined4 *)(auStack_28),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xf3d));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-      std__operator(poVar3,"CheckWrongMap: reset after warning timeout");
-      ceres_24ff84((undefined4 *)(auStack_28));
-      FUN_000b8aec((int)(param_1));
-      uVar2 = *(uint *)(param_1 + 0xbfc) & 4;
+      log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+      std__operator(log_stream,"CheckWrongMap: reset after warning timeout");
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
+      Relocation_wrong_map_reset((int)(self));
+      uVar2 = *(uint *)(self + 0xbfc) & 4;
     }
   }
   uVar1 = (undefined1)uVar2;
@@ -21883,8 +21883,8 @@ bool FUN_000c3df0(int param_1,int *param_2,int param_3,int param_4,uint *param_5
   return (bool)uVar1;
 }
 
-// ---- FUN_000c3f10 @ 0xc3f10 [between]
-void FUN_000c3f10(undefined4 *param_1)
+// ---- Relocation_reset_kidnap_window @ 0xc3f10 [between]
+void Relocation_reset_kidnap_window(undefined4 *self)
 
 {
   undefined4 uVar1;
@@ -21893,8 +21893,8 @@ void FUN_000c3f10(undefined4 *param_1)
   undefined4 *puVar4;
   undefined4 uVar5;
   
-  puVar3 = (__typeof__(puVar3))(*(undefined4 **)*param_1);
-  puVar4 = (__typeof__(puVar4))(*(undefined4 **)param_1[1]);
+  puVar3 = (__typeof__(puVar3))(*(undefined4 **)*self);
+  puVar4 = (__typeof__(puVar4))(*(undefined4 **)self[1]);
   uVar1 = *puVar3;
   uVar2 = puVar3[1];
   uVar5 = puVar4[1];
@@ -21912,10 +21912,10 @@ void FUN_000c3f10(undefined4 *param_1)
   return;
 }
 
-// ---- FUN_000c3f40 @ 0xc3f40 [anchor]
+// ---- Relocation_setUseKidnapWinEnable @ 0xc3f40 [anchor]
 /* REVIEW(float-cast): pcode has 0 int->float and 0 float->int reinterpret casts; rewrote 1 and 0 */
 
-void FUN_000c3f40(int param_1,int param_2)
+void Relocation_setUseKidnapWinEnable(int self,int param_2)
 
 {
   ostream *poVar1;
@@ -21928,57 +21928,57 @@ void FUN_000c3f40(int param_1,int param_2)
   undefined1 auStack_54 [4];
   int local_50 [2];
   double *local_48 [2];
-  double **local_40;
+  double **log_msg;
   int *local_3c;
   undefined1 *local_38;
   double *local_34;
   
-  ceres_24f8a8((undefined4 *)(&local_40),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x5a5));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_40)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar1,"Relocation::setUseKidnapWinEnable(),param=",0x2a);
   poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,param_2));
   std____ostream_insert_char_std__char_traits_char(poVar1,", has_charger=",0xe);
-  std__ostream__operator(poVar1,*(int *)(param_1 + 0xcb0));
-  ceres_24ff84((undefined4 *)(&local_40));
-  local_90 = (double)*(float *)(param_1 + 0x11c);
-  local_88 = (double)*(float *)(param_1 + 0x120);
-  *(bool *)(param_1 + 0xda9) = param_2 != 0;
+  std__ostream__operator(poVar1,*(int *)(self + 0xcb0));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  local_90 = (double)*(float *)(self + 0x11c);
+  local_88 = (double)*(float *)(self + 0x120);
+  *(bool *)(self + 0xda9) = param_2 != 0;
   local_64 = (__typeof__(local_64))(auStack_54);
-  *(undefined1 *)(param_1 + 0xdaa) = *(undefined1 *)(param_1 + 0x56d);
+  *(undefined1 *)(self + 0xdaa) = *(undefined1 *)(self + 0x56d);
   local_80 = 0;
-  local_50[0] = param_1 + 0xdb0;
+  local_50[0] = self + 0xdb0;
   local_48[0] = (__typeof__(local_48[0]))(&local_90);
-  local_40 = (__typeof__(local_40))(local_48);
+  log_msg = (__typeof__(log_msg))(local_48);
   local_3c = (__typeof__(local_3c))(local_50);
   local_38 = (__typeof__(local_38))(local_64);
   local_34 = (__typeof__(local_34))(&local_90);
-  FUN_000c3f10((undefined4 *)(&local_40));
-  *(undefined4 *)(param_1 + 0xdc0) = (undefined4)local_80;
-  *(undefined4 *)(param_1 + 0xdc4) = PARTIAL4(local_80,4);
-  if ((param_2 == 2) && (*(int *)(param_1 + 0xcb0) != 0)) {
-    sincosf(*(float *)(param_1 + 0xcac),local_5c,&local_60);
+  Relocation_reset_kidnap_window((undefined4 *)(&log_msg));
+  *(undefined4 *)(self + 0xdc0) = (undefined4)local_80;
+  *(undefined4 *)(self + 0xdc4) = PARTIAL4(local_80,4);
+  if ((param_2 == 2) && (*(int *)(self + 0xcb0) != 0)) {
+    sincosf(*(float *)(self + 0xcac),local_5c,&local_60);
     local_80 = 0;
-    local_90 = (double)*(float *)(param_1 + 0xca8) + BITCAST(double, local_5c[0]) * 0.75;
-    local_88 = -((double)*(float *)(param_1 + 0xca4) + (double)local_60 * 0.75);
+    local_90 = (double)*(float *)(self + 0xca8) + BITCAST(double, local_5c[0]) * 0.75;
+    local_88 = -((double)*(float *)(self + 0xca4) + (double)local_60 * 0.75);
     local_38 = (__typeof__(local_38))(local_64);
-    local_50[0] = param_1 + 0xdb0;
+    local_50[0] = self + 0xdb0;
     local_48[0] = (__typeof__(local_48[0]))(&local_90);
-    local_40 = (__typeof__(local_40))(local_48);
+    log_msg = (__typeof__(log_msg))(local_48);
     local_3c = (__typeof__(local_3c))(local_50);
     local_34 = (__typeof__(local_34))(&local_90);
-    FUN_000c3f10((undefined4 *)(&local_40));
-    *(undefined4 *)(param_1 + 0xdc0) = (undefined4)local_80;
-    *(undefined4 *)(param_1 + 0xdc4) = PARTIAL4(local_80,4);
-    *(undefined1 *)(param_1 + 0xdaa) = 1;
+    Relocation_reset_kidnap_window((undefined4 *)(&log_msg));
+    *(undefined4 *)(self + 0xdc0) = (undefined4)local_80;
+    *(undefined4 *)(self + 0xdc4) = PARTIAL4(local_80,4);
+    *(undefined1 *)(self + 0xdaa) = 1;
   }
-  *(undefined1 *)(param_1 + 0x47a2) = 0;
+  *(undefined1 *)(self + 0x47a2) = 0;
   return;
 }
 
-// ---- FUN_000c40c4 @ 0xc40c4 [between]
-int FUN_000c40c4(int param_1,int param_2)
+// ---- Relocation_pose_in_kidnap_window @ 0xc40c4 [between]
+int Relocation_pose_in_kidnap_window(int self,int param_2)
 
 {
   undefined4 uVar1;
@@ -21999,36 +21999,36 @@ int FUN_000c40c4(int param_1,int param_2)
   local_24 = (__typeof__(local_24))(local_38);
   local_28 = (__typeof__(local_28))(local_30);
   local_20 = (__typeof__(local_20))(auStack_3c);
-  local_38[0] = param_1;
+  local_38[0] = self;
   local_30[0] = param_2;
   local_1c = param_2;
-  FUN_000c3f10((undefined4 *)(&local_28));
+  Relocation_reset_kidnap_window((undefined4 *)(&local_28));
   uVar2 = *(undefined4 *)(param_2 + 0x20);
   uVar4 = *(undefined4 *)(param_2 + 0x14);
   uVar3 = *(undefined4 *)(param_2 + 0x24);
   uVar6 = *(undefined4 *)(param_2 + 0x28);
   uVar7 = *(undefined4 *)(param_2 + 0x2c);
   uVar1 = *(undefined4 *)(param_2 + 0x38);
-  *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(param_2 + 0x10);
-  *(undefined4 *)(param_1 + 0x14) = uVar4;
+  *(undefined4 *)(self + 0x10) = *(undefined4 *)(param_2 + 0x10);
+  *(undefined4 *)(self + 0x14) = uVar4;
   uVar5 = *(undefined4 *)(param_2 + 0x30);
   uVar4 = *(undefined4 *)(param_2 + 0x34);
-  *(undefined4 *)(param_1 + 0x20) = uVar2;
-  *(undefined4 *)(param_1 + 0x24) = uVar3;
+  *(undefined4 *)(self + 0x20) = uVar2;
+  *(undefined4 *)(self + 0x24) = uVar3;
   uVar2 = *(undefined4 *)(param_2 + 0x3c);
   uVar3 = *(undefined4 *)(param_2 + 0x40);
-  *(undefined4 *)(param_1 + 0x28) = uVar6;
-  *(undefined4 *)(param_1 + 0x2c) = uVar7;
-  *(undefined4 *)(param_1 + 0x30) = uVar5;
-  *(undefined4 *)(param_1 + 0x34) = uVar4;
-  *(undefined4 *)(param_1 + 0x38) = uVar1;
-  *(undefined4 *)(param_1 + 0x3c) = uVar2;
-  *(undefined4 *)(param_1 + 0x40) = uVar3;
-  return param_1;
+  *(undefined4 *)(self + 0x28) = uVar6;
+  *(undefined4 *)(self + 0x2c) = uVar7;
+  *(undefined4 *)(self + 0x30) = uVar5;
+  *(undefined4 *)(self + 0x34) = uVar4;
+  *(undefined4 *)(self + 0x38) = uVar1;
+  *(undefined4 *)(self + 0x3c) = uVar2;
+  *(undefined4 *)(self + 0x40) = uVar3;
+  return self;
 }
 
-// ---- FUN_000c4120 @ 0xc4120 [between]
-void FUN_000c4120(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+// ---- vector_candidate_pose_range_insert @ 0xc4120 [between]
+void vector_candidate_pose_range_insert(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
                  undefined4 *param_5,undefined4 param_6,undefined4 *param_7)
 
 {
@@ -22053,14 +22053,14 @@ void FUN_000c4120(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,und
   if (uVar1 <= (uint)((param_1[2] - (int)puVar3 >> 4) * -0x33333333)) {
     iVar8 = (int)puVar3 - (int)param_3;
     if ((uint)((iVar8 >> 4) * -0x33333333) <= uVar1) {
-      FUN_000c12fc((undefined4 *)((undefined4 *)((int)param_5 + iVar8)),(undefined4)(uVar1),(undefined4 *)(param_7),(undefined4 *)(puVar3));
+      candidate_pose_move_backward((undefined4 *)((undefined4 *)((int)param_5 + iVar8)),(undefined4)(uVar1),(undefined4 *)(param_7),(undefined4 *)(puVar3));
       puVar9 = (__typeof__(puVar9))((undefined4 *)(param_1[1] + (uVar1 + (iVar8 >> 4) * 0x33333333) * 0x50));
       param_1[1] = puVar9;
       if (puVar3 != param_3) {
         puVar6 = (__typeof__(puVar6))(param_3);
         do {
           if (puVar9 != (undefined4 *)0x0) {
-            FUN_000bdea0((undefined4 *)(puVar9),(undefined4 *)(puVar6));
+            candidate_pose_copy((undefined4 *)(puVar9),(undefined4 *)(puVar6));
           }
           puVar6 = (__typeof__(puVar6))(puVar6 + 0x14);
           puVar9 = (__typeof__(puVar9))(puVar9 + 0x14);
@@ -22068,7 +22068,7 @@ void FUN_000c4120(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,und
         puVar9 = (__typeof__(puVar9))((undefined4 *)param_1[1]);
       }
       param_1[1] = (int)puVar9 + iVar8;
-      FUN_000c0a7c((undefined4 *)(param_5),(int)((int)param_5 + iVar8),(undefined4 *)(param_3));
+      candidate_pose_uninitialized_copy((undefined4 *)(param_5),(int)((int)param_5 + iVar8),(undefined4 *)(param_3));
       return;
     }
     puVar9 = (__typeof__(puVar9))((undefined4 *)((int)puVar3 - iVar2));
@@ -22080,7 +22080,7 @@ void FUN_000c4120(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,und
       puVar7 = (__typeof__(puVar7))(puVar9);
       do {
         if (puVar6 != (undefined4 *)0x0) {
-          FUN_000bdea0((undefined4 *)(puVar6),(undefined4 *)(puVar7));
+          candidate_pose_copy((undefined4 *)(puVar6),(undefined4 *)(puVar7));
         }
         puVar7 = (__typeof__(puVar7))(puVar7 + 0x14);
         puVar6 = (__typeof__(puVar6))(puVar6 + 0x14);
@@ -22093,11 +22093,11 @@ void FUN_000c4120(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,und
       do {
         puVar3 = (__typeof__(puVar3))(puVar3 + -0x14);
         puVar9 = (__typeof__(puVar9))(puVar9 + -0x14);
-        FUN_000c40c4((int)((int)puVar3),(int)((int)puVar9));
+        Relocation_pose_in_kidnap_window((int)((int)puVar3),(int)((int)puVar9));
         iVar2 = iVar2 + -1;
       } while (iVar2 != 0);
     }
-    FUN_000c0a7c((undefined4 *)(param_5),(int)((int)param_7),(undefined4 *)(param_3));
+    candidate_pose_uninitialized_copy((undefined4 *)(param_5),(int)((int)param_7),(undefined4 *)(param_3));
     return;
   }
   puVar9 = (__typeof__(puVar9))((undefined4 *)*param_1);
@@ -22134,18 +22134,18 @@ LAB_000c4252:
   if (param_3 != puVar9) {
     do {
       if (puVar6 != (undefined4 *)0x0) {
-        FUN_000bdea0((undefined4 *)(puVar6),(undefined4 *)(puVar9));
+        candidate_pose_copy((undefined4 *)(puVar6),(undefined4 *)(puVar9));
         uVar1 = extraout_r1_00;
       }
       puVar9 = (__typeof__(puVar9))(puVar9 + 0x14);
       puVar6 = (__typeof__(puVar6))(puVar6 + 0x14);
     } while (param_3 != puVar9);
   }
-  puVar9 = (__typeof__(puVar9))(FUN_000c12fc((undefined4 *)(param_5),(undefined4)(uVar1),(undefined4 *)(param_7),(undefined4 *)(puVar6)));
+  puVar9 = (__typeof__(puVar9))(candidate_pose_move_backward((undefined4 *)(param_5),(undefined4)(uVar1),(undefined4 *)(param_7),(undefined4 *)(puVar6)));
   puVar6 = (__typeof__(puVar6))((undefined4 *)param_1[1]);
   for (; puVar6 != param_3; param_3 = (undefined4 *)(param_3 + 0x14)) {
     if (puVar9 != (undefined4 *)0x0) {
-      FUN_000bdea0((undefined4 *)(puVar9),(undefined4 *)(param_3));
+      candidate_pose_copy((undefined4 *)(puVar9),(undefined4 *)(param_3));
     }
     puVar9 = (__typeof__(puVar9))(puVar9 + 0x14);
   }
@@ -22158,8 +22158,8 @@ LAB_000c4252:
   return;
 }
 
-// ---- FUN_000c42e0 @ 0xc42e0 [between]
-void FUN_000c42e0(int param_1,int param_2,uint param_3,undefined4 *param_4)
+// ---- heap_adjust_poses_by_score @ 0xc42e0 [between]
+void heap_adjust_poses_by_score(int param_1,int param_2,uint param_3,undefined4 *param_4)
 
 {
   int iVar1;
@@ -22191,14 +22191,14 @@ void FUN_000c42e0(int param_1,int param_2,uint param_3,undefined4 *param_4)
         iVar7 = iVar1;
         iVar3 = iVar2;
       }
-      FUN_000c40c4((int)(param_1 + iVar5),(int)(iVar3));
+      Relocation_pose_in_kidnap_window((int)(param_1 + iVar5),(int)(iVar3));
     } while (iVar7 < iVar4);
     iVar4 = iVar3;
     if ((param_3 & 1) == 0) goto LAB_000c4366;
   }
   else {
     if ((param_3 & 1) != 0) {
-      FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(param_4));
+      candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(param_4));
       iVar4 = param_1 + param_2 * 0x50;
       goto LAB_000c43ba;
     }
@@ -22209,10 +22209,10 @@ LAB_000c4366:
     if (iVar7 == (int)(param_3 - 2) / 2) {
       iVar7 = iVar7 * 2 + 1;
       iVar4 = param_1 + iVar7 * 0x50;
-      FUN_000c40c4((int)(iVar3),(int)(iVar4));
+      Relocation_pose_in_kidnap_window((int)(iVar3),(int)(iVar4));
     }
   }
-  FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(local_2c));
+  candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(local_2c));
   if (param_2 < iVar7) {
     fVar8 = local_70 * local_68;
     while( true ) {
@@ -22220,19 +22220,19 @@ LAB_000c4366:
       iVar3 = param_1 + iVar5 * 0x50;
       if (*(float *)(iVar3 + 0x20) * *(float *)(iVar3 + 0x28) <= fVar8) break;
       iVar4 = param_1 + iVar5 * 0x50;
-      FUN_000c40c4((int)(param_1 + iVar7 * 0x50),(int)(iVar4));
+      Relocation_pose_in_kidnap_window((int)(param_1 + iVar7 * 0x50),(int)(iVar4));
       if (iVar5 <= param_2) break;
       fVar8 = local_70 * local_68;
       iVar7 = iVar5;
     }
   }
 LAB_000c43ba:
-  FUN_000c40c4((int)(iVar4),(int)((int)auStack_90));
+  Relocation_pose_in_kidnap_window((int)(iVar4),(int)((int)auStack_90));
   return;
 }
 
-// ---- FUN_000c4448 @ 0xc4448 [between]
-void FUN_000c4448(undefined8 *param_1)
+// ---- unguarded_linear_insert_poses @ 0xc4448 [between]
+void unguarded_linear_insert_poses(undefined8 *param_1)
 
 {
   undefined8 *puVar1;
@@ -22244,7 +22244,7 @@ void FUN_000c4448(undefined8 *param_1)
   float local_60;
   float local_58;
   
-  FUN_000bdea0((undefined4 *)(auStack_80),(undefined4 *)((undefined4 *)param_1));
+  candidate_pose_copy((undefined4 *)(auStack_80),(undefined4 *)((undefined4 *)param_1));
   fVar5 = *(float *)(param_1 + -6);
   fVar4 = *(float *)(param_1 + -5);
   puVar1 = (__typeof__(puVar1))(param_1);
@@ -22274,12 +22274,12 @@ void FUN_000c4448(undefined8 *param_1)
       puVar1 = (__typeof__(puVar1))(param_1);
     } while (fVar5 * fVar4 < local_60 * local_58);
   }
-  FUN_000c40c4((int)((int)param_1),(int)((int)auStack_80));
+  Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)auStack_80));
   return;
 }
 
-// ---- FUN_000c451c @ 0xc451c [between]
-void FUN_000c451c(int param_1,undefined4 param_2,int param_3)
+// ---- insertion_sort_poses @ 0xc451c [between]
+void insertion_sort_poses(int param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -22301,10 +22301,10 @@ void FUN_000c451c(int param_1,undefined4 param_2,int param_3)
       HintPreloadData(iVar6 + 0xc0);
       if (*(float *)(iVar6 + -0x30) * *(float *)(iVar6 + -0x28) <=
           *(float *)(param_1 + 0x20) * *(float *)(param_1 + 0x28)) {
-        FUN_000c4448((undefined8 *)(puVar5));
+        unguarded_linear_insert_poses((undefined8 *)(puVar5));
       }
       else {
-        FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
+        candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
         iVar1 = (local_2c + iVar6 >> 4) * -0x33333333;
         iVar4 = iVar6;
         if (0 < iVar1) {
@@ -22336,7 +22336,7 @@ void FUN_000c451c(int param_1,undefined4 param_2,int param_3)
             puVar5 = (__typeof__(puVar5))(puVar5 + -10);
           } while (iVar1 != 0);
         }
-        FUN_000c40c4((int)(param_1),(int)((int)auStack_90));
+        Relocation_pose_in_kidnap_window((int)(param_1),(int)((int)auStack_90));
       }
       bVar7 = param_3 != iVar6;
       iVar6 = iVar6 + 0x50;
@@ -22345,8 +22345,8 @@ void FUN_000c451c(int param_1,undefined4 param_2,int param_3)
   return;
 }
 
-// ---- FUN_000c462c @ 0xc462c [between]
-void FUN_000c462c(int param_1,undefined4 param_2,int param_3)
+// ---- insertion_sort_poses_2 @ 0xc462c [between]
+void insertion_sort_poses_2(int param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -22368,10 +22368,10 @@ void FUN_000c462c(int param_1,undefined4 param_2,int param_3)
       HintPreloadData(iVar6 + 0xc0);
       if (*(float *)(iVar6 + -0x30) * *(float *)(iVar6 + -0x28) <=
           *(float *)(param_1 + 0x20) * *(float *)(param_1 + 0x28)) {
-        FUN_000c4448((undefined8 *)(puVar5));
+        unguarded_linear_insert_poses((undefined8 *)(puVar5));
       }
       else {
-        FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
+        candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
         iVar1 = (local_2c + iVar6 >> 4) * -0x33333333;
         iVar4 = iVar6;
         if (0 < iVar1) {
@@ -22403,7 +22403,7 @@ void FUN_000c462c(int param_1,undefined4 param_2,int param_3)
             puVar5 = (__typeof__(puVar5))(puVar5 + -10);
           } while (iVar1 != 0);
         }
-        FUN_000c40c4((int)(param_1),(int)((int)auStack_90));
+        Relocation_pose_in_kidnap_window((int)(param_1),(int)((int)auStack_90));
       }
       bVar7 = param_3 != iVar6;
       iVar6 = iVar6 + 0x50;
@@ -22412,8 +22412,8 @@ void FUN_000c462c(int param_1,undefined4 param_2,int param_3)
   return;
 }
 
-// ---- FUN_000c473c @ 0xc473c [between]
-void FUN_000c473c(int param_1,int param_2,uint param_3,undefined4 *param_4)
+// ---- heap_adjust_poses_2 @ 0xc473c [between]
+void heap_adjust_poses_2(int param_1,int param_2,uint param_3,undefined4 *param_4)
 
 {
   int iVar1;
@@ -22442,14 +22442,14 @@ void FUN_000c473c(int param_1,int param_2,uint param_3,undefined4 *param_4)
         iVar5 = iVar1;
         iVar6 = iVar2;
       }
-      FUN_000c40c4((int)(param_1 + iVar3),(int)(iVar6));
+      Relocation_pose_in_kidnap_window((int)(param_1 + iVar3),(int)(iVar6));
     } while (iVar5 < iVar7);
     iVar7 = iVar6;
     if ((param_3 & 1) == 0) goto LAB_000c47ae;
   }
   else {
     if ((param_3 & 1) != 0) {
-      FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(param_4));
+      candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(param_4));
       iVar7 = param_1 + param_2 * 0x50;
       goto LAB_000c4834;
     }
@@ -22460,15 +22460,15 @@ LAB_000c47ae:
     if (iVar5 == (int)(param_3 - 2) / 2) {
       iVar5 = iVar5 * 2 + 1;
       iVar7 = param_1 + iVar5 * 0x50;
-      FUN_000c40c4((int)(iVar6),(int)(iVar7));
+      Relocation_pose_in_kidnap_window((int)(iVar6),(int)(iVar7));
     }
   }
-  FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(local_2c));
+  candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(local_2c));
   if ((param_2 < iVar5) &&
      (iVar6 = (iVar5 + -1) / 2, local_70 < *(float *)(param_1 + iVar6 * 0x50 + 0x20))) {
     do {
       iVar7 = param_1 + iVar6 * 0x50;
-      FUN_000c40c4((int)(param_1 + iVar5 * 0x50),(int)(iVar7));
+      Relocation_pose_in_kidnap_window((int)(param_1 + iVar5 * 0x50),(int)(iVar7));
       if (iVar6 <= param_2) break;
       iVar3 = (iVar6 + -1) / 2;
       iVar5 = iVar6;
@@ -22476,12 +22476,12 @@ LAB_000c47ae:
     } while (local_70 < *(float *)(param_1 + iVar3 * 0x50 + 0x20));
   }
 LAB_000c4834:
-  FUN_000c40c4((int)(iVar7),(int)((int)auStack_90));
+  Relocation_pose_in_kidnap_window((int)(iVar7),(int)((int)auStack_90));
   return;
 }
 
-// ---- FUN_000c4880 @ 0xc4880 [between]
-void FUN_000c4880(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+// ---- move_median_poses @ 0xc4880 [between]
+void move_median_poses(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -22493,7 +22493,7 @@ void FUN_000c4880(undefined4 *param_1,undefined4 param_2,undefined4 param_3,unde
   undefined4 uStack_28;
   
   uStack_28 = param_4;
-  FUN_000bdea0((undefined4 *)(auStack_80),(undefined4 *)(param_1));
+  candidate_pose_copy((undefined4 *)(auStack_80),(undefined4 *)(param_1));
   fVar4 = BITCAST(float, param_1[-0xc]);
   if (fVar4 < local_60) {
     puVar1 = (__typeof__(puVar1))(param_1 + -0x28);
@@ -22521,12 +22521,12 @@ void FUN_000c4880(undefined4 *param_1,undefined4 param_2,undefined4 param_3,unde
       puVar1 = (__typeof__(puVar1))(puVar1 + -0x14);
     } while (fVar4 < local_60);
   }
-  FUN_000c40c4((int)((int)param_1),(int)((int)auStack_80));
+  Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)auStack_80));
   return;
 }
 
-// ---- FUN_000c4944 @ 0xc4944 [between]
-void FUN_000c4944(undefined4 *param_1,undefined4 param_2,undefined8 *param_3,int param_4,
+// ---- sort_poses_introsort @ 0xc4944 [between]
+void sort_poses_introsort(undefined4 *param_1,undefined4 param_2,undefined8 *param_3,int param_4,
                  undefined1 param_5)
 
 {
@@ -22590,23 +22590,23 @@ LAB_000c498c:
         if (fVar18 < fVar16) goto LAB_000c4a00;
         if (fVar18 < fVar21) goto LAB_000c4c72;
 LAB_000c4c6c:
-        FUN_000bdea0((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
+        candidate_pose_copy((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
       }
       else {
         if (fVar18 < fVar21) goto LAB_000c4c6c;
         if (fVar18 < fVar16) {
 LAB_000c4c72:
-          FUN_000bdea0((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
-          FUN_000c40c4((int)((int)param_1),(int)((int)(puVar9 + -10)));
-          FUN_000c40c4((int)((int)(puVar9 + -10)),(int)((int)&local_100));
+          candidate_pose_copy((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
+          Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)(puVar9 + -10)));
+          Relocation_pose_in_kidnap_window((int)((int)(puVar9 + -10)),(int)((int)&local_100));
           goto LAB_000c4a18;
         }
 LAB_000c4a00:
-        FUN_000bdea0((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
+        candidate_pose_copy((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
         puVar2 = (__typeof__(puVar2))(local_58);
       }
-      FUN_000c40c4((int)((int)param_1),(int)((int)puVar2));
-      FUN_000c40c4((int)((int)puVar2),(int)((int)&local_100));
+      Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)puVar2));
+      Relocation_pose_in_kidnap_window((int)((int)puVar2),(int)((int)&local_100));
 LAB_000c4a18:
       fVar16 = BITCAST(float, param_1[8]) * BITCAST(float, param_1[10]);
       puVar2 = (__typeof__(puVar2))(local_54);
@@ -22682,10 +22682,10 @@ LAB_000c4b5e:
     iVar3 = (int)(uVar10 - 2) >> 1;
     puVar2 = (__typeof__(puVar2))(param_1 + iVar3 * 0x14);
     while( true ) {
-      FUN_000bdea0((undefined4 *)(auStack_b0),(undefined4 *)(puVar2));
-      FUN_000bdea0((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(auStack_b0));
+      candidate_pose_copy((undefined4 *)(auStack_b0),(undefined4 *)(puVar2));
+      candidate_pose_copy((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(auStack_b0));
       puVar2 = (__typeof__(puVar2))(puVar2 + -0x14);
-      FUN_000c42e0((int)((int)param_1),(int)(iVar3),(uint)(uVar10),(undefined4 *)((undefined4 *)&local_100));
+      heap_adjust_poses_by_score((int)((int)param_1),(int)(iVar3),(uint)(uVar10),(undefined4 *)((undefined4 *)&local_100));
       if (iVar3 == 0) break;
       iVar3 = iVar3 + -1;
     }
@@ -22704,7 +22704,7 @@ LAB_000c4b5e:
       uVar8 = *(undefined4 *)(param_3 + -5);
       uVar7 = *(undefined4 *)((int)param_3 + -0x24);
       uVar5 = *(undefined4 *)(param_3 + -4);
-      FUN_000c40c4((int)((int)puVar9),(int)((int)param_1));
+      Relocation_pose_in_kidnap_window((int)((int)puVar9),(int)((int)param_1));
       local_f0 = CONCAT44(uStack_9c,local_a0);
       local_c8 = local_4c;
       local_c4 = local_50;
@@ -22717,7 +22717,7 @@ LAB_000c4b5e:
       local_d4 = uVar7;
       local_d0 = uVar5;
       local_cc = uVar1;
-      FUN_000c42e0((int)((int)param_1),(int)(0),(uint)(((int)puVar9 - (int)param_1 >> 4) * -0x33333333),
+      heap_adjust_poses_by_score((int)((int)param_1),(int)(0),(uint)(((int)puVar9 - (int)param_1 >> 4) * -0x33333333),
                    (undefined4 *)((undefined4 *)&local_100));
       param_3 = (__typeof__(param_3))(puVar9);
     } while (0x9f < (int)puVar9 - (int)param_1);
@@ -22725,7 +22725,7 @@ LAB_000c4b5e:
   return;
 LAB_000c4b3a:
   local_4c = param_4;
-  FUN_000c4944((undefined4 *)((undefined4 *)param_3),(undefined4)(puVar2),(undefined8 *)(puVar9),(int)(param_4),(undefined1)((undefined1)local_50));
+  sort_poses_introsort((undefined4 *)((undefined4 *)param_3),(undefined4)(puVar2),(undefined8 *)(puVar9),(int)(param_4),(undefined1)((undefined1)local_50));
   iVar3 = (int)param_3 - (int)param_1;
   if (iVar3 < 0x550) {
     return;
@@ -22735,8 +22735,8 @@ LAB_000c4b3a:
   goto LAB_000c498c;
 }
 
-// ---- FUN_000c4c90 @ 0xc4c90 [between]
-void FUN_000c4c90(undefined4 *param_1,undefined4 param_2,undefined8 *param_3,int param_4,
+// ---- sort_poses_introsort_2 @ 0xc4c90 [between]
+void sort_poses_introsort_2(undefined4 *param_1,undefined4 param_2,undefined8 *param_3,int param_4,
                  undefined1 param_5)
 
 {
@@ -22781,19 +22781,19 @@ LAB_000c4e76:
     iVar2 = (int)(uVar11 - 2) >> 1;
     puVar1 = (__typeof__(puVar1))(param_1 + iVar2 * 0x14);
     while( true ) {
-      FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(puVar1));
-      FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(auStack_90));
+      candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(puVar1));
+      candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(auStack_90));
       puVar1 = (__typeof__(puVar1))(puVar1 + -0x14);
-      FUN_000c473c((int)((int)param_1),(int)(iVar2),(uint)(uVar11),(undefined4 *)(auStack_e0));
+      heap_adjust_poses_2((int)((int)param_1),(int)(iVar2),(uint)(uVar11),(undefined4 *)(auStack_e0));
       if (iVar2 == 0) break;
       iVar2 = iVar2 + -1;
     }
     do {
       param_3 = (__typeof__(param_3))(param_3 + -10);
-      FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)param_3));
-      FUN_000c40c4((int)((int)param_3),(int)((int)param_1));
-      FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(auStack_90));
-      FUN_000c473c((int)((int)param_1),(int)(0),(uint)(((int)param_3 - (int)param_1 >> 4) * -0x33333333),(undefined4 *)(auStack_e0));
+      candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)param_3));
+      Relocation_pose_in_kidnap_window((int)((int)param_3),(int)((int)param_1));
+      candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(auStack_90));
+      heap_adjust_poses_2((int)((int)param_1),(int)(0),(uint)(((int)param_3 - (int)param_1 >> 4) * -0x33333333),(undefined4 *)(auStack_e0));
     } while (0x9f < (int)param_3 - (int)param_1);
     return;
   }
@@ -22812,25 +22812,25 @@ LAB_000c4cdc:
       goto LAB_000c4f24;
     }
 LAB_000c4d38:
-    FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
+    candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
     puVar1 = (__typeof__(puVar1))(local_38);
   }
   else {
     if (fVar22 <= fVar20) {
       if (fVar20 < fVar21) {
 LAB_000c4f2a:
-        FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
-        FUN_000c40c4((int)((int)param_1),(int)((int)(puVar7 + -10)));
-        FUN_000c40c4((int)((int)(puVar7 + -10)),(int)((int)auStack_e0));
+        candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
+        Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)(puVar7 + -10)));
+        Relocation_pose_in_kidnap_window((int)((int)(puVar7 + -10)),(int)((int)auStack_e0));
         goto LAB_000c4d50;
       }
       goto LAB_000c4d38;
     }
 LAB_000c4f24:
-    FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
+    candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
   }
-  FUN_000c40c4((int)((int)param_1),(int)((int)puVar1));
-  FUN_000c40c4((int)((int)puVar1),(int)((int)auStack_e0));
+  Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)puVar1));
+  Relocation_pose_in_kidnap_window((int)((int)puVar1),(int)((int)auStack_e0));
 LAB_000c4d50:
   fVar20 = BITCAST(float, param_1[8]);
   puVar1 = (__typeof__(puVar1))(local_34);
@@ -22900,7 +22900,7 @@ LAB_000c4d50:
     puVar1 = (__typeof__(puVar1))(puVar1 + 0x14);
   } while( true );
   local_2c = param_4;
-  FUN_000c4c90((undefined4 *)((undefined4 *)param_3),(undefined4)(puVar1),(undefined8 *)(puVar7),(int)(param_4),(undefined1)(local_2d));
+  sort_poses_introsort_2((undefined4 *)((undefined4 *)param_3),(undefined4)(puVar1),(undefined8 *)(puVar7),(int)(param_4),(undefined1)(local_2d));
   iVar2 = (int)param_3 - (int)param_1;
   if (iVar2 < 0x550) {
     return;
@@ -22910,8 +22910,8 @@ LAB_000c4d50:
   goto LAB_000c4cdc;
 }
 
-// ---- FUN_000c4f48 @ 0xc4f48 [between]
-void FUN_000c4f48(int param_1,undefined4 param_2,int param_3)
+// ---- insertion_sort_poses_3 @ 0xc4f48 [between]
+void insertion_sort_poses_3(int param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -22935,7 +22935,7 @@ void FUN_000c4f48(int param_1,undefined4 param_2,int param_3)
       puVar5 = (__typeof__(puVar5))((undefined8 *)(iVar6 + -0x50));
       HintPreloadData(iVar6 + 0x70);
       if (*(float *)(iVar6 + -0x30) <= *(float *)(param_1 + 0x20)) {
-        FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
+        candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
         fVar9 = *(float *)(iVar6 + -0x80);
         HintPreloadData(iVar6 + 0x20);
         if (fVar9 < local_70) {
@@ -22963,10 +22963,10 @@ void FUN_000c4f48(int param_1,undefined4 param_2,int param_3)
           } while (fVar9 < local_70);
           local_2c = (__typeof__(local_2c))(auStack_90);
         }
-        FUN_000c40c4((int)((int)puVar5),(int)((int)auStack_90));
+        Relocation_pose_in_kidnap_window((int)((int)puVar5),(int)((int)auStack_90));
       }
       else {
-        FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
+        candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
         iVar1 = (local_30 + iVar6 >> 4) * -0x33333333;
         iVar4 = iVar6;
         if (0 < iVar1) {
@@ -22998,7 +22998,7 @@ void FUN_000c4f48(int param_1,undefined4 param_2,int param_3)
             puVar5 = (__typeof__(puVar5))(puVar5 + -10);
           } while (iVar1 != 0);
         }
-        FUN_000c40c4((int)(param_1),(int)((int)auStack_90));
+        Relocation_pose_in_kidnap_window((int)(param_1),(int)((int)auStack_90));
       }
       bVar7 = param_3 != iVar6;
       iVar6 = iVar6 + 0x50;
@@ -23007,8 +23007,8 @@ void FUN_000c4f48(int param_1,undefined4 param_2,int param_3)
   return;
 }
 
-// ---- FUN_000c50f4 @ 0xc50f4 [between]
-void FUN_000c50f4(int param_1,undefined4 param_2,int param_3)
+// ---- insertion_sort_poses_4 @ 0xc50f4 [between]
+void insertion_sort_poses_4(int param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -23032,7 +23032,7 @@ void FUN_000c50f4(int param_1,undefined4 param_2,int param_3)
       puVar5 = (__typeof__(puVar5))((undefined8 *)(iVar6 + -0x50));
       HintPreloadData(iVar6 + 0x70);
       if (*(float *)(iVar6 + -0x30) <= *(float *)(param_1 + 0x20)) {
-        FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
+        candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
         fVar9 = *(float *)(iVar6 + -0x80);
         HintPreloadData(iVar6 + 0x20);
         if (fVar9 < local_70) {
@@ -23060,10 +23060,10 @@ void FUN_000c50f4(int param_1,undefined4 param_2,int param_3)
           } while (fVar9 < local_70);
           local_2c = (__typeof__(local_2c))(auStack_90);
         }
-        FUN_000c40c4((int)((int)puVar5),(int)((int)auStack_90));
+        Relocation_pose_in_kidnap_window((int)((int)puVar5),(int)((int)auStack_90));
       }
       else {
-        FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
+        candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)puVar5));
         iVar1 = (local_30 + iVar6 >> 4) * -0x33333333;
         iVar4 = iVar6;
         if (0 < iVar1) {
@@ -23095,7 +23095,7 @@ void FUN_000c50f4(int param_1,undefined4 param_2,int param_3)
             puVar5 = (__typeof__(puVar5))(puVar5 + -10);
           } while (iVar1 != 0);
         }
-        FUN_000c40c4((int)(param_1),(int)((int)auStack_90));
+        Relocation_pose_in_kidnap_window((int)(param_1),(int)((int)auStack_90));
       }
       bVar7 = param_3 != iVar6;
       iVar6 = iVar6 + 0x50;
@@ -23104,8 +23104,8 @@ void FUN_000c50f4(int param_1,undefined4 param_2,int param_3)
   return;
 }
 
-// ---- FUN_000c52a0 @ 0xc52a0 [between]
-void FUN_000c52a0(int param_1,int param_2,uint param_3,undefined4 *param_4)
+// ---- heap_adjust_poses_3 @ 0xc52a0 [between]
+void heap_adjust_poses_3(int param_1,int param_2,uint param_3,undefined4 *param_4)
 
 {
   int iVar1;
@@ -23134,14 +23134,14 @@ void FUN_000c52a0(int param_1,int param_2,uint param_3,undefined4 *param_4)
         iVar5 = iVar1;
         iVar6 = iVar2;
       }
-      FUN_000c40c4((int)(param_1 + iVar3),(int)(iVar6));
+      Relocation_pose_in_kidnap_window((int)(param_1 + iVar3),(int)(iVar6));
     } while (iVar5 < iVar7);
     iVar7 = iVar6;
     if ((param_3 & 1) == 0) goto LAB_000c5312;
   }
   else {
     if ((param_3 & 1) != 0) {
-      FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(param_4));
+      candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(param_4));
       iVar7 = param_1 + param_2 * 0x50;
       goto LAB_000c5398;
     }
@@ -23152,15 +23152,15 @@ LAB_000c5312:
     if (iVar5 == (int)(param_3 - 2) / 2) {
       iVar5 = iVar5 * 2 + 1;
       iVar7 = param_1 + iVar5 * 0x50;
-      FUN_000c40c4((int)(iVar6),(int)(iVar7));
+      Relocation_pose_in_kidnap_window((int)(iVar6),(int)(iVar7));
     }
   }
-  FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(local_2c));
+  candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(local_2c));
   if ((param_2 < iVar5) &&
      (iVar6 = (iVar5 + -1) / 2, local_70 < *(float *)(param_1 + iVar6 * 0x50 + 0x20))) {
     do {
       iVar7 = param_1 + iVar6 * 0x50;
-      FUN_000c40c4((int)(param_1 + iVar5 * 0x50),(int)(iVar7));
+      Relocation_pose_in_kidnap_window((int)(param_1 + iVar5 * 0x50),(int)(iVar7));
       if (iVar6 <= param_2) break;
       iVar3 = (iVar6 + -1) / 2;
       iVar5 = iVar6;
@@ -23168,12 +23168,12 @@ LAB_000c5312:
     } while (local_70 < *(float *)(param_1 + iVar3 * 0x50 + 0x20));
   }
 LAB_000c5398:
-  FUN_000c40c4((int)(iVar7),(int)((int)auStack_90));
+  Relocation_pose_in_kidnap_window((int)(iVar7),(int)((int)auStack_90));
   return;
 }
 
-// ---- FUN_000c53e4 @ 0xc53e4 [between]
-void FUN_000c53e4(undefined4 *param_1,undefined4 param_2,undefined8 *param_3,int param_4,
+// ---- sort_poses_introsort_3 @ 0xc53e4 [between]
+void sort_poses_introsort_3(undefined4 *param_1,undefined4 param_2,undefined8 *param_3,int param_4,
                  undefined1 param_5)
 
 {
@@ -23218,19 +23218,19 @@ LAB_000c55ca:
     iVar2 = (int)(uVar11 - 2) >> 1;
     puVar1 = (__typeof__(puVar1))(param_1 + iVar2 * 0x14);
     while( true ) {
-      FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(puVar1));
-      FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(auStack_90));
+      candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(puVar1));
+      candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(auStack_90));
       puVar1 = (__typeof__(puVar1))(puVar1 + -0x14);
-      FUN_000c52a0((int)((int)param_1),(int)(iVar2),(uint)(uVar11),(undefined4 *)(auStack_e0));
+      heap_adjust_poses_3((int)((int)param_1),(int)(iVar2),(uint)(uVar11),(undefined4 *)(auStack_e0));
       if (iVar2 == 0) break;
       iVar2 = iVar2 + -1;
     }
     do {
       param_3 = (__typeof__(param_3))(param_3 + -10);
-      FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)param_3));
-      FUN_000c40c4((int)((int)param_3),(int)((int)param_1));
-      FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(auStack_90));
-      FUN_000c52a0((int)((int)param_1),(int)(0),(uint)(((int)param_3 - (int)param_1 >> 4) * -0x33333333),(undefined4 *)(auStack_e0));
+      candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)((undefined4 *)param_3));
+      Relocation_pose_in_kidnap_window((int)((int)param_3),(int)((int)param_1));
+      candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(auStack_90));
+      heap_adjust_poses_3((int)((int)param_1),(int)(0),(uint)(((int)param_3 - (int)param_1 >> 4) * -0x33333333),(undefined4 *)(auStack_e0));
     } while (0x9f < (int)param_3 - (int)param_1);
     return;
   }
@@ -23249,25 +23249,25 @@ LAB_000c5430:
       goto LAB_000c5678;
     }
 LAB_000c548c:
-    FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
+    candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
     puVar1 = (__typeof__(puVar1))(local_38);
   }
   else {
     if (fVar22 <= fVar20) {
       if (fVar20 < fVar21) {
 LAB_000c567e:
-        FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
-        FUN_000c40c4((int)((int)param_1),(int)((int)(puVar7 + -10)));
-        FUN_000c40c4((int)((int)(puVar7 + -10)),(int)((int)auStack_e0));
+        candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
+        Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)(puVar7 + -10)));
+        Relocation_pose_in_kidnap_window((int)((int)(puVar7 + -10)),(int)((int)auStack_e0));
         goto LAB_000c54a4;
       }
       goto LAB_000c548c;
     }
 LAB_000c5678:
-    FUN_000bdea0((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
+    candidate_pose_copy((undefined4 *)(auStack_e0),(undefined4 *)(param_1));
   }
-  FUN_000c40c4((int)((int)param_1),(int)((int)puVar1));
-  FUN_000c40c4((int)((int)puVar1),(int)((int)auStack_e0));
+  Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)puVar1));
+  Relocation_pose_in_kidnap_window((int)((int)puVar1),(int)((int)auStack_e0));
 LAB_000c54a4:
   fVar20 = BITCAST(float, param_1[8]);
   puVar1 = (__typeof__(puVar1))(local_34);
@@ -23337,7 +23337,7 @@ LAB_000c54a4:
     puVar1 = (__typeof__(puVar1))(puVar1 + 0x14);
   } while( true );
   local_2c = param_4;
-  FUN_000c53e4((undefined4 *)((undefined4 *)param_3),(undefined4)(puVar1),(undefined8 *)(puVar7),(int)(param_4),(undefined1)(local_2d));
+  sort_poses_introsort_3((undefined4 *)((undefined4 *)param_3),(undefined4)(puVar1),(undefined8 *)(puVar7),(int)(param_4),(undefined1)(local_2d));
   iVar2 = (int)param_3 - (int)param_1;
   if (iVar2 < 0x550) {
     return;
@@ -23347,9 +23347,9 @@ LAB_000c54a4:
   goto LAB_000c5430;
 }
 
-// ---- FUN_000c569c @ 0xc569c [anchor]
+// ---- Relocation_select_best_pose @ 0xc569c [anchor]
 undefined4
-FUN_000c569c(int param_1,int *param_2,int param_3,int *param_4,int *param_5,int *param_6,
+Relocation_select_best_pose(int self,int *param_2,int param_3,int *param_4,int *param_5,int *param_6,
             undefined4 *param_7,undefined4 *param_8,undefined4 *param_9,byte param_10)
 
 {
@@ -23358,7 +23358,7 @@ FUN_000c569c(int param_1,int *param_2,int param_3,int *param_4,int *param_5,int 
   byte bVar3;
   undefined8 *puVar4;
   int *piVar5;
-  ostream *poVar6;
+  ostream *log_stream;
   undefined8 *puVar7;
   undefined4 extraout_r1 = 0; /* register value undefined in the original */
   undefined4 uVar8;
@@ -23418,22 +23418,22 @@ FUN_000c569c(int param_1,int *param_2,int param_3,int *param_4,int *param_5,int 
   int local_5c;
   int *local_54;
   int *local_50;
-  int local_4c [2];
-  undefined4 *local_44;
+  int log_msg_2 [2];
+  undefined4 *log_msg;
   undefined4 *local_40;
   undefined4 *local_3c;
   
   local_60 = (uint)param_10;
-  local_7c = (__typeof__(local_7c))(&local_44);
+  local_7c = (__typeof__(local_7c))(&log_msg);
   local_68 = (__typeof__(local_68))(param_4);
   local_64 = (__typeof__(local_64))(param_2);
   local_5c = param_3;
-  ceres_24f8a8((undefined4 *)(&local_44),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0xb88));
-  poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)&local_44)));
-  std____ostream_insert_char_std__char_traits_char(poVar6," global select poses=",0x15);
-  std__ostream___M_insert_unsigned_long((ulong)poVar6);
-  ceres_24ff84((undefined4 *)(&local_44));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream," global select poses=",0x15);
+  std__ostream___M_insert_unsigned_long((ulong)log_stream);
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   iVar21 = *param_5;
   if (param_5[1] == iVar21) {
     return 0;
@@ -23443,7 +23443,7 @@ FUN_000c569c(int param_1,int *param_2,int param_3,int *param_4,int *param_5,int 
     iVar21 = 0;
     puVar27 = (__typeof__(puVar27))((undefined4 *)0x0);
     local_6c = (__typeof__(local_6c))((undefined8 *)0x0);
-    local_44 = (__typeof__(local_44))((undefined4 *)0x0);
+    log_msg = (__typeof__(log_msg))((undefined4 *)0x0);
     local_40 = (__typeof__(local_40))((undefined4 *)0x0);
     local_3c = (__typeof__(local_3c))((undefined4 *)0x0);
   }
@@ -23454,7 +23454,7 @@ FUN_000c569c(int param_1,int *param_2,int param_3,int *param_4,int *param_5,int 
     uVar22 = 0;
     local_78 = -0x33333333;
     local_84 = 0x3333333;
-    local_80 = param_1;
+    local_80 = self;
     do {
       while( true ) {
         memset(&local_e0,0,0x50);
@@ -23492,7 +23492,7 @@ LAB_000c57c4:
         }
         puVar27 = (__typeof__(puVar27))((undefined4 *)((int)puVar7 + iVar21));
         if (puVar27 != (undefined4 *)0x0) {
-          FUN_000bdea0((undefined4 *)(puVar27),(undefined4 *)(&local_e0));
+          candidate_pose_copy((undefined4 *)(puVar27),(undefined4 *)(&local_e0));
           uVar8 = extraout_r1_01;
         }
         puVar4 = (__typeof__(puVar4))(local_70);
@@ -23503,7 +23503,7 @@ LAB_000c57c4:
           local_70 = (__typeof__(local_70))(puVar7);
           while( true ) {
             if (puVar14 != (undefined8 *)0x0) {
-              FUN_000bdea0((undefined4 *)((undefined4 *)puVar14),(undefined4 *)((undefined4 *)puVar13));
+              candidate_pose_copy((undefined4 *)((undefined4 *)puVar14),(undefined4 *)((undefined4 *)puVar13));
               uVar8 = extraout_r1_02;
             }
             puVar13 = (__typeof__(puVar13))(puVar13 + 10);
@@ -23525,7 +23525,7 @@ LAB_000c57c4:
         if ((uint)(iVar20 >> 5) <= uVar22) goto LAB_000c5838;
       }
       if (puVar14 != (undefined8 *)0x0) {
-        FUN_000bdea0((undefined4 *)((undefined4 *)puVar14),(undefined4 *)(&local_e0));
+        candidate_pose_copy((undefined4 *)((undefined4 *)puVar14),(undefined4 *)(&local_e0));
         iVar21 = *param_5;
         iVar20 = param_5[1] - iVar21;
         uVar8 = extraout_r1;
@@ -23536,24 +23536,24 @@ LAB_000c57c4:
     } while (uVar22 < (uint)(iVar20 >> 5));
 LAB_000c5838:
     puVar7 = (__typeof__(puVar7))(local_6c);
-    param_1 = local_80;
+    self = local_80;
     if (puVar14 == local_6c) {
       iVar21 = ((int)local_6c - (int)puVar13 >> 4) * -0x33333333;
     }
     else {
       iVar21 = ((int)puVar14 - (int)puVar13 >> 4) * -0x33333333;
-      FUN_000c53e4((undefined4 *)((undefined4 *)local_6c),(undefined4)(uVar8),(undefined8 *)(puVar14),(int)((0x1f - LZCOUNT(iVar21)) * 2),(undefined1)(0));
+      sort_poses_introsort_3((undefined4 *)((undefined4 *)local_6c),(undefined4)(uVar8),(undefined8 *)(puVar14),(int)((0x1f - LZCOUNT(iVar21)) * 2),(undefined1)(0));
       if ((int)puVar14 - (int)puVar13 < 0x550) {
-        FUN_000c4f48((int)((int)local_6c),(undefined4)(extraout_r1_04),(int)((int)puVar14));
+        insertion_sort_poses_3((int)((int)local_6c),(undefined4)(extraout_r1_04),(int)((int)puVar14));
       }
       else {
         puVar13 = (__typeof__(puVar13))(puVar7 + 0xa0);
-        FUN_000c4f48((int)((int)puVar7),(undefined4)(extraout_r1_04),(int)((int)puVar13));
+        insertion_sort_poses_3((int)((int)puVar7),(undefined4)(extraout_r1_04),(int)((int)puVar13));
         uVar8 = extraout_r1_05;
         uVar9 = extraout_r2;
         uVar10 = extraout_r3;
         for (; puVar13 != puVar14; puVar13 = (undefined8 *)(puVar13 + 10)) {
-          FUN_000c4880((undefined4 *)((undefined4 *)puVar13),(undefined4)(uVar8),(undefined4)(uVar9),(undefined4)(uVar10));
+          move_median_poses((undefined4 *)((undefined4 *)puVar13),(undefined4)(uVar8),(undefined4)(uVar9),(undefined4)(uVar10));
           uVar8 = extraout_r1_06;
           uVar9 = extraout_r2_00;
           uVar10 = extraout_r3_00;
@@ -23561,7 +23561,7 @@ LAB_000c5838:
       }
     }
     puVar27 = (__typeof__(puVar27))((undefined4 *)0x0);
-    local_44 = (__typeof__(local_44))((undefined4 *)0x0);
+    log_msg = (__typeof__(log_msg))((undefined4 *)0x0);
     local_40 = (__typeof__(local_40))((undefined4 *)0x0);
     fVar33 = *(float *)(local_6c + 4);
     local_3c = (__typeof__(local_3c))((undefined4 *)0x0);
@@ -23590,7 +23590,7 @@ LAB_000c5838:
         else {
 LAB_000c58be:
           if (local_3c == puVar27) {
-            FUN_000b58dc((int *)((int *)local_7c),(undefined4 *)((undefined4 *)puVar14));
+            vector_scored_pose_realloc_insert((int *)((int *)local_7c),(undefined4 *)((undefined4 *)puVar14));
             puVar27 = (__typeof__(puVar27))(local_40);
           }
           else {
@@ -23629,49 +23629,49 @@ LAB_000c58be:
         iVar20 = iVar20 + 1;
         puVar14 = (__typeof__(puVar14))(puVar14 + 10);
       } while (iVar20 != iVar21);
-      local_4c[0] = 0;
-      iVar21 = ((int)puVar27 - (int)local_44 >> 4) * -0x33333333;
+      log_msg_2[0] = 0;
+      iVar21 = ((int)puVar27 - (int)log_msg >> 4) * -0x33333333;
       if (0 < iVar21) {
         fVar33 = BITCAST(float, VCVT_U32_TO_F32(local_60,(byte)(in_fpscr >> 0x16) & 3));
         do {
           piVar5 = (__typeof__(piVar5))(local_64);
-          pdVar15 = (__typeof__(pdVar15))((double *)(local_44 + local_4c[0] * 0x14));
-          FUN_000b70b8(fVar33,(undefined4)(param_1),(int *)(local_64),(int)(local_5c),(double *)(pdVar15),(float *)((float *)((int)pdVar15 + 0x24)),
-                       (undefined4 *)(local_4c));
+          pdVar15 = (__typeof__(pdVar15))((double *)(log_msg + log_msg_2[0] * 0x14));
+          Relocation_calc_score_with_dda(fVar33,(undefined4)(self),(int *)(local_64),(int)(local_5c),(double *)(pdVar15),(float *)((float *)((int)pdVar15 + 0x24)),
+                       (undefined4 *)(log_msg_2));
           uVar22 = local_60;
-          FUN_000ba9d0((int)(param_1),(int *)(piVar5),(int)(local_5c),(double *)(pdVar15),(float *)((float *)(pdVar15 + 5)),
-                       (float *)((float *)((int)pdVar15 + 0x2c)),(undefined1)((char)local_4c[0]));
-          FUN_000b8fd0((int)(param_1),(int *)(piVar5),(undefined4)(local_5c),(int *)(local_68),(double *)(pdVar15),(int *)((int *)(pdVar15 + 6)),
+          Relocation_match_area_score((int)(self),(int *)(piVar5),(int)(local_5c),(double *)(pdVar15),(float *)((float *)(pdVar15 + 5)),
+                       (float *)((float *)((int)pdVar15 + 0x2c)),(undefined1)((char)log_msg_2[0]));
+          Relocation_match_centroid((int)(self),(int *)(piVar5),(undefined4)(local_5c),(int *)(local_68),(double *)(pdVar15),(int *)((int *)(pdVar15 + 6)),
                        (int *)((int *)((int)pdVar15 + 0x34)),(int *)((int *)(pdVar15 + 8)),(int *)((int *)(pdVar15 + 7)),
-                       (int *)((int *)((int)pdVar15 + 0x3c)),(undefined1)((char)local_4c[0]),(char)((char)uVar22));
-          local_4c[0] = local_4c[0] + 1;
-          iVar21 = ((int)local_40 - (int)local_44 >> 4) * -0x33333333;
+                       (int *)((int *)((int)pdVar15 + 0x3c)),(undefined1)((char)log_msg_2[0]),(char)((char)uVar22));
+          log_msg_2[0] = log_msg_2[0] + 1;
+          iVar21 = ((int)local_40 - (int)log_msg >> 4) * -0x33333333;
           puVar27 = (__typeof__(puVar27))(local_40);
-        } while (local_4c[0] < iVar21);
+        } while (log_msg_2[0] < iVar21);
       }
     }
   }
-  if (*(int *)(param_1 + 0xe18) < 1) goto LAB_000c5a9a;
+  if (*(int *)(self + 0xe18) < 1) goto LAB_000c5a9a;
   iVar20 = iVar21 >> 2;
-  local_54 = (__typeof__(local_54))(local_4c);
-  local_4c[0] = 0x3f4ccccd;
-  puVar16 = (__typeof__(puVar16))(local_44);
+  local_54 = (__typeof__(local_54))(log_msg_2);
+  log_msg_2[0] = 0x3f4ccccd;
+  puVar16 = (__typeof__(puVar16))(log_msg);
   local_50 = (__typeof__(local_50))(local_54);
   if (0 < iVar20) {
     do {
-      iVar21 = FUN_000ace90((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 10)),(float *)((float *)(puVar16 + 0xb)));
+      iVar21 = Relocation_check_remove_area_ratio((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 10)),(float *)((float *)(puVar16 + 0xb)));
       if (iVar21 != 0) goto LAB_000c5a54;
-      iVar21 = FUN_000ace90((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 0x1e)),(float *)((float *)(puVar16 + 0x1f)));
+      iVar21 = Relocation_check_remove_area_ratio((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 0x1e)),(float *)((float *)(puVar16 + 0x1f)));
       if (iVar21 != 0) {
         puVar16 = (__typeof__(puVar16))(puVar16 + 0x14);
         goto LAB_000c5a54;
       }
-      iVar21 = FUN_000ace90((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 0x32)),(float *)((float *)(puVar16 + 0x33)));
+      iVar21 = Relocation_check_remove_area_ratio((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 0x32)),(float *)((float *)(puVar16 + 0x33)));
       if (iVar21 != 0) {
         puVar16 = (__typeof__(puVar16))(puVar16 + 0x28);
         goto LAB_000c5a54;
       }
-      iVar21 = FUN_000ace90((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 0x46)),(float *)((float *)(puVar16 + 0x47)));
+      iVar21 = Relocation_check_remove_area_ratio((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 0x46)),(float *)((float *)(puVar16 + 0x47)));
       if (iVar21 != 0) {
         puVar16 = (__typeof__(puVar16))(puVar16 + 0x3c);
         goto LAB_000c5a54;
@@ -23683,11 +23683,11 @@ LAB_000c58be:
   }
   if (iVar21 == 2) {
 LAB_000c5c5a:
-    iVar21 = FUN_000ace90((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 10)),(float *)((float *)(puVar16 + 0xb)));
+    iVar21 = Relocation_check_remove_area_ratio((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 10)),(float *)((float *)(puVar16 + 0xb)));
     if (iVar21 == 0) {
       puVar16 = (__typeof__(puVar16))(puVar16 + 0x14);
 LAB_000c5c0e:
-      iVar21 = FUN_000ace90((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 10)),(float *)((float *)(puVar16 + 0xb)));
+      iVar21 = Relocation_check_remove_area_ratio((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 10)),(float *)((float *)(puVar16 + 0xb)));
       if (iVar21 == 0) goto LAB_000c5a90;
     }
 LAB_000c5a54:
@@ -23696,14 +23696,14 @@ LAB_000c5a54:
         puVar17 = (__typeof__(puVar17))(puVar16);
         puVar18 = (__typeof__(puVar18))(puVar16 + 0x14);
         do {
-          while (iVar21 = FUN_000ace90((undefined4 *)(&local_54),(float *)((float *)(puVar18 + 10)),(float *)((float *)(puVar18 + 0xb))),
+          while (iVar21 = Relocation_check_remove_area_ratio((undefined4 *)(&local_54),(float *)((float *)(puVar18 + 10)),(float *)((float *)(puVar18 + 0xb))),
                 iVar21 != 0) {
             puVar18 = (__typeof__(puVar18))(puVar18 + 0x14);
             puVar16 = (__typeof__(puVar16))(puVar17);
             if (puVar18 == puVar27) goto LAB_000c5a8e;
           }
           puVar19 = (__typeof__(puVar19))(puVar18 + 0x14);
-          FUN_000c40c4((int)((int)puVar17),(int)((int)puVar18));
+          Relocation_pose_in_kidnap_window((int)((int)puVar17),(int)((int)puVar18));
           puVar16 = (__typeof__(puVar16))(puVar17 + 0x14);
           puVar17 = (__typeof__(puVar17))(puVar17 + 0x14);
           puVar18 = (__typeof__(puVar18))(puVar19);
@@ -23715,7 +23715,7 @@ LAB_000c5a8e:
   }
   else {
     if (iVar21 == 3) {
-      iVar21 = FUN_000ace90((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 10)),(float *)((float *)(puVar16 + 0xb)));
+      iVar21 = Relocation_check_remove_area_ratio((undefined4 *)(&local_50),(float *)((float *)(puVar16 + 10)),(float *)((float *)(puVar16 + 0xb)));
       if (iVar21 == 0) {
         puVar16 = (__typeof__(puVar16))(puVar16 + 0x14);
         goto LAB_000c5c5a;
@@ -23729,12 +23729,12 @@ LAB_000c5a90:
     local_40 = (__typeof__(local_40))(puVar27);
   }
 LAB_000c5a9a:
-  if (local_44 == puVar27) {
+  if (log_msg == puVar27) {
     uVar8 = 0;
   }
   else {
-    puVar16 = (__typeof__(puVar16))(local_44);
-    puVar17 = (__typeof__(puVar17))(local_44);
+    puVar16 = (__typeof__(puVar16))(log_msg);
+    puVar17 = (__typeof__(puVar17))(log_msg);
     while (puVar18 = (undefined4 *)(puVar16 + 0x14), puVar18 != puVar27) {
       pfVar1 = (__typeof__(pfVar1))((float *)(puVar16 + 0x1c));
       pfVar2 = (__typeof__(pfVar2))((float *)(puVar16 + 0x1e));
@@ -23743,12 +23743,12 @@ LAB_000c5a9a:
         puVar17 = (__typeof__(puVar17))(puVar18);
       }
     }
-    ceres_24f8a8((undefined4 *)(local_4c),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                  (undefined4)(0xbc6));
-    poVar6 = (__typeof__(poVar6))((ostream *)ceres_24ffcc((int)((int)local_4c)));
-    std__operator(poVar6," select best matched_area");
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
+    std__operator(log_stream," select best matched_area");
     uVar8 = 1;
-    ceres_24ff84((undefined4 *)(local_4c));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
     uVar10 = puVar17[1];
     uVar9 = puVar17[8];
     uVar23 = puVar17[0xc];
@@ -23789,7 +23789,7 @@ LAB_000c5a9a:
     param_9[0xe] = uVar9;
     param_9[0xf] = uVar10;
     param_9[0x10] = uVar11;
-    puVar27 = (__typeof__(puVar27))(local_44);
+    puVar27 = (__typeof__(puVar27))(log_msg);
   }
   if (puVar27 != (undefined4 *)0x0) {
     operator_delete(puVar27);
@@ -23798,8 +23798,8 @@ LAB_000c5a9a:
   return uVar8;
 }
 
-// ---- FUN_000c5cd4 @ 0xc5cd4 [between]
-void FUN_000c5cd4(int param_1,int param_2,uint param_3,undefined4 *param_4)
+// ---- heap_adjust_poses_4 @ 0xc5cd4 [between]
+void heap_adjust_poses_4(int param_1,int param_2,uint param_3,undefined4 *param_4)
 
 {
   int iVar1;
@@ -23831,14 +23831,14 @@ void FUN_000c5cd4(int param_1,int param_2,uint param_3,undefined4 *param_4)
         iVar7 = iVar1;
         iVar3 = iVar2;
       }
-      FUN_000c40c4((int)(param_1 + iVar5),(int)(iVar3));
+      Relocation_pose_in_kidnap_window((int)(param_1 + iVar5),(int)(iVar3));
     } while (iVar7 < iVar4);
     iVar4 = iVar3;
     if ((param_3 & 1) == 0) goto LAB_000c5d5a;
   }
   else {
     if ((param_3 & 1) != 0) {
-      FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(param_4));
+      candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(param_4));
       iVar4 = param_1 + param_2 * 0x50;
       goto LAB_000c5dae;
     }
@@ -23849,10 +23849,10 @@ LAB_000c5d5a:
     if (iVar7 == (int)(param_3 - 2) / 2) {
       iVar7 = iVar7 * 2 + 1;
       iVar4 = param_1 + iVar7 * 0x50;
-      FUN_000c40c4((int)(iVar3),(int)(iVar4));
+      Relocation_pose_in_kidnap_window((int)(iVar3),(int)(iVar4));
     }
   }
-  FUN_000bdea0((undefined4 *)(auStack_90),(undefined4 *)(local_2c));
+  candidate_pose_copy((undefined4 *)(auStack_90),(undefined4 *)(local_2c));
   if (param_2 < iVar7) {
     fVar8 = local_70 * local_68;
     while( true ) {
@@ -23860,19 +23860,19 @@ LAB_000c5d5a:
       iVar3 = param_1 + iVar5 * 0x50;
       if (*(float *)(iVar3 + 0x20) * *(float *)(iVar3 + 0x28) <= fVar8) break;
       iVar4 = param_1 + iVar5 * 0x50;
-      FUN_000c40c4((int)(param_1 + iVar7 * 0x50),(int)(iVar4));
+      Relocation_pose_in_kidnap_window((int)(param_1 + iVar7 * 0x50),(int)(iVar4));
       if (iVar5 <= param_2) break;
       fVar8 = local_70 * local_68;
       iVar7 = iVar5;
     }
   }
 LAB_000c5dae:
-  FUN_000c40c4((int)(iVar4),(int)((int)auStack_90));
+  Relocation_pose_in_kidnap_window((int)(iVar4),(int)((int)auStack_90));
   return;
 }
 
-// ---- FUN_000c5e3c @ 0xc5e3c [between]
-void FUN_000c5e3c(undefined4 *param_1,undefined4 param_2,undefined8 *param_3,int param_4,
+// ---- sort_poses_introsort_4 @ 0xc5e3c [between]
+void sort_poses_introsort_4(undefined4 *param_1,undefined4 param_2,undefined8 *param_3,int param_4,
                  undefined1 param_5)
 
 {
@@ -23936,23 +23936,23 @@ LAB_000c5e84:
         if (fVar18 < fVar16) goto LAB_000c5ef8;
         if (fVar18 < fVar21) goto LAB_000c616a;
 LAB_000c6164:
-        FUN_000bdea0((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
+        candidate_pose_copy((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
       }
       else {
         if (fVar18 < fVar21) goto LAB_000c6164;
         if (fVar18 < fVar16) {
 LAB_000c616a:
-          FUN_000bdea0((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
-          FUN_000c40c4((int)((int)param_1),(int)((int)(puVar9 + -10)));
-          FUN_000c40c4((int)((int)(puVar9 + -10)),(int)((int)&local_100));
+          candidate_pose_copy((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
+          Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)(puVar9 + -10)));
+          Relocation_pose_in_kidnap_window((int)((int)(puVar9 + -10)),(int)((int)&local_100));
           goto LAB_000c5f10;
         }
 LAB_000c5ef8:
-        FUN_000bdea0((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
+        candidate_pose_copy((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(param_1));
         puVar2 = (__typeof__(puVar2))(local_58);
       }
-      FUN_000c40c4((int)((int)param_1),(int)((int)puVar2));
-      FUN_000c40c4((int)((int)puVar2),(int)((int)&local_100));
+      Relocation_pose_in_kidnap_window((int)((int)param_1),(int)((int)puVar2));
+      Relocation_pose_in_kidnap_window((int)((int)puVar2),(int)((int)&local_100));
 LAB_000c5f10:
       fVar16 = BITCAST(float, param_1[8]) * BITCAST(float, param_1[10]);
       puVar2 = (__typeof__(puVar2))(local_54);
@@ -24028,10 +24028,10 @@ LAB_000c6056:
     iVar3 = (int)(uVar10 - 2) >> 1;
     puVar2 = (__typeof__(puVar2))(param_1 + iVar3 * 0x14);
     while( true ) {
-      FUN_000bdea0((undefined4 *)(auStack_b0),(undefined4 *)(puVar2));
-      FUN_000bdea0((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(auStack_b0));
+      candidate_pose_copy((undefined4 *)(auStack_b0),(undefined4 *)(puVar2));
+      candidate_pose_copy((undefined4 *)((undefined4 *)&local_100),(undefined4 *)(auStack_b0));
       puVar2 = (__typeof__(puVar2))(puVar2 + -0x14);
-      FUN_000c5cd4((int)((int)param_1),(int)(iVar3),(uint)(uVar10),(undefined4 *)((undefined4 *)&local_100));
+      heap_adjust_poses_4((int)((int)param_1),(int)(iVar3),(uint)(uVar10),(undefined4 *)((undefined4 *)&local_100));
       if (iVar3 == 0) break;
       iVar3 = iVar3 + -1;
     }
@@ -24050,7 +24050,7 @@ LAB_000c6056:
       uVar8 = *(undefined4 *)(param_3 + -5);
       uVar7 = *(undefined4 *)((int)param_3 + -0x24);
       uVar5 = *(undefined4 *)(param_3 + -4);
-      FUN_000c40c4((int)((int)puVar9),(int)((int)param_1));
+      Relocation_pose_in_kidnap_window((int)((int)puVar9),(int)((int)param_1));
       local_f0 = CONCAT44(uStack_9c,local_a0);
       local_c8 = local_4c;
       local_c4 = local_50;
@@ -24063,7 +24063,7 @@ LAB_000c6056:
       local_d4 = uVar7;
       local_d0 = uVar5;
       local_cc = uVar1;
-      FUN_000c5cd4((int)((int)param_1),(int)(0),(uint)(((int)puVar9 - (int)param_1 >> 4) * -0x33333333),
+      heap_adjust_poses_4((int)((int)param_1),(int)(0),(uint)(((int)puVar9 - (int)param_1 >> 4) * -0x33333333),
                    (undefined4 *)((undefined4 *)&local_100));
       param_3 = (__typeof__(param_3))(puVar9);
     } while (0x9f < (int)puVar9 - (int)param_1);
@@ -24071,7 +24071,7 @@ LAB_000c6056:
   return;
 LAB_000c6032:
   local_4c = param_4;
-  FUN_000c5e3c((undefined4 *)((undefined4 *)param_3),(undefined4)(puVar2),(undefined8 *)(puVar9),(int)(param_4),(undefined1)((undefined1)local_50));
+  sort_poses_introsort_4((undefined4 *)((undefined4 *)param_3),(undefined4)(puVar2),(undefined8 *)(puVar9),(int)(param_4),(undefined1)((undefined1)local_50));
   iVar3 = (int)param_3 - (int)param_1;
   if (iVar3 < 0x550) {
     return;
@@ -24081,11 +24081,11 @@ LAB_000c6032:
   goto LAB_000c5e84;
 }
 
-// ---- FUN_000c6188 @ 0xc6188 [anchor]
+// ---- Relocation_CalcLaserPosition @ 0xc6188 [anchor]
 /* WARNING: Removing unreachable block (ram,0x000c63de) */
 /* WARNING: Type propagation algorithm not settling */
 
-uint FUN_000c6188(int param_1,void *param_2,byte param_3,int param_4,int param_5,int *param_6,
+uint Relocation_CalcLaserPosition(int self,void *param_2,byte param_3,int param_4,int param_5,int *param_6,
                  float *param_7,undefined4 param_8)
 
 {
@@ -24099,7 +24099,7 @@ uint FUN_000c6188(int param_1,void *param_2,byte param_3,int param_4,int param_5
   int iVar8;
   undefined4 *puVar9;
   void *pvVar10;
-  undefined1 *puVar11;
+  undefined1 *comm_vslam;
   double *******pppppppdVar12;
   double *******extraout_r1 = 0; /* register value undefined in the original */
   undefined4 extraout_r1_00 = 0; /* register value undefined in the original */
@@ -24131,7 +24131,7 @@ uint FUN_000c6188(int param_1,void *param_2,byte param_3,int param_4,int param_5
   float fVar31;
   double ******ppppppdVar32;
   double dVar33;
-  longlong lVar34;
+  longlong t_now_5;
   ulonglong uVar35;
   double local_200;
   double local_1f8;
@@ -24144,18 +24144,18 @@ uint FUN_000c6188(int param_1,void *param_2,byte param_3,int param_4,int param_5
   undefined4 local_1a0;
   undefined4 uStack_19c;
   float *local_17c;
-  undefined8 local_178;
-  undefined8 local_170;
-  undefined8 local_168;
-  void **local_160;
-  void **local_15c;
-  undefined8 local_158;
-  undefined8 local_150;
+  undefined8 t_now_4;
+  undefined8 t_now_3;
+  undefined8 t_now_2;
+  void **log_msg_15;
+  void **log_msg_14;
+  undefined8 t_now;
+  undefined8 t_end;
   void **local_148;
   double *******local_144;
-  double *******local_140;
+  double *******log_msg_13;
   ulonglong *local_13c;
-  undefined8 local_138;
+  undefined8 t_start;
   void *local_130;
   uint local_12c;
   undefined8 local_128;
@@ -24164,17 +24164,17 @@ uint FUN_000c6188(int param_1,void *param_2,byte param_3,int param_4,int param_5
   float local_118;
   int *local_114;
   double ******local_110;
-  undefined4 auStack_10c [2];
-  undefined4 auStack_104 [2];
-  undefined4 auStack_fc [2];
-  undefined4 auStack_f4 [2];
-  undefined4 auStack_ec [2];
-  undefined4 auStack_e4 [2];
-  undefined4 auStack_dc [2];
-  undefined4 auStack_d4 [2];
-  float local_cc [2];
-  float local_c4 [2];
-  float local_bc [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_6 [2];
+  undefined4 log_msg_4 [2];
+  undefined4 log_msg_5 [2];
+  undefined4 log_msg_7 [2];
+  undefined4 log_msg_8 [2];
+  undefined4 log_msg_9 [2];
+  float log_msg_10 [2];
+  float log_msg_11 [2];
+  float log_msg_12 [2];
   double ******local_b4 [2];
   void *local_ac;
   int local_a8;
@@ -24187,168 +24187,168 @@ uint FUN_000c6188(int param_1,void *param_2,byte param_3,int param_4,int param_5
   double *******local_88;
   double *******local_84;
   double *******local_80;
-  undefined8 *local_7c;
+  undefined8 *log_msg_16;
   undefined8 *local_78;
   undefined4 local_74;
   double ******local_70;
   double ******local_6c;
   undefined4 local_68;
   undefined4 local_64;
-  ulonglong *local_60;
+  ulonglong *log_msg;
   undefined4 local_5c;
   ulonglong local_58;
   undefined4 local_50;
   
   fVar31 = 0.46;
-  if (0 < *(int *)(param_1 + 0xe18)) {
+  if (0 < *(int *)(self + 0xe18)) {
     fVar31 = 0.48;
   }
   local_130 = (__typeof__(local_130))(param_2);
-  ceres_24f8a8((undefined4 *)(&local_60),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x825));
-  poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_60)));
+  poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar7,"global_min_score=",0x11);
   poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)fVar31));
   std____ostream_insert_char_std__char_traits_char(poVar7,", xscore=",9);
   std__ostream___M_insert_double((double)fVar31);
-  ceres_24ff84((undefined4 *)(&local_60));
-  local_138 = FUN_0004be44();
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  t_start = now_ms();
   if (param_4 == 0) {
-    ceres_24f8a8((undefined4 *)(&local_60),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
+    glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                  ,(undefined4)(0x82a));
-    poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_60)));
+    poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
     std__operator(poVar7,"Relocation::CalcLaserPosition invalid");
-    ceres_24ff84((undefined4 *)(&local_60));
+    glog_LogMessage_dtor((undefined4 *)(&log_msg));
     return 0;
   }
-  ceres_24f8a8((undefined4 *)(&local_60),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x832));
-  poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_60)));
+  poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar7,"Relocation::CalcLaserPosition exception=",0x28);
   std__ostream___M_insert_bool(SUB41(poVar7,0));
-  ceres_24ff84((undefined4 *)(&local_60));
-  FUN_000ad0b4((uint *)((uint *)&local_60),(char *)("Relocation::CalcPosition begin"));
-  FUN_0004ad6c((undefined4 *)(&local_60));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  std_string_from_cstr_4((uint *)((uint *)&log_msg),(char *)("Relocation::CalcPosition begin"));
+  log_process_memory_status((undefined4 *)(&log_msg));
   local_13c = (__typeof__(local_13c))(&local_58);
-  if (local_60 != local_13c) {
-    operator_delete(local_60);
+  if (log_msg != local_13c) {
+    operator_delete(log_msg);
   }
-  __mutex = (__typeof__(__mutex))((pthread_mutex_t *)(param_1 + 0xd14));
-  FUN_000294b0((pthread_mutex_t *)(__mutex));
+  __mutex = (__typeof__(__mutex))((pthread_mutex_t *)(self + 0xd14));
+  mutex_lock_or_throw((pthread_mutex_t *)(__mutex));
   iVar8 = cartographer_205c38((int)(param_5));
   if (iVar8 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_10c),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x83d));
-    poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_10c)));
+    poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
     std__operator(poVar7," empty gridmap");
-    ceres_24ff84((undefined4 *)(auStack_10c));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
     local_12c = 0;
     pthread_mutex_unlock(__mutex);
     return local_12c;
   }
-  FUN_000b3e80((undefined4 *)(&local_120));
+  ProbabilityGrid_new((undefined4 *)(&local_120));
   local_128 = CONCAT44(PARTIAL4(local_128,4),__pthread_key_create);
   pthread_mutex_unlock(__mutex);
-  local_150 = FUN_0004be44();
-  FUN_000294b0((pthread_mutex_t *)(__mutex));
-  local_12c = (uint)*(byte *)(param_1 + 0xd30);
+  t_end = now_ms();
+  mutex_lock_or_throw((pthread_mutex_t *)(__mutex));
+  local_12c = (uint)*(byte *)(self + 0xd30);
   if (local_12c == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_104),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x847));
-    poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_104)));
+    poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
     std__operator(poVar7," user cancel");
-    ceres_24ff84((undefined4 *)(auStack_104));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_3));
     if ((double *******)local_128 != (double *******)0x0) {
       pthread_mutex_unlock(__mutex);
     }
     goto LAB_000c63ce;
   }
-  if ((*(char *)(param_1 + 0xda9) == '\0') &&
-     ((uint)(*(int *)(param_1 + 0x47bc) - *(int *)(param_1 + 0x47b8)) < 0x40)) {
+  if ((*(char *)(self + 0xda9) == '\0') &&
+     ((uint)(*(int *)(self + 0x47bc) - *(int *)(self + 0x47b8)) < 0x40)) {
     local_50 = 6;
   }
   else {
     local_50 = 3;
   }
   local_58 = 0x400921fb60000000;
-  local_60 = (__typeof__(local_60))((ulonglong *)0x0);
+  log_msg = (__typeof__(log_msg))((ulonglong *)0x0);
   local_5c = 0x3ff00000;
   puVar9 = (__typeof__(puVar9))(operator_new(0x70));
-  cartographer_20bac4((undefined4 *)(puVar9),(int)((int)local_120),(undefined4 *)(&local_60));
-  pvVar10 = (__typeof__(pvVar10))(*(void **)(param_1 + 0xd2c));
-  *(undefined4 **)(param_1 + 0xd2c) = (__typeof__(*(undefined4 **)(param_1 + 0xd2c)))(puVar9);
+  cartographer_20bac4((undefined4 *)(puVar9),(int)((int)local_120),(undefined4 *)(&log_msg));
+  pvVar10 = (__typeof__(pvVar10))(*(void **)(self + 0xd2c));
+  *(undefined4 **)(self + 0xd2c) = (__typeof__(*(undefined4 **)(self + 0xd2c)))(puVar9);
   if (pvVar10 != (void *)0x0) {
-    FUN_000acf64((void *)(pvVar10));
+    ProbabilityGrid_deleting_dtor((void *)(pvVar10));
   }
   if ((double *******)local_128 != (double *******)0x0) {
     pthread_mutex_unlock(__mutex);
   }
-  local_158 = FUN_0004be44();
+  t_now = now_ms();
   local_148 = (__typeof__(local_148))(&local_ac);
-  FUN_000b54dc((undefined4 *)(local_148),(undefined4)(param_1),(int)((int)local_130));
+  Relocation_ranges_to_point_cloud((undefined4 *)(local_148),(undefined4)(self),(int)((int)local_130));
   piVar18 = (__typeof__(piVar18))(local_120);
   if ((uint)((local_a8 - (int)local_ac >> 2) * -0x55555555) < 0x14) {
     local_12c = 0;
   }
   else {
-    local_12c = FUN_000ae6b0((undefined4)(param_1),(int *)(local_120));
+    local_12c = Relocation_grid_known_cells_ratio((undefined4)(self),(int *)(local_120));
     if (local_12c == 0) {
-      ceres_24f8a8((undefined4 *)(auStack_f4),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x881));
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_f4)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
       std__operator(poVar7,"check map quality failed!");
-      ceres_24ff84((undefined4 *)(auStack_f4));
-      ceres_24f8a8((undefined4 *)(auStack_ec),
+      glog_LogMessage_dtor((undefined4 *)(log_msg_4));
+      glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x89b));
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_ec)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
       std__operator(poVar7,"Relocation::CalcLaserPosition area fail");
-      ceres_24ff84((undefined4 *)(auStack_ec));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_5));
     }
     else {
-      ceres_24f8a8((undefined4 *)(auStack_fc),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_6),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x87d));
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_fc)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
       std__operator(poVar7,"check map quality good!");
-      ceres_24ff84((undefined4 *)(auStack_fc));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_6));
       local_11c = (__typeof__(local_11c))((double ******)0x0);
       if (local_120 != (int *)0x0) {
         (**(code **)(*local_120 + 4))(local_120);
       }
-      local_168 = FUN_0004be44();
+      t_now_2 = now_ms();
       local_1b0 = 0;
       uStack_1ac = 0;
       local_1a8 = 0;
       uStack_1a4 = 0;
       local_1a0 = 0;
       uStack_19c = 0;
-      FUN_0004be44();
-      FUN_0004be44();
-      ceres_24f8a8((undefined4 *)(auStack_e4),
+      now_ms();
+      now_ms();
+      glog_LogMessage_ctor((undefined4 *)(log_msg_7),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x8ac));
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_e4)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
       std__operator(poVar7,"Relocation::CalcLaserPosition global match");
-      ceres_24ff84((undefined4 *)(auStack_e4));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_7));
       local_a0 = (__typeof__(local_a0))((void *)0x0);
       local_9c = (__typeof__(local_9c))((void *)0x0);
       local_98 = 0;
       local_94 = (__typeof__(local_94))((void *)0x0);
       local_90 = 0;
       local_8c = 0;
-      if (*(char *)(param_1 + 0xda9) == '\0') {
+      if (*(char *)(self + 0xda9) == '\0') {
         dVar33 = 1000000.0;
         PARTIAL4(local_128,0) = (double *******)((double *******)0x0);
       }
-      else if (*(char *)(param_1 + 0xdaa) == '\0') {
+      else if (*(char *)(self + 0xdaa) == '\0') {
         dVar33 = 1000000.0;
         PARTIAL4(local_128,0) = (double *******)((double *******)0x0);
       }
       else {
-        puVar11 = (__typeof__(puVar11))(FUN_0002a36c());
-        uVar20 = FUN_0006945c((int)((int)puVar11));
+        comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+        uVar20 = CommVSLAM_get_field_0x2780_6945c((int)((int)comm_vslam));
         if (uVar20 == 3) {
           dVar33 = 1.0;
-          if (*(char *)(param_1 + 0x47a2) != '\0') {
+          if (*(char *)(self + 0x47a2) != '\0') {
             dVar33 = 0.5;
           }
         }
@@ -24362,41 +24362,41 @@ uint FUN_000c6188(int param_1,void *param_2,byte param_3,int param_4,int param_5
             dVar33 = 1000000.0;
           }
         }
-        PARTIAL4(local_128,0) = (double *******)((double *******)(param_1 + 0xdb0));
-        ceres_24f8a8((undefined4 *)(auStack_dc),
+        PARTIAL4(local_128,0) = (double *******)((double *******)(self + 0xdb0));
+        glog_LogMessage_ctor((undefined4 *)(log_msg_8),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x8bf)
                     );
-        poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_dc)));
+        poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_8)));
         std____ostream_insert_char_std__char_traits_char(poVar7,"kidnap_pose=(",0xd);
-        poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(*(double *)(param_1 + 0xdb0)));
+        poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(*(double *)(self + 0xdb0)));
         std____ostream_insert_char_std__char_traits_char(poVar7,", ",2);
-        poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(*(double *)(param_1 + 0xdb8)));
+        poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(*(double *)(self + 0xdb8)));
         std____ostream_insert_char_std__char_traits_char(poVar7,", ",2);
-        poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(*(double *)(param_1 + 0xdc0)));
+        poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(*(double *)(self + 0xdc0)));
         std____ostream_insert_char_std__char_traits_char(poVar7,"), search_linear_win=",0x15);
         std__ostream___M_insert_double(dVar33);
-        ceres_24ff84((undefined4 *)(auStack_dc));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_8));
       }
-      if (*(int *)(param_1 + 0x47b8) != *(int *)(param_1 + 0x47bc)) {
+      if (*(int *)(self + 0x47b8) != *(int *)(self + 0x47bc)) {
         dVar33 = 0.5;
       }
-      ceres_24f8a8((undefined4 *)(auStack_d4),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_9),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x8cd));
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_d4)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_9)));
       std____ostream_insert_char_std__char_traits_char(poVar7,"win, linear=",0xc);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(dVar33));
       std____ostream_insert_char_std__char_traits_char(poVar7,", angular=",10);
       std__ostream___M_insert_double(3.141592653589793);
-      ceres_24ff84((undefined4 *)(auStack_d4));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_9));
       ppvVar14 = (__typeof__(ppvVar14))(&local_94);
-      local_15c = (__typeof__(local_15c))(&local_a0);
-      local_160 = (__typeof__(local_160))(ppvVar14);
-      local_12c = cartographer_20e39c((int)(*(int *)(param_1 + 0xd2c)),(undefined4)(local_148),(undefined4)(&local_118),(undefined4)(&local_1b0),
-                                      (undefined4)(local_15c),(undefined4)(ppvVar14),(byte)(1),(double *)((double *)(double *******)local_128),
-                                      (int *)((int *)(param_1 + 0x47b8)));
-      local_170 = FUN_0004be44();
+      log_msg_14 = (__typeof__(log_msg_14))(&local_a0);
+      log_msg_15 = (__typeof__(log_msg_15))(ppvVar14);
+      local_12c = cartographer_20e39c((int)(*(int *)(self + 0xd2c)),(undefined4)(local_148),(undefined4)(&local_118),(undefined4)(&local_1b0),
+                                      (undefined4)(log_msg_14),(undefined4)(ppvVar14),(byte)(1),(double *)((double *)(double *******)local_128),
+                                      (int *)((int *)(self + 0x47b8)));
+      t_now_3 = now_ms();
       if (local_11c == (double ******)0x0) {
-        FUN_000b3e80((undefined4 *)(&local_114));
+        ProbabilityGrid_new((undefined4 *)(&local_114));
         (**(code **)(*local_114 + 0x10))(&local_110,local_114);
         ppppppdVar4 = (__typeof__(ppppppdVar4))(local_110);
         ppppppdVar32 = (__typeof__(ppppppdVar32))(local_11c);
@@ -24408,21 +24408,21 @@ uint FUN_000c6188(int param_1,void *param_2,byte param_3,int param_4,int param_5
         }
         (**(code **)(*local_114 + 4))(local_114);
       }
-      local_178 = FUN_0004be44();
+      t_now_4 = now_ms();
       if (local_12c != 0) {
-        ppvVar14 = (__typeof__(ppvVar14))(local_160);
-        local_12c = FUN_000c569c((int)(param_1),(int *)((int *)&local_11c),(int)((int)local_130),(int *)((int *)local_148),
-                                 (int *)((int *)local_15c),(int *)((int *)local_160),(undefined4 *)(&local_1b0),(undefined4 *)(&local_118),
-                                 (undefined4 *)((undefined4 *)(param_1 + 0x590)),(byte)(param_3));
+        ppvVar14 = (__typeof__(ppvVar14))(log_msg_15);
+        local_12c = Relocation_select_best_pose((int)(self),(int *)((int *)&local_11c),(int)((int)local_130),(int *)((int *)local_148),
+                                 (int *)((int *)log_msg_14),(int *)((int *)log_msg_15),(undefined4 *)(&local_1b0),(undefined4 *)(&local_118),
+                                 (undefined4 *)((undefined4 *)(self + 0x590)),(byte)(param_3));
       }
-      if ((local_a0 != local_9c) && (*(char *)(param_1 + 0xda9) == '\0')) {
+      if ((local_a0 != local_9c) && (*(char *)(self + 0xda9) == '\0')) {
         local_88 = (__typeof__(local_88))((double *******)0x0);
         local_84 = (__typeof__(local_84))(local_88);
         local_80 = (__typeof__(local_80))(local_88);
         if ((uint)((int)local_9c - (int)local_a0) >> 5 == 0) {
           PARTIAL4(local_128,0) = (double *******)((double *******)&local_88);
 LAB_000c73aa:
-          local_7c = (__typeof__(local_7c))((undefined8 *)0x0);
+          log_msg_16 = (__typeof__(log_msg_16))((undefined8 *)0x0);
           local_78 = (__typeof__(local_78))((undefined8 *)0x0);
           local_74 = 0;
           local_70 = (__typeof__(local_70))((double ******)0x0);
@@ -24434,16 +24434,16 @@ LAB_000c7044:
           if (local_6c != local_70) {
             iVar24 = (int)local_6c - (int)local_70;
             iVar8 = iVar24 >> 4;
-            FUN_000c4944((undefined4 *)(local_70),(undefined4)(iVar8),(undefined8 *)((undefined8 *)local_6c),
+            sort_poses_introsort((undefined4 *)(local_70),(undefined4)(iVar8),(undefined8 *)((undefined8 *)local_6c),
                          (int)((0x1f - LZCOUNT(iVar8 * -0x33333333)) * 2),(undefined1)(0));
             if (iVar24 < 0x550) {
-              FUN_000c462c((int)((int)ppppppdVar32),(undefined4)(extraout_r1_01),(int)((int)ppppppdVar4));
+              insertion_sort_poses_2((int)((int)ppppppdVar32),(undefined4)(extraout_r1_01),(int)((int)ppppppdVar4));
             }
             else {
               ppppppdVar25 = (__typeof__(ppppppdVar25))(ppppppdVar32 + 0x140);
-              FUN_000c462c((int)((int)ppppppdVar32),(undefined4)(extraout_r1_01),(int)((int)ppppppdVar25));
+              insertion_sort_poses_2((int)((int)ppppppdVar32),(undefined4)(extraout_r1_01),(int)((int)ppppppdVar25));
               for (; ppppppdVar4 != ppppppdVar25; ppppppdVar25 = (double ******)(ppppppdVar25 + 0x14)) {
-                FUN_000c4448((undefined8 *)((undefined8 *)ppppppdVar25));
+                unguarded_linear_insert_poses((undefined8 *)((undefined8 *)ppppppdVar25));
               }
             }
           }
@@ -24459,31 +24459,31 @@ LAB_000c7044:
             local_1f8 = pdVar26[1];
             local_1f0 = pdVar26[2];
             local_1e0 = *(undefined4 *)((int)local_94 + uVar20 * 4);
-            FUN_000bdefc((int *)((int *)(double *******)local_128),(undefined4 *)((undefined4 *)&local_200));
+            vector_candidate_pose_realloc_insert((int *)((int *)(double *******)local_128),(undefined4 *)((undefined4 *)&local_200));
             pppppppdVar3 = (__typeof__(pppppppdVar3))(local_88);
             uVar20 = uVar20 + 1;
           } while (uVar20 < (uint)((int)local_9c - (int)local_a0 >> 5));
           if (local_84 == local_88) goto LAB_000c73aa;
           iVar8 = (int)local_84 - (int)local_88;
-          local_140 = (__typeof__(local_140))(local_84);
-          FUN_000c4c90((undefined4 *)(local_88),(undefined4)(local_84),(undefined8 *)((undefined8 *)local_84),
+          log_msg_13 = (__typeof__(log_msg_13))(local_84);
+          sort_poses_introsort_2((undefined4 *)(local_88),(undefined4)(local_84),(undefined8 *)((undefined8 *)local_84),
                        (int)((0x1f - LZCOUNT((iVar8 >> 4) * -0x33333333)) * 2),(undefined1)(0));
           if (iVar8 < 0x550) {
-            FUN_000c50f4((int)((int)pppppppdVar3),(undefined4)(local_140),(int)((int)local_140));
+            insertion_sort_poses_4((int)((int)pppppppdVar3),(undefined4)(log_msg_13),(int)((int)log_msg_13));
 LAB_000c7156:
             iVar8 = (int)local_84 - (int)local_88;
           }
           else {
             pppppppdVar21 = (__typeof__(pppppppdVar21))(pppppppdVar3 + 0x140);
-            FUN_000c50f4((int)((int)pppppppdVar3),(undefined4)(local_140),(int)((int)pppppppdVar21));
-            pppppppdVar3 = (__typeof__(pppppppdVar3))(local_140);
-            pppppppdVar12 = (__typeof__(pppppppdVar12))(local_140);
+            insertion_sort_poses_4((int)((int)pppppppdVar3),(undefined4)(log_msg_13),(int)((int)pppppppdVar21));
+            pppppppdVar3 = (__typeof__(pppppppdVar3))(log_msg_13);
+            pppppppdVar12 = (__typeof__(pppppppdVar12))(log_msg_13);
             uVar13 = extraout_r2;
             uVar15 = extraout_r3;
-            if (local_140 == pppppppdVar21) goto LAB_000c7156;
+            if (log_msg_13 == pppppppdVar21) goto LAB_000c7156;
             do {
               pppppppdVar22 = (__typeof__(pppppppdVar22))(pppppppdVar21 + 0x14);
-              FUN_000c4880((undefined4 *)(pppppppdVar21),(undefined4)(pppppppdVar12),(undefined4)(uVar13),(undefined4)(uVar15));
+              move_median_poses((undefined4 *)(pppppppdVar21),(undefined4)(pppppppdVar12),(undefined4)(uVar13),(undefined4)(uVar15));
               pppppppdVar12 = (__typeof__(pppppppdVar12))(extraout_r1);
               uVar13 = extraout_r2_00;
               uVar15 = extraout_r3_00;
@@ -24499,11 +24499,11 @@ LAB_000c7156:
           if (uVar20 == 0) goto LAB_000c73aa;
           iVar8 = 0;
           uVar20 = 0;
-          local_140 = (__typeof__(local_140))(&local_11c);
+          log_msg_13 = (__typeof__(log_msg_13))(&local_11c);
           do {
             pdVar26 = (__typeof__(pdVar26))((double *)((int)local_88 + iVar8));
             ppvVar14 = (__typeof__(ppvVar14))((void **)((int)pdVar26 + 0x2c));
-            FUN_000ba9d0((int)(param_1),(int *)((int *)local_140),(int)((int)local_130),(double *)(pdVar26),(float *)((float *)(pdVar26 + 5)),
+            Relocation_match_area_score((int)(self),(int *)((int *)log_msg_13),(int)((int)local_130),(double *)(pdVar26),(float *)((float *)(pdVar26 + 5)),
                          (float *)((float *)ppvVar14),(undefined1)((char)uVar20 + -0x18));
             uVar20 = uVar20 + 1;
             iVar8 = iVar8 + 0x50;
@@ -24511,7 +24511,7 @@ LAB_000c7156:
           } while (uVar20 < uVar16);
           iVar8 = 0;
           ppppppdVar32 = (__typeof__(ppppppdVar32))(local_88[8]);
-          local_7c = (__typeof__(local_7c))((undefined8 *)0x0);
+          log_msg_16 = (__typeof__(log_msg_16))((undefined8 *)0x0);
           local_78 = (__typeof__(local_78))((undefined8 *)0x0);
           local_74 = 0;
           local_70 = (__typeof__(local_70))((double ******)0x0);
@@ -24535,29 +24535,29 @@ LAB_000c7156:
                 bVar2 = (byte)(uVar16 >> 0x18);
                 if (!(bool)(bVar2 >> 6 & 1) && bVar2 >> 7 == ((byte)(in_fpscr >> 0x1c) & 1))
                 goto LAB_000c6792;
-                FUN_000b5a60((int *)((int *)&local_70),(undefined4 *)(puVar9));
+                vector_scored_pose_push_back((int *)((int *)&local_70),(undefined4 *)(puVar9));
               }
               else {
 LAB_000c6792:
-                FUN_000b5a60((int *)((int *)&local_7c),(undefined4 *)(puVar9));
+                vector_scored_pose_push_back((int *)((int *)&log_msg_16),(undefined4 *)(puVar9));
               }
               puVar6 = (__typeof__(puVar6))(local_78);
-              puVar5 = (__typeof__(puVar5))(local_7c);
+              puVar5 = (__typeof__(puVar5))(log_msg_16);
               uVar20 = uVar20 + 1;
               iVar8 = iVar8 + 0x50;
             } while (uVar20 < (uint)(((int)local_84 - (int)local_88 >> 4) * -0x33333333));
-            if (local_78 != local_7c) {
-              iVar8 = (int)local_78 - (int)local_7c;
-              FUN_000c5e3c((undefined4 *)((undefined4 *)local_7c),(undefined4)(local_88),(undefined8 *)(local_78),
+            if (local_78 != log_msg_16) {
+              iVar8 = (int)local_78 - (int)log_msg_16;
+              sort_poses_introsort_4((undefined4 *)((undefined4 *)log_msg_16),(undefined4)(local_88),(undefined8 *)(local_78),
                            (int)((0x1f - LZCOUNT((iVar8 >> 4) * -0x33333333)) * 2),(undefined1)(0));
               if (iVar8 < 0x550) {
-                FUN_000c451c((int)((int)puVar5),(undefined4)(extraout_r1_00),(int)((int)puVar6));
+                insertion_sort_poses((int)((int)puVar5),(undefined4)(extraout_r1_00),(int)((int)puVar6));
               }
               else {
                 puVar23 = (__typeof__(puVar23))(puVar5 + 0xa0);
-                FUN_000c451c((int)((int)puVar5),(undefined4)(extraout_r1_00),(int)((int)puVar23));
+                insertion_sort_poses((int)((int)puVar5),(undefined4)(extraout_r1_00),(int)((int)puVar23));
                 for (; puVar6 != puVar23; puVar23 = (undefined8 *)(puVar23 + 10)) {
-                  FUN_000c4448((undefined8 *)(puVar23));
+                  unguarded_linear_insert_poses((undefined8 *)(puVar23));
                 }
               }
             }
@@ -24565,22 +24565,22 @@ LAB_000c6792:
           }
         }
         pppppppdVar3 = (__typeof__(pppppppdVar3))((double *******)local_128);
-        FUN_000c0b14((int *)((int *)(double *******)local_128),(int *)((int *)&local_7c));
-        FUN_000c4120((undefined4 *)(pppppppdVar3),(undefined4)(local_70),(undefined4 *)(local_84),(undefined4)(local_6c),(undefined4 *)(local_70),(undefined4)(ppvVar14),(undefined4 *)(local_6c));
-        local_60 = (__typeof__(local_60))((ulonglong *)0x0);
+        vector_candidate_pose_assign((int *)((int *)(double *******)local_128),(int *)((int *)&log_msg_16));
+        vector_candidate_pose_range_insert((undefined4 *)(pppppppdVar3),(undefined4)(local_70),(undefined4 *)(local_84),(undefined4)(local_6c),(undefined4 *)(local_70),(undefined4)(ppvVar14),(undefined4 *)(local_6c));
+        log_msg = (__typeof__(log_msg))((ulonglong *)0x0);
         local_144 = (__typeof__(local_144))(local_84);
         local_5c = 0;
         local_58 = local_58 & 0xffffffff00000000;
         if (local_84 != local_88) {
-          local_140 = (__typeof__(local_140))(local_b4);
+          log_msg_13 = (__typeof__(log_msg_13))(local_b4);
           PARTIAL4(local_128,0) = (double *******)(local_88 + 8);
           while( true ) {
             dVar33 = *(double *)((double *******)local_128 + -4);
-            local_c4[0] = (float)*(double *)((double *******)local_128 + -8);
+            log_msg_11[0] = (float)*(double *)((double *******)local_128 + -8);
             in_fpscr = in_fpscr & 0xfffffff | (uint)(dVar33 < 3.141592653589793) << 0x1f |
                        (uint)(dVar33 == 3.141592653589793) << 0x1e;
             bVar2 = (byte)(in_fpscr >> 0x18);
-            local_cc[0] = -(float)*(double *)((double *******)local_128 + -6);
+            log_msg_10[0] = -(float)*(double *)((double *******)local_128 + -6);
             if (!(bool)(bVar2 >> 6 & 1) && (bool)(bVar2 >> 7) == GH_ISNAN(dVar33)) {
               do {
                 dVar33 = dVar33 - 6.283185307179586;
@@ -24592,28 +24592,28 @@ LAB_000c6792:
             in_fpscr = in_fpscr & 0xfffffff;
             for (; dVar33 < -3.141592653589793; dVar33 = dVar33 + 6.283185307179586) {
             }
-            local_bc[0] = (float)dVar33 + 1.5707964;
+            log_msg_12[0] = (float)dVar33 + 1.5707964;
             local_b4[0] = (__typeof__(local_b4[0]))(
                           BITCAST(double ******, (BITCAST(float, ((double *******)local_128)[2]) +
                           BITCAST(float, ((double *******)local_128)[3]))));
-            FUN_000c11d4((int *)((int *)&local_60),(undefined4 *)((double *******)local_128),(undefined4 *)(local_cc),(undefined4 *)(local_c4),(undefined4 *)(local_bc),
-                         (undefined4 *)((double *******)local_128 + 2),(undefined4 *)(local_140));
+            vector_estimate_realloc_insert((int *)((int *)&log_msg),(undefined4 *)((double *******)local_128),(undefined4 *)(log_msg_10),(undefined4 *)(log_msg_11),(undefined4 *)(log_msg_12),
+                         (undefined4 *)((double *******)local_128 + 2),(undefined4 *)(log_msg_13));
             if (local_144 == (double *******)local_128 + 0xc) break;
             PARTIAL4(local_128,0) = (double *******)((double *******)local_128 + 0x14);
           }
         }
-        iVar8 = *(int *)(param_1 + 0xe68);
-        if (*(int *)(param_1 + 0xe64) != iVar8) {
+        iVar8 = *(int *)(self + 0xe68);
+        if (*(int *)(self + 0xe64) != iVar8) {
           *(undefined1 *)(iVar8 + -0x20) = 1;
           *(undefined4 *)(iVar8 + -0x1c) = param_8;
-          FUN_000c29e4((int *)((int *)(iVar8 + -0xc)),(int *)((int *)&local_60));
+          map_estimates_assign((int *)((int *)(iVar8 + -0xc)),(int *)((int *)&log_msg));
         }
-        FUN_000b3d40((int *)((int *)&local_60));
+        vector_submap_list_dtor((int *)((int *)&log_msg));
         if (local_70 != (double ******)0x0) {
           operator_delete(local_70);
         }
-        if (local_7c != (undefined8 *)0x0) {
-          operator_delete(local_7c);
+        if (log_msg_16 != (undefined8 *)0x0) {
+          operator_delete(log_msg_16);
         }
         if (local_88 != (double *******)0x0) {
           operator_delete(local_88);
@@ -24625,11 +24625,11 @@ LAB_000c6792:
       if (local_a0 != (void *)0x0) {
         operator_delete(local_a0);
       }
-      local_128 = FUN_0004be44();
+      local_128 = now_ms();
       if (local_12c == 0) {
-        local_144 = (__typeof__(local_144))((double *******)(param_1 + 0x570));
+        local_144 = (__typeof__(local_144))((double *******)(self + 0x570));
         local_70 = (__typeof__(local_70))(*local_144);
-        local_6c = (__typeof__(local_6c))(*(double *******)(param_1 + 0x574));
+        local_6c = (__typeof__(local_6c))(*(double *******)(self + 0x574));
       }
       else {
         fVar31 = param_7[2];
@@ -24661,26 +24661,26 @@ LAB_000c6792:
                  (bool)((byte)(in_fpscr >> 0x1d) & 1) && !SUB41(uVar20 >> 0x1e,0)))
               goto LAB_000c691e;
             }
-            ceres_24f8a8((undefined4 *)(local_cc),
+            glog_LogMessage_ctor((undefined4 *)(log_msg_10),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                          (undefined4)(0x922));
-            poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)local_cc)));
+            poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_10)));
             std__operator(poVar7,"  out of map limit");
-            local_144 = (__typeof__(local_144))((double *******)(param_1 + 0x570));
-            ceres_24ff84((undefined4 *)(local_cc));
-            local_70 = (__typeof__(local_70))(*(double *******)(param_1 + 0x570));
+            local_144 = (__typeof__(local_144))((double *******)(self + 0x570));
+            glog_LogMessage_dtor((undefined4 *)(log_msg_10));
+            local_70 = (__typeof__(local_70))(*(double *******)(self + 0x570));
             local_12c = 0;
-            local_6c = (__typeof__(local_6c))(*(double *******)(param_1 + 0x574));
+            local_6c = (__typeof__(local_6c))(*(double *******)(self + 0x574));
             goto LAB_000c6990;
           }
         }
 LAB_000c691e:
         local_70 = (__typeof__(local_70))(BITCAST(double ******, (float)BITCAST(double, CONCAT44(uStack_1ac,local_1b0))));
-        local_144 = (__typeof__(local_144))((double *******)(param_1 + 0x570));
+        local_144 = (__typeof__(local_144))((double *******)(self + 0x570));
         local_6c = (__typeof__(local_6c))(BITCAST(double ******, (float)BITCAST(double, CONCAT44(uStack_1a4,local_1a8))));
         dVar33 = BITCAST(double, CONCAT44(uStack_19c,local_1a0));
         *local_144 = (__typeof__(*local_144))(local_70);
-        *(double *******)(param_1 + 0x574) = (__typeof__(*(double *******)(param_1 + 0x574)))(local_6c);
+        *(double *******)(self + 0x574) = (__typeof__(*(double *******)(self + 0x574)))(local_6c);
         in_fpscr = in_fpscr & 0xfffffff | (uint)(dVar33 < 3.141592653589793) << 0x1f |
                    (uint)(dVar33 == 3.141592653589793) << 0x1e;
         bVar2 = (byte)(in_fpscr >> 0x18);
@@ -24695,13 +24695,13 @@ LAB_000c691e:
         in_fpscr = in_fpscr & 0xfffffff;
         for (; dVar33 < -3.141592653589793; dVar33 = dVar33 + 6.283185307179586) {
         }
-        *(float *)(param_1 + 0x578) = (float)dVar33;
-        *(float *)(param_1 + 0x57c) = local_118;
+        *(float *)(self + 0x578) = (float)dVar33;
+        *(float *)(self + 0x57c) = local_118;
       }
 LAB_000c6990:
-      puVar9 = (__typeof__(puVar9))(*(undefined4 **)(param_1 + 0xe30));
-      if (puVar9 == *(undefined4 **)(param_1 + 0xe34)) {
-        FUN_000b5ac0((int *)((int *)(param_1 + 0xe2c)),(undefined4 *)(&local_70));
+      puVar9 = (__typeof__(puVar9))(*(undefined4 **)(self + 0xe30));
+      if (puVar9 == *(undefined4 **)(self + 0xe34)) {
+        vector_pose_realloc_insert_3((int *)((int *)(self + 0xe2c)),(undefined4 *)(&local_70));
       }
       else {
         if (puVar9 != (undefined4 *)0x0) {
@@ -24710,12 +24710,12 @@ LAB_000c6990:
           puVar9[1] = local_6c;
           puVar9[3] = local_64;
         }
-        *(undefined4 **)(param_1 + 0xe30) = (__typeof__(*(undefined4 **)(param_1 + 0xe30)))(puVar9 + 4);
+        *(undefined4 **)(self + 0xe30) = (__typeof__(*(undefined4 **)(self + 0xe30)))(puVar9 + 4);
       }
-      *(int *)(param_1 + 0xe44) = *(int *)(param_1 + 0xe44) + 1;
-      ceres_24f8a8((undefined4 *)(local_c4),
+      *(int *)(self + 0xe44) = *(int *)(self + 0xe44) + 1;
+      glog_LogMessage_ctor((undefined4 *)(log_msg_11),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x940));
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)local_c4)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_11)));
       std____ostream_insert_char_std__char_traits_char(poVar7,"relocation_calc_pose=",0x15);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_bool(SUB41(poVar7,0)));
       std____ostream_insert_char_std__char_traits_char(poVar7,",score=",7);
@@ -24723,96 +24723,96 @@ LAB_000c6990:
       std____ostream_insert_char_std__char_traits_char(poVar7,",pose=(",7);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)BITCAST(float, *local_144)));
       std____ostream_insert_char_std__char_traits_char(poVar7,",",1);
-      poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)*(float *)(param_1 + 0x574)));
+      poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)*(float *)(self + 0x574)));
       std____ostream_insert_char_std__char_traits_char(poVar7,",",1);
-      local_17c = (__typeof__(local_17c))((float *)(param_1 + 0x578));
+      local_17c = (__typeof__(local_17c))((float *)(self + 0x578));
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)*local_17c));
       std__operator(poVar7,")");
-      ceres_24ff84((undefined4 *)(local_c4));
-      *(undefined1 *)(param_1 + 0x56e) = (undefined1)local_12c;
-      ceres_24f8a8((undefined4 *)(local_bc),
+      glog_LogMessage_dtor((undefined4 *)(log_msg_11));
+      *(undefined1 *)(self + 0x56e) = (undefined1)local_12c;
+      glog_LogMessage_ctor((undefined4 *)(log_msg_12),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x943));
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)local_bc)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_12)));
       std____ostream_insert_char_std__char_traits_char
                 (poVar7,"Relocation::CalcLaserPosition result=",0x25);
       std__ostream___M_insert_bool(SUB41(poVar7,0));
-      ceres_24ff84((undefined4 *)(local_bc));
-      lVar34 = FUN_0004be44();
-      local_140 = (__typeof__(local_140))(local_b4);
-      ceres_24f8a8((undefined4 *)(local_140),
+      glog_LogMessage_dtor((undefined4 *)(log_msg_12));
+      t_now_5 = now_ms();
+      log_msg_13 = (__typeof__(log_msg_13))(local_b4);
+      glog_LogMessage_ctor((undefined4 *)(log_msg_13),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x946));
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)local_140)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_13)));
       std____ostream_insert_char_std__char_traits_char(poVar7,"  time=",7);
-      uVar35 = __aeabi_uldivmod(lVar34 - local_138,1000);
+      uVar35 = __aeabi_uldivmod(t_now_5 - t_start,1000);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar35 >> 0x20),poVar7)));
       std____ostream_insert_char_std__char_traits_char(poVar7," (",2);
-      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(local_150,4) - PARTIAL4(local_138,4)) -
-                                         (uint)((uint)local_150 < (uint)local_138),
-                                         (uint)local_150 - (uint)local_138),1000);
+      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(t_end,4) - PARTIAL4(t_start,4)) -
+                                         (uint)((uint)t_end < (uint)t_start),
+                                         (uint)t_end - (uint)t_start),1000);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar35 >> 0x20),poVar7)));
       std____ostream_insert_char_std__char_traits_char(poVar7," / ",3);
-      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(local_158,4) - PARTIAL4(local_150,4)) -
-                                         (uint)((uint)local_158 < (uint)local_150),
-                                         (uint)local_158 - (uint)local_150),1000);
+      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(t_now,4) - PARTIAL4(t_end,4)) -
+                                         (uint)((uint)t_now < (uint)t_end),
+                                         (uint)t_now - (uint)t_end),1000);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar35 >> 0x20),poVar7)));
       std____ostream_insert_char_std__char_traits_char(poVar7," / ",3);
-      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(local_168,4) - PARTIAL4(local_158,4)) -
-                                         (uint)((uint)local_168 < (uint)local_158),
-                                         (uint)local_168 - (uint)local_158),1000);
+      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(t_now_2,4) - PARTIAL4(t_now,4)) -
+                                         (uint)((uint)t_now_2 < (uint)t_now),
+                                         (uint)t_now_2 - (uint)t_now),1000);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar35 >> 0x20),poVar7)));
       std____ostream_insert_char_std__char_traits_char(poVar7," / ",3);
-      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(local_170,4) - PARTIAL4(local_168,4)) -
-                                         (uint)((uint)local_170 < (uint)local_168),
-                                         (uint)local_170 - (uint)local_168),1000);
+      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(t_now_3,4) - PARTIAL4(t_now_2,4)) -
+                                         (uint)((uint)t_now_3 < (uint)t_now_2),
+                                         (uint)t_now_3 - (uint)t_now_2),1000);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar35 >> 0x20),poVar7)));
       std____ostream_insert_char_std__char_traits_char(poVar7," / ",3);
-      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(local_178,4) - PARTIAL4(local_170,4)) -
-                                         (uint)((uint)local_178 < (uint)local_170),
-                                         (uint)local_178 - (uint)local_170),1000);
+      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(t_now_4,4) - PARTIAL4(t_now_3,4)) -
+                                         (uint)((uint)t_now_4 < (uint)t_now_3),
+                                         (uint)t_now_4 - (uint)t_now_3),1000);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar35 >> 0x20),poVar7)));
       std____ostream_insert_char_std__char_traits_char(poVar7," / ",3);
-      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(local_128,4) - PARTIAL4(local_178,4)) -
-                                         (uint)((double *******)local_128 < (uint)local_178),
-                                         (int)(double *******)local_128 - (uint)local_178),1000);
+      uVar35 = __aeabi_uldivmod(CONCAT44((PARTIAL4(local_128,4) - PARTIAL4(t_now_4,4)) -
+                                         (uint)((double *******)local_128 < (uint)t_now_4),
+                                         (int)(double *******)local_128 - (uint)t_now_4),1000);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar35 >> 0x20),poVar7)));
       std____ostream_insert_char_std__char_traits_char(poVar7," / ",3);
-      uVar35 = __aeabi_uldivmod(lVar34 - local_128,1000);
+      uVar35 = __aeabi_uldivmod(t_now_5 - local_128,1000);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar35 >> 0x20),poVar7)));
       std____ostream_insert_char_std__char_traits_char(poVar7,")",1);
       std__endl_char_std__char_traits_char(poVar7);
-      ceres_24ff84((undefined4 *)(local_140));
-      FUN_000ad0b4((uint *)((uint *)&local_60),(char *)("Relocation::CalcPosition end"));
-      FUN_0004ad6c((undefined4 *)(&local_60));
-      if (local_60 != local_13c) {
-        operator_delete(local_60);
+      glog_LogMessage_dtor((undefined4 *)(log_msg_13));
+      std_string_from_cstr_4((uint *)((uint *)&log_msg),(char *)("Relocation::CalcPosition end"));
+      log_process_memory_status((undefined4 *)(&log_msg));
+      if (log_msg != local_13c) {
+        operator_delete(log_msg);
       }
-      ceres_24f8a8((undefined4 *)(local_15c),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_14),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x97a));
-      ppvVar14 = (__typeof__(ppvVar14))(local_15c);
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)local_15c)));
+      ppvVar14 = (__typeof__(ppvVar14))(log_msg_14);
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_14)));
       std____ostream_insert_char_std__char_traits_char
                 (poVar7,"Relocation::CalcLaserPosition: last result cur_score=",0x35);
-      pfVar17 = (__typeof__(pfVar17))((float *)(param_1 + 0x57c));
+      pfVar17 = (__typeof__(pfVar17))((float *)(self + 0x57c));
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)*pfVar17));
       std____ostream_insert_char_std__char_traits_char(poVar7," old_info=",10);
-      pfVar19 = (__typeof__(pfVar19))((float *)(param_1 + 0x5b4));
+      pfVar19 = (__typeof__(pfVar19))((float *)(self + 0x5b4));
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)*pfVar19));
       std__endl_char_std__char_traits_char(poVar7);
-      ceres_24ff84((undefined4 *)(ppvVar14));
+      glog_LogMessage_dtor((undefined4 *)(ppvVar14));
       fVar28 = *pfVar19;
-      fVar31 = BITCAST(float, VCVT_S32_TO_F32(*(undefined4 *)(param_1 + 0x5c0),
+      fVar31 = BITCAST(float, VCVT_S32_TO_F32(*(undefined4 *)(self + 0x5c0),
                                           (byte)(in_fpscr >> 0x16) & 3));
-      fVar30 = BITCAST(float, VCVT_S32_TO_F32(*(undefined4 *)(param_1 + 0x5c4),
+      fVar30 = BITCAST(float, VCVT_S32_TO_F32(*(undefined4 *)(self + 0x5c4),
                                           (byte)(in_fpscr >> 0x16) & 3));
       fVar31 = fVar31 / (fVar30 + fVar31);
-      ceres_24f8a8((undefined4 *)(local_160),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_15),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x97e));
-      ppvVar14 = (__typeof__(ppvVar14))(local_160);
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)local_160)));
+      ppvVar14 = (__typeof__(ppvVar14))(log_msg_15);
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_15)));
       std____ostream_insert_char_std__char_traits_char(poVar7,"matched_count: ",0xf);
-      poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,*(int *)(param_1 + 0x5c0)));
+      poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,*(int *)(self + 0x5c0)));
       std____ostream_insert_char_std__char_traits_char(poVar7,"\tmissed_count: ",0xf);
-      poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,*(int *)(param_1 + 0x5c4)));
+      poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,*(int *)(self + 0x5c4)));
       std____ostream_insert_char_std__char_traits_char
                 (poVar7,"\tmatch_points_penalize_factor: ",0x1f);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)fVar31));
@@ -24821,38 +24821,38 @@ LAB_000c6990:
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)(fVar31 * fVar28)));
       std__endl_char_std__char_traits_char(poVar7);
       local_128 = CONCAT44(PARTIAL4(local_128,4),&local_88);
-      ceres_24ff84((undefined4 *)(ppvVar14));
+      glog_LogMessage_dtor((undefined4 *)(ppvVar14));
       fVar31 = *pfVar17;
-      ceres_24f8a8((undefined4 *)((double *******)local_128),
+      glog_LogMessage_ctor((undefined4 *)((double *******)local_128),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x981));
       puVar9 = (__typeof__(puVar9))((double *******)local_128);
-      poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)(double *******)local_128)));
+      poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)(double *******)local_128)));
       std____ostream_insert_char_std__char_traits_char(poVar7,"score_with_segment_detect: ",0x1b);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double((double)fVar31));
       std____ostream_insert_char_std__char_traits_char
                 (poVar7,"  negative_score_penalize_factor: ",0x22);
       poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_double(1.0));
       std__endl_char_std__char_traits_char(poVar7);
-      ceres_24ff84((undefined4 *)(puVar9));
-      puVar11 = (__typeof__(puVar11))(FUN_0002a36c());
-      iVar8 = FUN_0006945c((int)((int)puVar11));
+      glog_LogMessage_dtor((undefined4 *)(puVar9));
+      comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+      iVar8 = CommVSLAM_get_field_0x2780_6945c((int)((int)comm_vslam));
       if (iVar8 == 5) {
-        local_1f8 = (double)*(float *)(param_1 + 0x574);
+        local_1f8 = (double)*(float *)(self + 0x574);
         local_200 = (double)BITCAST(float, *local_144);
         local_1f0 = (double)*local_17c;
         if (local_12c == 0) {
-          ceres_24f8a8((undefined4 *)(&local_7c),
+          glog_LogMessage_ctor((undefined4 *)(&log_msg_16),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0x98f));
-          poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)&local_7c)));
+          poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_16)));
           std____ostream_insert_char_std__char_traits_char
                     (poVar7,"RELOCATION:match score new:",0x1b);
           poVar7 = (__typeof__(poVar7))((ostream *)std__ostream__operator(poVar7,0));
           std__endl_char_std__char_traits_char(poVar7);
-          ceres_24ff84((undefined4 *)(&local_7c));
+          glog_LogMessage_dtor((undefined4 *)(&log_msg_16));
         }
         else {
-          iVar8 = FUN_000bf028((undefined4)(param_1),(int *)((int *)&local_11c),(void *)(local_130),(int *)((int *)local_148),(double *)(&local_200),(undefined4)(0),
+          iVar8 = Relocation_check_result((undefined4)(self),(int *)((int *)&local_11c),(void *)(local_130),(int *)((int *)local_148),(double *)(&local_200),(undefined4)(0),
                                (char)('\0'));
           local_12c = (uint)(iVar8 != 0);
         }
@@ -24877,30 +24877,30 @@ LAB_000c63ce:
   return local_12c;
 }
 
-// ---- FUN_000c758c @ 0xc758c [between]
-void FUN_000c758c(int param_1,void *param_2,byte param_3,int param_4,int param_5,undefined4 param_6,
+// ---- Relocation_CalcLaserPosition_wrapper @ 0xc758c [between]
+void Relocation_CalcLaserPosition_wrapper(int self,void *param_2,byte param_3,int param_4,int param_5,undefined4 param_6,
                  float *param_7,undefined4 param_8)
 
 {
   uint uVar1;
   
-  uVar1 = FUN_000c6188((int)(param_1),(void *)(param_2),(byte)(param_3),(int)(param_4),(int)(param_5),(undefined4)(param_6),(float *)(param_7),(undefined4)(param_8));
-  *(char *)(param_1 + 0x56e) = (char)uVar1;
+  uVar1 = Relocation_CalcLaserPosition((int)(self),(void *)(param_2),(byte)(param_3),(int)(param_4),(int)(param_5),(undefined4)(param_6),(float *)(param_7),(undefined4)(param_8));
+  *(char *)(self + 0x56e) = (char)uVar1;
   return;
 }
 
-// ---- FUN_000c7614 @ 0xc7614 [anchor]
-int FUN_000c7614(void *param_1,void *param_2,undefined4 *param_3)
+// ---- Relocation_match_local_gridmap @ 0xc7614 [anchor]
+int Relocation_match_local_gridmap(void *param_1,void *param_2,undefined4 *param_3)
 
 {
   char cVar1;
-  bool bVar2;
+  bool debug_enabled;
   ostream *poVar3;
   string *psVar4;
   int extraout_r0 = 0; /* register value undefined in the original */
-  undefined1 *puVar5;
+  undefined1 *multiple_map;
   int iVar6;
-  undefined4 auStack_1a88 [2];
+  undefined4 log_msg [2];
   undefined1 *apuStack_1a80 [2];
   undefined1 auStack_1a78 [16];
   undefined1 *apuStack_1a68 [2];
@@ -24923,34 +24923,34 @@ int FUN_000c7614(void *param_1,void *param_2,undefined4 *param_3)
   float afStack_1894 [19];
   byte local_1848;
   
-  FUN_001715bc((undefined4 *)(auStack_19d8));
-  FUN_0016fc30((undefined4 *)(auStack_19a8));
-  cVar1 = FUN_000ade04((int)((int)param_1));
-  if ((cVar1 != '\0') && (cVar1 = FUN_000aded0((int)((int)param_1)), cVar1 == '\0')) {
-    ceres_24f8a8((undefined4 *)(auStack_1a88),
+  MapsFile_clear((undefined4 *)(auStack_19d8));
+  MapFileInput_ctor((undefined4 *)(auStack_19a8));
+  cVar1 = Relocation_getTriggerRelocationFlag((int)((int)param_1));
+  if ((cVar1 != '\0') && (cVar1 = Relocation_getRelocationReconstructionMapFlag((int)((int)param_1)), cVar1 == '\0')) {
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x81));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1a88)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar3,"match local gridmap(",0x14);
     poVar3 = (__typeof__(poVar3))(std____ostream_insert_char_std__char_traits_char(poVar3,(char *)*param_3,param_3[1]));
     std____ostream_insert_char_std__char_traits_char(poVar3,")",1);
     std__operator(poVar3,"\n");
-    ceres_24ff84((undefined4 *)(auStack_1a88));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     apuStack_19f0[0] = (__typeof__(apuStack_19f0[0]))(auStack_19e8);
-    FUN_000ad040((uint *)((uint *)apuStack_19f0),(undefined1 *)((undefined1 *)*param_3),
+    string_assign_range_4((uint *)((uint *)apuStack_19f0),(undefined1 *)((undefined1 *)*param_3),
                  (int)((int)((undefined1 *)*param_3 + param_3[1])));
-    cVar1 = FUN_0016fff4((int)((int)auStack_19a8),(undefined4 *)((undefined4 *)apuStack_19f0));
+    cVar1 = MapFileInput_parse((int)((int)auStack_19a8),(undefined4 *)((undefined4 *)apuStack_19f0));
     if (apuStack_19f0[0] != auStack_19e8) {
       operator_delete(apuStack_19f0[0]);
     }
     if (cVar1 != '\0') {
-      bVar2 = FUN_0004be1c();
-      if (bVar2) {
-        FUN_0004d808((uint *)((uint *)apuStack_1a80));
-        FUN_0004bec4((uint *)((uint *)apuStack_1a68));
-        FUN_0002c208((int *)((int *)apuStack_1a50),(char *)((char *)apuStack_1a80),(uint *)((uint *)apuStack_1a68));
+      debug_enabled = is_debug_enabled();
+      if (debug_enabled) {
+        get_debug_dir((uint *)((uint *)apuStack_1a80));
+        timestamp_string((uint *)((uint *)apuStack_1a68));
+        path_join_2((int *)((int *)apuStack_1a50),(char *)((char *)apuStack_1a80),(uint *)((uint *)apuStack_1a68));
         psVar4 = (__typeof__(psVar4))((string *)std____cxx11__string__append((char *)apuStack_1a50));
         std____cxx11__string__string((string *)apuStack_19f0,psVar4);
-        FUN_001906d0((undefined4 *)(param_3),(undefined4 *)((undefined4 *)apuStack_19f0));
+        zlog_copy((undefined4 *)(param_3),(undefined4 *)((undefined4 *)apuStack_19f0));
         if (apuStack_19f0[0] != auStack_19e8) {
           operator_delete(apuStack_19f0[0]);
         }
@@ -24963,12 +24963,12 @@ int FUN_000c7614(void *param_1,void *param_2,undefined4 *param_3)
         if (apuStack_1a80[0] != auStack_1a78) {
           operator_delete(apuStack_1a80[0]);
         }
-        FUN_0004d808((uint *)((uint *)apuStack_1a38));
-        FUN_0004bec4((uint *)((uint *)apuStack_1a20));
-        FUN_0002c208((int *)((int *)apuStack_1a08),(char *)((char *)apuStack_1a38),(uint *)((uint *)apuStack_1a20));
+        get_debug_dir((uint *)((uint *)apuStack_1a38));
+        timestamp_string((uint *)((uint *)apuStack_1a20));
+        path_join_2((int *)((int *)apuStack_1a08),(char *)((char *)apuStack_1a38),(uint *)((uint *)apuStack_1a20));
         psVar4 = (__typeof__(psVar4))((string *)std____cxx11__string__append((char *)apuStack_1a08));
         std____cxx11__string__string((string *)apuStack_19f0,psVar4);
-        FUN_000ae654((undefined4)(param_1),(undefined4)((string *)apuStack_19f0),(int)((int)param_2));
+        Relocation_write_debug_stream((undefined4)(param_1),(undefined4)((string *)apuStack_19f0),(int)((int)param_2));
         if (apuStack_19f0[0] != auStack_19e8) {
           operator_delete(apuStack_19f0[0]);
         }
@@ -24982,13 +24982,13 @@ int FUN_000c7614(void *param_1,void *param_2,undefined4 *param_3)
           operator_delete(apuStack_1a38[0]);
         }
       }
-      FUN_000c758c((int)((int)param_1),(void *)(param_2),(byte)(0),(int)((uint)local_1848),(int)((int)auStack_1998),(undefined4)(auStack_1908),
+      Relocation_CalcLaserPosition_wrapper((int)((int)param_1),(void *)(param_2),(byte)(0),(int)((uint)local_1848),(int)((int)auStack_1998),(undefined4)(auStack_1908),
                    (float *)(afStack_1894),(undefined4)(local_199c));
       if (extraout_r0 != 0) {
-        FUN_000bb7fc((void *)(param_1),(int)((int)auStack_19a8));
-        puVar5 = (__typeof__(puVar5))(FUN_00060c94());
-        FUN_00174934((int)((int)puVar5),(int)(local_199c));
-        FUN_000adb8c((int)((int)param_1));
+        Relocation_restore_backup_from_map((void *)(param_1),(int)((int)auStack_19a8));
+        multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+        MultipleMap_employ((int)((int)multiple_map),(int)(local_199c));
+        Relocation_save_maps_file((int)((int)param_1));
         iVar6 = extraout_r0;
         goto LAB_000c7646;
       }
@@ -24996,20 +24996,20 @@ int FUN_000c7614(void *param_1,void *param_2,undefined4 *param_3)
   }
   iVar6 = 0;
 LAB_000c7646:
-  FUN_0016fe3c((undefined4 *)(auStack_19a8));
-  FUN_001715e0((int)((int)auStack_19d8));
+  MapFileInput_dtor((undefined4 *)(auStack_19a8));
+  MapsFile_dtor((int)((int)auStack_19d8));
   return iVar6;
 }
 
-// ---- FUN_000c78e0 @ 0xc78e0 [anchor]
-int FUN_000c78e0(void *param_1,void *param_2)
+// ---- Relocation_CalcLaserPositionFromLocalGridMaps @ 0xc78e0 [anchor]
+int Relocation_CalcLaserPositionFromLocalGridMaps(void *param_1,void *param_2)
 
 {
   int *piVar1;
-  undefined1 *puVar2;
+  undefined1 *multiple_map;
   int iVar3;
   ostream *poVar4;
-  undefined4 auStack_5c [2];
+  undefined4 log_msg [2];
   int *local_54;
   int *local_50;
   undefined4 local_4c;
@@ -25021,29 +25021,29 @@ int FUN_000c78e0(void *param_1,void *param_2)
   local_54 = (__typeof__(local_54))((int *)0x0);
   local_50 = (__typeof__(local_50))((int *)0x0);
   local_4c = 0;
-  puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-  iVar3 = FUN_001723c0((int)((int)puVar2));
-  puVar2 = (__typeof__(puVar2))(FUN_00060c94());
-  FUN_00172610((int)((int)puVar2),(int *)((int *)&local_54));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  iVar3 = MultipleMap_employer((int)((int)multiple_map));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_gets((int)((int)multiple_map),(int *)((int *)&local_54));
   piVar1 = (__typeof__(piVar1))(local_54);
   if (local_50 == local_54) {
     iVar3 = 0;
   }
   else if (iVar3 == *local_54) {
-    ceres_24f8a8((undefined4 *)(auStack_5c),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xd7));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_5c)));
+    poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
               (poVar4,"Relocation::CalcLaserPositionFromLocalGridMaps mathed(",0x36);
     poVar4 = (__typeof__(poVar4))(std__ostream___M_insert_unsigned_long((ulong)poVar4));
     std__operator(poVar4,")");
     iVar3 = 0;
-    ceres_24ff84((undefined4 *)(auStack_5c));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
   else {
-    FUN_000ad0b4((uint *)((uint *)local_48),(char *)("./MAP_"));
-    FUN_0004c670((string *)((string *)local_30),(uint *)((uint *)local_48),(undefined1)((char)*piVar1));
-    iVar3 = FUN_000c7614((void *)(param_1),(void *)(param_2),(undefined4 *)((undefined4 *)local_30));
+    std_string_from_cstr_4((uint *)((uint *)local_48),(char *)("./MAP_"));
+    string_from_uint((string *)((string *)local_30),(uint *)((uint *)local_48),(undefined1)((char)*piVar1));
+    iVar3 = Relocation_match_local_gridmap((void *)(param_1),(void *)(param_2),(undefined4 *)((undefined4 *)local_30));
     if (local_30[0] != auStack_28) {
       operator_delete(local_30[0]);
     }
@@ -25057,18 +25057,18 @@ int FUN_000c78e0(void *param_1,void *param_2)
   return iVar3;
 }
 
-// ---- FUN_000c79e4 @ 0xc79e4 [anchor]
-undefined4 FUN_000c79e4(void *param_1,void *param_2)
+// ---- Relocation_match_current_gridmap @ 0xc79e4 [anchor]
+undefined4 Relocation_match_current_gridmap(void *self,void *param_2)
 
 {
   byte bVar1;
   char cVar2;
-  bool bVar3;
-  ostream *poVar4;
+  bool debug_enabled;
+  ostream *log_stream;
   string *psVar5;
   undefined4 extraout_r0 = 0; /* register value undefined in the original */
   undefined4 uVar6;
-  undefined4 auStack_1ae8 [2];
+  undefined4 log_msg [2];
   undefined1 *apuStack_1ae0 [2];
   undefined1 auStack_1ad8 [16];
   undefined1 *apuStack_1ac8 [2];
@@ -25094,26 +25094,26 @@ undefined4 FUN_000c79e4(void *param_1,void *param_2)
   undefined4 uStack_199c;
   
   cartographer_205d08((int)((int)auStack_1a38));
-  cVar2 = FUN_000ade04((int)((int)param_1));
-  if ((cVar2 == '\0') || (cVar2 = FUN_000aded0((int)((int)param_1)), cVar2 != '\0')) {
+  cVar2 = Relocation_getTriggerRelocationFlag((int)((int)self));
+  if ((cVar2 == '\0') || (cVar2 = Relocation_getRelocationReconstructionMapFlag((int)((int)self)), cVar2 != '\0')) {
     uVar6 = 0;
   }
   else {
-    ceres_24f8a8((undefined4 *)(auStack_1ae8),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0xaa));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)auStack_1ae8)));
-    std__operator(poVar4,"match current gridmap\n");
-    ceres_24ff84((undefined4 *)(auStack_1ae8));
-    bVar3 = FUN_0004be1c();
-    if (bVar3) {
-      FUN_0016ebc4((undefined4 *)(&local_19a8));
-      FUN_000bd7c8((void *)(param_1),(int)((int)&local_19a8));
-      FUN_0004d808((uint *)((uint *)apuStack_1ae0));
-      FUN_0004bec4((uint *)((uint *)apuStack_1ac8));
-      FUN_0002c208((int *)((int *)apuStack_1ab0),(char *)((char *)apuStack_1ae0),(uint *)((uint *)apuStack_1ac8));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std__operator(log_stream,"match current gridmap\n");
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    debug_enabled = is_debug_enabled();
+    if (debug_enabled) {
+      MapFileOutput_ctor((undefined4 *)(&local_19a8));
+      Relocation_backup_to_map((void *)(self),(int)((int)&local_19a8));
+      get_debug_dir((uint *)((uint *)apuStack_1ae0));
+      timestamp_string((uint *)((uint *)apuStack_1ac8));
+      path_join_2((int *)((int *)apuStack_1ab0),(char *)((char *)apuStack_1ae0),(uint *)((uint *)apuStack_1ac8));
       psVar5 = (__typeof__(psVar5))((string *)std____cxx11__string__append((char *)apuStack_1ab0));
       std____cxx11__string__string((string *)&local_1a50,psVar5);
-      FUN_0016ef88((int)((int)&local_19a8),(undefined4 *)((undefined4 *)&local_1a50),(uint)(1));
+      MapFileOutput_write((int)((int)&local_19a8),(undefined4 *)((undefined4 *)&local_1a50),(uint)(1));
       if (local_1a50 != &uStack_1a48) {
         operator_delete(local_1a50);
       }
@@ -25126,12 +25126,12 @@ undefined4 FUN_000c79e4(void *param_1,void *param_2)
       if (apuStack_1ae0[0] != auStack_1ad8) {
         operator_delete(apuStack_1ae0[0]);
       }
-      FUN_0004d808((uint *)((uint *)apuStack_1a98));
-      FUN_0004bec4((uint *)((uint *)apuStack_1a80));
-      FUN_0002c208((int *)((int *)apuStack_1a68),(char *)((char *)apuStack_1a98),(uint *)((uint *)apuStack_1a80));
+      get_debug_dir((uint *)((uint *)apuStack_1a98));
+      timestamp_string((uint *)((uint *)apuStack_1a80));
+      path_join_2((int *)((int *)apuStack_1a68),(char *)((char *)apuStack_1a98),(uint *)((uint *)apuStack_1a80));
       psVar5 = (__typeof__(psVar5))((string *)std____cxx11__string__append((char *)apuStack_1a68));
       std____cxx11__string__string((string *)&local_1a50,psVar5);
-      FUN_000ae654((undefined4)(param_1),(undefined4)((string *)&local_1a50),(int)((int)param_2));
+      Relocation_write_debug_stream((undefined4)(self),(undefined4)((string *)&local_1a50),(int)((int)param_2));
       if (local_1a50 != &uStack_1a48) {
         operator_delete(local_1a50);
       }
@@ -25144,47 +25144,47 @@ undefined4 FUN_000c79e4(void *param_1,void *param_2)
       if (apuStack_1a98[0] != auStack_1a90) {
         operator_delete(apuStack_1a98[0]);
       }
-      FUN_0016edd4((undefined4 *)(&local_19a8));
+      MapFileOutput_dtor((undefined4 *)(&local_19a8));
     }
-    bVar1 = *(byte *)((int)param_1 + 0x56d);
-    FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd34)));
-    memcpy(auStack_1a38,param_1,0x78);
-    FUN_0002dc6c((int *)(aiStack_19c0),(int *)((int *)((int)param_1 + 0x78)));
-    FUN_0002dc6c((int *)(aiStack_19b4),(int *)((int *)((int)param_1 + 0x84)));
-    pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd34));
-    local_1a50 = (__typeof__(local_1a50))(*(undefined4 **)((int)param_1 + 0xc30));
-    uStack_1a4c = *(undefined4 *)((int)param_1 + 0xc34);
-    uStack_1a48 = *(undefined4 *)((int)param_1 + 0xc38);
-    uStack_1a44 = *(undefined4 *)((int)param_1 + 0xc3c);
-    local_19a8 = *(float *)((int)param_1 + 0xe08);
-    uStack_19a4 = *(undefined4 *)((int)param_1 + 0xe0c);
-    uStack_19a0 = *(undefined4 *)((int)param_1 + 0xe10);
-    uStack_199c = *(undefined4 *)((int)param_1 + 0xe14);
-    FUN_000c758c((int)((int)param_1),(void *)(param_2),(byte)(0),(int)((uint)bVar1),(int)((int)auStack_1a38),(undefined4)(&local_1a50),(float *)(&local_19a8),
-                 (undefined4)(*(undefined4 *)((int)param_1 + 0xd64)));
+    bVar1 = *(byte *)((int)self + 0x56d);
+    mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd34)));
+    memcpy(auStack_1a38,self,0x78);
+    vector_realloc_insert_2dc6c((int *)(aiStack_19c0),(int *)((int *)((int)self + 0x78)));
+    vector_realloc_insert_2dc6c((int *)(aiStack_19b4),(int *)((int *)((int)self + 0x84)));
+    pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd34));
+    local_1a50 = (__typeof__(local_1a50))(*(undefined4 **)((int)self + 0xc30));
+    uStack_1a4c = *(undefined4 *)((int)self + 0xc34);
+    uStack_1a48 = *(undefined4 *)((int)self + 0xc38);
+    uStack_1a44 = *(undefined4 *)((int)self + 0xc3c);
+    local_19a8 = *(float *)((int)self + 0xe08);
+    uStack_19a4 = *(undefined4 *)((int)self + 0xe0c);
+    uStack_19a0 = *(undefined4 *)((int)self + 0xe10);
+    uStack_199c = *(undefined4 *)((int)self + 0xe14);
+    Relocation_CalcLaserPosition_wrapper((int)((int)self),(void *)(param_2),(byte)(0),(int)((uint)bVar1),(int)((int)auStack_1a38),(undefined4)(&local_1a50),(float *)(&local_19a8),
+                 (undefined4)(*(undefined4 *)((int)self + 0xd64)));
     uVar6 = extraout_r0;
   }
-  FUN_0002a948((int)((int)auStack_1a38));
+  container_dtor_2a948((int)((int)auStack_1a38));
   return uVar6;
 }
 
-// ---- FUN_000c7ca4 @ 0xc7ca4 [anchor]
+// ---- Relocation_QuickHough @ 0xc7ca4 [anchor]
 /* REVIEW(float-cast): pcode has 2 int->float and 3 float->int reinterpret casts; rewrote 2 and 4 */
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
 undefined4
-FUN_000c7ca4(void *param_1,int *param_2,int *param_3,void *param_4,int param_5,int param_6,
+Relocation_QuickHough(void *self,int *param_2,int *param_3,void *param_4,int param_5,int param_6,
             float *param_7,undefined4 *param_8,int param_9,byte param_10)
 
 {
   bool bVar1;
-  char cVar2;
+  char parse_ok;
   ostream *poVar3;
   int extraout_r0 = 0; /* register value undefined in the original */
   int extraout_r0_00 = 0; /* register value undefined in the original */
   undefined1 *puVar4;
-  undefined1 *puVar5;
+  undefined1 *multiple_map;
   undefined4 *puVar6;
   float *pfVar7;
   undefined4 *puVar8;
@@ -25194,15 +25194,15 @@ FUN_000c7ca4(void *param_1,int *param_2,int *param_3,void *param_4,int param_5,i
   undefined4 uVar12;
   int iVar13;
   float *pfVar14;
-  undefined4 auStack_1bd4 [2];
-  undefined4 auStack_1bcc [2];
-  undefined4 auStack_1bc4 [2];
-  undefined4 auStack_1bbc [2];
-  undefined4 auStack_1bb4 [2];
-  undefined4 auStack_1bac [2];
-  undefined4 auStack_1ba4 [2];
-  undefined4 auStack_1b9c [2];
-  undefined4 auStack_1b94 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_4 [2];
+  undefined4 log_msg_5 [2];
+  undefined4 log_msg_7 [2];
+  undefined4 log_msg_8 [2];
+  undefined4 log_msg_9 [2];
+  undefined4 log_msg_6 [2];
   void *apvStack_1b8c [3];
   float *pfStack_1b80;
   float *local_1b7c;
@@ -25242,7 +25242,7 @@ FUN_000c7ca4(void *param_1,int *param_2,int *param_3,void *param_4,int param_5,i
   float afStack_1894 [19];
   char local_1848;
   
-  FUN_000b1878((undefined4 *)(apvStack_1ae0));
+  Timer_start((undefined4 *)(apvStack_1ae0));
   local_1a70 = param_2[0xd];
   local_1a6c = param_2[0xe];
   local_1af8[0] = (__typeof__(local_1af8[0]))(&DAT_00000005);
@@ -25252,80 +25252,80 @@ FUN_000c7ca4(void *param_1,int *param_2,int *param_3,void *param_4,int param_5,i
   local_19a0 = local_1a70;
   local_199c = local_1a6c;
   FUN_00204fe8((int *)(param_2),(int *)(&local_1a70),(int *)((int *)&local_19a8),(uint *)((uint *)local_1af8),(undefined4 *)(&local_1ab4));
-  FUN_00142408((int)(0x3f000000),(int *)(&local_1a70),(int *)(param_2),(int *)(param_3));
+  HoughMatch_compute_hypothesis((int)(0x3f000000),(int *)(&local_1a70),(int *)(param_2),(int *)(param_3));
   local_1b68 = 0;
   local_1b64 = 0;
   local_1b60 = 0;
   local_1b5c = 0;
-  FUN_000ad0b4((uint *)((uint *)apuStack_1b58),(char *)("local"));
-  FUN_000723e8((int *)((int *)apvStack_1ae0),(undefined4 *)(apuStack_1b58));
+  std_string_from_cstr_4((uint *)((uint *)apuStack_1b58),(char *)("local"));
+  debug_path_from_timestamp((int *)((int *)apvStack_1ae0),(undefined4 *)(apuStack_1b58));
   if (apuStack_1b58[0] != auStack_1b50) {
     operator_delete(apuStack_1b58[0]);
   }
-  ceres_24f8a8((undefined4 *)(auStack_1bd4),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1d7));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1bd4)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar3,"QuickHough: matching current map id=",0x24);
   std__ostream__operator(poVar3,param_6);
-  ceres_24ff84((undefined4 *)(auStack_1bd4));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   if (-1 < param_6) {
     if (param_9 < 0) {
-      FUN_000b7c68((undefined4 *)(&local_19a8),(undefined4)(param_1),(int)(param_5),(int)(1));
-      FUN_0013f440((int)((int)&local_1a70));
-      bVar1 = FUN_00142634((int *)(&local_1a70),(int *)((int *)&local_19a8),(undefined4)(param_6));
+      Relocation_create_probability_grid((undefined4 *)(&local_19a8),(undefined4)(self),(int)(param_5),(int)(1));
+      HoughMatch_clear_hypotheses((int)((int)&local_1a70));
+      bVar1 = HoughMatch_compute((int *)(&local_1a70),(int *)((int *)&local_19a8),(undefined4)(param_6));
       if (bVar1) {
-        FUN_00141668((undefined4 *)(apvStack_1b8c),(int)((int)&local_1a70));
-        FUN_000b5194((int)((int)param_1),(int *)((int *)apvStack_1b8c));
+        HoughMatch_sort_hypotheses((undefined4 *)(apvStack_1b8c),(int)((int)&local_1a70));
+        Relocation_build_anchor_points((int)((int)self),(int *)((int *)apvStack_1b8c));
         if (apvStack_1b8c[0] != (void *)0x0) {
           operator_delete(apvStack_1b8c[0]);
         }
       }
-      FUN_0002aa44((undefined4 *)(&local_19a8));
+      container_dtor_2aa44((undefined4 *)(&local_19a8));
     }
-    FUN_000c758c((int)((int)param_1),(void *)(param_4),(byte)(param_10),(int)(1),(int)(param_5),(undefined4)(&local_1b68),(float *)(param_7),(undefined4)(param_6));
-    FUN_000ad9f0((int)((int)param_1));
-    if (*(char *)((int)param_1 + 0xd30) == '\0') {
-      ceres_24f8a8((undefined4 *)(auStack_1bcc),
+    Relocation_CalcLaserPosition_wrapper((int)((int)self),(void *)(param_4),(byte)(param_10),(int)(1),(int)(param_5),(undefined4)(&local_1b68),(float *)(param_7),(undefined4)(param_6));
+    Relocation_clear_anchor_points((int)((int)self));
+    if (*(char *)((int)self + 0xd30) == '\0') {
+      glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1e6));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1bcc)));
+      poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
       std__operator(poVar3," user cancel");
       uVar12 = 3;
-      ceres_24ff84((undefined4 *)(auStack_1bcc));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_2));
       goto LAB_000c80da;
     }
     if (extraout_r0 != 0) {
-      ceres_24f8a8((undefined4 *)(auStack_1bc4),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1eb));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1bc4)));
+      poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
       std__operator(poVar3,"QuickHough: current map ok");
-      ceres_24ff84((undefined4 *)(auStack_1bc4));
-      ceres_24f8a8((undefined4 *)(auStack_1bbc),
+      glog_LogMessage_dtor((undefined4 *)(log_msg_3));
+      glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1ec));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1bbc)));
+      poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
       std____ostream_insert_char_std__char_traits_char(poVar3,"QuickHough, t=",0xe);
-      FUN_00029584((uint *)((uint *)&pcStack_1b40),(int *)((int *)apvStack_1ae0));
+      string_append_number((uint *)((uint *)&pcStack_1b40),(int *)((int *)apvStack_1ae0));
       std____ostream_insert_char_std__char_traits_char(poVar3,pcStack_1b40,local_1b3c);
       if (pcStack_1b40 != acStack_1b38) {
         operator_delete(pcStack_1b40);
       }
       uVar12 = 2;
-      ceres_24ff84((undefined4 *)(auStack_1bbc));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_4));
       goto LAB_000c80da;
     }
   }
-  FUN_000ad0b4((uint *)((uint *)apuStack_1b28),(char *)("global"));
-  FUN_000723e8((int *)((int *)apvStack_1ae0),(undefined4 *)(apuStack_1b28));
+  std_string_from_cstr_4((uint *)((uint *)apuStack_1b28),(char *)("global"));
+  debug_path_from_timestamp((int *)((int *)apvStack_1ae0),(undefined4 *)(apuStack_1b28));
   if (apuStack_1b28[0] != auStack_1b20) {
     operator_delete(apuStack_1b28[0]);
   }
-  ceres_24f8a8((undefined4 *)(auStack_1bb4),
+  glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(500));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1bb4)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
   std____ostream_insert_char_std__char_traits_char
             (poVar3,"QuickHough: matching spare map count=",0x25);
   std__ostream___M_insert_unsigned_long((ulong)poVar3);
-  ceres_24ff84((undefined4 *)(auStack_1bb4));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_5));
   puVar6 = (__typeof__(puVar6))((undefined4 *)param_8[1]);
   puVar8 = (__typeof__(puVar8))((undefined4 *)*param_8);
   local_1b7c = (__typeof__(local_1b7c))((float *)0x0);
@@ -25333,36 +25333,36 @@ FUN_000c7ca4(void *param_1,int *param_2,int *param_3,void *param_4,int param_5,i
   local_1b78 = (__typeof__(local_1b78))((float *)0x0);
   if (puVar8 == puVar6) {
 LAB_000c83ea:
-    ceres_24f8a8((undefined4 *)(auStack_1b94),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_6),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x239));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1b94)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
     std____ostream_insert_char_std__char_traits_char(poVar3,"QuickHough, t=",0xe);
-    FUN_00029584((uint *)((uint *)&local_19a8),(int *)((int *)apvStack_1ae0));
+    string_append_number((uint *)((uint *)&local_19a8),(int *)((int *)apvStack_1ae0));
     std____ostream_insert_char_std__char_traits_char(poVar3,(char *)local_19a8,local_19a4);
     if (local_19a8 != &local_19a0) {
       operator_delete(local_19a8);
     }
     uVar12 = 3;
-    ceres_24ff84((undefined4 *)(auStack_1b94));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_6));
   }
   else {
     puVar10 = (__typeof__(puVar10))(puVar8);
     do {
       puVar9 = (__typeof__(puVar9))(puVar10 + 6);
-      ceres_24f8a8((undefined4 *)(auStack_1bac),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_7),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x1fa));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1bac)));
+      poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
       std____ostream_insert_char_std__char_traits_char(poVar3,"QuickHough: spare ",0x12);
       HintPreloadData(puVar9);
       HintPreloadData(puVar10 + 7);
       std____ostream_insert_char_std__char_traits_char(poVar3,(char *)*puVar10,puVar10[1]);
-      ceres_24ff84((undefined4 *)(auStack_1bac));
-      FUN_0016fc30((undefined4 *)(&local_19a8));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_7));
+      MapFileInput_ctor((undefined4 *)(&local_19a8));
       local_1b10[0] = (__typeof__(local_1b10[0]))(auStack_1b08);
-      FUN_000ad040((uint *)((uint *)local_1b10),(undefined1 *)((undefined1 *)*puVar10),
+      string_assign_range_4((uint *)((uint *)local_1b10),(undefined1 *)((undefined1 *)*puVar10),
                    (int)((int)((undefined1 *)*puVar10 + puVar10[1])));
-      cVar2 = FUN_0016fff4((int)((int)&local_19a8),(undefined4 *)(local_1b10));
-      if (((cVar2 == '\0') || (local_1848 == '\0')) || (local_199c == param_6)) {
+      parse_ok = MapFileInput_parse((int)((int)&local_19a8),(undefined4 *)(local_1b10));
+      if (((parse_ok == '\0') || (local_1848 == '\0')) || (local_199c == param_6)) {
         puVar4 = (__typeof__(puVar4))(local_1b10[0]);
         if (local_1b10[0] != auStack_1b08) {
 LAB_000c8020:
@@ -25374,43 +25374,43 @@ LAB_000c8020:
           operator_delete(local_1b10[0]);
         }
         if (param_9 < ((int)puVar6 - (int)puVar8 >> 3) * -0x55555555) {
-          FUN_000b7c68((undefined4 *)(&local_1ab4),(undefined4)(param_1),(int)((int)auStack_1998),(int)(0));
-          FUN_0013f440((int)((int)&local_1a70));
-          bVar1 = FUN_00142634((int *)(&local_1a70),(int *)((int *)&local_1ab4),(undefined4)(local_199c));
+          Relocation_create_probability_grid((undefined4 *)(&local_1ab4),(undefined4)(self),(int)((int)auStack_1998),(int)(0));
+          HoughMatch_clear_hypotheses((int)((int)&local_1a70));
+          bVar1 = HoughMatch_compute((int *)(&local_1a70),(int *)((int *)&local_1ab4),(undefined4)(local_199c));
           if (bVar1) {
-            FUN_00141668((undefined4 *)(local_1b74),(int)((int)&local_1a70));
-            FUN_000b5194((int)((int)param_1),(int *)((int *)local_1b74));
+            HoughMatch_sort_hypotheses((undefined4 *)(local_1b74),(int)((int)&local_1a70));
+            Relocation_build_anchor_points((int)((int)self),(int *)((int *)local_1b74));
             if (local_1b74[0] != (void *)0x0) {
               operator_delete(local_1b74[0]);
             }
           }
-          FUN_0002aa44((undefined4 *)(&local_1ab4));
+          container_dtor_2aa44((undefined4 *)(&local_1ab4));
         }
-        FUN_000c758c((int)((int)param_1),(void *)(param_4),(byte)(param_10),(int)(1),(int)((int)auStack_1998),(undefined4)(&local_1b68),(float *)(afStack_1894),
+        Relocation_CalcLaserPosition_wrapper((int)((int)self),(void *)(param_4),(byte)(param_10),(int)(1),(int)((int)auStack_1998),(undefined4)(&local_1b68),(float *)(afStack_1894),
                      (undefined4)(local_199c));
-        FUN_000ad9f0((int)((int)param_1));
-        if (*(char *)((int)param_1 + 0xd30) == '\0') {
-          ceres_24f8a8((undefined4 *)(auStack_1ba4),
+        Relocation_clear_anchor_points((int)((int)self));
+        if (*(char *)((int)self + 0xd30) == '\0') {
+          glog_LogMessage_ctor((undefined4 *)(log_msg_8),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0x209));
-          poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1ba4)));
+          poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_8)));
           std__operator(poVar3," user cancel");
-          ceres_24ff84((undefined4 *)(auStack_1ba4));
+          glog_LogMessage_dtor((undefined4 *)(log_msg_8));
           uVar12 = 3;
-          FUN_0016fe3c((undefined4 *)(&local_19a8));
+          MapFileInput_dtor((undefined4 *)(&local_19a8));
           goto LAB_000c8300;
         }
         if (extraout_r0_00 != 0) {
-          local_1ab0 = *(float *)((int)param_1 + 0x574);
-          local_1aac = *(float *)((int)param_1 + 0x578);
-          local_1aa8 = *(float *)((int)param_1 + 0x57c);
-          local_1ab4 = (__typeof__(local_1ab4))(*(float **)((int)param_1 + 0x570));
+          local_1ab0 = *(float *)((int)self + 0x574);
+          local_1aac = *(float *)((int)self + 0x578);
+          local_1aa8 = *(float *)((int)self + 0x57c);
+          local_1ab4 = (__typeof__(local_1ab4))(*(float **)((int)self + 0x570));
           local_1aa4 = (__typeof__(local_1aa4))(local_1a9c);
           local_1aa0 = 0;
           local_1a9c[0] = 0;
           std____cxx11__string___M_assign((string *)&local_1aa4);
           if (local_1b7c == local_1b78) {
-            FUN_000b4f58((int *)((int *)&pfStack_1b80),(undefined4 *)(&local_1ab4));
+            vector_string_realloc_insert((int *)((int *)&pfStack_1b80),(undefined4 *)(&local_1ab4));
           }
           else {
             pfVar7 = (__typeof__(pfVar7))((float *)0x0);
@@ -25420,7 +25420,7 @@ LAB_000c8020:
               local_1b7c[1] = local_1ab0;
               local_1b7c[2] = local_1aac;
               local_1b7c[3] = local_1aa8;
-              FUN_000ad040((uint *)((uint *)(local_1b7c + 4)),(undefined1 *)(local_1aa4),(int)((int)(local_1aa4 + local_1aa0)));
+              string_assign_range_4((uint *)((uint *)(local_1b7c + 4)),(undefined1 *)(local_1aa4),(int)((int)(local_1aa4 + local_1aa0)));
               pfVar7 = (__typeof__(pfVar7))(local_1b7c);
             }
             local_1b7c = (__typeof__(local_1b7c))(pfVar7 + 10);
@@ -25429,44 +25429,44 @@ LAB_000c8020:
             operator_delete(local_1aa4);
           }
         }
-        FUN_000ad0b4((uint *)((uint *)local_1af8),(char *)("spare"));
-        FUN_000723e8((int *)((int *)apvStack_1ae0),(undefined4 *)(local_1af8));
+        std_string_from_cstr_4((uint *)((uint *)local_1af8),(char *)("spare"));
+        debug_path_from_timestamp((int *)((int *)apvStack_1ae0),(undefined4 *)(local_1af8));
         puVar4 = (__typeof__(puVar4))(local_1af8[0]);
         if (local_1af8[0] != auStack_1af0) goto LAB_000c8020;
       }
-      FUN_0016fe3c((undefined4 *)(&local_19a8));
+      MapFileInput_dtor((undefined4 *)(&local_19a8));
       pfVar11 = (__typeof__(pfVar11))(local_1b7c);
       pfVar7 = (__typeof__(pfVar7))(pfStack_1b80);
       puVar10 = (__typeof__(puVar10))(puVar9);
     } while (puVar6 != puVar9);
     if (pfStack_1b80 == local_1b7c) goto LAB_000c83ea;
     iVar13 = (int)local_1b7c - (int)pfStack_1b80;
-    FUN_000c140c((undefined4 *)(pfStack_1b80),(undefined4 *)(local_1b7c),(int)((0x1f - LZCOUNT((iVar13 >> 3) * -0x33333333)) * 2),(undefined1)(0));
+    Relocation_build_bitsets((undefined4 *)(pfStack_1b80),(undefined4 *)(local_1b7c),(int)((0x1f - LZCOUNT((iVar13 >> 3) * -0x33333333)) * 2),(undefined1)(0));
     if (iVar13 < 0x2a8) {
-      FUN_000ad414((undefined4 *)(pfVar7),(undefined4 *)(pfVar11));
+      map_candidates_clear((undefined4 *)(pfVar7),(undefined4 *)(pfVar11));
     }
     else {
       pfVar14 = (__typeof__(pfVar14))(pfVar7 + 0xa0);
-      FUN_000ad414((undefined4 *)(pfVar7),(undefined4 *)(pfVar14));
+      map_candidates_clear((undefined4 *)(pfVar7),(undefined4 *)(pfVar14));
       for (; pfVar11 != pfVar14; pfVar14 = (float *)(pfVar14 + 10)) {
-        FUN_000ad330((undefined4 *)(pfVar14));
+        rb_tree_erase_candidates((undefined4 *)(pfVar14));
       }
     }
-    *(float *)((int)param_1 + 0x570) = *pfStack_1b80;
-    *(float *)((int)param_1 + 0x574) = pfStack_1b80[1];
-    *(float *)((int)param_1 + 0x578) = pfStack_1b80[2];
-    *(undefined1 *)((int)param_1 + 0x56e) = 1;
-    FUN_0016fc30((undefined4 *)(&local_19a8));
+    *(float *)((int)self + 0x570) = *pfStack_1b80;
+    *(float *)((int)self + 0x574) = pfStack_1b80[1];
+    *(float *)((int)self + 0x578) = pfStack_1b80[2];
+    *(undefined1 *)((int)self + 0x56e) = 1;
+    MapFileInput_ctor((undefined4 *)(&local_19a8));
     local_1ab4 = (__typeof__(local_1ab4))(&local_1aac);
-    FUN_000ad040((uint *)((uint *)&local_1ab4),(undefined1 *)(BITCAST(undefined1 *, pfStack_1b80[4])),
+    string_assign_range_4((uint *)((uint *)&local_1ab4),(undefined1 *)(BITCAST(undefined1 *, pfStack_1b80[4])),
                  (int)((int)(BITCAST(undefined1 *, pfStack_1b80[4]) + (int)pfStack_1b80[5])));
-    FUN_0016fff4((int)((int)&local_19a8),(undefined4 *)(&local_1ab4));
+    MapFileInput_parse((int)((int)&local_19a8),(undefined4 *)(&local_1ab4));
     if (local_1ab4 != &local_1aac) {
       operator_delete(local_1ab4);
     }
-    ceres_24f8a8((undefined4 *)(auStack_1b9c),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_9),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x231));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_1b9c)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_9)));
     std____ostream_insert_char_std__char_traits_char
               (poVar3,"QuickHough: select best map! mapid:",0x23);
     poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long((ulong)poVar3));
@@ -25480,14 +25480,14 @@ LAB_000c8020:
     poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_double((double)pfStack_1b80[2]));
     std____ostream_insert_char_std__char_traits_char(poVar3," )",2);
     std__endl_char_std__char_traits_char(poVar3);
-    ceres_24ff84((undefined4 *)(auStack_1b9c));
-    FUN_000bb7fc((void *)(param_1),(int)((int)&local_19a8));
-    puVar5 = (__typeof__(puVar5))(FUN_00060c94());
-    FUN_00174934((int)((int)puVar5),(int)(local_199c));
-    FUN_000adb8c((int)((int)param_1));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_9));
+    Relocation_restore_backup_from_map((void *)(self),(int)((int)&local_19a8));
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    MultipleMap_employ((int)((int)multiple_map),(int)(local_199c));
+    Relocation_save_maps_file((int)((int)self));
     uVar12 = 4;
-    *(undefined1 *)((int)param_1 + 0x47a1) = 1;
-    FUN_0016fe3c((undefined4 *)(&local_19a8));
+    *(undefined1 *)((int)self + 0x47a1) = 1;
+    MapFileInput_dtor((undefined4 *)(&local_19a8));
   }
 LAB_000c8300:
   pfVar7 = (__typeof__(pfVar7))(local_1b7c);
@@ -25505,26 +25505,26 @@ LAB_000c8300:
     operator_delete(pfVar7);
   }
 LAB_000c80da:
-  FUN_0013f3e4((undefined4 *)(&local_1a70));
-  FUN_0002cfb8((int *)(aiStack_1ad4));
+  HoughMatch_dtor((undefined4 *)(&local_1a70));
+  container_dtor_2cfb8((int *)(aiStack_1ad4));
   if (apvStack_1ae0[0] != (void *)0x0) {
     operator_delete(apvStack_1ae0[0]);
   }
   return uVar12;
 }
 
-// ---- FUN_000c85c0 @ 0xc85c0 [between]
+// ---- Relocation_match_saved_laser @ 0xc85c0 [between]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined4 FUN_000c85c0(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
+undefined4 Relocation_match_saved_laser(void *self,int *param_2,undefined4 *param_3,void *param_4)
 
 {
   void *pvVar1;
   bool bVar2;
-  undefined1 *puVar3;
+  undefined1 *multiple_map;
   uint *puVar4;
   undefined4 uVar5;
-  undefined4 **__s;
+  undefined4 **new_obj;
   undefined4 *puVar6;
   string *psVar7;
   undefined4 *puVar8;
@@ -25568,17 +25568,17 @@ undefined4 FUN_000c85c0(void *param_1,int *param_2,undefined4 *param_3,void *par
   int aiStack_1930 [3];
   int aiStack_1924 [1600];
   
-  if (*(char *)((int)param_1 + 0x56d) == '\0') {
+  if (*(char *)((int)self + 0x56d) == '\0') {
     local_1ae8 = -1;
   }
   else {
-    local_1ae8 = *(int *)((int)param_1 + 0xd64);
+    local_1ae8 = *(int *)((int)self + 0xd64);
   }
   local_1ab0 = (__typeof__(local_1ab0))((void *)0x0);
   local_1aac = (__typeof__(local_1aac))((void *)0x0);
   local_1aa8 = 0;
-  puVar3 = (__typeof__(puVar3))(FUN_00060c94());
-  FUN_00172610((int)((int)puVar3),(int *)((int *)&local_1ab0));
+  multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+  MultipleMap_gets((int)((int)multiple_map),(int *)((int *)&local_1ab0));
   pvVar1 = (__typeof__(pvVar1))(local_1aac);
   local_1aa0 = (__typeof__(local_1aa0))((uint *)0x0);
   local_1a9c = (__typeof__(local_1a9c))((uint *)0x0);
@@ -25588,22 +25588,22 @@ undefined4 FUN_000c85c0(void *param_1,int *param_2,undefined4 *param_3,void *par
     do {
       HintPreloadData(iVar10);
       if (local_1ae8 != *(int *)(iVar10 + -0x20)) {
-        FUN_000ad0b4((uint *)((uint *)local_1a98),(char *)("./MAP_"));
-        FUN_0004c670((string *)((string *)&local_19a8),(uint *)((uint *)local_1a98),(undefined1)((char)*(undefined4 *)(iVar10 + -0x20)))
+        std_string_from_cstr_4((uint *)((uint *)local_1a98),(char *)("./MAP_"));
+        string_from_uint((string *)((string *)&local_19a8),(uint *)((uint *)local_1a98),(undefined1)((char)*(undefined4 *)(iVar10 + -0x20)))
         ;
         if (local_1a98[0] != auStack_1a90) {
           operator_delete(local_1a98[0]);
         }
-        bVar2 = FUN_0004e134((undefined4 *)((undefined4 *)&local_19a8));
+        bVar2 = AmFileExists((undefined4 *)((undefined4 *)&local_19a8));
         if (bVar2) {
           if (local_1aa0 == local_1a9c) {
-            FUN_0002f0c8((undefined4 *)(&puStack_1aa4),(undefined4 *)((undefined4 *)&local_19a8));
+            string_concat_2((undefined4 *)(&puStack_1aa4),(undefined4 *)((undefined4 *)&local_19a8));
           }
           else {
             puVar4 = (__typeof__(puVar4))((uint *)0x0);
             if (local_1aa0 != (uint *)0x0) {
               *local_1aa0 = (uint)(local_1aa0 + 2);
-              FUN_000ad040((uint *)(local_1aa0),(undefined1 *)(local_19a8),(int)((int)(local_19a8 + local_19a4)));
+              string_assign_range_4((uint *)(local_1aa0),(undefined1 *)(local_19a8),(int)((int)(local_19a8 + local_19a4)));
               puVar4 = (__typeof__(puVar4))(local_1aa0);
             }
             local_1aa0 = (__typeof__(local_1aa0))(puVar4 + 6);
@@ -25617,49 +25617,49 @@ undefined4 FUN_000c85c0(void *param_1,int *param_2,undefined4 *param_3,void *par
       iVar10 = iVar10 + 0x10;
     } while (pvVar1 != pvVar9);
   }
-  FUN_0004d808((uint *)((uint *)apuStack_1a68));
-  FUN_0004bec4((uint *)((uint *)&pppuStack_1a50));
-  FUN_0002c208((int *)((int *)&local_1a80),(char *)((char *)apuStack_1a68),(uint *)((uint *)&pppuStack_1a50));
+  get_debug_dir((uint *)((uint *)apuStack_1a68));
+  timestamp_string((uint *)((uint *)&pppuStack_1a50));
+  path_join_2((int *)((int *)&local_1a80),(char *)((char *)apuStack_1a68),(uint *)((uint *)&pppuStack_1a50));
   if (pppuStack_1a50 != local_1a48) {
     operator_delete(pppuStack_1a50);
   }
   if (apuStack_1a68[0] != auStack_1a60) {
     operator_delete(apuStack_1a68[0]);
   }
-  bVar2 = FUN_0004be1c();
+  bVar2 = is_debug_enabled();
   if (bVar2) {
     local_1a4c = (__typeof__(local_1a4c))((undefined4 **)0x0);
     local_1a48[0] = (__typeof__(local_1a48[0]))((undefined4 **)0x0);
-    __s = (__typeof__(__s))(operator_new(0x20));
-    pppuStack_1a50 = (__typeof__(pppuStack_1a50))((undefined4 ***)__s);
-    local_1a48[0] = (__typeof__(local_1a48[0]))(__s + 8);
-    memset(__s,0,0x20);
+    new_obj = (__typeof__(new_obj))(operator_new(0x20));
+    pppuStack_1a50 = (__typeof__(pppuStack_1a50))((undefined4 ***)new_obj);
+    local_1a48[0] = (__typeof__(local_1a48[0]))(new_obj + 8);
+    memset(new_obj,0,0x20);
     puVar6 = (__typeof__(puVar6))((undefined4 *)param_3[1]);
     puVar8 = (__typeof__(puVar8))((undefined4 *)param_3[2]);
-    *__s = (__typeof__(*__s))((undefined4 *)*param_3);
-    __s[1] = (__typeof__(__s[1]))(puVar6);
-    __s[2] = (__typeof__(__s[2]))(puVar8);
-    __s[4] = (__typeof__(__s[4]))((undefined4 *)0x3f800000);
+    *new_obj = (__typeof__(*new_obj))((undefined4 *)*param_3);
+    new_obj[1] = (__typeof__(new_obj[1]))(puVar6);
+    new_obj[2] = (__typeof__(new_obj[2]))(puVar8);
+    new_obj[4] = (__typeof__(new_obj[4]))((undefined4 *)0x3f800000);
     puVar6 = (__typeof__(puVar6))((undefined4 *)
              VCVT_U32_TO_F32
                        (((int)local_1aa0 - (int)puStack_1aa4 >> 3) * -0x55555555 + 1,
                         (byte)(in_fpscr >> 0x16) & 3));
-    __s[3] = (__typeof__(__s[3]))(puVar6);
-    local_1a4c = (__typeof__(local_1a4c))(__s + 8);
-    FUN_00069ad0((uint *)((uint *)apuStack_1a38),(undefined4 *)(&local_1a80),(char *)(".lmap"));
-    FUN_0014dc64((undefined4 *)(apuStack_1a38),(int *)(param_2),(int *)((int *)&pppuStack_1a50));
+    new_obj[3] = (__typeof__(new_obj[3]))(puVar6);
+    local_1a4c = (__typeof__(local_1a4c))(new_obj + 8);
+    string_concat((uint *)((uint *)apuStack_1a38),(undefined4 *)(&local_1a80),(char *)(".lmap"));
+    pack_debug_info_map_path((undefined4 *)(apuStack_1a38),(int *)(param_2),(int *)((int *)&pppuStack_1a50));
     if (apuStack_1a38[0] != auStack_1a30) {
       operator_delete(apuStack_1a38[0]);
     }
-    FUN_00069ad0((uint *)((uint *)apuStack_1a20),(undefined4 *)(&local_1a80),(char *)(".laser"));
-    FUN_000ae654((undefined4)(param_1),(undefined4)(apuStack_1a20),(int)((int)param_4));
+    string_concat((uint *)((uint *)apuStack_1a20),(undefined4 *)(&local_1a80),(char *)(".laser"));
+    Relocation_write_debug_stream((undefined4)(self),(undefined4)(apuStack_1a20),(int)((int)param_4));
     if (apuStack_1a20[0] != auStack_1a18) {
       operator_delete(apuStack_1a20[0]);
     }
-    FUN_0016ebc4((undefined4 *)(&local_19a8));
-    FUN_000bd7c8((void *)(param_1),(int)((int)&local_19a8));
-    FUN_00069ad0((uint *)((uint *)local_19c0),(undefined4 *)(&local_1a80),(char *)("-0.relo"));
-    FUN_0016ef88((int)((int)&local_19a8),(undefined4 *)((undefined4 *)local_19c0),(uint)(1));
+    MapFileOutput_ctor((undefined4 *)(&local_19a8));
+    Relocation_backup_to_map((void *)(self),(int)((int)&local_19a8));
+    string_concat((uint *)((uint *)local_19c0),(undefined4 *)(&local_1a80),(char *)("-0.relo"));
+    MapFileOutput_write((int)((int)&local_19a8),(undefined4 *)((undefined4 *)local_19c0),(uint)(1));
     if (local_19c0[0] != auStack_19b8) {
       operator_delete(local_19c0[0]);
     }
@@ -25669,13 +25669,13 @@ undefined4 FUN_000c85c0(void *param_1,int *param_2,undefined4 *param_3,void *par
       cVar11 = '\x01';
       do {
         local_1a08[0] = (__typeof__(local_1a08[0]))(auStack_1a00);
-        FUN_000ad040((uint *)((uint *)local_1a08),(undefined1 *)(local_1a80),(int)((int)(local_1a80 + local_1a7c)));
+        string_assign_range_4((uint *)((uint *)local_1a08),(undefined1 *)(local_1a80),(int)((int)(local_1a80 + local_1a7c)));
         std____cxx11__string__append((char *)local_1a08);
-        FUN_000ad2e4((uint *)((uint *)local_19f0),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)(cVar11));
-        FUN_0002c208((int *)((int *)local_19d8),(char *)((char *)local_1a08),(uint *)((uint *)local_19f0));
+        string_format((uint *)((uint *)local_19f0),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)(cVar11));
+        path_join_2((int *)((int *)local_19d8),(char *)((char *)local_1a08),(uint *)((uint *)local_19f0));
         psVar7 = (__typeof__(psVar7))((string *)std____cxx11__string__append((char *)local_19d8));
         std____cxx11__string__string((string *)local_19c0,psVar7);
-        FUN_0018e3fc((undefined4 *)(puVar12),(undefined4 *)((undefined4 *)local_19c0));
+        ulog_copy_file((undefined4 *)(puVar12),(undefined4 *)((undefined4 *)local_19c0));
         if (local_19c0[0] != auStack_19b8) {
           operator_delete(local_19c0[0]);
         }
@@ -25692,32 +25692,32 @@ undefined4 FUN_000c85c0(void *param_1,int *param_2,undefined4 *param_3,void *par
         cVar11 = cVar11 + '\x01';
       } while (puVar4 != puVar12);
     }
-    FUN_0016edd4((undefined4 *)(&local_19a8));
+    MapFileOutput_dtor((undefined4 *)(&local_19a8));
     if (pppuStack_1a50 != (undefined4 ***)0x0) {
       operator_delete(pppuStack_1a50);
     }
   }
   cartographer_205d08((int)((int)&local_19a8));
-  FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd34)));
-  memcpy(&local_19a8,param_1,0x78);
-  FUN_0002dc6c((int *)(aiStack_1930),(int *)((int *)((int)param_1 + 0x78)));
-  FUN_0002dc6c((int *)(aiStack_1924),(int *)((int *)((int)param_1 + 0x84)));
-  pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd34));
-  uVar5 = FUN_000c7ca4((void *)(param_1),(int *)(param_2),(undefined4)(param_3),(void *)(param_4),(int)((int)&local_19a8),(int)(local_1ae8),
-                       (float *)((float *)((int)param_1 + 0xe08)),(undefined4 *)(&puStack_1aa4),(int)(-1),(byte)(0));
-  FUN_0002a948((int)((int)&local_19a8));
+  mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd34)));
+  memcpy(&local_19a8,self,0x78);
+  vector_realloc_insert_2dc6c((int *)(aiStack_1930),(int *)((int *)((int)self + 0x78)));
+  vector_realloc_insert_2dc6c((int *)(aiStack_1924),(int *)((int *)((int)self + 0x84)));
+  pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd34));
+  uVar5 = Relocation_QuickHough((void *)(self),(int *)(param_2),(undefined4)(param_3),(void *)(param_4),(int)((int)&local_19a8),(int)(local_1ae8),
+                       (float *)((float *)((int)self + 0xe08)),(undefined4 *)(&puStack_1aa4),(int)(-1),(byte)(0));
+  container_dtor_2a948((int)((int)&local_19a8));
   if (local_1a80 != auStack_1a78) {
     operator_delete(local_1a80);
   }
-  FUN_0002cfb8((int *)((int *)&puStack_1aa4));
+  container_dtor_2cfb8((int *)((int *)&puStack_1aa4));
   if (local_1ab0 != (void *)0x0) {
     operator_delete(local_1ab0);
   }
   return uVar5;
 }
 
-// ---- FUN_000c8ab8 @ 0xc8ab8 [between]
-void FUN_000c8ab8(int param_1)
+// ---- Relocation_disable_kidnap_window @ 0xc8ab8 [between]
+void Relocation_disable_kidnap_window(int self)
 
 {
   double local_70;
@@ -25732,34 +25732,34 @@ void FUN_000c8ab8(int param_1)
   undefined1 *local_20;
   double *local_1c;
   
-  if (*(char *)(param_1 + 0x47a9) != '\0') {
+  if (*(char *)(self + 0x47a9) != '\0') {
     local_30[0] = (__typeof__(local_30[0]))(&local_70);
     local_28 = (__typeof__(local_28))(local_30);
-    local_70 = (double)*(float *)(param_1 + 0x570);
-    local_68 = (double)*(float *)(param_1 + 0x574);
-    local_38[0] = param_1 + 0xdb0;
+    local_70 = (double)*(float *)(self + 0x570);
+    local_68 = (double)*(float *)(self + 0x574);
+    local_38[0] = self + 0xdb0;
     local_24 = (__typeof__(local_24))(local_38);
     local_20 = (__typeof__(local_20))(auStack_3c);
-    *(undefined1 *)(param_1 + 0xdaa) = 1;
+    *(undefined1 *)(self + 0xdaa) = 1;
     local_60 = 0;
     uStack_5c = 0;
     local_1c = (__typeof__(local_1c))(local_30[0]);
-    FUN_000c3f10((undefined4 *)(&local_28));
-    *(undefined4 *)(param_1 + 0xdc0) = local_60;
-    *(undefined4 *)(param_1 + 0xdc4) = uStack_5c;
+    Relocation_reset_kidnap_window((undefined4 *)(&local_28));
+    *(undefined4 *)(self + 0xdc0) = local_60;
+    *(undefined4 *)(self + 0xdc4) = uStack_5c;
   }
   return;
 }
 
-// ---- FUN_000c8b38 @ 0xc8b38 [anchor]
+// ---- Relocation_verify_laser_pose @ 0xc8b38 [anchor]
 /* REVIEW(float-cast): pcode has 0 int->float and 0 float->int reinterpret casts; rewrote 3 and 0 */
 
-int FUN_000c8b38(float param_1,void *param_2,void *param_3,int param_4,undefined4 *param_5)
+int Relocation_verify_laser_pose(float param_1,void *param_2,void *param_3,int param_4,undefined4 *param_5)
 
 {
   byte bVar1;
   undefined4 *puVar2;
-  char cVar3;
+  char parse_ok;
   ostream *poVar4;
   int extraout_r0 = 0; /* register value undefined in the original */
   int extraout_r0_00 = 0; /* register value undefined in the original */
@@ -25772,12 +25772,12 @@ int FUN_000c8b38(float param_1,void *param_2,void *param_3,int param_4,undefined
   double local_1a30;
   double local_1a28;
   double local_1a20;
-  undefined4 *local_1a08;
+  undefined4 *log_msg;
   undefined1 **local_1a04;
   void *local_1a00;
   int local_19fc;
   undefined4 auStack_19f8 [2];
-  int local_19f0;
+  int log_msg_2;
   undefined4 uStack_19ec;
   undefined4 uStack_19e8;
   undefined4 uStack_19e4;
@@ -25785,7 +25785,7 @@ int FUN_000c8b38(float param_1,void *param_2,void *param_3,int param_4,undefined
   undefined4 uStack_19dc;
   undefined4 uStack_19d8;
   undefined4 uStack_19d4;
-  double **local_19c8;
+  double **log_msg_3;
   int *local_19c4;
   undefined4 *local_19c0;
   double *local_19bc;
@@ -25810,28 +25810,28 @@ int FUN_000c8b38(float param_1,void *param_2,void *param_3,int param_4,undefined
     fVar7 = floorf(-fVar8 / 6.2831855);
     fVar8 = fVar8 + (fVar7 + 1.0) * 6.2831855;
   }
-  local_1a08 = (__typeof__(local_1a08))(auStack_19f8);
+  log_msg = (__typeof__(log_msg))(auStack_19f8);
   local_19fc = (int)param_2 + 0xdb0;
   local_1a20 = (double)(fVar8 - 3.1415927);
   local_1a30 = dVar9;
   local_1a28 = (double)-BITCAST(float, in_d0);
-  local_19f0 = local_19fc;
+  log_msg_2 = local_19fc;
   local_19e0 = (__typeof__(local_19e0))(&local_1a30);
-  local_19c8 = (__typeof__(local_19c8))(&local_19e0);
-  local_19c4 = (__typeof__(local_19c4))(&local_19f0);
-  local_19c0 = (__typeof__(local_19c0))(local_1a08);
+  log_msg_3 = (__typeof__(log_msg_3))(&local_19e0);
+  local_19c4 = (__typeof__(local_19c4))(&log_msg_2);
+  local_19c0 = (__typeof__(local_19c0))(log_msg);
   local_19bc = (__typeof__(local_19bc))(&local_1a30);
-  FUN_000c3f10((undefined4 *)(&local_19c8));
+  Relocation_reset_kidnap_window((undefined4 *)(&log_msg_3));
   iVar6 = *(int *)((int)param_2 + 0xd64);
   *(double *)(local_19fc + 0x10) = local_1a20;
   *(undefined1 *)((int)param_2 + 0x47a2) = 1;
   if ((iVar6 == param_4) && (*(char *)((int)param_2 + 0x56d) != '\0')) {
-    cartographer_205d08((int)((int)&local_19c8));
-    FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_2 + 0xd34)));
-    memcpy(&local_19c8,param_2,0x78);
-    FUN_0002dc6c((int *)(aiStack_1950),(int *)((int *)((int)param_2 + 0x78)));
-    FUN_0002dc6c((int *)(aiStack_1944),(int *)((int *)((int)param_2 + 0x84)));
-    local_19f0 = *(int *)((int)param_2 + 0xc30);
+    cartographer_205d08((int)((int)&log_msg_3));
+    mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)param_2 + 0xd34)));
+    memcpy(&log_msg_3,param_2,0x78);
+    vector_realloc_insert_2dc6c((int *)(aiStack_1950),(int *)((int *)((int)param_2 + 0x78)));
+    vector_realloc_insert_2dc6c((int *)(aiStack_1944),(int *)((int *)((int)param_2 + 0x84)));
+    log_msg_2 = *(int *)((int)param_2 + 0xc30);
     uStack_19ec = *(undefined4 *)((int)param_2 + 0xc34);
     uStack_19e8 = *(undefined4 *)((int)param_2 + 0xc38);
     uStack_19e4 = *(undefined4 *)((int)param_2 + 0xc3c);
@@ -25843,49 +25843,49 @@ int FUN_000c8b38(float param_1,void *param_2,void *param_3,int param_4,undefined
     if (local_1a04[0x3bb] != (undefined1 *)0x0) {
       pthread_mutex_unlock((pthread_mutex_t *)((int)param_2 + 0xd34));
     }
-    puVar2 = (__typeof__(puVar2))(local_1a08);
-    ceres_24f8a8((undefined4 *)(local_1a08),
+    puVar2 = (__typeof__(puVar2))(log_msg);
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x3f9));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)puVar2)));
+    poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)puVar2)));
     std__operator(poVar4,"verify_laser_pose with current gridmap");
-    ceres_24ff84((undefined4 *)(puVar2));
-    FUN_000c758c((int)((int)param_2),(void *)(local_1a00),(byte)(0),(int)((uint)bVar1),(int)((int)&local_19c8),(undefined4)(&local_19f0),
+    glog_LogMessage_dtor((undefined4 *)(puVar2));
+    Relocation_CalcLaserPosition_wrapper((int)((int)param_2),(void *)(local_1a00),(byte)(0),(int)((uint)bVar1),(int)((int)&log_msg_3),(undefined4)(&log_msg_2),
                  (float *)((float *)&local_19e0),(undefined4)(*(undefined4 *)((int)param_2 + 0xd64)));
-    FUN_0002a948((int)((int)&local_19c8));
+    container_dtor_2a948((int)((int)&log_msg_3));
     iVar6 = extraout_r0_00;
   }
   else {
-    FUN_0016fc30((undefined4 *)(&local_19c8));
+    MapFileInput_ctor((undefined4 *)(&log_msg_3));
     local_19e0 = (__typeof__(local_19e0))((double *)&uStack_19d8);
-    FUN_000ad040((uint *)((uint *)&local_19e0),(undefined1 *)((undefined1 *)*param_5),
+    string_assign_range_4((uint *)((uint *)&local_19e0),(undefined1 *)((undefined1 *)*param_5),
                  (int)((int)((undefined1 *)*param_5 + param_5[1])));
-    cVar3 = FUN_0016fff4((int)((int)&local_19c8),(undefined4 *)(&local_19e0));
+    parse_ok = MapFileInput_parse((int)((int)&log_msg_3),(undefined4 *)(&local_19e0));
     if (local_19e0 != (double *)&uStack_19d8) {
       operator_delete(local_19e0);
     }
-    if (cVar3 == '\0') {
+    if (parse_ok == '\0') {
       *(undefined1 *)((int)param_2 + 0xda9) = 0;
       *(undefined1 *)((int)param_2 + 0x47a2) = 0;
-      FUN_0016fe3c((undefined4 *)(&local_19c8));
+      MapFileInput_dtor((undefined4 *)(&log_msg_3));
       return 0;
     }
-    ceres_24f8a8((undefined4 *)(&local_19f0),
+    glog_LogMessage_ctor((undefined4 *)(&log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x403));
-    poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)&local_19f0)));
+    poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_2)));
     std____ostream_insert_char_std__char_traits_char
               (poVar4,"verify_laser_pose with filename=",0x20);
     std____ostream_insert_char_std__char_traits_char(poVar4,(char *)*param_5,param_5[1]);
-    ceres_24ff84((undefined4 *)(&local_19f0));
-    FUN_000c758c((int)((int)param_2),(void *)(local_1a00),(byte)(0),(int)((uint)local_1868),(int)((int)auStack_19b8),(undefined4)(auStack_1928),
+    glog_LogMessage_dtor((undefined4 *)(&log_msg_2));
+    Relocation_CalcLaserPosition_wrapper((int)((int)param_2),(void *)(local_1a00),(byte)(0),(int)((uint)local_1868),(int)((int)auStack_19b8),(undefined4)(auStack_1928),
                  (float *)(afStack_18b4),(undefined4)(local_19bc));
-    FUN_0016fe3c((undefined4 *)(&local_19c8));
+    MapFileInput_dtor((undefined4 *)(&log_msg_3));
     iVar6 = extraout_r0;
   }
   *(undefined1 *)((int)param_2 + 0xda9) = 0;
   *(undefined1 *)((int)param_2 + 0x47a2) = 0;
-  ceres_24f8a8((undefined4 *)(&local_19c8),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
+  glog_LogMessage_ctor((undefined4 *)(&log_msg_3),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                ,(undefined4)(0x409));
-  poVar4 = (__typeof__(poVar4))((ostream *)ceres_24ffcc((int)((int)&local_19c8)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"relocation match laser ",0x17);
   if (iVar6 == 0) {
     pcVar5 = (__typeof__(pcVar5))("fail");
@@ -25903,21 +25903,21 @@ int FUN_000c8b38(float param_1,void *param_2,void *param_3,int param_4,undefined
   std____ostream_insert_char_std__char_traits_char(poVar4,",",1);
   poVar4 = (__typeof__(poVar4))(std__ostream___M_insert_double(dVar9));
   std__operator(poVar4,")");
-  ceres_24ff84((undefined4 *)(&local_19c8));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
   return iVar6;
 }
 
-// ---- FUN_000c8ee8 @ 0xc8ee8 [anchor]
+// ---- Relocation_CalcLaserPositionWithAllGridMaps @ 0xc8ee8 [anchor]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
+char Relocation_CalcLaserPositionWithAllGridMaps(void *self,int *param_2,undefined4 *param_3,void *param_4)
 
 {
   int *piVar1;
   char cVar2;
-  bool bVar3;
-  char cVar4;
-  undefined1 *puVar5;
+  bool debug_enabled;
+  char parse_ok;
+  undefined1 *multiple_map;
   int iVar6;
   ostream *poVar7;
   string *psVar8;
@@ -25946,14 +25946,14 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
   int local_1e38;
   int *piStack_1e00;
   int *local_1dfc;
-  undefined4 auStack_1df8 [2];
-  undefined4 auStack_1df0 [2];
-  undefined4 auStack_1de8 [2];
-  undefined4 auStack_1de0 [2];
-  undefined4 auStack_1dd8 [2];
-  undefined4 auStack_1dd0 [2];
-  undefined4 auStack_1dc8 [2];
-  undefined4 auStack_1dc0 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_5 [2];
+  undefined4 log_msg_7 [2];
+  undefined4 log_msg_6 [2];
+  undefined4 log_msg_4 [2];
+  undefined4 log_msg_8 [2];
   int *local_1db8;
   int *local_1db4;
   undefined4 local_1db0;
@@ -26033,25 +26033,25 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
   undefined1 auStack_19a8 [336];
   char local_1858;
   
-  cVar2 = FUN_000ade04((int)((int)param_1));
+  cVar2 = Relocation_getTriggerRelocationFlag((int)((int)self));
   if (cVar2 != '\0') {
-    FUN_000b1878((undefined4 *)(aiStack_1b30));
-    FUN_000ad0b4((uint *)((uint *)apuStack_1d88),(char *)("CalcLaserPositionWithAllGridMaps begin"));
-    FUN_0004ad6c((undefined4 *)(apuStack_1d88));
+    Timer_start((undefined4 *)(aiStack_1b30));
+    std_string_from_cstr_4((uint *)((uint *)apuStack_1d88),(char *)("CalcLaserPositionWithAllGridMaps begin"));
+    log_process_memory_status((undefined4 *)(apuStack_1d88));
     if (apuStack_1d88[0] != auStack_1d80) {
       operator_delete(apuStack_1d88[0]);
     }
-    FUN_0004d808((uint *)((uint *)apuStack_1d58));
-    FUN_0004bec4((uint *)((uint *)apuStack_1d40));
-    FUN_0002c208((int *)((int *)&local_1d70),(char *)((char *)apuStack_1d58),(uint *)((uint *)apuStack_1d40));
+    get_debug_dir((uint *)((uint *)apuStack_1d58));
+    timestamp_string((uint *)((uint *)apuStack_1d40));
+    path_join_2((int *)((int *)&local_1d70),(char *)((char *)apuStack_1d58),(uint *)((uint *)apuStack_1d40));
     if (apuStack_1d40[0] != auStack_1d38) {
       operator_delete(apuStack_1d40[0]);
     }
     if (apuStack_1d58[0] != auStack_1d50) {
       operator_delete(apuStack_1d58[0]);
     }
-    bVar3 = FUN_0004be1c();
-    if (bVar3) {
+    debug_enabled = is_debug_enabled();
+    if (debug_enabled) {
       local_19b8 = (__typeof__(local_19b8))((undefined4 *)0x0);
       local_19b4 = (__typeof__(local_19b4))((undefined4 *)0x0);
       local_19b0 = (__typeof__(local_19b0))((undefined4 *)0x0);
@@ -26064,8 +26064,8 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
       puVar12[1] = uVar17;
       puVar12[2] = param_3[2];
       local_19b4 = (__typeof__(local_19b4))(puVar12 + 8);
-      FUN_00069ad0((uint *)((uint *)apuStack_1d28),(undefined4 *)(&local_1d70),(char *)(".omap"));
-      FUN_0014dc64((undefined4 *)(apuStack_1d28),(int *)(param_2),(int *)((int *)&local_19b8));
+      string_concat((uint *)((uint *)apuStack_1d28),(undefined4 *)(&local_1d70),(char *)(".omap"));
+      pack_debug_info_map_path((undefined4 *)(apuStack_1d28),(int *)(param_2),(int *)((int *)&local_19b8));
       if (apuStack_1d28[0] != auStack_1d20) {
         operator_delete(apuStack_1d28[0]);
       }
@@ -26083,22 +26083,22 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
     local_19ac = local_1a7c;
     FUN_00204fe8((int *)(param_2),(int *)((int *)&local_1a80),(int *)((int *)&local_19b8),(uint *)(auStack_1b08),
                         (undefined4 *)((undefined4 *)local_1ac4));
-    FUN_00142408((int)(0x3e19999a),(int *)((int *)&local_1a80),(int *)(param_2),(int *)(param_3));
-    FUN_000ad0b4((uint *)((uint *)apuStack_1d10),(char *)("1"));
-    FUN_000723e8((int *)(aiStack_1b30),(undefined4 *)(apuStack_1d10));
+    HoughMatch_compute_hypothesis((int)(0x3e19999a),(int *)((int *)&local_1a80),(int *)(param_2),(int *)(param_3));
+    std_string_from_cstr_4((uint *)((uint *)apuStack_1d10),(char *)("1"));
+    debug_path_from_timestamp((int *)(aiStack_1b30),(undefined4 *)(apuStack_1d10));
     if (apuStack_1d10[0] != auStack_1d08) {
       operator_delete(apuStack_1d10[0]);
     }
     local_1db8 = (__typeof__(local_1db8))((int *)0x0);
     local_1db4 = (__typeof__(local_1db4))((int *)0x0);
     local_1db0 = 0;
-    puVar5 = (__typeof__(puVar5))(FUN_00060c94());
-    iVar6 = FUN_001723c0((int)((int)puVar5));
-    puVar5 = (__typeof__(puVar5))(FUN_00060c94());
-    FUN_00172610((int)((int)puVar5),(int *)((int *)&local_1db8));
-    ceres_24f8a8((undefined4 *)(auStack_1df8),
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    iVar6 = MultipleMap_employer((int)((int)multiple_map));
+    multiple_map = (__typeof__(multiple_map))(MultipleMap_instance());
+    MultipleMap_gets((int)((int)multiple_map),(int *)((int *)&local_1db8));
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x110));
-    poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1df8)));
+    poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
               (poVar7,"CalcLaserPositionWithAllGridMaps, m_valid_info=",0x2f);
     poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_bool(SUB41(poVar7,0)));
@@ -26108,8 +26108,8 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
     poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long((ulong)poVar7));
     std____ostream_insert_char_std__char_traits_char(poVar7,",maps.size()=",0xd);
     std__ostream___M_insert_unsigned_long((ulong)poVar7);
-    ceres_24ff84((undefined4 *)(auStack_1df8));
-    FUN_000b54dc((undefined4 *)(apvStack_1dac),(undefined4)(param_1),(int)((int)param_4));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
+    Relocation_ranges_to_point_cloud((undefined4 *)(apvStack_1dac),(undefined4)(self),(int)((int)param_4));
     auStack_1b08[0] = 0;
     auStack_1b08[1] = 0;
     auStack_1b08[2] = 0;
@@ -26119,24 +26119,24 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
     auStack_1b08[6] = 0;
     auStack_1b08[7] = 0;
     auStack_1b08[8] = 0;
-    if ((*(char *)((int)param_1 + 0x56d) == '\0') ||
-       (cVar4 = FUN_000aded0((int)((int)param_1)), cVar4 != '\0')) {
+    if ((*(char *)((int)self + 0x56d) == '\0') ||
+       (parse_ok = Relocation_getRelocationReconstructionMapFlag((int)((int)self)), parse_ok != '\0')) {
       local_1e64 = (__typeof__(local_1e64))((int *)0x0);
       local_1e38 = 0;
     }
     else {
-      bVar3 = FUN_0004be1c();
-      if (bVar3) {
-        FUN_0016ebc4((undefined4 *)(&local_19b8));
-        FUN_000bd7c8((void *)(param_1),(int)((int)&local_19b8));
+      debug_enabled = is_debug_enabled();
+      if (debug_enabled) {
+        MapFileOutput_ctor((undefined4 *)(&local_19b8));
+        Relocation_backup_to_map((void *)(self),(int)((int)&local_19b8));
         local_1cf8[0] = (__typeof__(local_1cf8[0]))(auStack_1cf0);
-        FUN_000ad040((uint *)((uint *)local_1cf8),(undefined1 *)(local_1d70),(int)((int)(local_1d70 + local_1d6c)));
+        string_assign_range_4((uint *)((uint *)local_1cf8),(undefined1 *)(local_1d70),(int)((int)(local_1d70 + local_1d6c)));
         std____cxx11__string__append((char *)local_1cf8);
-        FUN_000ad2e4((uint *)((uint *)apuStack_1ce0),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)(0));
-        FUN_0002c208((int *)((int *)apuStack_1cc8),(char *)((char *)local_1cf8),(uint *)((uint *)apuStack_1ce0));
+        string_format((uint *)((uint *)apuStack_1ce0),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)(0));
+        path_join_2((int *)((int *)apuStack_1cc8),(char *)((char *)local_1cf8),(uint *)((uint *)apuStack_1ce0));
         psVar8 = (__typeof__(psVar8))((string *)std____cxx11__string__append((char *)apuStack_1cc8));
         std____cxx11__string__string((string *)local_1ac4,psVar8);
-        FUN_0016ef88((int)((int)&local_19b8),(undefined4 *)((undefined4 *)local_1ac4),(uint)(1));
+        MapFileOutput_write((int)((int)&local_19b8),(undefined4 *)((undefined4 *)local_1ac4),(uint)(1));
         if (local_1ac4[0] != auStack_1abc) {
           operator_delete(local_1ac4[0]);
         }
@@ -26150,42 +26150,42 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
           operator_delete(local_1cf8[0]);
         }
         local_1e38 = 1;
-        FUN_0016edd4((undefined4 *)(&local_19b8));
+        MapFileOutput_dtor((undefined4 *)(&local_19b8));
       }
       else {
         local_1e38 = 0;
       }
-      FUN_000294b0((pthread_mutex_t *)((pthread_mutex_t *)((int)param_1 + 0xd34)));
-      FUN_000b3e80((undefined4 *)(&piStack_1e00));
+      mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)((int)self + 0xd34)));
+      ProbabilityGrid_new((undefined4 *)(&piStack_1e00));
       local_1e64 = (__typeof__(local_1e64))(piStack_1e00);
-      iVar16 = FUN_000ae6b0((undefined4)(param_1),(int *)(piStack_1e00));
+      iVar16 = Relocation_grid_known_cells_ratio((undefined4)(self),(int *)(piStack_1e00));
       if (iVar16 == 0) {
-        ceres_24f8a8((undefined4 *)(auStack_1de8),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x126)
                     );
-        poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1de8)));
+        poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar7,"check_map_quality fail, id =",0x1c);
         std__ostream___M_insert_unsigned_long((ulong)poVar7);
-        ceres_24ff84((undefined4 *)(auStack_1de8));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_2));
       }
       else {
-        FUN_000b7c68((undefined4 *)(&local_19b8),(undefined4)(param_1),(int)((int)param_1),(int)(1));
-        FUN_000ad8a0((undefined4 *)(auStack_1b08),(undefined4 *)(&local_19b8));
-        FUN_0002aa44((undefined4 *)(&local_19b8));
-        ceres_24f8a8((undefined4 *)(auStack_1df0),
+        Relocation_create_probability_grid((undefined4 *)(&local_19b8),(undefined4)(self),(int)((int)self),(int)(1));
+        RelocationCandidates_dtor((undefined4 *)(auStack_1b08),(undefined4 *)(&local_19b8));
+        container_dtor_2aa44((undefined4 *)(&local_19b8));
+        glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x122)
                     );
-        poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1df0)));
+        poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
         std____ostream_insert_char_std__char_traits_char(poVar7,"match id current=",0x11);
         std__ostream___M_insert_unsigned_long((ulong)poVar7);
-        ceres_24ff84((undefined4 *)(auStack_1df0));
-        FUN_00142634((int *)((int *)&local_1a80),(int *)((int *)auStack_1b08),(undefined4)(*(undefined4 *)((int)param_1 + 0xd64)));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_3));
+        HoughMatch_compute((int *)((int *)&local_1a80),(int *)((int *)auStack_1b08),(undefined4)(*(undefined4 *)((int)self + 0xd64)));
       }
-      pthread_mutex_unlock((pthread_mutex_t *)((int)param_1 + 0xd34));
+      pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd34));
     }
-    FUN_000ad0b4((uint *)((uint *)apuStack_1cb0),(char *)("2"));
-    FUN_000723e8((int *)(aiStack_1b30),(undefined4 *)(apuStack_1cb0));
+    std_string_from_cstr_4((uint *)((uint *)apuStack_1cb0),(char *)("2"));
+    debug_path_from_timestamp((int *)(aiStack_1b30),(undefined4 *)(apuStack_1cb0));
     if (apuStack_1cb0[0] != auStack_1ca8) {
       operator_delete(apuStack_1cb0[0]);
     }
@@ -26196,36 +26196,36 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
         piVar14 = (__typeof__(piVar14))(piVar15 + 4);
         HintPreloadData(piVar14);
         if (iVar6 == *piVar15) {
-          ceres_24f8a8((undefined4 *)(auStack_1dc8),
+          glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0x144));
-          poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1dc8)));
+          poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
           std____ostream_insert_char_std__char_traits_char
                     (poVar7,"Relocation::CalcLaserPositionFromLocalGridMaps mathed(",0x36);
           poVar7 = (__typeof__(poVar7))(std__ostream___M_insert_unsigned_long((ulong)poVar7));
           std__operator(poVar7,")");
-          ceres_24ff84((undefined4 *)(auStack_1dc8));
+          glog_LogMessage_dtor((undefined4 *)(log_msg_4));
         }
         else {
-          FUN_0016fc30((undefined4 *)(&local_19b8));
-          FUN_000ad0b4((uint *)((uint *)apuStack_1c98),(char *)("./MAP_"));
-          FUN_0004c670((string *)((string *)&local_1b48),(uint *)((uint *)apuStack_1c98),(undefined1)((char)*piVar15));
+          MapFileInput_ctor((undefined4 *)(&local_19b8));
+          std_string_from_cstr_4((uint *)((uint *)apuStack_1c98),(char *)("./MAP_"));
+          string_from_uint((string *)((string *)&local_1b48),(uint *)((uint *)apuStack_1c98),(undefined1)((char)*piVar15));
           if (apuStack_1c98[0] != auStack_1c90) {
             operator_delete(apuStack_1c98[0]);
           }
-          ceres_24f8a8((undefined4 *)(auStack_1de0),
+          glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                        (undefined4)(0x132));
-          poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1de0)));
+          poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
           std____ostream_insert_char_std__char_traits_char(poVar7,"match local gridmap(",0x14);
           poVar7 = (__typeof__(poVar7))(std____ostream_insert_char_std__char_traits_char(poVar7,local_1b48,local_1b44));
           std____ostream_insert_char_std__char_traits_char(poVar7,")",1);
           std__operator(poVar7,"\n");
-          ceres_24ff84((undefined4 *)(auStack_1de0));
+          glog_LogMessage_dtor((undefined4 *)(log_msg_5));
           local_1c80[0] = (__typeof__(local_1c80[0]))(auStack_1c78);
-          FUN_000ad040((uint *)((uint *)local_1c80),(undefined1 *)(local_1b48),(int)((int)(local_1b48 + local_1b44)));
-          cVar4 = FUN_0016fff4((int)((int)&local_19b8),(undefined4 *)(local_1c80));
-          if ((cVar4 == '\0') || (local_1858 == '\0')) {
+          string_assign_range_4((uint *)((uint *)local_1c80),(undefined1 *)(local_1b48),(int)((int)(local_1b48 + local_1b44)));
+          parse_ok = MapFileInput_parse((int)((int)&local_19b8),(undefined4 *)(local_1c80));
+          if ((parse_ok == '\0') || (local_1858 == '\0')) {
             if (local_1c80[0] != auStack_1c78) {
               operator_delete(local_1c80[0]);
             }
@@ -26234,17 +26234,17 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
             if (local_1c80[0] != auStack_1c78) {
               operator_delete(local_1c80[0]);
             }
-            bVar3 = FUN_0004be1c();
-            if (bVar3) {
+            debug_enabled = is_debug_enabled();
+            if (debug_enabled) {
               local_1c68[0] = (__typeof__(local_1c68[0]))(auStack_1c60);
-              FUN_000ad040((uint *)((uint *)local_1c68),(undefined1 *)(local_1d70),(int)((int)(local_1d70 + local_1d6c)));
+              string_assign_range_4((uint *)((uint *)local_1c68),(undefined1 *)(local_1d70),(int)((int)(local_1d70 + local_1d6c)));
               std____cxx11__string__append((char *)local_1c68);
               iVar16 = local_1e38 + 1;
-              FUN_000ad2e4((uint *)((uint *)local_1c50),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)((char)local_1e38));
-              FUN_0002c208((int *)((int *)apuStack_1c38),(char *)((char *)local_1c68),(uint *)((uint *)local_1c50));
+              string_format((uint *)((uint *)local_1c50),(undefined4)(vsnprintf),(size_t)(0x10),(char *)("%d"),(undefined1)((char)local_1e38));
+              path_join_2((int *)((int *)apuStack_1c38),(char *)((char *)local_1c68),(uint *)((uint *)local_1c50));
               psVar8 = (__typeof__(psVar8))((string *)std____cxx11__string__append((char *)apuStack_1c38));
               std____cxx11__string__string((string *)local_1ac4,psVar8);
-              FUN_0018e3fc((undefined4 *)((undefined4 *)&local_1b48),(undefined4 *)((undefined4 *)local_1ac4));
+              ulog_copy_file((undefined4 *)((undefined4 *)&local_1b48),(undefined4 *)((undefined4 *)local_1ac4));
               if (local_1ac4[0] != auStack_1abc) {
                 operator_delete(local_1ac4[0]);
               }
@@ -26259,55 +26259,55 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
                 operator_delete(local_1c68[0]);
               }
             }
-            FUN_000b3e80((undefined4 *)(&local_1dfc));
+            ProbabilityGrid_new((undefined4 *)(&local_1dfc));
             piVar19 = (__typeof__(piVar19))(local_1dfc);
             local_1dfc = (__typeof__(local_1dfc))((int *)0x0);
             if ((local_1e64 != (int *)0x0) &&
                ((**(code **)(*local_1e64 + 4))(), local_1dfc != (int *)0x0)) {
               (**(code **)(*local_1dfc + 4))();
             }
-            iVar16 = FUN_000ae6b0((undefined4)(param_1),(int *)(piVar19));
+            iVar16 = Relocation_grid_known_cells_ratio((undefined4)(self),(int *)(piVar19));
             local_1e64 = (__typeof__(local_1e64))(piVar19);
             if (iVar16 == 0) {
-              ceres_24f8a8((undefined4 *)(auStack_1dd0),
+              glog_LogMessage_ctor((undefined4 *)(log_msg_6),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                            ,(undefined4)(0x13f));
-              poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1dd0)));
+              poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
               std____ostream_insert_char_std__char_traits_char
                         (poVar7,"check_map_quality fail, id =",0x1c);
               std__ostream___M_insert_unsigned_long((ulong)poVar7);
-              ceres_24ff84((undefined4 *)(auStack_1dd0));
+              glog_LogMessage_dtor((undefined4 *)(log_msg_6));
             }
             else {
-              FUN_000b7c68((undefined4 *)((undefined4 *)local_1ac4),(undefined4)(param_1),(int)((int)auStack_19a8),(int)(0));
-              FUN_000ad8a0((undefined4 *)(auStack_1b08),(undefined4 *)((undefined4 *)local_1ac4));
-              FUN_0002aa44((undefined4 *)((undefined4 *)local_1ac4));
-              ceres_24f8a8((undefined4 *)(auStack_1dd8),
+              Relocation_create_probability_grid((undefined4 *)((undefined4 *)local_1ac4),(undefined4)(self),(int)((int)auStack_19a8),(int)(0));
+              RelocationCandidates_dtor((undefined4 *)(auStack_1b08),(undefined4 *)((undefined4 *)local_1ac4));
+              container_dtor_2aa44((undefined4 *)((undefined4 *)local_1ac4));
+              glog_LogMessage_ctor((undefined4 *)(log_msg_7),
                            (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                            ,(undefined4)(0x13b));
-              poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1dd8)));
+              poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
               std____ostream_insert_char_std__char_traits_char(poVar7,"match id local=",0xf);
               std__ostream___M_insert_unsigned_long((ulong)poVar7);
-              ceres_24ff84((undefined4 *)(auStack_1dd8));
-              FUN_00142634((int *)((int *)&local_1a80),(int *)((int *)auStack_1b08),(undefined4)(*piVar15));
+              glog_LogMessage_dtor((undefined4 *)(log_msg_7));
+              HoughMatch_compute((int *)((int *)&local_1a80),(int *)((int *)auStack_1b08),(undefined4)(*piVar15));
             }
           }
           if (local_1b48 != acStack_1b40) {
             operator_delete(local_1b48);
           }
-          FUN_0016fe3c((undefined4 *)(&local_19b8));
+          MapFileInput_dtor((undefined4 *)(&local_19b8));
         }
         if (piVar1 == piVar14) break;
         piVar15 = (__typeof__(piVar15))(piVar14);
       }
     }
-    FUN_000ad0b4((uint *)((uint *)apuStack_1c20),(char *)("3"));
-    FUN_000723e8((int *)(aiStack_1b30),(undefined4 *)(apuStack_1c20));
+    std_string_from_cstr_4((uint *)((uint *)apuStack_1c20),(char *)("3"));
+    debug_path_from_timestamp((int *)(aiStack_1b30),(undefined4 *)(apuStack_1c20));
     if (apuStack_1c20[0] != auStack_1c18) {
       operator_delete(apuStack_1c20[0]);
     }
-    bVar3 = FUN_0004be1c();
-    if (bVar3) {
+    debug_enabled = is_debug_enabled();
+    if (debug_enabled) {
       local_19b8 = (__typeof__(local_19b8))((undefined4 *)0x0);
       local_19b4 = (__typeof__(local_19b4))((undefined4 *)0x0);
       local_19b0 = (__typeof__(local_19b0))((undefined4 *)0x0);
@@ -26323,13 +26323,13 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
       puVar12[2] = uVar17;
       puVar12[3] = uVar22;
       local_19b4 = (__typeof__(local_19b4))(puVar12 + 8);
-      FUN_00069ad0((uint *)((uint *)apuStack_1c08),(undefined4 *)(&local_1d70),(char *)(".lmap"));
-      FUN_0014dc64((undefined4 *)(apuStack_1c08),(int *)(param_2),(int *)((int *)&local_19b8));
+      string_concat((uint *)((uint *)apuStack_1c08),(undefined4 *)(&local_1d70),(char *)(".lmap"));
+      pack_debug_info_map_path((undefined4 *)(apuStack_1c08),(int *)(param_2),(int *)((int *)&local_19b8));
       if (apuStack_1c08[0] != auStack_1c00) {
         operator_delete(apuStack_1c08[0]);
       }
-      FUN_00069ad0((uint *)((uint *)apuStack_1bf0),(undefined4 *)(&local_1d70),(char *)(".laser"));
-      FUN_000ae654((undefined4)(param_1),(undefined4)(apuStack_1bf0),(int)((int)param_4));
+      string_concat((uint *)((uint *)apuStack_1bf0),(undefined4 *)(&local_1d70),(char *)(".laser"));
+      Relocation_write_debug_stream((undefined4)(self),(undefined4)(apuStack_1bf0),(int)((int)param_4));
       if (apuStack_1bf0[0] != auStack_1be8) {
         operator_delete(apuStack_1bf0[0]);
       }
@@ -26337,8 +26337,8 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
         operator_delete(local_19b8);
       }
     }
-    FUN_000ad0b4((uint *)((uint *)apuStack_1bd8),(char *)("CalcLaserPositionWithAllGridMaps before add"));
-    FUN_0004ad6c((undefined4 *)(apuStack_1bd8));
+    std_string_from_cstr_4((uint *)((uint *)apuStack_1bd8),(char *)("CalcLaserPositionWithAllGridMaps before add"));
+    log_process_memory_status((undefined4 *)(apuStack_1bd8));
     if (apuStack_1bd8[0] != auStack_1bd0) {
       operator_delete(apuStack_1bd8[0]);
     }
@@ -26347,7 +26347,7 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
     local_1bb8 = (__typeof__(local_1bb8))((void *)0x0);
     local_1bac = 0;
     local_1bb0 = (__typeof__(local_1bb0))(local_1bb4);
-    FUN_00141668((undefined4 *)(&local_1da0),(int)((int)&local_1a80));
+    HoughMatch_sort_hypotheses((undefined4 *)(&local_1da0),(int)((int)&local_1a80));
     local_1d90 = (__typeof__(local_1d90))((undefined4 *)0x0);
     local_1d94 = (__typeof__(local_1d94))((undefined4 *)0x0);
     local_1d8c = (__typeof__(local_1d8c))((undefined4 *)0x0);
@@ -26356,10 +26356,10 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
       puVar12 = (__typeof__(puVar12))(local_1da0 + 4);
       do {
         if (uVar20 < 0x14) {
-          FUN_000ad0b4((uint *)((uint *)local_1ba8),(char *)("./MAP_"));
+          std_string_from_cstr_4((uint *)((uint *)local_1ba8),(char *)("./MAP_"));
           iVar6 = puVar12[-4];
-          FUN_0004c670((string *)((string *)local_1b90),(uint *)((uint *)local_1ba8),(undefined1)((char)iVar6));
-          iVar6 = FUN_000c8b38(BITCAST(float, puVar12[-1]),(void *)(param_1),(void *)(param_4),(int)(iVar6),(undefined4 *)((undefined4 *)local_1b90));
+          string_from_uint((string *)((string *)local_1b90),(uint *)((uint *)local_1ba8),(undefined1)((char)iVar6));
+          iVar6 = Relocation_verify_laser_pose(BITCAST(float, puVar12[-1]),(void *)(self),(void *)(param_4),(int)(iVar6),(undefined4 *)((undefined4 *)local_1b90));
           if (local_1b90[0] != auStack_1b88) {
             operator_delete(local_1b90[0]);
           }
@@ -26367,9 +26367,9 @@ char FUN_000c8ee8(void *param_1,int *param_2,undefined4 *param_3,void *param_4)
             operator_delete(local_1ba8[0]);
           }
           if (iVar6 != 0) {
-            fVar26 = *(float *)((int)param_1 + 0x5b8);
-            fVar25 = fVar26 + *(float *)((int)param_1 + 0x5bc);
-            puVar18 = (__typeof__(puVar18))((undefined4 *)((int)param_1 + 0x57c));
+            fVar26 = *(float *)((int)self + 0x5b8);
+            fVar25 = fVar26 + *(float *)((int)self + 0x5bc);
+            puVar18 = (__typeof__(puVar18))((undefined4 *)((int)self + 0x57c));
             if (local_1d90 != local_1d8c) goto LAB_000c9518;
 LAB_000c95f6:
             local_1e6c = (int)local_1d90 - (int)local_1d94;
@@ -26412,14 +26412,14 @@ LAB_000c9618:
               *(undefined4 *)(iVar6 + 0x24) = 0;
               *(undefined4 *)(iVar6 + 0x28) = 0;
             }
-            puVar10 = (__typeof__(puVar10))(FUN_000c1150((undefined4 *)(local_1d94),(undefined4 *)(local_1d90),(undefined4 *)(puVar9)));
+            puVar10 = (__typeof__(puVar10))(estimate_uninitialized_copy((undefined4 *)(local_1d94),(undefined4 *)(local_1d90),(undefined4 *)(puVar9)));
             puVar18 = (__typeof__(puVar18))(local_1d90);
             puVar23 = (__typeof__(puVar23))(local_1d94);
             if (local_1d94 != local_1d90) {
               do {
                 puVar11 = (__typeof__(puVar11))(puVar23 + 8);
                 puVar23 = (__typeof__(puVar23))(puVar23 + 0xb);
-                FUN_000b18bc((undefined4 *)(puVar11));
+                vector_dtor_5((undefined4 *)(puVar11));
               } while (puVar18 != puVar23);
               puVar18 = (__typeof__(puVar18))(local_1d94);
             }
@@ -26461,54 +26461,54 @@ LAB_000c9518:
         puVar12 = (__typeof__(puVar12))(puVar12 + 8);
       } while (local_1d9c != puVar18);
     }
-    FUN_000c1b70((int)((int)param_1),(int)(*(int *)((int)param_1 + 0xd64)),(int *)((int *)&local_1d94));
-    FUN_000ad0b4((uint *)((uint *)apuStack_1b78),(char *)("4"));
-    FUN_000723e8((int *)(aiStack_1b30),(undefined4 *)(apuStack_1b78));
+    Relocation_Add_Estimate_Pose_Constraint_Result((int)((int)self),(int)(*(int *)((int)self + 0xd64)),(int *)((int *)&local_1d94));
+    std_string_from_cstr_4((uint *)((uint *)apuStack_1b78),(char *)("4"));
+    debug_path_from_timestamp((int *)(aiStack_1b30),(undefined4 *)(apuStack_1b78));
     if (apuStack_1b78[0] != auStack_1b70) {
       operator_delete(apuStack_1b78[0]);
     }
-    ceres_24f8a8((undefined4 *)(auStack_1dc0),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_8),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x18c));
-    poVar7 = (__typeof__(poVar7))((ostream *)ceres_24ffcc((int)((int)auStack_1dc0)));
+    poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_8)));
     std____ostream_insert_char_std__char_traits_char
               (poVar7,"CalcLaserPositionWithAllGridMaps, t=",0x24);
-    FUN_00029584((uint *)((uint *)&pcStack_1b60),(int *)(aiStack_1b30));
+    string_append_number((uint *)((uint *)&pcStack_1b60),(int *)(aiStack_1b30));
     std____ostream_insert_char_std__char_traits_char(poVar7,pcStack_1b60,local_1b5c);
     if (pcStack_1b60 != acStack_1b58) {
       operator_delete(pcStack_1b60);
     }
-    ceres_24ff84((undefined4 *)(auStack_1dc0));
-    FUN_000ad0b4((uint *)((uint *)&local_1b48),(char *)("CalcLaserPositionWithAllGridMaps end"));
-    FUN_0004ad6c((undefined4 *)(&local_1b48));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_8));
+    std_string_from_cstr_4((uint *)((uint *)&local_1b48),(char *)("CalcLaserPositionWithAllGridMaps end"));
+    log_process_memory_status((undefined4 *)(&local_1b48));
     if (local_1b48 != acStack_1b40) {
       operator_delete(local_1b48);
     }
-    FUN_000b3d40((int *)((int *)&local_1d94));
+    vector_submap_list_dtor((int *)((int *)&local_1d94));
     if (local_1da0 != (undefined4 *)0x0) {
       operator_delete(local_1da0);
     }
-    FUN_000b4e70((undefined4)(auStack_1bc0),(void *)(local_1bb8));
+    RelocationResult_dtor((undefined4)(auStack_1bc0),(void *)(local_1bb8));
     if (local_1e64 != (int *)0x0) {
       (**(code **)(*local_1e64 + 4))();
     }
-    FUN_0002aa44((undefined4 *)(auStack_1b08));
+    container_dtor_2aa44((undefined4 *)(auStack_1b08));
     if (apvStack_1dac[0] != (void *)0x0) {
       operator_delete(apvStack_1dac[0]);
     }
     if (local_1db8 != (int *)0x0) {
       operator_delete(local_1db8);
     }
-    FUN_0013f3e4((undefined4 *)(&local_1a80));
+    HoughMatch_dtor((undefined4 *)(&local_1a80));
     if (local_1d70 != auStack_1d68) {
       operator_delete(local_1d70);
     }
-    FUN_00063450((undefined4 *)(aiStack_1b30));
+    container_dtor_63450((undefined4 *)(aiStack_1b30));
   }
   return cVar2;
 }
 
-// ---- FUN_000c9dfc @ 0xc9dfc [boundary]
-int * FUN_000c9dfc(int *param_1,int *param_2)
+// ---- line_from_points @ 0xc9dfc [boundary]
+int * line_from_points(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -26523,9 +26523,9 @@ int * FUN_000c9dfc(int *param_1,int *param_2)
   int *local_38;
   int *local_34;
   int local_30;
-  float local_2c;
-  float local_28;
-  float local_24;
+  float dist;
+  float angle;
+  float dist_2;
   
   piVar3 = (__typeof__(piVar3))((int *)0x0);
   iVar1 = *param_2;
@@ -26540,8 +26540,8 @@ int * FUN_000c9dfc(int *param_1,int *param_2)
     do {
       pfVar2 = (__typeof__(pfVar2))((float *)(iVar1 + (int)piVar3 * 0x10));
       local_30 = (int)piVar3;
-      local_2c = hypotf(pfVar2[2] - *pfVar2,pfVar2[3] - pfVar2[1]);
-      local_28 = atan2f(pfVar2[3] - pfVar2[1],pfVar2[2] - *pfVar2);
+      dist = hypotf(pfVar2[2] - *pfVar2,pfVar2[3] - pfVar2[1]);
+      angle = atan2f(pfVar2[3] - pfVar2[1],pfVar2[2] - *pfVar2);
       fVar4 = pfVar2[1];
       fVar6 = *pfVar2;
       fVar7 = pfVar2[3] - fVar4;
@@ -26558,16 +26558,16 @@ int * FUN_000c9dfc(int *param_1,int *param_2)
         fVar4 = fVar4 + fVar7 * fVar5;
         fVar6 = fVar6 + fVar8 * fVar5;
       }
-      local_24 = hypotf(0.0 - fVar6,0.0 - fVar4);
+      dist_2 = hypotf(0.0 - fVar6,0.0 - fVar4);
       if (local_38 == local_34) {
-        FUN_0009958c((int *)(&local_3c),(undefined4 *)(&local_30));
+        vector_line_push_back_2((int *)(&local_3c),(undefined4 *)(&local_30));
       }
       else {
         if (local_38 != (int *)0x0) {
           *local_38 = local_30;
-          local_38[1] = BITCAST(int, local_2c);
-          local_38[2] = BITCAST(int, local_28);
-          local_38[3] = BITCAST(int, local_24);
+          local_38[1] = BITCAST(int, dist);
+          local_38[2] = BITCAST(int, angle);
+          local_38[3] = BITCAST(int, dist_2);
         }
         local_38 = (__typeof__(local_38))(local_38 + 4);
       }

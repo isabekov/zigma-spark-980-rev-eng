@@ -3,8 +3,8 @@
 // Address range 0x1e9ea8-0x1eb424, 102 functions; attribution evidence: anchor 5, between 97
 #include "decomp.hpp"
 
-// ---- FUN_001e9ea8 @ 0x1e9ea8 [anchor]
-void FUN_001e9ea8(void)
+// ---- run_queue_thread @ 0x1e9ea8 [anchor]
+void run_queue_thread(void)
 
 {
   pthread_t pVar1;
@@ -13,7 +13,7 @@ void FUN_001e9ea8(void)
   undefined4 auStack_40 [2];
   sched_param local_38;
   int local_34;
-  undefined4 auStack_30 [2];
+  undefined4 log_msg [2];
   undefined4 auStack_28 [2];
   int aiStack_20 [2];
   int local_18;
@@ -29,36 +29,36 @@ void FUN_001e9ea8(void)
   local_38.__sched_priority = 0;
   pVar1 = pthread_self();
   pthread_getschedparam(pVar1,&local_34,&local_38);
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/mini_eslam/hoslam/rpc_interface.cpp")
                ,(undefined4)(0x3d));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   poVar2 = (__typeof__(poVar2))(std__operator(poVar2,"run_queue policy="));
   poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,local_34));
   poVar2 = (__typeof__(poVar2))(std__operator(poVar2,",priority="));
   std__ostream__operator(poVar2,local_38.__sched_priority);
-  ceres_24ff84((undefined4 *)(auStack_30));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   local_c = 0;
-  uVar3 = FUN_001e9c92();
+  uVar3 = cxx_template_glue_1e9c92();
   local_10 = (undefined4)uVar3;
-  FUN_001e78b8((undefined1)(1));
+  tiny_leaf_1e78b8((undefined1)(1));
   DAT_004d5534 = 1;
   do {
     std__chrono___V2__steady_clock__now();
-    uVar3 = FUN_001e9c92();
+    uVar3 = cxx_template_glue_1e9c92();
     local_14 = (undefined4)uVar3;
     if ((*(char *)&DAT_00470f0c) != '\0') {
-      FUN_001d6364((undefined4)(local_14));
+      run_queue_step((undefined4)(local_14));
     }
     local_18 = 10;
-    FUN_001e9d04((int *)(aiStack_20),(int *)(&local_18));
-    FUN_001e9e6a((undefined4 *)(auStack_28),(undefined4 *)(auStack_40),(undefined8 *)((undefined8 *)aiStack_20));
-    FUN_001ebf9a((undefined4 *)(auStack_28));
+    run_queue_thread_helper((int *)(aiStack_20),(int *)(&local_18));
+    run_queue_thread_helper_2((undefined4 *)(auStack_28),(undefined4 *)(auStack_40),(undefined8 *)((undefined8 *)aiStack_20));
+    run_queue_thread_helper_3((undefined4 *)(auStack_28));
   } while( true );
 }
 
-// ---- FUN_001e9fd8 @ 0x1e9fd8 [between]
-undefined4 FUN_001e9fd8(void)
+// ---- rpc_get_dat_004d152f_1c97a0 @ 0x1e9fd8 [between]
+undefined4 rpc_get_dat_004d152f_1c97a0(void)
 
 {
   bool bVar1;
@@ -66,13 +66,13 @@ undefined4 FUN_001e9fd8(void)
   undefined4 uStack_18;
   undefined4 auStack_14 [2];
   
-  FUN_001ebff4((undefined4 *)(auStack_14),(undefined4)(FUN_001c9700));
+  cxx_template_glue_1ebff4((undefined4 *)(auStack_14),(undefined4)(FUN_001c9700));
   std__thread__detach();
-  FUN_001ebff4((undefined4 *)(&uStack_18),(undefined4)(0x1e9ea9));
+  cxx_template_glue_1ebff4((undefined4 *)(&uStack_18),(undefined4)(0x1e9ea9));
   std__thread__detach();
   while( true ) {
-    cVar2 = FUN_001c97a0();
-    if ((cVar2 == '\x01') && (cVar2 = FUN_001e9cec(), cVar2 == '\x01')) {
+    cVar2 = get_dat_004d152f_1c97a0();
+    if ((cVar2 == '\x01') && (cVar2 = get_dat_004d5534_1e9cec(), cVar2 == '\x01')) {
       bVar1 = false;
     }
     else {
@@ -81,18 +81,18 @@ undefined4 FUN_001e9fd8(void)
     if (!bVar1) break;
     FUN_000f3958((int)(100));
   }
-  FUN_001e94dc((undefined4)(&uStack_18));
-  FUN_001e94dc((undefined4)(auStack_14));
+  cxx_template_glue_1e94dc((undefined4)(&uStack_18));
+  cxx_template_glue_1e94dc((undefined4)(auStack_14));
   return 0;
 }
 
-// ---- FUN_001ea080 @ 0x1ea080 [between]
-void FUN_001ea080(undefined4 param_1,undefined2 *param_2,undefined2 *param_3)
+// ---- rpc_get_dat_004d5e84_1f5b80 @ 0x1ea080 [between]
+void rpc_get_dat_004d5e84_1f5b80(undefined4 param_1,undefined2 *param_2,undefined2 *param_3)
 
 {
   byte bVar1;
   uint uVar2;
-  int *piVar3;
+  int *comm_vslam;
   code *pcVar4;
   ulonglong uVar5;
   undefined2 local_4c;
@@ -114,74 +114,74 @@ void FUN_001ea080(undefined4 param_1,undefined2 *param_2,undefined2 *param_3)
   local_48 = *param_3;
   local_46 = param_3[1];
   local_44 = param_1;
-  bVar1 = FUN_001f5b80();
+  bVar1 = get_dat_004d5e84_1f5b80();
   local_40 = local_40 & 0xfe | bVar1 & 1;
   bVar1 = FUN_001f903c();
   local_40 = local_40 & 0xfd | (bVar1 & 1) << 1;
-  uVar2 = FUN_001f8db8();
+  uVar2 = dock_step();
   local_40 = local_40 & 0xfb | (byte)((uVar2 & 1) << 2);
   bVar1 = FUN_001d3b14();
   local_40 = local_40 & 0xf7 | (bVar1 & 1) << 3;
-  bVar1 = FUN_001f51a0();
+  bVar1 = get_dat_004d5bf4_1f51a0();
   local_40 = local_40 & 0xef | (bVar1 & 1) << 4;
-  bVar1 = FUN_001dc8b4();
+  bVar1 = tiny_leaf_1dc8b4();
   local_40 = local_40 & 0xdf | (bVar1 & 1) << 5;
-  local_3c = FUN_001f76cc();
-  local_38 = FUN_001dcfb8();
+  local_3c = tiny_leaf_1f76cc();
+  local_38 = tiny_leaf_1dcfb8();
   FUN_001f5a50((uint *)(auStack_34));
-  local_2c = FUN_001f51b8();
+  local_2c = get_dat_00470f90_1f51b8();
   FUN_001f18d4((float *)(afStack_28));
   FUN_001f2be0((undefined4 *)(auStack_1c));
-  piVar3 = (__typeof__(piVar3))((int *)FUN_0002a36c());
-  pcVar4 = (__typeof__(pcVar4))(*(code **)(*piVar3 + 0xb8));
-  uVar5 = FUN_001e9c92();
-  (*pcVar4)(piVar3,0x18,(int)uVar5,&local_4c,0xf);
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  pcVar4 = (__typeof__(pcVar4))(*(code **)(*comm_vslam + 0xb8));
+  uVar5 = cxx_template_glue_1e9c92();
+  (*pcVar4)(comm_vslam,0x18,(int)uVar5,&local_4c,0xf);
   return;
 }
 
-// ---- FUN_001ea1ba @ 0x1ea1ba [between]
-undefined4 FUN_001ea1ba(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+// ---- cxx_template_glue_1ea1ba @ 0x1ea1ba [between]
+undefined4 cxx_template_glue_1ea1ba(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   undefined4 uVar2;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  uVar2 = (**(code **)(*piVar1 + 0xf8))(piVar1,param_1,param_2,param_3);
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  uVar2 = (**(code **)(*comm_vslam + 0xf8))(comm_vslam,param_1,param_2,param_3);
   return uVar2;
 }
 
-// ---- FUN_001ea1e2 @ 0x1ea1e2 [between]
-void FUN_001ea1e2(undefined4 param_1,void *param_2,size_t param_3)
+// ---- rpc_SendCtrlCommand @ 0x1ea1e2 [between]
+void rpc_SendCtrlCommand(undefined4 param_1,void *param_2,size_t param_3)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  FUN_0006a660((int *)(piVar1),(undefined4)(param_1),(void *)(param_2),(size_t)(param_3));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  SendCtrlCommand((int *)(comm_vslam),(undefined4)(param_1),(void *)(param_2),(size_t)(param_3));
   return;
 }
 
-// ---- FUN_001ea204 @ 0x1ea204 [between]
-void FUN_001ea204(undefined4 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4)
+// ---- cxx_template_glue_1ea204 @ 0x1ea204 [between]
+void cxx_template_glue_1ea204(undefined4 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   undefined4 local_18;
   undefined4 local_14;
   
   local_18 = *param_3;
   local_14 = *param_4;
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  (**(code **)(*piVar1 + 0xf8))(piVar1,*param_2,&local_18,8);
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  (**(code **)(*comm_vslam + 0xf8))(comm_vslam,*param_2,&local_18,8);
   return;
 }
 
-// ---- FUN_001ea23c @ 0x1ea23c [between]
-undefined4 FUN_001ea23c(undefined4 param_1,undefined4 param_2,int param_3)
+// ---- rpc_ThreadPool_enqueue @ 0x1ea23c [between]
+undefined4 rpc_ThreadPool_enqueue(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   undefined4 uVar2;
   undefined4 local_34;
   undefined4 local_30;
@@ -195,52 +195,52 @@ undefined4 FUN_001ea23c(undefined4 param_1,undefined4 param_2,int param_3)
   local_30 = param_1;
   local_2c[0] = param_3;
   if (param_3 == 0x2a) {
-    FUN_001ec144((undefined4)(auStack_1c),(int)(0x4d5538),(undefined4)(auStack_14),(undefined4)(local_2c),(undefined4)(&local_30),(undefined4)(&local_34));
-    FUN_001e9aa8((int)((int)auStack_1c));
+    ThreadPool_enqueue((undefined4)(auStack_1c),(int)(0x4d5538),(undefined4)(auStack_14),(undefined4)(local_2c),(undefined4)(&local_30),(undefined4)(&local_34));
+    rpc_shared_helper_3((int)((int)auStack_1c));
     uVar2 = 0;
   }
   else {
     local_24 = param_1;
     local_20 = param_2;
-    piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-    uVar2 = (**(code **)(*piVar1 + 0xf8))(piVar1,local_2c[0],&local_24,8);
+    comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+    uVar2 = (**(code **)(*comm_vslam + 0xf8))(comm_vslam,local_2c[0],&local_24,8);
   }
   return uVar2;
 }
 
-// ---- FUN_001ea2ac @ 0x1ea2ac [between]
-undefined4 FUN_001ea2ac(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+// ---- cxx_template_glue_1ea2ac @ 0x1ea2ac [between]
+undefined4 cxx_template_glue_1ea2ac(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   undefined4 uVar2;
   undefined4 local_18;
   undefined4 local_14;
   
   local_18 = param_2;
   local_14 = param_3;
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  uVar2 = (**(code **)(*piVar1 + 0xf8))(piVar1,param_1,&local_18,8);
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  uVar2 = (**(code **)(*comm_vslam + 0xf8))(comm_vslam,param_1,&local_18,8);
   return uVar2;
 }
 
-// ---- FUN_001ea2de @ 0x1ea2de [between]
-undefined4 FUN_001ea2de(int param_1)
+// ---- rpc_GetCleanPoint_log @ 0x1ea2de [between]
+undefined4 rpc_GetCleanPoint_log(int param_1)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   undefined4 uVar2;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  uVar2 = FUN_00079d54((int *)(piVar1),(int)(param_1));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  uVar2 = GetCleanPoint_log((int *)(comm_vslam),(int)(param_1));
   return uVar2;
 }
 
-// ---- FUN_001ea2fe @ 0x1ea2fe [between]
-void FUN_001ea2fe(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+// ---- cxx_template_glue_1ea2fe @ 0x1ea2fe [between]
+void cxx_template_glue_1ea2fe(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 local_c;
   undefined4 uStack_8;
   undefined4 uStack_4;
@@ -248,61 +248,61 @@ void FUN_001ea2fe(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_c = param_2;
   uStack_8 = param_3;
   uStack_4 = param_4;
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_0007af7c((int)((int)puVar1),(ushort *)((ushort *)&local_c));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  calc_footprint_collision((int)((int)comm_vslam),(ushort *)((ushort *)&local_c));
   return;
 }
 
-// ---- FUN_001ea330 @ 0x1ea330 [between]
-undefined4 FUN_001ea330(undefined4 param_1)
+// ---- rpc_ThreadPool_enqueue_2 @ 0x1ea330 [between]
+undefined4 rpc_ThreadPool_enqueue_2(undefined4 param_1)
 
 {
   undefined1 auStack_14 [8];
   undefined1 auStack_c [4];
   
-  FUN_001ec2f8((undefined4)(auStack_14),(int)(0x4d5538),(undefined4)(auStack_c),(undefined4)(param_1));
-  FUN_001e9aa8((int)((int)auStack_14));
+  ThreadPool_enqueue_2((undefined4)(auStack_14),(int)(0x4d5538),(undefined4)(auStack_c),(undefined4)(param_1));
+  rpc_shared_helper_3((int)((int)auStack_14));
   return 0;
 }
 
-// ---- FUN_001ea364 @ 0x1ea364 [between]
-undefined4 FUN_001ea364(void *param_1,uint *param_2,undefined4 *param_3)
+// ---- rpc_update_clean_point_info_map @ 0x1ea364 [between]
+undefined4 rpc_update_clean_point_info_map(void *param_1,uint *param_2,undefined4 *param_3)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_0006741c((int)((int)puVar1),(void *)(param_1),(uint *)(param_2),(undefined4 *)(param_3));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = CommVSLAM_update_clean_point_info_map((int)((int)comm_vslam),(void *)(param_1),(uint *)(param_2),(undefined4 *)(param_3));
   return uVar2;
 }
 
-// ---- FUN_001ea388 @ 0x1ea388 [between]
+// ---- path_plan_log_helper @ 0x1ea388 [between]
 undefined4
-FUN_001ea388(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,int *param_4,
+path_plan_log_helper(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,int *param_4,
             undefined1 *param_5,undefined4 param_6,uint param_7)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067044((int)((int)puVar1),(undefined4 *)(param_1),(undefined4 *)(param_2),(undefined4 *)(param_3),(int *)(param_4),(undefined1 *)(param_5),(undefined4)(param_6),(uint)(param_7));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = DWA_set_path((int)((int)comm_vslam),(undefined4 *)(param_1),(undefined4 *)(param_2),(undefined4 *)(param_3),(int *)(param_4),(undefined1 *)(param_5),(undefined4)(param_6),(uint)(param_7));
   return uVar2;
 }
 
-// ---- FUN_001ea3c0 @ 0x1ea3c0 [between]
+// ---- rpc_find_near_obstacle @ 0x1ea3c0 [between]
 undefined4
-FUN_001ea3c0(undefined4 param_1,undefined4 param_2,float param_3,float param_4,float *param_5,
+rpc_find_near_obstacle(undefined4 param_1,undefined4 param_2,float param_3,float param_4,float *param_5,
             float *param_6,int param_7)
 
 {
   bool bVar1;
-  int *piVar2;
+  int *comm_vslam;
   undefined4 uVar3;
   
-  piVar2 = (__typeof__(piVar2))((int *)FUN_0002a36c());
-  bVar1 = FUN_0008ea98(param_3,param_4,(int *)(piVar2),(float *)(param_5),(float *)(param_6),(int)(param_7));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  bVar1 = near_obstacle(param_3,param_4,(int *)(comm_vslam),(float *)(param_5),(float *)(param_6),(int)(param_7));
   if (bVar1) {
     uVar3 = 0;
   }
@@ -313,30 +313,30 @@ FUN_001ea3c0(undefined4 param_1,undefined4 param_2,float param_3,float param_4,f
   return uVar3;
 }
 
-// ---- FUN_001ea428 @ 0x1ea428 [between]
-undefined4 FUN_001ea428(float *param_1,float *param_2,float *param_3,float *param_4)
+// ---- rpc_FitFirstRect @ 0x1ea428 [between]
+undefined4 rpc_FitFirstRect(float *param_1,float *param_2,float *param_3,float *param_4)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   undefined4 uVar2;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  uVar2 = FUN_00079df0((int *)(piVar1),(float *)(param_1),(float *)(param_2),(float *)(param_3),(float *)(param_4));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  uVar2 = FitFirstRect((int *)(comm_vslam),(float *)(param_1),(float *)(param_2),(float *)(param_3),(float *)(param_4));
   return uVar2;
 }
 
-// ---- FUN_001ea454 @ 0x1ea454 [between]
+// ---- rpc_find_center_free @ 0x1ea454 [between]
 undefined4
-FUN_001ea454(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+rpc_find_center_free(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
             undefined4 *param_5,undefined4 *param_6)
 
 {
   bool bVar1;
-  undefined1 *puVar2;
+  undefined1 *comm_vslam;
   undefined4 uVar3;
   
-  puVar2 = (__typeof__(puVar2))(FUN_0002a36c());
-  bVar1 = FUN_00083600((undefined4)(param_1),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(int)((int)puVar2),(undefined4 *)(param_5),(undefined4 *)(param_6));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  bVar1 = get_center_free((undefined4)(param_1),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(int)((int)comm_vslam),(undefined4 *)(param_5),(undefined4 *)(param_6));
   if (bVar1) {
     uVar3 = 0;
   }
@@ -347,26 +347,26 @@ FUN_001ea454(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
   return uVar3;
 }
 
-// ---- FUN_001ea4bc @ 0x1ea4bc [between]
+// ---- rpc_get_uncovered_area_timed @ 0x1ea4bc [between]
 undefined4
-FUN_001ea4bc(float param_1,float param_2,float param_3,float param_4,float param_5,float param_6,
+rpc_get_uncovered_area_timed(float param_1,float param_2,float param_3,float param_4,float param_5,float param_6,
             float *param_7)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00086100(param_1,param_2,param_3,param_4,param_5,param_6,(int)((int)puVar1),(float *)(param_7));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  get_uncovered_area_timed(param_1,param_2,param_3,param_4,param_5,param_6,(int)((int)comm_vslam),(float *)(param_7));
   return 0;
 }
 
-// ---- FUN_001ea50c @ 0x1ea50c [between]
+// ---- rpc_vector_realloc_insert_66eec @ 0x1ea50c [between]
 undefined4
-FUN_001ea50c(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5
+rpc_vector_realloc_insert_66eec(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5
             ,undefined4 param_6,byte param_7)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   int local_20;
   undefined4 local_1c;
@@ -381,162 +381,162 @@ FUN_001ea50c(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_
   local_14 = param_4;
   local_10 = param_5;
   local_c = param_6;
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00066eec((int)((int)puVar1),(int)(0),(int)((uint)param_7),(int *)(&local_20));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = vector_realloc_insert_66eec((int)((int)comm_vslam),(int)(0),(int)((uint)param_7),(int *)(&local_20));
   return uVar2;
 }
 
-// ---- FUN_001ea560 @ 0x1ea560 [between]
+// ---- rpc_set_dat_004d4b90_1e7110 @ 0x1ea560 [between]
 undefined4
-FUN_001ea560(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5
+rpc_set_dat_004d4b90_1e7110(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5
             ,undefined4 param_6)
 
 {
   undefined4 uVar1;
   
-  FUN_001e7110((undefined1)(0));
-  FUN_001e7188((undefined1)(0));
-  uVar1 = FUN_001ea50c((int)(param_1),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(undefined4)(param_5),(undefined4)(param_6),(byte)(1));
+  set_dat_004d4b90_1e7110((undefined1)(0));
+  set_dat_004d4b91_1e7188((undefined1)(0));
+  uVar1 = rpc_vector_realloc_insert_66eec((int)(param_1),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(undefined4)(param_5),(undefined4)(param_6),(byte)(1));
   return uVar1;
 }
 
-// ---- FUN_001ea5b4 @ 0x1ea5b4 [between]
-undefined4 FUN_001ea5b4(void)
+// ---- goto_sub_region_helper @ 0x1ea5b4 [between]
+undefined4 goto_sub_region_helper(void)
 
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_001ea50c((int)(0),(undefined4)(0),(undefined4)(0),(undefined4)(0),(undefined4)(0),(undefined4)(0),(byte)(0));
+  uVar1 = rpc_vector_realloc_insert_66eec((int)(0),(undefined4)(0),(undefined4)(0),(undefined4)(0),(undefined4)(0),(undefined4)(0),(byte)(0));
   return uVar1;
 }
 
-// ---- FUN_001ea5e0 @ 0x1ea5e0 [between]
-undefined1 FUN_001ea5e0(void)
+// ---- rpc_get_dat_004d4b90_1e7134 @ 0x1ea5e0 [between]
+undefined1 rpc_get_dat_004d4b90_1e7134(void)
 
 {
   undefined1 uVar1;
   
-  uVar1 = FUN_001e7134();
+  uVar1 = get_dat_004d4b90_1e7134();
   return uVar1;
 }
 
-// ---- FUN_001ea5ee @ 0x1ea5ee [between]
-void FUN_001ea5ee(undefined1 param_1)
+// ---- rpc_set_dat_004d4b90_1e7110_2 @ 0x1ea5ee [between]
+void rpc_set_dat_004d4b90_1e7110_2(undefined1 param_1)
 
 {
-  FUN_001e7110((undefined1)(param_1));
+  set_dat_004d4b90_1e7110((undefined1)(param_1));
   return;
 }
 
-// ---- FUN_001ea608 @ 0x1ea608 [between]
-void FUN_001ea608(int param_1,undefined4 param_2,float *param_3)
+// ---- rpc_set_dat_004d4b91_1e7188 @ 0x1ea608 [between]
+void rpc_set_dat_004d4b91_1e7188(int param_1,undefined4 param_2,float *param_3)
 
 {
   if (param_1 == 0x16) {
     FUN_001dc91c((int *)((int *)param_3));
   }
   else if (param_1 == 0x17) {
-    FUN_001e7188((undefined1)(0.0 < *param_3));
+    set_dat_004d4b91_1e7188((undefined1)(0.0 < *param_3));
   }
   return;
 }
 
-// ---- FUN_001ea650 @ 0x1ea650 [between]
+// ---- rpc_send_area_rect @ 0x1ea650 [between]
 undefined4
-FUN_001ea650(undefined4 param_1,undefined4 param_2,float param_3,float param_4,int param_5,
+rpc_send_area_rect(undefined4 param_1,undefined4 param_2,float param_3,float param_4,int param_5,
             byte param_6)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_000651f4(param_3,param_4,(int)((int)puVar1),(int)((uint)param_6),(int)(param_5));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  CommVSLAM_send_area_rect(param_3,param_4,(int)((int)comm_vslam),(int)((uint)param_6),(int)(param_5));
   return 0;
 }
 
-// ---- FUN_001ea694 @ 0x1ea694 [between]
-_Rb_tree_node_base FUN_001ea694(int param_1)
+// ---- rb_tree_helper_1ea694 @ 0x1ea694 [between]
+_Rb_tree_node_base rb_tree_helper_1ea694(int param_1)
 
 {
   _Rb_tree_node_base _Var1;
-  undefined1 *puVar2;
+  undefined1 *comm_vslam;
   
-  puVar2 = (__typeof__(puVar2))(FUN_0002a36c());
-  _Var1 = FUN_00065180((int)((int)puVar2),(int)(param_1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  _Var1 = rb_tree_helper_65180((int)((int)comm_vslam),(int)(param_1));
   return _Var1;
 }
 
-// ---- FUN_001ea6b4 @ 0x1ea6b4 [between]
-undefined4 FUN_001ea6b4(undefined4 param_1,float *param_2,byte param_3)
+// ---- rpc_parallel_cal_line @ 0x1ea6b4 [between]
+undefined4 rpc_parallel_cal_line(undefined4 param_1,float *param_2,byte param_3)
 
 {
-  undefined4 *puVar1;
+  undefined4 *comm_vslam;
   undefined4 uVar2;
   float local_20;
   float fStack_1c;
   float afStack_18 [3];
   
-  puVar1 = (__typeof__(puVar1))((undefined4 *)FUN_0002a36c());
-  uVar2 = FUN_00096498((undefined4)(param_1),(undefined4 *)(puVar1),(float *)(&local_20),(float *)(&fStack_1c),(float *)(afStack_18),(byte)(param_3));
+  comm_vslam = (__typeof__(comm_vslam))((undefined4 *)CommVSLAM_instance());
+  uVar2 = parallel_cal_line((undefined4)(param_1),(undefined4 *)(comm_vslam),(float *)(&local_20),(float *)(&fStack_1c),(float *)(afStack_18),(byte)(param_3));
   *param_2 = local_20;
   param_2[1] = fStack_1c;
   param_2[2] = afStack_18[0];
   return uVar2;
 }
 
-// ---- FUN_001ea712 @ 0x1ea712 [between]
-void FUN_001ea712(void)
+// ---- rpc_wait_ranges_for_parallel @ 0x1ea712 [between]
+void rpc_wait_ranges_for_parallel(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00069b8c((int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  wait_ranges_for_parallel((int)((int)comm_vslam));
   return;
 }
 
-// ---- FUN_001ea726 @ 0x1ea726 [between]
-undefined4 FUN_001ea726(undefined4 param_1)
+// ---- cxx_template_glue_1ea726 @ 0x1ea726 [between]
+undefined4 cxx_template_glue_1ea726(undefined4 param_1)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00066de0((int)((int)puVar1),(undefined4)(param_1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = FUN_00066de0((int)((int)comm_vslam),(undefined4)(param_1));
   return uVar2;
 }
 
-// ---- FUN_001ea746 @ 0x1ea746 [between]
-undefined4 FUN_001ea746(undefined4 param_1,int param_2,undefined4 *param_3,undefined4 *param_4)
+// ---- rpc_CleanPoint_add_cleaned_line_on_instance @ 0x1ea746 [between]
+undefined4 rpc_CleanPoint_add_cleaned_line_on_instance(undefined4 param_1,int param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined1 *comm_vslam;
+  undefined4 clean_point_add_cleaned_line_on;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00066d18((undefined4)(*param_3),(undefined4)(param_3[1]),(undefined4)(*param_4),(undefined4)(param_4[1]),(undefined4)(param_1),(undefined4)(puVar1),(int)(param_2));
-  return uVar2;
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  clean_point_add_cleaned_line_on = CleanPoint_add_cleaned_line_on_instance((undefined4)(*param_3),(undefined4)(param_3[1]),(undefined4)(*param_4),(undefined4)(param_4[1]),(undefined4)(param_1),(undefined4)(comm_vslam),(int)(param_2));
+  return clean_point_add_cleaned_line_on;
 }
 
-// ---- FUN_001ea79a @ 0x1ea79a [between]
-undefined4 FUN_001ea79a(undefined4 *param_1,undefined4 *param_2)
+// ---- cxx_template_glue_1ea79a @ 0x1ea79a [between]
+undefined4 cxx_template_glue_1ea79a(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 extraout_r0 = 0; /* register value undefined in the original */
   
-  FUN_0002a36c();
+  CommVSLAM_instance();
   FUN_00066cd8((undefined4)(*param_1),(undefined4)(param_1[1]),(undefined4)(*param_2),(undefined4)(param_2[1]));
   return extraout_r0 = 0; /* register value undefined in the original */
 }
 
-// ---- FUN_001ea7e2 @ 0x1ea7e2 [between]
+// ---- rpc_region_graph_get_next_rect_on_instance @ 0x1ea7e2 [between]
 undefined4
-FUN_001ea7e2(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+rpc_region_graph_get_next_rect_on_instance(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
             undefined4 param_5,undefined4 param_6)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   undefined4 local_14;
   undefined4 uStack_10;
@@ -545,42 +545,42 @@ FUN_001ea7e2(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined
   local_14 = *param_1;
   uStack_10 = param_1[1];
   uStack_c = param_1[2];
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_000674f8((undefined4)(puVar1),(undefined4)(&local_14),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(undefined4)(param_5),(undefined4)(param_6));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = region_graph_get_next_rect_on_instance((undefined4)(comm_vslam),(undefined4)(&local_14),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(undefined4)(param_5),(undefined4)(param_6));
   return uVar2;
 }
 
-// ---- FUN_001ea822 @ 0x1ea822 [between]
-undefined4 FUN_001ea822(undefined4 param_1,undefined4 param_2)
+// ---- region_graph_set_region_result_thunk_1ea822 @ 0x1ea822 [between]
+undefined4 region_graph_set_region_result_thunk_1ea822(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_000d50bc((undefined4)(param_1),(undefined4)(param_2));
+  uVar1 = region_graph_set_region_result((undefined4)(param_1),(undefined4)(param_2));
   return uVar1;
 }
 
-// ---- FUN_001ea83e @ 0x1ea83e [between]
-undefined4 FUN_001ea83e(char *param_1)
+// ---- rpc_log_evade_state @ 0x1ea83e [between]
+undefined4 rpc_log_evade_state(char *param_1)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00064e54((undefined4)(puVar1),(char *)(param_1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  log_evade_state((undefined4)(comm_vslam),(char *)(param_1));
   return 0;
 }
 
-// ---- FUN_001ea85e @ 0x1ea85e [between]
-undefined4 FUN_001ea85e(undefined4 param_1,undefined4 param_2,int param_3,char *param_4)
+// ---- SimpleLog_write_message_thunk_1ea85e @ 0x1ea85e [between]
+undefined4 SimpleLog_write_message_thunk_1ea85e(undefined4 param_1,undefined4 param_2,int param_3,char *param_4)
 
 {
-  FUN_0004caac((undefined4)(param_1),(undefined4)(param_2),(int)(param_3),(char *)(param_4));
+  SimpleLog_write_message((undefined4)(param_1),(undefined4)(param_2),(int)(param_3),(char *)(param_4));
   return 0;
 }
 
-// ---- FUN_001ea884 @ 0x1ea884 [between]
-void FUN_001ea884(undefined4 param_1,float param_2,undefined4 param_3)
+// ---- CommVSLAM_update_eslam_pose_helper_2 @ 0x1ea884 [between]
+void CommVSLAM_update_eslam_pose_helper_2(undefined4 param_1,float param_2,undefined4 param_3)
 
 {
   DAT_004d55e0 = param_3;
@@ -589,8 +589,8 @@ void FUN_001ea884(undefined4 param_1,float param_2,undefined4 param_3)
   return;
 }
 
-// ---- FUN_001ea8d0 @ 0x1ea8d0 [between]
-void FUN_001ea8d0(void)
+// ---- cxx_template_glue_1ea8d0 @ 0x1ea8d0 [between]
+void cxx_template_glue_1ea8d0(void)
 
 {
   DAT_004d55e0 = 0;
@@ -599,8 +599,8 @@ void FUN_001ea8d0(void)
   return;
 }
 
-// ---- FUN_001ea90c @ 0x1ea90c [between]
-undefined4 FUN_001ea90c(undefined4 *param_1,undefined4 *param_2)
+// ---- wf_spot_tip10_helper @ 0x1ea90c [between]
+undefined4 wf_spot_tip10_helper(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -608,72 +608,72 @@ undefined4 FUN_001ea90c(undefined4 *param_1,undefined4 *param_2)
   uVar1 = DAT_004d55e0;
   *param_1 = (*(undefined4 *)&DAT_004d55e4);
   *param_2 = DAT_004d55e8;
-  FUN_001ea8d0();
+  cxx_template_glue_1ea8d0();
   return uVar1;
 }
 
-// ---- FUN_001ea94c @ 0x1ea94c [between]
-undefined4 FUN_001ea94c(int param_1,undefined4 param_2,float *param_3)
+// ---- cxx_template_glue_1ea94c @ 0x1ea94c [between]
+undefined4 cxx_template_glue_1ea94c(int param_1,undefined4 param_2,float *param_3)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_0007d25c((int)((int)puVar1),(int)(param_1),(undefined4)(param_2),(float *)(param_3));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  CommVSLAM_update_eslam_pose((int)((int)comm_vslam),(int)(param_1),(undefined4)(param_2),(float *)(param_3));
   return 0;
 }
 
-// ---- FUN_001ea976 @ 0x1ea976 [between]
+// ---- run_queue_step_helper_29 @ 0x1ea976 [between]
 undefined4
-FUN_001ea976(float param_1,undefined4 param_2,float param_3,undefined4 param_4,float param_5,
+run_queue_step_helper_29(float param_1,undefined4 param_2,float param_3,undefined4 param_4,float param_5,
             undefined4 param_6,int param_7)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_0006bae0(param_1,(undefined4)(param_2),param_3,(undefined4)(param_4),param_5,(undefined4)(param_6),(int)((int)puVar1),(int)(param_7));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  run_queue_step_helper_45(param_1,(undefined4)(param_2),param_3,(undefined4)(param_4),param_5,(undefined4)(param_6),(int)((int)comm_vslam),(int)(param_7));
   return 0;
 }
 
-// ---- FUN_001ea9c6 @ 0x1ea9c6 [between]
-undefined4 FUN_001ea9c6(void)
+// ---- hoslam_calibration_helper @ 0x1ea9c6 [between]
+undefined4 hoslam_calibration_helper(void)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  (**(code **)(*piVar1 + 0x104))(piVar1);
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  (**(code **)(*comm_vslam + 0x104))(comm_vslam);
   return 0;
 }
 
-// ---- FUN_001ea9e2 @ 0x1ea9e2 [between]
-undefined4 FUN_001ea9e2(undefined4 param_1,undefined4 param_2)
+// ---- hoslam_calibration_helper_2 @ 0x1ea9e2 [between]
+undefined4 hoslam_calibration_helper_2(undefined4 param_1,undefined4 param_2)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  (**(code **)(*piVar1 + 0x108))(param_1,piVar1,param_2);
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  (**(code **)(*comm_vslam + 0x108))(param_1,comm_vslam,param_2);
   return 0;
 }
 
-// ---- FUN_001eaa10 @ 0x1eaa10 [between]
-undefined4 FUN_001eaa10(int param_1)
+// ---- rpc_StateControl_instance @ 0x1eaa10 [between]
+undefined4 rpc_StateControl_instance(int param_1)
 
 {
-  char *pcVar1;
+  char *state_control;
   
-  pcVar1 = (__typeof__(pcVar1))(FUN_000298bc());
-  FUN_0009bd90((char *)(pcVar1),(int)(param_1));
+  state_control = (__typeof__(state_control))(StateControl_instance());
+  StateControl_command((char *)(state_control),(int)(param_1));
   return 0;
 }
 
-// ---- FUN_001eaa30 @ 0x1eaa30 [between]
-undefined4 FUN_001eaa30(byte param_1,undefined4 *param_2,undefined1 param_3)
+// ---- rpc_CommVSLAM_locked_accessor_66e30 @ 0x1eaa30 [between]
+undefined4 rpc_CommVSLAM_locked_accessor_66e30(byte param_1,undefined4 *param_2,undefined1 param_3)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   undefined4 uVar3;
   
@@ -685,48 +685,48 @@ undefined4 FUN_001eaa30(byte param_1,undefined4 *param_2,undefined1 param_3)
     uVar2 = *param_2;
     uVar3 = param_2[1];
   }
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00066e30((undefined4)(uVar2),(undefined4)(uVar3),(int)((int)puVar1),(int)((uint)param_1),(undefined1)(param_2 != (undefined4 *)0x0),(undefined1)(param_3));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = CommVSLAM_locked_accessor_66e30((undefined4)(uVar2),(undefined4)(uVar3),(int)((int)comm_vslam),(int)((uint)param_1),(undefined1)(param_2 != (undefined4 *)0x0),(undefined1)(param_3));
   return uVar2;
 }
 
-// ---- FUN_001eaa8e @ 0x1eaa8e [between]
-undefined4 FUN_001eaa8e(undefined4 *param_1,undefined1 param_2)
+// ---- cxx_template_glue_1eaa8e @ 0x1eaa8e [between]
+undefined4 cxx_template_glue_1eaa8e(undefined4 *param_1,undefined1 param_2)
 
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_001eaa30((byte)(1),(undefined4 *)(param_1),(undefined1)(param_2));
+  uVar1 = rpc_CommVSLAM_locked_accessor_66e30((byte)(1),(undefined4 *)(param_1),(undefined1)(param_2));
   return uVar1;
 }
 
-// ---- FUN_001eaab0 @ 0x1eaab0 [between]
-undefined4 FUN_001eaab0(void)
+// ---- cxx_template_glue_1eaab0 @ 0x1eaab0 [between]
+undefined4 cxx_template_glue_1eaab0(void)
 
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_001eaa30((byte)(0),(undefined4 *)((undefined4 *)0x0),(undefined1)(0));
+  uVar1 = rpc_CommVSLAM_locked_accessor_66e30((byte)(0),(undefined4 *)((undefined4 *)0x0),(undefined1)(0));
   return uVar1;
 }
 
-// ---- FUN_001eaac4 @ 0x1eaac4 [between]
-int FUN_001eaac4(float *param_1)
+// ---- rpc_is_robot_trapped_2 @ 0x1eaac4 [between]
+int rpc_is_robot_trapped_2(float *param_1)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   int iVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  iVar2 = FUN_00084e20((int)((int)puVar1),(float *)(param_1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  iVar2 = is_robot_trapped_2((int)((int)comm_vslam),(float *)(param_1));
   return iVar2;
 }
 
-// ---- FUN_001eaae4 @ 0x1eaae4 [between]
-undefined4 FUN_001eaae4(float param_1,undefined4 param_2,undefined4 param_3)
+// ---- GetWFLoopWithPose_helper @ 0x1eaae4 [between]
+undefined4 GetWFLoopWithPose_helper(float param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   float local_14;
   undefined4 local_10;
@@ -735,60 +735,60 @@ undefined4 FUN_001eaae4(float param_1,undefined4 param_2,undefined4 param_3)
   local_14 = param_1;
   local_10 = param_2;
   local_c = param_3;
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067684((int)((int)puVar1),(float *)(&local_14));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = GetWFLoopWithPose_helper_3((int)((int)comm_vslam),(float *)(&local_14));
   return uVar2;
 }
 
-// ---- FUN_001eab1c @ 0x1eab1c [between]
-undefined4 FUN_001eab1c(void *param_1,uint *param_2)
+// ---- rpc_GetLastObsPoses @ 0x1eab1c [between]
+undefined4 rpc_GetLastObsPoses(void *param_1,uint *param_2)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00067754((int)((int)puVar1),(void *)(param_1),(uint *)(param_2));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  GetLastObsPoses((int)((int)comm_vslam),(void *)(param_1),(uint *)(param_2));
   return 0;
 }
 
-// ---- FUN_001eab40 @ 0x1eab40 [between]
-undefined4 FUN_001eab40(int param_1,byte param_2,float *param_3,float *param_4)
+// ---- rpc_CleanPoint_get_cleaned_lines_on_instance @ 0x1eab40 [between]
+undefined4 rpc_CleanPoint_get_cleaned_lines_on_instance(int param_1,byte param_2,float *param_3,float *param_4)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
+  undefined4 clean_point_get_cleaned_lines_on;
+  
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  clean_point_get_cleaned_lines_on = CleanPoint_get_cleaned_lines_on_instance((undefined4)(comm_vslam),(int)(param_1),(uint)((uint)param_2),(float *)(param_3),(float *)(param_4));
+  return clean_point_get_cleaned_lines_on;
+}
+
+// ---- cxx_template_glue_1eab6c @ 0x1eab6c [between]
+undefined4 cxx_template_glue_1eab6c(float param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_000675e0((undefined4)(puVar1),(int)(param_1),(uint)((uint)param_2),(float *)(param_3),(float *)(param_4));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = FUN_00066db0(param_1,(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(int)((int)comm_vslam));
   return uVar2;
 }
 
-// ---- FUN_001eab6c @ 0x1eab6c [between]
-undefined4 FUN_001eab6c(float param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+// ---- rpc_relocation_command_handler @ 0x1eaba8 [between]
+int rpc_relocation_command_handler(undefined4 param_1,float *param_2)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00066db0(param_1,(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(int)((int)puVar1));
-  return uVar2;
-}
-
-// ---- FUN_001eaba8 @ 0x1eaba8 [between]
-int FUN_001eaba8(undefined4 param_1,float *param_2)
-
-{
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   int iVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  iVar2 = FUN_0006ef10((int)((int)puVar1),(undefined4)(param_1),(float *)(param_2));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  iVar2 = relocation_command_handler((int)((int)comm_vslam),(undefined4)(param_1),(float *)(param_2));
   return iVar2;
 }
 
-// ---- FUN_001eabcc @ 0x1eabcc [between]
-void FUN_001eabcc(undefined4 param_1)
+// ---- set_dat_004d55f0_dat_004d55ec_1eabcc @ 0x1eabcc [between]
+void set_dat_004d55f0_dat_004d55ec_1eabcc(undefined4 param_1)
 
 {
   DAT_004d55f0 = 1;
@@ -796,8 +796,8 @@ void FUN_001eabcc(undefined4 param_1)
   return;
 }
 
-// ---- FUN_001eabfc @ 0x1eabfc [between]
-undefined4 FUN_001eabfc(void)
+// ---- cxx_template_glue_1eabfc @ 0x1eabfc [between]
+undefined4 cxx_template_glue_1eabfc(void)
 
 {
   undefined4 uVar1;
@@ -813,620 +813,620 @@ undefined4 FUN_001eabfc(void)
   return uVar1;
 }
 
-// ---- FUN_001eac5c @ 0x1eac5c [between]
+// ---- dock_pose_send_helper @ 0x1eac5c [between]
 undefined4
-FUN_001eac5c(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+dock_pose_send_helper(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
             undefined4 param_5)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00064edc((undefined4)(param_1),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(undefined4)(param_5),(int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  dock_pose_send_helper_3((undefined4)(param_1),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(undefined4)(param_5),(int)((int)comm_vslam));
   return 0;
 }
 
-// ---- FUN_001eaca0 @ 0x1eaca0 [between]
-undefined4 FUN_001eaca0(int param_1)
+// ---- rpc_clear_virtual_dock_area_thunk_64ecc @ 0x1eaca0 [between]
+undefined4 rpc_clear_virtual_dock_area_thunk_64ecc(int param_1)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00064ecc((undefined4)(puVar1),(int)(param_1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  clear_virtual_dock_area_thunk_64ecc((undefined4)(comm_vslam),(int)(param_1));
   return 0;
 }
 
-// ---- FUN_001eacc0 @ 0x1eacc0 [between]
-byte FUN_001eacc0(void)
+// ---- rpc_RoomCleaning_set_first_field_105518_on_instance @ 0x1eacc0 [between]
+byte rpc_RoomCleaning_set_first_field_105518_on_instance(void)
 
 {
-  byte bVar1;
-  undefined1 *puVar2;
+  byte room_cleaning_set_first_field_105518_on;
+  undefined1 *comm_vslam;
   
-  puVar2 = (__typeof__(puVar2))(FUN_0002a36c());
-  bVar1 = FUN_00067848((int)((int)puVar2));
-  return bVar1;
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  room_cleaning_set_first_field_105518_on = RoomCleaning_set_first_field_105518_on_instance((int)((int)comm_vslam));
+  return room_cleaning_set_first_field_105518_on;
 }
 
-// ---- FUN_001eacd6 @ 0x1eacd6 [between]
-int FUN_001eacd6(float *param_1,int param_2,int *param_3,undefined4 *param_4,undefined4 *param_5)
+// ---- rpc_get_room_enter_target @ 0x1eacd6 [between]
+int rpc_get_room_enter_target(float *param_1,int param_2,int *param_3,undefined4 *param_4,undefined4 *param_5)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   int iVar2;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  iVar2 = FUN_0008bf90((int *)(piVar1),(float *)(param_1),(int)(param_2),(int *)(param_3),(undefined4 *)(param_4),(undefined4 *)(param_5));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  iVar2 = get_room_enter_target((int *)(comm_vslam),(float *)(param_1),(int)(param_2),(int *)(param_3),(undefined4 *)(param_4),(undefined4 *)(param_5));
   return iVar2;
 }
 
-// ---- FUN_001ead04 @ 0x1ead04 [between]
-undefined4 FUN_001ead04(int param_1)
+// ---- rpc_set_dat_00470ef4_1e714c @ 0x1ead04 [between]
+undefined4 rpc_set_dat_00470ef4_1e714c(int param_1)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  FUN_001e714c((undefined4)(0xffffffff));
-  FUN_001e7188((undefined1)(0));
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_0006794c((int)((int)puVar1),(int)(param_1));
+  set_dat_00470ef4_1e714c((undefined4)(0xffffffff));
+  set_dat_004d4b91_1e7188((undefined1)(0));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = vector_realloc_insert_6794c((int)((int)comm_vslam),(int)(param_1));
   return uVar2;
 }
 
-// ---- FUN_001ead32 @ 0x1ead32 [between]
-undefined4 FUN_001ead32(void)
+// ---- rpc_container_dtor_67a20 @ 0x1ead32 [between]
+undefined4 rpc_container_dtor_67a20(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067a20((int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = container_dtor_67a20((int)((int)comm_vslam));
   return uVar2;
 }
 
-// ---- FUN_001ead48 @ 0x1ead48 [between]
-undefined4 FUN_001ead48(undefined4 param_1,int param_2)
+// ---- rpc_RoomCleaning_locked_accessor_103134_on_instance @ 0x1ead48 [between]
+undefined4 rpc_RoomCleaning_locked_accessor_103134_on_instance(undefined4 param_1,int param_2)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
+  undefined4 room_cleaning_locked_accessor_103134_on;
+  
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  room_cleaning_locked_accessor_103134_on = RoomCleaning_locked_accessor_103134_on_instance((undefined4)(comm_vslam),(undefined4)(param_1),(int)(param_2));
+  return room_cleaning_locked_accessor_103134_on;
+}
+
+// ---- rpc_RoomCleaning_locked_accessor_1031bc_on_instance @ 0x1ead6c [between]
+undefined4 rpc_RoomCleaning_locked_accessor_1031bc_on_instance(undefined4 param_1,undefined4 param_2)
+
+{
+  undefined1 *comm_vslam;
+  undefined4 room_cleaning_locked_accessor_1031bc_on;
+  
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  room_cleaning_locked_accessor_1031bc_on = RoomCleaning_locked_accessor_1031bc_on_instance((undefined4)(comm_vslam),(undefined4)(param_1),(undefined4)(param_2));
+  return room_cleaning_locked_accessor_1031bc_on;
+}
+
+// ---- rpc_set_switch_on @ 0x1ead90 [between]
+undefined4 rpc_set_switch_on(byte param_1)
+
+{
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067b48((undefined4)(puVar1),(undefined4)(param_1),(int)(param_2));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = CommVSLAM_set_switch_on((int)((int)comm_vslam),(int)((uint)param_1));
   return uVar2;
 }
 
-// ---- FUN_001ead6c @ 0x1ead6c [between]
-undefined4 FUN_001ead6c(undefined4 param_1,undefined4 param_2)
-
-{
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067bc8((undefined4)(puVar1),(undefined4)(param_1),(undefined4)(param_2));
-  return uVar2;
-}
-
-// ---- FUN_001ead90 @ 0x1ead90 [between]
-undefined4 FUN_001ead90(byte param_1)
-
-{
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067a60((int)((int)puVar1),(int)((uint)param_1));
-  return uVar2;
-}
-
-// ---- FUN_001eadb4 @ 0x1eadb4 [between]
-undefined1 FUN_001eadb4(void)
+// ---- rpc_CommVSLAM_get_field_0x1e4d_67acc @ 0x1eadb4 [between]
+undefined1 rpc_CommVSLAM_get_field_0x1e4d_67acc(void)
 
 {
   undefined1 uVar1;
-  undefined1 *puVar2;
+  undefined1 *comm_vslam;
   
-  puVar2 = (__typeof__(puVar2))(FUN_0002a36c());
-  uVar1 = FUN_00067acc((int)((int)puVar2));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar1 = CommVSLAM_get_field_0x1e4d_67acc((int)((int)comm_vslam));
   return uVar1;
 }
 
-// ---- FUN_001eadca @ 0x1eadca [between]
-undefined4 FUN_001eadca(byte param_1)
+// ---- rpc_set_roomseg_ext @ 0x1eadca [between]
+undefined4 rpc_set_roomseg_ext(byte param_1)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067ad4((int)((int)puVar1),(int)((uint)param_1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = CommVSLAM_set_roomseg_ext((int)((int)comm_vslam),(int)((uint)param_1));
   return uVar2;
 }
 
-// ---- FUN_001eadee @ 0x1eadee [between]
-undefined1 FUN_001eadee(void)
+// ---- rpc_CommVSLAM_get_field_0x1e4e_67b40 @ 0x1eadee [between]
+undefined1 rpc_CommVSLAM_get_field_0x1e4e_67b40(void)
 
 {
   undefined1 uVar1;
-  undefined1 *puVar2;
+  undefined1 *comm_vslam;
   
-  puVar2 = (__typeof__(puVar2))(FUN_0002a36c());
-  uVar1 = FUN_00067b40((int)((int)puVar2));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar1 = CommVSLAM_get_field_0x1e4e_67b40((int)((int)comm_vslam));
   return uVar1;
 }
 
-// ---- FUN_001eae04 @ 0x1eae04 [between]
+// ---- rpc_RoomCleaning_get_polygon_on_instance @ 0x1eae04 [between]
 undefined4
-FUN_001eae04(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4)
+rpc_RoomCleaning_get_polygon_on_instance(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined1 *comm_vslam;
+  undefined4 room_cleaning_get_polygon_on;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067c40((undefined4)(puVar1),(undefined4)(param_1),(undefined4)(param_2),(undefined4 *)(param_3),(undefined4)(param_4));
-  return uVar2;
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  room_cleaning_get_polygon_on = RoomCleaning_get_polygon_on_instance((undefined4)(comm_vslam),(undefined4)(param_1),(undefined4)(param_2),(undefined4 *)(param_3),(undefined4)(param_4));
+  return room_cleaning_get_polygon_on;
 }
 
-// ---- FUN_001eae2e @ 0x1eae2e [between]
+// ---- rpc_RoomCleaning_locked_accessor_103244_on_instance @ 0x1eae2e [between]
 undefined4
-FUN_001eae2e(undefined4 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
+rpc_RoomCleaning_locked_accessor_103244_on_instance(undefined4 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
+  undefined4 room_cleaning_locked_accessor_103244_on;
+  
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  room_cleaning_locked_accessor_103244_on = RoomCleaning_locked_accessor_103244_on_instance((undefined4)(comm_vslam),(undefined4)(param_1),(undefined4 *)(param_2),(undefined4 *)(param_3),(undefined4)(param_4));
+  return room_cleaning_locked_accessor_103244_on;
+}
+
+// ---- rpc_get_room_obstacle @ 0x1eae58 [between]
+undefined4 rpc_get_room_obstacle(undefined4 param_1,undefined4 *param_2,int param_3)
+
+{
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067ce0((undefined4)(puVar1),(undefined4)(param_1),(undefined4 *)(param_2),(undefined4 *)(param_3),(undefined4)(param_4));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = get_room_obstacle((int)((int)comm_vslam),(undefined4)(param_1),(undefined4 *)(param_2),(int)(param_3));
   return uVar2;
 }
 
-// ---- FUN_001eae58 @ 0x1eae58 [between]
-undefined4 FUN_001eae58(undefined4 param_1,undefined4 *param_2,int param_3)
+// ---- rpc_RoomCleaning_exchange_rooms_on_instance @ 0x1eae7c [between]
+undefined4 rpc_RoomCleaning_exchange_rooms_on_instance(undefined4 param_1,undefined4 param_2)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined1 *comm_vslam;
+  undefined4 room_cleaning_exchange_rooms_on;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_000816dc((int)((int)puVar1),(undefined4)(param_1),(undefined4 *)(param_2),(int)(param_3));
-  return uVar2;
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  room_cleaning_exchange_rooms_on = RoomCleaning_exchange_rooms_on_instance((undefined4)(comm_vslam),(undefined4)(param_1),(undefined4)(param_2));
+  return room_cleaning_exchange_rooms_on;
 }
 
-// ---- FUN_001eae7c @ 0x1eae7c [between]
-undefined4 FUN_001eae7c(undefined4 param_1,undefined4 param_2)
+// ---- rpc_RoomCleaning_instance @ 0x1eaea0 [between]
+undefined4 rpc_RoomCleaning_instance(void)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined4 *room_cleaning;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00067d7c((undefined4)(puVar1),(undefined4)(param_1),(undefined4)(param_2));
-  return uVar2;
-}
-
-// ---- FUN_001eaea0 @ 0x1eaea0 [between]
-undefined4 FUN_001eaea0(void)
-
-{
-  undefined4 *puVar1;
-  
-  puVar1 = (__typeof__(puVar1))(FUN_00029eac());
-  FUN_0010424c((int)((int)puVar1));
+  room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+  reset_all_cleaned((int)((int)room_cleaning));
   return 0;
 }
 
-// ---- FUN_001eaeb6 @ 0x1eaeb6 [between]
-undefined4 FUN_001eaeb6(void)
+// ---- rpc_RoomCleaning_instance_2 @ 0x1eaeb6 [between]
+undefined4 rpc_RoomCleaning_instance_2(void)
 
 {
-  undefined4 *puVar1;
+  undefined4 *room_cleaning;
   
-  puVar1 = (__typeof__(puVar1))(FUN_00029eac());
-  FUN_001042a8((int)((int)puVar1));
+  room_cleaning = (__typeof__(room_cleaning))(RoomCleaning_instance());
+  reset_all_last_dir((int)((int)room_cleaning));
   return 0;
 }
 
-// ---- FUN_001eaecc @ 0x1eaecc [between]
-undefined4 FUN_001eaecc(int param_1,byte param_2)
+// ---- cxx_template_glue_1eaecc @ 0x1eaecc [between]
+undefined4 cxx_template_glue_1eaecc(int param_1,byte param_2)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   undefined4 uVar2;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  uVar2 = FUN_00067df4((int *)(piVar1),(int)(param_1),(int)((uint)param_2));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  uVar2 = DynamicCleaning_update_info_map((int *)(comm_vslam),(int)(param_1),(int)((uint)param_2));
   return uVar2;
 }
 
-// ---- FUN_001eaef0 @ 0x1eaef0 [between]
-undefined4 FUN_001eaef0(undefined4 param_1)
+// ---- rpc_DynamicCleaning_set_dynamic_room_on_instance @ 0x1eaef0 [between]
+undefined4 rpc_DynamicCleaning_set_dynamic_room_on_instance(undefined4 param_1)
 
 {
-  int *piVar1;
-  undefined4 uVar2;
+  int *comm_vslam;
+  undefined4 dynamic_cleaning_set_dynamic_room_on;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  uVar2 = FUN_00068014((int *)(piVar1),(undefined4)(param_1));
-  return uVar2;
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  dynamic_cleaning_set_dynamic_room_on = DynamicCleaning_set_dynamic_room_on_instance((int *)(comm_vslam),(undefined4)(param_1));
+  return dynamic_cleaning_set_dynamic_room_on;
 }
 
-// ---- FUN_001eaf10 @ 0x1eaf10 [between]
+// ---- rpc_DynamicCleaning_get_polygon_on_instance @ 0x1eaf10 [between]
 undefined4
-FUN_001eaf10(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4)
+rpc_DynamicCleaning_get_polygon_on_instance(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
+  undefined4 dynamic_cleaning_get_polygon_on;
+  
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  dynamic_cleaning_get_polygon_on = DynamicCleaning_get_polygon_on_instance((undefined4)(comm_vslam),(undefined4)(param_1),(undefined4)(param_2),(undefined4 *)(param_3),(undefined4)(param_4));
+  return dynamic_cleaning_get_polygon_on;
+}
+
+// ---- rpc_container_dtor_681bc @ 0x1eaf3a [between]
+undefined4 rpc_container_dtor_681bc(undefined4 *param_1,undefined4 *param_2)
+
+{
+  int *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_0006811c((undefined4)(puVar1),(undefined4)(param_1),(undefined4)(param_2),(undefined4 *)(param_3),(undefined4)(param_4));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  uVar2 = container_dtor_681bc((int *)(comm_vslam),(undefined4 *)(param_1),(undefined4 *)(param_2));
   return uVar2;
 }
 
-// ---- FUN_001eaf3a @ 0x1eaf3a [between]
-undefined4 FUN_001eaf3a(undefined4 *param_1,undefined4 *param_2)
+// ---- rpc_set_dat_004d4b90_1e7110_3 @ 0x1eaf5e [between]
+undefined4 rpc_set_dat_004d4b90_1e7110_3(void)
 
 {
-  int *piVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  uVar2 = FUN_000681bc((int *)(piVar1),(undefined4 *)(param_1),(undefined4 *)(param_2));
+  set_dat_004d4b90_1e7110((undefined1)(0));
+  set_dat_004d4b91_1e7188((undefined1)(0));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = vector_realloc_insert_68238((int)((int)comm_vslam));
   return uVar2;
 }
 
-// ---- FUN_001eaf5e @ 0x1eaf5e [between]
-undefined4 FUN_001eaf5e(void)
+// ---- rpc_container_dtor_682fc @ 0x1eaf80 [between]
+undefined4 rpc_container_dtor_682fc(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  FUN_001e7110((undefined1)(0));
-  FUN_001e7188((undefined1)(0));
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00068238((int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = container_dtor_682fc((int)((int)comm_vslam));
   return uVar2;
 }
 
-// ---- FUN_001eaf80 @ 0x1eaf80 [between]
-undefined4 FUN_001eaf80(void)
+// ---- rpc_DynamicCleaning_drop_region_on_instance @ 0x1eaf96 [between]
+undefined4 rpc_DynamicCleaning_drop_region_on_instance(undefined4 param_1,undefined4 *param_2)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
+  undefined4 dynamic_cleaning_drop_region_on;
+  
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  dynamic_cleaning_drop_region_on = DynamicCleaning_drop_region_on_instance((undefined4)(comm_vslam),(undefined4)(param_1),(undefined4 *)(param_2));
+  return dynamic_cleaning_drop_region_on;
+}
+
+// ---- rpc_RoomCleaning_set_mode_on_instance @ 0x1eafba [between]
+undefined4 rpc_RoomCleaning_set_mode_on_instance(undefined4 param_1)
+
+{
+  undefined1 *comm_vslam;
+  undefined4 room_cleaning_set_mode_on;
+  
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  room_cleaning_set_mode_on = RoomCleaning_set_mode_on_instance((undefined4)(comm_vslam),(undefined4)(param_1));
+  return room_cleaning_set_mode_on;
+}
+
+// ---- rpc_static_instance_getter_68430 @ 0x1eafda [between]
+undefined4 rpc_static_instance_getter_68430(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_000682fc((int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = static_instance_getter_68430((undefined4)(comm_vslam),(undefined4)(param_1),(undefined4)(param_2),(undefined4)(param_3));
   return uVar2;
 }
 
-// ---- FUN_001eaf96 @ 0x1eaf96 [between]
-undefined4 FUN_001eaf96(undefined4 param_1,undefined4 *param_2)
+// ---- rpc_RoomCleaning_set_cleaning_strategy_on_instance @ 0x1eaffe [between]
+undefined4 rpc_RoomCleaning_set_cleaning_strategy_on_instance(undefined4 param_1)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_0006833c((undefined4)(puVar1),(undefined4)(param_1),(undefined4 *)(param_2));
-  return uVar2;
-}
-
-// ---- FUN_001eafba @ 0x1eafba [between]
-undefined4 FUN_001eafba(undefined4 param_1)
-
-{
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_000683b8((undefined4)(puVar1),(undefined4)(param_1));
-  return uVar2;
-}
-
-// ---- FUN_001eafda @ 0x1eafda [between]
-undefined4 FUN_001eafda(undefined4 param_1,undefined4 param_2,undefined4 param_3)
-
-{
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00068430((undefined4)(puVar1),(undefined4)(param_1),(undefined4)(param_2),(undefined4)(param_3));
-  return uVar2;
-}
-
-// ---- FUN_001eaffe @ 0x1eaffe [between]
-undefined4 FUN_001eaffe(undefined4 param_1)
-
-{
-  undefined1 *puVar1;
-  
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00064bf8((undefined4)(puVar1),(undefined4)(param_1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  RoomCleaning_set_cleaning_strategy_on_instance((undefined4)(comm_vslam),(undefined4)(param_1));
   return 0;
 }
 
-// ---- FUN_001eb01e @ 0x1eb01e [between]
-pthread_mutex_t * FUN_001eb01e(undefined4 param_1,int param_2)
+// ---- rpc_state_update @ 0x1eb01e [between]
+pthread_mutex_t * rpc_state_update(undefined4 param_1,int param_2)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   pthread_mutex_t *ppVar2;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  ppVar2 = (__typeof__(ppVar2))(FUN_0006f6a4((int *)(piVar1),(undefined4)(param_1),(int)(param_2)));
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  ppVar2 = (__typeof__(ppVar2))(hoslam_state_update((int *)(comm_vslam),(undefined4)(param_1),(int)(param_2)));
   return (pthread_mutex_t *)(ppVar2);
 }
 
-// ---- FUN_001eb042 @ 0x1eb042 [between]
-undefined4 FUN_001eb042(void)
+// ---- rpc_CommVSLAM_locked_accessor_64b80 @ 0x1eb042 [between]
+undefined4 rpc_CommVSLAM_locked_accessor_64b80(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00064b80((int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = CommVSLAM_locked_accessor_64b80((int)((int)comm_vslam));
   return uVar2;
 }
 
-// ---- FUN_001eb058 @ 0x1eb058 [between]
-undefined4 FUN_001eb058(float *param_1,float *param_2,float *param_3,float *param_4)
+// ---- cxx_template_glue_1eb058 @ 0x1eb058 [between]
+undefined4 cxx_template_glue_1eb058(float *param_1,float *param_2,float *param_3,float *param_4)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_0007fe84((int)((int)puVar1),(float *)(param_1),(float *)(param_2),(float *)(param_3),(float *)(param_4));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = FUN_0007fe84((int)((int)comm_vslam),(float *)(param_1),(float *)(param_2),(float *)(param_3),(float *)(param_4));
   return uVar2;
 }
 
-// ---- FUN_001eb082 @ 0x1eb082 [between]
-undefined4 FUN_001eb082(void)
+// ---- rpc_CommVSLAM_get_field_0x2014_68584 @ 0x1eb082 [between]
+undefined4 rpc_CommVSLAM_get_field_0x2014_68584(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00068584((int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = CommVSLAM_get_field_0x2014_68584((int)((int)comm_vslam));
   return uVar2;
 }
 
-// ---- FUN_001eb09c @ 0x1eb09c [between]
-void FUN_001eb09c(undefined4 param_1)
+// ---- rpc_CommVSLAM_locked_accessor_68590 @ 0x1eb09c [between]
+void rpc_CommVSLAM_locked_accessor_68590(undefined4 param_1)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00068590((undefined4)(param_1),(int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  CommVSLAM_locked_accessor_68590((undefined4)(param_1),(int)((int)comm_vslam));
   return;
 }
 
-// ---- FUN_001eb0bc @ 0x1eb0bc [between]
-undefined4 FUN_001eb0bc(int param_1,int param_2,undefined1 param_3)
+// ---- rpc_DWA_thread_start @ 0x1eb0bc [between]
+undefined4 rpc_DWA_thread_start(int param_1,int param_2,undefined1 param_3)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00062fe4((int)(param_1),(int)(param_2),(int)((int)puVar1),(undefined1)(param_3));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  DWA_thread_start((int)(param_1),(int)(param_2),(int)((int)comm_vslam),(undefined1)(param_3));
   return 1;
 }
 
-// ---- FUN_001eb0f0 @ 0x1eb0f0 [between]
-undefined4 FUN_001eb0f0(void)
+// ---- rpc_DWA_thread_stop @ 0x1eb0f0 [between]
+undefined4 rpc_DWA_thread_stop(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_000630f8((int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  DWA_thread_stop((int)((int)comm_vslam));
   return 1;
 }
 
-// ---- FUN_001eb106 @ 0x1eb106 [between]
+// ---- dwa_bump_servo_helper @ 0x1eb106 [between]
 undefined4
-FUN_001eb106(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+dwa_bump_servo_helper(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
             undefined4 param_5)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00062fdc((undefined4)(param_1),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(undefined4)(puVar1),(undefined4)(param_5));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  dwa_bump_servo_helper_3((undefined4)(param_1),(undefined4)(param_2),(undefined4)(param_3),(undefined4)(param_4),(undefined4)(comm_vslam),(undefined4)(param_5));
   return 1;
 }
 
-// ---- FUN_001eb146 @ 0x1eb146 [between]
-undefined4 FUN_001eb146(undefined4 param_1,undefined4 param_2)
+// ---- rpc_static_instance_getter_752cc @ 0x1eb146 [between]
+undefined4 rpc_static_instance_getter_752cc(undefined4 param_1,undefined4 param_2)
 
 {
-  FUN_0002a36c();
-  FUN_000752cc((undefined4)(param_1),(undefined4)(param_2));
+  CommVSLAM_instance();
+  static_instance_getter_752cc((undefined4)(param_1),(undefined4)(param_2));
   return 1;
 }
 
-// ---- FUN_001eb172 @ 0x1eb172 [between]
-undefined4 FUN_001eb172(undefined4 param_1,byte param_2)
+// ---- Relo380_shared_helper @ 0x1eb172 [between]
+undefined4 Relo380_shared_helper(undefined4 param_1,byte param_2)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined8 in_d0 = 0; /* register value undefined in the original */
   undefined8 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00070768((undefined4)((int)in_d0),(undefined4)((int)((ulonglong)in_d0 >> 0x20)),(undefined4)(param_1),(undefined4)(puVar1),(undefined4)((uint)param_2));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = Relo380_shared_helper_3((undefined4)((int)in_d0),(undefined4)((int)((ulonglong)in_d0 >> 0x20)),(undefined4)(param_1),(undefined4)(comm_vslam),(undefined4)((uint)param_2));
   return (int)uVar2;
 }
 
-// ---- FUN_001eb1e6 @ 0x1eb1e6 [between]
-bool FUN_001eb1e6(int param_1,undefined4 param_2,float *param_3)
+// ---- rpc_get_remote_corner @ 0x1eb1e6 [between]
+bool rpc_get_remote_corner(int param_1,undefined4 param_2,float *param_3)
 
 {
   bool bVar1;
   
-  FUN_0002a36c();
-  bVar1 = FUN_000841c0((int)(param_1),(undefined4)(param_2),(float *)(param_3));
+  CommVSLAM_instance();
+  bVar1 = get_remote_corner((int)(param_1),(undefined4)(param_2),(float *)(param_3));
   return bVar1;
 }
 
-// ---- FUN_001eb20a @ 0x1eb20a [between]
-bool FUN_001eb20a(float *param_1)
+// ---- Relo380_relocation_helper @ 0x1eb20a [between]
+bool Relo380_relocation_helper(float *param_1)
 
 {
   bool bVar1;
   float local_18;
   float fStack_14;
   
-  bVar1 = FUN_001eb1e6((int)(0),(undefined4)(0),(float *)(&local_18));
+  bVar1 = rpc_get_remote_corner((int)(0),(undefined4)(0),(float *)(&local_18));
   *param_1 = local_18;
   param_1[1] = fStack_14;
   return bVar1;
 }
 
-// ---- FUN_001eb23e @ 0x1eb23e [between]
-undefined4 FUN_001eb23e(undefined4 param_1)
+// ---- Relo380_relocation_helper_2 @ 0x1eb23e [between]
+undefined4 Relo380_relocation_helper_2(undefined4 param_1)
 
 {
-  int *piVar1;
+  int *comm_vslam;
   undefined4 uVar2;
   
-  piVar1 = (__typeof__(piVar1))((int *)FUN_0002a36c());
-  uVar2 = (**(code **)(*piVar1 + 0x100))(piVar1,param_1);
+  comm_vslam = (__typeof__(comm_vslam))((int *)CommVSLAM_instance());
+  uVar2 = (**(code **)(*comm_vslam + 0x100))(comm_vslam,param_1);
   return uVar2;
 }
 
-// ---- FUN_001eb264 @ 0x1eb264 [between]
-undefined1 FUN_001eb264(void)
+// ---- rpc_StateControl_instance_2 @ 0x1eb264 [between]
+undefined1 rpc_StateControl_instance_2(void)
 
 {
   undefined1 uVar1;
-  undefined1 *puVar2;
+  undefined1 *state_control;
   
-  puVar2 = (__typeof__(puVar2))(FUN_000298bc());
-  uVar1 = FUN_001e95e6((int)((int)puVar2));
+  state_control = (__typeof__(state_control))(StateControl_instance());
+  uVar1 = get_field_0xc_1e95e6((int)((int)state_control));
   return uVar1;
 }
 
-// ---- FUN_001eb27a @ 0x1eb27a [between]
-undefined4 FUN_001eb27a(void)
+// ---- rpc_CommVSLAM_get_field_0x2780_6945c @ 0x1eb27a [between]
+undefined4 rpc_CommVSLAM_get_field_0x2780_6945c(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_0006945c((int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = CommVSLAM_get_field_0x2780_6945c((int)((int)comm_vslam));
   return uVar2;
 }
 
-// ---- FUN_001eb290 @ 0x1eb290 [between]
-void FUN_001eb290(undefined4 param_1)
+// ---- rpc_CommVSLAM_set_field_0x2780_69464 @ 0x1eb290 [between]
+void rpc_CommVSLAM_set_field_0x2780_69464(undefined4 param_1)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  FUN_00069464((int)((int)puVar1),(undefined4)(param_1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  CommVSLAM_set_field_0x2780_69464((int)((int)comm_vslam),(undefined4)(param_1));
   return;
 }
 
-// ---- FUN_001eb2ae @ 0x1eb2ae [between]
-undefined4 FUN_001eb2ae(void)
+// ---- rpc_set_centroid_parallel @ 0x1eb2ae [between]
+undefined4 rpc_set_centroid_parallel(void)
 
 {
-  undefined1 *puVar1;
+  undefined1 *comm_vslam;
   undefined4 uVar2;
   
-  puVar1 = (__typeof__(puVar1))(FUN_0002a36c());
-  uVar2 = FUN_00069474((int)((int)puVar1));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  uVar2 = set_centroid_parallel((int)((int)comm_vslam));
   return uVar2;
 }
 
-// ---- FUN_001eb2c4 @ 0x1eb2c4 [anchor]
-void FUN_001eb2c4(int param_1)
+// ---- rpc_set_prl_model @ 0x1eb2c4 [anchor]
+void rpc_set_prl_model(int param_1)
 
 {
   ostream *poVar1;
-  undefined1 *puVar2;
-  undefined4 auStack_10 [2];
+  undefined1 *comm_vslam;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_10),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/mini_eslam/hoslam/rpc_interface.cpp")
                ,(undefined4)(0x36c));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_10)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   poVar1 = (__typeof__(poVar1))(std__operator(poVar1,"prl_model:"));
   std__ostream__operator(poVar1,param_1);
-  ceres_24ff84((undefined4 *)(auStack_10));
-  puVar2 = (__typeof__(puVar2))(FUN_0002a36c());
-  FUN_0006946c((int)((int)puVar2),(undefined4)(param_1));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  CommVSLAM_set_field_0x27cc_6946c((int)((int)comm_vslam),(undefined4)(param_1));
   return;
 }
 
-// ---- FUN_001eb338 @ 0x1eb338 [anchor]
-void FUN_001eb338(int param_1)
+// ---- rpc_set_ranges_mode @ 0x1eb338 [anchor]
+void rpc_set_ranges_mode(int param_1)
 
 {
   ostream *poVar1;
-  undefined1 *puVar2;
-  undefined4 auStack_10 [2];
+  undefined1 *comm_vslam;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_10),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/mini_eslam/hoslam/rpc_interface.cpp")
                ,(undefined4)(0x370));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_10)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   poVar1 = (__typeof__(poVar1))(std__operator(poVar1,"set_ranges_mode:"));
   std__ostream__operator(poVar1,param_1);
-  ceres_24ff84((undefined4 *)(auStack_10));
-  puVar2 = (__typeof__(puVar2))(FUN_0002a36c());
-  FUN_000694cc((int)((int)puVar2),(undefined4)(param_1));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  CommVSLAM_set_field_0x27d0_694cc((int)((int)comm_vslam),(undefined4)(param_1));
   return;
 }
 
-// ---- FUN_001eb3ac @ 0x1eb3ac [anchor]
-void FUN_001eb3ac(bool param_1)
+// ---- rpc_set_laser_avoid @ 0x1eb3ac [anchor]
+void rpc_set_laser_avoid(bool param_1)
 
 {
   ostream *poVar1;
-  undefined1 *puVar2;
-  undefined4 auStack_10 [2];
+  undefined1 *comm_vslam;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_10),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/mini_eslam/hoslam/rpc_interface.cpp")
                ,(undefined4)(0x378));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_10)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   poVar1 = (__typeof__(poVar1))(std__operator(poVar1,"set_laser_avoid:"));
   std__ostream__operator(poVar1,param_1);
-  ceres_24ff84((undefined4 *)(auStack_10));
-  puVar2 = (__typeof__(puVar2))(FUN_0002a36c());
-  FUN_000694dc((int)((int)puVar2),(undefined1)(param_1));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  comm_vslam = (__typeof__(comm_vslam))(CommVSLAM_instance());
+  set_laser_evade_mode((int)((int)comm_vslam),(undefined1)(param_1));
   return;
 }
 
-// ---- FUN_001eb424 @ 0x1eb424 [anchor]
-void FUN_001eb424(void)
+// ---- rpc_RequestTrajectoryNode @ 0x1eb424 [anchor]
+void rpc_RequestTrajectoryNode(void)
 
 {
-  ostream *poVar1;
-  undefined4 auStack_10 [2];
+  ostream *log_stream;
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_10),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/mini_eslam/hoslam/rpc_interface.cpp")
                ,(undefined4)(0x381));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_10)));
-  std__operator(poVar1,"RequestTrajectoryNode");
-  ceres_24ff84((undefined4 *)(auStack_10));
-  FUN_00048dfc((int)(0x28));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std__operator(log_stream,"RequestTrajectoryNode");
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  hoslam_locked_accessor_48dfc((int)(0x28));
   return;
 }
 

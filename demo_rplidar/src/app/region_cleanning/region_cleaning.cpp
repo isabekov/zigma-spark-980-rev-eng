@@ -4,34 +4,34 @@
 #include "decomp.hpp"
 
 // ---- Serial_vf00 @ 0xd3874 [boundary]
-undefined4 * Serial_vf00(undefined4 *param_1)
+undefined4 * Serial_vf00(undefined4 *self)
 
 {
-  *param_1 = &DAT_0045f6b8;
-  if ((int *)param_1[1] != (int *)0x0) {
-    (**(code **)(*(int *)param_1[1] + 4))();
+  *self = &DAT_0045f6b8;
+  if ((int *)self[1] != (int *)0x0) {
+    (**(code **)(*(int *)self[1] + 4))();
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
 // ---- Serial_vf01 @ 0xd3894 [boundary]
-undefined4 * Serial_vf01(undefined4 *param_1)
+undefined4 * Serial_vf01(undefined4 *self)
 
 {
-  *param_1 = &DAT_0045f6b8;
-  if ((int *)param_1[1] != (int *)0x0) {
-    (**(code **)(*(int *)param_1[1] + 4))();
+  *self = &DAT_0045f6b8;
+  if ((int *)self[1] != (int *)0x0) {
+    (**(code **)(*(int *)self[1] + 4))();
   }
-  operator_delete_ov2(param_1,8);
-  return (undefined4 *)(param_1);
+  operator_delete_ov2(self,8);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_000d38bc @ 0xd38bc [boundary]
+// ---- Serial_open @ 0xd38bc [boundary]
 undefined4 *
-FUN_000d38bc(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
+Serial_open(undefined4 *self,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  undefined4 *puVar1;
+  undefined4 *new_obj;
   undefined1 in_stack_00000010;
   undefined1 in_stack_00000014;
   undefined4 in_stack_00000018;
@@ -40,76 +40,76 @@ FUN_000d38bc(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefine
   undefined4 in_stack_00000024;
   undefined4 local_4;
   
-  *param_1 = &DAT_0045f6b8;
+  *self = &DAT_0045f6b8;
   local_4 = param_4;
-  puVar1 = (__typeof__(puVar1))(operator_new(0x84));
-  FUN_00199b24((undefined4 *)(puVar1),(undefined4 *)(param_2),(undefined4)(param_3),(undefined4)(in_stack_00000018),(undefined4)(in_stack_0000001c),(undefined4)(in_stack_00000020),
+  new_obj = (__typeof__(new_obj))(operator_new(0x84));
+  SerialImpl_ctor((undefined4 *)(new_obj),(undefined4 *)(param_2),(undefined4)(param_3),(undefined4)(in_stack_00000018),(undefined4)(in_stack_0000001c),(undefined4)(in_stack_00000020),
                (undefined4)(in_stack_00000024),(undefined1)(in_stack_00000010),(undefined1)(in_stack_00000014));
-  param_1[1] = puVar1;
-  FUN_00196b7c((int)((int)puVar1),(undefined4 *)(&local_4));
-  return (undefined4 *)(param_1);
+  self[1] = new_obj;
+  Serial_set_timeout((int)((int)new_obj),(undefined4 *)(&local_4));
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_000d3924 @ 0xd3924 [boundary]
-void FUN_000d3924(int param_1)
+// ---- Serial_close @ 0xd3924 [boundary]
+void Serial_close(int self)
 
 {
-  FUN_00198650((int)(*(int *)(param_1 + 4)));
+  SerialImpl_close((int)(*(int *)(self + 4)));
   return;
 }
 
-// ---- FUN_000d392c @ 0xd392c [boundary]
-undefined1 FUN_000d392c(int param_1)
+// ---- Serial_is_open @ 0xd392c [boundary]
+undefined1 Serial_is_open(int self)
 
 {
-  return *(undefined1 *)(*(int *)(param_1 + 4) + 0x20);
+  return *(undefined1 *)(*(int *)(self + 4) + 0x20);
 }
 
-// ---- FUN_000d3934 @ 0xd3934 [boundary]
-uint FUN_000d3934(int param_1,void *param_2,uint param_3)
+// ---- Serial_read @ 0xd3934 [boundary]
+uint Serial_read(int self,void *param_2,uint param_3)
 
 {
   uint uVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1 + 4);
-  FUN_00198b40((int)(iVar2));
-  uVar1 = FUN_00198928((int)(*(int *)(param_1 + 4)),(void *)(param_2),(uint)(param_3));
-  FUN_00198bb0((int)(iVar2));
+  iVar2 = *(int *)(self + 4);
+  SerialImpl_readLock((int)(iVar2));
+  uVar1 = SerialImpl_read((int)(*(int *)(self + 4)),(void *)(param_2),(uint)(param_3));
+  SerialImpl_readUnlock((int)(iVar2));
   return uVar1;
 }
 
-// ---- FUN_000d3964 @ 0xd3964 [boundary]
-uint FUN_000d3964(int param_1,int param_2,uint param_3)
+// ---- Serial_write @ 0xd3964 [boundary]
+uint Serial_write(int self,int param_2,uint param_3)
 
 {
   uint uVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1 + 4);
-  FUN_00198c20((int)(iVar2));
-  uVar1 = FUN_00199c20((int)(*(int *)(param_1 + 4)),(int)(param_2),(uint)(param_3));
-  FUN_00198c90((int)(iVar2));
+  iVar2 = *(int *)(self + 4);
+  SerialImpl_writeLock((int)(iVar2));
+  uVar1 = SerialImpl_write((int)(*(int *)(self + 4)),(int)(param_2),(uint)(param_3));
+  SerialImpl_writeUnlock((int)(iVar2));
   return uVar1;
 }
 
-// ---- FUN_000d3994 @ 0xd3994 [boundary]
-uint * FUN_000d3994(uint *param_1,int param_2)
+// ---- Serial_read_string @ 0xd3994 [boundary]
+uint * Serial_read_string(uint *param_1,int param_2)
 
 {
-  FUN_00196b10((uint *)(param_1),(int)(*(int *)(param_2 + 4)));
+  std_string_from_buffer((uint *)(param_1),(int)(*(int *)(param_2 + 4)));
   return (uint *)(param_1);
 }
 
-// ---- FUN_000d39a4 @ 0xd39a4 [boundary]
-undefined4 FUN_000d39a4(int param_1)
+// ---- Serial_get_baudrate @ 0xd39a4 [boundary]
+undefined4 Serial_get_baudrate(int self)
 
 {
-  return *(undefined4 *)(*(int *)(param_1 + 4) + 0x38);
+  return *(undefined4 *)(*(int *)(self + 4) + 0x38);
 }
 
-// ---- FUN_000d39ac @ 0xd39ac [boundary]
-void FUN_000d39ac(undefined4 *param_1,undefined4 *param_2)
+// ---- vector_ray_realloc_insert @ 0xd39ac [boundary]
+void vector_ray_realloc_insert(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -178,10 +178,10 @@ LAB_000d39ee:
   return;
 }
 
-// ---- FUN_000d3a50 @ 0xd3a50 [boundary]
+// ---- raycast_grid @ 0xd3a50 [boundary]
 /* REVIEW(float-cast): pcode has 8 int->float and 0 float->int reinterpret casts; rewrote 11 and 0 */
 
-void FUN_000d3a50(int param_1,int param_2,uint param_3,int param_4,undefined4 param_5,int param_6,
+void raycast_grid(int param_1,int param_2,uint param_3,int param_4,undefined4 param_5,int param_6,
                  int param_7,int param_8,int *param_9)
 
 {
@@ -301,12 +301,12 @@ void FUN_000d3a50(int param_1,int param_2,uint param_3,int param_4,undefined4 pa
     if (uVar11 == 0) goto LAB_000d3b16;
   }
   else {
-    FUN_0002fdbc((int *)((int *)&local_78),(uint)(uVar26));
+    vector_default_append_2fdbc((int *)((int *)&local_78),(uint)(uVar26));
     uVar11 = param_3 * param_2;
     uVar19 = (int)local_68 - (int)local_6c;
     if (uVar19 < uVar11) {
 LAB_000d3af2:
-      FUN_0002fdbc((int *)((int *)&local_6c),(uint)(param_3 * param_2 - uVar19));
+      vector_default_append_2fdbc((int *)((int *)&local_6c),(uint)(param_3 * param_2 - uVar19));
       iVar18 = (int)local_5c - (int)local_60;
     }
     else {
@@ -324,7 +324,7 @@ LAB_000d3af2:
       goto LAB_000d3b16;
     }
   }
-  FUN_0005420c((int *)((int *)&local_60),(uint)(uVar11 - uVar19));
+  vector_float_default_append_2((int *)((int *)&local_60),(uint)(uVar11 - uVar19));
 LAB_000d3b16:
   memset(local_78,0,uVar26);
   pvVar6 = (__typeof__(pvVar6))(local_60);
@@ -392,7 +392,7 @@ LAB_000d3c92:
           }
           *(undefined1 *)((int)pvVar5 + local_80 + iVar18) = 1;
           if (local_50 == local_4c) {
-            FUN_000d39ac((undefined4 *)(&local_54),(undefined4 *)(&local_80));
+            vector_ray_realloc_insert((undefined4 *)(&local_54),(undefined4 *)(&local_80));
             goto LAB_000d3c92;
           }
           if (local_50 != (int *)0x0) {
@@ -903,30 +903,30 @@ LAB_000d432a:
   goto LAB_000d3d2c;
 }
 
-// ---- FUN_000d46d8 @ 0xd46d8 [boundary]
-undefined4 * FUN_000d46d8(undefined4 *param_1,int param_2,int param_3,int param_4)
+// ---- cv_Mat_create_u8 @ 0xd46d8 [boundary]
+undefined4 * cv_Mat_create_u8(undefined4 *param_1,int param_2,int param_3,int param_4)
 
 {
   *param_1 = 0;
   param_1[1] = 0;
   param_1[2] = 0;
-  FUN_0019b0f0(70.0,150.0,1.0,0.017453292,6.0,30.0,(int)(param_2),(int)(param_3),(int)(param_4),(int)(0x19),(float *)((float *)0x1),(uint)(0),(uint)(0),
+  raycast_build_map(70.0,150.0,1.0,0.017453292,6.0,30.0,(int)(param_2),(int)(param_3),(int)(param_4),(int)(0x19),(float *)((float *)0x1),(uint)(0),(uint)(0),
                (int)(param_3),(int)(param_4),(int *)(param_1));
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000d4758 @ 0xd4758 [boundary]
-void FUN_000d4758(int param_1)
+// ---- RegionGraph_thread_join @ 0xd4758 [boundary]
+void RegionGraph_thread_join(int self)
 
 {
                     /* WARNING: Could not recover jumptable at 0x000d475a. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(param_1 + 4))();
+  (**(code **)(self + 4))();
   return;
 }
 
-// ---- FUN_000d477c @ 0xd477c [boundary]
-_State * FUN_000d477c(_State *param_1)
+// ---- thread_state_deleting_dtor_graph_show @ 0xd477c [boundary]
+_State * thread_state_deleting_dtor_graph_show(_State *param_1)
 
 {
   *(undefined1 **)param_1 = (__typeof__(*(undefined1 **)param_1))(&DAT_004640f0);
@@ -935,31 +935,31 @@ _State * FUN_000d477c(_State *param_1)
   return (_State *)(param_1);
 }
 
-// ---- FUN_000d47a8 @ 0xd47a8 [boundary]
+// ---- region_graph_show_thread @ 0xd47a8 [boundary]
 /* WARNING: Removing unreachable block (ram,0x000d4874) */
 /* WARNING: Removing unreachable block (ram,0x000d48a8) */
 
-undefined4 FUN_000d47a8(void)
+undefined4 region_graph_show_thread(void)
 
 {
   int iVar1;
-  undefined1 *puVar2;
+  undefined1 *adebug_helper;
   int *piVar3;
   int iVar4;
   bool bVar5;
   longlong lVar6;
-  longlong lVar7;
+  longlong t_start;
   timespec local_40;
   undefined1 auStack_38 [20];
   
   prctl(0xf,"graph_show",0,0,0);
-  lVar6 = FUN_0004be44();
+  lVar6 = now_ms();
   do {
     if (DAT_004a4f28 != '\0') {
       return 0;
     }
-    lVar7 = FUN_0004be44();
-    iVar4 = (int)((ulonglong)(lVar7 - lVar6) >> 0x20);
+    t_start = now_ms();
+    iVar4 = (int)((ulonglong)(t_start - lVar6) >> 0x20);
     iVar1 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f2c);
     if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
@@ -969,7 +969,7 @@ undefined4 FUN_000d47a8(void)
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a4f2c);
       bVar5 = iVar4 == 0;
       if (iVar4 == 0) {
-        bVar5 = (uint)(lVar7 - lVar6) < 0x1312d01;
+        bVar5 = (uint)(t_start - lVar6) < 0x1312d01;
       }
       if (!bVar5) goto LAB_000d4824;
     }
@@ -977,16 +977,16 @@ undefined4 FUN_000d47a8(void)
       DAT_004a4f44 = '\0';
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a4f2c);
 LAB_000d4824:
-      FUN_000de838((string *)((string *)&local_40),(undefined4 *)(DAT_004a4f20));
-      puVar2 = (__typeof__(puVar2))(FUN_000ee444());
-      if (puVar2 != (undefined1 *)0x0) {
-        puVar2 = (__typeof__(puVar2))(FUN_000ee444());
-        FUN_000ee838((undefined4)(puVar2),(undefined4 *)(&local_40.tv_sec));
+      RegionGraph_to_dot((string *)((string *)&local_40),(undefined4 *)(DAT_004a4f20));
+      adebug_helper = (__typeof__(adebug_helper))(AdebugHelper_instance());
+      if (adebug_helper != (undefined1 *)0x0) {
+        adebug_helper = (__typeof__(adebug_helper))(AdebugHelper_instance());
+        AdebugHelper_send_region_graph((undefined4)(adebug_helper),(undefined4 *)(&local_40.tv_sec));
       }
       if ((undefined1 *)local_40.tv_sec != auStack_38) {
         operator_delete((void *)local_40.tv_sec);
       }
-      lVar6 = lVar7;
+      lVar6 = t_start;
     }
     local_40.tv_sec = 1;
     local_40.tv_nsec = 0;
@@ -998,35 +998,35 @@ LAB_000d4824:
   } while( true );
 }
 
-// ---- FUN_000d48f0 @ 0xd48f0 [boundary]
-void FUN_000d48f0(undefined4 *param_1)
+// ---- RegionCleaning_alloc_deque_map @ 0xd48f0 [boundary]
+void RegionCleaning_alloc_deque_map(undefined4 *self)
 
 {
-  void *pvVar1;
-  void *pvVar2;
+  void *new_obj;
+  void *new_obj_2;
   uint uVar3;
   void *pvVar4;
   
-  param_1[1] = 8;
-  pvVar1 = (__typeof__(pvVar1))(operator_new(0x20));
-  *param_1 = pvVar1;
-  uVar3 = param_1[1] - 1 >> 1;
-  pvVar4 = (__typeof__(pvVar4))((void *)((int)pvVar1 + uVar3 * 4));
-  pvVar2 = (__typeof__(pvVar2))(operator_new(0x200));
-  *(void **)((int)pvVar1 + uVar3 * 4) = (__typeof__(*(void **)((int)pvVar1 + uVar3 * 4)))(pvVar2);
-  param_1[3] = pvVar2;
-  param_1[7] = pvVar2;
-  param_1[2] = pvVar2;
-  param_1[6] = pvVar2;
-  param_1[4] = (int)pvVar2 + 0x200;
-  param_1[8] = (int)pvVar2 + 0x200;
-  param_1[5] = pvVar4;
-  param_1[9] = pvVar4;
+  self[1] = 8;
+  new_obj = (__typeof__(new_obj))(operator_new(0x20));
+  *self = new_obj;
+  uVar3 = self[1] - 1 >> 1;
+  pvVar4 = (__typeof__(pvVar4))((void *)((int)new_obj + uVar3 * 4));
+  new_obj_2 = (__typeof__(new_obj_2))(operator_new(0x200));
+  *(void **)((int)new_obj + uVar3 * 4) = (__typeof__(*(void **)((int)new_obj + uVar3 * 4)))(new_obj_2);
+  self[3] = new_obj_2;
+  self[7] = new_obj_2;
+  self[2] = new_obj_2;
+  self[6] = new_obj_2;
+  self[4] = (int)new_obj_2 + 0x200;
+  self[8] = (int)new_obj_2 + 0x200;
+  self[5] = pvVar4;
+  self[9] = pvVar4;
   return;
 }
 
-// ---- FUN_000d495c @ 0xd495c [boundary]
-int FUN_000d495c(int param_1)
+// ---- RegionCleaning_dtor @ 0xd495c [boundary]
+int RegionCleaning_dtor(int self)
 
 {
   void *pvVar1;
@@ -1046,13 +1046,13 @@ int FUN_000d495c(int param_1)
   int *piVar14;
   int iVar16;
   
-  piVar4 = (__typeof__(piVar4))(*(int **)(param_1 + 0x40));
-  piVar5 = (__typeof__(piVar5))(*(int **)(param_1 + 0x50));
-  iVar12 = *(int *)(param_1 + 0x34);
-  iVar2 = *(int *)(param_1 + 0x3c);
+  piVar4 = (__typeof__(piVar4))(*(int **)(self + 0x40));
+  piVar5 = (__typeof__(piVar5))(*(int **)(self + 0x50));
+  iVar12 = *(int *)(self + 0x34);
+  iVar2 = *(int *)(self + 0x3c);
   piVar14 = (__typeof__(piVar14))(piVar4 + 1);
-  iVar16 = *(int *)(param_1 + 0x48);
-  iVar3 = *(int *)(param_1 + 0x44);
+  iVar16 = *(int *)(self + 0x48);
+  iVar3 = *(int *)(self + 0x44);
   if (piVar14 < piVar5) {
     do {
       piVar15 = (__typeof__(piVar15))(piVar14 + 1);
@@ -1215,12 +1215,12 @@ LAB_000d4bba:
       }
     }
   }
-  pvVar1 = (__typeof__(pvVar1))(*(void **)(param_1 + 0x2c));
+  pvVar1 = (__typeof__(pvVar1))(*(void **)(self + 0x2c));
   if (pvVar1 != (void *)0x0) {
-    puVar6 = (__typeof__(puVar6))(*(undefined4 **)(param_1 + 0x40));
-    puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(param_1 + 0x50) + 4));
+    puVar6 = (__typeof__(puVar6))(*(undefined4 **)(self + 0x40));
+    puVar8 = (__typeof__(puVar8))((undefined4 *)(*(int *)(self + 0x50) + 4));
     if (puVar6 < puVar8) {
-      puVar10 = (__typeof__(puVar10))((undefined4 *)(*(int *)(param_1 + 0x50) + -0x18));
+      puVar10 = (__typeof__(puVar10))((undefined4 *)(*(int *)(self + 0x50) + -0x18));
       puVar9 = (__typeof__(puVar9))(puVar6 + 1);
       if (puVar8 < &DAT_0000001c || puVar10 <= puVar9) goto LAB_000d4c5e;
       do {
@@ -1245,27 +1245,27 @@ LAB_000d4c5e:
         operator_delete((void *)*puVar6);
         puVar6 = (__typeof__(puVar6))(puVar9);
       }
-      pvVar1 = (__typeof__(pvVar1))(*(void **)(param_1 + 0x2c));
+      pvVar1 = (__typeof__(pvVar1))(*(void **)(self + 0x2c));
     }
     operator_delete(pvVar1);
   }
-  if (*(int *)(param_1 + 8) != 0) {
+  if (*(int *)(self + 8) != 0) {
                     /* WARNING: Subroutine does not return */
     std__terminate();
   }
-  return param_1;
+  return self;
 }
 
-// ---- FUN_000d4d48 @ 0xd4d48 [anchor]
-undefined4 FUN_000d4d48(float param_1,int param_2,float *param_3,float *param_4)
+// ---- region_graph_add_edge @ 0xd4d48 [anchor]
+undefined4 region_graph_add_edge(float param_1,int param_2,float *param_3,float *param_4)
 
 {
   int *piVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   int iVar3;
   float fVar4;
   float fVar5;
-  undefined4 auStack_30 [2];
+  undefined4 log_msg [2];
   
   piVar1 = (__typeof__(piVar1))((*(int **)&DAT_004a4f20));
   fVar5 = (-1.5707964 - param_1) + 3.1415927;
@@ -1326,90 +1326,90 @@ undefined4 FUN_000d4d48(float param_1,int param_2,float *param_3,float *param_4)
   }
   iVar3 = (&DAT_003d6558)[iVar3 * 2];
 LAB_000d4e8c:
-  FUN_000dc884((int *)(piVar1),(int)(param_2),(float *)(param_3),(float *)(param_4),(int)(iVar3));
+  RegionGraph_add_edge((int *)(piVar1),(int)(param_2),(float *)(param_3),(float *)(param_4),(int)(iVar3));
   iVar3 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f2c);
   if (iVar3 != 0) {
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar3);
   }
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                ,(undefined4)(0xc5));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
-  std____ostream_insert_char_std__char_traits_char(poVar2,"region_graph_set_graph_updated",0x1e);
-  ceres_24ff84((undefined4 *)(auStack_30));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"region_graph_set_graph_updated",0x1e);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   (*(undefined1 *)&DAT_004a4f44) = 1;
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a4f2c);
   return 0;
 }
 
-// ---- FUN_000d5000 @ 0xd5000 [anchor]
-int FUN_000d5000(int *param_1,int *param_2)
+// ---- region_graph_add_node @ 0xd5000 [anchor]
+int region_graph_add_node(int *param_1,int *param_2)
 
 {
   int iVar1;
-  int iVar2;
-  ostream *poVar3;
-  undefined1 *puVar4;
-  undefined4 auStack_28 [3];
+  int lock_ret;
+  ostream *log_stream;
+  undefined1 *adebug_helper;
+  undefined4 log_msg [3];
   
-  iVar1 = FUN_000dc3f0((undefined4 *)(DAT_004a4f20),(int *)(param_1),(int *)(param_2));
-  iVar2 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f2c);
-  if (iVar2 != 0) {
+  iVar1 = RegionGraph_add_node((undefined4 *)(DAT_004a4f20),(int *)(param_1),(int *)(param_2));
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f2c);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar2);
+    std____throw_system_error(lock_ret);
   }
-  ceres_24f8a8((undefined4 *)(auStack_28),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                ,(undefined4)(0xc5));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
-  std____ostream_insert_char_std__char_traits_char(poVar3,"region_graph_set_graph_updated",0x1e);
-  ceres_24ff84((undefined4 *)(auStack_28));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"region_graph_set_graph_updated",0x1e);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   (*(undefined1 *)&DAT_004a4f44) = 1;
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a4f2c);
-  puVar4 = (__typeof__(puVar4))(FUN_000ee444());
-  if (puVar4 != (undefined1 *)0x0) {
-    puVar4 = (__typeof__(puVar4))(FUN_000ee444());
-    FUN_000ee860((undefined4)(puVar4),(undefined4 *)(param_1),(undefined4 *)(param_2),(undefined4)(iVar1));
+  adebug_helper = (__typeof__(adebug_helper))(AdebugHelper_instance());
+  if (adebug_helper != (undefined1 *)0x0) {
+    adebug_helper = (__typeof__(adebug_helper))(AdebugHelper_instance());
+    AdebugHelper_send_object((undefined4)(adebug_helper),(undefined4 *)(param_1),(undefined4 *)(param_2),(undefined4)(iVar1));
   }
   return iVar1;
 }
 
-// ---- FUN_000d50bc @ 0xd50bc [anchor]
-undefined4 FUN_000d50bc(int param_1,int param_2)
+// ---- region_graph_set_region_result @ 0xd50bc [anchor]
+undefined4 region_graph_set_region_result(int param_1,int param_2)
 
 {
   undefined4 uVar1;
-  int iVar2;
-  ostream *poVar3;
-  undefined4 auStack_20 [3];
+  int lock_ret;
+  ostream *log_stream;
+  undefined4 log_msg [3];
   
-  uVar1 = FUN_000de0e0((int)((*(int *)&DAT_004a4f20)),(int)(param_1),(int)(param_2));
-  iVar2 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f2c);
-  if (iVar2 != 0) {
+  uVar1 = RegionGraph_set_region_result((int)((*(int *)&DAT_004a4f20)),(int)(param_1),(int)(param_2));
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f2c);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar2);
+    std____throw_system_error(lock_ret);
   }
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                ,(undefined4)(0xc5));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
-  std____ostream_insert_char_std__char_traits_char(poVar3,"region_graph_set_graph_updated",0x1e);
-  ceres_24ff84((undefined4 *)(auStack_20));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"region_graph_set_graph_updated",0x1e);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   (*(undefined1 *)&DAT_004a4f44) = 1;
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a4f2c);
   return uVar1;
 }
 
-// ---- FUN_000d5158 @ 0xd5158 [between]
-undefined4 FUN_000d5158(void)
+// ---- region_graph_get_0 @ 0xd5158 [between]
+undefined4 region_graph_get_0(void)
 
 {
   return 0;
 }
 
-// ---- FUN_000d5518 @ 0xd5518 [between]
-int * FUN_000d5518(int *param_1)
+// ---- deque_rect_dtor @ 0xd5518 [between]
+int * deque_rect_dtor(int *param_1)
 
 {
   bool bVar1;
@@ -1456,15 +1456,15 @@ int * FUN_000d5518(int *param_1)
   return (int *)(param_1);
 }
 
-// ---- FUN_000d55b8 @ 0xd55b8 [anchor]
+// ---- definded_rects_clear @ 0xd55b8 [anchor]
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-void FUN_000d55b8(void)
+void definded_rects_clear(void)
 
 {
   int *piVar1;
   void *pvVar2;
-  ostream *poVar3;
+  ostream *log_stream;
   undefined4 uVar4;
   undefined4 uVar5;
   void *pvVar6;
@@ -1503,7 +1503,7 @@ void FUN_000d55b8(void)
   undefined4 local_64;
   undefined4 local_60;
   int local_5c;
-  void *local_58;
+  void *log_msg;
   undefined4 local_54;
   undefined4 local_50;
   undefined4 local_4c;
@@ -1514,12 +1514,12 @@ void FUN_000d55b8(void)
   undefined4 local_38;
   int local_34;
   
-  ceres_24f8a8((undefined4 *)(&local_58),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                ,(undefined4)(0x18d));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_58)));
-  std____ostream_insert_char_std__char_traits_char(poVar3,"definded_rects_clear",0x14);
-  ceres_24ff84((undefined4 *)(&local_58));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
+  std____ostream_insert_char_std__char_traits_char(log_stream,"definded_rects_clear",0x14);
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   local_90 = (__typeof__(local_90))((*(int **)&DAT_004a4f5c));
   local_94 = (__typeof__(local_94))((*(undefined4 **)&DAT_004a4f58));
   puVar14 = (__typeof__(puVar14))((*(undefined4 **)&DAT_004a4f50));
@@ -1540,7 +1540,7 @@ void FUN_000d55b8(void)
     puVar14[6] = 0;
     puVar14[5] = 0;
     puVar14[4] = 0;
-    local_58 = (__typeof__(local_58))((void *)0x0);
+    log_msg = (__typeof__(log_msg))((void *)0x0);
     local_54 = 0;
     local_50 = 0;
     local_4c = 0;
@@ -1550,7 +1550,7 @@ void FUN_000d55b8(void)
     local_3c = 0;
     local_38 = 0;
     local_34 = 0;
-    FUN_000d48f0((undefined4 *)(&local_58));
+    RegionCleaning_alloc_deque_map((undefined4 *)(&log_msg));
     local_80 = (__typeof__(local_80))((void *)0x0);
     local_7c = 0;
     local_78 = 0;
@@ -1561,7 +1561,7 @@ void FUN_000d55b8(void)
     local_64 = 0;
     local_60 = 0;
     local_5c = 0;
-    FUN_000d48f0((undefined4 *)(&local_80));
+    RegionCleaning_alloc_deque_map((undefined4 *)(&local_80));
     iVar24 = local_34;
     uVar13 = local_3c;
     uVar10 = local_40;
@@ -1569,13 +1569,13 @@ void FUN_000d55b8(void)
     uVar8 = local_4c;
     uVar7 = local_50;
     uVar5 = local_54;
-    pvVar2 = (__typeof__(pvVar2))(local_58);
+    pvVar2 = (__typeof__(pvVar2))(log_msg);
     iVar12 = local_5c;
     uVar4 = local_60;
     puVar11 = (__typeof__(puVar11))(local_6c);
     pvVar6 = (__typeof__(pvVar6))(local_80);
-    local_a0 = (__typeof__(local_a0))(local_58);
-    if (local_58 == (void *)0x0) {
+    local_a0 = (__typeof__(local_a0))(log_msg);
+    if (log_msg == (void *)0x0) {
       local_a0 = (__typeof__(local_a0))(local_80);
     }
     else {
@@ -1595,7 +1595,7 @@ void FUN_000d55b8(void)
       local_60 = local_38;
       local_5c = iVar24;
       local_38 = uVar4;
-      local_58 = (__typeof__(local_58))(local_80);
+      log_msg = (__typeof__(log_msg))(local_80);
       local_54 = local_7c;
       local_80 = (__typeof__(local_80))(pvVar2);
       local_7c = uVar5;
@@ -1628,7 +1628,7 @@ LAB_000d576a:
             puVar11 = (__typeof__(puVar11))(puVar16);
           }
         }
-        operator_delete(local_58);
+        operator_delete(log_msg);
         local_a0 = (__typeof__(local_a0))(local_80);
       }
     }
@@ -1895,25 +1895,25 @@ LAB_000d5b0a:
   return;
 }
 
-// ---- FUN_000d5cb4 @ 0xd5cb4 [between]
-undefined4 FUN_000d5cb4(void)
+// ---- RegionCleaning_init @ 0xd5cb4 [between]
+undefined4 RegionCleaning_init(void)
 
 {
-  int *piVar1;
+  int *new_obj;
   undefined4 local_18;
-  int *local_14;
+  int *new_obj_2;
   
-  piVar1 = (__typeof__(piVar1))(operator_new(0x78));
-  FUN_000db4c0((int *)(piVar1));
+  new_obj = (__typeof__(new_obj))(operator_new(0x78));
+  RegionCleaning_ctor((int *)(new_obj));
   local_18 = 0;
   (*(undefined1 *)&DAT_004a4f28) = 0;
-  (*(int **)&DAT_004a4f20) = (int *)(piVar1);
-  local_14 = (__typeof__(local_14))(operator_new(8));
-  local_14[1] = 0xd47a9;
-  *local_14 = (int)&DAT_004640f0;
-  std__thread___M_start_thread(&local_18,&local_14,pthread_create);
-  if (local_14 != (int *)0x0) {
-    (**(code **)(*local_14 + 4))();
+  (*(int **)&DAT_004a4f20) = (int *)(new_obj);
+  new_obj_2 = (__typeof__(new_obj_2))(operator_new(8));
+  new_obj_2[1] = 0xd47a9;
+  *new_obj_2 = (int)&DAT_004640f0;
+  std__thread___M_start_thread(&local_18,&new_obj_2,pthread_create);
+  if (new_obj_2 != (int *)0x0) {
+    (**(code **)(*new_obj_2 + 4))();
   }
   if ((*(int *)&DAT_004a4f24) != 0) {
                     /* WARNING: Subroutine does not return */
@@ -1922,23 +1922,23 @@ undefined4 FUN_000d5cb4(void)
   (*(int *)&DAT_004a4f24) = local_18;
   std__thread__detach();
   (*(undefined1 *)&DAT_004a4f44) = 0;
-  FUN_000d55b8();
+  definded_rects_clear();
   (*(undefined1 *)&DAT_004a4f1c) = 1;
   DAT_004a4f70 = DAT_00468c98;
   return 0;
 }
 
-// ---- FUN_000d5d6c @ 0xd5d6c [between]
-undefined4 FUN_000d5d6c(void)
+// ---- RegionCleaning_reset @ 0xd5d6c [between]
+undefined4 RegionCleaning_reset(void)
 
 {
-  FUN_000d55b8();
-  FUN_000db6d0((int)((*(int *)&DAT_004a4f20)));
+  definded_rects_clear();
+  RegionCleaning_clear((int)((*(int *)&DAT_004a4f20)));
   return 0;
 }
 
-// ---- FUN_000d5d84 @ 0xd5d84 [between]
-void FUN_000d5d84(int *param_1,int param_2,int *param_3)
+// ---- RegionCleaning_compute_rect_distances @ 0xd5d84 [between]
+void RegionCleaning_compute_rect_distances(int *self,int param_2,int *param_3)
 
 {
   int iVar1;
@@ -2536,20 +2536,20 @@ joined_r0x000d64b4:
     puVar12 = (__typeof__(puVar12))(puVar21 + 0x7e);
     local_70 = (__typeof__(local_70))(puVar21 + (uVar8 + uVar5 * -7) * 0x12);
   }
-  *param_1 = (int)local_70;
-  param_1[1] = (int)puVar21;
-  param_1[2] = (int)puVar12;
-  param_1[3] = (int)puVar14;
+  *self = (int)local_70;
+  self[1] = (int)puVar21;
+  self[2] = (int)puVar12;
+  self[3] = (int)puVar14;
   return;
 }
 
-// ---- FUN_000d67a4 @ 0xd67a4 [between]
-void FUN_000d67a4(undefined4 *param_1,uint param_2)
+// ---- vector_rect_reserve @ 0xd67a4 [between]
+void vector_rect_reserve(undefined4 *param_1,uint param_2)
 
 {
   uint uVar1;
-  void *pvVar2;
-  void *pvVar3;
+  void *new_obj;
+  void *new_obj_2;
   int iVar4;
   undefined4 *puVar5;
   undefined4 *puVar6;
@@ -2563,21 +2563,21 @@ void FUN_000d67a4(undefined4 *param_1,uint param_2)
     uVar1 = 8;
   }
   param_1[1] = uVar1;
-  pvVar2 = (__typeof__(pvVar2))(operator_new(uVar1 << 2));
-  *param_1 = pvVar2;
+  new_obj = (__typeof__(new_obj))(operator_new(uVar1 << 2));
+  *param_1 = new_obj;
   uVar1 = (uint)(param_1[1] - iVar7) >> 1;
-  puVar9 = (__typeof__(puVar9))((undefined4 *)((int)pvVar2 + uVar1 * 4));
+  puVar9 = (__typeof__(puVar9))((undefined4 *)((int)new_obj + uVar1 * 4));
   puVar8 = (__typeof__(puVar8))(puVar9 + iVar7);
   if (puVar9 < puVar8) {
     puVar5 = (__typeof__(puVar5))(puVar9);
     do {
-      pvVar3 = (__typeof__(pvVar3))(operator_new(0x1f8));
+      new_obj_2 = (__typeof__(new_obj_2))(operator_new(0x1f8));
       puVar6 = (__typeof__(puVar6))(puVar5 + 1);
-      *puVar5 = pvVar3;
+      *puVar5 = new_obj_2;
       puVar5 = (__typeof__(puVar5))(puVar6);
     } while (puVar6 < puVar8);
   }
-  iVar4 = *(int *)((int)pvVar2 + uVar1 * 4);
+  iVar4 = *(int *)((int)new_obj + uVar1 * 4);
   iVar7 = puVar8[-1];
   param_1[3] = iVar4;
   param_1[2] = iVar4;
@@ -2590,11 +2590,11 @@ void FUN_000d67a4(undefined4 *param_1,uint param_2)
   return;
 }
 
-// ---- FUN_000d68ec @ 0xd68ec [between]
-void FUN_000d68ec(int *param_1,uint param_2,int param_3)
+// ---- deque_reallocate_map_rects @ 0xd68ec [between]
+void deque_reallocate_map_rects(int *param_1,uint param_2,int param_3)
 
 {
-  void *pvVar1;
+  void *new_obj;
   int *__src;
   uint uVar2;
   uint __n;
@@ -2637,18 +2637,18 @@ void FUN_000d68ec(int *param_1,uint param_2,int param_3)
                     /* WARNING: Subroutine does not return */
       std____throw_bad_alloc();
     }
-    pvVar1 = (__typeof__(pvVar1))(operator_new(uVar2 * 4));
+    new_obj = (__typeof__(new_obj))(operator_new(uVar2 * 4));
     iVar4 = 0;
     if (param_3 != 0) {
       iVar4 = param_2 << 2;
     }
-    __dest = (__typeof__(__dest))((int *)(iVar4 + (uVar2 - iVar5 >> 1) * 4 + (int)pvVar1));
+    __dest = (__typeof__(__dest))((int *)(iVar4 + (uVar2 - iVar5 >> 1) * 4 + (int)new_obj));
     __n = (param_1[9] + 4) - param_1[5];
     if (__n >> 2 != 0) {
       memmove(__dest,(void *)param_1[5],__n);
     }
     operator_delete((void *)*param_1);
-    *param_1 = (int)pvVar1;
+    *param_1 = (int)new_obj;
     param_1[1] = uVar2;
   }
   iVar5 = *__dest;
@@ -2662,13 +2662,13 @@ void FUN_000d68ec(int *param_1,uint param_2,int param_3)
   return;
 }
 
-// ---- FUN_000d69c0 @ 0xd69c0 [between]
-void FUN_000d69c0(int *param_1,undefined4 *param_2)
+// ---- deque_rect_push_back @ 0xd69c0 [between]
+void deque_rect_push_back(int *param_1,undefined4 *param_2)
 
 {
-  void *pvVar1;
+  void *new_obj;
   undefined4 uVar2;
-  void *pvVar3;
+  void *new_obj_2;
   int iVar4;
   undefined4 uVar5;
   int iVar6;
@@ -2689,11 +2689,11 @@ void FUN_000d69c0(int *param_1,undefined4 *param_2)
   
   iVar13 = param_1[9];
   if ((uint)(param_1[1] - (iVar13 - *param_1 >> 2)) < 2) {
-    FUN_000d68ec((int *)(param_1),(uint)(1),(int)(0));
+    deque_reallocate_map_rects((int *)(param_1),(uint)(1),(int)(0));
     iVar13 = param_1[9];
   }
-  pvVar1 = (__typeof__(pvVar1))(operator_new(0x1f8));
-  *(void **)(iVar13 + 4) = (__typeof__(*(void **)(iVar13 + 4)))(pvVar1);
+  new_obj = (__typeof__(new_obj))(operator_new(0x1f8));
+  *(void **)(iVar13 + 4) = (__typeof__(*(void **)(iVar13 + 4)))(new_obj);
   puVar17 = (__typeof__(puVar17))((undefined4 *)param_1[6]);
   if (puVar17 != (undefined4 *)0x0) {
     uVar2 = param_2[2];
@@ -2729,21 +2729,21 @@ void FUN_000d69c0(int *param_1,undefined4 *param_2)
     puVar17[0xf] = 0;
     puVar17[0x10] = 0;
     puVar17[0x11] = 0;
-    pvVar1 = (__typeof__(pvVar1))(operator_new(uVar8 << 2));
-    puVar17[8] = pvVar1;
+    new_obj = (__typeof__(new_obj))(operator_new(uVar8 << 2));
+    puVar17[8] = new_obj;
     uVar8 = (uint)(puVar17[9] - iVar13) >> 1;
-    puVar19 = (__typeof__(puVar19))((undefined4 *)((int)pvVar1 + uVar8 * 4));
+    puVar19 = (__typeof__(puVar19))((undefined4 *)((int)new_obj + uVar8 * 4));
     puVar18 = (__typeof__(puVar18))(puVar19 + iVar13);
     if (puVar19 < puVar18) {
       puVar11 = (__typeof__(puVar11))(puVar19);
       do {
-        pvVar3 = (__typeof__(pvVar3))(operator_new(0x200));
+        new_obj_2 = (__typeof__(new_obj_2))(operator_new(0x200));
         puVar15 = (__typeof__(puVar15))(puVar11 + 1);
-        *puVar11 = pvVar3;
+        *puVar11 = new_obj_2;
         puVar11 = (__typeof__(puVar11))(puVar15);
       } while (puVar15 < puVar18);
     }
-    puVar11 = (__typeof__(puVar11))(*(undefined4 **)((int)pvVar1 + uVar8 * 4));
+    puVar11 = (__typeof__(puVar11))(*(undefined4 **)((int)new_obj + uVar8 * 4));
     puVar17[0x11] = puVar18 + -1;
     puVar15 = (__typeof__(puVar15))(puVar11 + 0x80);
     puVar17[0xb] = puVar11;
@@ -2791,11 +2791,11 @@ void FUN_000d69c0(int *param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_000d6c00 @ 0xd6c00 [between]
-void FUN_000d6c00(int *param_1,uint param_2,int param_3)
+// ---- deque_reallocate_map_rects_2 @ 0xd6c00 [between]
+void deque_reallocate_map_rects_2(int *param_1,uint param_2,int param_3)
 
 {
-  void *pvVar1;
+  void *new_obj;
   int *__src;
   uint uVar2;
   uint __n;
@@ -2838,18 +2838,18 @@ void FUN_000d6c00(int *param_1,uint param_2,int param_3)
                     /* WARNING: Subroutine does not return */
       std____throw_bad_alloc();
     }
-    pvVar1 = (__typeof__(pvVar1))(operator_new(uVar2 * 4));
+    new_obj = (__typeof__(new_obj))(operator_new(uVar2 * 4));
     iVar4 = 0;
     if (param_3 != 0) {
       iVar4 = param_2 << 2;
     }
-    __dest = (__typeof__(__dest))((int *)(iVar4 + (uVar2 - iVar5 >> 1) * 4 + (int)pvVar1));
+    __dest = (__typeof__(__dest))((int *)(iVar4 + (uVar2 - iVar5 >> 1) * 4 + (int)new_obj));
     __n = (param_1[9] + 4) - param_1[5];
     if (__n >> 2 != 0) {
       memmove(__dest,(void *)param_1[5],__n);
     }
     operator_delete((void *)*param_1);
-    *param_1 = (int)pvVar1;
+    *param_1 = (int)new_obj;
     param_1[1] = uVar2;
   }
   iVar5 = *__dest;
@@ -2863,10 +2863,10 @@ void FUN_000d6c00(int *param_1,uint param_2,int param_3)
   return;
 }
 
-// ---- FUN_000d6cd4 @ 0xd6cd4 [anchor]
+// ---- region_graph_set_rects_multiple @ 0xd6cd4 [anchor]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined4 FUN_000d6cd4(int param_1,int param_2,char *param_3,int param_4)
+undefined4 region_graph_set_rects_multiple(int param_1,int param_2,char *param_3,int param_4)
 
 {
   int *piVar1;
@@ -2898,10 +2898,10 @@ undefined4 FUN_000d6cd4(int param_1,int param_2,char *param_3,int param_4)
   float fVar27;
   float fVar28;
   int local_12c;
-  undefined4 auStack_f8 [2];
-  undefined4 auStack_f0 [2];
-  undefined4 auStack_e8 [2];
-  undefined4 auStack_e0 [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_3 [2];
+  undefined4 log_msg_4 [2];
   void *local_d8;
   int local_d4;
   undefined4 *local_d0;
@@ -2951,7 +2951,7 @@ undefined4 FUN_000d6cd4(int param_1,int param_2,char *param_3,int param_4)
   local_94 = (__typeof__(local_94))((undefined4 *)0x0);
   local_90 = (__typeof__(local_90))((undefined4 *)0x0);
   local_8c = 0;
-  FUN_000d48f0((undefined4 *)(&local_b0));
+  RegionCleaning_alloc_deque_map((undefined4 *)(&local_b0));
   local_68 = (__typeof__(local_68))((void *)0x0);
   local_64 = 0;
   local_60 = (__typeof__(local_60))((undefined4 *)0x0);
@@ -2962,7 +2962,7 @@ undefined4 FUN_000d6cd4(int param_1,int param_2,char *param_3,int param_4)
   local_4c = (__typeof__(local_4c))((undefined4 *)0x0);
   local_48 = (__typeof__(local_48))((undefined4 *)0x0);
   local_44 = 0;
-  FUN_000d48f0((undefined4 *)(&local_68));
+  RegionCleaning_alloc_deque_map((undefined4 *)(&local_68));
   iVar16 = local_44;
   puVar21 = (__typeof__(puVar21))(local_54);
   uVar20 = local_5c;
@@ -3046,7 +3046,7 @@ LAB_000d6dec:
   local_94 = (__typeof__(local_94))((undefined4 *)0x0);
   local_90 = (__typeof__(local_90))((undefined4 *)0x0);
   local_8c = 0;
-  FUN_000d48f0((undefined4 *)(&local_b0));
+  RegionCleaning_alloc_deque_map((undefined4 *)(&local_b0));
   local_d8 = (__typeof__(local_d8))((void *)0x0);
   local_d4 = 0;
   local_d0 = (__typeof__(local_d0))((undefined4 *)0x0);
@@ -3057,7 +3057,7 @@ LAB_000d6dec:
   local_bc = (__typeof__(local_bc))((undefined4 *)0x0);
   local_b8 = (__typeof__(local_b8))((undefined4 *)0x0);
   local_b4 = 0;
-  FUN_000d48f0((undefined4 *)(&local_d8));
+  RegionCleaning_alloc_deque_map((undefined4 *)(&local_d8));
   iVar16 = local_8c;
   puVar13 = (__typeof__(puVar13))(local_90);
   puVar18 = (__typeof__(puVar18))(local_94);
@@ -3184,10 +3184,10 @@ LAB_000d700a:
     }
     operator_delete(local_d8);
   }
-  ceres_24f8a8((undefined4 *)(auStack_f8),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                ,(undefined4)(0x15a));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_f8)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
             (poVar3,"region_graph_set_rects_multiple(count=",0x26);
   poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,param_1));
@@ -3195,12 +3195,12 @@ LAB_000d700a:
   std____ostream_insert_char_std__char_traits_char(poVar3,"(dir_cnt=",9);
   poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,param_4));
   std____ostream_insert_char_std__char_traits_char(poVar3,")",1);
-  ceres_24ff84((undefined4 *)(auStack_f8));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   if ((*(char *)&DAT_004a4f1c) == '\0') {
     uVar20 = 0xffffffff;
   }
   else {
-    FUN_000d55b8();
+    definded_rects_clear();
     if (0 < param_1) {
       iVar24 = 0;
       iVar19 = param_2 + 0x1c;
@@ -3229,7 +3229,7 @@ LAB_000d700a:
         local_74 = BITCAST(float, iVar24);
         local_70 = BITCAST(float, iVar24);
         local_6c = BITCAST(float, iVar24);
-        FUN_000d48f0((undefined4 *)(&local_b0));
+        RegionCleaning_alloc_deque_map((undefined4 *)(&local_b0));
         local_d8 = (__typeof__(local_d8))((void *)0x0);
         local_d4 = 0;
         local_d0 = (__typeof__(local_d0))((undefined4 *)0x0);
@@ -3240,7 +3240,7 @@ LAB_000d700a:
         local_bc = (__typeof__(local_bc))((undefined4 *)0x0);
         local_b8 = (__typeof__(local_b8))((undefined4 *)0x0);
         local_b4 = 0;
-        FUN_000d48f0((undefined4 *)(&local_d8));
+        RegionCleaning_alloc_deque_map((undefined4 *)(&local_d8));
         puVar13 = (__typeof__(puVar13))(local_90);
         puVar18 = (__typeof__(puVar18))(local_94);
         puVar14 = (__typeof__(puVar14))(local_98);
@@ -3373,10 +3373,10 @@ LAB_000d72b8:
         (*(int *)&DAT_004a4f70) = (*(int *)&DAT_004a4f70) + param_4;
         local_78 = fVar26;
         local_74 = fVar25;
-        ceres_24f8a8((undefined4 *)(auStack_f0),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                      ,(undefined4)(0x172));
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_f0)));
+        poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar3,"region_graph_set_rects_multiple,rect(",0x25);
         poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_double((double)fVar26));
@@ -3391,7 +3391,7 @@ LAB_000d72b8:
         std____ostream_insert_char_std__char_traits_char(poVar3,",",1);
         poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_double((double)local_6c));
         std____ostream_insert_char_std__char_traits_char(poVar3,")",1);
-        ceres_24ff84((undefined4 *)(auStack_f0));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_2));
         if (0 < param_4) {
           puVar21 = (__typeof__(puVar21))(local_48);
           pcVar12 = (__typeof__(pcVar12))(param_3);
@@ -3401,7 +3401,7 @@ LAB_000d72b8:
               if (*pcVar12 != '\x01') break;
               if (local_50 == puVar21 + -1) {
                 if ((uint)(local_64 - (local_44 - (int)local_68 >> 2)) < 2) {
-                  FUN_000d6c00((int *)((int *)&local_68),(uint)(1),(int)(0));
+                  deque_reallocate_map_rects_2((int *)((int *)&local_68),(uint)(1),(int)(0));
                 }
                 iVar16 = local_44;
                 pvVar5 = (__typeof__(pvVar5))(operator_new(0x200));
@@ -3426,7 +3426,7 @@ LAB_000d7404:
               goto LAB_000d7404;
             }
             if ((uint)(local_64 - (local_44 - (int)local_68 >> 2)) < 2) {
-              FUN_000d6c00((int *)((int *)&local_68),(uint)(1),(int)(0));
+              deque_reallocate_map_rects_2((int *)((int *)&local_68),(uint)(1),(int)(0));
             }
             iVar16 = local_44;
             pvVar5 = (__typeof__(pvVar5))(operator_new(0x200));
@@ -3446,7 +3446,7 @@ LAB_000d744a:
 LAB_000d7462:
         piVar1 = (__typeof__(piVar1))((*(int **)&DAT_004a4f60));
         if ((*(int **)&DAT_004a4f60) == (int *)((*(int *)&DAT_004a4f68) + -0x48)) {
-          FUN_000d69c0((int *)(&DAT_004a4f48),(undefined4 *)(&local_88));
+          deque_rect_push_back((int *)(&DAT_004a4f48),(undefined4 *)(&local_88));
         }
         else {
           if ((*(int **)&DAT_004a4f60) != (int *)0x0) {
@@ -3532,10 +3532,10 @@ LAB_000d7462:
           }
           (*(int **)&DAT_004a4f60) = (int *)((*(int **)&DAT_004a4f60) + 0x12);
         }
-        ceres_24f8a8((undefined4 *)(auStack_e8),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                      ,(undefined4)(0x17f));
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_e8)));
+        poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar3,"region_graph_set_rects_multiple(rect id=",0x28);
         poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,local_88));
@@ -3548,7 +3548,7 @@ LAB_000d7462:
         std____ostream_insert_char_std__char_traits_char(poVar3,")",1);
         iVar19 = iVar19 + 0x10;
         local_12c = local_12c + 1;
-        ceres_24ff84((undefined4 *)(auStack_e8));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_3));
       } while (param_1 != local_12c);
     }
     if (((*(int *)&DAT_004a4f58) - (*(int *)&DAT_004a4f50) >> 3) * 0x38e38e39 +
@@ -3556,16 +3556,16 @@ LAB_000d7462:
         (((*(int *)&DAT_004a4f6c) - (*(int *)&DAT_004a4f5c) >> 2) + -1) * 7 != 0) {
       DAT_004a4f45 = 1;
     }
-    ceres_24f8a8((undefined4 *)(auStack_e0),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                  ,(undefined4)(0x186));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_e0)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
     std____ostream_insert_char_std__char_traits_char
               (poVar3,"region_graph_set_rects_multiple(defined_rects size=",0x33);
     poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long((ulong)poVar3));
     std____ostream_insert_char_std__char_traits_char(poVar3,")",1);
     uVar20 = 0;
-    ceres_24ff84((undefined4 *)(auStack_e0));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_4));
   }
   if (local_68 != (void *)0x0) {
     puVar21 = (__typeof__(puVar21))((undefined4 *)(local_44 + 4));
@@ -3602,9 +3602,9 @@ LAB_000d774e:
   return uVar20;
 }
 
-// ---- FUN_000d78d4 @ 0xd78d4 [between]
+// ---- deque_rect_copy_backward @ 0xd78d4 [between]
 undefined4 *
-FUN_000d78d4(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefined4 *param_4,
+deque_rect_copy_backward(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefined4 *param_4,
             int param_5,int param_6,int param_7,undefined4 param_8,int param_9,undefined4 *param_10)
 
 {
@@ -3650,11 +3650,11 @@ FUN_000d78d4(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefine
   return (undefined4 *)(param_1);
 }
 
-// ---- FUN_000d7a08 @ 0xd7a08 [between]
-void FUN_000d7a08(int *param_1,uint param_2)
+// ---- deque_new_elements_at_front_rects @ 0xd7a08 [between]
+void deque_new_elements_at_front_rects(int *param_1,uint param_2)
 
 {
-  void *pvVar1;
+  void *new_obj;
   uint uVar2;
   int iVar3;
   int iVar4;
@@ -3668,7 +3668,7 @@ void FUN_000d7a08(int *param_1,uint param_2)
   }
   uVar5 = param_2 + 0x7f >> 7;
   if ((uint)(param_1[5] - *param_1 >> 2) < uVar5) {
-    FUN_000d6c00((int *)(param_1),(uint)(uVar5),(int)(1));
+    deque_reallocate_map_rects_2((int *)(param_1),(uint)(uVar5),(int)(1));
   }
   if (uVar5 == 0) {
     return;
@@ -3677,19 +3677,19 @@ void FUN_000d7a08(int *param_1,uint param_2)
   uVar2 = 1;
   do {
     iVar4 = param_1[5];
-    pvVar1 = (__typeof__(pvVar1))(operator_new(0x200));
+    new_obj = (__typeof__(new_obj))(operator_new(0x200));
     uVar2 = uVar2 + 1;
-    *(void **)(iVar4 + iVar3) = (__typeof__(*(void **)(iVar4 + iVar3)))(pvVar1);
+    *(void **)(iVar4 + iVar3) = (__typeof__(*(void **)(iVar4 + iVar3)))(new_obj);
     iVar3 = iVar3 + -4;
   } while (uVar2 <= uVar5);
   return;
 }
 
-// ---- FUN_000d7ab4 @ 0xd7ab4 [between]
-void FUN_000d7ab4(int *param_1,uint param_2)
+// ---- deque_new_elements_at_back_rects @ 0xd7ab4 [between]
+void deque_new_elements_at_back_rects(int *param_1,uint param_2)
 
 {
-  void *pvVar1;
+  void *new_obj;
   uint uVar2;
   int iVar3;
   uint uVar4;
@@ -3702,7 +3702,7 @@ void FUN_000d7ab4(int *param_1,uint param_2)
   }
   uVar4 = param_2 + 0x7f >> 7;
   if ((uint)(param_1[1] - (param_1[9] - *param_1 >> 2)) < uVar4 + 1) {
-    FUN_000d6c00((int *)(param_1),(uint)(uVar4),(int)(0));
+    deque_reallocate_map_rects_2((int *)(param_1),(uint)(uVar4),(int)(0));
   }
   if (uVar4 == 0) {
     return;
@@ -3710,18 +3710,18 @@ void FUN_000d7ab4(int *param_1,uint param_2)
   uVar2 = 1;
   do {
     iVar3 = param_1[9];
-    pvVar1 = (__typeof__(pvVar1))(operator_new(0x200));
-    *(void **)(iVar3 + uVar2 * 4) = (__typeof__(*(void **)(iVar3 + uVar2 * 4)))(pvVar1);
+    new_obj = (__typeof__(new_obj))(operator_new(0x200));
+    *(void **)(iVar3 + uVar2 * 4) = (__typeof__(*(void **)(iVar3 + uVar2 * 4)))(new_obj);
     uVar2 = uVar2 + 1;
   } while (uVar2 <= uVar4);
   return;
 }
 
-// ---- FUN_000d7b54 @ 0xd7b54 [between]
-void FUN_000d7b54(int *param_1,uint param_2)
+// ---- deque_new_elements_at_front_rects_2 @ 0xd7b54 [between]
+void deque_new_elements_at_front_rects_2(int *param_1,uint param_2)
 
 {
-  void *pvVar1;
+  void *new_obj;
   uint uVar2;
   int iVar3;
   int iVar4;
@@ -3736,7 +3736,7 @@ void FUN_000d7b54(int *param_1,uint param_2)
   }
   uVar5 = (param_2 + 6) / 7;
   if ((uint)(param_1[5] - *param_1 >> 2) < uVar5) {
-    FUN_000d68ec((int *)(param_1),(uint)(uVar5),(int)(1));
+    deque_reallocate_map_rects((int *)(param_1),(uint)(uVar5),(int)(1));
   }
   if (uVar5 == 0) {
     return;
@@ -3745,19 +3745,19 @@ void FUN_000d7b54(int *param_1,uint param_2)
   uVar2 = 1;
   do {
     iVar4 = param_1[5];
-    pvVar1 = (__typeof__(pvVar1))(operator_new(0x1f8));
+    new_obj = (__typeof__(new_obj))(operator_new(0x1f8));
     uVar2 = uVar2 + 1;
-    *(void **)(iVar4 + iVar3) = (__typeof__(*(void **)(iVar4 + iVar3)))(pvVar1);
+    *(void **)(iVar4 + iVar3) = (__typeof__(*(void **)(iVar4 + iVar3)))(new_obj);
     iVar3 = iVar3 + -4;
   } while (uVar2 <= uVar5);
   return;
 }
 
-// ---- FUN_000d7c24 @ 0xd7c24 [between]
-void FUN_000d7c24(int *param_1,uint param_2)
+// ---- deque_new_elements_at_back_rects_2 @ 0xd7c24 [between]
+void deque_new_elements_at_back_rects_2(int *param_1,uint param_2)
 
 {
-  void *pvVar1;
+  void *new_obj;
   uint uVar2;
   int iVar3;
   uint uVar4;
@@ -3771,7 +3771,7 @@ void FUN_000d7c24(int *param_1,uint param_2)
   }
   uVar4 = (param_2 + 6) / 7;
   if ((uint)(param_1[1] - (param_1[9] - *param_1 >> 2)) < uVar4 + 1) {
-    FUN_000d68ec((int *)(param_1),(uint)(uVar4),(int)(0));
+    deque_reallocate_map_rects((int *)(param_1),(uint)(uVar4),(int)(0));
   }
   if (uVar4 == 0) {
     return;
@@ -3779,15 +3779,15 @@ void FUN_000d7c24(int *param_1,uint param_2)
   uVar2 = 1;
   do {
     iVar3 = param_1[9];
-    pvVar1 = (__typeof__(pvVar1))(operator_new(0x1f8));
-    *(void **)(iVar3 + uVar2 * 4) = (__typeof__(*(void **)(iVar3 + uVar2 * 4)))(pvVar1);
+    new_obj = (__typeof__(new_obj))(operator_new(0x1f8));
+    *(void **)(iVar3 + uVar2 * 4) = (__typeof__(*(void **)(iVar3 + uVar2 * 4)))(new_obj);
     uVar2 = uVar2 + 1;
   } while (uVar2 <= uVar4);
   return;
 }
 
-// ---- FUN_000d7cf0 @ 0xd7cf0 [between]
-int * FUN_000d7cf0(int *param_1,void *param_2,int param_3,int param_4,int *param_5,int param_6,
+// ---- deque_move_range_rects @ 0xd7cf0 [between]
+int * deque_move_range_rects(int *param_1,void *param_2,int param_3,int param_4,int *param_5,int param_6,
                   int param_7,undefined4 param_8,int param_9,int *param_10)
 
 {
@@ -3875,8 +3875,8 @@ int * FUN_000d7cf0(int *param_1,void *param_2,int param_3,int param_4,int *param
   return (int *)(param_1);
 }
 
-// ---- FUN_000d7e0c @ 0xd7e0c [between]
-void FUN_000d7e0c(int *param_1,int *param_2,undefined4 *param_3,int param_4,undefined4 *param_5,
+// ---- deque_insert_range_rects @ 0xd7e0c [between]
+void deque_insert_range_rects(int *param_1,int *param_2,undefined4 *param_3,int param_4,undefined4 *param_5,
                  int *param_6,undefined4 *param_7,int param_8,undefined4 param_9,int param_10,
                  uint param_11)
 
@@ -3982,7 +3982,7 @@ void FUN_000d7e0c(int *param_1,int *param_2,undefined4 *param_3,int param_4,unde
     local_5c = param_1[3];
     uVar5 = (int)local_60 - local_5c >> 2;
     if (uVar5 < param_11) {
-      FUN_000d7a08((int *)(param_1),(uint)(param_11 - uVar5));
+      deque_new_elements_at_front_rects((int *)(param_1),(uint)(param_11 - uVar5));
       local_60 = (__typeof__(local_60))((undefined4 *)param_1[2]);
       local_5c = param_1[3];
       local_58 = (__typeof__(local_58))((undefined4 *)param_1[4]);
@@ -4121,7 +4121,7 @@ void FUN_000d7e0c(int *param_1,int *param_2,undefined4 *param_3,int param_4,unde
       local_4c = local_5c;
       local_48 = (__typeof__(local_48))(local_58);
       local_44 = (__typeof__(local_44))((int *)local_54);
-      FUN_000d7cf0((int *)((int *)&local_40),(void *)(local_1c0),(int)(iVar10),(int)((int)local_1bc),(int *)(local_1cc),(int)((int)param_7),(int)(param_8),
+      deque_move_range_rects((int *)((int *)&local_40),(void *)(local_1c0),(int)(iVar10),(int)((int)local_1bc),(int *)(local_1cc),(int)((int)param_7),(int)(param_8),
                    (undefined4)(param_9),(int)(param_10),(int *)((int *)&local_50));
       return;
     }
@@ -4183,7 +4183,7 @@ void FUN_000d7e0c(int *param_1,int *param_2,undefined4 *param_3,int param_4,unde
     local_48 = (__typeof__(local_48))((undefined4 *)param_2[2]);
     local_44 = (__typeof__(local_44))((int *)param_2[3]);
     local_34 = (__typeof__(local_34))(local_1cc);
-    FUN_000d7cf0((int *)((int *)&local_70),(void *)(local_40),(int)(local_3c),(int)((int)local_1c4),(int *)(local_1cc),(int)((int)local_50),(int)(local_4c),
+    deque_move_range_rects((int *)((int *)&local_70),(void *)(local_40),(int)(local_3c),(int)((int)local_1c4),(int *)(local_1cc),(int)((int)local_50),(int)(local_4c),
                  (undefined4)(local_48),(int)((int)local_44),(int *)((int *)&local_60));
     local_4c = param_2[1];
     local_48 = (__typeof__(local_48))((undefined4 *)param_2[2]);
@@ -4204,14 +4204,14 @@ void FUN_000d7e0c(int *param_1,int *param_2,undefined4 *param_3,int param_4,unde
       local_48 = (__typeof__(local_48))((undefined4 *)(local_4c + 0x200));
       local_50 = (__typeof__(local_50))((undefined4 *)(local_4c + (uVar5 + uVar9 * -0x80) * 4));
     }
-    FUN_000d7cf0((int *)((int *)&local_40),(void *)(param_3),(int)(param_4),(int)((int)param_5),(int *)(param_6),(int)((int)param_7),(int)(param_8),(undefined4)(param_9),
+    deque_move_range_rects((int *)((int *)&local_40),(void *)(param_3),(int)(param_4),(int)((int)param_5),(int *)(param_6),(int)((int)param_7),(int)(param_8),(undefined4)(param_9),
                  (int)(param_10),(int *)((int *)&local_50));
     return;
   }
   local_f8 = (__typeof__(local_f8))((undefined4 *)param_1[8]);
   uVar6 = ((int)local_f8 - iVar10 >> 2) - 1;
   if (uVar6 < param_11) {
-    FUN_000d7ab4((int *)(param_1),(uint)(param_11 - uVar6));
+    deque_new_elements_at_back_rects((int *)(param_1),(uint)(param_11 - uVar6));
     iVar10 = param_1[6];
     local_1e4 = (__typeof__(local_1e4))((int *)param_1[7]);
     local_f8 = (__typeof__(local_f8))((undefined4 *)param_1[8]);
@@ -4389,7 +4389,7 @@ void FUN_000d7e0c(int *param_1,int *param_2,undefined4 *param_3,int param_4,unde
     param_1[7] = (int)local_1d4;
     param_1[8] = (int)local_1d0;
     param_1[9] = (int)local_1d8;
-    FUN_000d7cf0((int *)((int *)&local_f0),(void *)(param_3),(int)(param_4),(int)((int)param_5),(int *)(param_6),(int)((int)local_1dc),(int)(local_1b8),
+    deque_move_range_rects((int *)((int *)&local_f0),(void *)(param_3),(int)(param_4),(int)((int)param_5),(int *)(param_6),(int)((int)local_1dc),(int)(local_1b8),
                  (undefined4)(local_1c4),(int)((int)local_1e4),(int *)((int *)&local_100));
     return;
   }
@@ -4516,13 +4516,13 @@ void FUN_000d7e0c(int *param_1,int *param_2,undefined4 *param_3,int param_4,unde
     local_44 = (__typeof__(local_44))((int *)param_2[3]);
   }
   local_4c = param_2[1];
-  FUN_000d7cf0((int *)((int *)&local_40),(void *)(param_3),(int)(param_4),(int)((int)param_5),(int *)(param_6),(int)((int)param_7),(int)(param_8),(undefined4)(param_9),
+  deque_move_range_rects((int *)((int *)&local_40),(void *)(param_3),(int)(param_4),(int)((int)param_5),(int *)(param_6),(int)((int)param_7),(int)(param_8),(undefined4)(param_9),
                (int)(param_10),(int *)((int *)&local_50));
   return;
 }
 
-// ---- FUN_000d8778 @ 0xd8778 [between]
-void FUN_000d8778(int *param_1,undefined4 *param_2,undefined4 *param_3,int param_4,
+// ---- deque_insert_aux_rects @ 0xd8778 [between]
+void deque_insert_aux_rects(int *param_1,undefined4 *param_2,undefined4 *param_3,int param_4,
                  undefined4 *param_5,int *param_6,undefined4 *param_7,int param_8,undefined4 param_9
                  ,int param_10)
 
@@ -4560,7 +4560,7 @@ void FUN_000d8778(int *param_1,undefined4 *param_2,undefined4 *param_3,int param
     iVar1 = param_1[3];
     iVar8 = (int)local_38 - iVar1;
     if ((uint)(iVar8 >> 2) < uVar5) {
-      FUN_000d7a08((int *)(param_1),(uint)(uVar5 - (iVar8 >> 2)));
+      deque_new_elements_at_front_rects((int *)(param_1),(uint)(uVar5 - (iVar8 >> 2)));
       local_38 = (__typeof__(local_38))((undefined4 *)param_1[2]);
       iVar1 = param_1[3];
       iVar8 = (int)local_38 - iVar1;
@@ -4595,7 +4595,7 @@ void FUN_000d8778(int *param_1,undefined4 *param_2,undefined4 *param_3,int param
     local_34 = iVar1;
     local_30 = iVar8;
     local_2c = (__typeof__(local_2c))(piVar7);
-    FUN_000d78d4((undefined4 *)(auStack_68),(undefined4 *)(param_3),(undefined4)(param_4),(undefined4 *)(param_5),(int)((int)param_6),(int)((int)param_7),(int)(param_8),(undefined4)(param_9),
+    deque_rect_copy_backward((undefined4 *)(auStack_68),(undefined4 *)(param_3),(undefined4)(param_4),(undefined4 *)(param_5),(int)((int)param_6),(int)((int)param_7),(int)(param_8),(undefined4)(param_9),
                  (int)(param_10),(undefined4 *)(&local_38));
     param_1[2] = (int)puVar4;
     param_1[3] = iVar1;
@@ -4606,7 +4606,7 @@ void FUN_000d8778(int *param_1,undefined4 *param_2,undefined4 *param_3,int param
     puVar4 = (__typeof__(puVar4))((undefined4 *)param_1[8]);
     uVar2 = ((int)puVar4 - (int)local_38 >> 2) - 1;
     if (uVar2 < uVar5) {
-      FUN_000d7ab4((int *)(param_1),(uint)(uVar5 - uVar2));
+      deque_new_elements_at_back_rects((int *)(param_1),(uint)(uVar5 - uVar2));
       local_38 = (__typeof__(local_38))((undefined4 *)param_1[6]);
       puVar4 = (__typeof__(puVar4))((undefined4 *)param_1[8]);
     }
@@ -4659,16 +4659,16 @@ void FUN_000d8778(int *param_1,undefined4 *param_2,undefined4 *param_3,int param
     local_34 = param_2[1];
     local_30 = param_2[2];
     local_2c = (__typeof__(local_2c))((int *)param_2[3]);
-    FUN_000d7e0c((int *)(param_1),(int *)((int *)&local_38),(undefined4 *)(param_3),(int)(param_4),(undefined4 *)(param_5),(int *)(param_6),(undefined4 *)(param_7),(int)(param_8),(undefined4)(param_9),
+    deque_insert_range_rects((int *)(param_1),(int *)((int *)&local_38),(undefined4 *)(param_3),(int)(param_4),(undefined4 *)(param_5),(int *)(param_6),(undefined4 *)(param_7),(int)(param_8),(undefined4)(param_9),
                  (int)(param_10),(uint)(uVar5));
   }
   return;
 }
 
-// ---- FUN_000d8944 @ 0xd8944 [between]
+// ---- deque_erase_rects @ 0xd8944 [between]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-int * FUN_000d8944(int *param_1,int *param_2)
+int * deque_erase_rects(int *param_1,int *param_2)
 
 {
   void *pvVar1;
@@ -4711,7 +4711,7 @@ int * FUN_000d8944(int *param_1,int *param_2)
               ((int)puVar6 - (int)pvVar1 >> 2)) <= uVar3) {
       local_30 = param_2[8];
       local_54 = param_1[3];
-      FUN_000d7cf0((int *)((int *)&local_48),(void *)(pvVar1),(int)(param_2[3]),(int)((int)puVar6),(int *)(piVar10),(int)(local_38),(int)(local_34),(undefined4)(local_30)
+      deque_move_range_rects((int *)((int *)&local_48),(void *)(pvVar1),(int)(param_2[3]),(int)((int)puVar6),(int *)(piVar10),(int)(local_38),(int)(local_34),(undefined4)(local_30)
                    ,(int)((int)local_2c),(int *)((int *)&local_58));
       puVar6 = (__typeof__(puVar6))((undefined4 *)(param_1[9] + 4));
       if ((undefined4 *)((int)local_3c + 4) < puVar6) {
@@ -4771,7 +4771,7 @@ int * FUN_000d8944(int *param_1,int *param_2)
     local_48 = (__typeof__(local_48))(local_58);
     local_40 = (__typeof__(local_40))((undefined4 *)local_50);
     local_3c = (__typeof__(local_3c))((int *)local_4c);
-    FUN_000d7cf0((int *)(&local_38),(void *)(pvVar1),(int)(iVar2),(int)((int)puVar6),(int *)(piVar10),(int)((int)local_90),(int)(iVar9),(undefined4)(puVar7),(int)((int)piVar4),
+    deque_move_range_rects((int *)(&local_38),(void *)(pvVar1),(int)(iVar2),(int)((int)puVar6),(int *)(piVar10),(int)((int)local_90),(int)(iVar9),(undefined4)(puVar7),(int)((int)piVar4),
                  (int *)((int *)&local_48));
     local_2c = (__typeof__(local_2c))((int *)param_1[9]);
     local_54 = param_2[7];
@@ -4785,14 +4785,14 @@ int * FUN_000d8944(int *param_1,int *param_2)
     local_44 = iVar9;
     local_40 = (__typeof__(local_40))(puVar7);
     local_3c = (__typeof__(local_3c))(piVar4);
-    FUN_000d8778((int *)(param_1),(undefined4 *)(&local_38),(undefined4 *)(local_90),(int)(iVar9),(undefined4 *)(puVar7),(int *)(piVar4),(undefined4 *)(local_58),(int)(local_54),(undefined4)(local_50),(int)(local_4c))
+    deque_insert_aux_rects((int *)(param_1),(undefined4 *)(&local_38),(undefined4 *)(local_90),(int)(iVar9),(undefined4 *)(puVar7),(int *)(piVar4),(undefined4 *)(local_58),(int)(local_54),(undefined4)(local_50),(int)(local_4c))
     ;
   }
   return (int *)(param_1);
 }
 
-// ---- FUN_000d8b9c @ 0xd8b9c [between]
-int * FUN_000d8b9c(int *param_1,int param_2,int param_3,int param_4,int *param_5,int param_6,
+// ---- deque_insert_rects @ 0xd8b9c [between]
+int * deque_insert_rects(int *param_1,int param_2,int param_3,int param_4,int *param_5,int param_6,
                   int param_7,undefined4 param_8,int param_9,int *param_10)
 
 {
@@ -4849,7 +4849,7 @@ int * FUN_000d8b9c(int *param_1,int param_2,int param_3,int param_4,int *param_5
           piVar9[-3] = piVar10[-3];
           piVar9[-2] = piVar10[-2];
           piVar9[-1] = piVar10[-1];
-          FUN_000d8944((int *)(piVar9),(int *)(piVar10));
+          deque_erase_rects((int *)(piVar9),(int *)(piVar10));
           iVar7 = iVar7 + -1;
           piVar9 = (__typeof__(piVar9))(piVar9 + 0x12);
           piVar10 = (__typeof__(piVar10))(piVar10 + 0x12);
@@ -4907,8 +4907,8 @@ int * FUN_000d8b9c(int *param_1,int param_2,int param_3,int param_4,int *param_5
   return (int *)(param_1);
 }
 
-// ---- FUN_000d8d9c @ 0xd8d9c [between]
-void FUN_000d8d9c(int *param_1,int *param_2)
+// ---- deque_rect_free_nodes @ 0xd8d9c [between]
+void deque_rect_free_nodes(int *param_1,int *param_2)
 
 {
   void *pvVar1;
@@ -4980,14 +4980,14 @@ void FUN_000d8d9c(int *param_1,int *param_2)
   return;
 }
 
-// ---- FUN_000d8e58 @ 0xd8e58 [between]
-int * FUN_000d8e58(int *param_1,undefined4 *param_2,undefined4 param_3,undefined4 *param_4,
+// ---- rect_list_copy @ 0xd8e58 [between]
+int * rect_list_copy(int *param_1,undefined4 *param_2,undefined4 param_3,undefined4 *param_4,
                   int param_5,undefined4 *param_6)
 
 {
   undefined4 uVar1;
-  void *pvVar2;
-  void *pvVar3;
+  void *new_obj;
+  void *new_obj_2;
   int iVar4;
   undefined4 uVar5;
   undefined4 *puVar6;
@@ -5059,21 +5059,21 @@ int * FUN_000d8e58(int *param_1,undefined4 *param_2,undefined4 param_3,undefined
         puVar15[0xf] = 0;
         puVar15[0x10] = 0;
         puVar15[0x11] = 0;
-        pvVar2 = (__typeof__(pvVar2))(operator_new(uVar11 << 2));
-        puVar15[8] = pvVar2;
+        new_obj = (__typeof__(new_obj))(operator_new(uVar11 << 2));
+        puVar15[8] = new_obj;
         uVar11 = (uint)(puVar15[9] - iVar4) >> 1;
-        puVar20 = (__typeof__(puVar20))((undefined4 *)((int)pvVar2 + uVar11 * 4));
+        puVar20 = (__typeof__(puVar20))((undefined4 *)((int)new_obj + uVar11 * 4));
         puVar16 = (__typeof__(puVar16))(puVar20 + iVar4);
         if (puVar20 < puVar16) {
           puVar12 = (__typeof__(puVar12))(puVar20);
           do {
-            pvVar3 = (__typeof__(pvVar3))(operator_new(0x200));
+            new_obj_2 = (__typeof__(new_obj_2))(operator_new(0x200));
             puVar6 = (__typeof__(puVar6))(puVar12 + 1);
-            *puVar12 = pvVar3;
+            *puVar12 = new_obj_2;
             puVar12 = (__typeof__(puVar12))(puVar6);
           } while (puVar6 < puVar16);
         }
-        puVar12 = (__typeof__(puVar12))(*(undefined4 **)((int)pvVar2 + uVar11 * 4));
+        puVar12 = (__typeof__(puVar12))(*(undefined4 **)((int)new_obj + uVar11 * 4));
         puVar15[0xd] = puVar20;
         puVar6 = (__typeof__(puVar6))(puVar12 + 0x80);
         puVar15[0xb] = puVar12;
@@ -5134,10 +5134,10 @@ int * FUN_000d8e58(int *param_1,undefined4 *param_2,undefined4 param_3,undefined
   } while( true );
 }
 
-// ---- FUN_000d915c @ 0xd915c [between]
+// ---- deque_rect_assign @ 0xd915c [between]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-int * FUN_000d915c(int *param_1,int *param_2)
+int * deque_rect_assign(int *param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -5201,7 +5201,7 @@ int * FUN_000d915c(int *param_1,int *param_2)
       local_30 = param_2[8];
       local_44 = param_2[3];
       local_64 = param_1[3];
-      FUN_000d8b9c((int *)((int *)&local_58),(int)((int)local_48),(int)(local_44),(int)((int)local_40),(int *)(local_3c),(int)(local_38),(int)(local_34),
+      deque_insert_rects((int *)((int *)&local_58),(int)((int)local_48),(int)(local_44),(int)((int)local_40),(int *)(local_3c),(int)(local_38),(int)(local_34),
                    (undefined4)(local_30),(int)(local_2c),(int *)((int *)&local_68));
       piVar12 = (__typeof__(piVar12))(local_4c);
       puVar15 = (__typeof__(puVar15))(local_50);
@@ -5462,7 +5462,7 @@ LAB_000d9602:
     local_40 = (__typeof__(local_40))(local_60);
     piVar12 = (__typeof__(piVar12))(local_3c);
     local_3c = (__typeof__(local_3c))(local_5c);
-    FUN_000d8b9c((int *)(&local_38),(int)((int)puVar1),(int)(iVar21),(int)((int)puVar15),(int *)(piVar12),(int)((int)puVar18),(int)(iVar20),(undefined4)(local_98),
+    deque_insert_rects((int *)(&local_38),(int)((int)puVar1),(int)(iVar21),(int)((int)puVar15),(int *)(piVar12),(int)((int)puVar18),(int)(iVar20),(undefined4)(local_98),
                  (int)((int)local_a0),(int *)((int *)&local_48));
     local_4c = (__typeof__(local_4c))((int *)param_2[9]);
     local_58 = (__typeof__(local_58))((undefined4 *)param_2[6]);
@@ -5482,7 +5482,7 @@ LAB_000d9602:
       iVar21 = (int)puVar1 - iVar20 >> 3;
       uVar3 = iVar21 * 0x38e38e39;
       if (uVar3 < uVar5) {
-        FUN_000d7b54((int *)(param_1),(uint)(uVar5 + iVar21 * -0x38e38e39));
+        deque_new_elements_at_front_rects_2((int *)(param_1),(uint)(uVar5 + iVar21 * -0x38e38e39));
         puVar1 = (__typeof__(puVar1))((undefined4 *)param_1[2]);
         iVar20 = param_1[3];
         uVar3 = ((int)puVar1 - iVar20 >> 3) * 0x38e38e39;
@@ -5509,7 +5509,7 @@ LAB_000d9602:
       local_44 = iVar20;
       local_40 = (__typeof__(local_40))((undefined4 *)iVar21);
       local_3c = (__typeof__(local_3c))(piVar12);
-      FUN_000d8e58((int *)(&local_38),(undefined4 *)(local_68),(undefined4)(local_64),(undefined4 *)(local_60),(int)((int)local_5c),(undefined4 *)(local_58));
+      rect_list_copy((int *)(&local_38),(undefined4 *)(local_68),(undefined4)(local_64),(undefined4 *)(local_60),(int)((int)local_5c),(undefined4 *)(local_58));
       param_1[2] = (int)puVar1;
       param_1[3] = iVar20;
       param_1[4] = iVar21;
@@ -5518,7 +5518,7 @@ LAB_000d9602:
     else {
       uVar3 = (iVar21 - (int)puVar1 >> 3) * 0x38e38e39 - 1;
       if (uVar3 < uVar5) {
-        FUN_000d7c24((int *)(param_1),(uint)(uVar5 - uVar3));
+        deque_new_elements_at_back_rects_2((int *)(param_1),(uint)(uVar5 - uVar3));
         puVar1 = (__typeof__(puVar1))((undefined4 *)param_1[6]);
         iVar21 = param_1[8];
       }
@@ -5545,7 +5545,7 @@ LAB_000d9602:
       }
       local_48 = (__typeof__(local_48))(puVar1);
       local_40 = (__typeof__(local_40))((undefined4 *)iVar21);
-      FUN_000d8e58((int *)(&local_38),(undefined4 *)(local_68),(undefined4)(local_64),(undefined4 *)(local_60),(int)((int)local_5c),(undefined4 *)(local_58));
+      rect_list_copy((int *)(&local_38),(undefined4 *)(local_68),(undefined4)(local_64),(undefined4 *)(local_60),(int)((int)local_5c),(undefined4 *)(local_58));
       param_1[6] = (int)puVar18;
       param_1[7] = iVar17;
       param_1[8] = iVar19;
@@ -5555,17 +5555,17 @@ LAB_000d9602:
   return (int *)(param_1);
 }
 
-// ---- FUN_000d99e4 @ 0xd99e4 [anchor]
+// ---- region_graph_get_min_distance_rects @ 0xd99e4 [anchor]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-int FUN_000d99e4(float *param_1)
+int region_graph_get_min_distance_rects(float *param_1)
 
 {
   undefined4 uVar1;
   ostream *poVar2;
   int extraout_r0 = 0; /* register value undefined in the original */
   void *pvVar3;
-  void *pvVar4;
+  void *new_obj;
   undefined4 uVar5;
   undefined4 *puVar6;
   undefined4 uVar7;
@@ -5607,9 +5607,9 @@ int FUN_000d99e4(float *param_1)
   float local_118;
   float local_114;
   float local_110;
-  undefined4 auStack_10c [2];
-  undefined4 auStack_104 [2];
-  undefined4 auStack_fc [2];
+  undefined4 log_msg [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_4 [2];
   void *local_f4;
   float *local_f0;
   float *local_ec;
@@ -5643,7 +5643,7 @@ int FUN_000d99e4(float *param_1)
   int local_7c;
   undefined4 local_78;
   int local_74;
-  undefined4 local_70;
+  undefined4 log_msg_3;
   undefined4 local_6c;
   undefined4 local_68;
   undefined4 local_64;
@@ -5672,7 +5672,7 @@ int FUN_000d99e4(float *param_1)
   local_cc = (__typeof__(local_cc))((undefined4 *)0x0);
   local_c8 = (__typeof__(local_c8))((undefined4 *)0x0);
   local_c4 = (__typeof__(local_c4))((int *)0x0);
-  FUN_000d67a4((undefined4 *)(&local_e8),(uint)(0));
+  vector_rect_reserve((undefined4 *)(&local_e8),(uint)(0));
   local_158 = (__typeof__(local_158))((*(int **)&DAT_004a4f5c));
   local_f4 = (__typeof__(local_f4))((void *)0x0);
   local_f0 = (__typeof__(local_f0))((float *)0x0);
@@ -5682,13 +5682,13 @@ int FUN_000d99e4(float *param_1)
   if (((int)(*(undefined4 **)&DAT_004a4f58) - (int)(*(undefined4 **)&DAT_004a4f50) >> 3) * 0x38e38e39 +
       ((int)(*(undefined4 **)&DAT_004a4f60) - (*(int *)&DAT_004a4f64) >> 3) * 0x38e38e39 +
       (((*(int *)&DAT_004a4f6c) - (int)(*(int **)&DAT_004a4f5c) >> 2) + -1) * 7 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_10c),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                  ,(undefined4)(0xeb));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_10c)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
               (poVar2,"region_graph_get_min_distance_rects:no rects",0x2c);
-    ceres_24ff84((undefined4 *)(auStack_10c));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     local_15c = -1;
   }
   else {
@@ -5700,11 +5700,11 @@ int FUN_000d99e4(float *param_1)
         local_128 = BITCAST(float, puVar13[5]);
         local_124 = BITCAST(float, puVar13[6]) + local_12c;
         local_120 = local_128 - BITCAST(float, puVar13[7]);
-        FUN_0007fea4((float *)(param_1),(float *)(&local_12c),(float *)(&local_124),(float *)(&local_11c));
+        static_instance_getter_7fea4((float *)(param_1),(float *)(&local_12c),(float *)(&local_124),(float *)(&local_11c));
         puVar13[3] = local_118;
         puVar13[2] = local_11c;
         if (local_f0 == local_ec) {
-          FUN_000b6188((int *)((int *)&local_f4),(undefined4 *)(&local_11c));
+          vector_int_push_back_4((int *)((int *)&local_f4),(undefined4 *)(&local_11c));
         }
         else {
           if (local_f0 != (float *)0x0) {
@@ -5713,10 +5713,10 @@ int FUN_000d99e4(float *param_1)
           }
           local_f0 = (__typeof__(local_f0))(local_f0 + 2);
         }
-        ceres_24f8a8((undefined4 *)(auStack_104),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                      ,(undefined4)(0xfa));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_104)));
+        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar2,"region_graph_get_min_distance_rects:target(x=",0x2d);
         poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)local_11c));
@@ -5724,7 +5724,7 @@ int FUN_000d99e4(float *param_1)
         poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)local_118));
         std____ostream_insert_char_std__char_traits_char(poVar2,")",1);
         puVar13 = (__typeof__(puVar13))(puVar13 + 0x12);
-        ceres_24ff84((undefined4 *)(auStack_104));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_2));
         if (puVar19 != puVar13) break;
         local_158 = (__typeof__(local_158))(local_158 + 1);
         puVar13 = (__typeof__(puVar13))((undefined4 *)*local_158);
@@ -5741,22 +5741,22 @@ LAB_000d9b5c:
     else {
       local_114 = *param_1;
       local_110 = param_1[1];
-      FUN_00095660((float *)(&local_114),(int *)((int *)&local_f4));
+      static_instance_getter_95660((float *)(&local_114),(int *)((int *)&local_f4));
       local_15c = extraout_r0;
       if ((extraout_r0 < 0) ||
          (((int)(*(undefined4 **)&DAT_004a4f58) - (int)(*(undefined4 **)&DAT_004a4f50) >> 3) * 0x38e38e39 +
           ((int)(*(undefined4 **)&DAT_004a4f60) - (*(int *)&DAT_004a4f64) >> 3) * 0x38e38e39 +
           (((*(int *)&DAT_004a4f6c) - (int)(*(int **)&DAT_004a4f5c) >> 2) + -1) * 7 <= extraout_r0)) {
-        ceres_24f8a8((undefined4 *)(&local_70),
+        glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                      ,(undefined4)(0x117));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_70)));
+        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_3)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar2,"region_graph_get_min_distance_rects:CalcMinDistance error, ret=",0x3f);
         poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,extraout_r0));
         std____ostream_insert_char_std__char_traits_char(poVar2,",size=",6);
         std__ostream___M_insert_unsigned_long((ulong)poVar2);
-        ceres_24ff84((undefined4 *)(&local_70));
+        glog_LogMessage_dtor((undefined4 *)(&log_msg_3));
       }
       else {
         local_98 = (__typeof__(local_98))((undefined4 *)0x0);
@@ -5769,7 +5769,7 @@ LAB_000d9b5c:
         local_7c = 0;
         local_78 = 0;
         local_74 = 0;
-        FUN_000d48f0((undefined4 *)(&local_98));
+        RegionCleaning_alloc_deque_map((undefined4 *)(&local_98));
         local_50 = (__typeof__(local_50))((undefined4 *)0x0);
         local_4c = 0;
         local_48 = (__typeof__(local_48))((undefined4 *)0x0);
@@ -5780,7 +5780,7 @@ LAB_000d9b5c:
         local_34 = 0;
         local_30 = 0;
         local_2c = 0;
-        FUN_000d48f0((undefined4 *)(&local_50));
+        RegionCleaning_alloc_deque_map((undefined4 *)(&local_50));
         iVar10 = local_2c;
         iVar9 = local_34;
         puVar13 = (__typeof__(puVar13))(local_3c);
@@ -5845,7 +5845,7 @@ LAB_000d9cfa:
             operator_delete(local_98);
           }
         }
-        local_70 = 0;
+        log_msg_3 = 0;
         local_68 = 0;
         local_64 = 0;
         local_54 = 0;
@@ -5863,7 +5863,7 @@ LAB_000d9cfa:
         local_a4 = 0;
         local_a0 = 0;
         local_9c = 0;
-        FUN_000d48f0((undefined4 *)(&local_c0));
+        RegionCleaning_alloc_deque_map((undefined4 *)(&local_c0));
         local_98 = (__typeof__(local_98))((undefined4 *)0x0);
         local_94 = 0;
         local_90 = (__typeof__(local_90))((undefined4 *)0x0);
@@ -5874,7 +5874,7 @@ LAB_000d9cfa:
         local_7c = 0;
         local_78 = 0;
         local_74 = 0;
-        FUN_000d48f0((undefined4 *)(&local_98));
+        RegionCleaning_alloc_deque_map((undefined4 *)(&local_98));
         iVar10 = local_74;
         uVar1 = local_78;
         puVar13 = (__typeof__(puVar13))(local_84);
@@ -6017,7 +6017,7 @@ LAB_000d9f1a:
           }
           puVar13 = (__typeof__(puVar13))((undefined4 *)((*(int **)&DAT_004a4f5c)[uVar24] + (uVar8 + uVar24 * -7) * 0x48));
         }
-        local_70 = *puVar13;
+        log_msg_3 = *puVar13;
         local_68 = puVar13[2];
         local_64 = puVar13[3];
         local_6c = puVar13[1];
@@ -6025,7 +6025,7 @@ LAB_000d9f1a:
         local_5c = puVar13[5];
         local_54 = puVar13[7];
         local_58 = puVar13[6];
-        FUN_000d8944((int *)((int *)&local_50),(int *)(puVar13 + 8));
+        deque_erase_rects((int *)((int *)&local_50),(int *)(puVar13 + 8));
         uVar8 = ((int)(*(undefined4 **)&DAT_004a4f50) - (*(int *)&DAT_004a4f54) >> 3) * 0x38e38e39 + extraout_r0;
         if (uVar8 < 7) {
           local_98 = (__typeof__(local_98))((*(undefined4 **)&DAT_004a4f50) + extraout_r0 * 0x12);
@@ -6043,7 +6043,7 @@ LAB_000d9f1a:
         }
         local_94 = *local_8c;
         local_90 = (__typeof__(local_90))((undefined4 *)(local_94 + 0x1f8));
-        FUN_000d5d84((int *)((int *)&local_c0),(int)(0x4a4f48),(int *)((int *)&local_98));
+        RegionCleaning_compute_rect_distances((int *)((int *)&local_c0),(int)(0x4a4f48),(int *)((int *)&local_98));
         piVar30 = (__typeof__(piVar30))(local_c4);
         puVar13 = (__typeof__(puVar13))(local_cc);
         puVar12 = (__typeof__(puVar12))(local_d0);
@@ -6246,11 +6246,11 @@ LAB_000da21a:
         local_c4 = (__typeof__(local_c4))(piVar18);
         local_d0 = (__typeof__(local_d0))(puVar19);
         if (puVar19 == puVar31 + -0x12) {
-          FUN_000d69c0((int *)((int *)&local_e8),(undefined4 *)(&local_70));
+          deque_rect_push_back((int *)((int *)&local_e8),(undefined4 *)(&log_msg_3));
         }
         else {
           if (puVar19 != (undefined4 *)0x0) {
-            *puVar19 = local_70;
+            *puVar19 = log_msg_3;
             uVar25 = (local_38 - local_34 >> 2) + ((local_2c - (int)local_3c >> 2) + -1) * 0x80 +
                      ((int)local_40 - (int)local_48 >> 2);
             uVar24 = uVar25 >> 7;
@@ -6284,9 +6284,9 @@ LAB_000da21a:
             if (puVar13 < puVar6) {
               puVar31 = (__typeof__(puVar31))(puVar13);
               do {
-                pvVar4 = (__typeof__(pvVar4))(operator_new(0x200));
+                new_obj = (__typeof__(new_obj))(operator_new(0x200));
                 puVar12 = (__typeof__(puVar12))(puVar31 + 1);
-                *puVar31 = pvVar4;
+                *puVar31 = new_obj;
                 puVar31 = (__typeof__(puVar31))(puVar12);
               } while (puVar12 < puVar6);
             }
@@ -6335,7 +6335,7 @@ LAB_000da21a:
         puVar19 = (__typeof__(puVar19))((*(undefined4 **)&DAT_004a4f50));
         while (puVar6 = (undefined4 *)(local_d0), puVar13 != puVar19) {
           if (local_d0 == local_c8 + -0x12) {
-            FUN_000d69c0((int *)((int *)&local_e8),(undefined4 *)(puVar19));
+            deque_rect_push_back((int *)((int *)&local_e8),(undefined4 *)(puVar19));
             puVar13 = (__typeof__(puVar13))((*(undefined4 **)&DAT_004a4f60));
           }
           else {
@@ -6383,9 +6383,9 @@ LAB_000da21a:
               if (puVar13 < puVar31) {
                 puVar12 = (__typeof__(puVar12))(puVar13);
                 do {
-                  pvVar4 = (__typeof__(pvVar4))(operator_new(0x200));
+                  new_obj = (__typeof__(new_obj))(operator_new(0x200));
                   puVar14 = (__typeof__(puVar14))(puVar12 + 1);
-                  *puVar12 = pvVar4;
+                  *puVar12 = new_obj;
                   puVar12 = (__typeof__(puVar12))(puVar14);
                 } while (puVar14 < puVar31);
               }
@@ -6437,17 +6437,17 @@ LAB_000da21a:
             local_154 = (__typeof__(local_154))(puVar19 + 0x7e);
           }
         }
-        FUN_000d915c((int *)(&DAT_004a4f48),(int *)((int *)&local_e8));
-        ceres_24f8a8((undefined4 *)(auStack_fc),
+        deque_rect_assign((int *)(&DAT_004a4f48),(int *)((int *)&local_e8));
+        glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                      ,(undefined4)(0x114));
-        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_fc)));
+        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar2,"region_graph_get_min_distance_rects:CalcMinDistance ok, ret=",0x3c);
         poVar2 = (__typeof__(poVar2))((ostream *)std__ostream__operator(poVar2,extraout_r0));
         std____ostream_insert_char_std__char_traits_char(poVar2,",size=",6);
         std__ostream___M_insert_unsigned_long((ulong)poVar2);
-        ceres_24ff84((undefined4 *)(auStack_fc));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_4));
         if (local_50 != (undefined4 *)0x0) {
           puVar13 = (__typeof__(puVar13))((undefined4 *)(local_2c + 4));
           if (local_3c < puVar13) {
@@ -6708,8 +6708,8 @@ LAB_000da8ea:
   return local_15c;
 }
 
-// ---- FUN_000daedc @ 0xdaedc [anchor]
-int FUN_000daedc(float *param_1,float *param_2,float *param_3,int *param_4,undefined4 *param_5,
+// ---- region_graph_get_next_rect @ 0xdaedc [anchor]
+int region_graph_get_next_rect(float *param_1,float *param_2,float *param_3,int *param_4,undefined4 *param_5,
                 int *param_6)
 
 {
@@ -6717,8 +6717,8 @@ int FUN_000daedc(float *param_1,float *param_2,float *param_3,int *param_4,undef
   int iVar2;
   ostream *poVar3;
   void *pvVar4;
-  int iVar5;
-  undefined1 *puVar6;
+  int lock_ret;
+  undefined1 *adebug_helper;
   int *piVar7;
   undefined4 *puVar8;
   int *piVar9;
@@ -6731,21 +6731,21 @@ int FUN_000daedc(float *param_1,float *param_2,float *param_3,int *param_4,undef
   float fVar16;
   float fVar17;
   float fVar18;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
   if ((*(char *)&DAT_004a4f45) == '\0') {
-    iVar2 = FUN_000db67c((int)((int)DAT_004a4f20),(undefined4)(param_1),(undefined4)(param_3),(undefined4)(0));
+    iVar2 = RegionCleaning_set_clean_count((int)((int)DAT_004a4f20),(undefined4)(param_1),(undefined4)(param_3),(undefined4)(0));
     if (iVar2 < 0) {
       iVar2 = -1;
     }
     else {
-      iVar2 = FUN_000dc4a8((undefined4 *)(DAT_004a4f20),(int)(iVar2),(float *)(param_2),(float *)(param_3),(float *)((float *)param_4),(undefined4 *)(param_5));
+      iVar2 = RegionGraph_get_next_region((undefined4 *)(DAT_004a4f20),(int)(iVar2),(float *)(param_2),(float *)(param_3),(float *)((float *)param_4),(undefined4 *)(param_5));
     }
     *param_6 = 1;
-    ceres_24f8a8((undefined4 *)(auStack_30),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                  ,(undefined4)(0x14b));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar3,"get_next_region not rect_id ",0x1c);
     std____ostream_insert_char_std__char_traits_char(poVar3,"dir: ",5);
     poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,*param_6));
@@ -6753,7 +6753,7 @@ int FUN_000daedc(float *param_1,float *param_2,float *param_3,int *param_4,undef
     std__ostream__operator(poVar3,iVar2);
   }
   else {
-    iVar2 = FUN_000d99e4((float *)(param_1));
+    iVar2 = region_graph_get_min_distance_rects((float *)(param_1));
     piVar1 = (__typeof__(piVar1))((*(int **)&DAT_004a4f50));
     if (-1 < iVar2) {
       fVar16 = BITCAST(float, (*(int **)&DAT_004a4f50)[4]);
@@ -6792,10 +6792,10 @@ int FUN_000daedc(float *param_1,float *param_2,float *param_3,int *param_4,undef
       iVar2 = piVar1[1];
       piVar1[1] = iVar2 + 1;
       iVar2 = iVar2 + *piVar1;
-      ceres_24f8a8((undefined4 *)(auStack_30),
+      glog_LogMessage_ctor((undefined4 *)(log_msg),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                    ,(undefined4)(0x138));
-      poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+      poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
       std____ostream_insert_char_std__char_traits_char(poVar3,"### rect_id:",0xc);
       poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,*piVar1));
       std____ostream_insert_char_std__char_traits_char(poVar3,",dir: ",6);
@@ -6814,15 +6814,15 @@ int FUN_000daedc(float *param_1,float *param_2,float *param_3,int *param_4,undef
                                  (piVar1[0xc] - piVar1[10] >> 2)));
       std____ostream_insert_char_std__char_traits_char(poVar3,",clean_times=",0xd);
       std__ostream__operator(poVar3,piVar1[1]);
-      ceres_24ff84((undefined4 *)(auStack_30));
+      glog_LogMessage_dtor((undefined4 *)(log_msg));
       if (piVar1[0xe] == piVar1[10]) {
-        ceres_24f8a8((undefined4 *)(auStack_30),
+        glog_LogMessage_ctor((undefined4 *)(log_msg),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                      ,(undefined4)(0x13e));
-        poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+        poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
         std____ostream_insert_char_std__char_traits_char
                   (poVar3,"region_graph_get_next_region:pop region",0x27);
-        ceres_24ff84((undefined4 *)(auStack_30));
+        glog_LogMessage_dtor((undefined4 *)(log_msg));
         piVar1 = (__typeof__(piVar1))((*(int **)&DAT_004a4f50));
         pvVar4 = (__typeof__(pvVar4))((void *)(*(int **)&DAT_004a4f50)[8]);
         if ((*(int **)&DAT_004a4f50) == (*(int **)&DAT_004a4f58) + -0x12) {
@@ -6902,53 +6902,53 @@ int FUN_000daedc(float *param_1,float *param_2,float *param_3,int *param_4,undef
       }
       goto LAB_000db20a;
     }
-    ceres_24f8a8((undefined4 *)(auStack_30),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                  ,(undefined4)(0x143));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
               (poVar3,"region_graph_get_next_region:get_min_distance_rect failed",0x39);
   }
-  ceres_24ff84((undefined4 *)(auStack_30));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
 LAB_000db20a:
-  iVar5 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f2c);
-  if (iVar5 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f2c);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar5);
+    std____throw_system_error(lock_ret);
   }
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                ,(undefined4)(0xc5));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"region_graph_set_graph_updated",0x1e);
-  ceres_24ff84((undefined4 *)(auStack_30));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   (*(undefined1 *)&DAT_004a4f44) = 1;
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004a4f2c);
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                ,(undefined4)(0x14e));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"get_next_region a",0x11);
-  ceres_24ff84((undefined4 *)(auStack_30));
-  if ((iVar2 != -1) && (puVar6 = (undefined1 *)(FUN_000ee444()), puVar6 != (undefined1 *)0x0)) {
-    puVar6 = (__typeof__(puVar6))(FUN_000ee444());
-    FUN_000ee860((undefined4)(puVar6),(undefined4 *)(param_2),(undefined4 *)(param_3),(undefined4)(iVar2));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  if ((iVar2 != -1) && (adebug_helper = (undefined1 *)(AdebugHelper_instance()), adebug_helper != (undefined1 *)0x0)) {
+    adebug_helper = (__typeof__(adebug_helper))(AdebugHelper_instance());
+    AdebugHelper_send_object((undefined4)(adebug_helper),(undefined4 *)(param_2),(undefined4 *)(param_3),(undefined4)(iVar2));
   }
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/region_cleanning/region_cleaning.cpp")
                ,(undefined4)(0x153));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"get_next_region b",0x11);
-  ceres_24ff84((undefined4 *)(auStack_30));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return iVar2;
 }
 
-// ---- FUN_000db4c0 @ 0xdb4c0 [boundary]
-int * FUN_000db4c0(int *param_1)
+// ---- RegionCleaning_ctor @ 0xdb4c0 [boundary]
+int * RegionCleaning_ctor(int *self)
 
 {
-  void *pvVar1;
-  undefined4 *puVar2;
+  void *new_obj;
+  undefined4 *new_obj_2;
   undefined4 uVar3;
   undefined4 uVar4;
   undefined4 uVar5;
@@ -6959,37 +6959,37 @@ int * FUN_000db4c0(int *param_1)
   int iVar10;
   undefined4 *puVar11;
   
-  param_1[0x16] = -1;
-  param_1[0x1b] = 1;
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
-  param_1[9] = 0;
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  param_1[0xc] = 0;
-  param_1[0xd] = 0;
-  param_1[0xe] = 0;
-  param_1[0xf] = 0;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 0;
-  param_1[0x14] = 0;
-  param_1[0x18] = 0;
-  param_1[0x19] = 0;
-  param_1[0x1a] = 0;
-  param_1[0x1c] = 0;
-  param_1[0x1d] = 0;
-  pvVar1 = (__typeof__(pvVar1))(operator_new(0xc80));
-  pvVar6 = (__typeof__(pvVar6))((void *)*param_1);
-  pvVar7 = (__typeof__(pvVar7))((void *)param_1[1]);
+  self[0x16] = -1;
+  self[0x1b] = 1;
+  *self = 0;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  self[4] = 0;
+  self[5] = 0;
+  self[6] = 0;
+  self[7] = 0;
+  self[8] = 0;
+  self[9] = 0;
+  self[10] = 0;
+  self[0xb] = 0;
+  self[0xc] = 0;
+  self[0xd] = 0;
+  self[0xe] = 0;
+  self[0xf] = 0;
+  self[0x10] = 0;
+  self[0x11] = 0;
+  self[0x12] = 0;
+  self[0x13] = 0;
+  self[0x14] = 0;
+  self[0x18] = 0;
+  self[0x19] = 0;
+  self[0x1a] = 0;
+  self[0x1c] = 0;
+  self[0x1d] = 0;
+  new_obj = (__typeof__(new_obj))(operator_new(0xc80));
+  pvVar6 = (__typeof__(pvVar6))((void *)*self);
+  pvVar7 = (__typeof__(pvVar7))((void *)self[1]);
   if (pvVar6 != pvVar7) {
     do {
       if (*(void **)((int)pvVar6 + 0x14) != (void *)0x0) {
@@ -6997,20 +6997,20 @@ int * FUN_000db4c0(int *param_1)
       }
       pvVar6 = (__typeof__(pvVar6))((void *)((int)pvVar6 + 0x20));
     } while (pvVar7 != pvVar6);
-    pvVar7 = (__typeof__(pvVar7))((void *)*param_1);
+    pvVar7 = (__typeof__(pvVar7))((void *)*self);
   }
   if (pvVar7 != (void *)0x0) {
     operator_delete(pvVar7);
   }
-  puVar8 = (__typeof__(puVar8))((undefined4 *)param_1[3]);
-  *param_1 = (int)pvVar1;
-  param_1[1] = (int)pvVar1;
-  param_1[2] = (int)pvVar1 + 0xc80;
-  if ((uint)(param_1[5] - (int)puVar8) < 32000) {
-    puVar9 = (__typeof__(puVar9))((undefined4 *)param_1[4]);
+  puVar8 = (__typeof__(puVar8))((undefined4 *)self[3]);
+  *self = (int)new_obj;
+  self[1] = (int)new_obj;
+  self[2] = (int)new_obj + 0xc80;
+  if ((uint)(self[5] - (int)puVar8) < 32000) {
+    puVar9 = (__typeof__(puVar9))((undefined4 *)self[4]);
     iVar10 = (int)puVar9 - (int)puVar8;
-    puVar2 = (__typeof__(puVar2))(operator_new(32000));
-    puVar11 = (__typeof__(puVar11))(puVar2);
+    new_obj_2 = (__typeof__(new_obj_2))(operator_new(32000));
+    puVar11 = (__typeof__(puVar11))(new_obj_2);
     for (; puVar8 != puVar9; puVar8 = (undefined4 *)(puVar8 + 8)) {
       if (puVar11 != (undefined4 *)0x0) {
         uVar3 = puVar8[1];
@@ -7030,19 +7030,19 @@ int * FUN_000db4c0(int *param_1)
       }
       puVar11 = (__typeof__(puVar11))(puVar11 + 8);
     }
-    if ((void *)param_1[3] != (void *)0x0) {
-      operator_delete((void *)param_1[3]);
+    if ((void *)self[3] != (void *)0x0) {
+      operator_delete((void *)self[3]);
     }
-    param_1[4] = (int)puVar2 + iVar10;
-    param_1[3] = (int)puVar2;
-    param_1[5] = (int)(puVar2 + 8000);
+    self[4] = (int)new_obj_2 + iVar10;
+    self[3] = (int)new_obj_2;
+    self[5] = (int)(new_obj_2 + 8000);
   }
-  puVar8 = (__typeof__(puVar8))((undefined4 *)param_1[0xf]);
-  if ((uint)(param_1[0x11] - (int)puVar8) < 32000) {
-    puVar9 = (__typeof__(puVar9))((undefined4 *)param_1[0x10]);
+  puVar8 = (__typeof__(puVar8))((undefined4 *)self[0xf]);
+  if ((uint)(self[0x11] - (int)puVar8) < 32000) {
+    puVar9 = (__typeof__(puVar9))((undefined4 *)self[0x10]);
     iVar10 = (int)puVar9 - (int)puVar8;
-    puVar2 = (__typeof__(puVar2))(operator_new(32000));
-    puVar11 = (__typeof__(puVar11))(puVar2);
+    new_obj_2 = (__typeof__(new_obj_2))(operator_new(32000));
+    puVar11 = (__typeof__(puVar11))(new_obj_2);
     for (; puVar8 != puVar9; puVar8 = (undefined4 *)(puVar8 + 8)) {
       if (puVar11 != (undefined4 *)0x0) {
         uVar3 = puVar8[1];
@@ -7062,60 +7062,60 @@ int * FUN_000db4c0(int *param_1)
       }
       puVar11 = (__typeof__(puVar11))(puVar11 + 8);
     }
-    if ((void *)param_1[0xf] != (void *)0x0) {
-      operator_delete((void *)param_1[0xf]);
+    if ((void *)self[0xf] != (void *)0x0) {
+      operator_delete((void *)self[0xf]);
     }
-    param_1[0x10] = (int)puVar2 + iVar10;
-    param_1[0xf] = (int)puVar2;
-    param_1[0x11] = (int)(puVar2 + 8000);
+    self[0x10] = (int)new_obj_2 + iVar10;
+    self[0xf] = (int)new_obj_2;
+    self[0x11] = (int)(new_obj_2 + 8000);
   }
-  param_1[0x15] = -1;
+  self[0x15] = -1;
   puVar8 = (__typeof__(puVar8))(operator_new(4));
-  param_1[0x17] = (int)puVar8;
+  self[0x17] = (int)puVar8;
   *puVar8 = &DAT_0045f6c8;
-  return (int *)(param_1);
+  return (int *)(self);
 }
 
-// ---- FUN_000db67c @ 0xdb67c [boundary]
-undefined4 FUN_000db67c(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+// ---- RegionCleaning_set_clean_count @ 0xdb67c [boundary]
+undefined4 RegionCleaning_set_clean_count(int self,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  int iVar1;
+  int lock_ret;
   undefined4 uVar2;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x60));
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(self + 0x60));
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
-  uVar2 = (**(code **)(**(int **)(param_1 + 0x5c) + 8))
-                    (*(int **)(param_1 + 0x5c),*(undefined4 *)(param_1 + 0x58),param_2,
-                     param_1 + 0x18,param_4);
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x60));
+  uVar2 = (**(code **)(**(int **)(self + 0x5c) + 8))
+                    (*(int **)(self + 0x5c),*(undefined4 *)(self + 0x58),param_2,
+                     self + 0x18,param_4);
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x60));
   return uVar2;
 }
 
-// ---- FUN_000db6d0 @ 0xdb6d0 [boundary]
+// ---- RegionCleaning_clear @ 0xdb6d0 [boundary]
 /* WARNING: Removing unreachable block (ram,0x000db712) */
 
-undefined4 FUN_000db6d0(int param_1)
+undefined4 RegionCleaning_clear(int self)
 
 {
-  int iVar1;
+  int lock_ret;
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x60));
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)(self + 0x60));
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
-  *(undefined4 *)(param_1 + 0x40) = *(undefined4 *)(param_1 + 0x3c);
-  *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(param_1 + 0xc);
-  *(undefined4 *)(param_1 + 0x1c) = *(undefined4 *)(param_1 + 0x18);
-  *(undefined4 *)(param_1 + 0x28) = *(undefined4 *)(param_1 + 0x24);
-  *(undefined4 *)(param_1 + 0x34) = *(undefined4 *)(param_1 + 0x30);
-  *(undefined4 *)(param_1 + 0x4c) = *(undefined4 *)(param_1 + 0x48);
-  *(undefined4 *)(param_1 + 0x54) = 0xffffffff;
-  pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x60));
+  *(undefined4 *)(self + 0x40) = *(undefined4 *)(self + 0x3c);
+  *(undefined4 *)(self + 0x10) = *(undefined4 *)(self + 0xc);
+  *(undefined4 *)(self + 0x1c) = *(undefined4 *)(self + 0x18);
+  *(undefined4 *)(self + 0x28) = *(undefined4 *)(self + 0x24);
+  *(undefined4 *)(self + 0x34) = *(undefined4 *)(self + 0x30);
+  *(undefined4 *)(self + 0x4c) = *(undefined4 *)(self + 0x48);
+  *(undefined4 *)(self + 0x54) = 0xffffffff;
+  pthread_mutex_unlock((pthread_mutex_t *)(self + 0x60));
   return 0;
 }
 

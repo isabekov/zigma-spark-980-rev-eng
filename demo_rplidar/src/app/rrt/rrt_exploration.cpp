@@ -3,8 +3,8 @@
 // Address range 0x178648-0x17871c, 2 functions; attribution evidence: anchor 1, boundary 1
 #include "decomp.hpp"
 
-// ---- FUN_00178648 @ 0x178648 [boundary]
-void FUN_00178648(float param_1,float param_2)
+// ---- rrt_exploration_init @ 0x178648 [boundary]
+void rrt_exploration_init(float param_1,float param_2)
 
 {
   undefined4 *puVar1;
@@ -34,7 +34,7 @@ void FUN_00178648(float param_1,float param_2)
     puVar1[0x2a] = 0;
     puVar1[0x2b] = 0;
   }
-  FUN_00179d88(param_2,(int)((int)puVar1));
+  LocalRRT_set_eta(param_2,(int)((int)puVar1));
   puVar1 = (__typeof__(puVar1))(DAT_004c66d8);
   if (DAT_004c66d8 == (undefined4 *)0x0) {
     puVar1 = (__typeof__(puVar1))(operator_new(0xc4));
@@ -60,34 +60,34 @@ void FUN_00178648(float param_1,float param_2)
     puVar1[0x2a] = 0;
     puVar1[0x2b] = 0;
   }
-  FUN_0017904c(param_1,(int)((int)puVar1));
+  GlobalRRT_set_eta(param_1,(int)((int)puVar1));
   return;
 }
 
-// ---- FUN_0017871c @ 0x17871c [anchor]
-undefined4 FUN_0017871c(undefined4 param_1,float *param_2)
+// ---- Relocation_new_filter_get_goal @ 0x17871c [anchor]
+undefined4 Relocation_new_filter_get_goal(undefined4 param_1,float *param_2)
 
 {
   int iVar1;
-  ostream *poVar2;
-  undefined4 *puVar3;
+  ostream *log_stream;
+  undefined4 *new_obj;
   int *piVar4;
-  undefined4 auStack_20 [2];
+  undefined4 log_msg [2];
   
   if (DAT_004c66c4 == (undefined4 *)0x0) {
-    puVar3 = (__typeof__(puVar3))(operator_new(0x110));
-    FUN_00176d14((undefined4 *)(puVar3));
-    DAT_004c66c4 = (__typeof__(DAT_004c66c4))(puVar3);
+    new_obj = (__typeof__(new_obj))(operator_new(0x110));
+    RRT_get_instance((undefined4 *)(new_obj));
+    DAT_004c66c4 = (__typeof__(DAT_004c66c4))(new_obj);
   }
-  iVar1 = FUN_0017795c((int)((int)DAT_004c66c4),(float *)(param_2));
+  iVar1 = RRTFilter_harvest_goal((int)((int)DAT_004c66c4),(float *)(param_2));
   if (iVar1 == 0) {
-    ceres_24f8a8((undefined4 *)(auStack_20),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/rrt/rrt_exploration.cpp")
                  ,(undefined4)(0xae));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
-              (poVar2,"Relocation::new_filter get goal failed!",0x27);
-    piVar4 = (__typeof__(piVar4))(*(int **)(poVar2 + *(int *)(*(int *)poVar2 + -0xc) + 0x7c));
+              (log_stream,"Relocation::new_filter get goal failed!",0x27);
+    piVar4 = (__typeof__(piVar4))(*(int **)(log_stream + *(int *)(*(int *)log_stream + -0xc) + 0x7c));
     if (piVar4 == (int *)0x0) {
                     /* WARNING: Subroutine does not return */
       std____throw_bad_cast();
@@ -98,18 +98,18 @@ undefined4 FUN_0017871c(undefined4 param_1,float *param_2)
         (**(code **)(*piVar4 + 0x18))(piVar4,10);
       }
     }
-    std__ostream__put((char)poVar2);
+    std__ostream__put((char)log_stream);
     std__ostream__flush();
-    ceres_24ff84((undefined4 *)(auStack_20));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     return 0;
   }
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/rrt/rrt_exploration.cpp"),
                (undefined4)(0xa9));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar2,"Relocation::new_filter get goal sucess!",0x27);
-  piVar4 = (__typeof__(piVar4))(*(int **)(poVar2 + *(int *)(*(int *)poVar2 + -0xc) + 0x7c));
+            (log_stream,"Relocation::new_filter get goal sucess!",0x27);
+  piVar4 = (__typeof__(piVar4))(*(int **)(log_stream + *(int *)(*(int *)log_stream + -0xc) + 0x7c));
   if (piVar4 == (int *)0x0) {
                     /* WARNING: Subroutine does not return */
     std____throw_bad_cast();
@@ -120,9 +120,9 @@ undefined4 FUN_0017871c(undefined4 param_1,float *param_2)
       (**(code **)(*piVar4 + 0x18))(piVar4,10);
     }
   }
-  std__ostream__put((char)poVar2);
+  std__ostream__put((char)log_stream);
   std__ostream__flush();
-  ceres_24ff84((undefined4 *)(auStack_20));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return 1;
 }
 

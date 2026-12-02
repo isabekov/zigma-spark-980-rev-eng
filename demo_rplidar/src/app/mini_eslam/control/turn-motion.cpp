@@ -3,8 +3,8 @@
 // Address range 0x1e6ba8-0x1e6ba8, 1 functions; attribution evidence: anchor 1
 #include "decomp.hpp"
 
-// ---- FUN_001e6ba8 @ 0x1e6ba8 [anchor]
-void FUN_001e6ba8(short *param_1)
+// ---- turn_motion_init @ 0x1e6ba8 [anchor]
+void turn_motion_init(short *param_1)
 
 {
   float fVar1;
@@ -16,7 +16,7 @@ void FUN_001e6ba8(short *param_1)
                   ,0x11,"turn_motion_init");
   }
   *(undefined1 *)(param_1 + 1) = 0;
-  fVar1 = BITCAST(float, FUN_000a2aa0());
+  fVar1 = BITCAST(float, robot_cfg_wheelbase_mm());
   fVar1 = 41000.0 / (fVar1 / 2.0);
   *param_1 = (ushort)(0.0 < fVar1) * (short)(int)fVar1;
   return;

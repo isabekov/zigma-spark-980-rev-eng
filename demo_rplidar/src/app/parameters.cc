@@ -3,37 +3,37 @@
 // Address range 0xacbdc-0xacca4, 3 functions; attribution evidence: anchor 1, boundary 2
 #include "decomp.hpp"
 
-// ---- FUN_000acbdc @ 0xacbdc [boundary]
-undefined1 * FUN_000acbdc(void)
+// ---- get_hoslam_parameters @ 0xacbdc [boundary]
+undefined1 * get_hoslam_parameters(void)
 
 {
-  return (undefined1 *)(&DAT_0048f710);
+  return (undefined1 *)(&g_hoslam_parameters);
 }
 
-// ---- FUN_000acbe8 @ 0xacbe8 [anchor]
+// ---- set_extrinsics @ 0xacbe8 [anchor]
 /* REVIEW(float-cast): pcode has 0 int->float and 0 float->int reinterpret casts; rewrote 3 and 0 */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_000acbe8(void)
+void set_extrinsics(void)
 
 {
   ostream *poVar1;
   undefined8 in_d0 = 0; /* register value undefined in the original */
   double dVar2;
-  undefined4 auStack_28 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_28),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/parameters.cc"),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/parameters.cc"),
                (undefined4)(0x11));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"set_extrinsics(",0xf);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double((double)BITCAST(float, in_d0)));
   std____ostream_insert_char_std__char_traits_char(poVar1,",",1);
   dVar2 = (double)BITCAST(float, ((ulonglong)in_d0 >> 0x20));
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double(dVar2));
   std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-  ceres_24ff84((undefined4 *)(auStack_28));
-  (*(double *)&DAT_0048f710) = (double)BITCAST(float, in_d0);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  (*(double *)&g_hoslam_parameters) = (double)BITCAST(float, in_d0);
   (*(double *)&DAT_0048f718) = dVar2;
   DAT_0048f748 = 0;
   DAT_0048f74c = 0x3ff00000;
@@ -48,13 +48,13 @@ void FUN_000acbe8(void)
   return;
 }
 
-// ---- FUN_000acca4 @ 0xacca4 [boundary]
-void FUN_000acca4(void)
+// ---- load_extrinsics_from_env @ 0xacca4 [boundary]
+void load_extrinsics_from_env(void)
 
 {
-  FUN_0004bb00((char *)("HOSLAM_EXTRINSICS_X"));
-  FUN_0004bb00((char *)("HOSLAM_EXTRINSICS_Y"));
-  FUN_000acbe8();
+  getenv_double((char *)("HOSLAM_EXTRINSICS_X"));
+  getenv_double((char *)("HOSLAM_EXTRINSICS_Y"));
+  set_extrinsics();
   return;
 }
 

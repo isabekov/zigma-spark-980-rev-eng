@@ -4,42 +4,42 @@
 #include "decomp.hpp"
 
 // ---- RoomSegmentVoronoiRandomField_vf01 @ 0x13ea18 [boundary]
-undefined4 * RoomSegmentVoronoiRandomField_vf01(undefined4 *param_1)
+undefined4 * RoomSegmentVoronoiRandomField_vf01(undefined4 *self)
 
 {
-  *param_1 = &PTR_RoomSegmentVoronoiRandomField_vf00_1_004623e8;
-  if ((void *)param_1[0x68] != (void *)0x0) {
-    operator_delete((void *)param_1[0x68]);
+  *self = &PTR_RoomSegmentVoronoiRandomField_vf00_1_004623e8;
+  if ((void *)self[0x68] != (void *)0x0) {
+    operator_delete((void *)self[0x68]);
   }
-  opencv_371c48((undefined4 *)(param_1 + 0x4c));
-  opencv_371c48((undefined4 *)(param_1 + 0x30));
-  opencv_371c48((undefined4 *)(param_1 + 0x14));
-  if ((void *)param_1[2] != (void *)0x0) {
-    operator_delete((void *)param_1[2]);
+  opencv_371c48((undefined4 *)(self + 0x4c));
+  opencv_371c48((undefined4 *)(self + 0x30));
+  opencv_371c48((undefined4 *)(self + 0x14));
+  if ((void *)self[2] != (void *)0x0) {
+    operator_delete((void *)self[2]);
   }
-  operator_delete_ov2(param_1,0x1b0);
-  return (undefined4 *)(param_1);
+  operator_delete_ov2(self,0x1b0);
+  return (undefined4 *)(self);
 }
 
 // ---- RoomSegmentVoronoiRandomField_vf00 @ 0x13ea60 [boundary]
-undefined4 * RoomSegmentVoronoiRandomField_vf00(undefined4 *param_1)
+undefined4 * RoomSegmentVoronoiRandomField_vf00(undefined4 *self)
 
 {
-  *param_1 = &PTR_RoomSegmentVoronoiRandomField_vf00_1_004623e8;
-  if ((void *)param_1[0x68] != (void *)0x0) {
-    operator_delete((void *)param_1[0x68]);
+  *self = &PTR_RoomSegmentVoronoiRandomField_vf00_1_004623e8;
+  if ((void *)self[0x68] != (void *)0x0) {
+    operator_delete((void *)self[0x68]);
   }
-  opencv_371c48((undefined4 *)(param_1 + 0x4c));
-  opencv_371c48((undefined4 *)(param_1 + 0x30));
-  opencv_371c48((undefined4 *)(param_1 + 0x14));
-  if ((void *)param_1[2] != (void *)0x0) {
-    operator_delete((void *)param_1[2]);
+  opencv_371c48((undefined4 *)(self + 0x4c));
+  opencv_371c48((undefined4 *)(self + 0x30));
+  opencv_371c48((undefined4 *)(self + 0x14));
+  if ((void *)self[2] != (void *)0x0) {
+    operator_delete((void *)self[2]);
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_0013eb28 @ 0x13eb28 [boundary]
-void FUN_0013eb28(int param_1,int param_2,uint param_3,int param_4,int *param_5)
+// ---- heap_adjust_peaks @ 0x13eb28 [boundary]
+void heap_adjust_peaks(int param_1,int param_2,uint param_3,int param_4,int *param_5)
 
 {
   int iVar1;
@@ -105,8 +105,8 @@ LAB_0013ebde:
   return;
 }
 
-// ---- FUN_0013ec18 @ 0x13ec18 [boundary]
-void FUN_0013ec18(int *param_1,int *param_2,int param_3,int *param_4)
+// ---- sort_peaks_introsort @ 0x13ec18 [boundary]
+void sort_peaks_introsort(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   int iVar1;
@@ -132,22 +132,22 @@ void FUN_0013ec18(int *param_1,int *param_2,int param_3,int *param_4)
         piVar3 = (__typeof__(piVar3))(param_1 + uVar7 + 0x3ffffff6);
         do {
           HintPreloadData(piVar3);
-          FUN_0013eb28((int)((int)param_1),(int)(uVar7),(uint)(uVar5),(int)(piVar3[10]),(int *)(param_4));
-          FUN_0013eb28((int)((int)param_1),(int)(uVar7 - 1),(uint)(uVar5),(int)(piVar3[9]),(int *)(param_4));
-          FUN_0013eb28((int)((int)param_1),(int)(uVar7 - 2),(uint)(uVar5),(int)(piVar3[8]),(int *)(param_4));
-          FUN_0013eb28((int)((int)param_1),(int)(uVar7 - 3),(uint)(uVar5),(int)(piVar3[7]),(int *)(param_4));
-          FUN_0013eb28((int)((int)param_1),(int)(uVar7 - 4),(uint)(uVar5),(int)(piVar3[6]),(int *)(param_4));
-          FUN_0013eb28((int)((int)param_1),(int)(uVar7 - 5),(uint)(uVar5),(int)(piVar3[5]),(int *)(param_4));
-          FUN_0013eb28((int)((int)param_1),(int)(uVar7 - 6),(uint)(uVar5),(int)(piVar3[4]),(int *)(param_4));
+          heap_adjust_peaks((int)((int)param_1),(int)(uVar7),(uint)(uVar5),(int)(piVar3[10]),(int *)(param_4));
+          heap_adjust_peaks((int)((int)param_1),(int)(uVar7 - 1),(uint)(uVar5),(int)(piVar3[9]),(int *)(param_4));
+          heap_adjust_peaks((int)((int)param_1),(int)(uVar7 - 2),(uint)(uVar5),(int)(piVar3[8]),(int *)(param_4));
+          heap_adjust_peaks((int)((int)param_1),(int)(uVar7 - 3),(uint)(uVar5),(int)(piVar3[7]),(int *)(param_4));
+          heap_adjust_peaks((int)((int)param_1),(int)(uVar7 - 4),(uint)(uVar5),(int)(piVar3[6]),(int *)(param_4));
+          heap_adjust_peaks((int)((int)param_1),(int)(uVar7 - 5),(uint)(uVar5),(int)(piVar3[5]),(int *)(param_4));
+          heap_adjust_peaks((int)((int)param_1),(int)(uVar7 - 6),(uint)(uVar5),(int)(piVar3[4]),(int *)(param_4));
           iVar1 = uVar7 - 7;
           uVar7 = uVar7 - 8;
-          FUN_0013eb28((int)((int)param_1),(int)(iVar1),(uint)(uVar5),(int)(piVar3[3]),(int *)(param_4));
+          heap_adjust_peaks((int)((int)param_1),(int)(iVar1),(uint)(uVar5),(int)(piVar3[3]),(int *)(param_4));
           piVar3 = (__typeof__(piVar3))(piVar3 + -8);
         } while (7 < uVar7);
       }
       piVar3 = (__typeof__(piVar3))(param_1 + uVar7);
       while( true ) {
-        FUN_0013eb28((int)((int)param_1),(int)(uVar7),(uint)(uVar5),(int)(*piVar3),(int *)(param_4));
+        heap_adjust_peaks((int)((int)param_1),(int)(uVar7),(uint)(uVar5),(int)(*piVar3),(int *)(param_4));
         if (uVar7 == 0) break;
         uVar7 = uVar7 - 1;
         piVar3 = (__typeof__(piVar3))(piVar3 + -1);
@@ -156,7 +156,7 @@ void FUN_0013ec18(int *param_1,int *param_2,int param_3,int *param_4)
         param_2 = (__typeof__(param_2))(param_2 + -1);
         iVar1 = *param_2;
         *param_2 = *param_1;
-        FUN_0013eb28((int)((int)param_1),(int)(0),(uint)((int)param_2 - (int)param_1 >> 2),(int)(iVar1),(int *)(param_4));
+        heap_adjust_peaks((int)((int)param_1),(int)(0),(uint)((int)param_2 - (int)param_1 >> 2),(int)(iVar1),(int *)(param_4));
       } while (7 < (int)param_2 - (int)param_1);
       return;
     }
@@ -213,14 +213,14 @@ LAB_0013ec90:
       iVar2 = piVar3[-1];
       fVar9 = *(float *)(iVar1 + *param_1 * 4);
     }
-    FUN_0013ec18((int *)(piVar4),(int *)(param_2),(int)(param_3),(int *)(param_4));
+    sort_peaks_introsort((int *)(piVar4),(int *)(param_2),(int)(param_3),(int *)(param_4));
     iVar1 = (int)piVar4 - (int)param_1;
     param_2 = (__typeof__(param_2))(piVar4);
   } while( true );
 }
 
-// ---- FUN_0013ee64 @ 0x13ee64 [boundary]
-void FUN_0013ee64(int *param_1,int *param_2,int *param_3)
+// ---- insertion_sort_peaks @ 0x13ee64 [boundary]
+void insertion_sort_peaks(int *param_1,int *param_2,int *param_3)
 
 {
   int *piVar1;
@@ -273,8 +273,8 @@ void FUN_0013ee64(int *param_1,int *param_2,int *param_3)
   return;
 }
 
-// ---- FUN_0013ef0c @ 0x13ef0c [boundary]
-void FUN_0013ef0c(int param_1,int param_2,uint param_3,undefined4 param_4,undefined4 param_5,
+// ---- heap_adjust_hypotheses @ 0x13ef0c [boundary]
+void heap_adjust_hypotheses(int param_1,int param_2,uint param_3,undefined4 param_4,undefined4 param_5,
                  undefined4 param_6,undefined4 param_7,float param_8,undefined4 param_9,
                  undefined4 param_10,undefined4 param_11)
 
@@ -390,8 +390,8 @@ LAB_0013f002:
   return;
 }
 
-// ---- FUN_0013f064 @ 0x13f064 [boundary]
-void FUN_0013f064(undefined4 *param_1,undefined4 *param_2)
+// ---- insertion_sort_hypotheses @ 0x13f064 [boundary]
+void insertion_sort_hypotheses(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -480,10 +480,10 @@ void FUN_0013f064(undefined4 *param_1,undefined4 *param_2)
   return;
 }
 
-// ---- FUN_0013f144 @ 0x13f144 [boundary]
+// ---- sort_hypotheses_introsort @ 0x13f144 [boundary]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-void FUN_0013f144(undefined4 *param_1,undefined4 *param_2,int param_3,undefined1 param_4)
+void sort_hypotheses_introsort(undefined4 *param_1,undefined4 *param_2,int param_3,undefined1 param_4)
 
 {
   undefined4 uVar1;
@@ -658,7 +658,7 @@ LAB_0013f2ac:
     puVar14 = (__typeof__(puVar14))(param_1 + (iVar17 + 0x7fffff9) * 8);
     while( true ) {
       HintPreloadData(puVar14);
-      FUN_0013ef0c((int)((int)param_1),(int)(iVar17),(uint)(iVar13 >> 5),(undefined4)(puVar14[0x38]),(undefined4)(puVar14[0x39]),(undefined4)(puVar14[0x3a]),
+      heap_adjust_hypotheses((int)((int)param_1),(int)(iVar17),(uint)(iVar13 >> 5),(undefined4)(puVar14[0x38]),(undefined4)(puVar14[0x39]),(undefined4)(puVar14[0x3a]),
                    (undefined4)(puVar14[0x3b]),BITCAST(float, puVar14[0x3c]),(undefined4)(puVar14[0x3d]),(undefined4)(puVar14[0x3e]),(undefined4)(puVar14[0x3f]));
       if (iVar17 == 0) break;
       iVar17 = iVar17 + -1;
@@ -690,14 +690,14 @@ LAB_0013f2ac:
       puVar14[0x35] = uVar9;
       puVar14[0x36] = uVar5;
       puVar14[0x37] = uVar10;
-      FUN_0013ef0c((int)((int)param_1),(int)(0),(uint)(iVar13 >> 5),(undefined4)(uVar1),(undefined4)(uVar3),(undefined4)(uVar2),(undefined4)(uVar7),fVar18,(undefined4)(uVar6),(undefined4)(uVar4),(undefined4)(uVar8));
+      heap_adjust_hypotheses((int)((int)param_1),(int)(0),(uint)(iVar13 >> 5),(undefined4)(uVar1),(undefined4)(uVar3),(undefined4)(uVar2),(undefined4)(uVar7),fVar18,(undefined4)(uVar6),(undefined4)(uVar4),(undefined4)(uVar8));
       puVar14 = (__typeof__(puVar14))(puVar14 + -8);
     } while (0x3f < iVar13);
   }
   return;
 LAB_0013f288:
   iVar13 = (int)puVar15 - (int)param_1;
-  FUN_0013f144((undefined4 *)(puVar15),(undefined4 *)(local_58),(int)(local_54),(undefined1)(param_4));
+  sort_hypotheses_introsort((undefined4 *)(puVar15),(undefined4 *)(local_58),(int)(local_54),(undefined1)(param_4));
   if (iVar13 < 0x220) {
     return;
   }
@@ -706,53 +706,53 @@ LAB_0013f288:
   goto LAB_0013f170;
 }
 
-// ---- FUN_0013f3e4 @ 0x13f3e4 [boundary]
-undefined4 * FUN_0013f3e4(undefined4 *param_1)
+// ---- HoughMatch_dtor @ 0x13f3e4 [boundary]
+undefined4 * HoughMatch_dtor(undefined4 *self)
 
 {
-  if ((void *)param_1[0x2e] != (void *)0x0) {
-    operator_delete((void *)param_1[0x2e]);
+  if ((void *)self[0x2e] != (void *)0x0) {
+    operator_delete((void *)self[0x2e]);
   }
-  if ((void *)param_1[0x2b] != (void *)0x0) {
-    operator_delete((void *)param_1[0x2b]);
+  if ((void *)self[0x2b] != (void *)0x0) {
+    operator_delete((void *)self[0x2b]);
   }
-  if ((void *)param_1[0x1d] != (void *)0x0) {
-    operator_delete((void *)param_1[0x1d]);
+  if ((void *)self[0x1d] != (void *)0x0) {
+    operator_delete((void *)self[0x1d]);
   }
-  if ((void *)param_1[0x1a] != (void *)0x0) {
-    operator_delete((void *)param_1[0x1a]);
+  if ((void *)self[0x1a] != (void *)0x0) {
+    operator_delete((void *)self[0x1a]);
   }
-  if ((void *)param_1[0x17] != (void *)0x0) {
-    operator_delete((void *)param_1[0x17]);
+  if ((void *)self[0x17] != (void *)0x0) {
+    operator_delete((void *)self[0x17]);
   }
-  if ((void *)param_1[0xc] != (void *)0x0) {
-    operator_delete((void *)param_1[0xc]);
+  if ((void *)self[0xc] != (void *)0x0) {
+    operator_delete((void *)self[0xc]);
   }
-  if ((void *)param_1[9] != (void *)0x0) {
-    operator_delete((void *)param_1[9]);
+  if ((void *)self[9] != (void *)0x0) {
+    operator_delete((void *)self[9]);
   }
-  if ((void *)param_1[6] != (void *)0x0) {
-    operator_delete((void *)param_1[6]);
+  if ((void *)self[6] != (void *)0x0) {
+    operator_delete((void *)self[6]);
   }
-  if ((void *)param_1[3] != (void *)0x0) {
-    operator_delete((void *)param_1[3]);
+  if ((void *)self[3] != (void *)0x0) {
+    operator_delete((void *)self[3]);
   }
-  if ((void *)*param_1 != (void *)0x0) {
-    operator_delete((void *)*param_1);
+  if ((void *)*self != (void *)0x0) {
+    operator_delete((void *)*self);
   }
-  return (undefined4 *)(param_1);
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_0013f440 @ 0x13f440 [boundary]
-void FUN_0013f440(int param_1)
+// ---- HoughMatch_clear_hypotheses @ 0x13f440 [boundary]
+void HoughMatch_clear_hypotheses(int self)
 
 {
-  *(undefined4 *)(param_1 + 0xbc) = *(undefined4 *)(param_1 + 0xb8);
+  *(undefined4 *)(self + 0xbc) = *(undefined4 *)(self + 0xb8);
   return;
 }
 
-// ---- FUN_0013f44c @ 0x13f44c [anchor]
-undefined4 FUN_0013f44c(int *param_1,undefined4 *param_2,undefined4 *param_3,int *param_4)
+// ---- HoughMatch_get_rotate_size @ 0x13f44c [anchor]
+undefined4 HoughMatch_get_rotate_size(int *self,undefined4 *param_2,undefined4 *param_3,int *param_4)
 
 {
   ostream *poVar1;
@@ -768,21 +768,21 @@ undefined4 FUN_0013f44c(int *param_1,undefined4 *param_2,undefined4 *param_3,int
   undefined4 uVar10;
   float fVar11;
   undefined4 uVar12;
-  undefined4 auStack_28 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_28),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x108));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"hough_match: MapId ",0x13);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,", Get Rotate Size",0x11);
-  ceres_24ff84((undefined4 *)(auStack_28));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   iVar2 = *param_4 * 4;
-  fVar11 = BITCAST(float, VCVT_S32_TO_F32(param_1[0x14],(byte)(in_fpscr >> 0x16) & 3));
-  fVar4 = BITCAST(float, VCVT_S32_TO_F32(param_1[0x13],(byte)(in_fpscr >> 0x16) & 3));
-  fVar8 = ABS(*(float *)(*param_1 + iVar2));
-  fVar9 = ABS(*(float *)(param_1[3] + iVar2));
+  fVar11 = BITCAST(float, VCVT_S32_TO_F32(self[0x14],(byte)(in_fpscr >> 0x16) & 3));
+  fVar4 = BITCAST(float, VCVT_S32_TO_F32(self[0x13],(byte)(in_fpscr >> 0x16) & 3));
+  fVar8 = ABS(*(float *)(*self + iVar2));
+  fVar9 = ABS(*(float *)(self[3] + iVar2));
   fVar3 = fVar8 * fVar11;
   fVar11 = fVar9 * fVar11;
   fVar8 = fVar8 * fVar4;
@@ -815,16 +815,16 @@ undefined4 FUN_0013f44c(int *param_1,undefined4 *param_2,undefined4 *param_3,int
     uVar12 = 0;
     break;
   default:
-    ceres_24f8a8((undefined4 *)(auStack_28),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                  ,(undefined4)(0x127));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_28)));
+    poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar1,"hough_match: MapId ",0x13);
     poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
     std____ostream_insert_char_std__char_traits_char(poVar1,", Rotate Angle ",0xf);
     poVar1 = (__typeof__(poVar1))((ostream *)std__ostream__operator(poVar1,*param_4));
     std____ostream_insert_char_std__char_traits_char(poVar1," Is Bigger Than 360",0x13);
-    ceres_24ff84((undefined4 *)(auStack_28));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     return 0;
   }
   *param_2 = uVar5;
@@ -834,9 +834,9 @@ undefined4 FUN_0013f44c(int *param_1,undefined4 *param_2,undefined4 *param_3,int
   return 1;
 }
 
-// ---- FUN_0013f5f8 @ 0x13f5f8 [anchor]
+// ---- HoughMatch_rotate_with_angle @ 0x13f5f8 [anchor]
 undefined4
-FUN_0013f5f8(int param_1,undefined4 *param_2,float *param_3,float *param_4,float *param_5,
+HoughMatch_rotate_with_angle(int self,undefined4 *param_2,float *param_3,float *param_4,float *param_5,
             int *param_6)
 
 {
@@ -885,7 +885,7 @@ FUN_0013f5f8(int param_1,undefined4 *param_2,float *param_3,float *param_4,float
   undefined4 *local_6c;
   undefined4 local_68;
   undefined4 local_64;
-  undefined4 ******local_60;
+  undefined4 ******log_msg;
   int local_5c;
   int local_58;
   int local_54;
@@ -899,28 +899,28 @@ FUN_0013f5f8(int param_1,undefined4 *param_2,float *param_3,float *param_4,float
   int *local_34;
   int local_30 [3];
   
-  ceres_24f8a8((undefined4 *)(&local_60),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x130));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_60)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"hough_match: MapId ",0x13);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
   std____ostream_insert_char_std__char_traits_char(poVar2,", Rotate With Angle ",0x14);
   std__ostream__operator(poVar2,*param_6);
-  ceres_24ff84((undefined4 *)(&local_60));
-  local_60 = (__typeof__(local_60))((undefined4 ******)0x0);
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  log_msg = (__typeof__(log_msg))((undefined4 ******)0x0);
   local_5c = 0;
   VCVT_S32_TO_F32(*param_6,(byte)(in_fpscr >> 0x16) & 3);
-  opencv_343f68((uint *)(&uStack_d0),(float *)((float *)&local_60));
+  opencv_343f68((uint *)(&uStack_d0),(float *)((float *)&log_msg));
   fVar10 = *param_4;
   fVar9 = param_4[1];
   fVar11 = *param_5;
   fVar12 = param_5[1];
   pdVar3 = (__typeof__(pdVar3))((double *)(*local_a4 + 0x10 + local_c0));
-  local_54 = *(int *)(param_1 + 0x4c);
+  local_54 = *(int *)(self + 0x4c);
   *(double *)(local_c0 + 0x10) = *(double *)(local_c0 + 0x10) + (double)fVar10;
-  local_58 = *(int *)(param_1 + 0x50);
-  local_50 = *(int *)(param_1 + 0x18);
+  local_58 = *(int *)(self + 0x50);
+  local_50 = *(int *)(self + 0x18);
   *pdVar3 = *pdVar3 + (double)fVar9;
   local_44 = local_54 * local_58 + local_50;
   *param_5 = fVar11 + fVar10;
@@ -942,7 +942,7 @@ FUN_0013f5f8(int param_1,undefined4 *param_2,float *param_3,float *param_4,float
   local_4c = (__typeof__(local_4c))((int *)0x0);
   local_3c = 0;
   local_38 = (__typeof__(local_38))(&local_58);
-  local_60 = (__typeof__(local_60))((undefined4 ******)0x42ff4000);
+  log_msg = (__typeof__(log_msg))((undefined4 ******)0x42ff4000);
   local_30[1] = 1;
   local_6c = (__typeof__(local_6c))(&local_68);
   local_48 = local_50;
@@ -950,7 +950,7 @@ FUN_0013f5f8(int param_1,undefined4 *param_2,float *param_3,float *param_4,float
   local_34 = (__typeof__(local_34))(local_30);
   local_30[0] = local_54;
   opencv_2829f4((undefined4 *)(aiStack_e4),(undefined4)(&local_98));
-  opencv_29c588((undefined4)((int)extraout_d0),(undefined4)((int)((ulonglong)extraout_d0 >> 0x20)),(undefined4 *******)(&local_60),(int *)(aiStack_e4));
+  opencv_29c588((undefined4)((int)extraout_d0),(undefined4)((int)((ulonglong)extraout_d0 >> 0x20)),(undefined4 *******)(&log_msg),(int *)(aiStack_e4));
   if (local_4c != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -961,7 +961,7 @@ FUN_0013f5f8(int param_1,undefined4 *param_2,float *param_3,float *param_4,float
     *local_4c = iVar5 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar5 == 1) {
-      opencv_28289c((int)((int)&local_60));
+      opencv_28289c((int)((int)&log_msg));
     }
   }
   iVar5 = 0;
@@ -986,8 +986,8 @@ FUN_0013f5f8(int param_1,undefined4 *param_2,float *param_3,float *param_4,float
   opencv_28297c((undefined4 *)(aiStack_e4),(undefined4)(&uStack_d0));
   local_114 = (int)*param_3;
   local_110 = (int)param_3[1];
-  memset(&local_60,0,0x20);
-  opencv_34e128((undefined4 *)(auStack_10c),(int *)(aiStack_f8),(undefined4 *)(aiStack_e4),(int *)(&local_114),(uint)(9),(undefined4)(0),(undefined4 *)(&local_60));
+  memset(&log_msg,0,0x20);
+  opencv_34e128((undefined4 *)(auStack_10c),(int *)(aiStack_f8),(undefined4 *)(aiStack_e4),(int *)(&local_114),(uint)(9),(undefined4)(0),(undefined4 *)(&log_msg));
   pvVar4 = (__typeof__(pvVar4))(local_80);
   __n = local_7c - (int)local_80;
   param_2[0xe] = local_90;
@@ -1073,8 +1073,8 @@ FUN_0013f5f8(int param_1,undefined4 *param_2,float *param_3,float *param_4,float
   return 1;
 }
 
-// ---- FUN_0013f914 @ 0x13f914 [anchor]
-undefined4 FUN_0013f914(undefined4 param_1,undefined4 *param_2,float *param_3)
+// ---- HoughMatch_clip @ 0x13f914 [anchor]
+undefined4 HoughMatch_clip(undefined4 param_1,undefined4 *param_2,float *param_3)
 
 {
   bool bVar1;
@@ -1123,7 +1123,7 @@ undefined4 FUN_0013f914(undefined4 param_1,undefined4 *param_2,float *param_3)
   undefined4 *local_6c;
   undefined4 local_68;
   undefined4 local_64;
-  undefined4 ******local_60;
+  undefined4 ******log_msg;
   int local_5c;
   int local_58;
   int local_54;
@@ -1137,14 +1137,14 @@ undefined4 FUN_0013f914(undefined4 param_1,undefined4 *param_2,float *param_3)
   int *local_34;
   int local_30 [3];
   
-  ceres_24f8a8((undefined4 *)(&local_60),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x143));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_60)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"hough_match: MapId ",0x13);
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
   std____ostream_insert_char_std__char_traits_char(poVar2,", Clip",6);
-  ceres_24ff84((undefined4 *)(&local_60));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   local_58 = param_2[0xe];
   local_54 = param_2[0xd];
   iVar7 = local_54;
@@ -1204,7 +1204,7 @@ undefined4 FUN_0013f914(undefined4 param_1,undefined4 *param_2,float *param_3)
   local_98 = 0x42ff0000;
   *param_3 = *param_3 - fVar18;
   param_3[1] = param_3[1] - fVar19;
-  local_60 = (__typeof__(local_60))((undefined4 ******)0x42ff4000);
+  log_msg = (__typeof__(log_msg))((undefined4 ******)0x42ff4000);
   local_64 = 0;
   local_68 = 0;
   local_8c = 0;
@@ -1226,7 +1226,7 @@ undefined4 FUN_0013f914(undefined4 param_1,undefined4 *param_2,float *param_3)
   local_34 = (__typeof__(local_34))(local_30);
   local_30[0] = local_54;
   opencv_2829f4((undefined4 *)(aiStack_ac),(undefined4)(&local_98));
-  opencv_29c588((undefined4)(extraout_s0),(undefined4)(extraout_s1),(undefined4 *******)(&local_60),(int *)(aiStack_ac));
+  opencv_29c588((undefined4)(extraout_s0),(undefined4)(extraout_s1),(undefined4 *******)(&log_msg),(int *)(aiStack_ac));
   if (local_4c != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -1237,7 +1237,7 @@ undefined4 FUN_0013f914(undefined4 param_1,undefined4 *param_2,float *param_3)
     *local_4c = iVar6 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar6 == 1) {
-      opencv_28289c((int)((int)&local_60));
+      opencv_28289c((int)((int)&log_msg));
     }
   }
   iVar6 = 0;
@@ -1261,9 +1261,9 @@ undefined4 FUN_0013f914(undefined4 param_1,undefined4 *param_2,float *param_3)
   local_b4 = iVar12 - iVar7;
   local_bc = iVar7;
   local_b8 = iVar13;
-  opencv_2846dc((uint *)((uint *)&local_60),(uint *)(&local_98),(int *)(&local_bc));
+  opencv_2846dc((uint *)((uint *)&log_msg),(uint *)(&local_98),(int *)(&local_bc));
   opencv_2829f4((undefined4 *)(aiStack_ac),(undefined4)(&local_98));
-  opencv_29c588((undefined4)(extraout_s0_00),(undefined4)(extraout_s1_00),(undefined4 *******)(&local_60),(int *)(aiStack_ac));
+  opencv_29c588((undefined4)(extraout_s0_00),(undefined4)(extraout_s1_00),(undefined4 *******)(&log_msg),(int *)(aiStack_ac));
   if (local_4c != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -1274,7 +1274,7 @@ undefined4 FUN_0013f914(undefined4 param_1,undefined4 *param_2,float *param_3)
     *local_4c = iVar7 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar7 == 1) {
-      opencv_28289c((int)((int)&local_60));
+      opencv_28289c((int)((int)&log_msg));
     }
   }
   iVar7 = 0;
@@ -1349,11 +1349,11 @@ undefined4 FUN_0013f914(undefined4 param_1,undefined4 *param_2,float *param_3)
   return 1;
 }
 
-// ---- FUN_0013fc20 @ 0x13fc20 [between]
+// ---- HoughMatch_evaluate_hypotheses @ 0x13fc20 [between]
 /* REVIEW(float-cast): pcode has 2 int->float and 0 float->int reinterpret casts; rewrote 4 and 0 */
 
 undefined4
-FUN_0013fc20(int param_1,int *param_2,float *param_3,float *param_4,undefined8 *param_5,
+HoughMatch_evaluate_hypotheses(int self,int *param_2,float *param_3,float *param_4,undefined8 *param_5,
             undefined4 *param_6)
 
 {
@@ -1750,9 +1750,9 @@ FUN_0013fc20(int param_1,int *param_2,float *param_3,float *param_4,undefined8 *
       iVar8 = iVar8 + 1;
     } while (iVar8 < local_2f4);
   }
-  pvVar2 = (__typeof__(pvVar2))(*(void **)(param_1 + 0x5c));
+  pvVar2 = (__typeof__(pvVar2))(*(void **)(self + 0x5c));
   local_260 = (__typeof__(local_260))(&local_280);
-  uVar7 = *(int *)(param_1 + 0x60) - (int)pvVar2;
+  uVar7 = *(int *)(self + 0x60) - (int)pvVar2;
   local_254 = 0;
   local_2e4 = (__typeof__(local_2e4))((int *)0x0);
   local_258 = 0;
@@ -1768,9 +1768,9 @@ FUN_0013fc20(int param_1,int *param_2,float *param_3,float *param_4,undefined8 *
   local_158 = (__typeof__(local_158))((void *)0x0);
   local_154 = (__typeof__(local_154))((void *)0x0);
   local_150 = 0;
-  iVar8 = *(int *)(param_1 + 0x94);
+  iVar8 = *(int *)(self + 0x94);
   local_288 = 0x42ff0000;
-  iVar9 = *(int *)(param_1 + 0x90);
+  iVar9 = *(int *)(self + 0x90);
   local_25c = (__typeof__(local_25c))(&local_258);
   if (uVar7 == 0) {
     local_154 = (__typeof__(local_154))((void *)0x0);
@@ -1778,19 +1778,19 @@ FUN_0013fc20(int param_1,int *param_2,float *param_3,float *param_4,undefined8 *
   }
   else {
     local_154 = (__typeof__(local_154))(operator_new(uVar7));
-    pvVar2 = (__typeof__(pvVar2))(*(void **)(param_1 + 0x5c));
-    local_310 = *(int *)(param_1 + 0x60) - (int)pvVar2;
+    pvVar2 = (__typeof__(pvVar2))(*(void **)(self + 0x5c));
+    local_310 = *(int *)(self + 0x60) - (int)pvVar2;
   }
   local_150 = (int)local_154 + uVar7;
   local_158 = (__typeof__(local_158))(local_154);
   if (local_310 != 0) {
     local_154 = (__typeof__(local_154))(memmove(local_154,pvVar2,local_310));
   }
-  pvVar2 = (__typeof__(pvVar2))(*(void **)(param_1 + 0x68));
+  pvVar2 = (__typeof__(pvVar2))(*(void **)(self + 0x68));
   local_14c = (__typeof__(local_14c))((void *)0x0);
   local_154 = (__typeof__(local_154))((void *)((int)local_154 + local_310));
   local_148 = (__typeof__(local_148))((void *)0x0);
-  uVar7 = *(int *)(param_1 + 0x6c) - (int)pvVar2;
+  uVar7 = *(int *)(self + 0x6c) - (int)pvVar2;
   local_144 = 0;
   if (uVar7 == 0) {
     local_148 = (__typeof__(local_148))((void *)0x0);
@@ -1798,19 +1798,19 @@ FUN_0013fc20(int param_1,int *param_2,float *param_3,float *param_4,undefined8 *
   }
   else {
     local_148 = (__typeof__(local_148))(operator_new(uVar7));
-    pvVar2 = (__typeof__(pvVar2))(*(void **)(param_1 + 0x68));
-    local_310 = *(int *)(param_1 + 0x6c) - (int)pvVar2;
+    pvVar2 = (__typeof__(pvVar2))(*(void **)(self + 0x68));
+    local_310 = *(int *)(self + 0x6c) - (int)pvVar2;
   }
   local_144 = (int)local_148 + uVar7;
   local_14c = (__typeof__(local_14c))(local_148);
   if (local_310 != 0) {
     local_148 = (__typeof__(local_148))(memmove(local_148,pvVar2,local_310));
   }
-  pvVar2 = (__typeof__(pvVar2))(*(void **)(param_1 + 0x74));
+  pvVar2 = (__typeof__(pvVar2))(*(void **)(self + 0x74));
   local_140 = (__typeof__(local_140))((void *)0x0);
   local_148 = (__typeof__(local_148))((void *)((int)local_148 + local_310));
   local_13c = (__typeof__(local_13c))((void *)0x0);
-  uVar7 = *(int *)(param_1 + 0x78) - (int)pvVar2;
+  uVar7 = *(int *)(self + 0x78) - (int)pvVar2;
   local_138 = 0;
   if (uVar7 == 0) {
     local_13c = (__typeof__(local_13c))((void *)0x0);
@@ -1818,25 +1818,25 @@ FUN_0013fc20(int param_1,int *param_2,float *param_3,float *param_4,undefined8 *
   }
   else {
     local_13c = (__typeof__(local_13c))(operator_new(uVar7));
-    pvVar2 = (__typeof__(pvVar2))(*(void **)(param_1 + 0x74));
-    local_310 = *(int *)(param_1 + 0x78) - (int)pvVar2;
+    pvVar2 = (__typeof__(pvVar2))(*(void **)(self + 0x74));
+    local_310 = *(int *)(self + 0x78) - (int)pvVar2;
   }
   local_138 = (int)local_13c + uVar7;
   local_140 = (__typeof__(local_140))(local_13c);
   if (local_310 != 0) {
     local_13c = (__typeof__(local_13c))(memmove(local_13c,pvVar2,local_310));
   }
-  local_134 = *(undefined4 *)(param_1 + 0x80);
-  uStack_130 = *(undefined4 *)(param_1 + 0x84);
-  local_11c = *(undefined4 *)(param_1 + 0x98);
-  local_118 = *(undefined4 *)(param_1 + 0x9c);
+  local_134 = *(undefined4 *)(self + 0x80);
+  uStack_130 = *(undefined4 *)(self + 0x84);
+  local_11c = *(undefined4 *)(self + 0x98);
+  local_118 = *(undefined4 *)(self + 0x9c);
   local_13c = (__typeof__(local_13c))((void *)((int)local_13c + local_310));
-  local_12c = *(undefined4 *)(param_1 + 0x88);
-  uStack_128 = *(undefined4 *)(param_1 + 0x8c);
+  local_12c = *(undefined4 *)(self + 0x88);
+  uStack_128 = *(undefined4 *)(self + 0x8c);
   local_c8 = CONCAT44(iVar9,iVar8);
   local_b0 = (__typeof__(local_b0))((void *)(iVar9 * iVar8 + (int)local_158));
-  local_124 = *(undefined4 *)(param_1 + 0x90);
-  uStack_120 = *(undefined4 *)(param_1 + 0x94);
+  local_124 = *(undefined4 *)(self + 0x90);
+  uStack_120 = *(undefined4 *)(self + 0x94);
   local_b8 = CONCAT44(local_b0,local_158);
   local_d0 = 0x242ff4000;
   local_c0 = ZEXT48(local_158);
@@ -2002,8 +2002,8 @@ FUN_0013fc20(int param_1,int *param_2,float *param_3,float *param_4,undefined8 *
     } while (iVar8 < local_284);
   }
   local_274 = (__typeof__(local_274))((int *)0x0);
-  FUN_0014315c((float *)((float *)&local_d0),(int *)((int *)&local_19c),(int *)((int *)&local_114));
-  uVar10 = FUN_00142b88((undefined4 *)((undefined4 *)&local_d0));
+  HoughMatch_score_with_similarity((float *)((float *)&local_d0),(int *)((int *)&local_19c),(int *)((int *)&local_114));
+  uVar10 = hypothesis_get_score((undefined4 *)((undefined4 *)&local_d0));
   if (local_70 != (void *)0x0) {
     operator_delete(local_70);
   }
@@ -2133,8 +2133,8 @@ FUN_0013fc20(int param_1,int *param_2,float *param_3,float *param_4,undefined8 *
   return uVar10;
 }
 
-// ---- FUN_00140718 @ 0x140718 [anchor]
-undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
+// ---- HoughMatch_argmax_cross_corr_1 @ 0x140718 [anchor]
+undefined4 HoughMatch_argmax_cross_corr_1(int *self,int *param_2,int param_3)
 
 {
   ostream *poVar1;
@@ -2246,7 +2246,7 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   int local_70;
   undefined1 *local_6c;
   undefined1 auStack_68 [8];
-  undefined4 ******local_60;
+  undefined4 ******log_msg;
   int local_5c;
   int local_58;
   int local_54;
@@ -2260,22 +2260,22 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   int *local_34;
   int local_30 [3];
   
-  ceres_24f8a8((undefined4 *)(&local_60),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x180));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)&local_60)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"hough_match: MapId ",0x13);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,", Argmax Mat Cross Corr 1",0x19);
-  ceres_24ff84((undefined4 *)(&local_60));
-  iVar2 = opencv_2a4e08((uint)((param_1[0xd] + param_2[0xd]) - 1));
-  uVar3 = opencv_2a4e08((uint)((param_1[0xe] + param_2[0xe]) - 1));
-  local_54 = param_1[0xd];
-  local_50 = *param_1;
-  local_58 = param_1[0xe];
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  iVar2 = opencv_2a4e08((uint)((self[0xd] + param_2[0xd]) - 1));
+  uVar3 = opencv_2a4e08((uint)((self[0xe] + param_2[0xe]) - 1));
+  local_54 = self[0xd];
+  local_50 = *self;
+  local_58 = self[0xe];
   local_44 = local_54 * local_58 + local_50;
   local_188 = (__typeof__(local_188))(&local_1a8);
-  local_60 = (__typeof__(local_60))((undefined4 ******)0x42ff4000);
+  log_msg = (__typeof__(log_msg))((undefined4 ******)0x42ff4000);
   local_17c = 0;
   local_180 = 0;
   local_1a4 = 0;
@@ -2299,7 +2299,7 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   local_34 = (__typeof__(local_34))(local_30);
   local_30[0] = local_54;
   opencv_2829f4((undefined4 *)(&local_98),(undefined4)(&local_1b0));
-  opencv_27e9d8((undefined4)(0),(undefined4)(0x3ff00000),(undefined4 *******)(&local_60),(int *)((int *)&local_98),(uint)(5));
+  opencv_27e9d8((undefined4)(0),(undefined4)(0x3ff00000),(undefined4 *******)(&log_msg),(int *)((int *)&local_98),(uint)(5));
   if (local_4c != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -2310,7 +2310,7 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
     *local_4c = iVar5 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar5 == 1) {
-      opencv_28289c((int)((int)&local_60));
+      opencv_28289c((int)((int)&log_msg));
     }
   }
   iVar5 = 0;
@@ -2373,7 +2373,7 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
     } while (local_194 != pfVar8);
   }
   uVar11 = (uint)local_1b0 & 0xfff;
-  memset(&local_60,0,0x20);
+  memset(&log_msg,0,0x20);
   local_144 = 0;
   local_148 = 0;
   local_16c = 0;
@@ -2391,14 +2391,14 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   local_1bc = iVar2;
   local_14c = (__typeof__(local_14c))(&local_148);
   opencv_284354((uint *)(&local_178),(uint)(2),(uint *)(&local_1c0),(uint)(uVar11));
-  opencv_29c3c0((uint *)(&local_178),(int *)((int *)&local_60));
+  opencv_29c3c0((uint *)(&local_178),(int *)((int *)&log_msg));
   local_90 = local_1a4;
   local_8c = local_1a8;
   local_98 = 0;
   local_94 = 0;
   opencv_2846dc((uint *)(&local_140),(uint *)(&local_178),(int *)((int *)&local_98));
-  opencv_282bc8((undefined4 *)(&local_60),(undefined4)(&local_140));
-  opencv_29c588((undefined4)((int)extraout_d0),(undefined4)((int)((ulonglong)extraout_d0 >> 0x20)),(undefined4 *******)(&local_1b0),(int *)((int *)&local_60));
+  opencv_282bc8((undefined4 *)(&log_msg),(undefined4)(&local_140));
+  opencv_29c588((undefined4)((int)extraout_d0),(undefined4)((int)((ulonglong)extraout_d0 >> 0x20)),(undefined4 *******)(&local_1b0),(int *)((int *)&log_msg));
   if (local_12c != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -2460,7 +2460,7 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   local_58 = param_2[0xe];
   local_44 = local_54 * local_58 + local_50;
   local_108 = (__typeof__(local_108))((undefined4 ******)0x42ff0000);
-  local_60 = (__typeof__(local_60))((undefined4 ******)0x42ff4000);
+  log_msg = (__typeof__(log_msg))((undefined4 ******)0x42ff4000);
   local_19c = (__typeof__(local_19c))((int *)0x0);
   local_d4 = 0;
   local_d8 = 0;
@@ -2485,7 +2485,7 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   local_34 = (__typeof__(local_34))(local_30);
   local_30[0] = local_54;
   opencv_2829f4((undefined4 *)(&local_98),(undefined4)(&local_108));
-  opencv_27e9d8((undefined4)(0),(undefined4)(0x3ff00000),(undefined4 *******)(&local_60),(int *)((int *)&local_98),(uint)(5));
+  opencv_27e9d8((undefined4)(0),(undefined4)(0x3ff00000),(undefined4 *******)(&log_msg),(int *)((int *)&local_98),(uint)(5));
   if (local_4c != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -2496,7 +2496,7 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
     *local_4c = iVar5 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar5 == 1) {
-      opencv_28289c((int)((int)&local_60));
+      opencv_28289c((int)((int)&log_msg));
     }
   }
   iVar5 = 0;
@@ -2561,10 +2561,10 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
     } while (local_ec != pfVar9);
   }
   opencv_28297c((undefined4 *)(&local_98),(undefined4)(&local_108));
-  opencv_2829f4((undefined4 *)(&local_60),(undefined4)(&local_108));
-  opencv_29da7c((undefined4 *)(&local_98),(int *)((int *)&local_60),(int)(-1));
+  opencv_2829f4((undefined4 *)(&log_msg),(undefined4)(&local_108));
+  opencv_29da7c((undefined4 *)(&local_98),(int *)((int *)&log_msg),(int)(-1));
   uVar11 = (uint)local_108 & 0xfff;
-  memset(&local_60,0,0x20);
+  memset(&log_msg,0,0x20);
   local_d0 = 0x42ff0000;
   local_a8 = (__typeof__(local_a8))(&local_c8);
   local_9c = 0;
@@ -2582,15 +2582,15 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   local_1b4 = iVar2;
   local_a4 = (__typeof__(local_a4))(&local_a0);
   opencv_284354((uint *)(&local_d0),(uint)(2),(uint *)(&local_1b8),(uint)(uVar11));
-  opencv_29c3c0((uint *)(&local_d0),(int *)((int *)&local_60));
+  opencv_29c3c0((uint *)(&local_d0),(int *)((int *)&log_msg));
   local_140 = 0;
   local_138 = local_fc;
   local_134 = local_100;
   local_13c = 0;
   opencv_2846dc((uint *)(&local_98),(uint *)(&local_d0),(int *)((int *)&local_140));
-  opencv_282bc8((undefined4 *)(&local_60),(undefined4)(&local_98));
+  opencv_282bc8((undefined4 *)(&log_msg),(undefined4)(&local_98));
   opencv_29c588((undefined4)((int)extraout_d0_00),(undefined4)((int)((ulonglong)extraout_d0_00 >> 0x20)),(undefined4 *******)(&local_108),
-                (int *)((int *)&local_60));
+                (int *)((int *)&log_msg));
   if (local_84 != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -2649,15 +2649,15 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   }
   local_f4 = (__typeof__(local_f4))((int *)0x0);
   opencv_28297c((undefined4 *)(&local_98),(undefined4)(&local_178));
-  opencv_2829f4((undefined4 *)(&local_60),(undefined4)(&local_178));
-  opencv_2a4e84((undefined4 *)(&local_98),(int *)((int *)&local_60),(uint)(0),(undefined2 *)((undefined2 *)param_1[0xe]));
+  opencv_2829f4((undefined4 *)(&log_msg),(undefined4)(&local_178));
+  opencv_2a4e84((undefined4 *)(&local_98),(int *)((int *)&log_msg),(uint)(0),(undefined2 *)((undefined2 *)self[0xe]));
   opencv_28297c((undefined4 *)(&local_98),(undefined4)(&local_d0));
-  opencv_2829f4((undefined4 *)(&local_60),(undefined4)(&local_d0));
-  opencv_2a4e84((undefined4 *)(&local_98),(int *)((int *)&local_60),(uint)(0),(undefined2 *)((undefined2 *)param_2[0xe]));
+  opencv_2829f4((undefined4 *)(&log_msg),(undefined4)(&local_d0));
+  opencv_2a4e84((undefined4 *)(&local_98),(int *)((int *)&log_msg),(uint)(0),(undefined2 *)((undefined2 *)param_2[0xe]));
   opencv_28297c((undefined4 *)(&local_140),(undefined4)(&local_178));
   opencv_28297c((undefined4 *)(&local_98),(undefined4)(&local_d0));
-  opencv_2829f4((undefined4 *)(&local_60),(undefined4)(&local_178));
-  opencv_2ab4f0((undefined4 *)(&local_140),(undefined4 *)(&local_98),(int *)((int *)&local_60),(uint)(0),(char)('\0'));
+  opencv_2829f4((undefined4 *)(&log_msg),(undefined4)(&local_178));
+  opencv_2ab4f0((undefined4 *)(&local_140),(undefined4 *)(&local_98),(int *)((int *)&log_msg),(uint)(0),(char)('\0'));
   if (local_bc != (int *)0x0) {
     DataMemoryBarrier(0x1b);
     do {
@@ -2686,15 +2686,15 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   }
   local_bc = (__typeof__(local_bc))((int *)0x0);
   opencv_28297c((undefined4 *)(&local_98),(undefined4)(&local_178));
-  opencv_2829f4((undefined4 *)(&local_60),(undefined4)(&local_178));
-  opencv_2a4e84((undefined4 *)(&local_98),(int *)((int *)&local_60),(uint)(3),(undefined2 *)(*(undefined2 **)(param_3 + 8)));
-  local_134 = param_1[0xe] + param_2[0xe] + -1;
+  opencv_2829f4((undefined4 *)(&log_msg),(undefined4)(&local_178));
+  opencv_2a4e84((undefined4 *)(&local_98),(int *)((int *)&log_msg),(uint)(3),(undefined2 *)(*(undefined2 **)(param_3 + 8)));
+  local_134 = self[0xe] + param_2[0xe] + -1;
   local_140 = 0;
-  local_138 = param_2[0xd] + param_1[0xd] + -1;
+  local_138 = param_2[0xd] + self[0xd] + -1;
   local_13c = 0;
-  opencv_2846dc((uint *)((uint *)&local_60),(uint *)(&local_178),(int *)((int *)&local_140));
+  opencv_2846dc((uint *)((uint *)&log_msg),(uint *)(&local_178),(int *)((int *)&local_140));
   opencv_2829f4((undefined4 *)(&local_98),(undefined4)(param_3));
-  opencv_29c588((undefined4)((int)extraout_d0_01),(undefined4)((int)((ulonglong)extraout_d0_01 >> 0x20)),(undefined4 *******)(&local_60),
+  opencv_29c588((undefined4)((int)extraout_d0_01),(undefined4)((int)((ulonglong)extraout_d0_01 >> 0x20)),(undefined4 *******)(&log_msg),
                 (int *)((int *)&local_98));
   if (local_4c != (int *)0x0) {
     DataMemoryBarrier(0x1b);
@@ -2706,7 +2706,7 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
     *local_4c = iVar2 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar2 == 1) {
-      opencv_28289c((int)((int)&local_60));
+      opencv_28289c((int)((int)&log_msg));
     }
   }
   iVar2 = 0;
@@ -2849,8 +2849,8 @@ undefined4 FUN_00140718(int *param_1,int *param_2,int param_3)
   return 1;
 }
 
-// ---- FUN_001411f0 @ 0x1411f0 [anchor]
-int FUN_001411f0(undefined4 param_1,int *param_2,int *param_3,float *param_4,undefined4 *param_5)
+// ---- HoughMatch_argmax_cross_corr @ 0x1411f0 [anchor]
+int HoughMatch_argmax_cross_corr(undefined4 param_1,int *param_2,int *param_3,float *param_4,undefined4 *param_5)
 
 {
   bool bVar1;
@@ -2870,8 +2870,8 @@ int FUN_001411f0(undefined4 param_1,int *param_2,int *param_3,float *param_4,und
   undefined4 uVar14;
   float fVar15;
   longlong lVar16;
-  undefined4 auStack_68 [2];
-  undefined4 local_60;
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg;
   int local_5c;
   undefined4 local_58;
   int local_54;
@@ -2886,16 +2886,16 @@ int FUN_001411f0(undefined4 param_1,int *param_2,int *param_3,float *param_4,und
   undefined4 local_30;
   undefined4 local_2c;
   
-  ceres_24f8a8((undefined4 *)(&local_60),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x1b4));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_60)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"hough_match: MapId ",0x13);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long((ulong)poVar3));
   std____ostream_insert_char_std__char_traits_char(poVar3,", Argmax Mat Cross Corr",0x17);
-  ceres_24ff84((undefined4 *)(&local_60));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
   local_38 = (__typeof__(local_38))(&local_58);
-  local_60 = 0x42ff0000;
+  log_msg = 0x42ff0000;
   local_2c = 0;
   local_30 = 0;
   local_54 = 0;
@@ -2908,16 +2908,16 @@ int FUN_001411f0(undefined4 param_1,int *param_2,int *param_3,float *param_4,und
   local_4c = (__typeof__(local_4c))((int *)0x0);
   local_3c = 0;
   local_34 = (__typeof__(local_34))(&local_30);
-  iVar4 = FUN_00140718((int *)(param_2),(int *)(param_3),(int)((int)&local_60));
+  iVar4 = HoughMatch_argmax_cross_corr_1((int *)(param_2),(int *)(param_3),(int)((int)&log_msg));
   if (iVar4 != 0) {
-    ceres_24f8a8((undefined4 *)(auStack_68),
+    glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                  ,(undefined4)(0x1b9));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_68)));
+    poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
     std____ostream_insert_char_std__char_traits_char(poVar3,"hough_match: MapId ",0x13);
     poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long((ulong)poVar3));
     std____ostream_insert_char_std__char_traits_char(poVar3,", Argmax Mat Cross Corr 2",0x19);
-    ceres_24ff84((undefined4 *)(auStack_68));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_2));
     iVar5 = local_54;
     pfVar7 = (__typeof__(pfVar7))(local_48);
     if (local_48 != local_44) {
@@ -2955,7 +2955,7 @@ int FUN_001411f0(undefined4 param_1,int *param_2,int *param_3,float *param_4,und
     *local_4c = iVar5 + -1;
     DataMemoryBarrier(0x1b);
     if (iVar5 == 1) {
-      opencv_28289c((int)((int)&local_60));
+      opencv_28289c((int)((int)&log_msg));
     }
   }
   iVar5 = 0;
@@ -2978,8 +2978,8 @@ int FUN_001411f0(undefined4 param_1,int *param_2,int *param_3,float *param_4,und
   return iVar4;
 }
 
-// ---- FUN_001413e4 @ 0x1413e4 [between]
-void FUN_001413e4(undefined4 *param_1,int *param_2,float *param_3,int *param_4,undefined4 *param_5,
+// ---- HoughMatch_make_pose @ 0x1413e4 [between]
+void HoughMatch_make_pose(undefined4 *self,int *param_2,float *param_3,int *param_4,undefined4 *param_5,
                  int param_6,undefined4 param_7)
 
 {
@@ -3014,19 +3014,19 @@ void FUN_001413e4(undefined4 *param_1,int *param_2,float *param_3,int *param_4,u
   fVar4 = *(float *)(param_6 + 0x2c);
   fVar9 = BITCAST(float, param_2[0x2a]);
   uVar1 = *param_5;
-  param_1[5] = fVar7;
-  param_1[7] = iVar2;
-  param_1[6] = fVar8;
-  *param_1 = param_7;
-  param_1[1] = ((fVar14 * fVar6 + fVar10 * fVar5 + fVar7) - fVar4) * fVar11;
-  param_1[2] = -(((fVar8 - (fVar10 * fVar6 - fVar14 * fVar5)) - (fVar12 - fVar13)) * fVar11);
-  param_1[4] = uVar1;
-  param_1[3] = fVar9 + fVar3 * 0.017453292;
+  self[5] = fVar7;
+  self[7] = iVar2;
+  self[6] = fVar8;
+  *self = param_7;
+  self[1] = ((fVar14 * fVar6 + fVar10 * fVar5 + fVar7) - fVar4) * fVar11;
+  self[2] = -(((fVar8 - (fVar10 * fVar6 - fVar14 * fVar5)) - (fVar12 - fVar13)) * fVar11);
+  self[4] = uVar1;
+  self[3] = fVar9 + fVar3 * 0.017453292;
   return;
 }
 
-// ---- FUN_001414b8 @ 0x1414b8 [anchor]
-undefined4 FUN_001414b8(undefined4 param_1,int *param_2,int *param_3)
+// ---- HoughMatch_binarize @ 0x1414b8 [anchor]
+undefined4 HoughMatch_binarize(undefined4 param_1,int *param_2,int *param_3)
 
 {
   ostream *poVar1;
@@ -3036,19 +3036,19 @@ undefined4 FUN_001414b8(undefined4 param_1,int *param_2,int *param_3)
   byte *pbVar5;
   byte *pbVar6;
   int iVar7;
-  undefined4 auStack_20 [2];
+  undefined4 log_msg [2];
   
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x7e));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"hough_match: MapId ",0x13);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,", Binarizate",0xc);
-  ceres_24ff84((undefined4 *)(auStack_20));
-  FUN_0002dc6c((int *)(param_3),(int *)(param_2));
-  FUN_0002dc6c((int *)(param_3 + 3),(int *)(param_2 + 3));
-  FUN_0002dc6c((int *)(param_3 + 6),(int *)(param_2 + 6));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
+  vector_realloc_insert_2dc6c((int *)(param_3),(int *)(param_2));
+  vector_realloc_insert_2dc6c((int *)(param_3 + 3),(int *)(param_2 + 3));
+  vector_realloc_insert_2dc6c((int *)(param_3 + 6),(int *)(param_2 + 6));
   iVar3 = param_2[0xd];
   pbVar5 = (__typeof__(pbVar5))((byte *)*param_3);
   param_3[9] = param_2[9];
@@ -3085,20 +3085,20 @@ undefined4 FUN_001414b8(undefined4 param_1,int *param_2,int *param_3)
       return 1;
     }
   }
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x89));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"hough_match: MapId ",0x13);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char
             (poVar1,", Binarizate, Local Map Is Not Clear",0x24);
-  ceres_24ff84((undefined4 *)(auStack_20));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   return 0;
 }
 
-// ---- FUN_001415d4 @ 0x1415d4 [between]
-void FUN_001415d4(int *param_1,undefined4 *param_2)
+// ---- vector_hypothesis_push_back @ 0x1415d4 [between]
+void vector_hypothesis_push_back(int *param_1,undefined4 *param_2)
 
 {
   void *__dest;
@@ -3164,8 +3164,8 @@ LAB_0014163c:
   return;
 }
 
-// ---- FUN_00141668 @ 0x141668 [between]
-undefined4 * FUN_00141668(undefined4 *param_1,int param_2)
+// ---- HoughMatch_sort_hypotheses @ 0x141668 [between]
+undefined4 * HoughMatch_sort_hypotheses(undefined4 *self,int param_2)
 
 {
   undefined4 *puVar1;
@@ -3189,13 +3189,13 @@ undefined4 * FUN_00141668(undefined4 *param_1,int param_2)
   puVar13 = (__typeof__(puVar13))(*(undefined4 **)(param_2 + 0xbc));
   puVar12 = (__typeof__(puVar12))(puVar10);
   if (puVar13 != puVar10) {
-    FUN_0013f144((undefined4 *)(puVar10),(undefined4 *)(puVar13),(int)((0x1f - LZCOUNT((int)puVar13 - (int)puVar10 >> 5)) * 2),(undefined1)(0));
+    sort_hypotheses_introsort((undefined4 *)(puVar10),(undefined4 *)(puVar13),(int)((0x1f - LZCOUNT((int)puVar13 - (int)puVar10 >> 5)) * 2),(undefined1)(0));
     if ((int)puVar13 - (int)puVar10 < 0x220) {
-      FUN_0013f064((undefined4 *)(puVar10),(undefined4 *)(puVar13));
+      insertion_sort_hypotheses((undefined4 *)(puVar10),(undefined4 *)(puVar13));
     }
     else {
       puVar12 = (__typeof__(puVar12))(puVar10 + 0x80);
-      FUN_0013f064((undefined4 *)(puVar10),(undefined4 *)(puVar12));
+      insertion_sort_hypotheses((undefined4 *)(puVar10),(undefined4 *)(puVar12));
       if (puVar13 != puVar12) {
         puVar10 = (__typeof__(puVar10))(puVar10 + 0x78);
         do {
@@ -3245,34 +3245,34 @@ undefined4 * FUN_00141668(undefined4 *param_1,int param_2)
   }
   uVar11 = (int)puVar12 - (int)puVar10;
   if ((uint)((int)uVar11 >> 5) < 6) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
+    *self = 0;
+    self[1] = 0;
+    self[2] = 0;
     __dest = (__typeof__(__dest))((void *)0x0);
     if ((int)uVar11 >> 5 == 0) goto LAB_00141752;
   }
   else {
     *(undefined4 **)(param_2 + 0xbc) = (__typeof__(*(undefined4 **)(param_2 + 0xbc)))(puVar10 + 0x28);
     uVar11 = 0xa0;
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
+    *self = 0;
+    self[1] = 0;
+    self[2] = 0;
   }
   __dest = (__typeof__(__dest))(operator_new(uVar11));
 LAB_00141752:
-  *param_1 = __dest;
-  param_1[2] = uVar11 + (int)__dest;
-  param_1[1] = __dest;
+  *self = __dest;
+  self[2] = uVar11 + (int)__dest;
+  self[1] = __dest;
   uVar11 = *(int *)(param_2 + 0xbc) - (int)*(void **)(param_2 + 0xb8);
   if (uVar11 >> 5 != 0) {
     __dest = (__typeof__(__dest))(memmove(__dest,*(void **)(param_2 + 0xb8),uVar11));
   }
-  param_1[1] = (int)__dest + uVar11;
-  return (undefined4 *)(param_1);
+  self[1] = (int)__dest + uVar11;
+  return (undefined4 *)(self);
 }
 
-// ---- FUN_001417a4 @ 0x1417a4 [between]
-void FUN_001417a4(int *param_1)
+// ---- HoughMatch_build_sincos_table @ 0x1417a4 [between]
+void HoughMatch_build_sincos_table(int *self)
 
 {
   uint uVar1;
@@ -3290,23 +3290,23 @@ void FUN_001417a4(int *param_1)
   float local_30;
   float local_2c;
   
-  uVar1 = param_1[1] - *param_1 >> 2;
+  uVar1 = self[1] - *self >> 2;
   if (uVar1 < 0x168) {
-    FUN_0005420c((int *)(param_1),(uint)(0x168 - uVar1));
+    vector_float_default_append_2((int *)(self),(uint)(0x168 - uVar1));
   }
   else if (uVar1 != 0x168) {
-    param_1[1] = *param_1 + 0x5a0;
+    self[1] = *self + 0x5a0;
   }
-  iVar4 = param_1[3];
-  uVar1 = param_1[4] - iVar4 >> 2;
+  iVar4 = self[3];
+  uVar1 = self[4] - iVar4 >> 2;
   if (uVar1 < 0x168) {
-    FUN_0005420c((int *)(param_1 + 3),(uint)(0x168 - uVar1));
-    iVar4 = param_1[3];
+    vector_float_default_append_2((int *)(self + 3),(uint)(0x168 - uVar1));
+    iVar4 = self[3];
   }
   else if (uVar1 != 0x168) {
-    param_1[4] = iVar4 + 0x5a0;
+    self[4] = iVar4 + 0x5a0;
   }
-  iVar8 = *param_1;
+  iVar8 = *self;
   iVar6 = 0;
   fVar11 = 0.0;
   fVar2 = 1.0;
@@ -3370,8 +3370,8 @@ void FUN_001417a4(int *param_1)
   return;
 }
 
-// ---- FUN_00141988 @ 0x141988 [anchor]
-undefined4 FUN_00141988(int param_1,int *param_2,int *param_3)
+// ---- HoughMatch_linear_cross_correlation @ 0x141988 [anchor]
+undefined4 HoughMatch_linear_cross_correlation(int self,int *param_2,int *param_3)
 
 {
   ostream *poVar1;
@@ -3394,21 +3394,21 @@ undefined4 FUN_00141988(int param_1,int *param_2,int *param_3)
   bool bVar17;
   float fVar18;
   float fVar19;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0xdc));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"hough_match: MapId ",0x13);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,", Linear Cross Corroation",0x19);
-  ceres_24ff84((undefined4 *)(auStack_30));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   __s = (__typeof__(__s))((float *)*param_3);
   pfVar5 = (__typeof__(pfVar5))((float *)param_3[1]);
   uVar3 = (int)pfVar5 - (int)__s >> 2;
   if (uVar3 < 0x168) {
-    FUN_0005420c((int *)(param_3),(uint)(0x168 - uVar3));
+    vector_float_default_append_2((int *)(param_3),(uint)(0x168 - uVar3));
     pfVar5 = (__typeof__(pfVar5))((float *)param_3[1]);
     __s = (__typeof__(__s))((float *)*param_3);
   }
@@ -3419,7 +3419,7 @@ undefined4 FUN_00141988(int param_1,int *param_2,int *param_3)
   if (pfVar5 != __s) {
     memset(__s,0,((int)pfVar5 - (int)(__s + 1) & 0xfffffffcU) + 4);
   }
-  iVar11 = *(int *)(param_1 + 0xac);
+  iVar11 = *(int *)(self + 0xac);
   iVar4 = *param_2;
   iVar15 = 0;
   do {
@@ -3534,8 +3534,8 @@ undefined4 FUN_00141988(int param_1,int *param_2,int *param_3)
   return 1;
 }
 
-// ---- FUN_00141bd8 @ 0x141bd8 [anchor]
-undefined4 FUN_00141bd8(undefined4 param_1,int *param_2,int *param_3)
+// ---- HoughMatch_lcc_local_max @ 0x141bd8 [anchor]
+undefined4 HoughMatch_lcc_local_max(undefined4 param_1,int *param_2,int *param_3)
 
 {
   ostream *poVar1;
@@ -3555,44 +3555,44 @@ undefined4 FUN_00141bd8(undefined4 param_1,int *param_2,int *param_3)
   bool bVar14;
   float fVar15;
   longlong lVar16;
-  int local_38 [3];
+  int log_msg [3];
   
-  ceres_24f8a8((undefined4 *)(local_38),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0xeb));
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_38)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"hough_match: MapId ",0x13);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,", Lcc Local Max",0xf);
-  ceres_24ff84((undefined4 *)(local_38));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   iVar8 = *param_2;
-  local_38[0] = 0;
+  log_msg[0] = 0;
   piVar10 = (__typeof__(piVar10))((int *)param_3[1]);
   iVar3 = param_2[1] - iVar8 >> 2;
   if (0 < iVar3) {
     while( true ) {
-      iVar11 = local_38[0];
-      a = local_38[0] + 1;
-      fVar15 = *(float *)(iVar8 + local_38[0] * 4);
+      iVar11 = log_msg[0];
+      a = log_msg[0] + 1;
+      fVar15 = *(float *)(iVar8 + log_msg[0] * 4);
       lVar16 = __aeabi_idivmod(a,iVar3);
       if ((*(float *)(iVar8 + (int)((ulonglong)lVar16 >> 0x20) * 4) < fVar15) &&
          (lVar16 = __aeabi_idivmod(iVar11 + -1 + iVar3,iVar3),
          *(float *)(iVar8 + (int)((ulonglong)lVar16 >> 0x20) * 4) < fVar15)) {
         if ((int *)param_3[2] == piVar10) {
-          FUN_0004f1b8((int *)(param_3),(undefined4 *)(local_38));
+          vector_int_push_back_2((int *)(param_3),(undefined4 *)(log_msg));
           piVar10 = (__typeof__(piVar10))((int *)param_3[1]);
-          a = local_38[0] + 1;
+          a = log_msg[0] + 1;
         }
         else {
           if (piVar10 != (int *)0x0) {
             *piVar10 = iVar11;
-            a = local_38[0] + 1;
+            a = log_msg[0] + 1;
           }
           piVar10 = (__typeof__(piVar10))(piVar10 + 1);
           param_3[1] = (int)piVar10;
         }
       }
-      local_38[0] = a;
+      log_msg[0] = a;
       if (iVar3 <= a) break;
       iVar8 = *param_2;
     }
@@ -3600,24 +3600,24 @@ undefined4 FUN_00141bd8(undefined4 param_1,int *param_2,int *param_3)
   piVar9 = (__typeof__(piVar9))((int *)*param_3);
   uVar7 = (int)piVar10 - (int)piVar9 >> 2;
   if (uVar7 == 0) {
-    ceres_24f8a8((undefined4 *)(local_38),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                  ,(undefined4)(0xf7));
-    poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)local_38)));
+    poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar1,"hough_match: MapId ",0x13);
     poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
     std____ostream_insert_char_std__char_traits_char(poVar1,", Lcc Local Max Length Is 0",0x1b);
-    ceres_24ff84((undefined4 *)(local_38));
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     return 0;
   }
   if (piVar9 != piVar10) {
-    FUN_0013ec18((int *)(piVar9),(int *)(piVar10),(int)((0x1f - LZCOUNT(uVar7)) * 2),(int *)(param_2));
+    sort_peaks_introsort((int *)(piVar9),(int *)(piVar10),(int)((0x1f - LZCOUNT(uVar7)) * 2),(int *)(param_2));
     if ((int)piVar10 - (int)piVar9 < 0x44) {
-      FUN_0013ee64((int *)(piVar9),(int *)(piVar10),(int *)(param_2));
+      insertion_sort_peaks((int *)(piVar9),(int *)(piVar10),(int *)(param_2));
     }
     else {
       piVar2 = (__typeof__(piVar2))(piVar9 + 0x10);
-      FUN_0013ee64((int *)(piVar9),(int *)(piVar2),(int *)(param_2));
+      insertion_sort_peaks((int *)(piVar9),(int *)(piVar2),(int *)(param_2));
       if (piVar2 != piVar10) {
         iVar3 = *param_2;
         piVar9 = (__typeof__(piVar9))(piVar9 + 0xf);
@@ -3673,7 +3673,7 @@ joined_r0x00141d82:
     bVar13 = uVar7 == uVar4;
     if (!bVar14) {
 LAB_00141e00:
-      FUN_000520a4((int *)(param_3),(uint)(uVar4 - uVar7));
+      vector_int_default_append((int *)(param_3),(uint)(uVar4 - uVar7));
       return 1;
     }
 LAB_00141dcc:
@@ -3685,14 +3685,14 @@ LAB_00141dcc:
   return 1;
 }
 
-// ---- FUN_00141e70 @ 0x141e70 [anchor]
-undefined4 FUN_00141e70(int *param_1,int *param_2,int *param_3)
+// ---- HoughMatch_hough_transform @ 0x141e70 [anchor]
+undefined4 HoughMatch_hough_transform(int *self,int *param_2,int *param_3)
 
 {
   int *piVar1;
   undefined4 *puVar2;
   ostream *poVar3;
-  float *__s;
+  float *new_obj;
   int *piVar4;
   float *pfVar5;
   uint uVar6;
@@ -3733,22 +3733,22 @@ undefined4 FUN_00141e70(int *param_1,int *param_2,int *param_3)
   int *local_58;
   undefined4 local_54;
   undefined4 local_50;
-  undefined4 *local_4c;
+  undefined4 *log_msg;
   int local_48;
   int *local_44;
   undefined4 local_40;
   undefined4 local_3c;
   
-  ceres_24f8a8((undefined4 *)(&local_4c),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x91));
-  poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)&local_4c)));
+  poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar3,"hough_match: MapId ",0x13);
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_unsigned_long((ulong)poVar3));
   std____ostream_insert_char_std__char_traits_char(poVar3,", Hough Tranform",0x10);
-  ceres_24ff84((undefined4 *)(&local_4c));
-  if (((uint)(param_1[1] - *param_1) >> 2 == 0) || ((uint)(param_1[4] - param_1[3]) >> 2 == 0)) {
-    FUN_001417a4((int *)(param_1));
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  if (((uint)(self[1] - *self) >> 2 == 0) || ((uint)(self[4] - self[3]) >> 2 == 0)) {
+    HoughMatch_build_sincos_table((int *)(self));
   }
   local_6c = (__typeof__(local_6c))((int *)0x0);
   local_68 = (__typeof__(local_68))((int *)0x0);
@@ -3781,10 +3781,10 @@ LAB_00141f38:
             puVar2 = (__typeof__(puVar2))((undefined4 *)((int)puVar13 + 1));
             if (puVar12 == (undefined4 *)((int)puVar13 + 1)) goto LAB_00141f68;
           }
-          local_4c = (__typeof__(local_4c))(puVar13);
+          log_msg = (__typeof__(log_msg))(puVar13);
           local_48 = iVar16;
           if (local_68 == local_64) {
-            FUN_0012e7c0((undefined4 *)(&local_6c),(undefined4 *)(&local_4c),(undefined4)(local_64),(undefined4)(local_68));
+            vector_point_realloc_insert_6((undefined4 *)(&local_6c),(undefined4 *)(&log_msg),(undefined4)(local_64),(undefined4)(local_68));
             goto LAB_00141f38;
           }
           if (local_68 != (int *)0x0) {
@@ -3805,7 +3805,7 @@ LAB_00141f68:
   uVar15 = iVar17 * 2 + 1;
   uVar6 = param_3[1] - iVar16 >> 2;
   if (uVar6 < 0x168) {
-    FUN_0005420c((int *)(param_3),(uint)(0x168 - uVar6));
+    vector_float_default_append_2((int *)(param_3),(uint)(0x168 - uVar6));
   }
   else {
     piVar4 = (__typeof__(piVar4))((int *)(param_3[1] - iVar16));
@@ -3821,15 +3821,15 @@ LAB_00141f68:
                     /* WARNING: Subroutine does not return */
     std____throw_bad_alloc();
   }
-  __s = (__typeof__(__s))(operator_new(uVar15 * 4));
-  pfVar7 = (__typeof__(pfVar7))(__s + uVar15);
-  memset(__s,0,uVar15 * 4);
+  new_obj = (__typeof__(new_obj))(operator_new(uVar15 * 4));
+  pfVar7 = (__typeof__(pfVar7))(new_obj + uVar15);
+  memset(new_obj,0,uVar15 * 4);
   piVar1 = (__typeof__(piVar1))(local_68);
   piVar4 = (__typeof__(piVar4))(local_6c);
-  pfVar20 = (__typeof__(pfVar20))(__s + uVar15);
+  pfVar20 = (__typeof__(pfVar20))(new_obj + uVar15);
   pfVar8 = (__typeof__(pfVar8))(pfVar20 + -7);
-  bVar26 = __s + 1 <= pfVar8;
-  bVar24 = pfVar8 == __s + 1;
+  bVar26 = new_obj + 1 <= pfVar8;
+  bVar24 = pfVar8 == new_obj + 1;
   if (bVar26 && !bVar24) {
     bVar26 = (float *)0x1a < pfVar20;
     bVar24 = pfVar20 == (float *)0x1b;
@@ -3844,21 +3844,21 @@ LAB_00141f68:
     bVar25 = piVar10 == piVar9;
   }
   do {
-    if (__s == pfVar7) {
+    if (new_obj == pfVar7) {
       if (piVar4 != piVar1) goto LAB_0014202a;
       fVar28 = 0.0;
       pfVar20 = (__typeof__(pfVar20))((float *)(*param_3 + local_a4));
     }
     else {
-      memset(__s,0,uVar15 * 4);
+      memset(new_obj,0,uVar15 * 4);
       if (piVar4 == piVar1) {
         pfVar20 = (__typeof__(pfVar20))((float *)(*param_3 + local_a4));
       }
       else {
 LAB_0014202a:
         iVar16 = *param_2;
-        pfVar22 = (__typeof__(pfVar22))((float *)(*param_1 + local_a4));
-        pfVar20 = (__typeof__(pfVar20))((float *)(param_1[3] + local_a4));
+        pfVar22 = (__typeof__(pfVar22))((float *)(*self + local_a4));
+        pfVar20 = (__typeof__(pfVar20))((float *)(self[3] + local_a4));
         if (!bVar27 || bVar25) {
           piVar23 = (__typeof__(piVar23))(piVar4);
         }
@@ -3880,7 +3880,7 @@ LAB_0014202a:
                                                                iVar14),(byte)(in_fpscr >> 0x16) & 3))
             ;
             fVar30 = BITCAST(float, VCVT_S32_TO_F32(iVar21,(byte)(in_fpscr >> 0x16) & 3));
-            __s[(int)fVar28 + iVar17] = __s[(int)fVar28 + iVar17] + (1.0 - fVar29 * 0.0078125);
+            new_obj[(int)fVar28 + iVar17] = new_obj[(int)fVar28 + iVar17] + (1.0 - fVar29 * 0.0078125);
             fVar28 = floorf(fVar30 * *pfVar20 - fVar31 * *pfVar22);
             iVar32 = piVar18[3];
             iVar14 = piVar18[2];
@@ -3889,7 +3889,7 @@ LAB_0014202a:
                                                                iVar21),(byte)(in_fpscr >> 0x16) & 3))
             ;
             fVar30 = BITCAST(float, VCVT_S32_TO_F32(iVar14,(byte)(in_fpscr >> 0x16) & 3));
-            __s[(int)fVar28 + iVar17] = __s[(int)fVar28 + iVar17] + (1.0 - fVar29 * 0.0078125);
+            new_obj[(int)fVar28 + iVar17] = new_obj[(int)fVar28 + iVar17] + (1.0 - fVar29 * 0.0078125);
             fVar28 = floorf(fVar30 * *pfVar20 - fVar31 * *pfVar22);
             iVar33 = piVar18[5];
             iVar21 = piVar18[4];
@@ -3898,12 +3898,12 @@ LAB_0014202a:
                                                                iVar14),(byte)(in_fpscr >> 0x16) & 3))
             ;
             fVar30 = BITCAST(float, VCVT_S32_TO_F32(iVar21,(byte)(in_fpscr >> 0x16) & 3));
-            __s[(int)fVar28 + iVar17] = __s[(int)fVar28 + iVar17] + (1.0 - fVar29 * 0.0078125);
+            new_obj[(int)fVar28 + iVar17] = new_obj[(int)fVar28 + iVar17] + (1.0 - fVar29 * 0.0078125);
             fVar28 = floorf(fVar30 * *pfVar20 - fVar31 * *pfVar22);
             fVar30 = BITCAST(float, VCVT_S32_TO_F32((uint)*(byte *)(iVar33 * (int)puVar12 + iVar16 +
                                                                iVar21),(byte)(in_fpscr >> 0x16) & 3))
             ;
-            __s[(int)fVar28 + iVar17] = __s[(int)fVar28 + iVar17] + (1.0 - fVar30 * 0.0078125);
+            new_obj[(int)fVar28 + iVar17] = new_obj[(int)fVar28 + iVar17] + (1.0 - fVar30 * 0.0078125);
             piVar18 = (__typeof__(piVar18))(piVar19);
           } while (piVar19 < piVar10);
         }
@@ -3916,19 +3916,19 @@ LAB_0014202a:
           fVar28 = floorf(fVar28 * *pfVar20 - fVar30 * *pfVar22);
           fVar30 = BITCAST(float, VCVT_S32_TO_F32((uint)*(byte *)(iVar21 * (int)puVar12 + iVar16 +
                                                              iVar14),(byte)(in_fpscr >> 0x16) & 3));
-          __s[(int)fVar28 + iVar17] = __s[(int)fVar28 + iVar17] + (1.0 - fVar30 * 0.0078125);
+          new_obj[(int)fVar28 + iVar17] = new_obj[(int)fVar28 + iVar17] + (1.0 - fVar30 * 0.0078125);
           piVar23 = (__typeof__(piVar23))(piVar18);
         } while (piVar18 != piVar1);
         pfVar20 = (__typeof__(pfVar20))((float *)(*param_3 + local_a4));
-        if (__s == pfVar7) {
+        if (new_obj == pfVar7) {
           fVar28 = 0.0;
           goto LAB_001422da;
         }
       }
       fVar28 = 0.0;
-      pfVar22 = (__typeof__(pfVar22))(__s);
+      pfVar22 = (__typeof__(pfVar22))(new_obj);
       if (!bVar26 || bVar24) {
-        pfVar11 = (__typeof__(pfVar11))(__s);
+        pfVar11 = (__typeof__(pfVar11))(new_obj);
       }
       else {
         do {
@@ -3958,12 +3958,12 @@ LAB_001422da:
       local_50 = 0;
       local_40 = 0;
       local_3c = 0;
-      local_4c = (__typeof__(local_4c))(&DAT_004651c8);
+      log_msg = (__typeof__(log_msg))(&DAT_004651c8);
       local_58 = (__typeof__(local_58))(param_3);
       local_44 = (__typeof__(local_44))(param_3);
       puVar12 = (__typeof__(puVar12))(opencv_282bf4());
-      opencv_27ed60((undefined4 *)(&local_60),(int *)((int *)&local_4c),(uint)(0x20),(uint)(0xffffffff),(undefined4 *)(puVar12));
-      operator_delete(__s);
+      opencv_27ed60((undefined4 *)(&local_60),(int *)((int *)&log_msg),(uint)(0x20),(uint)(0xffffffff),(undefined4 *)(puVar12));
+      operator_delete(new_obj);
       if (local_6c != (int *)0x0) {
         operator_delete(local_6c);
       }
@@ -3972,12 +3972,12 @@ LAB_001422da:
   } while( true );
 }
 
-// ---- FUN_00142408 @ 0x142408 [anchor]
-int * FUN_00142408(int param_1,int *param_2,int *param_3,int *param_4)
+// ---- HoughMatch_compute_hypothesis @ 0x142408 [anchor]
+int * HoughMatch_compute_hypothesis(int param_1,int *param_2,int *param_3,int *param_4)
 
 {
   void *pvVar1;
-  ostream *poVar2;
+  ostream *log_stream;
   int iVar3;
   int iVar4;
   int iVar5;
@@ -3985,7 +3985,7 @@ int * FUN_00142408(int param_1,int *param_2,int *param_3,int *param_4)
   uint uVar7;
   size_t sVar8;
   int iVar9;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
   param_2[6] = 0;
   param_2[7] = 0;
@@ -4089,28 +4089,28 @@ int * FUN_00142408(int param_1,int *param_2,int *param_3,int *param_4)
   param_2[0x2e] = 0;
   param_2[0x2f] = 0;
   param_2[0x30] = 0;
-  ceres_24f8a8((undefined4 *)(auStack_30),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x1c));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
+  log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char
-            (poVar2,"hough_match: Create ComputerHypothesis",0x26);
-  ceres_24ff84((undefined4 *)(auStack_30));
+            (log_stream,"hough_match: Create ComputerHypothesis",0x26);
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   if (BITCAST(float, param_2[0x31]) < 0.0) {
     param_2[0x31] = 0x3e19999a;
   }
-  iVar3 = FUN_001414b8((undefined4)(param_2),(int *)(param_2 + 0x17),(int *)(param_2 + 6));
+  iVar3 = HoughMatch_binarize((undefined4)(param_2),(int *)(param_2 + 0x17),(int *)(param_2 + 6));
   if (iVar3 == 0) {
     return (int *)(param_2);
   }
-  FUN_00141e70((int *)(param_2),(int *)(param_2 + 6),(int *)(param_2 + 0x2b));
+  HoughMatch_hough_transform((int *)(param_2),(int *)(param_2 + 6),(int *)(param_2 + 0x2b));
   return (int *)(param_2);
 }
 
-// ---- FUN_00142634 @ 0x142634 [anchor]
+// ---- HoughMatch_compute @ 0x142634 [anchor]
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
+bool HoughMatch_compute(int *self,int *param_2,undefined4 param_3)
 
 {
   int *piVar1;
@@ -4126,9 +4126,9 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
   float afStack_12c [2];
   float afStack_124 [2];
   undefined8 uStack_11c;
-  undefined4 auStack_114 [2];
-  undefined4 auStack_10c [2];
-  undefined4 auStack_104 [2];
+  undefined4 log_msg_2 [2];
+  undefined4 log_msg_4 [2];
+  undefined4 log_msg_3 [2];
   void *local_fc;
   void *local_f8;
   undefined4 local_f4;
@@ -4155,7 +4155,7 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
   void *local_a0;
   undefined4 local_9c;
   undefined4 local_98;
-  void *local_74;
+  void *log_msg;
   undefined4 local_70;
   undefined4 local_6c;
   void *local_68;
@@ -4167,21 +4167,21 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
   undefined4 local_40;
   undefined4 local_3c;
   
-  ceres_24f8a8((undefined4 *)(&local_74),
+  glog_LogMessage_ctor((undefined4 *)(&log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                ,(undefined4)(0x2f));
-  poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_74)));
+  poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar2,"hough_match: Computer Start",0x1b);
-  ceres_24ff84((undefined4 *)(&local_74));
-  if ((uint)(param_1[0x2c] - param_1[0x2b]) >> 2 == 0) {
-    ceres_24f8a8((undefined4 *)(&local_74),
+  glog_LogMessage_dtor((undefined4 *)(&log_msg));
+  if ((uint)(self[0x2c] - self[0x2b]) >> 2 == 0) {
+    glog_LogMessage_ctor((undefined4 *)(&log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                  ,(undefined4)(0x31));
-    poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_74)));
+    poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
     std____ostream_insert_char_std__char_traits_char
               (poVar2,"hough_match: Local Hough Spectrum Empty",0x27);
     bVar6 = false;
-    ceres_24ff84((undefined4 *)(&local_74));
+    glog_LogMessage_dtor((undefined4 *)(&log_msg));
   }
   else {
     local_b8 = (__typeof__(local_b8))((void *)0x0);
@@ -4193,46 +4193,46 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
     local_a0 = (__typeof__(local_a0))((void *)0x0);
     local_9c = 0;
     local_98 = 0;
-    iVar3 = FUN_001414b8((undefined4)(param_1),(int *)(param_2),(int *)((int *)&local_b8));
+    iVar3 = HoughMatch_binarize((undefined4)(self),(int *)(param_2),(int *)((int *)&local_b8));
     bVar6 = false;
     if (iVar3 != 0) {
       local_fc = (__typeof__(local_fc))((void *)0x0);
       local_f8 = (__typeof__(local_f8))((void *)0x0);
       local_f4 = 0;
-      iVar3 = FUN_00141e70((int *)(param_1),(int *)((int *)&local_b8),(int *)((int *)&local_fc));
+      iVar3 = HoughMatch_hough_transform((int *)(self),(int *)((int *)&local_b8),(int *)((int *)&local_fc));
       bVar6 = false;
       if (iVar3 != 0) {
         local_f0 = (__typeof__(local_f0))((void *)0x0);
         local_ec = (__typeof__(local_ec))((void *)0x0);
         local_e8 = 0;
-        iVar3 = FUN_00141988((int)((int)param_1),(int *)((int *)&local_fc),(int *)((int *)&local_f0));
+        iVar3 = HoughMatch_linear_cross_correlation((int)((int)self),(int *)((int *)&local_fc),(int *)((int *)&local_f0));
         bVar6 = false;
         if (iVar3 != 0) {
           local_e4 = (__typeof__(local_e4))((int *)0x0);
           local_f8 = (__typeof__(local_f8))(local_fc);
           local_e0 = (__typeof__(local_e0))((int *)0x0);
           local_dc = 0;
-          iVar3 = FUN_00141bd8((undefined4)(param_1),(int *)((int *)&local_f0),(int *)((int *)&local_e4));
+          iVar3 = HoughMatch_lcc_local_max((undefined4)(self),(int *)((int *)&local_f0),(int *)((int *)&local_e4));
           bVar6 = false;
           if (iVar3 != 0) {
             local_ec = (__typeof__(local_ec))(local_f0);
-            ceres_24f8a8((undefined4 *)(&local_74),
+            glog_LogMessage_ctor((undefined4 *)(&log_msg),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                          ,(undefined4)(0x4b));
-            poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)&local_74)));
+            poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
             std____ostream_insert_char_std__char_traits_char
                       (poVar2,"hough_match: Computer Pose in MapId ",0x24);
             std__ostream___M_insert_unsigned_long((ulong)poVar2);
-            ceres_24ff84((undefined4 *)(&local_74));
+            glog_LogMessage_dtor((undefined4 *)(&log_msg));
             piVar1 = (__typeof__(piVar1))(local_e0);
             if (local_e0 != local_e4) {
               piVar5 = (__typeof__(piVar5))(local_e4);
               do {
                 local_134 = 0.0;
                 local_130 = 0.0;
-                iVar3 = FUN_0013f44c((int *)(param_1),(undefined4 *)(afStack_12c),(undefined4 *)(afStack_124),(int *)(piVar5));
+                iVar3 = HoughMatch_get_rotate_size((int *)(self),(undefined4 *)(afStack_12c),(undefined4 *)(afStack_124),(int *)(piVar5));
                 if (iVar3 != 0) {
-                  local_74 = (__typeof__(local_74))((void *)0x0);
+                  log_msg = (__typeof__(log_msg))((void *)0x0);
                   local_70 = 0;
                   local_6c = 0;
                   local_68 = (__typeof__(local_68))((void *)0x0);
@@ -4241,21 +4241,21 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
                   local_5c = (__typeof__(local_5c))((void *)0x0);
                   local_58 = 0;
                   local_54 = 0;
-                  iVar3 = FUN_0013f5f8((int)((int)param_1),(undefined4 *)(&local_74),(float *)(afStack_12c),(float *)(afStack_124),(float *)(&local_134),
+                  iVar3 = HoughMatch_rotate_with_angle((int)((int)self),(undefined4 *)(&log_msg),(float *)(afStack_12c),(float *)(afStack_124),(float *)(&local_134),
                                        (int *)(piVar5));
                   if ((iVar3 != 0) &&
-                     (iVar3 = FUN_0013f914((undefined4)(param_1),(undefined4 *)(&local_74),(float *)(&local_134)), iVar3 != 0)) {
-                    iVar3 = FUN_001411f0((undefined4)(param_1),(int *)((int *)&local_b8),(int *)((int *)&local_74),(float *)(&local_134),
+                     (iVar3 = HoughMatch_clip((undefined4)(self),(undefined4 *)(&log_msg),(float *)(&local_134)), iVar3 != 0)) {
+                    iVar3 = HoughMatch_argmax_cross_corr((undefined4)(self),(int *)((int *)&local_b8),(int *)((int *)&log_msg),(float *)(&local_134),
                                          (undefined4 *)((undefined4 *)&uStack_11c));
                     if (iVar3 != 0) {
                       local_d4 = BITCAST(float, VCVT_S32_TO_F32(local_3c,(byte)(in_fpscr >> 0x16) & 3));
                       local_d8 = BITCAST(float, VCVT_S32_TO_F32(local_40,(byte)(in_fpscr >> 0x16) & 3));
-                      local_138 = BITCAST(float, FUN_0013fc20((int)((int)param_1),(int *)(param_2),(float *)(&local_d8),(float *)(&local_134),
+                      local_138 = BITCAST(float, HoughMatch_evaluate_hypotheses((int)((int)self),(int *)(param_2),(float *)(&local_d8),(float *)(&local_134),
                                                       (undefined8 *)(&uStack_11c),(undefined4 *)(piVar5)));
-                      ceres_24f8a8((undefined4 *)(auStack_114),
+                      glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                                    ,(undefined4)(0x59));
-                      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_114)));
+                      poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
                       std____ostream_insert_char_std__char_traits_char
                                 (poVar2,"hough_match: MapId ",0x13);
                       poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
@@ -4269,15 +4269,15 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
                       std____ostream_insert_char_std__char_traits_char(poVar2,", Confident: ",0xd)
                       ;
                       std__ostream___M_insert_double((double)local_138);
-                      ceres_24ff84((undefined4 *)(auStack_114));
+                      glog_LogMessage_dtor((undefined4 *)(log_msg_2));
                       in_fpscr = in_fpscr & 0xfffffff;
-                      if (local_138 <= BITCAST(float, param_1[0x31])) {
-                        FUN_001413e4((undefined4 *)(&local_d8),(int *)(param_1),(float *)(&local_134),(int *)(piVar5),(undefined4 *)(&local_138),(int)((int)param_2),
+                      if (local_138 <= BITCAST(float, self[0x31])) {
+                        HoughMatch_make_pose((undefined4 *)(&local_d8),(int *)(self),(float *)(&local_134),(int *)(piVar5),(undefined4 *)(&local_138),(int)((int)param_2),
                                      (undefined4)(param_3));
-                        ceres_24f8a8((undefined4 *)(auStack_104),
+                        glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                                      ,(undefined4)(0x61));
-                        poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_104)));
+                        poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
                         std____ostream_insert_char_std__char_traits_char
                                   (poVar2,"hough_match: MapId ",0x13);
                         poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
@@ -4291,10 +4291,10 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
                         poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)local_d0));
                         std____ostream_insert_char_std__char_traits_char(poVar2,"/",1);
                         std__ostream___M_insert_double((double)local_cc);
-                        ceres_24ff84((undefined4 *)(auStack_104));
-                        pfVar4 = (__typeof__(pfVar4))((float *)param_1[0x2f]);
-                        if (pfVar4 == (float *)param_1[0x30]) {
-                          FUN_001415d4((int *)(param_1 + 0x2e),(undefined4 *)(&local_d8));
+                        glog_LogMessage_dtor((undefined4 *)(log_msg_3));
+                        pfVar4 = (__typeof__(pfVar4))((float *)self[0x2f]);
+                        if (pfVar4 == (float *)self[0x30]) {
+                          vector_hypothesis_push_back((int *)(self + 0x2e),(undefined4 *)(&local_d8));
                         }
                         else {
                           if (pfVar4 != (float *)0x0) {
@@ -4307,15 +4307,15 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
                             pfVar4[6] = fStack_c0;
                             pfVar4[7] = fStack_bc;
                           }
-                          param_1[0x2f] = (int)(pfVar4 + 8);
+                          self[0x2f] = (int)(pfVar4 + 8);
                         }
-                        FUN_0002aa44((undefined4 *)(&local_74));
+                        container_dtor_2aa44((undefined4 *)(&log_msg));
                         goto LAB_001427fa;
                       }
-                      ceres_24f8a8((undefined4 *)(auStack_10c),
+                      glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/HoughMatch.cpp")
                                    ,(undefined4)(0x5c));
-                      poVar2 = (__typeof__(poVar2))((ostream *)ceres_24ffcc((int)((int)auStack_10c)));
+                      poVar2 = (__typeof__(poVar2))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
                       std____ostream_insert_char_std__char_traits_char
                                 (poVar2,"hough_match: MapId ",0x13);
                       poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_unsigned_long((ulong)poVar2));
@@ -4323,7 +4323,7 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
                                 (poVar2,", Confident Fail With ",0x16);
                       poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double((double)local_138));
                       std__operator(poVar2,", Continue To Next Pose");
-                      ceres_24ff84((undefined4 *)(auStack_10c));
+                      glog_LogMessage_dtor((undefined4 *)(log_msg_4));
                     }
                   }
                   if (local_5c != (void *)0x0) {
@@ -4332,15 +4332,15 @@ bool FUN_00142634(int *param_1,int *param_2,undefined4 param_3)
                   if (local_68 != (void *)0x0) {
                     operator_delete(local_68);
                   }
-                  if (local_74 != (void *)0x0) {
-                    operator_delete(local_74);
+                  if (log_msg != (void *)0x0) {
+                    operator_delete(log_msg);
                   }
                 }
 LAB_001427fa:
                 piVar5 = (__typeof__(piVar5))(piVar5 + 1);
               } while (piVar1 != piVar5);
             }
-            bVar6 = param_1[0x2e] != param_1[0x2f];
+            bVar6 = self[0x2e] != self[0x2f];
           }
           if (local_e4 != (int *)0x0) {
             operator_delete(local_e4);
@@ -4368,8 +4368,8 @@ LAB_001427fa:
   return bVar6;
 }
 
-// ---- FUN_00142b88 @ 0x142b88 [boundary]
-undefined4 FUN_00142b88(undefined4 *param_1)
+// ---- hypothesis_get_score @ 0x142b88 [boundary]
+undefined4 hypothesis_get_score(undefined4 *param_1)
 
 {
   return *param_1;

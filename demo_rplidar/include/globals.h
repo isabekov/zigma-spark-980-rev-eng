@@ -80,23 +80,23 @@ extern undefined1 DAT_0045f534; /* address label referenced as data */
 extern undefined1 DAT_0045f688; /* address label referenced as data */
 extern undefined1 DAT_0045f6b8; /* address label referenced as data */
 extern undefined1 DAT_0045f6c8; /* address label referenced as data */
-extern undefined1 DAT_0045f974; /* address label referenced as data */
-extern undefined1 DAT_0045fd1c; /* address label referenced as data */
-extern undefined1 DAT_0045fe84; /* address label referenced as data */
-extern undefined1 DAT_0046010c; /* address label referenced as data */
-extern undefined1 DAT_00460214; /* address label referenced as data */
-extern undefined1 DAT_004603ac; /* address label referenced as data */
-extern undefined1 DAT_00460448; /* address label referenced as data */
-extern undefined1 DAT_004604b4; /* address label referenced as data */
-extern undefined1 DAT_004605ec; /* address label referenced as data */
-extern undefined1 DAT_00460724; /* address label referenced as data */
-extern undefined1 DAT_0046097c; /* address label referenced as data */
-extern undefined1 DAT_00460bd4; /* address label referenced as data */
-extern undefined1 DAT_00460da8; /* address label referenced as data */
-extern undefined1 DAT_00461408; /* address label referenced as data */
-extern undefined1 DAT_004615dc; /* address label referenced as data */
-extern undefined1 DAT_004617a4; /* address label referenced as data */
-extern undefined1 DAT_00461ac8; /* address label referenced as data */
+extern undefined1 find_path_response__descriptor; /* address label referenced as data */
+extern undefined1 get_center_free_position_response__descriptor; /* address label referenced as data */
+extern undefined1 get_clean_point_response__descriptor; /* address label referenced as data */
+extern undefined1 get_in_sub_region_state_response__descriptor; /* address label referenced as data */
+extern undefined1 get_last_obs_poses_response__descriptor; /* address label referenced as data */
+extern undefined1 get_lds_map_response__descriptor; /* address label referenced as data */
+extern undefined1 get_lds_position_from_node_id_request__descriptor; /* address label referenced as data */
+extern undefined1 get_lds_position_from_node_id_response__descriptor; /* address label referenced as data */
+extern undefined1 get_lds_ranges_response__descriptor; /* address label referenced as data */
+extern undefined1 get_map_type_response__descriptor; /* address label referenced as data */
+extern undefined1 get_nearby_obstacle_position_response__descriptor; /* address label referenced as data */
+extern undefined1 get_uncovered_area_response__descriptor; /* address label referenced as data */
+extern undefined1 point_xy__descriptor; /* address label referenced as data */
+extern undefined1 send_eslam_log_response__descriptor; /* address label referenced as data */
+extern undefined1 send_float_info_response__descriptor; /* address label referenced as data */
+extern undefined1 send_has_clean_info_response__descriptor; /* address label referenced as data */
+extern undefined1 set_region_wall_follow_status_response__descriptor; /* address label referenced as data */
 extern undefined1 DAT_00461bf4; /* address label referenced as data */
 extern undefined1 DAT_00461ee0; /* address label referenced as data */
 extern undefined1 DAT_00461ef4; /* address label referenced as data */
@@ -323,19 +323,19 @@ extern undefined4 DAT_00468b7c; /* 0x468b7c */
 extern undefined4 DAT_00468b80; /* 0x468b80 */
 extern undefined1 DAT_00468b84; /* address label referenced as data */
 extern undefined1 DAT_00468ba4; /* address label referenced as data */
-extern undefined1 DAT_00468bac; /* address label referenced as data */
+extern undefined1 g_robot_models; /* address label referenced as data */
 extern undefined1 DAT_00468bb0; /* address label referenced as data */
 extern undefined1 DAT_00468bb4; /* address label referenced as data */
 extern undefined1 DAT_00468bb8; /* address label referenced as data */
 extern undefined1 DAT_00468bbc; /* address label referenced as data */
-extern float DAT_00468c84; /* 0x468c84 */
-extern float DAT_00468c88; /* 0x468c88 */
-extern float DAT_00468c8c; /* 0x468c8c */
-extern float DAT_00468c90; /* 0x468c90 */
-extern float DAT_00468c94; /* 0x468c94 */
+extern float g_custom_model_encoder_ticks_per_rev; /* 0x468c84 */
+extern float g_custom_model_wheel_diameter_mm; /* 0x468c88 */
+extern float g_custom_model_wheelbase_mm; /* 0x468c8c */
+extern float g_custom_model_param4_mm; /* 0x468c90 */
+extern float g_custom_model_radius_mm; /* 0x468c94 */
 extern undefined4 DAT_00468c98; /* 0x468c98 */
 extern int DAT_00468c9c; /* 0x468c9c */
-extern int DAT_00468ca0; /* 0x468ca0 */
+extern int g_comm_sleep_state; /* 0x468ca0 */
 extern int DAT_00468ca4; /* 0x468ca4 */
 extern int DAT_00468ca8; /* 0x468ca8 */
 extern int DAT_00468cac; /* 0x468cac */
@@ -1357,7 +1357,7 @@ extern undefined1 DAT_0048f020; /* 0x48f020 */
 extern undefined4 *DAT_0048f030; /* 0x48f030 */
 extern undefined4 DAT_0048f034; /* 0x48f034 */
 extern undefined1 DAT_0048f038; /* 0x48f038 */
-extern undefined1 DAT_0048f048; /* address label referenced as data */
+extern undefined1 g_debug_info_mutex; /* address label referenced as data */
 extern float DAT_0048f060; /* 0x48f060 */
 extern char DAT_0048f064; /* 0x48f064 */
 extern undefined1 DAT_0048f068; /* address label referenced as data */
@@ -1478,11 +1478,11 @@ extern undefined1 DAT_0048f694; /* address label referenced as data */
 extern int *DAT_0048f698; /* 0x48f698 */
 extern void *DAT_0048f69c; /* 0x48f69c */
 extern char DAT_0048f6a0; /* 0x48f6a0 */
-extern undefined4 DAT_0048f6a4; /* 0x48f6a4 */
-extern undefined4 DAT_0048f6a8; /* 0x48f6a8 */
+extern undefined4 g_robot_config_callbacks_begin; /* 0x48f6a4 */
+extern undefined4 g_robot_config_callbacks_end; /* 0x48f6a8 */
 extern undefined4 DAT_0048f6ac; /* 0x48f6ac */
-extern undefined4 DAT_0048f6b0; /* 0x48f6b0 */
-extern int DAT_0048f6b4; /* 0x48f6b4 */
+extern undefined4 g_robot_model; /* 0x48f6b0 */
+extern int g_laser_correct_type; /* 0x48f6b4 */
 extern undefined1 DAT_0048f6b8; /* address label referenced as data */
 extern undefined1 DAT_0048f6bc; /* address label referenced as data */
 extern undefined1 DAT_0048f6d4; /* address label referenced as data */
@@ -1498,7 +1498,7 @@ extern undefined4 DAT_0048f6f8; /* 0x48f6f8 */
 extern undefined4 DAT_0048f6fc; /* 0x48f6fc */
 extern undefined1 DAT_0048f700; /* address label referenced as data */
 extern undefined1 DAT_0048f704; /* address label referenced as data */
-extern undefined4 DAT_0048f710; /* 0x48f710 */
+extern undefined4 g_hoslam_parameters; /* 0x48f710 */
 extern undefined4 DAT_0048f714; /* 0x48f714 */
 extern undefined4 DAT_0048f718; /* 0x48f718 */
 extern undefined4 DAT_0048f71c; /* 0x48f71c */
@@ -1600,11 +1600,11 @@ extern undefined1 DAT_004a4f74; /* address label referenced as data */
 extern int DAT_004a4f78; /* 0x4a4f78 */
 extern undefined1 DAT_004a4f7c; /* address label referenced as data */
 extern undefined1 DAT_004a4f94; /* address label referenced as data */
-extern char DAT_004a5794; /* 0x4a5794 */
+extern char g_comm_use_mu; /* 0x4a5794 */
 extern undefined1 DAT_004a5798; /* address label referenced as data */
 extern char DAT_004a57b0; /* 0x4a57b0 */
 extern uint DAT_004a57b4; /* 0x4a57b4 */
-extern undefined1 DAT_004a57b8; /* 0x4a57b8 */
+extern undefined1 g_comm_ready; /* 0x4a57b8 */
 extern undefined1 *DAT_004a57bc; /* 0x4a57bc */
 extern undefined1 DAT_004a57c0; /* address label referenced as data */
 extern undefined1 DAT_004a58c0; /* address label referenced as data */
@@ -1647,8 +1647,8 @@ extern undefined1 DAT_004a5978; /* address label referenced as data */
 extern int DAT_004a5b78; /* 0x4a5b78 */
 extern undefined1 DAT_004a5b80; /* address label referenced as data */
 extern undefined1 DAT_004a5c78; /* address label referenced as data */
-extern undefined4 DAT_004a5d10; /* 0x4a5d10 */
-extern undefined4 DAT_004a5d14; /* 0x4a5d14 */
+extern undefined4 g_adebug_mode_local; /* 0x4a5d10 */
+extern undefined4 g_adebug_remote_handle; /* 0x4a5d14 */
 extern undefined4 *DAT_004a5d18; /* 0x4a5d18 */
 extern undefined1 DAT_004a5d1c; /* address label referenced as data */
 extern ushort DAT_004a5d38; /* 0x4a5d38 */

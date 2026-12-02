@@ -3,13 +3,13 @@
 // Address range 0x142b90-0x142fa0, 2 functions; attribution evidence: anchor 1, boundary 1
 #include "decomp.hpp"
 
-// ---- FUN_00142b90 @ 0x142b90 [anchor]
-undefined4 FUN_00142b90(int *param_1,int *param_2)
+// ---- MapSimilarity_compare_maps @ 0x142b90 [anchor]
+undefined4 MapSimilarity_compare_maps(int *self,int *param_2)
 
 {
   byte bVar1;
   int iVar2;
-  ostream *poVar3;
+  ostream *log_stream;
   byte bVar4;
   byte bVar5;
   byte *pbVar6;
@@ -28,33 +28,33 @@ undefined4 FUN_00142b90(int *param_1,int *param_2)
   int iVar19;
   byte bVar20;
   uint uVar21;
-  undefined4 auStack_30 [3];
+  undefined4 log_msg [3];
   
-  FUN_0002dc6c((int *)(param_2),(int *)(param_1));
-  FUN_0002dc6c((int *)(param_2 + 3),(int *)(param_1 + 3));
-  FUN_0002dc6c((int *)(param_2 + 6),(int *)(param_1 + 6));
-  iVar19 = param_1[0xd];
+  vector_realloc_insert_2dc6c((int *)(param_2),(int *)(self));
+  vector_realloc_insert_2dc6c((int *)(param_2 + 3),(int *)(self + 3));
+  vector_realloc_insert_2dc6c((int *)(param_2 + 6),(int *)(self + 6));
+  iVar19 = self[0xd];
   pbVar6 = (__typeof__(pbVar6))((byte *)param_2[1]);
-  param_2[9] = param_1[9];
+  param_2[9] = self[9];
   pbVar8 = (__typeof__(pbVar8))((byte *)*param_2);
-  param_2[10] = param_1[10];
-  param_2[0xb] = param_1[0xb];
-  iVar10 = param_1[0xc];
+  param_2[10] = self[10];
+  param_2[0xb] = self[0xb];
+  iVar10 = self[0xc];
   param_2[0xd] = iVar19;
-  iVar7 = param_1[0xe];
+  iVar7 = self[0xe];
   param_2[0xc] = iVar10;
-  iVar11 = param_1[0x10];
-  iVar10 = param_1[0xf];
+  iVar11 = self[0x10];
+  iVar10 = self[0xf];
   param_2[0xe] = iVar7;
   param_2[0x10] = iVar11;
   param_2[0xf] = iVar10;
   if (pbVar8 == pbVar6) {
-    ceres_24f8a8((undefined4 *)(auStack_30),
+    glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hough_match/MapSimilarity.cpp")
                  ,(undefined4)(0x1a));
-    poVar3 = (__typeof__(poVar3))((ostream *)ceres_24ffcc((int)((int)auStack_30)));
-    std____ostream_insert_char_std__char_traits_char(poVar3,"MapSimilarity: map data empty",0x1d);
-    ceres_24ff84((undefined4 *)(auStack_30));
+    log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
+    std____ostream_insert_char_std__char_traits_char(log_stream,"MapSimilarity: map data empty",0x1d);
+    glog_LogMessage_dtor((undefined4 *)(log_msg));
     return 0;
   }
   pbVar12 = (__typeof__(pbVar12))(pbVar8 + 1);
@@ -353,10 +353,10 @@ undefined4 FUN_00142b90(int *param_1,int *param_2)
   return 1;
 }
 
-// ---- FUN_00142fa0 @ 0x142fa0 [boundary]
+// ---- MapSimilarity_score @ 0x142fa0 [boundary]
 /* REVIEW(float-cast): pcode has 2 int->float and 4 float->int reinterpret casts; rewrote 10 and 0 */
 
-undefined4 FUN_00142fa0(float *param_1)
+undefined4 MapSimilarity_score(float *param_1)
 
 {
   int iVar1;
@@ -409,8 +409,8 @@ undefined4 FUN_00142fa0(float *param_1)
   local_44 = (__typeof__(local_44))((void *)0x0);
   local_40 = 0;
   local_3c = 0;
-  FUN_00142b90((int *)((int *)(param_1 + 1)),(int *)((int *)&local_a0));
-  FUN_00142b90((int *)((int *)(param_1 + 0x12)),(int *)((int *)&local_5c));
+  MapSimilarity_compare_maps((int *)((int *)(param_1 + 1)),(int *)((int *)&local_a0));
+  MapSimilarity_compare_maps((int *)((int *)(param_1 + 0x12)),(int *)((int *)&local_5c));
   if (local_24 < 1) {
 LAB_00143128:
     fVar6 = -1.0;

@@ -3,15 +3,15 @@
 // Address range 0x18d9dc-0x18dffc, 6 functions; attribution evidence: anchor 1, boundary 5
 #include "decomp.hpp"
 
-// ---- FUN_0018d9dc @ 0x18d9dc [boundary]
-undefined4 FUN_0018d9dc(void)
+// ---- ulog_return_zero @ 0x18d9dc [boundary]
+undefined4 ulog_return_zero(void)
 
 {
   return 0;
 }
 
-// ---- FUN_0018d9f8 @ 0x18d9f8 [boundary]
-undefined4 FUN_0018d9f8(void)
+// ---- ulog_reconnect @ 0x18d9f8 [boundary]
+undefined4 ulog_reconnect(void)
 
 {
   int *piVar1;
@@ -32,19 +32,19 @@ undefined4 FUN_0018d9f8(void)
   }
   std__ostream__put('0');
   std__ostream__flush();
-  FUN_000f2358((undefined4)(1));
+  adebug_set_mode_remote((undefined4)(1));
   return 0;
 }
 
-// ---- FUN_0018da74 @ 0x18da74 [anchor]
-undefined4 FUN_0018da74(char *param_1,undefined4 param_2,undefined4 param_3)
+// ---- ulog_write_hoslam @ 0x18da74 [anchor]
+undefined4 ulog_write_hoslam(char *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   ostream *poVar1;
-  size_t sVar2;
+  size_t len;
   int iVar3;
   void *pvVar4;
-  undefined4 auStack_20 [2];
+  undefined4 log_msg [2];
   
   if (DAT_004cf8dc == (code *)0x0) {
     iVar3 = dlopen("./libulog.so",2);
@@ -60,23 +60,23 @@ undefined4 FUN_0018da74(char *param_1,undefined4 param_2,undefined4 param_3)
       return 0xffffffff;
     }
   }
-  ceres_24f8a8((undefined4 *)(auStack_20),
+  glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/log_manager/ulog.cc"),(undefined4)(0x31))
   ;
-  poVar1 = (__typeof__(poVar1))((ostream *)ceres_24ffcc((int)((int)auStack_20)));
+  poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"ulog(",5);
   if (param_1 == (char *)0x0) {
     std__ios__clear(poVar1 + *(int *)(*(int *)poVar1 + -0xc),
                     *(uint *)(poVar1 + *(int *)(*(int *)poVar1 + -0xc) + 0x14) | 1);
   }
   else {
-    sVar2 = strlen(param_1);
-    std____ostream_insert_char_std__char_traits_char(poVar1,param_1,sVar2);
+    len = strlen(param_1);
+    std____ostream_insert_char_std__char_traits_char(poVar1,param_1,len);
   }
   std____ostream_insert_char_std__char_traits_char(poVar1,",len=",5);
   poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_unsigned_long((ulong)poVar1));
   std____ostream_insert_char_std__char_traits_char(poVar1,")",1);
-  ceres_24ff84((undefined4 *)(auStack_20));
+  glog_LogMessage_dtor((undefined4 *)(log_msg));
   iVar3 = ((code *)DAT_004cf8dc)(param_1,param_2,param_3);
   if (iVar3 != 0) {
     puts("log_write failed");
@@ -85,8 +85,8 @@ undefined4 FUN_0018da74(char *param_1,undefined4 param_2,undefined4 param_3)
   return param_3;
 }
 
-// ---- FUN_0018db94 @ 0x18db94 [boundary]
-_Rb_tree_node_base * FUN_0018db94(int param_1,_Rb_tree_node_base *param_2,undefined4 *param_3)
+// ---- ulog_map_insert_node @ 0x18db94 [boundary]
+_Rb_tree_node_base * ulog_map_insert_node(int param_1,_Rb_tree_node_base *param_2,undefined4 *param_3)
 
 {
   bool bVar1;
@@ -244,17 +244,17 @@ LAB_0018dc02:
   return (_Rb_tree_node_base *)(p_Var2);
 }
 
-// ---- FUN_0018dd00 @ 0x18dd00 [boundary]
+// ---- ulog_get_channel @ 0x18dd00 [boundary]
 /* WARNING: Removing unreachable block (ram,0x0018df88) */
 /* WARNING: Removing unreachable block (ram,0x0018df8e) */
 
-undefined4 ***** FUN_0018dd00(char *param_1)
+undefined4 ***** ulog_get_channel(char *param_1)
 
 {
   bool bVar1;
   undefined4 *********pppppppppuVar2;
   undefined4 *********pppppppppuVar3;
-  int iVar4;
+  int lock_ret;
   undefined4 *********pppppppppuVar5;
   _Rb_tree_node_base *p_Var6;
   undefined4 *********pppppppppuVar7;
@@ -297,10 +297,10 @@ undefined4 ***** FUN_0018dd00(char *param_1)
 LAB_0018dd38:
   local_58 = (__typeof__(local_58))(local_44);
   *(undefined1 *)((int)pppppppppuVar5 + (int)local_44) = 0;
-  iVar4 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cf914);
-  if (iVar4 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cf914);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar4);
+    std____throw_system_error(lock_ret);
   }
   if ((*(_Rb_tree_node_base **)&DAT_004cf908) != (_Rb_tree_node_base *)&DAT_004cf900) {
     local_44 = (__typeof__(local_44))(*(undefined4 **********)((*(_Rb_tree_node_base **)&DAT_004cf908) + 0x10));
@@ -338,7 +338,7 @@ LAB_0018dd80:
         }
         local_3c = (__typeof__(local_3c))(local_64);
         if (((pppppppppuVar7 == (undefined4 *********)0x0) ||
-            (iVar4 = memcmp(local_40,local_5c,(size_t)pppppppppuVar7), iVar4 == 0)) &&
+            (lock_ret = memcmp(local_40,local_5c,(size_t)pppppppppuVar7), lock_ret == 0)) &&
            (pppppppppuVar7 = (undefined4 *********)(local_44), pppppppppuVar3 == pppppppppuVar5)) {
           if ((undefined4 **********)pppppppppuVar2 != local_38) {
             operator_delete(pppppppppuVar2);
@@ -373,10 +373,10 @@ LAB_0018df1c:
 LAB_0018dd88:
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cf914);
 LAB_0018de78:
-  iVar4 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cf914);
-  if (iVar4 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cf914);
+  if (lock_ret != 0) {
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar4);
+    std____throw_system_error(lock_ret);
   }
   bVar1 = false;
   local_60 = (__typeof__(local_60))((undefined4 *********)0x3);
@@ -422,7 +422,7 @@ joined_r0x0018ddb2:
        (*(int *)(p_Var6 + 0x10) <= (int)pppppppppuVar3)) goto LAB_0018de02;
   }
   local_44 = (__typeof__(local_44))(&local_60);
-  p_Var6 = (__typeof__(p_Var6))(FUN_0018db94((int)(0x4cf8fc),(_Rb_tree_node_base *)(p_Var6),(undefined4 *)(&local_44)));
+  p_Var6 = (__typeof__(p_Var6))(ulog_map_insert_node((int)(0x4cf8fc),(_Rb_tree_node_base *)(p_Var6),(undefined4 *)(&local_44)));
 LAB_0018de02:
   std____cxx11__string___M_assign((string *)(p_Var6 + 0x14));
   pppppppppuVar7 = (__typeof__(pppppppppuVar7))(local_60);
@@ -438,13 +438,13 @@ LAB_0018de48:
   goto joined_r0x0018ddb2;
 }
 
-// ---- FUN_0018dffc @ 0x18dffc [boundary]
+// ---- ulog_write_channel @ 0x18dffc [boundary]
 /* WARNING: Removing unreachable block (ram,0x0018e138) */
 
-undefined4 FUN_0018dffc(int param_1,undefined4 param_2,undefined4 param_3)
+undefined4 ulog_write_channel(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  int iVar1;
+  int lock_ret;
   _Rb_tree_node_base *p_Var2;
   undefined4 uVar3;
   _Rb_tree_node_base *p_Var4;
@@ -458,11 +458,11 @@ undefined4 FUN_0018dffc(int param_1,undefined4 param_2,undefined4 param_3)
   uint local_34;
   uint local_30 [4];
   
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cf914);
-  if (iVar1 != 0) {
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cf914);
+  if (lock_ret != 0) {
 LAB_0018e16c:
                     /* WARNING: Subroutine does not return */
-    std____throw_system_error(iVar1);
+    std____throw_system_error(lock_ret);
   }
   if ((*(_Rb_tree_node_base **)&DAT_004cf904) == (_Rb_tree_node_base *)0x0) {
 code_r0x0018e0d8:
@@ -485,13 +485,13 @@ code_r0x0018e0d8:
   goto code_r0x0018e0d8;
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cf914);
   local_44 = param_1;
-  iVar1 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cf914);
-  if (iVar1 != 0) goto LAB_0018e16c;
+  lock_ret = pthread_mutex_lock((pthread_mutex_t *)&DAT_004cf914);
+  if (lock_ret != 0) goto LAB_0018e16c;
   if ((*(_Rb_tree_node_base **)&DAT_004cf904) == (_Rb_tree_node_base *)0x0) {
     p_Var2 = (__typeof__(p_Var2))((_Rb_tree_node_base *)&DAT_004cf900);
 LAB_0018e09e:
     local_40 = (__typeof__(local_40))(&local_44);
-    p_Var2 = (__typeof__(p_Var2))(FUN_0018db94((int)(0x4cf8fc),(_Rb_tree_node_base *)(p_Var2),(undefined4 *)(&local_40)));
+    p_Var2 = (__typeof__(p_Var2))(ulog_map_insert_node((int)(0x4cf8fc),(_Rb_tree_node_base *)(p_Var2),(undefined4 *)(&local_40)));
   }
   else {
     p_Var2 = (__typeof__(p_Var2))((_Rb_tree_node_base *)&DAT_004cf900);
@@ -533,7 +533,7 @@ LAB_0018e0fa:
   *(undefined1 *)((int)local_38 + local_3c) = 0;
   local_34 = local_3c;
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004cf914);
-  uVar3 = FUN_0018da74((char *)((char *)local_38),(undefined4)(param_2),(undefined4)(param_3));
+  uVar3 = ulog_write_hoslam((char *)((char *)local_38),(undefined4)(param_2),(undefined4)(param_3));
   if (local_38 == local_30) {
     return uVar3;
   }
