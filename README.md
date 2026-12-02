@@ -27,6 +27,10 @@ The robot has two processors:
                                     Camsense lidar
 ```
 
+A fuller architecture overview, from the `zigma-spark-980-free` documentation:
+
+[![Zigma Spark 980 architecture overview](https://raw.githubusercontent.com/isabekov/zigma-spark-980-free/df4dd9fd12a5f3153435d932a31ea7bb9c3faf11/docs/architecture/1-overview.svg)](https://github.com/isabekov/zigma-spark-980-free/blob/df4dd9fd12a5f3153435d932a31ea7bb9c3faf11/docs/architecture/1-overview.svg)
+
 ## Projects
 
 | Directory | Target | Result |
