@@ -1,0 +1,286 @@
+// protobuf-c schema recovered from demo_rplidar by re/protobuf_c_dump.py
+// (descriptor contents; field order, numbers, labels and types as compiled in)
+syntax = "proto2";
+
+message DotStringResponse {
+  required bool solved = 1;
+}
+
+message EslamHeartbeatAsync {
+  required int32 rev = 1;
+}
+
+message EslamLogRequest {
+  required string log = 1;
+}
+
+message FindPathRequest {
+  required float start_x = 1;
+  required float start_y = 2;
+  required float target_x = 3;
+  required float target_y = 4;
+  required int32 num_waypoint = 5;
+  required int32 pp_param = 6;
+}
+
+message FindPathResponse {
+  required bool solved = 1;
+  required int32 result = 2;
+  repeated PointXY waypoints = 3;
+  required int32 incomplete_out = 4;
+  required uint32 path_cost = 5;
+  required float ox = 6;
+  required float oy = 7;
+  required int32 w = 8;
+  required int32 h = 9;
+  required float cellsize = 10;
+  required bytes cells = 11;
+}
+
+message GetCenterFreePositionRequest {
+  required float rect_x = 1;
+  required float rect_y = 2;
+  required float rect_w = 3;
+  required float rect_h = 4;
+  required float pos_x = 5;
+  required float pos_y = 6;
+}
+
+message GetCenterFreePositionResponse {
+  required bool solved = 1;
+  required bool result_available = 2;
+  required float pos_x = 3;
+  required float pos_y = 4;
+}
+
+message GetCleanPointRequest {
+  required int32 request = 1;
+}
+
+message GetCleanPointResponse {
+  required bool solved = 1;
+  required int32 end_flag = 2;
+  repeated float clean_points = 3;
+}
+
+message GetInSubRegionStateRequest {
+  required float x = 1;
+  required float y = 2;
+  required float w = 3;
+  required float h = 4;
+  required float ex = 5;
+  required float ey = 6;
+  required float cx = 7;
+  required float cy = 8;
+}
+
+message GetInSubRegionStateResponse {
+  required bool solved = 1;
+  required int32 result = 2;
+}
+
+message GetLastObsPosesRequest {
+  required int32 request = 1;
+}
+
+message GetLastObsPosesResponse {
+  required bool solved = 1;
+  repeated float obs_points = 2;
+}
+
+message GetLdsMapRequest {
+  required float x = 1;
+  required float y = 2;
+  required uint32 w = 3;
+  required uint32 h = 4;
+}
+
+message GetLdsMapResponse {
+  required bool solved = 1;
+  required bytes map_data = 2;
+}
+
+message GetLdsPositionFromNodeIdRequest {
+  required int32 node_id = 1;
+}
+
+message GetLdsPositionFromNodeIdResponse {
+  required bool solved = 1;
+  required float x = 2;
+  required float y = 3;
+}
+
+message GetLdsRangesRequest {
+  required int32 request = 1;
+}
+
+message GetLdsRangesResponse {
+  required bool solved = 1;
+  repeated float ranges = 2;
+}
+
+message GetMapTypeRequest {
+  required float x = 1;
+  required float y = 2;
+}
+
+message GetMapTypeResponse {
+  required bool solved = 1;
+  required bool result_available = 2;
+  required uint32 cell_value = 3;
+  required uint32 cell_certainty = 4;
+}
+
+message GetNearbyObstaclePositionRequest {
+  required float rect_x = 1;
+  required float rect_y = 2;
+  required float rect_w = 3;
+  required float rect_h = 4;
+  required float pos_x = 5;
+  required float pos_y = 6;
+}
+
+message GetNearbyObstaclePositionResponse {
+  required bool solved = 1;
+  required bool result_available = 2;
+  required float pos_x = 3;
+  required float pos_y = 4;
+}
+
+message GetUncoveredAreaRequest {
+  required float x = 1;
+  required float y = 2;
+  required float w = 3;
+  required float h = 4;
+  required float ex = 5;
+  required float ey = 6;
+}
+
+message GetUncoveredAreaResponse {
+  required bool solved = 1;
+  required bool result_available = 2;
+  required float area = 3;
+}
+
+message GetWallFollowLoopStatusResponse {
+  required bool solved = 1;
+  required int32 loop_status = 2;
+}
+
+message LogResponse {
+  required bool solved = 1;
+}
+
+message PointXY {
+  required float x = 1;
+  required float y = 2;
+}
+
+message RegionAddEdgeResponse {
+  required bool solved = 1;
+  required int32 result = 2;
+}
+
+message RegionAddNodeResponse {
+  required bool solved = 1;
+  required int32 result = 2;
+}
+
+message RegionGetNextRegionResponse {
+  required bool solved = 1;
+  required int32 result_available = 2;
+  required int32 return_value = 3;
+  required float lt_x = 4;
+  required float lt_y = 5;
+  required float rb_x = 6;
+  required float rb_y = 7;
+  required float enter_x = 8;
+  required float enter_y = 9;
+  required int32 edge_src = 10;
+}
+
+message RequestParallelResponse {
+  required bool solved = 1;
+  required int32 result = 2;
+  required float x = 3;
+  required float y = 4;
+  required float theta = 5;
+}
+
+message SendAreaRectResponse {
+  required bool solved = 1;
+}
+
+message SendErrorResponse {
+  required int32 rev = 1;
+}
+
+message SendEslamLogRequest {
+  required string log = 1;
+}
+
+message SendEslamLogResponse {
+  required bool solved = 1;
+}
+
+message SendFloatInfoAsyncRequest {
+  required int32 which = 1;
+  required uint32 timestamp = 2;
+  repeated float info = 3;
+}
+
+message SendFloatInfoRequest {
+  required int32 which = 1;
+  repeated float float_info = 2;
+}
+
+message SendFloatInfoResponse {
+  required bool solved = 1;
+}
+
+message SendHasCleanInfoRequest {
+  required int32 has_cleaned_num = 1;
+  required bool is_remnant = 2;
+  required float start_x = 3;
+  required float start_y = 4;
+  required float end_x = 5;
+  required float end_y = 6;
+}
+
+message SendHasCleanInfoResponse {
+  required bool solved = 1;
+}
+
+message SendSensorsResponse {
+  required bool solved = 1;
+  required int32 result = 2;
+}
+
+message SetHoslamGraphResponse {
+  required bool solved = 1;
+}
+
+message SetHoslamMapResponse {
+  required bool solved = 1;
+}
+
+message SetHoslamNodeIdResponse {
+  required bool solved = 1;
+}
+
+message SetHoslamPosResponse {
+  required bool solved = 1;
+}
+
+message SetRegionWallFollowStatusRequest {
+  required int32 status = 1;
+}
+
+message SetRegionWallFollowStatusResponse {
+  required bool solved = 1;
+}
+
+message VirtualWallResponse {
+  required int32 rev = 1;
+}
+
