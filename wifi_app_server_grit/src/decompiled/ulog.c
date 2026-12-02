@@ -4,20 +4,20 @@
 #include "decomp.h"
 
 /* ---- set_real_log_file @ 0x26050 ---- */
-#define DAT_0004a334 (*(undefined4 *)G(0x4a334))
-void set_real_log_file(undefined4 param_1)
+#define g_real_log_send_now (*(undefined4 *)G(0x4a334))
+void set_real_log_file(undefined4 send_now)
 
 {
-  DAT_0004a334 = param_1;
+  g_real_log_send_now = send_now;
   return;
 }
-#undef DAT_0004a334
+#undef g_real_log_send_now
 
 /* ---- set_real_log_switch_value @ 0x2605c ---- */
-void set_real_log_switch_value(undefined4 param_1)
+void set_real_log_switch_value(undefined4 enabled)
 
 {
-  DAT_0004a338 = param_1;
+  g_real_log_switch = enabled;
   return;
 }
 
@@ -25,110 +25,110 @@ void set_real_log_switch_value(undefined4 param_1)
 undefined4 get_real_log_switch_value(void)
 
 {
-  return DAT_0004a338;
+  return g_real_log_switch;
 }
 
 /* ---- real_log_send @ 0x26074 ---- */
-#define DAT_0004a334 (*(uint *)G(0x4a334))
+#define g_real_log_send_now (*(uint *)G(0x4a334))
 void real_log_send(void)
 
 {
-  char *string;
-  uint uVar1;
-  cJSON *object;
-  cJSON *array;
-  cJSON *object_00;
-  char *map;
-  uint uVar2;
+  char *log_buf;
+  uint ret;
+  cJSON *root;
+  cJSON *data_array;
+  cJSON *file_obj;
+  char *json;
+  uint new_len;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x1028] __attribute__((aligned(8))) = {0};
-#define local_1024 (*(size_t *)(gh_frame + 0x4))
-#define auStack_1020 (*(undefined1 (*)[4096])(gh_frame + 0x8))
+#define chunk_len (*(size_t *)(gh_frame + 0x4))
+#define chunk (*(undefined1 (*)[4096])(gh_frame + 0x8))
   
-  string = malloc(0x1e001);
-  if (string == (char *)0x0) {
+  log_buf = malloc(0x1e001);
+  if (log_buf == (char *)0x0) {
     return;
   }
-  memset(string,0,0x1e001);
+  memset(log_buf,0,0x1e001);
   ulog_shmfifo_init();
   do {
     while( true ) {
       usleep(1000);
-      uVar1 = sys_shmfifo_read(shmfifo_test,auStack_1020,&local_1024);
-      if (uVar1 == 0) break;
+      ret = sys_shmfifo_read(shmfifo_test,chunk,&chunk_len);
+      if (ret == 0) break;
       sys_log(2,"shmfifo_test read ERROR");
     }
-    uVar2 = DAT_0004a33c + local_1024;
-    if (uVar2 < 0x1e001) {
-      memcpy(string + DAT_0004a33c,auStack_1020,local_1024);
-      DAT_0004a33c = uVar2;
-      if (DAT_0004a334 != 0) {
-        object = wifi_app_json_new();
-        cJSON_AddStringToObject(object,"packet_type","realtime_log");
-        array = cJSON_CreateArray();
-        object_00 = cJSON_CreateObject();
-        cJSON_AddStringToObject(object_00,"file_name","hoslam.log");
-        cJSON_AddStringToObject(object_00,"content",string);
-        cJSON_AddItemToArray(array,object_00);
-        cJSON_AddItemToObject(object,"data",array);
-        map = cJSON_PrintUnformatted(object);
-        sys_log(0,"real log = %s\n",map);
-        send_map_to_wifi_app(map);
-        free(map);
-        cJSON_Delete(object);
-        DAT_0004a334 = uVar1;
-        DAT_0004a33c = uVar1;
-        memset(string,0,0x1e001);
+    new_len = g_real_log_len + chunk_len;
+    if (new_len < 0x1e001) {
+      memcpy(log_buf + g_real_log_len,chunk,chunk_len);
+      g_real_log_len = new_len;
+      if (g_real_log_send_now != 0) {
+        root = wifi_app_json_new();
+        cJSON_AddStringToObject(root,"packet_type","realtime_log");
+        data_array = cJSON_CreateArray();
+        file_obj = cJSON_CreateObject();
+        cJSON_AddStringToObject(file_obj,"file_name","hoslam.log");
+        cJSON_AddStringToObject(file_obj,"content",log_buf);
+        cJSON_AddItemToArray(data_array,file_obj);
+        cJSON_AddItemToObject(root,"data",data_array);
+        json = cJSON_PrintUnformatted(root);
+        sys_log(0,"real log = %s\n",json);
+        send_map_to_wifi_app(json);
+        free(json);
+        cJSON_Delete(root);
+        g_real_log_send_now = ret;
+        g_real_log_len = ret;
+        memset(log_buf,0,0x1e001);
       }
     }
   } while( true );
 }
-#undef local_1024
-#undef auStack_1020
-#undef DAT_0004a334
+#undef chunk_len
+#undef chunk
+#undef g_real_log_send_now
 
 /* ---- ulog_write_raw @ 0x2618c ---- */
 int ulog_write_raw(uchar type,char *name,void *data,uint len)
 
 {
-  size_t sVar1;
-  uint uVar2;
-  int iVar3;
-  size_t __n;
-  uint uVar4;
-  uint __n_00;
+  size_t name_len;
+  uint record_len;
+  int ret_or_fifo;
+  size_t chunk_len;
+  uint offset;
+  uint name_len16;
   
   if (data == (void *)0x0 || name == (char *)0x0) {
     return -1;
   }
-  if (DAT_0004a340 == 0) {
-    DAT_0004a340 = sys_shmfifo_create_(0x2020,0x80000);
+  if (g_ulog_fifo == 0) {
+    g_ulog_fifo = sys_shmfifo_create_(0x2020,0x80000);
   }
-  iVar3 = DAT_0004a340;
-  sVar1 = strlen(name);
+  ret_or_fifo = g_ulog_fifo;
+  name_len = strlen(name);
   if (len != 0) {
-    __n_00 = sVar1 & 0xffff;
-    uVar4 = 0;
+    name_len16 = name_len & 0xffff;
+    offset = 0;
     while( true ) {
-      uVar2 = (len - uVar4) + __n_00 + 3;
-      if (uVar2 < 0x801) {
-        __n = len - uVar4;
+      record_len = (len - offset) + name_len16 + 3;
+      if (record_len < 0x801) {
+        chunk_len = len - offset;
       }
       else {
-        uVar2 = 0x800;
-        __n = 0x7fd - __n_00;
+        record_len = 0x800;
+        chunk_len = 0x7fd - name_len16;
       }
-      DAT_0004a344 = type;
-      DAT_0004a345 = (char)(sVar1 >> 8);
-      DAT_0004a346 = (char)sVar1;
-      memcpy(&DAT_0004a347,name,__n_00);
-      memcpy(&DAT_0004a347 + __n_00,(void *)((int)data + uVar4),__n);
-      iVar3 = sys_shmfifo_write_(iVar3,&DAT_0004a344,uVar2);
-      if (iVar3 == 0) {
-        uVar4 = uVar4 + __n;
+      g_ulog_record_type = type;
+      g_ulog_record_name_len_hi = (char)(name_len >> 8);
+      g_ulog_record_name_len_lo = (char)name_len;
+      memcpy(&g_ulog_record_body,name,name_len16);
+      memcpy(&g_ulog_record_body + name_len16,(void *)((int)data + offset),chunk_len);
+      ret_or_fifo = sys_shmfifo_write_(ret_or_fifo,&g_ulog_record_type,record_len);
+      if (ret_or_fifo == 0) {
+        offset = offset + chunk_len;
       }
-      if (len <= uVar4) break;
-      iVar3 = DAT_0004a340;
+      if (len <= offset) break;
+      ret_or_fifo = g_ulog_fifo;
     }
   }
   return 0;
@@ -146,47 +146,47 @@ void ulog_write_common(char *name,void *data,uint len)
 void ulog_write_hoslam(char *name,void *data,uint len)
 
 {
-  char *name_00;
+  char *base_name;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x20] __attribute__((aligned(8))) = {0};
-#define local_19 (*(undefined1 *)(gh_frame + 0x7))
+#define new_dir_marker (*(undefined1 *)(gh_frame + 0x7))
   
-  if (DAT_0004ab44 == 0) {
-    if (DAT_0004a340 == 0) {
-      DAT_0004a340 = sys_shmfifo_create_(0x2020,0x80000);
+  if (g_ulog_hoslam_dir_started == 0) {
+    if (g_ulog_fifo == 0) {
+      g_ulog_fifo = sys_shmfifo_create_(0x2020,0x80000);
     }
-    local_19 = 1;
-    sys_shmfifo_write_(DAT_0004a340,&local_19,1);
-    DAT_0004ab44 = 1;
+    new_dir_marker = 1;
+    sys_shmfifo_write_(g_ulog_fifo,&new_dir_marker,1);
+    g_ulog_hoslam_dir_started = 1;
   }
-  name_00 = __xpg_basename(name);
-  ulog_write_raw('\x02',name_00,data,len);
+  base_name = __xpg_basename(name);
+  ulog_write_raw('\x02',base_name,data,len);
   return;
 }
-#undef local_19
+#undef new_dir_marker
 
 /* ---- log_write @ 0x262d0 ---- */
 void log_write(char *name,void *data,uint len)
 
 {
-  char *name_00;
+  char *base_name;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x20] __attribute__((aligned(8))) = {0};
-#define local_19 (*(undefined1 *)(gh_frame + 0x7))
+#define new_dir_marker (*(undefined1 *)(gh_frame + 0x7))
   
-  if (DAT_0004ab48 == 0) {
-    if (DAT_0004a340 == 0) {
-      DAT_0004a340 = sys_shmfifo_create_(0x2020,0x80000);
+  if (g_ulog_log_dir_started == 0) {
+    if (g_ulog_fifo == 0) {
+      g_ulog_fifo = sys_shmfifo_create_(0x2020,0x80000);
     }
-    local_19 = 1;
-    sys_shmfifo_write_(DAT_0004a340,&local_19,1);
-    DAT_0004ab48 = 1;
+    new_dir_marker = 1;
+    sys_shmfifo_write_(g_ulog_fifo,&new_dir_marker,1);
+    g_ulog_log_dir_started = 1;
   }
-  name_00 = __xpg_basename(name);
-  ulog_write_raw('\x02',name_00,data,len);
+  base_name = __xpg_basename(name);
+  ulog_write_raw('\x02',base_name,data,len);
   return;
 }
-#undef local_19
+#undef new_dir_marker
 
 /* ---- ulog_new_dir_hoslam @ 0x2632c ---- */
 undefined4 ulog_new_dir_hoslam(void)
@@ -201,20 +201,20 @@ void ulog_write_appserver(char *name,void *data,uint len)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x20] __attribute__((aligned(8))) = {0};
-#define local_19 (*(undefined1 (*)[5])(gh_frame + 0x7))
+#define new_dir_marker (*(undefined1 (*)[5])(gh_frame + 0x7))
   
-  if (DAT_0004ab4c == 0) {
-    if (DAT_0004a340 == 0) {
-      DAT_0004a340 = sys_shmfifo_create_(0x2020,0x80000);
+  if (g_ulog_appserver_dir_started == 0) {
+    if (g_ulog_fifo == 0) {
+      g_ulog_fifo = sys_shmfifo_create_(0x2020,0x80000);
     }
-    local_19[0] = 3;
-    sys_shmfifo_write_(DAT_0004a340,local_19,1);
-    DAT_0004ab4c = 1;
+    new_dir_marker[0] = 3;
+    sys_shmfifo_write_(g_ulog_fifo,new_dir_marker,1);
+    g_ulog_appserver_dir_started = 1;
   }
   ulog_write_raw('\x04',name,data,len);
   return;
 }
-#undef local_19
+#undef new_dir_marker
 
 /* ---- ulog_new_dir_appserver @ 0x26384 ---- */
 undefined4 ulog_new_dir_appserver(void)

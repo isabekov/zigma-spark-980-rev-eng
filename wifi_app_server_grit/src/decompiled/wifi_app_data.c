@@ -4,369 +4,369 @@
 #include "decomp.h"
 
 /* ---- prase_totol_map_data @ 0x1e250 ---- */
-void prase_totol_map_data(char *param_1,int param_2)
+void prase_totol_map_data(char *map_file_path,int map_id)
 
 {
-  byte bVar1;
-  short sVar2;
-  FILE *pFVar3;
-  size_t sVar4;
-  char *__s;
-  uint uVar5;
-  char *__dest;
-  undefined4 *__ptr;
-  cJSON *object;
-  cJSON *pcVar6;
-  int iVar7;
-  char *pcVar8;
-  float *pfVar9;
-  float *pfVar10;
-  cJSON *pcVar11;
-  char *pcVar12;
-  int *numbers;
-  cJSON *pcVar13;
-  int *numbers_00;
-  char *pcVar14;
-  cJSON_bool cVar15;
-  int iVar16;
-  int va2;
-  float *pfVar17;
-  int iVar18;
-  uint uVar19;
-  size_t __n;
-  float *pfVar20;
-  float *pfVar21;
+  byte flags;
+  short rounded;
+  FILE *fp;
+  size_t size;
+  char *file_buf;
+  uint checksum;
+  char *extra_data;
+  undefined4 *map_copy;
+  cJSON *root;
+  cJSON *item;
+  int tmp;
+  char *cursor;
+  float *xs;
+  float *ys;
+  cJSON *sub;
+  char *mapped;
+  int *point_x;
+  cJSON *arr;
+  int *point_y;
+  char *str;
+  cJSON_bool flag;
+  int forbidden_count;
+  int room_count;
+  float *xs_out;
+  int virtual_count;
+  uint stored_checksum;
+  size_t show_size;
+  float *wall;
+  float *ys_out;
   uint in_fpscr = 0;
-  double dVar22;
-  float fVar23;
-  float fVar24;
-  float fVar25;
-  float fVar26;
+  double num;
+  float f_a;
+  float f_b;
+  float f_c;
+  float f_d;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x70] __attribute__((aligned(8))) = {0};
-#define local_70 (*(float *)(gh_frame + 0x0))
-#define local_6c (*(float *)(gh_frame + 0x4))
-#define acStack_68 (*(char (*)[16])(gh_frame + 0x8))
-#define acStack_58 (*(char (*)[36])(gh_frame + 0x18))
+#define charger_x (*(float *)(gh_frame + 0x0))
+#define charger_y (*(float *)(gh_frame + 0x4))
+#define map_id_str (*(char (*)[16])(gh_frame + 0x8))
+#define json_path (*(char (*)[36])(gh_frame + 0x18))
   
-  pFVar3 = fopen(param_1,"r");
-  fseek(pFVar3,0,2);
-  sVar4 = ftell(pFVar3);
-  fseek(pFVar3,0,0);
-  __s = malloc(sVar4);
-  if (__s == (char *)0x0) {
+  fp = fopen(map_file_path,"r");
+  fseek(fp,0,2);
+  size = ftell(fp);
+  fseek(fp,0,0);
+  file_buf = malloc(size);
+  if (file_buf == (char *)0x0) {
     sys_log(3,"malloc clean policy error");
-    fclose(pFVar3);
+    fclose(fp);
     return;
   }
-  memset(__s,0,sVar4);
-  fread(__s,sVar4,1,pFVar3);
-  fclose(pFVar3);
-  uVar19 = *(uint *)(__s + 8);
-  __s[8] = '\0';
-  __s[9] = '\0';
-  __s[10] = '\0';
-  __s[0xb] = '\0';
-  uVar5 = sys_tx_checksum(__s,sVar4);
-  if ((uVar19 & 0xff) == uVar5) {
-    iVar16 = *(int *)(__s + 0xd8);
-    __n = *(size_t *)(__s + 0xb0);
-    iVar18 = *(int *)(__s + 0xcc);
-    va2 = *(int *)(__s + 0x100);
-    sVar4 = (sVar4 - 0xc) - __n;
-    __dest = malloc(sVar4);
-    if (__dest == (char *)0x0) {
+  memset(file_buf,0,size);
+  fread(file_buf,size,1,fp);
+  fclose(fp);
+  stored_checksum = *(uint *)(file_buf + 8);
+  file_buf[8] = '\0';
+  file_buf[9] = '\0';
+  file_buf[10] = '\0';
+  file_buf[0xb] = '\0';
+  checksum = sys_tx_checksum(file_buf,size);
+  if ((stored_checksum & 0xff) == checksum) {
+    forbidden_count = *(int *)(file_buf + 0xd8);
+    show_size = *(size_t *)(file_buf + 0xb0);
+    virtual_count = *(int *)(file_buf + 0xcc);
+    room_count = *(int *)(file_buf + 0x100);
+    size = (size - 0xc) - show_size;
+    extra_data = malloc(size);
+    if (extra_data == (char *)0x0) {
       puts("malloc tmp_save error");
     }
     else {
-      memcpy(__dest,__s + __n + 0x10c,sVar4);
-      sys_log(1,"map_id = %d,map_file->map_exter.show_size = %d",*(int *)(__s + 0x8c),__n);
-      sys_log(1,"virtual_count = %d,forbidden_count = %d,zone_count=%d",iVar18,iVar16,va2);
-      __ptr = malloc(__n + 0x20);
-      if (__ptr != (undefined4 *)0x0) {
-        *__ptr = 0;
-        memcpy(__ptr + 8,__s + 0x10c,__n);
-        object = cJSON_CreateObject();
-        sprintf(acStack_68,"%d",param_2);
-        cJSON_AddStringToObject(object,"map_id",acStack_68);
-        dVar22 = BITCAST(double, VCVT_S32_TO_F64(*(undefined4 *)(__s + 0xa4),
+      memcpy(extra_data,file_buf + show_size + 0x10c,size);
+      sys_log(1,"map_id = %d,map_file->map_exter.show_size = %d",*(int *)(file_buf + 0x8c),show_size);
+      sys_log(1,"virtual_count = %d,forbidden_count = %d,zone_count=%d",virtual_count,forbidden_count,room_count);
+      map_copy = malloc(show_size + 0x20);
+      if (map_copy != (undefined4 *)0x0) {
+        *map_copy = 0;
+        memcpy(map_copy + 8,file_buf + 0x10c,show_size);
+        root = cJSON_CreateObject();
+        sprintf(map_id_str,"%d",map_id);
+        cJSON_AddStringToObject(root,"map_id",map_id_str);
+        num = BITCAST(double, VCVT_S32_TO_F64(*(undefined4 *)(file_buf + 0xa4),
                                              (byte)(in_fpscr >> 0x16) & 3));
-        cJSON_AddNumberToObject(object,"MapHigh",dVar22);
-        dVar22 = BITCAST(double, VCVT_S32_TO_F64(*(undefined4 *)(__s + 0xa0),
+        cJSON_AddNumberToObject(root,"MapHigh",num);
+        num = BITCAST(double, VCVT_S32_TO_F64(*(undefined4 *)(file_buf + 0xa0),
                                              (byte)(in_fpscr >> 0x16) & 3));
-        cJSON_AddNumberToObject(object,"MapWidth",dVar22);
-        fVar25 = *(float *)(__s + 0xb8);
-        uVar5 = in_fpscr & 0xfffffff | (uint)(fVar25 < 0.0) << 0x1f | (uint)(fVar25 == 0.0) << 0x1e;
-        uVar19 = uVar5 | (uint)GH_ISNAN(fVar25) << 0x1c;
-        bVar1 = (byte)(uVar5 >> 0x18);
-        if ((bool)(bVar1 >> 6 & 1) || bVar1 >> 7 != ((byte)(uVar19 >> 0x1c) & 1)) {
-LAB_0001e444:
-          pcVar6 = cJSON_CreateArray();
+        cJSON_AddNumberToObject(root,"MapWidth",num);
+        f_c = *(float *)(file_buf + 0xb8);
+        checksum = in_fpscr & 0xfffffff | (uint)(f_c < 0.0) << 0x1f | (uint)(f_c == 0.0) << 0x1e;
+        stored_checksum = checksum | (uint)GH_ISNAN(f_c) << 0x1c;
+        flags = (byte)(checksum >> 0x18);
+        if ((bool)(flags >> 6 & 1) || flags >> 7 != ((byte)(stored_checksum >> 0x1c) & 1)) {
+no_charger:
+          item = cJSON_CreateArray();
         }
         else {
-          fVar23 = *(float *)(__s + 0xbc);
-          uVar5 = in_fpscr & 0xfffffff | (uint)(fVar23 < 0.0) << 0x1f |
-                  (uint)(fVar23 == 0.0) << 0x1e;
-          uVar19 = uVar5 | (uint)GH_ISNAN(fVar23) << 0x1c;
-          bVar1 = (byte)(uVar5 >> 0x18);
-          if ((bool)(bVar1 >> 6 & 1) || bVar1 >> 7 != ((byte)(uVar19 >> 0x1c) & 1))
-          goto LAB_0001e444;
-          local_70 = BITCAST(float, VCVT_S32_TO_F32(*(undefined4 *)(__s + 0xa8),
-                                                (byte)(uVar19 >> 0x16) & 3));
-          local_70 = fVar25 - local_70;
-          local_6c = BITCAST(float, VCVT_S32_TO_F32(*(int *)(__s + 0xa4) - *(int *)(__s + 0xac),
-                                                (byte)(uVar19 >> 0x16) & 3));
-          local_6c = fVar23 - local_6c;
-          pcVar6 = cJSON_CreateFloatArray(&local_70,2);
+          f_a = *(float *)(file_buf + 0xbc);
+          checksum = in_fpscr & 0xfffffff | (uint)(f_a < 0.0) << 0x1f |
+                  (uint)(f_a == 0.0) << 0x1e;
+          stored_checksum = checksum | (uint)GH_ISNAN(f_a) << 0x1c;
+          flags = (byte)(checksum >> 0x18);
+          if ((bool)(flags >> 6 & 1) || flags >> 7 != ((byte)(stored_checksum >> 0x1c) & 1))
+          goto no_charger;
+          charger_x = BITCAST(float, VCVT_S32_TO_F32(*(undefined4 *)(file_buf + 0xa8),
+                                                (byte)(stored_checksum >> 0x16) & 3));
+          charger_x = f_c - charger_x;
+          charger_y = BITCAST(float, VCVT_S32_TO_F32(*(int *)(file_buf + 0xa4) - *(int *)(file_buf + 0xac),
+                                                (byte)(stored_checksum >> 0x16) & 3));
+          charger_y = f_a - charger_y;
+          item = cJSON_CreateFloatArray(&charger_x,2);
         }
-        cJSON_AddItemToObject(object,"ChargerPoint",pcVar6);
-        pcVar6 = cJSON_CreateFloatArray((float *)(__s + 0xa8),2);
-        cJSON_AddItemToObject(object,"MapOrigin",pcVar6);
-        cJSON_AddNumberToObject(object,"MapResolution",(double)*(float *)(__s + 0x9c));
-        iVar7 = base64_enc_len(__n);
-        pcVar8 = malloc(iVar7 + 1);
-        if (pcVar8 == (char *)0x0) {
+        cJSON_AddItemToObject(root,"ChargerPoint",item);
+        item = cJSON_CreateFloatArray((float *)(file_buf + 0xa8),2);
+        cJSON_AddItemToObject(root,"MapOrigin",item);
+        cJSON_AddNumberToObject(root,"MapResolution",(double)*(float *)(file_buf + 0x9c));
+        tmp = base64_enc_len(show_size);
+        cursor = malloc(tmp + 1);
+        if (cursor == (char *)0x0) {
           sys_log(3,"send_map api prase: malloc ERROR!");
-          cJSON_Delete(object);
-          free(__ptr);
+          cJSON_Delete(root);
+          free(map_copy);
         }
         else {
-          base64_encode(pcVar8,(char *)(__ptr + 8),__n);
-          cJSON_AddStringToObject(object,"MapData",pcVar8);
-          dVar22 = BITCAST(double, VCVT_S32_TO_F64(iVar7,(byte)(uVar19 >> 0x16) & 3));
-          cJSON_AddNumberToObject(object,"MapSize",dVar22);
-          free(pcVar8);
-          free(__ptr);
-          if (iVar18 == 0) {
-            pcVar6 = cJSON_CreateArray();
-            cJSON_AddItemToObject(object,"laser_wall_line_x",pcVar6);
-            pcVar6 = cJSON_CreateArray();
-            cJSON_AddItemToObject(object,"laser_wall_line_y",pcVar6);
-LAB_0001e4f2:
-            if (iVar16 == 0) {
-              pcVar6 = cJSON_CreateArray();
-              cJSON_AddItemToObject(object,"forbidden_zone_info",pcVar6);
+          base64_encode(cursor,(char *)(map_copy + 8),show_size);
+          cJSON_AddStringToObject(root,"MapData",cursor);
+          num = BITCAST(double, VCVT_S32_TO_F64(tmp,(byte)(stored_checksum >> 0x16) & 3));
+          cJSON_AddNumberToObject(root,"MapSize",num);
+          free(cursor);
+          free(map_copy);
+          if (virtual_count == 0) {
+            item = cJSON_CreateArray();
+            cJSON_AddItemToObject(root,"laser_wall_line_x",item);
+            item = cJSON_CreateArray();
+            cJSON_AddItemToObject(root,"laser_wall_line_y",item);
+add_forbidden:
+            if (forbidden_count == 0) {
+              item = cJSON_CreateArray();
+              cJSON_AddItemToObject(root,"forbidden_zone_info",item);
             }
             else {
-              iVar18 = *(int *)(__s + 200);
-              pcVar6 = cJSON_CreateArray();
-              pfVar9 = malloc(0x10);
-              if (pfVar9 == (float *)0x0) {
-LAB_0001e510:
+              virtual_count = *(int *)(file_buf + 200);
+              item = cJSON_CreateArray();
+              xs = malloc(0x10);
+              if (xs == (float *)0x0) {
+forbidden_oom:
                 sys_log(3,"send_forbidden_zone: malloc ERROR!");
                 return;
               }
-              pfVar10 = malloc(0x10);
-              if (pfVar10 == (float *)0x0) {
-                free(pfVar9);
-                goto LAB_0001e510;
+              ys = malloc(0x10);
+              if (ys == (float *)0x0) {
+                free(xs);
+                goto forbidden_oom;
               }
-              pcVar8 = __dest + iVar18;
-              for (iVar18 = 0; iVar18 < iVar16; iVar18 = iVar18 + 1) {
-                pcVar11 = cJSON_CreateObject();
-                *pfVar9 = *(float *)(pcVar8 + 4) * 20.0;
-                pfVar9[1] = *(float *)(pcVar8 + 0xc) * 20.0;
-                pfVar9[2] = *(float *)(pcVar8 + 0x14) * 20.0;
-                pfVar9[3] = *(float *)(pcVar8 + 0x1c) * 20.0;
-                *pfVar10 = -(*(float *)(pcVar8 + 8) * 20.0);
-                pfVar10[1] = -(*(float *)(pcVar8 + 0x10) * 20.0);
-                pfVar10[2] = -(*(float *)(pcVar8 + 0x18) * 20.0);
-                pfVar10[3] = -(*(float *)(pcVar8 + 0x20) * 20.0);
-                pcVar13 = cJSON_CreateFloatArray(pfVar9,4);
-                cJSON_AddItemToObject(pcVar11,"x",pcVar13);
-                pcVar13 = cJSON_CreateFloatArray(pfVar10,4);
-                cJSON_AddItemToObject(pcVar11,"y",pcVar13);
-                iVar7 = *(int *)(iVar18 * 0x24 + PARTIAL4(robot_config,40) + 4);
-                if (iVar7 == 3) {
-                  cVar15 = 0;
-LAB_0001e87a:
-                  cJSON_AddBoolToObject(pcVar11,"can_clean",cVar15);
-                  cVar15 = 0;
+              cursor = extra_data + virtual_count;
+              for (virtual_count = 0; virtual_count < forbidden_count; virtual_count = virtual_count + 1) {
+                sub = cJSON_CreateObject();
+                *xs = *(float *)(cursor + 4) * 20.0;
+                xs[1] = *(float *)(cursor + 0xc) * 20.0;
+                xs[2] = *(float *)(cursor + 0x14) * 20.0;
+                xs[3] = *(float *)(cursor + 0x1c) * 20.0;
+                *ys = -(*(float *)(cursor + 8) * 20.0);
+                ys[1] = -(*(float *)(cursor + 0x10) * 20.0);
+                ys[2] = -(*(float *)(cursor + 0x18) * 20.0);
+                ys[3] = -(*(float *)(cursor + 0x20) * 20.0);
+                arr = cJSON_CreateFloatArray(xs,4);
+                cJSON_AddItemToObject(sub,"x",arr);
+                arr = cJSON_CreateFloatArray(ys,4);
+                cJSON_AddItemToObject(sub,"y",arr);
+                tmp = *(int *)(virtual_count * 0x24 + PARTIAL4(robot_config,40) + 4);
+                if (tmp == 3) {
+                  flag = 0;
+add_can_clean:
+                  cJSON_AddBoolToObject(sub,"can_clean",flag);
+                  flag = 0;
                 }
                 else {
-                  cVar15 = 1;
-                  if (iVar7 == 1) goto LAB_0001e87a;
-                  cJSON_AddBoolToObject(pcVar11,"can_clean",(uint)(iVar7 != 2));
-                  cVar15 = 1;
+                  flag = 1;
+                  if (tmp == 1) goto add_can_clean;
+                  cJSON_AddBoolToObject(sub,"can_clean",(uint)(tmp != 2));
+                  flag = 1;
                 }
-                cJSON_AddBoolToObject(pcVar11,"can_mop",cVar15);
-                cJSON_AddItemToArray(pcVar6,pcVar11);
-                pcVar8 = pcVar8 + 0x24;
+                cJSON_AddBoolToObject(sub,"can_mop",flag);
+                cJSON_AddItemToArray(item,sub);
+                cursor = cursor + 0x24;
               }
-              cJSON_AddItemToObject(object,"forbidden_zone_info",pcVar6);
-              free(pfVar9);
-              free(pfVar10);
+              cJSON_AddItemToObject(root,"forbidden_zone_info",item);
+              free(xs);
+              free(ys);
             }
-            pcVar8 = __dest + *(int *)(__s + 200) + *(int *)(__s + 0xd4);
-            for (iVar16 = 0; iVar16 < va2; iVar16 = iVar16 + 1) {
-              pcVar6 = cJSON_CreateObject();
-              dVar22 = BITCAST(double, VCVT_S32_TO_F64(*(undefined4 *)pcVar8,(byte)(uVar19 >> 0x16) & 3))
+            cursor = extra_data + *(int *)(file_buf + 200) + *(int *)(file_buf + 0xd4);
+            for (forbidden_count = 0; forbidden_count < room_count; forbidden_count = forbidden_count + 1) {
+              item = cJSON_CreateObject();
+              num = BITCAST(double, VCVT_S32_TO_F64(*(undefined4 *)cursor,(byte)(stored_checksum >> 0x16) & 3))
               ;
-              cJSON_AddNumberToObject(pcVar6,"room_id",dVar22);
-              pcVar11 = cJSON_CreateObject();
-              dVar22 = BITCAST(double, VCVT_U32_TO_F64
-                                         ((uint)*(ushort *)(pcVar8 + 8),(byte)(uVar19 >> 0x16) & 3));
-              cJSON_AddNumberToObject(pcVar11,"times",dVar22);
-              pcVar12 = wifi_app_data_map_fan_status((int)pcVar8[0x18]);
-              pcVar14 = "Normal";
-              if (pcVar12 != (char *)0x0) {
-                pcVar14 = pcVar12;
+              cJSON_AddNumberToObject(item,"room_id",num);
+              sub = cJSON_CreateObject();
+              num = BITCAST(double, VCVT_U32_TO_F64
+                                         ((uint)*(ushort *)(cursor + 8),(byte)(stored_checksum >> 0x16) & 3));
+              cJSON_AddNumberToObject(sub,"times",num);
+              mapped = wifi_app_data_map_fan_status((int)cursor[0x18]);
+              str = "Normal";
+              if (mapped != (char *)0x0) {
+                str = mapped;
               }
-              cJSON_AddStringToObject(pcVar11,"noisy",pcVar14);
-              bVar1 = pcVar8[0x14];
-              cJSON_AddBoolToObject(pcVar11,"clean_on",(uint)((bVar1 & 1) == 0));
-              cJSON_AddItemToObject(pcVar6,"clean_policy",pcVar11);
-              pcVar11 = cJSON_CreateObject();
-              dVar22 = BITCAST(double, VCVT_U32_TO_F64
-                                         ((uint)*(ushort *)(pcVar8 + 10),(byte)(uVar19 >> 0x16) & 3))
+              cJSON_AddStringToObject(sub,"noisy",str);
+              flags = cursor[0x14];
+              cJSON_AddBoolToObject(sub,"clean_on",(uint)((flags & 1) == 0));
+              cJSON_AddItemToObject(item,"clean_policy",sub);
+              sub = cJSON_CreateObject();
+              num = BITCAST(double, VCVT_U32_TO_F64
+                                         ((uint)*(ushort *)(cursor + 10),(byte)(stored_checksum >> 0x16) & 3))
               ;
-              cJSON_AddNumberToObject(pcVar11,"times",dVar22);
-              pcVar12 = wifi_app_data_map_water_level((int)pcVar8[0x19]);
-              pcVar14 = "Default";
-              if (pcVar12 != (char *)0x0) {
-                pcVar14 = pcVar12;
+              cJSON_AddNumberToObject(sub,"times",num);
+              mapped = wifi_app_data_map_water_level((int)cursor[0x19]);
+              str = "Default";
+              if (mapped != (char *)0x0) {
+                str = mapped;
               }
-              cJSON_AddStringToObject(pcVar11,"water_rate",pcVar14);
-              cJSON_AddBoolToObject(pcVar11,"ymop_mode",(uint)(pcVar8[0x1a] == '\0'));
-              cJSON_AddBoolToObject(pcVar11,"mop_on",(uint)((bVar1 & 2) == 0));
-              cJSON_AddItemToObject(pcVar6,"mop_policy",pcVar11);
-              pcVar11 = cJSON_CreateObject();
-              cJSON_AddBoolToObject(pcVar11,"cliff_enable",(uint)(pcVar8[0x1b] == '\0'));
-              cJSON_AddItemToObject(pcVar6,"ground_policy",pcVar11);
-              dVar22 = BITCAST(double, VCVT_S32_TO_F64(*(undefined4 *)(pcVar8 + 4),
-                                                   (byte)(uVar19 >> 0x16) & 3));
-              cJSON_AddNumberToObject(pcVar6,"clean_order",dVar22);
-              pcVar11 = cJSON_CreateObject();
-              dVar22 = BITCAST(double, VCVT_S32_TO_F64((int)pcVar8[0xc],(byte)(uVar19 >> 0x16) & 3));
-              cJSON_AddNumberToObject(pcVar11,"room_color",dVar22);
-              iVar18 = *(int *)(pcVar8 + 0x78);
-              numbers = malloc(iVar18 << 2);
-              if (numbers == (int *)0x0) {
-                pcVar8 = "send_zone_info7: malloc ERROR!";
-LAB_0001e774:
-                sys_log(3,pcVar8);
+              cJSON_AddStringToObject(sub,"water_rate",str);
+              cJSON_AddBoolToObject(sub,"ymop_mode",(uint)(cursor[0x1a] == '\0'));
+              cJSON_AddBoolToObject(sub,"mop_on",(uint)((flags & 2) == 0));
+              cJSON_AddItemToObject(item,"mop_policy",sub);
+              sub = cJSON_CreateObject();
+              cJSON_AddBoolToObject(sub,"cliff_enable",(uint)(cursor[0x1b] == '\0'));
+              cJSON_AddItemToObject(item,"ground_policy",sub);
+              num = BITCAST(double, VCVT_S32_TO_F64(*(undefined4 *)(cursor + 4),
+                                                   (byte)(stored_checksum >> 0x16) & 3));
+              cJSON_AddNumberToObject(item,"clean_order",num);
+              sub = cJSON_CreateObject();
+              num = BITCAST(double, VCVT_S32_TO_F64((int)cursor[0xc],(byte)(stored_checksum >> 0x16) & 3));
+              cJSON_AddNumberToObject(sub,"room_color",num);
+              virtual_count = *(int *)(cursor + 0x78);
+              point_x = malloc(virtual_count << 2);
+              if (point_x == (int *)0x0) {
+                cursor = "send_zone_info7: malloc ERROR!";
+log_room_oom:
+                sys_log(3,cursor);
                 break;
               }
-              numbers_00 = malloc(iVar18 << 2);
-              if (numbers_00 == (int *)0x0) {
-                free(numbers);
-                pcVar8 = "send_zone_info8: malloc ERROR!";
-                goto LAB_0001e774;
+              point_y = malloc(virtual_count << 2);
+              if (point_y == (int *)0x0) {
+                free(point_x);
+                cursor = "send_zone_info8: malloc ERROR!";
+                goto log_room_oom;
               }
-              pfVar9 = (float *)(pcVar8 + 0x7c);
-              for (iVar7 = 0; iVar7 < iVar18; iVar7 = iVar7 + 1) {
-                sVar2 = round_float_to_int((*pfVar9 / 0.05) * 10.0);
-                fVar25 = pfVar9[1];
-                numbers[iVar7] = (int)sVar2;
-                sVar2 = round_float_to_int((fVar25 / 0.05) * -10.0);
-                numbers_00[iVar7] = (int)sVar2;
-                pfVar9 = pfVar9 + 2;
+              xs = (float *)(cursor + 0x7c);
+              for (tmp = 0; tmp < virtual_count; tmp = tmp + 1) {
+                rounded = round_float_to_int((*xs / 0.05) * 10.0);
+                f_c = xs[1];
+                point_x[tmp] = (int)rounded;
+                rounded = round_float_to_int((f_c / 0.05) * -10.0);
+                point_y[tmp] = (int)rounded;
+                xs = xs + 2;
               }
-              pcVar11 = cJSON_CreateIntArray(numbers,iVar18);
-              cJSON_AddItemToObject(pcVar6,"room_point_x",pcVar11);
-              pcVar11 = cJSON_CreateIntArray(numbers_00,iVar18);
-              pcVar8 = pcVar8 + 0x17c;
-              cJSON_AddItemToObject(pcVar6,"room_point_y",pcVar11);
-              free(numbers);
-              free(numbers_00);
-              cJSON_AddItemToArray((cJSON *)0x0,pcVar6);
+              sub = cJSON_CreateIntArray(point_x,virtual_count);
+              cJSON_AddItemToObject(item,"room_point_x",sub);
+              sub = cJSON_CreateIntArray(point_y,virtual_count);
+              cursor = cursor + 0x17c;
+              cJSON_AddItemToObject(item,"room_point_y",sub);
+              free(point_x);
+              free(point_y);
+              cJSON_AddItemToArray((cJSON *)0x0,item);
             }
-            if (va2 == 0) {
-              pcVar6 = cJSON_CreateArray();
-              cJSON_AddItemToObject(object,"room_zone_info",pcVar6);
+            if (room_count == 0) {
+              item = cJSON_CreateArray();
+              cJSON_AddItemToObject(root,"room_zone_info",item);
               sys_log(2,"api map without rooms");
             }
             else {
-              cJSON_AddItemToObject(object,"room_zone_info",(cJSON *)0x0);
+              cJSON_AddItemToObject(root,"room_zone_info",(cJSON *)0x0);
             }
-            pcVar8 = cJSON_Print(object);
-            sVar4 = strlen(pcVar8);
-            sys_log(1,"json_datalen = %d",sVar4);
-            sprintf(acStack_58,"%s%d.json","/tmp/local_map/",param_2);
-            pFVar3 = fopen(acStack_58,"w");
-            if (pFVar3 != (FILE *)0x0) {
-              fwrite(pcVar8,sVar4,1,pFVar3);
-              fclose(pFVar3);
-              free(__s);
-              free(__dest);
-              free(pcVar8);
+            cursor = cJSON_Print(root);
+            size = strlen(cursor);
+            sys_log(1,"json_datalen = %d",size);
+            sprintf(json_path,"%s%d.json","/tmp/local_map/",map_id);
+            fp = fopen(json_path,"w");
+            if (fp != (FILE *)0x0) {
+              fwrite(cursor,size,1,fp);
+              fclose(fp);
+              free(file_buf);
+              free(extra_data);
+              free(cursor);
               return;
             }
             sys_log(2,"parse_totol_map_data fopen error");
-            free(__dest);
-            goto LAB_0001e2e0;
+            free(extra_data);
+            goto free_and_return;
           }
-          pfVar9 = malloc(iVar18 << 3);
-          if (pfVar9 != (float *)0x0) {
-            pfVar10 = malloc(iVar18 << 3);
-            if (pfVar10 != (float *)0x0) {
-              pfVar17 = pfVar9;
-              pfVar20 = (float *)(__dest + 4);
-              iVar7 = 0;
-              pfVar21 = pfVar10;
+          xs = malloc(virtual_count << 3);
+          if (xs != (float *)0x0) {
+            ys = malloc(virtual_count << 3);
+            if (ys != (float *)0x0) {
+              xs_out = xs;
+              wall = (float *)(extra_data + 4);
+              tmp = 0;
+              ys_out = ys;
               while( true ) {
-                if (iVar18 <= iVar7) break;
-                fVar25 = *pfVar20;
-                fVar23 = pfVar20[3];
-                *pfVar17 = fVar25 * 20.0;
-                fVar26 = pfVar20[2];
-                pfVar17[1] = fVar26 * 20.0;
-                fVar24 = pfVar20[1];
-                *pfVar21 = -fVar24 * 20.0;
-                pfVar21[1] = -fVar23 * 20.0;
-                sys_log(1,"api virtual wall[%d]: [(%.2f, %.2f), (%.2f, %.2f)]",iVar7,
-                        (double)fVar25,(double)-fVar24,(double)fVar26,(double)-fVar23);
-                pfVar17 = pfVar17 + 2;
-                pfVar20 = pfVar20 + 5;
-                iVar7 = iVar7 + 1;
-                pfVar21 = pfVar21 + 2;
+                if (virtual_count <= tmp) break;
+                f_c = *wall;
+                f_a = wall[3];
+                *xs_out = f_c * 20.0;
+                f_d = wall[2];
+                xs_out[1] = f_d * 20.0;
+                f_b = wall[1];
+                *ys_out = -f_b * 20.0;
+                ys_out[1] = -f_a * 20.0;
+                sys_log(1,"api virtual wall[%d]: [(%.2f, %.2f), (%.2f, %.2f)]",tmp,
+                        (double)f_c,(double)-f_b,(double)f_d,(double)-f_a);
+                xs_out = xs_out + 2;
+                wall = wall + 5;
+                tmp = tmp + 1;
+                ys_out = ys_out + 2;
               }
-              pcVar6 = cJSON_CreateFloatArray(pfVar9,iVar18 << 1);
-              cJSON_AddItemToObject(object,"laser_wall_line_x",pcVar6);
-              pcVar6 = cJSON_CreateFloatArray(pfVar10,iVar18 << 1);
-              cJSON_AddItemToObject(object,"laser_wall_line_y",pcVar6);
-              free(pfVar9);
-              free(pfVar10);
-              goto LAB_0001e4f2;
+              item = cJSON_CreateFloatArray(xs,virtual_count << 1);
+              cJSON_AddItemToObject(root,"laser_wall_line_x",item);
+              item = cJSON_CreateFloatArray(ys,virtual_count << 1);
+              cJSON_AddItemToObject(root,"laser_wall_line_y",item);
+              free(xs);
+              free(ys);
+              goto add_forbidden;
             }
-            free(pfVar9);
+            free(xs);
           }
           sys_log(3,"api send_position: malloc ERROR!");
         }
-        pcVar8 = __dest;
-        goto LAB_0001e2e0;
+        cursor = extra_data;
+        goto free_and_return;
       }
       sys_log(3,"prase send_map: malloc ERROR!send_map = %d",0);
     }
   }
   else {
-    sys_log(3,"file check ERROR! ret = %d, crc = %d",uVar5,uVar19 & 0xff);
-    fclose(pFVar3);
+    sys_log(3,"file check ERROR! ret = %d, crc = %d",checksum,stored_checksum & 0xff);
+    fclose(fp);
   }
-  pcVar8 = __s;
-LAB_0001e2e0:
-  free(pcVar8);
+  cursor = file_buf;
+free_and_return:
+  free(cursor);
   return;
 }
-#undef local_70
-#undef local_6c
-#undef acStack_68
-#undef acStack_58
+#undef charger_x
+#undef charger_y
+#undef map_id_str
+#undef json_path
 
 /* ---- enum_map_lookup @ 0x1ea40 ---- */
 int enum_map_lookup(int *table,int count,int *value,char **name)
 
 {
-  int iVar1;
-  int iVar2;
-  char *__s2;
+  int cmp;
+  int i;
+  char *wanted;
   
   if (*value == -1) {
-    __s2 = *name;
-    if (__s2 != (char *)0x0) {
-      for (iVar2 = 0; iVar2 < count; iVar2 = iVar2 + 1) {
-        iVar1 = strcmp((char *)table[1],__s2);
-        if (iVar1 == 0) {
+    wanted = *name;
+    if (wanted != (char *)0x0) {
+      for (i = 0; i < count; i = i + 1) {
+        cmp = strcmp((char *)table[1],wanted);
+        if (cmp == 0) {
           *value = *table;
           return 0;
         }
@@ -375,9 +375,9 @@ int enum_map_lookup(int *table,int count,int *value,char **name)
     }
   }
   else {
-    for (iVar2 = 0; iVar2 < count; iVar2 = iVar2 + 1) {
-      if (*value == table[iVar2 * 2]) {
-        *name = (char *)table[iVar2 * 2 + 1];
+    for (i = 0; i < count; i = i + 1) {
+      if (*value == table[i * 2]) {
+        *name = (char *)table[i * 2 + 1];
         return 0;
       }
     }
@@ -391,16 +391,16 @@ char * wifi_app_data_map_robot_status(int value)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(int (*)[2])(gh_frame + 0x4))
-#define local_c (*(char * *)(gh_frame + 0xc))
+#define value_buf (*(int (*)[2])(gh_frame + 0x4))
+#define name (*(char * *)(gh_frame + 0xc))
   
-  local_c = (char *)0x0;
-  local_14[0] = value;
-  enum_map_lookup((int *)&LAB_0002b9bc,0x11,local_14,&local_c);
-  return local_c;
+  name = (char *)0x0;
+  value_buf[0] = value;
+  enum_map_lookup((int *)&g_enum_robot_status,0x11,value_buf,&name);
+  return name;
 }
-#undef local_14
-#undef local_c
+#undef value_buf
+#undef name
 
 /* ---- wifi_app_data_map_robot_pause_status @ 0x1eac8 ---- */
 char * wifi_app_data_map_robot_pause_status(int value)
@@ -408,16 +408,16 @@ char * wifi_app_data_map_robot_pause_status(int value)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(int (*)[2])(gh_frame + 0x4))
-#define local_c (*(char * *)(gh_frame + 0xc))
+#define value_buf (*(int (*)[2])(gh_frame + 0x4))
+#define name (*(char * *)(gh_frame + 0xc))
   
-  local_c = (char *)0x0;
-  local_14[0] = value;
-  enum_map_lookup((int *)&LAB_0002ba44,0x11,local_14,&local_c);
-  return local_c;
+  name = (char *)0x0;
+  value_buf[0] = value;
+  enum_map_lookup((int *)&g_enum_robot_pause_status,0x11,value_buf,&name);
+  return name;
 }
-#undef local_14
-#undef local_c
+#undef value_buf
+#undef name
 
 /* ---- wifi_app_data_map_error_info @ 0x1eaec ---- */
 char * wifi_app_data_map_error_info(int value)
@@ -425,16 +425,16 @@ char * wifi_app_data_map_error_info(int value)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(int (*)[2])(gh_frame + 0x4))
-#define local_c (*(char * *)(gh_frame + 0xc))
+#define value_buf (*(int (*)[2])(gh_frame + 0x4))
+#define name (*(char * *)(gh_frame + 0xc))
   
-  local_c = (char *)0x0;
-  local_14[0] = value;
-  enum_map_lookup((int *)&LAB_0002bacc,0x15,local_14,&local_c);
-  return local_c;
+  name = (char *)0x0;
+  value_buf[0] = value;
+  enum_map_lookup((int *)&g_enum_error_info,0x15,value_buf,&name);
+  return name;
 }
-#undef local_14
-#undef local_c
+#undef value_buf
+#undef name
 
 /* ---- wifi_app_data_map_factory_test_item @ 0x1eb10 ---- */
 char * wifi_app_data_map_factory_test_item(int value)
@@ -442,16 +442,16 @@ char * wifi_app_data_map_factory_test_item(int value)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(int (*)[2])(gh_frame + 0x4))
-#define local_c (*(char * *)(gh_frame + 0xc))
+#define value_buf (*(int (*)[2])(gh_frame + 0x4))
+#define name (*(char * *)(gh_frame + 0xc))
   
-  local_c = (char *)0x0;
-  local_14[0] = value;
-  enum_map_lookup((int *)&DAT_0002bb74,0x1b,local_14,&local_c);
-  return local_c;
+  name = (char *)0x0;
+  value_buf[0] = value;
+  enum_map_lookup((int *)&g_enum_factory_test_item,0x1b,value_buf,&name);
+  return name;
 }
-#undef local_14
-#undef local_c
+#undef value_buf
+#undef name
 
 /* ---- wifi_app_data_map_factory_test_result @ 0x1eb34 ---- */
 char * wifi_app_data_map_factory_test_result(int value)
@@ -459,16 +459,16 @@ char * wifi_app_data_map_factory_test_result(int value)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(int (*)[2])(gh_frame + 0x4))
-#define local_c (*(char * *)(gh_frame + 0xc))
+#define value_buf (*(int (*)[2])(gh_frame + 0x4))
+#define name (*(char * *)(gh_frame + 0xc))
   
-  local_c = (char *)0x0;
-  local_14[0] = value;
-  enum_map_lookup((int *)&DAT_0002bc4c,3,local_14,&local_c);
-  return local_c;
+  name = (char *)0x0;
+  value_buf[0] = value;
+  enum_map_lookup((int *)&g_enum_factory_test_result,3,value_buf,&name);
+  return name;
 }
-#undef local_14
-#undef local_c
+#undef value_buf
+#undef name
 
 /* ---- wifi_app_data_map_manual_control @ 0x1eb58 ---- */
 int wifi_app_data_map_manual_control(char *name)
@@ -476,16 +476,16 @@ int wifi_app_data_map_manual_control(char *name)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(char * (*)[2])(gh_frame + 0x4))
-#define local_c (*(int *)(gh_frame + 0xc))
+#define name_buf (*(char * (*)[2])(gh_frame + 0x4))
+#define value (*(int *)(gh_frame + 0xc))
   
-  local_c = -1;
-  local_14[0] = name;
-  enum_map_lookup((int *)&DAT_0002bc64,5,&local_c,local_14);
-  return local_c;
+  value = -1;
+  name_buf[0] = name;
+  enum_map_lookup((int *)&g_enum_manual_control,5,&value,name_buf);
+  return value;
 }
-#undef local_14
-#undef local_c
+#undef name_buf
+#undef value
 
 /* ---- wifi_app_data_map_clean_mode @ 0x1eb7c ---- */
 int wifi_app_data_map_clean_mode(char *name)
@@ -493,16 +493,16 @@ int wifi_app_data_map_clean_mode(char *name)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(char * (*)[2])(gh_frame + 0x4))
-#define local_c (*(int *)(gh_frame + 0xc))
+#define name_buf (*(char * (*)[2])(gh_frame + 0x4))
+#define value (*(int *)(gh_frame + 0xc))
   
-  local_c = -1;
-  local_14[0] = name;
-  enum_map_lookup((int *)&DAT_0002bc8c,7,&local_c,local_14);
-  return local_c;
+  value = -1;
+  name_buf[0] = name;
+  enum_map_lookup((int *)&g_enum_clean_mode,7,&value,name_buf);
+  return value;
 }
-#undef local_14
-#undef local_c
+#undef name_buf
+#undef value
 
 /* ---- wifi_app_data_map_start_pause @ 0x1eba0 ---- */
 int wifi_app_data_map_start_pause(char *name)
@@ -510,16 +510,16 @@ int wifi_app_data_map_start_pause(char *name)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(char * (*)[2])(gh_frame + 0x4))
-#define local_c (*(int *)(gh_frame + 0xc))
+#define name_buf (*(char * (*)[2])(gh_frame + 0x4))
+#define value (*(int *)(gh_frame + 0xc))
   
-  local_c = -1;
-  local_14[0] = name;
-  enum_map_lookup((int *)&DAT_0002bcc4,1,&local_c,local_14);
-  return local_c;
+  value = -1;
+  name_buf[0] = name;
+  enum_map_lookup((int *)&g_enum_start_pause,1,&value,name_buf);
+  return value;
 }
-#undef local_14
-#undef local_c
+#undef name_buf
+#undef value
 
 /* ---- wifi_app_data_map_fan_status @ 0x1ebc4 ---- */
 char * wifi_app_data_map_fan_status(int value)
@@ -527,16 +527,16 @@ char * wifi_app_data_map_fan_status(int value)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(int (*)[2])(gh_frame + 0x4))
-#define local_c (*(char * *)(gh_frame + 0xc))
+#define value_buf (*(int (*)[2])(gh_frame + 0x4))
+#define name (*(char * *)(gh_frame + 0xc))
   
-  local_c = (char *)0x0;
-  local_14[0] = value;
-  enum_map_lookup((int *)&DAT_0002bccc,5,local_14,&local_c);
-  return local_c;
+  name = (char *)0x0;
+  value_buf[0] = value;
+  enum_map_lookup((int *)&g_enum_fan,5,value_buf,&name);
+  return name;
 }
-#undef local_14
-#undef local_c
+#undef value_buf
+#undef name
 
 /* ---- wifi_app_data_map_fan_mode @ 0x1ebe8 ---- */
 int wifi_app_data_map_fan_mode(char *name)
@@ -544,16 +544,16 @@ int wifi_app_data_map_fan_mode(char *name)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(char * (*)[2])(gh_frame + 0x4))
-#define local_c (*(int *)(gh_frame + 0xc))
+#define name_buf (*(char * (*)[2])(gh_frame + 0x4))
+#define value (*(int *)(gh_frame + 0xc))
   
-  local_c = -1;
-  local_14[0] = name;
-  enum_map_lookup((int *)&DAT_0002bccc,5,&local_c,local_14);
-  return local_c;
+  value = -1;
+  name_buf[0] = name;
+  enum_map_lookup((int *)&g_enum_fan,5,&value,name_buf);
+  return value;
 }
-#undef local_14
-#undef local_c
+#undef name_buf
+#undef value
 
 /* ---- wifi_app_data_map_water_level @ 0x1ec0c ---- */
 char * wifi_app_data_map_water_level(int value)
@@ -561,16 +561,16 @@ char * wifi_app_data_map_water_level(int value)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(int (*)[2])(gh_frame + 0x4))
-#define local_c (*(char * *)(gh_frame + 0xc))
+#define value_buf (*(int (*)[2])(gh_frame + 0x4))
+#define name (*(char * *)(gh_frame + 0xc))
   
-  local_c = (char *)0x0;
-  local_14[0] = value;
-  enum_map_lookup((int *)&DAT_0002bcf4,6,local_14,&local_c);
-  return local_c;
+  name = (char *)0x0;
+  value_buf[0] = value;
+  enum_map_lookup((int *)&g_enum_water,6,value_buf,&name);
+  return name;
 }
-#undef local_14
-#undef local_c
+#undef value_buf
+#undef name
 
 /* ---- wifi_app_data_map_water_adjust @ 0x1ec30 ---- */
 int wifi_app_data_map_water_adjust(char *name)
@@ -578,14 +578,14 @@ int wifi_app_data_map_water_adjust(char *name)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(char * (*)[2])(gh_frame + 0x4))
-#define local_c (*(int *)(gh_frame + 0xc))
+#define name_buf (*(char * (*)[2])(gh_frame + 0x4))
+#define value (*(int *)(gh_frame + 0xc))
   
-  local_c = -1;
-  local_14[0] = name;
-  enum_map_lookup((int *)&DAT_0002bcf4,6,&local_c,local_14);
-  return local_c;
+  value = -1;
+  name_buf[0] = name;
+  enum_map_lookup((int *)&g_enum_water,6,&value,name_buf);
+  return value;
 }
-#undef local_14
-#undef local_c
+#undef name_buf
+#undef value
 

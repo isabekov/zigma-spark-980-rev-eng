@@ -4,21 +4,21 @@
 #include "decomp.h"
 
 /* ---- sys_uart_open @ 0x17784 ---- */
-int sys_uart_open(char *param_1)
+int sys_uart_open(char *dev_path)
 
 {
-  int __fd;
-  int iVar1;
+  int fd;
+  int ret;
   
-  if (param_1 != (char *)0x0) {
-    __fd = open(param_1,0x102);
-    if (__fd == -1) {
+  if (dev_path != (char *)0x0) {
+    fd = open(dev_path,0x102);
+    if (fd == -1) {
       perror("open");
       return -1;
     }
-    iVar1 = fcntl(__fd,4,0);
-    if (-1 < iVar1) {
-      return __fd;
+    ret = fcntl(fd,4,0);
+    if (-1 < ret) {
+      return fd;
     }
     puts("fcntl failed!");
   }
@@ -27,216 +27,216 @@ int sys_uart_open(char *param_1)
 
 /* ---- sys_uart_set @ 0x177c0 ---- */
 undefined4
-sys_uart_set(int param_1,int param_2,int param_3,undefined4 param_4,int param_5,byte param_6)
+sys_uart_set(int fd,int baud,int flow_ctrl,undefined4 data_bits,int stop_bits,byte parity)
 
 {
-  int iVar1;
-  char *pcVar2;
-  speed_t __speed;
-  uint uVar3;
-  bool bVar4;
-  struct termios local_5c;
+  int ret;
+  char *err_msg;
+  speed_t speed;
+  uint cflag;
+  bool is_even;
+  struct termios tio;
   
-  iVar1 = tcgetattr(param_1,&local_5c);
-  if (iVar1 < 0) {
-    pcVar2 = "tcgetattr";
-    goto LAB_000177e0;
+  ret = tcgetattr(fd,&tio);
+  if (ret < 0) {
+    err_msg = "tcgetattr";
+    goto fail_perror;
   }
-  if (param_2 == 0x4b00) {
-    cfsetispeed(&local_5c,0xe);
-    __speed = 0xe;
+  if (baud == 0x4b00) {
+    cfsetispeed(&tio,0xe);
+    speed = 0xe;
   }
-  else if (param_2 < 0x4b01) {
-    if (param_2 == 0x12c0) {
-      cfsetispeed(&local_5c,0xc);
-      __speed = 0xc;
+  else if (baud < 0x4b01) {
+    if (baud == 0x12c0) {
+      cfsetispeed(&tio,0xc);
+      speed = 0xc;
     }
     else {
-      if (param_2 != 0x2580) goto LAB_000177fa;
-      cfsetispeed(&local_5c,0xd);
-      __speed = 0xd;
+      if (baud != 0x2580) goto bad_baud;
+      cfsetispeed(&tio,0xd);
+      speed = 0xd;
     }
   }
-  else if (param_2 == 0x9600) {
-    cfsetispeed(&local_5c,0xf);
-    __speed = 0xf;
+  else if (baud == 0x9600) {
+    cfsetispeed(&tio,0xf);
+    speed = 0xf;
   }
   else {
-    if (param_2 != 0x1c200) {
-LAB_000177fa:
-      pcVar2 = "Unkown baud!";
-      goto LAB_000177fc;
+    if (baud != 0x1c200) {
+bad_baud:
+      err_msg = "Unkown baud!";
+      goto fail_puts;
     }
-    cfsetispeed(&local_5c,0x1002);
-    __speed = 0x1002;
+    cfsetispeed(&tio,0x1002);
+    speed = 0x1002;
   }
-  cfsetospeed(&local_5c,__speed);
-  if (param_3 == 1) {
-    uVar3 = local_5c.c_cflag | 0x80000000;
-LAB_00017854:
-    local_5c.c_cflag = uVar3 | 0x880;
+  cfsetospeed(&tio,speed);
+  if (flow_ctrl == 1) {
+    cflag = tio.c_cflag | 0x80000000;
+set_flow_cflag:
+    tio.c_cflag = cflag | 0x880;
   }
   else {
-    if (param_3 != 2) {
-      if (param_3 != 0) {
-        pcVar2 = "Unkown c_flow!";
-        local_5c.c_cflag = local_5c.c_cflag | 0x880;
-        goto LAB_000177fc;
+    if (flow_ctrl != 2) {
+      if (flow_ctrl != 0) {
+        err_msg = "Unkown c_flow!";
+        tio.c_cflag = tio.c_cflag | 0x880;
+        goto fail_puts;
       }
-      uVar3 = local_5c.c_cflag & 0x7fffffff;
-      goto LAB_00017854;
+      cflag = tio.c_cflag & 0x7fffffff;
+      goto set_flow_cflag;
     }
-    local_5c.c_cflag = local_5c.c_cflag | 0x1c80;
+    tio.c_cflag = tio.c_cflag | 0x1c80;
   }
-  switch(param_4) {
+  switch(data_bits) {
   case 5:
-    local_5c.c_cflag = local_5c.c_cflag & 0xffffffcf;
+    tio.c_cflag = tio.c_cflag & 0xffffffcf;
     break;
   case 6:
-    local_5c.c_cflag = local_5c.c_cflag & 0xffffffcf | 0x10;
+    tio.c_cflag = tio.c_cflag & 0xffffffcf | 0x10;
     break;
   case 7:
-    local_5c.c_cflag = local_5c.c_cflag & 0xffffffcf | 0x20;
+    tio.c_cflag = tio.c_cflag & 0xffffffcf | 0x20;
     break;
   case 8:
-    local_5c.c_cflag = local_5c.c_cflag | 0x30;
+    tio.c_cflag = tio.c_cflag | 0x30;
     break;
   default:
-    pcVar2 = "Unkown data_bits!";
-    goto LAB_000177fc;
+    err_msg = "Unkown data_bits!";
+    goto fail_puts;
   }
-  if (param_6 == 0x53) {
-LAB_000178f0:
-    local_5c.c_cflag = local_5c.c_cflag & 0xfffffebf;
+  if (parity == 0x53) {
+parity_space:
+    tio.c_cflag = tio.c_cflag & 0xfffffebf;
   }
   else {
-    if (param_6 < 0x54) {
-      if (param_6 != 0x4e) {
-        if (param_6 != 0x4f) {
-          bVar4 = param_6 == 0x45;
-          goto LAB_000178b4;
+    if (parity < 0x54) {
+      if (parity != 0x4e) {
+        if (parity != 0x4f) {
+          is_even = parity == 0x45;
+          goto check_even;
         }
-LAB_00017916:
-        local_5c.c_cflag = local_5c.c_cflag | 0x330;
-        goto LAB_0001790a;
+parity_odd:
+        tio.c_cflag = tio.c_cflag | 0x330;
+        goto set_stop_bits;
       }
     }
-    else if (param_6 != 0x6e) {
-      if (param_6 < 0x6f) {
-        bVar4 = param_6 == 0x65;
-LAB_000178b4:
-        if (bVar4) {
-          local_5c.c_cflag = local_5c.c_cflag & 0xfffffdff | 0x130;
-          goto LAB_0001790a;
+    else if (parity != 0x6e) {
+      if (parity < 0x6f) {
+        is_even = parity == 0x65;
+check_even:
+        if (is_even) {
+          tio.c_cflag = tio.c_cflag & 0xfffffdff | 0x130;
+          goto set_stop_bits;
         }
       }
       else {
-        if (param_6 == 0x6f) goto LAB_00017916;
-        if (param_6 == 0x73) goto LAB_000178f0;
+        if (parity == 0x6f) goto parity_odd;
+        if (parity == 0x73) goto parity_space;
       }
-      pcVar2 = "Unkown parity!";
-      goto LAB_000177fc;
+      err_msg = "Unkown parity!";
+      goto fail_puts;
     }
-    local_5c.c_cflag = local_5c.c_cflag & 0xfffffeff;
-    local_5c.c_iflag = local_5c.c_iflag & 0xffffffef;
+    tio.c_cflag = tio.c_cflag & 0xfffffeff;
+    tio.c_iflag = tio.c_iflag & 0xffffffef;
   }
-LAB_0001790a:
-  if (param_5 == 1) {
-    local_5c.c_cflag = local_5c.c_cflag & 0xffffffbf;
+set_stop_bits:
+  if (stop_bits == 1) {
+    tio.c_cflag = tio.c_cflag & 0xffffffbf;
   }
   else {
-    if (param_5 != 2) {
-      pcVar2 = "Unkown stop_bits!";
-LAB_000177fc:
-      puts(pcVar2);
+    if (stop_bits != 2) {
+      err_msg = "Unkown stop_bits!";
+fail_puts:
+      puts(err_msg);
       return 0xffffffff;
     }
-    local_5c.c_cflag = local_5c.c_cflag | 0x40;
+    tio.c_cflag = tio.c_cflag | 0x40;
   }
-  local_5c.c_cc[5] = '\0';
-  local_5c.c_iflag = local_5c.c_iflag & 0xfffffacd;
-  local_5c.c_oflag = local_5c.c_oflag & 0xffffffc2;
-  local_5c.c_lflag = local_5c.c_lflag & 0xffffffe4;
-  local_5c.c_cc[6] = '\x01';
-  tcflush(param_1,0);
-  iVar1 = tcsetattr(param_1,0,&local_5c);
-  if (-1 < iVar1) {
+  tio.c_cc[5] = '\0';
+  tio.c_iflag = tio.c_iflag & 0xfffffacd;
+  tio.c_oflag = tio.c_oflag & 0xffffffc2;
+  tio.c_lflag = tio.c_lflag & 0xffffffe4;
+  tio.c_cc[6] = '\x01';
+  tcflush(fd,0);
+  ret = tcsetattr(fd,0,&tio);
+  if (-1 < ret) {
     return 0;
   }
-  pcVar2 = "tcsetattr";
-LAB_000177e0:
-  perror(pcVar2);
+  err_msg = "tcsetattr";
+fail_perror:
+  perror(err_msg);
   return 0xffffffff;
 }
 
 /* ---- sys_uart_set_timeout @ 0x1799c ---- */
-undefined4 sys_uart_set_timeout(int param_1,int param_2)
+undefined4 sys_uart_set_timeout(int fd,int timeout_ms)
 
 {
-  int iVar1;
-  char *__s;
-  uint uVar2;
-  struct termios tStack_4c;
+  int ret;
+  char *err_msg;
+  uint vtime;
+  struct termios tio;
   
-  iVar1 = tcgetattr(param_1,&tStack_4c);
-  if (iVar1 < 0) {
-    __s = "tcgetattr";
+  ret = tcgetattr(fd,&tio);
+  if (ret < 0) {
+    err_msg = "tcgetattr";
   }
   else {
-    uVar2 = __aeabi_idiv(param_2,100);
-    tStack_4c.c_cc[5] = (cc_t)uVar2;
-    tStack_4c.c_cc[6] = '\0';
-    if ((uVar2 & 0xff) == 0) {
-      tStack_4c.c_cc[5] = '\x01';
+    vtime = __aeabi_idiv(timeout_ms,100);
+    tio.c_cc[5] = (cc_t)vtime;
+    tio.c_cc[6] = '\0';
+    if ((vtime & 0xff) == 0) {
+      tio.c_cc[5] = '\x01';
     }
-    iVar1 = tcsetattr(param_1,0,&tStack_4c);
-    if (-1 < iVar1) {
+    ret = tcsetattr(fd,0,&tio);
+    if (-1 < ret) {
       return 0;
     }
-    __s = "tcsetattr";
+    err_msg = "tcsetattr";
   }
-  perror(__s);
+  perror(err_msg);
   return 0xffffffff;
 }
 
 /* ---- sys_uart_write @ 0x179f8 ---- */
-size_t sys_uart_write(int param_1,void *param_2,size_t param_3)
+size_t sys_uart_write(int fd,void *buf,size_t len)
 
 {
-  size_t sVar1;
+  size_t written;
   
-  sVar1 = write(param_1,param_2,param_3);
-  if (param_3 != sVar1) {
-    tcflush(param_1,1);
-    sVar1 = 0xffffffff;
+  written = write(fd,buf,len);
+  if (len != written) {
+    tcflush(fd,1);
+    written = 0xffffffff;
   }
-  return sVar1;
+  return written;
 }
 
 /* ---- sys_uart_flush_input @ 0x17a14 ---- */
-void sys_uart_flush_input(int param_1)
+void sys_uart_flush_input(int fd)
 
 {
-  tcflush(param_1,0);
+  tcflush(fd,0);
   return;
 }
 
 /* ---- sys_uart_flush_output @ 0x17a1a ---- */
-void sys_uart_flush_output(int param_1)
+void sys_uart_flush_output(int fd)
 
 {
-  tcflush(param_1,1);
+  tcflush(fd,1);
   return;
 }
 
 /* ---- sys_uart_close @ 0x17a20 ---- */
-undefined4 sys_uart_close(int param_1)
+undefined4 sys_uart_close(int fd)
 
 {
-  if (param_1 == 0) {
+  if (fd == 0) {
     return 0xffffffff;
   }
-  close(param_1);
+  close(fd);
   return 0;
 }
 

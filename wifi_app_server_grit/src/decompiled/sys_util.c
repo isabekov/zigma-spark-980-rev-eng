@@ -4,184 +4,184 @@
 #include "decomp.h"
 
 /* ---- sys_popen @ 0x162f8 ---- */
-#define DAT_0003f638 (*(void * *)G(0x3f638))
-FILE * sys_popen(undefined4 param_1,char *param_2)
+#define g_popen_child_pids (*(void * *)G(0x3f638))
+FILE * sys_popen(undefined4 command,char *mode)
 
 {
-  void *pvVar1;
-  int *piVar2;
-  int iVar3;
-  __pid_t _Var4;
-  FILE *__stream;
+  void *pid_table;
+  int *err;
+  int i;
+  __pid_t child_pid;
+  FILE *fp;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_18 (*(int *)(gh_frame + 0x0))
-#define local_14 (*(int *)(gh_frame + 0x4))
+#define pipe_read_fd (*(int *)(gh_frame + 0x0))
+#define pipe_write_fd (*(int *)(gh_frame + 0x4))
   
-  if (((*param_2 != 'r') && (*param_2 != 'w')) || (param_2[1] != '\0')) {
-    piVar2 = __errno_location();
-    *piVar2 = 0x16;
+  if (((*mode != 'r') && (*mode != 'w')) || (mode[1] != '\0')) {
+    err = __errno_location();
+    *err = 0x16;
     return (FILE *)0x0;
   }
-  if (DAT_0003f638 == (void *)0x0) {
-    if (DAT_0003f63c == 0) {
-      piVar2 = __errno_location();
-      *piVar2 = 0;
-      DAT_0003f63c = sysconf(4);
-      if ((int)DAT_0003f63c < 0) {
-        if (*piVar2 == 0) {
-          DAT_0003f63c = 0x400;
+  if (g_popen_child_pids == (void *)0x0) {
+    if (g_popen_max_fds == 0) {
+      err = __errno_location();
+      *err = 0;
+      g_popen_max_fds = sysconf(4);
+      if ((int)g_popen_max_fds < 0) {
+        if (*err == 0) {
+          g_popen_max_fds = 0x400;
         }
         else {
           printf("sysconf error for _SC_OPEN_MAX");
         }
       }
     }
-    DAT_0003f640 = DAT_0003f63c;
-    DAT_0003f638 = calloc(DAT_0003f63c,4);
-    if (DAT_0003f638 == (void *)0x0) {
+    g_popen_pid_table_size = g_popen_max_fds;
+    g_popen_child_pids = calloc(g_popen_max_fds,4);
+    if (g_popen_child_pids == (void *)0x0) {
       return (FILE *)0x0;
     }
   }
-  iVar3 = pipe(&local_18);
-  if (iVar3 != 0) {
+  i = pipe(&pipe_read_fd);
+  if (i != 0) {
     return (FILE *)0x0;
   }
-  _Var4 = vfork();
-  if (_Var4 < 0) {
+  child_pid = vfork();
+  if (child_pid < 0) {
     return (FILE *)0x0;
   }
-  if (_Var4 != 0) {
-    if (*param_2 == 'r') {
-      close(local_14);
+  if (child_pid != 0) {
+    if (*mode == 'r') {
+      close(pipe_write_fd);
     }
     else {
-      close(local_18);
-      local_18 = local_14;
+      close(pipe_read_fd);
+      pipe_read_fd = pipe_write_fd;
     }
-    __stream = fdopen(local_18,param_2);
-    pvVar1 = DAT_0003f638;
-    if (__stream == (FILE *)0x0) {
+    fp = fdopen(pipe_read_fd,mode);
+    pid_table = g_popen_child_pids;
+    if (fp == (FILE *)0x0) {
       return (FILE *)0x0;
     }
-    iVar3 = fileno(__stream);
-    *(__pid_t *)((int)pvVar1 + iVar3 * 4) = _Var4;
-    return __stream;
+    i = fileno(fp);
+    *(__pid_t *)((int)pid_table + i * 4) = child_pid;
+    return fp;
   }
-  if (*param_2 == 'r') {
-    close(local_18);
-    if (local_14 == 1) goto LAB_0001634e;
-    dup2(local_14,1);
+  if (*mode == 'r') {
+    close(pipe_read_fd);
+    if (pipe_write_fd == 1) goto close_inherited_fds;
+    dup2(pipe_write_fd,1);
   }
   else {
-    close(local_14);
-    if (local_18 == 0) goto LAB_0001634e;
-    dup2(local_18,0);
-    local_14 = local_18;
+    close(pipe_write_fd);
+    if (pipe_read_fd == 0) goto close_inherited_fds;
+    dup2(pipe_read_fd,0);
+    pipe_write_fd = pipe_read_fd;
   }
-  close(local_14);
-LAB_0001634e:
-  for (iVar3 = 0; iVar3 < (int)DAT_0003f640; iVar3 = iVar3 + 1) {
-    if (0 < *(int *)((int)DAT_0003f638 + iVar3 * 4)) {
-      close(iVar3);
+  close(pipe_write_fd);
+close_inherited_fds:
+  for (i = 0; i < (int)g_popen_pid_table_size; i = i + 1) {
+    if (0 < *(int *)((int)g_popen_child_pids + i * 4)) {
+      close(i);
     }
   }
-  execl("/bin/sh","sh",&DAT_00027f3e,param_1,0);
+  execl("/bin/sh","sh",&s_sh_dash_c,command,0);
                     /* WARNING: Subroutine does not return */
   _exit(0x7f);
 }
-#undef local_18
-#undef local_14
-#undef DAT_0003f638
+#undef pipe_read_fd
+#undef pipe_write_fd
+#undef g_popen_child_pids
 
 /* ---- sys_pclose @ 0x1642c ---- */
-#define DAT_0003f638 (*(int *)G(0x3f638))
+#define g_popen_child_pids (*(int *)G(0x3f638))
 int sys_pclose(FILE *fp)
 
 {
-  int iVar1;
-  int iVar2;
-  __pid_t _Var3;
-  int *piVar4;
-  int in_r1 = 0; /* register value undefined in the original */
-  int __pid;
+  int fd;
+  int pid_table;
+  __pid_t waited;
+  int *err;
+  int status_init = 0; /* register value undefined in the original */
+  int child_pid;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(int *)(gh_frame + 0x4))
+#define wait_status (*(int *)(gh_frame + 0x4))
   
-  iVar2 = DAT_0003f638;
-  if (DAT_0003f638 != 0) {
-    local_14 = in_r1;
-    iVar1 = fileno(fp);
-    __pid = *(int *)(iVar2 + iVar1 * 4);
-    if (__pid != 0) {
-      *(undefined4 *)(iVar2 + iVar1 * 4) = 0;
-      iVar2 = fclose(fp);
-      if (iVar2 != -1) {
+  pid_table = g_popen_child_pids;
+  if (g_popen_child_pids != 0) {
+    wait_status = status_init;
+    fd = fileno(fp);
+    child_pid = *(int *)(pid_table + fd * 4);
+    if (child_pid != 0) {
+      *(undefined4 *)(pid_table + fd * 4) = 0;
+      pid_table = fclose(fp);
+      if (pid_table != -1) {
         do {
-          _Var3 = waitpid(__pid,&local_14,0);
-          if (-1 < _Var3) {
-            return local_14;
+          waited = waitpid(child_pid,&wait_status,0);
+          if (-1 < waited) {
+            return wait_status;
           }
-          piVar4 = __errno_location();
-        } while (*piVar4 == 4);
+          err = __errno_location();
+        } while (*err == 4);
       }
     }
   }
   return -1;
 }
-#undef local_14
-#undef DAT_0003f638
+#undef wait_status
+#undef g_popen_child_pids
 
 /* ---- sys_system @ 0x1647c ---- */
-int sys_system(int param_1)
+int sys_system(int command)
 
 {
-  __sighandler_t __handler;
-  __sighandler_t __handler_00;
-  __sighandler_t __handler_01;
-  __pid_t _Var1;
+  __sighandler_t old_sigquit;
+  __sighandler_t old_sigint;
+  __sighandler_t old_sigchld;
+  __pid_t child_pid;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x10] __attribute__((aligned(8))) = {0};
-#define local_c (*(int *)(gh_frame + 0x4))
+#define wait_status (*(int *)(gh_frame + 0x4))
   
-  if (param_1 == 0) {
-    local_c = 1;
+  if (command == 0) {
+    wait_status = 1;
   }
   else {
-    __handler = signal(3,(__sighandler_t)0x1);
-    __handler_00 = signal(2,(__sighandler_t)0x1);
-    __handler_01 = signal(0x11,(__sighandler_t)0x0);
-    _Var1 = vfork();
-    if (_Var1 < 0) {
-      signal(3,__handler);
-      signal(2,__handler_00);
-      signal(0x11,__handler_01);
-      local_c = -1;
+    old_sigquit = signal(3,(__sighandler_t)0x1);
+    old_sigint = signal(2,(__sighandler_t)0x1);
+    old_sigchld = signal(0x11,(__sighandler_t)0x0);
+    child_pid = vfork();
+    if (child_pid < 0) {
+      signal(3,old_sigquit);
+      signal(2,old_sigint);
+      signal(0x11,old_sigchld);
+      wait_status = -1;
     }
     else {
-      if (_Var1 == 0) {
+      if (child_pid == 0) {
         signal(3,(__sighandler_t)0x0);
         signal(2,(__sighandler_t)0x0);
         signal(0x11,(__sighandler_t)0x0);
-        execl("/bin/sh","sh",&DAT_00027f3e,param_1,0);
+        execl("/bin/sh","sh",&s_sh_dash_c,command,0);
                     /* WARNING: Subroutine does not return */
         _exit(0x7f);
       }
       signal(3,(__sighandler_t)0x1);
       signal(2,(__sighandler_t)0x1);
-      _Var1 = waitpid(_Var1,&local_c,0);
-      if (_Var1 == -1) {
-        local_c = -1;
+      child_pid = waitpid(child_pid,&wait_status,0);
+      if (child_pid == -1) {
+        wait_status = -1;
       }
-      signal(3,__handler);
-      signal(2,__handler_00);
-      signal(0x11,__handler_01);
+      signal(3,old_sigquit);
+      signal(2,old_sigint);
+      signal(0x11,old_sigchld);
     }
   }
-  return local_c;
+  return wait_status;
 }
-#undef local_c
+#undef wait_status
 
 /* ---- sys_shell @ 0x16548 (hand-fixed) ---- */
 int sys_shell(char *fmt, ...)
@@ -229,359 +229,359 @@ int sys_shell_result_to_int(char *fmt, ...)
 }
 
 /* ---- sys_is_process_exist @ 0x165e8 ---- */
-undefined4 sys_is_process_exist(void *param_1)
+undefined4 sys_is_process_exist(void *process_name)
 
 {
-  FILE *__stream;
-  char *pcVar1;
-  int iVar2;
-  undefined4 uVar3;
+  FILE *fp;
+  char *line_ptr;
+  int count;
+  undefined4 result;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x308] __attribute__((aligned(8))) = {0};
-#define acStack_308 (*(char (*)[256])(gh_frame + 0x0))
-#define acStack_208 (*(char (*)[512])(gh_frame + 0x100))
+#define cmd (*(char (*)[256])(gh_frame + 0x0))
+#define line (*(char (*)[512])(gh_frame + 0x100))
   
-  sprintf(acStack_308,"ps -ef | grep %s | grep -v grep | wc -l",param_1);
-  __stream = (FILE *)sys_popen(acStack_308,"r");
-  if (__stream == (FILE *)0x0) {
-    uVar3 = 0xffffffff;
+  sprintf(cmd,"ps -ef | grep %s | grep -v grep | wc -l",process_name);
+  fp = (FILE *)sys_popen(cmd,"r");
+  if (fp == (FILE *)0x0) {
+    result = 0xffffffff;
   }
   else {
-    pcVar1 = fgets(acStack_208,0x200,__stream);
-    if ((pcVar1 == (char *)0x0) || (iVar2 = atoi(acStack_208), iVar2 < 1)) {
-      sys_pclose(__stream);
-      uVar3 = 0;
+    line_ptr = fgets(line,0x200,fp);
+    if ((line_ptr == (char *)0x0) || (count = atoi(line), count < 1)) {
+      sys_pclose(fp);
+      result = 0;
     }
     else {
-      sys_pclose(__stream);
-      uVar3 = 1;
+      sys_pclose(fp);
+      result = 1;
     }
   }
-  return uVar3;
+  return result;
 }
-#undef acStack_308
-#undef acStack_208
+#undef cmd
+#undef line
 
 /* ---- sys_check_interfaces_ready @ 0x16644 ---- */
 bool sys_check_interfaces_ready(void)
 
 {
-  int iVar1;
+  int ret;
   
-  iVar1 = access("/tmp/ifstate",4);
-  return iVar1 == 0;
+  ret = access("/tmp/ifstate",4);
+  return ret == 0;
 }
 
 /* ---- sys_get_mac @ 0x1665c ---- */
-int sys_get_mac(char *param_1,size_t param_2)
+int sys_get_mac(char *out,size_t out_size)
 
 {
-  int __fd;
-  int iVar1;
+  int sock;
+  int ret;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x30] __attribute__((aligned(8))) = {0};
-#define acStack_30 (*(char (*)[18])(gh_frame + 0x0))
-#define local_1e (*(byte *)(gh_frame + 0x12))
-#define local_1d (*(byte *)(gh_frame + 0x13))
-#define local_1c (*(byte *)(gh_frame + 0x14))
-#define local_1b (*(byte *)(gh_frame + 0x15))
-#define local_1a (*(byte *)(gh_frame + 0x16))
-#define local_19 (*(byte *)(gh_frame + 0x17))
+#define ifr_name (*(char (*)[18])(gh_frame + 0x0))
+#define mac0 (*(byte *)(gh_frame + 0x12))
+#define mac1 (*(byte *)(gh_frame + 0x13))
+#define mac2 (*(byte *)(gh_frame + 0x14))
+#define mac3 (*(byte *)(gh_frame + 0x15))
+#define mac4 (*(byte *)(gh_frame + 0x16))
+#define mac5 (*(byte *)(gh_frame + 0x17))
   
-  __fd = socket(2,1,0);
-  if (__fd < 0) {
+  sock = socket(2,1,0);
+  if (sock < 0) {
     perror("socket");
   }
   else {
-    strcpy(acStack_30,"wlan0");
-    iVar1 = ioctl(__fd,0x8927,acStack_30);
-    if (-1 < iVar1) {
-      iVar1 = snprintf(param_1,param_2,"%02X:%02X:%02X:%02X:%02X:%02X",(uint)local_1e,(uint)local_1d
-                       ,(uint)local_1c,(uint)local_1b,(uint)local_1a,(uint)local_19);
-      close(__fd);
-      return iVar1;
+    strcpy(ifr_name,"wlan0");
+    ret = ioctl(sock,0x8927,ifr_name);
+    if (-1 < ret) {
+      ret = snprintf(out,out_size,"%02X:%02X:%02X:%02X:%02X:%02X",(uint)mac0,(uint)mac1
+                       ,(uint)mac2,(uint)mac3,(uint)mac4,(uint)mac5);
+      close(sock);
+      return ret;
     }
     perror("ioctl");
-    close(__fd);
+    close(sock);
   }
   return -1;
 }
-#undef acStack_30
-#undef local_1e
-#undef local_1d
-#undef local_1c
-#undef local_1b
-#undef local_1a
-#undef local_19
+#undef ifr_name
+#undef mac0
+#undef mac1
+#undef mac2
+#undef mac3
+#undef mac4
+#undef mac5
 
 /* ---- sys_get_ip @ 0x166f0 ---- */
 int sys_get_ip(char *ip)
 
 {
-  FILE *__stream;
-  char *pcVar1;
-  char *pcVar2;
+  FILE *fp;
+  char *line_ptr;
+  char *inet_addr;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x118] __attribute__((aligned(8))) = {0};
-#define acStack_118 (*(char (*)[260])(gh_frame + 0x0))
+#define line (*(char (*)[260])(gh_frame + 0x0))
   
-  __stream = (FILE *)sys_popen("ifconfig wlan0","r");
-  if (__stream != (FILE *)0x0) {
-    memset(acStack_118,0,0x100);
+  fp = (FILE *)sys_popen("ifconfig wlan0","r");
+  if (fp != (FILE *)0x0) {
+    memset(line,0,0x100);
     do {
-      pcVar1 = fgets(acStack_118,0x100,__stream);
-      pcVar2 = (char *)0x0;
-      if (pcVar1 == (char *)0x0) break;
-      pcVar2 = strstr(acStack_118,"inet addr:");
-    } while (pcVar2 == (char *)0x0);
-    sys_pclose(__stream);
-    if (pcVar2 != (char *)0x0) {
-      __isoc99_sscanf(pcVar2 + 10,"%s",ip);
+      line_ptr = fgets(line,0x100,fp);
+      inet_addr = (char *)0x0;
+      if (line_ptr == (char *)0x0) break;
+      inet_addr = strstr(line,"inet addr:");
+    } while (inet_addr == (char *)0x0);
+    sys_pclose(fp);
+    if (inet_addr != (char *)0x0) {
+      __isoc99_sscanf(inet_addr + 10,"%s",ip);
       return 0;
     }
   }
   return -1;
 }
-#undef acStack_118
+#undef line
 
 /* ---- sys_get_md5 @ 0x16760 ---- */
-undefined4 sys_get_md5(char *param_1,int param_2)
+undefined4 sys_get_md5(char *path,int hex_out)
 
 {
-  int iVar1;
-  byte bVar2;
-  int iVar3;
-  undefined4 uVar4;
+  int hex_pos;
+  byte digest_byte;
+  int i;
+  undefined4 result;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x28] __attribute__((aligned(8))) = {0};
-#define abStack_28 (*(byte (*)[16])(gh_frame + 0x0))
+#define digest (*(byte (*)[16])(gh_frame + 0x0))
   
-  memset(abStack_28,0,0x10);
-  iVar3 = MD5File(param_1,abStack_28);
-  if (iVar3 == 0) {
-    iVar3 = 0;
+  memset(digest,0,0x10);
+  i = MD5File(path,digest);
+  if (i == 0) {
+    i = 0;
     do {
-      bVar2 = abStack_28[iVar3];
-      iVar1 = iVar3 * 2;
-      iVar3 = iVar3 + 1;
-      snprintf((char *)(param_2 + iVar1),3,"%X%X",(uint)(bVar2 >> 4),bVar2 & 0xf);
-      uVar4 = 0;
-    } while (iVar3 != 0x10);
+      digest_byte = digest[i];
+      hex_pos = i * 2;
+      i = i + 1;
+      snprintf((char *)(hex_out + hex_pos),3,"%X%X",(uint)(digest_byte >> 4),digest_byte & 0xf);
+      result = 0;
+    } while (i != 0x10);
   }
   else {
-    uVar4 = 0xffffffff;
+    result = 0xffffffff;
   }
-  return uVar4;
+  return result;
 }
-#undef abStack_28
+#undef digest
 
 /* ---- sys_file_check_md5 @ 0x167b8 ---- */
-bool sys_file_check_md5(undefined4 param_1,char *param_2)
+bool sys_file_check_md5(undefined4 path,char *expected_md5)
 
 {
-  byte bVar1;
-  byte *pbVar2;
-  bool bVar3;
-  int iVar4;
-  byte *pbVar5;
+  byte ch;
+  byte *next;
+  bool match;
+  int ret;
+  byte *p;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x90] __attribute__((aligned(8))) = {0};
-#define acStack_90 (*(char (*)[64])(gh_frame + 0x0))
-#define local_50 (*(byte (*)[68])(gh_frame + 0x40))
+#define actual_md5 (*(char (*)[64])(gh_frame + 0x0))
+#define expected_upper (*(byte (*)[68])(gh_frame + 0x40))
   
-  memset(acStack_90,0,0x40);
-  iVar4 = sys_get_md5(param_1,acStack_90);
-  if (iVar4 == 0) {
-    strncpy((char *)local_50,param_2,0x40);
-    pbVar2 = local_50;
+  memset(actual_md5,0,0x40);
+  ret = sys_get_md5(path,actual_md5);
+  if (ret == 0) {
+    strncpy((char *)expected_upper,expected_md5,0x40);
+    next = expected_upper;
     while( true ) {
-      pbVar5 = pbVar2;
-      bVar1 = *pbVar5;
-      if (bVar1 == 0) break;
-      pbVar2 = pbVar5 + 1;
-      if (bVar1 - 0x61 < 0x1a) {
-        *pbVar5 = bVar1 - 0x20;
+      p = next;
+      ch = *p;
+      if (ch == 0) break;
+      next = p + 1;
+      if (ch - 0x61 < 0x1a) {
+        *p = ch - 0x20;
       }
     }
-    iVar4 = strncmp(acStack_90,(char *)local_50,0x20);
-    bVar3 = iVar4 == 0;
+    ret = strncmp(actual_md5,(char *)expected_upper,0x20);
+    match = ret == 0;
   }
   else {
-    bVar3 = false;
+    match = false;
   }
-  return bVar3;
+  return match;
 }
-#undef acStack_90
-#undef local_50
+#undef actual_md5
+#undef expected_upper
 
 /* ---- sys_grep_string_from_file @ 0x16810 ---- */
-undefined4 sys_grep_string_from_file(char *param_1,char *param_2)
+undefined4 sys_grep_string_from_file(char *path,char *needle)
 
 {
-  FILE *__stream;
-  int iVar1;
-  char *pcVar2;
-  undefined4 uVar3;
+  FILE *fp;
+  int at_eof;
+  char *found;
+  undefined4 result;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x90] __attribute__((aligned(8))) = {0};
-#define acStack_90 (*(char (*)[132])(gh_frame + 0x0))
+#define line (*(char (*)[132])(gh_frame + 0x0))
   
-  if (((param_1 == (char *)0x0) || (param_2 == (char *)0x0)) ||
-     (__stream = fopen(param_1,"r"), __stream == (FILE *)0x0)) {
-    uVar3 = 0xffffffff;
+  if (((path == (char *)0x0) || (needle == (char *)0x0)) ||
+     (fp = fopen(path,"r"), fp == (FILE *)0x0)) {
+    result = 0xffffffff;
   }
   else {
     do {
-      iVar1 = feof(__stream);
-      if (iVar1 != 0) {
-        uVar3 = 0;
-        goto LAB_0001683c;
+      at_eof = feof(fp);
+      if (at_eof != 0) {
+        result = 0;
+        goto done;
       }
-      fgets(acStack_90,0x80,__stream);
-      pcVar2 = strstr(acStack_90,param_2);
-    } while (pcVar2 == (char *)0x0);
-    uVar3 = 1;
-LAB_0001683c:
-    fclose(__stream);
+      fgets(line,0x80,fp);
+      found = strstr(line,needle);
+    } while (found == (char *)0x0);
+    result = 1;
+done:
+    fclose(fp);
   }
-  return uVar3;
+  return result;
 }
-#undef acStack_90
+#undef line
 
 /* ---- sys_str_del_eol @ 0x16864 ---- */
-undefined4 sys_str_del_eol(char *param_1)
+undefined4 sys_str_del_eol(char *str)
 
 {
-  char cVar1;
-  char *pcVar2;
+  char ch;
+  char *p;
   
-  if (param_1 == (char *)0x0) {
+  if (str == (char *)0x0) {
     return 0xffffffff;
   }
   do {
-    pcVar2 = param_1;
-    cVar1 = *pcVar2;
-    if (cVar1 == '\0') {
+    p = str;
+    ch = *p;
+    if (ch == '\0') {
       return 0;
     }
-  } while ((cVar1 != '\r') && (param_1 = pcVar2 + 1, cVar1 != '\n'));
-  *pcVar2 = '\0';
+  } while ((ch != '\r') && (str = p + 1, ch != '\n'));
+  *p = '\0';
   return 0;
 }
 
 /* ---- sys_cat_file @ 0x16888 ---- */
-undefined4 sys_cat_file(char *param_1,char *param_2,int param_3)
+undefined4 sys_cat_file(char *path,char *buf,int buf_size)
 
 {
-  int iVar1;
-  FILE *__stream;
-  char *pcVar2;
-  undefined4 uVar3;
+  int ret;
+  FILE *fp;
+  char *line_ptr;
+  undefined4 result;
   
-  if ((((param_1 != (char *)0x0) && (param_2 != (char *)0x0)) &&
-      (iVar1 = access(param_1,4), iVar1 == 0)) &&
-     (__stream = fopen(param_1,"r"), __stream != (FILE *)0x0)) {
-    pcVar2 = fgets(param_2,param_3,__stream);
-    fclose(__stream);
-    if (pcVar2 != (char *)0x0) {
-      uVar3 = sys_str_del_eol(param_2);
-      return uVar3;
+  if ((((path != (char *)0x0) && (buf != (char *)0x0)) &&
+      (ret = access(path,4), ret == 0)) &&
+     (fp = fopen(path,"r"), fp != (FILE *)0x0)) {
+    line_ptr = fgets(buf,buf_size,fp);
+    fclose(fp);
+    if (line_ptr != (char *)0x0) {
+      result = sys_str_del_eol(buf);
+      return result;
     }
   }
   return 0xffffffff;
 }
 
 /* ---- sys_strcat @ 0x168d0 ---- */
-uint sys_strcat(byte *param_1,char *param_2)
+uint sys_strcat(byte *dest,char *src)
 
 {
-  byte bVar1;
-  byte *__dest;
+  byte ch;
+  byte *end;
   
-  if ((param_1 == (byte *)0x0) || (param_2 == (char *)0x0)) {
+  if ((dest == (byte *)0x0) || (src == (char *)0x0)) {
     return 0xffffffff;
   }
   do {
-    __dest = param_1;
-    bVar1 = *__dest;
-    param_1 = __dest + 1;
-  } while ((bVar1 & 0xdf) != 0);
-  strcpy((char *)__dest,param_2);
-  return bVar1 & 0xdf;
+    end = dest;
+    ch = *end;
+    dest = end + 1;
+  } while ((ch & 0xdf) != 0);
+  strcpy((char *)end,src);
+  return ch & 0xdf;
 }
 
 /* ---- sys_str_cnt @ 0x168f2 ---- */
-int sys_str_cnt(int param_1,uint param_2)
+int sys_str_cnt(int str,uint ch)
 
 {
-  int iVar1;
-  byte *pbVar2;
+  int count;
+  byte *p;
   
-  pbVar2 = (byte *)(param_1 + -1);
-  iVar1 = 0;
+  p = (byte *)(str + -1);
+  count = 0;
   while( true ) {
-    pbVar2 = pbVar2 + 1;
-    if (*pbVar2 == 0) break;
-    if (*pbVar2 == param_2) {
-      iVar1 = iVar1 + 1;
+    p = p + 1;
+    if (*p == 0) break;
+    if (*p == ch) {
+      count = count + 1;
     }
   }
-  return iVar1;
+  return count;
 }
 
 /* ---- round_float_to_int @ 0x16906 ---- */
-undefined4 round_float_to_int(float param_1)
+undefined4 round_float_to_int(float value)
 
 {
-  if (param_1 < 0.0) {
-    param_1 = param_1 - 0.5;
+  if (value < 0.0) {
+    value = value - 0.5;
   }
   else {
-    param_1 = param_1 + 0.5;
+    value = value + 0.5;
   }
-  return (int)(longlong)param_1;
+  return (int)(longlong)value;
 }
 
 /* ---- sys_get_system_uptime @ 0x1692c ---- */
 long sys_get_system_uptime(void)
 
 {
-  int iVar1;
-  struct sysinfo local_48;
+  int ret;
+  struct sysinfo info;
   
-  iVar1 = sysinfo(&local_48);
-  if (iVar1 != 0) {
+  ret = sysinfo(&info);
+  if (ret != 0) {
     perror("sysinfo");
-    local_48.uptime = -1;
+    info.uptime = -1;
   }
-  return local_48.uptime;
+  return info.uptime;
 }
 
 /* ---- sys_get_mem_free @ 0x16950 ---- */
 int sys_get_mem_free(void)
 
 {
-  char cVar1;
-  int iVar2;
-  FILE *__stream;
-  char *pcVar3;
-  struct sysinfo sStack_50;
+  char matched;
+  int ret;
+  FILE *fp;
+  char *line_ptr;
+  struct sysinfo info;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x90] __attribute__((aligned(8))) = {0};
-#define local_90 (*(int *)(gh_frame + 0x0))
-#define acStack_8c (*(char (*)[60])(gh_frame + 0x4))
+#define cached_kb (*(int *)(gh_frame + 0x0))
+#define line (*(char (*)[60])(gh_frame + 0x4))
   
-  iVar2 = sysinfo(&sStack_50);
-  if (iVar2 == 0) {
-    __stream = fopen("/proc/meminfo","r");
-    if (__stream != (FILE *)0x0) {
+  ret = sysinfo(&info);
+  if (ret == 0) {
+    fp = fopen("/proc/meminfo","r");
+    if (fp != (FILE *)0x0) {
       do {
-        pcVar3 = fgets(acStack_8c,0x3c,__stream);
-        if (pcVar3 == (char *)0x0) break;
-        cVar1 = __isoc99_sscanf(acStack_8c,"Cached: %lu %*s\n",&local_90);
-      } while (cVar1 != '\x01');
-      fclose(__stream);
-      return sStack_50.freeram + sStack_50.bufferram + local_90 * 0x400;
+        line_ptr = fgets(line,0x3c,fp);
+        if (line_ptr == (char *)0x0) break;
+        matched = __isoc99_sscanf(line,"Cached: %lu %*s\n",&cached_kb);
+      } while (matched != '\x01');
+      fclose(fp);
+      return info.freeram + info.bufferram + cached_kb * 0x400;
     }
   }
   else {
@@ -589,47 +589,47 @@ int sys_get_mem_free(void)
   }
   return -1;
 }
-#undef local_90
-#undef acStack_8c
+#undef cached_kb
+#undef line
 
 /* ---- sys_get_firmware_partition_exist_flag @ 0x169b8 ---- */
 undefined4 sys_get_firmware_partition_exist_flag(void)
 
 {
-  int iVar1;
+  int found;
   
-  if (DAT_0003f644 == 0) {
-    iVar1 = sys_grep_string_from_file("/proc/mtd","firmware");
-    if (iVar1 == 1) {
-      DAT_0003f648 = 1;
+  if (g_fw_partition_checked == 0) {
+    found = sys_grep_string_from_file("/proc/mtd","firmware");
+    if (found == 1) {
+      g_fw_partition_exists = 1;
     }
-    DAT_0003f644 = 1;
+    g_fw_partition_checked = 1;
   }
-  return DAT_0003f648;
+  return g_fw_partition_exists;
 }
 
 /* ---- sys_set_firmware_partition_writeable @ 0x169e4 ---- */
-void sys_set_firmware_partition_writeable(int param_1)
+void sys_set_firmware_partition_writeable(int writeable)
 
 {
-  int iVar1;
+  int ret;
   char *fmt;
   
-  iVar1 = sys_get_firmware_partition_exist_flag();
-  if (iVar1 == 0) {
+  ret = sys_get_firmware_partition_exist_flag();
+  if (ret == 0) {
     return;
   }
-  if (param_1 == 0) {
-    iVar1 = sys_grep_string_from_file("/proc/mounts","/root/firmware/arobot jffs2 rw");
-    if (iVar1 == 0) {
+  if (writeable == 0) {
+    ret = sys_grep_string_from_file("/proc/mounts","/root/firmware/arobot jffs2 rw");
+    if (ret == 0) {
       return;
     }
     sys_shell("mount -o ro,remount /root/firmware/arobot");
     fmt = "remount firmware partition ro\n";
   }
   else {
-    iVar1 = sys_grep_string_from_file("/proc/mounts","/root/firmware/arobot jffs2 ro");
-    if (iVar1 == 0) {
+    ret = sys_grep_string_from_file("/proc/mounts","/root/firmware/arobot jffs2 ro");
+    if (ret == 0) {
       return;
     }
     sys_shell("mount -o rw,remount /root/firmware/arobot");
@@ -643,10 +643,10 @@ void sys_set_firmware_partition_writeable(int param_1)
 int sys_get_disk_free(void)
 
 {
-  struct statfs sStack_48;
+  struct statfs fs;
   
-  statfs("/root",&sStack_48);
-  return sStack_48.f_bfree * sStack_48.f_bsize;
+  statfs("/root",&fs);
+  return fs.f_bfree * fs.f_bsize;
 }
 
 /* ---- sys_get_firmware_partition_free @ 0x16a5c ---- */
@@ -655,90 +655,90 @@ int sys_get_disk_free(void)
 int sys_get_firmware_partition_free(void)
 
 {
-  int iVar1;
-  struct statfs sStack_48;
+  int found;
+  struct statfs fs;
   
-  iVar1 = sys_grep_string_from_file("/proc/mtd","firmware");
-  if (iVar1 == 1) {
-    statfs("/root/firmware/arobot",&sStack_48);
-    sStack_48.f_bsize = sStack_48.f_bfree * sStack_48.f_bsize;
+  found = sys_grep_string_from_file("/proc/mtd","firmware");
+  if (found == 1) {
+    statfs("/root/firmware/arobot",&fs);
+    fs.f_bsize = fs.f_bfree * fs.f_bsize;
   }
   else {
-    sStack_48.f_bsize = -1;
+    fs.f_bsize = -1;
   }
-  return sStack_48.f_bsize;
+  return fs.f_bsize;
 }
 
 /* ---- sys_check_cpu_busy @ 0x16a94 ---- */
 bool sys_check_cpu_busy(void)
 
 {
-  struct sysinfo sStack_48;
+  struct sysinfo info;
   
-  sysinfo(&sStack_48);
-  return 0xffff < sStack_48.loads[0];
+  sysinfo(&info);
+  return 0xffff < info.loads[0];
 }
 
 /* ---- sys_get_cpu_use @ 0x16ab0 ---- */
 int sys_get_cpu_use(void)
 
 {
-  longlong lVar1;
-  char cVar2;
-  FILE *__stream;
-  char *pcVar3;
-  uint uVar4;
-  uint uVar5;
-  uint uVar6;
-  uint uVar7;
-  uint uVar8;
-  int iVar9;
-  ulonglong uVar10;
+  longlong idle_delta_x100;
+  char fields;
+  FILE *fp;
+  char *line_ptr;
+  uint sum_usr_nice_sys;
+  uint sum_to_idle;
+  uint sum_to_iowait;
+  uint sum_to_irq;
+  uint sum_to_softirq;
+  int cpu_use_percent;
+  ulonglong idle_percent;
   
-  __stream = fopen("/proc/stat","r");
-  if (__stream != (FILE *)0x0) {
-    pcVar3 = fgets(&DAT_0003f64c,0x100,__stream);
-    if ((pcVar3 == (char *)0x0) || (DAT_0003f64c != 'c')) {
-      fclose(__stream);
+  fp = fopen("/proc/stat","r");
+  if (fp != (FILE *)0x0) {
+    line_ptr = fgets(&g_proc_stat_line,0x100,fp);
+    if ((line_ptr == (char *)0x0) || (g_proc_stat_line != 'c')) {
+      fclose(fp);
     }
     else {
-      cVar2 = __isoc99_sscanf(&DAT_0003f64c,"cp%*s %llu %llu %llu %llu %llu %llu %llu %llu",
-                              &DAT_0003f750,&DAT_0003f758,&DAT_0003f760,&DAT_0003f768,&DAT_0003f770,
-                              &DAT_0003f778,&DAT_0003f780,&DAT_0003f788);
-      fclose(__stream);
-      if (cVar2 == '\b') {
-        uVar4 = DAT_0003f760 + DAT_0003f750 + DAT_0003f758;
-        uVar5 = uVar4 + DAT_0003f768;
-        uVar6 = uVar5 + DAT_0003f770;
-        uVar7 = uVar6 + DAT_0003f778;
-        uVar8 = uVar7 + DAT_0003f780;
-        DAT_0003f790 = DAT_0003f788 + uVar8;
-        DAT_0003f794 = DAT_0003f78c +
-                       DAT_0003f764 +
-                       DAT_0003f754 + DAT_0003f75c + (uint)CARRY4(DAT_0003f750,DAT_0003f758) +
-                       (uint)CARRY4(DAT_0003f760,DAT_0003f750 + DAT_0003f758) +
-                       DAT_0003f76c + (uint)CARRY4(uVar4,DAT_0003f768) +
-                       DAT_0003f774 + (uint)CARRY4(uVar5,DAT_0003f770) + DAT_0003f77c +
-                       (uint)CARRY4(uVar6,DAT_0003f778) + DAT_0003f784 +
-                       (uint)CARRY4(uVar7,DAT_0003f780) + (uint)CARRY4(DAT_0003f788,uVar8);
-        DAT_0003f798 = (DAT_0003f790 - DAT_0003f768) - DAT_0003f770;
-        DAT_0003f79c = (((DAT_0003f794 - DAT_0003f76c) - (uint)(DAT_0003f790 < DAT_0003f768)) -
-                       DAT_0003f774) - (uint)(DAT_0003f790 - DAT_0003f768 < DAT_0003f770);
-        if (DAT_0003f7e0 == 0 && DAT_0003f7e4 == 0) {
-          iVar9 = 0;
+      fields = __isoc99_sscanf(&g_proc_stat_line,"cp%*s %llu %llu %llu %llu %llu %llu %llu %llu",
+                              &g_cpu_user,&g_cpu_nice,&g_cpu_system,&g_cpu_idle,&g_cpu_iowait,
+                              &g_cpu_irq,&g_cpu_softirq,&g_cpu_steal);
+      fclose(fp);
+      if (fields == '\b') {
+        sum_usr_nice_sys = g_cpu_system + g_cpu_user + g_cpu_nice;
+        sum_to_idle = sum_usr_nice_sys + g_cpu_idle;
+        sum_to_iowait = sum_to_idle + g_cpu_iowait;
+        sum_to_irq = sum_to_iowait + g_cpu_irq;
+        sum_to_softirq = sum_to_irq + g_cpu_softirq;
+        g_cpu_total = g_cpu_steal + sum_to_softirq;
+        g_cpu_total_hi = g_cpu_steal_hi +
+                       g_cpu_system_hi +
+                       g_cpu_user_hi + g_cpu_nice_hi + (uint)CARRY4(g_cpu_user,g_cpu_nice) +
+                       (uint)CARRY4(g_cpu_system,g_cpu_user + g_cpu_nice) +
+                       g_cpu_idle_hi + (uint)CARRY4(sum_usr_nice_sys,g_cpu_idle) +
+                       g_cpu_iowait_hi + (uint)CARRY4(sum_to_idle,g_cpu_iowait) + g_cpu_irq_hi +
+                       (uint)CARRY4(sum_to_iowait,g_cpu_irq) + g_cpu_softirq_hi +
+                       (uint)CARRY4(sum_to_irq,g_cpu_softirq) + (uint)CARRY4(g_cpu_steal,sum_to_softirq);
+        g_cpu_busy = (g_cpu_total - g_cpu_idle) - g_cpu_iowait;
+        g_cpu_busy_hi = (((g_cpu_total_hi - g_cpu_idle_hi) - (uint)(g_cpu_total < g_cpu_idle)) -
+                       g_cpu_iowait_hi) - (uint)(g_cpu_total - g_cpu_idle < g_cpu_iowait);
+        if (g_cpu_prev_total == 0 && g_cpu_prev_total_hi == 0) {
+          cpu_use_percent = 0;
         }
         else {
-          lVar1 = (ulonglong)(DAT_0003f768 - DAT_0003f7b8) * 100;
-          uVar10 = __aeabi_uldivmod(CONCAT44(((DAT_0003f76c - DAT_0003f7bc) -
-                                             (uint)(DAT_0003f768 < DAT_0003f7b8)) * 100 +
-                                             (int)((ulonglong)lVar1 >> 0x20),(int)lVar1),
-                                    CONCAT44((DAT_0003f794 - DAT_0003f7e4) -
-                                             (uint)(DAT_0003f790 < DAT_0003f7e0),
-                                             DAT_0003f790 - DAT_0003f7e0));
-          iVar9 = 100 - (int)uVar10;
+          idle_delta_x100 = (ulonglong)(g_cpu_idle - g_cpu_prev_idle) * 100;
+          idle_percent = __aeabi_uldivmod(CONCAT44(((g_cpu_idle_hi - g_cpu_prev_idle_hi) -
+                                             (uint)(g_cpu_idle < g_cpu_prev_idle)) * 100 +
+                                             (int)((ulonglong)idle_delta_x100 >> 0x20),(int)idle_delta_x100),
+                                    CONCAT44((g_cpu_total_hi - g_cpu_prev_total_hi) -
+                                             (uint)(g_cpu_total < g_cpu_prev_total),
+                                             g_cpu_total - g_cpu_prev_total));
+          cpu_use_percent = 100 - (int)idle_percent;
         }
-        memcpy(&DAT_0003f7a0,&DAT_0003f750,0x50);
-        return iVar9;
+        memcpy(&g_cpu_prev_sample,&g_cpu_user,0x50);
+        return cpu_use_percent;
       }
     }
   }
@@ -746,340 +746,340 @@ int sys_get_cpu_use(void)
 }
 
 /* ---- sys_get_random @ 0x16be0 ---- */
-uint sys_get_random(uint param_1,uint param_2)
+uint sys_get_random(uint min,uint max)
 
 {
-  FILE *__stream;
-  ulonglong uVar1;
+  FILE *fp;
+  ulonglong divmod;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(uint *)(gh_frame + 0x4))
+#define value (*(uint *)(gh_frame + 0x4))
   
-  local_14 = 0;
-  if ((param_2 < param_1) || (__stream = fopen("/dev/urandom","r"), __stream == (FILE *)0x0)) {
-    local_14 = 0;
+  value = 0;
+  if ((max < min) || (fp = fopen("/dev/urandom","r"), fp == (FILE *)0x0)) {
+    value = 0;
   }
   else {
-    fread(&local_14,4,1,__stream);
-    fclose(__stream);
-    if (param_2 != param_1) {
-      uVar1 = __aeabi_uidivmod(local_14,(param_2 - param_1) + 1);
-      local_14 = (int)(uVar1 >> 0x20) + param_1;
+    fread(&value,4,1,fp);
+    fclose(fp);
+    if (max != min) {
+      divmod = __aeabi_uidivmod(value,(max - min) + 1);
+      value = (int)(divmod >> 0x20) + min;
     }
   }
-  return local_14;
+  return value;
 }
-#undef local_14
+#undef value
 
 /* ---- sys_tx_checksum @ 0x16c34 ---- */
-char sys_tx_checksum(char *param_1,int param_2)
+char sys_tx_checksum(char *data,int len)
 
 {
-  char *pcVar1;
-  char cVar2;
+  char *p;
+  char sum;
   
-  cVar2 = '\0';
-  for (pcVar1 = param_1; (int)pcVar1 - (int)param_1 < param_2; pcVar1 = pcVar1 + 1) {
-    cVar2 = cVar2 + *pcVar1;
+  sum = '\0';
+  for (p = data; (int)p - (int)data < len; p = p + 1) {
+    sum = sum + *p;
   }
-  return cVar2;
+  return sum;
 }
 
 /* ---- sys_read_customization_mode_value @ 0x16c50 ---- */
 bool sys_read_customization_mode_value(void)
 
 {
-  char cVar1;
-  FILE *__stream;
-  char *pcVar2;
-  bool bVar3;
+  char matched;
+  FILE *fp;
+  char *line_ptr;
+  bool enabled;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x98] __attribute__((aligned(8))) = {0};
-#define local_91 (*(char *)(gh_frame + 0x7))
-#define acStack_90 (*(char (*)[132])(gh_frame + 0x8))
+#define mode_value (*(char *)(gh_frame + 0x7))
+#define line (*(char (*)[132])(gh_frame + 0x8))
   
-  __stream = fopen("/root/app_server/customization_mode_config","a+");
-  if (__stream == (FILE *)0x0) {
+  fp = fopen("/root/app_server/customization_mode_config","a+");
+  if (fp == (FILE *)0x0) {
     sys_log(3,"malloc customization mode fp error");
-    bVar3 = false;
+    enabled = false;
   }
   else {
     do {
-      pcVar2 = fgets(acStack_90,0x80,__stream);
-      if (pcVar2 == (char *)0x0) break;
-      cVar1 = __isoc99_sscanf(acStack_90,"CUSTOMIZATION_MODE_SWITCH=%d\n",&local_91);
-    } while (cVar1 != '\x01');
-    fclose(__stream);
-    bVar3 = local_91 == '\x01';
+      line_ptr = fgets(line,0x80,fp);
+      if (line_ptr == (char *)0x0) break;
+      matched = __isoc99_sscanf(line,"CUSTOMIZATION_MODE_SWITCH=%d\n",&mode_value);
+    } while (matched != '\x01');
+    fclose(fp);
+    enabled = mode_value == '\x01';
   }
-  return bVar3;
+  return enabled;
 }
-#undef local_91
-#undef acStack_90
+#undef mode_value
+#undef line
 
 /* ---- sys_write_customzation_switch @ 0x16cb0 ---- */
-undefined4 sys_write_customzation_switch(int param_1)
+undefined4 sys_write_customzation_switch(int enabled)
 
 {
-  FILE *__s;
-  undefined4 uVar1;
+  FILE *fp;
+  undefined4 result;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x90] __attribute__((aligned(8))) = {0};
-#define acStack_90 (*(char (*)[132])(gh_frame + 0x0))
+#define line (*(char (*)[132])(gh_frame + 0x0))
   
-  memset(acStack_90,0,0x80);
-  __s = fopen("/root/app_server/customization_mode_config","wb+");
-  if (__s == (FILE *)0x0) {
+  memset(line,0,0x80);
+  fp = fopen("/root/app_server/customization_mode_config","wb+");
+  if (fp == (FILE *)0x0) {
     sys_log(3,"fopen error write_custozation switch");
-    uVar1 = 0xff;
+    result = 0xff;
   }
   else {
-    sprintf(acStack_90,"%s=%d","CUSTOMIZATION_MODE_SWITCH",param_1);
-    sys_log(1,"%s",acStack_90);
-    fwrite(acStack_90,1,0x80,__s);
-    fclose(__s);
-    uVar1 = 0;
+    sprintf(line,"%s=%d","CUSTOMIZATION_MODE_SWITCH",enabled);
+    sys_log(1,"%s",line);
+    fwrite(line,1,0x80,fp);
+    fclose(fp);
+    result = 0;
   }
-  return uVar1;
+  return result;
 }
-#undef acStack_90
+#undef line
 
 /* ---- sys_read_upgrade_value @ 0x16d20 ---- */
 uint sys_read_upgrade_value(void)
 
 {
-  char cVar1;
-  FILE *__stream;
-  char *pcVar2;
-  uint uVar3;
+  char matched;
+  FILE *fp;
+  char *line_ptr;
+  uint upgrade_times;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x98] __attribute__((aligned(8))) = {0};
-#define local_91 (*(byte *)(gh_frame + 0x7))
-#define acStack_90 (*(char (*)[132])(gh_frame + 0x8))
+#define times_value (*(byte *)(gh_frame + 0x7))
+#define line (*(char (*)[132])(gh_frame + 0x8))
   
-  __stream = fopen("/root/app_server/upgrade_times","a+");
-  if (__stream == (FILE *)0x0) {
+  fp = fopen("/root/app_server/upgrade_times","a+");
+  if (fp == (FILE *)0x0) {
     sys_log(3,"malloc mode fp error");
-    uVar3 = 0;
+    upgrade_times = 0;
   }
   else {
     do {
-      pcVar2 = fgets(acStack_90,0x80,__stream);
-      if (pcVar2 == (char *)0x0) break;
-      cVar1 = __isoc99_sscanf(acStack_90,"UPGRADE_TIMES=%d\n",&local_91);
-    } while (cVar1 != '\x01');
-    fclose(__stream);
-    uVar3 = (uint)local_91;
-    if (2 < uVar3 - 1) {
-      uVar3 = 0;
+      line_ptr = fgets(line,0x80,fp);
+      if (line_ptr == (char *)0x0) break;
+      matched = __isoc99_sscanf(line,"UPGRADE_TIMES=%d\n",&times_value);
+    } while (matched != '\x01');
+    fclose(fp);
+    upgrade_times = (uint)times_value;
+    if (2 < upgrade_times - 1) {
+      upgrade_times = 0;
     }
   }
-  return uVar3;
+  return upgrade_times;
 }
-#undef local_91
-#undef acStack_90
+#undef times_value
+#undef line
 
 /* ---- sys_write_upgrade_times @ 0x16d80 ---- */
-undefined4 sys_write_upgrade_times(int param_1)
+undefined4 sys_write_upgrade_times(int times)
 
 {
-  FILE *__s;
-  undefined4 uVar1;
+  FILE *fp;
+  undefined4 result;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x90] __attribute__((aligned(8))) = {0};
-#define acStack_90 (*(char (*)[132])(gh_frame + 0x0))
+#define line (*(char (*)[132])(gh_frame + 0x0))
   
-  memset(acStack_90,0,0x80);
-  __s = fopen("/root/app_server/upgrade_times","wb+");
-  if (__s == (FILE *)0x0) {
+  memset(line,0,0x80);
+  fp = fopen("/root/app_server/upgrade_times","wb+");
+  if (fp == (FILE *)0x0) {
     sys_log(3,"fopen error write_custozation switch");
-    uVar1 = 0xff;
+    result = 0xff;
   }
   else {
-    sprintf(acStack_90,"%s=%d","UPGRADE_TIMES",param_1);
-    sys_log(1,"%s",acStack_90);
-    fwrite(acStack_90,1,0x80,__s);
-    fclose(__s);
-    uVar1 = 0;
+    sprintf(line,"%s=%d","UPGRADE_TIMES",times);
+    sys_log(1,"%s",line);
+    fwrite(line,1,0x80,fp);
+    fclose(fp);
+    result = 0;
   }
-  return uVar1;
+  return result;
 }
-#undef acStack_90
+#undef line
 
 /* ---- sys_get_system_version @ 0x16df0 ---- */
 int sys_get_system_version(int *type,char *version)
 
 {
-  FILE *__stream;
-  char *pcVar1;
-  uint __n;
-  int iVar2;
+  FILE *fp;
+  char *p;
+  uint file_size;
+  int ret;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x118] __attribute__((aligned(8))) = {0};
-#define local_114 (*(undefined4 *)(gh_frame + 0x4))
-#define acStack_110 (*(char (*)[256])(gh_frame + 0x8))
+#define minor_digits (*(undefined4 *)(gh_frame + 0x4))
+#define content (*(char (*)[256])(gh_frame + 0x8))
   
-  memset(acStack_110,0,0x100);
+  memset(content,0,0x100);
   *type = 0;
-  __stream = fopen("/version","r");
-  if (__stream == (FILE *)0x0) {
-    pcVar1 = "open sys version failed";
-LAB_00016e1a:
-    puts(pcVar1);
+  fp = fopen("/version","r");
+  if (fp == (FILE *)0x0) {
+    p = "open sys version failed";
+fail_msg:
+    puts(p);
     return -1;
   }
-  fseek(__stream,0,2);
-  __n = ftell(__stream);
-  rewind(__stream);
-  if (0xff < __n) {
-    printf("sys version size is too large = %d\n",__n);
+  fseek(fp,0,2);
+  file_size = ftell(fp);
+  rewind(fp);
+  if (0xff < file_size) {
+    printf("sys version size is too large = %d\n",file_size);
     return -1;
   }
-  fread(acStack_110,1,__n,__stream);
-  pcVar1 = strchr(acStack_110,0x2e);
-  if (pcVar1 != (char *)0x0) {
-    if (pcVar1[3] != '.') {
-      pcVar1 = "decode sys version failed ";
-      goto LAB_00016e1a;
+  fread(content,1,file_size,fp);
+  p = strchr(content,0x2e);
+  if (p != (char *)0x0) {
+    if (p[3] != '.') {
+      p = "decode sys version failed ";
+      goto fail_msg;
     }
-    local_114 = CONCAT22(*(undefined2 *)(pcVar1 + 4),*(undefined2 *)(pcVar1 + 1));
-    *(undefined4 *)version = *(undefined4 *)(pcVar1 + -4);
-    *(undefined4 *)(version + 4) = local_114;
+    minor_digits = CONCAT22(*(undefined2 *)(p + 4),*(undefined2 *)(p + 1));
+    *(undefined4 *)version = *(undefined4 *)(p + -4);
+    *(undefined4 *)(version + 4) = minor_digits;
   }
-  iVar2 = fclose(__stream);
-  return iVar2;
+  ret = fclose(fp);
+  return ret;
 }
-#undef local_114
-#undef acStack_110
+#undef minor_digits
+#undef content
 
 /* ---- read_wifi_mode_value @ 0x16ea4 ---- */
 undefined4 read_wifi_mode_value(void)
 
 {
-  char cVar1;
-  FILE *__stream;
-  char *pcVar2;
-  int iVar3;
-  undefined4 uVar4;
+  char matched;
+  FILE *fp;
+  char *line_ptr;
+  int cmp;
+  undefined4 driver_type;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x110] __attribute__((aligned(8))) = {0};
-#define local_110 (*(char (*)[128])(gh_frame + 0x0))
-#define acStack_90 (*(char (*)[128])(gh_frame + 0x80))
+#define wifi_drv (*(char (*)[128])(gh_frame + 0x0))
+#define line (*(char (*)[128])(gh_frame + 0x80))
   
-  builtin_strncpy(local_110,"hello",6);
-  memset(local_110 + 6,0,0x7a);
-  if (DAT_0003f5ec == -1) {
-    __stream = fopen("/root/etc/init.d/S60wifi","r");
-    if (__stream == (FILE *)0x0) {
+  builtin_strncpy(wifi_drv,"hello",6);
+  memset(wifi_drv + 6,0,0x7a);
+  if (g_wifi_mode_read == -1) {
+    fp = fopen("/root/etc/init.d/S60wifi","r");
+    if (fp == (FILE *)0x0) {
       puts("open S60wifi failed");
-      uVar4 = 0xffffffff;
+      driver_type = 0xffffffff;
     }
     else {
       do {
-        pcVar2 = fgets(acStack_90,0x80,__stream);
-        if (pcVar2 == (char *)0x0) break;
-        cVar1 = __isoc99_sscanf(acStack_90,"WIFI_DRV=%s\n",local_110);
-      } while (cVar1 != '\x01');
-      fclose(__stream);
-      DAT_0003f5ec = 1;
-      sys_log(1,"wifi_dev = %s\n",local_110);
-      iVar3 = strcmp(local_110,"ssv6x5x.ko");
-      if (iVar3 == 0) {
-        DAT_0003f7f0 = 1;
+        line_ptr = fgets(line,0x80,fp);
+        if (line_ptr == (char *)0x0) break;
+        matched = __isoc99_sscanf(line,"WIFI_DRV=%s\n",wifi_drv);
+      } while (matched != '\x01');
+      fclose(fp);
+      g_wifi_mode_read = 1;
+      sys_log(1,"wifi_dev = %s\n",wifi_drv);
+      cmp = strcmp(wifi_drv,"ssv6x5x.ko");
+      if (cmp == 0) {
+        g_wifi_driver_type = 1;
       }
       else {
-        iVar3 = strcmp(local_110,"8723ds.ko");
-        if (iVar3 == 0) {
-          DAT_0003f7f0 = 2;
+        cmp = strcmp(wifi_drv,"8723ds.ko");
+        if (cmp == 0) {
+          g_wifi_driver_type = 2;
         }
         else {
-          DAT_0003f7f0 = 0;
+          g_wifi_driver_type = 0;
         }
       }
-      uVar4 = DAT_0003f7f0;
+      driver_type = g_wifi_driver_type;
     }
   }
   else {
-    uVar4 = DAT_0003f7f0;
+    driver_type = g_wifi_driver_type;
   }
-  return uVar4;
+  return driver_type;
 }
-#undef local_110
-#undef acStack_90
+#undef wifi_drv
+#undef line
 
 /* ---- read_cli_para_float_value @ 0x16f70 ---- */
 /* float casts reviewed against disassembly: the float->int CAST is a double passed in r2:r3 (vmov r2,r3,d7 @0x17056) */
 
-undefined4 read_cli_para_float_value(float *param_1,float *param_2,float *param_3)
+undefined4 read_cli_para_float_value(float *gyro_kgtg,float *laser_angle,float *tof_offset)
 
 {
-  char cVar1;
-  FILE *__stream;
-  undefined4 uVar2;
-  char *pcVar3;
-  int iVar4;
-  double dVar5;
+  char matched;
+  FILE *fp;
+  undefined4 result;
+  char *line_ptr;
+  int found;
+  double value;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x228] __attribute__((aligned(8))) = {0};
-#define acStack_228 (*(char (*)[128])(gh_frame + 0x0))
-#define local_1a8 (*(char (*)[128])(gh_frame + 0x80))
-#define local_128 (*(char (*)[128])(gh_frame + 0x100))
-#define local_a8 (*(char (*)[132])(gh_frame + 0x180))
+#define line (*(char (*)[128])(gh_frame + 0x0))
+#define gyro_str (*(char (*)[128])(gh_frame + 0x80))
+#define laser_str (*(char (*)[128])(gh_frame + 0x100))
+#define tof_str (*(char (*)[132])(gh_frame + 0x180))
   
-  builtin_strncpy(local_1a8,"hello",6);
-  memset(local_1a8 + 6,0,0x7a);
-  builtin_strncpy(local_128,"world",6);
-  memset(local_128 + 6,0,0x7a);
-  builtin_strncpy(local_a8,"world",6);
-  memset(local_a8 + 6,0,0x7a);
-  __stream = fopen("/root/etc/init.d/S51hoslam","r");
-  if (__stream == (FILE *)0x0) {
+  builtin_strncpy(gyro_str,"hello",6);
+  memset(gyro_str + 6,0,0x7a);
+  builtin_strncpy(laser_str,"world",6);
+  memset(laser_str + 6,0,0x7a);
+  builtin_strncpy(tof_str,"world",6);
+  memset(tof_str + 6,0,0x7a);
+  fp = fopen("/root/etc/init.d/S51hoslam","r");
+  if (fp == (FILE *)0x0) {
     sys_log(2,"open %s file failed","/root/etc/init.d/S51hoslam");
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
   else {
-    iVar4 = 0;
+    found = 0;
     do {
-      pcVar3 = fgets(acStack_228,0x80,__stream);
-      if (pcVar3 == (char *)0x0) break;
-      cVar1 = __isoc99_sscanf(acStack_228,"       export HOSLAM_GYRO_KGTG=%s\n",local_1a8);
-      if (((cVar1 == '\x01') ||
-          (cVar1 = __isoc99_sscanf(acStack_228,"       export HOSLAM_LASER_ANGLE=%s\n",local_128),
-          cVar1 == '\x01')) ||
-         (cVar1 = __isoc99_sscanf(acStack_228,"       export HOSLAM_TOF_OFFSET=%s\n",local_a8),
-         cVar1 == '\x01')) {
-        iVar4 = iVar4 + 1;
+      line_ptr = fgets(line,0x80,fp);
+      if (line_ptr == (char *)0x0) break;
+      matched = __isoc99_sscanf(line,"       export HOSLAM_GYRO_KGTG=%s\n",gyro_str);
+      if (((matched == '\x01') ||
+          (matched = __isoc99_sscanf(line,"       export HOSLAM_LASER_ANGLE=%s\n",laser_str),
+          matched == '\x01')) ||
+         (matched = __isoc99_sscanf(line,"       export HOSLAM_TOF_OFFSET=%s\n",tof_str),
+         matched == '\x01')) {
+        found = found + 1;
       }
-    } while (iVar4 != 3);
-    fclose(__stream);
-    dVar5 = atof(local_1a8);
-    *param_1 = (float)dVar5;
-    dVar5 = atof(local_128);
-    *param_2 = (float)dVar5;
-    dVar5 = atof(local_a8);
-    *param_3 = (float)dVar5;
-    sys_log(1,"read gryo = %f, laser = %f, tof = %f\n",(double)*param_1,(double)*param_2,(double)(float)dVar5);
-    uVar2 = 0;
+    } while (found != 3);
+    fclose(fp);
+    value = atof(gyro_str);
+    *gyro_kgtg = (float)value;
+    value = atof(laser_str);
+    *laser_angle = (float)value;
+    value = atof(tof_str);
+    *tof_offset = (float)value;
+    sys_log(1,"read gryo = %f, laser = %f, tof = %f\n",(double)*gyro_kgtg,(double)*laser_angle,(double)(float)value);
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
-#undef acStack_228
-#undef local_1a8
-#undef local_128
-#undef local_a8
+#undef line
+#undef gyro_str
+#undef laser_str
+#undef tof_str
 
-/* ---- FUN_000170b4 @ 0x170b4 ---- */
-void FUN_000170b4(void)
+/* ---- sys_log_snapshot_to_tmp @ 0x170b4 ---- */
+void sys_log_snapshot_to_tmp(void)
 
 {
-  int __fildes;
+  int fd;
   
-  if (DAT_0003f7f4 != (FILE *)0x0) {
-    fflush(DAT_0003f7f4);
-    __fildes = fileno(DAT_0003f7f4);
-    fdatasync(__fildes);
-    fclose(DAT_0003f7f4);
-    DAT_0003f7f4 = (FILE *)0x0;
+  if (g_log_fp != (FILE *)0x0) {
+    fflush(g_log_fp);
+    fd = fileno(g_log_fp);
+    fdatasync(fd);
+    fclose(g_log_fp);
+    g_log_fp = (FILE *)0x0;
     sys_shell("cp %s /tmp/%s","/tmp/app_server.log","app_server_log");
     sys_shell("echo >> /tmp/%s","app_server_log");
     sys_shell("echo System Uptime: $(cat /proc/uptime) >> /tmp/%s","app_server_log");
@@ -1089,7 +1089,7 @@ void FUN_000170b4(void)
     sys_shell("echo >> /tmp/%s","app_server_log");
     sys_shell("echo \"Version:\" >> /tmp/%s","app_server_log");
     sys_shell("/root/bin/display_version.sh >> /tmp/%s","app_server_log");
-    DAT_0003f7f4 = fopen("/tmp/app_server.log","a");
+    g_log_fp = fopen("/tmp/app_server.log","a");
   }
   return;
 }
@@ -1105,26 +1105,26 @@ void sys_log(int level, char *fmt, ...)
   time_t now;
   struct stat st;
   va_list ap, ap2;
-  char *line = (char *)&DAT_0003f7f8;      /* 0x200-byte file line buffer */
-  char *console = (char *)&DAT_0003f9f8;   /* 0xa000-byte console/ulog buffer */
+  char *line = (char *)&g_log_line_buf;      /* 0x200-byte file line buffer */
+  char *console = (char *)&g_log_console_buf;   /* 0xa000-byte console/ulog buffer */
 
-  if (DAT_0003f7f4 == NULL) {
+  if (g_log_fp == NULL) {
     sys_shell("rm -f %s", "/tmp/app_server.log");
-    DAT_0003f7f4 = fopen("/tmp/app_server.log", "w");
-    if (DAT_0003f7f4 == NULL)
+    g_log_fp = fopen("/tmp/app_server.log", "w");
+    if (g_log_fp == NULL)
       return;
-    fcntl(fileno(DAT_0003f7f4), F_SETFD, FD_CLOEXEC);
+    fcntl(fileno(g_log_fp), F_SETFD, FD_CLOEXEC);
   }
-  fd = fileno(DAT_0003f7f4);
+  fd = fileno(g_log_fp);
   fstat(fd, &st);
   if (0x32000 < st.st_size) {              /* rotate at 200 KiB */
     puts("log file clear");
     ftruncate(fd, 0);
-    fflush(DAT_0003f7f4);
+    fflush(g_log_fp);
     fdatasync(fd);
-    fclose(DAT_0003f7f4);
+    fclose(g_log_fp);
     fp = fopen("/tmp/app_server.log", "w");
-    DAT_0003f7f4 = fp;
+    g_log_fp = fp;
     if (fp == NULL)
       return;
     strcpy(line, "log file clear\r\n");
@@ -1156,17 +1156,17 @@ void sys_log(int level, char *fmt, ...)
     ulog_write_appserver("app_server_log.txt", console, strlen(console));
   if (0 < level) {                         /* debug level goes to console only */
     strcat(line, "\r\n");
-    fwrite(line, strlen(line), 1, DAT_0003f7f4);
-    fflush(DAT_0003f7f4);
-    fdatasync(fileno(DAT_0003f7f4));
+    fwrite(line, strlen(line), 1, g_log_fp);
+    fflush(g_log_fp);
+    fdatasync(fileno(g_log_fp));
   }
 }
 
 /* ---- sys_am380_log @ 0x17308 ---- */
-void sys_am380_log(void *param_1)
+void sys_am380_log(void *msg)
 
 {
-  sys_log(1,"(AM380) %s",param_1);
+  sys_log(1,"(AM380) %s",msg);
   return;
 }
 
@@ -1174,19 +1174,19 @@ void sys_am380_log(void *param_1)
 void sys_log_save(void)
 
 {
-  int iVar1;
+  int ret;
   
-  iVar1 = access("/root/app_server/app_server_log",4);
-  if (iVar1 == 0) {
+  ret = access("/root/app_server/app_server_log",4);
+  if (ret == 0) {
     sys_shell("rm -f %s","/root/app_server/app_server_log");
   }
-  iVar1 = access("/tmp/app_server_log",4);
-  if (iVar1 == 0) {
+  ret = access("/tmp/app_server_log",4);
+  if (ret == 0) {
     sys_shell("rm -f /tmp/%s","app_server_log");
   }
-  FUN_000170b4();
-  iVar1 = access("/tmp/app_server_log",4);
-  if (iVar1 == 0) {
+  sys_log_snapshot_to_tmp();
+  ret = access("/tmp/app_server_log",4);
+  if (ret == 0) {
     sys_shell("mv /tmp/%s %s","app_server_log","/root/app_server");
     return;
   }
@@ -1197,45 +1197,45 @@ void sys_log_save(void)
 bool sys_log_save_check(void)
 
 {
-  int iVar1;
+  int ret;
   
-  iVar1 = access("/root/app_server/app_server_log",4);
-  return iVar1 == 0;
+  ret = access("/root/app_server/app_server_log",4);
+  return ret == 0;
 }
 
 /* ---- sys_log_get @ 0x17390 ---- */
 int sys_log_get(char *path,uint len)
 
 {
-  int iVar1;
-  size_t sVar2;
+  int ret;
+  size_t path_len;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x90] __attribute__((aligned(8))) = {0};
-#define acStack_90 (*(char (*)[128])(gh_frame + 0x0))
+#define log_path (*(char (*)[128])(gh_frame + 0x0))
   
   if ((path != (char *)0x0) && (0 < (int)len)) {
-    iVar1 = access("/root/app_server/app_server_log",4);
-    if (iVar1 == 0) {
-      strcpy(acStack_90,"/root/app_server/app_server_log");
-      sVar2 = strlen(acStack_90);
-      if (sVar2 < len) {
+    ret = access("/root/app_server/app_server_log",4);
+    if (ret == 0) {
+      strcpy(log_path,"/root/app_server/app_server_log");
+      path_len = strlen(log_path);
+      if (path_len < len) {
         strncpy(path,"/root/app_server/app_server_log",len);
         sys_log(0,"%s is read","app_server_log");
         return 0;
       }
     }
     else {
-      snprintf(acStack_90,0x80,"/tmp/%s","app_server_log");
-      sVar2 = strlen(acStack_90);
-      if (sVar2 < len) {
-        iVar1 = access(acStack_90,4);
-        if (iVar1 == 0) {
-          sys_shell("rm -f %s",acStack_90);
+      snprintf(log_path,0x80,"/tmp/%s","app_server_log");
+      path_len = strlen(log_path);
+      if (path_len < len) {
+        ret = access(log_path,4);
+        if (ret == 0) {
+          sys_shell("rm -f %s",log_path);
         }
-        FUN_000170b4();
-        iVar1 = access(acStack_90,4);
-        if (iVar1 == 0) {
-          strncpy(path,acStack_90,len);
+        sys_log_snapshot_to_tmp();
+        ret = access(log_path,4);
+        if (ret == 0) {
+          strncpy(path,log_path,len);
           return 0;
         }
         return -1;
@@ -1245,26 +1245,26 @@ int sys_log_get(char *path,uint len)
   }
   return -1;
 }
-#undef acStack_90
+#undef log_path
 
 /* ---- sys_kmsg_get @ 0x1743c ---- */
 int sys_kmsg_get(char *path,uint len)
 
 {
-  size_t sVar1;
-  int iVar2;
+  size_t path_len;
+  int ret;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x90] __attribute__((aligned(8))) = {0};
-#define acStack_90 (*(char (*)[128])(gh_frame + 0x0))
+#define kmsg_path (*(char (*)[128])(gh_frame + 0x0))
   
   if ((path != (char *)0x0) && (0 < (int)len)) {
-    strcpy(acStack_90,"/tmp/kernel_msg");
-    sVar1 = strlen(acStack_90);
-    if (sVar1 < len) {
-      sys_shell("dmesg -c 1>%s 2>%s",acStack_90,acStack_90);
-      iVar2 = access(acStack_90,4);
-      if (iVar2 == 0) {
-        strncpy(path,acStack_90,len);
+    strcpy(kmsg_path,"/tmp/kernel_msg");
+    path_len = strlen(kmsg_path);
+    if (path_len < len) {
+      sys_shell("dmesg -c 1>%s 2>%s",kmsg_path,kmsg_path);
+      ret = access(kmsg_path,4);
+      if (ret == 0) {
+        strncpy(path,kmsg_path,len);
         return 0;
       }
     }
@@ -1274,5 +1274,5 @@ int sys_kmsg_get(char *path,uint len)
   }
   return -1;
 }
-#undef acStack_90
+#undef kmsg_path
 

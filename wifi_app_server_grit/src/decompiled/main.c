@@ -91,54 +91,54 @@ int main(int argc, char **argv)
   sys_log(3, "room_mode_flag first=%d", mode);
   while (sys_check_interfaces_ready() == 0) {
     sleep(5);
-    if ((get_real_log_switch_value() != 0) && (++DAT_00049d84 == 6)) {
+    if ((get_real_log_switch_value() != 0) && (++g_real_log_retry_count == 6)) {
       set_real_log_file(1);
-      DAT_00049d84 = 0;
+      g_real_log_retry_count = 0;
     }
   }
   wifi_fault_check(0);
 
   for (;;) {
     cpu_busy_check();
-    if (DAT_0003f604 == -1) {            /* usb log mode not yet determined */
+    if (g_usb_log_mode == -1) {            /* usb log mode not yet determined */
       fp = fopen("/root/etc/init.d/S51hoslam", "r");
       if (fp == NULL) {
         sys_log(2, "open S51hoslam failed");
-        DAT_0003f604 = 0;
+        g_usb_log_mode = 0;
       } else {
-        DAT_00049d88 = 0;
+        g_usb_log_counter = 0;
         while (fgets(line, sizeof(line), fp) != NULL &&
-               sscanf(line, "\texport HOSLAM_ENABLE_DEBUG=%d\n", &DAT_00049d88) != 1)
+               sscanf(line, "\texport HOSLAM_ENABLE_DEBUG=%d\n", &g_usb_log_counter) != 1)
           ;
         fclose(fp);
-        if (DAT_00049d88 == 1) {
+        if (g_usb_log_counter == 1) {
           sys_log(2, "hoslam usb log on");
-          DAT_0003f604 = 1;
+          g_usb_log_mode = 1;
         }
         fp = fopen("/root/etc/init.d/S50app", "r");
         if (fp == NULL) {
           sys_log(2, "open S50app failed");
         } else {
-          DAT_00049d88 = 0;
+          g_usb_log_counter = 0;
           while (fgets(line, sizeof(line), fp) != NULL &&
-                 sscanf(line, "USB_LOG=%d\n", &DAT_00049d8c) != 1)
+                 sscanf(line, "USB_LOG=%d\n", &g_usb_log_setting) != 1)
             ;
           fclose(fp);
-          if (DAT_00049d8c == 1) {
+          if (g_usb_log_setting == 1) {
             sys_log(2, "hoslam usb log on");
             u_log_flag = 1;
           }
-          if (DAT_00049d8c == 2) {
-            DAT_0003f604 = 0;
+          if (g_usb_log_setting == 2) {
+            g_usb_log_mode = 0;
             u_log_flag = 1;
             tf_card = 1;
           }
         }
       }
-    } else if (DAT_0003f604 == 1) {      /* periodically verify the USB stick is writable */
-      DAT_00049d88 = DAT_00049d88 + 1;
-      sys_log(2, "%d", DAT_00049d88);
-      if (2 < DAT_00049d88) {
+    } else if (g_usb_log_mode == 1) {      /* periodically verify the USB stick is writable */
+      g_usb_log_counter = g_usb_log_counter + 1;
+      sys_log(2, "%d", g_usb_log_counter);
+      if (2 < g_usb_log_counter) {
         usb_probe[0] = 0;
         fp = fopen("/mnt/.usb_check", "a+");
         if (fp != NULL) {
@@ -158,9 +158,9 @@ int main(int argc, char **argv)
           usb_probe[0] = 1;
           usb_probe[1] = 1;
           send_packet(0xff, usb_probe, 2);
-          DAT_0003f604 = 0;
+          g_usb_log_mode = 0;
         }
-        DAT_00049d88 = 0;
+        g_usb_log_counter = 0;
       }
     }
     sleep(10);

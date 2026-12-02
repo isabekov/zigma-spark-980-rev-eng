@@ -69,9 +69,19 @@ helpers), `robot_comm.c` (packet protocol to hoslam), `ipc_msg.c` (SysV message 
    - rewrites partial-variable syntax, drops alignment-padding pseudo-arguments, and applies
      hand fixes: `re/overrides/<addr>.c` (12 whole functions, e.g. `main`, `sys_log`,
      `sys_timer_create`) and `re/patches.tsv` (single-line fixes, each citing the instruction).
+4. **Names** (`re/apply_renames.py`, the last step of `make regen`) replace Ghidra's generic
+   names with descriptive ones from `re/renames.tsv`: 20 `FUN_` helpers, about 200 `DAT_`
+   globals, and the parameters, locals, stack buffers and labels of every function
+   (`iVar3`, `param_1`, `acStack_90`, `LAB_0001634e`, ...). Each line is
+   `SCOPE<TAB>OLD<TAB>NEW`, where SCOPE is `*` (project-wide) or a function's address.
+   Renames are whole-word and skip string literals. The tool must run on fresh generator
+   output: `item→extend` plus `pcVar1→item` in one function is a swap, not idempotent.
+   Renaming does not change the code: the stripped binary is byte-identical with and without it.
+   `src_raw/` keeps a copy of the sources as generated, before renaming.
 
 Files under `src/decompiled/` and `include/decomp_*.h` are generated: fix code through
-`re/overrides/` or `re/patches.tsv` and run `make regen`.
+`re/overrides/` or `re/patches.tsv` (written against the generated `DAT_`/`FUN_` names),
+fix names in `re/renames.tsv`, and run `make regen`.
 
 ## Verification done
 
@@ -99,10 +109,14 @@ the Wi-Fi app and the upgrader over SysV IPC, so test it on a device you can rec
   (for example the RSSI when no `Quality=` line is found in `wifi_app_factory_wifi_connection_test`),
   the value was undefined; the rebuild uses 0. These spots are marked
   `register value undefined in the original`.
-- **Original bugs kept as-is**, e.g. `parse_clean_policy` → `FUN_0001fd80` null-checks the
+- **Original bugs kept as-is**, e.g. `parse_clean_policy` → `parse_room_zone_save` null-checks the
   previous room's `times` object instead of the current one; `main` installs the SIGSEGV
   handler without `SA_ONSTACK` although it sets up an alternate stack.
-- Struct layouts are only partly recovered: most globals are still `DAT_xxxxxxxx` accessors and
-  many fields are raw offsets (`PARTIAL4(robot_config,20)`). About 40 helpers keep `FUN_` names.
+- Struct layouts are only partly recovered: globals are named but remain separate accessors
+  into the data image (e.g. `g_sysinfo_state`, `g_sysinfo_battery` are fields of one 100-byte
+  status block), and many fields are raw offsets (`PARTIAL4(robot_config,20)`). Four globals
+  that no code references keep their `DAT_` names. Names were inferred from log strings,
+  JSON keys and usage; where Ghidra reuses one register for several values, the name says so
+  (`counter_or_gpio`).
 - The decompiled code is built with `-fpermissive -fno-strict-aliasing -fwrapv` because
   it mixes pointers and integers freely, as Ghidra output does.

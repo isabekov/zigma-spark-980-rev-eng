@@ -3,8 +3,8 @@
  * Original address range 0x192c8-0x19a14 */
 #include "decomp.h"
 
-/* ---- FUN_000192c8 @ 0x192c8 ---- */
-void FUN_000192c8(void)
+/* ---- factory_stop_network_services @ 0x192c8 ---- */
+void factory_stop_network_services(void)
 
 {
   sys_shell("/root/etc/init.d/S99daemon stop 2>/dev/null");
@@ -18,21 +18,21 @@ void FUN_000192c8(void)
 }
 
 /* ---- factory_report_grit @ 0x1931c ---- */
-int factory_report_grit(uchar a,uchar b)
+int factory_report_grit(uchar test_ok,uchar value)
 
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x408] __attribute__((aligned(8))) = {0};
-#define local_408 (*(uchar *)(gh_frame + 0x0))
-#define local_407 (*(uchar *)(gh_frame + 0x1))
+#define pkt (*(uchar *)(gh_frame + 0x0))
+#define pkt_value (*(uchar *)(gh_frame + 0x1))
   
-  local_408 = a;
-  local_407 = b;
-  send_packet('#',&local_408,2);
+  pkt = test_ok;
+  pkt_value = value;
+  send_packet('#',&pkt,2);
   return 0;
 }
-#undef local_408
-#undef local_407
+#undef pkt
+#undef pkt_value
 
 /* ---- factory_report_result @ 0x1933e ---- */
 int factory_report_result(uchar item,uchar result)
@@ -40,152 +40,152 @@ int factory_report_result(uchar item,uchar result)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x408] __attribute__((aligned(8))) = {0};
-#define local_408 (*(uchar *)(gh_frame + 0x0))
-#define local_407 (*(uchar *)(gh_frame + 0x1))
+#define pkt (*(uchar *)(gh_frame + 0x0))
+#define pkt_result (*(uchar *)(gh_frame + 0x1))
   
-  local_408 = item;
-  local_407 = result;
-  send_packet('\t',&local_408,2);
+  pkt = item;
+  pkt_result = result;
+  send_packet('\t',&pkt,2);
   return 0;
 }
-#undef local_408
-#undef local_407
+#undef pkt
+#undef pkt_result
 
 /* ---- wifi_app_factory_wifi_connection_test @ 0x19360 ---- */
-undefined4 wifi_app_factory_wifi_connection_test(char *param_1,char *param_2)
+undefined4 wifi_app_factory_wifi_connection_test(char *ssid,char *password)
 
 {
-  char *fmt;
-  int iVar1;
-  char *pcVar2;
-  FILE *__stream;
-  uchar b;
-  int iVar3;
-  int unaff_r5 = 0; /* register value undefined in the original */
-  int unaff_r6 = 0; /* register value undefined in the original */
+  char *connect_fmt;
+  int cmp;
+  char *p;
+  FILE *fp;
+  uchar error_code;
+  int retries;
+  int rssi = 0; /* register value undefined in the original */
+  int ip_ret = 0; /* register value undefined in the original */
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x140] __attribute__((aligned(8))) = {0};
-#define local_140 (*(int *)(gh_frame + 0x0))
-#define local_13c (*(int *)(gh_frame + 0x4))
-#define acStack_138 (*(char (*)[16])(gh_frame + 0x8))
-#define acStack_128 (*(char (*)[16])(gh_frame + 0x18))
-#define acStack_118 (*(char (*)[64])(gh_frame + 0x28))
-#define local_d8 (*(char (*)[64])(gh_frame + 0x68))
-#define acStack_98 (*(char (*)[132])(gh_frame + 0xa8))
+#define quality (*(int *)(gh_frame + 0x0))
+#define quality_max (*(int *)(gh_frame + 0x4))
+#define ip_before (*(char (*)[16])(gh_frame + 0x8))
+#define ip_after (*(char (*)[16])(gh_frame + 0x18))
+#define ssid_buf (*(char (*)[64])(gh_frame + 0x28))
+#define password_buf (*(char (*)[64])(gh_frame + 0x68))
+#define line (*(char (*)[132])(gh_frame + 0xa8))
   
-  if ((param_1 == (char *)0x0) || (param_2 == (char *)0x0)) {
+  if ((ssid == (char *)0x0) || (password == (char *)0x0)) {
     sys_log(3,"para error");
     return 0xffffffff;
   }
-  memset(acStack_118,0,0x40);
-  memset(local_d8,0,0x40);
-  strncpy(acStack_118,param_1,0x40);
-  iVar3 = 0x15;
-  strncpy(local_d8,param_2,0x40);
-  sys_log(1,"wifi_app_factory_wifi_connection_test: ssid=%s, password=%s",acStack_118,local_d8);
-  FUN_000192c8();
-  while (iVar3 = iVar3 + -1, iVar3 != 0) {
-    unaff_r6 = sys_get_ip(acStack_138);
-    if (unaff_r6 == 0) goto LAB_000193e0;
+  memset(ssid_buf,0,0x40);
+  memset(password_buf,0,0x40);
+  strncpy(ssid_buf,ssid,0x40);
+  retries = 0x15;
+  strncpy(password_buf,password,0x40);
+  sys_log(1,"wifi_app_factory_wifi_connection_test: ssid=%s, password=%s",ssid_buf,password_buf);
+  factory_stop_network_services();
+  while (retries = retries + -1, retries != 0) {
+    ip_ret = sys_get_ip(ip_before);
+    if (ip_ret == 0) goto scan_ap;
     sleep(1);
   }
-  if (unaff_r6 < 0) {
+  if (ip_ret < 0) {
     sys_log(3,"wifi_app_factory_wifi_connection_test: wlan is not ready");
-    b = '\0';
+    error_code = '\0';
   }
   else {
-LAB_000193e0:
-    iVar3 = sys_shell_result_to_int
-                      ("iwlist %s scanning | grep -w \"%s\" | wc -l","wlan0",acStack_118);
-    if (iVar3 < 1) {
-      sys_log(2,"wifi_app_factory_wifi_connection_test: ap not found, ret=%d",iVar3);
-      b = '\x01';
+scan_ap:
+    retries = sys_shell_result_to_int
+                      ("iwlist %s scanning | grep -w \"%s\" | wc -l","wlan0",ssid_buf);
+    if (retries < 1) {
+      sys_log(2,"wifi_app_factory_wifi_connection_test: ap not found, ret=%d",retries);
+      error_code = '\x01';
     }
     else {
-      sys_get_ip(acStack_138);
+      sys_get_ip(ip_before);
       sys_log(1,"wifi_app_factory_wifi_connection_test: wifi connecting");
-      if (local_d8[0] == '\0') {
-        pcVar2 = acStack_118;
-        fmt = "iwconfig %s essid \"%s\"";
+      if (password_buf[0] == '\0') {
+        p = ssid_buf;
+        connect_fmt = "iwconfig %s essid \"%s\"";
       }
       else {
-        sys_shell("wpa_passphrase \"%s\" \"%s\" > %s",acStack_118,local_d8,
+        sys_shell("wpa_passphrase \"%s\" \"%s\" > %s",ssid_buf,password_buf,
                   "/tmp/wpa_supplicant.conf");
-        pcVar2 = "/tmp/wpa_supplicant.conf";
-        fmt = "wpa_supplicant -Dnl80211 -B -i%s -c%s";
+        p = "/tmp/wpa_supplicant.conf";
+        connect_fmt = "wpa_supplicant -Dnl80211 -B -i%s -c%s";
       }
-      iVar3 = 0x29;
-      sys_shell(fmt,"wlan0",pcVar2);
+      retries = 0x29;
+      sys_shell(connect_fmt,"wlan0",p);
       sys_shell("udhcpc -i %s -s \"%s\" &","wlan0","/root/etc/udhcpc.script");
-      while (iVar3 = iVar3 + -1, iVar3 != 0) {
-        sys_get_ip(acStack_128);
-        iVar1 = strcmp(acStack_128,acStack_138);
-        if (iVar1 != 0) {
-          __stream = popen("iwconfig wlan0","r");
-          if (__stream != (FILE *)0x0) {
-            memset(acStack_98,0,0x80);
-            goto LAB_00019470;
+      while (retries = retries + -1, retries != 0) {
+        sys_get_ip(ip_after);
+        cmp = strcmp(ip_after,ip_before);
+        if (cmp != 0) {
+          fp = popen("iwconfig wlan0","r");
+          if (fp != (FILE *)0x0) {
+            memset(line,0,0x80);
+            goto read_iwconfig_line;
           }
-          b = '\x03';
-          goto LAB_000193c8;
+          error_code = '\x03';
+          goto report_failure;
         }
         sleep(1);
       }
       sys_log(3,"wifi_app_factory_wifi_connection_test: wifi connect error");
-      b = '\x02';
+      error_code = '\x02';
     }
   }
-LAB_000193c8:
-  factory_report_grit('\0',b);
+report_failure:
+  factory_report_grit('\0',error_code);
   return 0xffffffff;
-  while (pcVar2 = strstr(acStack_98,"Quality="), pcVar2 == (char *)0x0) {
-LAB_00019470:
-    pcVar2 = fgets(acStack_98,0x80,__stream);
-    if (pcVar2 == (char *)0x0) goto LAB_000194aa;
+  while (p = strstr(line,"Quality="), p == (char *)0x0) {
+read_iwconfig_line:
+    p = fgets(line,0x80,fp);
+    if (p == (char *)0x0) goto report_rssi;
   }
-  local_140 = 0;
-  local_13c = 0;
-  __isoc99_sscanf(pcVar2 + 8,"%d/%d",&local_140,&local_13c);
-  unaff_r5 = __aeabi_idiv(local_140 * 100,local_13c + 1);
-LAB_000194aa:
-  pclose(__stream);
-  sys_log(1,"wifi_app_factory_wifi_connection_test: RSSI=%d",unaff_r5);
-  factory_report_grit('\x01',(uchar)unaff_r5);
+  quality = 0;
+  quality_max = 0;
+  __isoc99_sscanf(p + 8,"%d/%d",&quality,&quality_max);
+  rssi = __aeabi_idiv(quality * 100,quality_max + 1);
+report_rssi:
+  pclose(fp);
+  sys_log(1,"wifi_app_factory_wifi_connection_test: RSSI=%d",rssi);
+  factory_report_grit('\x01',(uchar)rssi);
   return 0;
 }
-#undef local_140
-#undef local_13c
-#undef acStack_138
-#undef acStack_128
-#undef acStack_118
-#undef local_d8
-#undef acStack_98
+#undef quality
+#undef quality_max
+#undef ip_before
+#undef ip_after
+#undef ssid_buf
+#undef password_buf
+#undef line
 
 /* ---- wifi_app_factory_test @ 0x19528 ---- */
 void wifi_app_factory_test(uchar item)
 
 {
-  uchar item_00;
-  uint va0;
-  ssize_t sVar1;
-  int iVar2;
-  size_t sVar3;
-  int iVar4;
-  int iVar5;
+  uchar report_item;
+  uint test_type;
+  ssize_t rx_len;
+  int counter_or_gpio;
+  size_t chunk_len;
+  int cmp_or_low_count;
+  int gpio_value;
   bool result;
-  char *pcVar6;
-  int iVar7;
-  int unaff_r5 = 0; /* register value undefined in the original */
-  int iVar8;
-  int iVar9;
+  char *str;
+  int uart_fd;
+  int mac_len = 0; /* register value undefined in the original */
+  int retries_or_len;
+  int high_count;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0xa0] __attribute__((aligned(8))) = {0};
-#define acStack_a0 (*(char (*)[64])(gh_frame + 0x0))
-#define acStack_60 (*(char (*)[64])(gh_frame + 0x40))
+#define rx_accum (*(char (*)[64])(gh_frame + 0x0))
+#define rx_buf (*(char (*)[64])(gh_frame + 0x40))
   
-  va0 = (uint)item;
-  sys_log(1,"wifi_app_factory_test: type=%d",va0);
-  if (va0 == 1) {
+  test_type = (uint)item;
+  sys_log(1,"wifi_app_factory_test: type=%d",test_type);
+  if (test_type == 1) {
     sys_log(1,"start usb test");
     sys_shell("/root/etc/init.d/S99daemon stop 2>/dev/null");
     sys_shell("/root/etc/init.d/S70yg stop 2>/dev/null");
@@ -201,33 +201,33 @@ void wifi_app_factory_test(uchar item)
     sys_shell("modprobe usb_f_obex");
     sys_shell("modprobe usb_f_acm");
     sys_shell("modprobe g_serial");
-    iVar7 = sys_uart_open("/dev/ttyGS0");
-    if (iVar7 < 0) {
-      pcVar6 = "uart open failed";
+    uart_fd = sys_uart_open("/dev/ttyGS0");
+    if (uart_fd < 0) {
+      str = "uart open failed";
     }
     else {
-      iVar2 = sys_uart_set(iVar7,0x1c200,0,8,1,0x4e);
-      if (iVar2 == 0) {
-        iVar2 = sys_uart_set_timeout(iVar7,100);
-        if (iVar2 == 0) {
-          sys_uart_flush_input(iVar7);
+      counter_or_gpio = sys_uart_set(uart_fd,0x1c200,0,8,1,0x4e);
+      if (counter_or_gpio == 0) {
+        counter_or_gpio = sys_uart_set_timeout(uart_fd,100);
+        if (counter_or_gpio == 0) {
+          sys_uart_flush_input(uart_fd);
           sys_log(1,"wait usb connect");
-          iVar2 = 0x14;
-          memset(acStack_60,0,0x40);
+          counter_or_gpio = 0x14;
+          memset(rx_buf,0,0x40);
           do {
-            sVar1 = sys_uart_read(iVar7,acStack_60,0x40);
-            if ((0 < sVar1) && (iVar8 = strncmp(acStack_60,"usb host",8), iVar8 == 0)) {
+            rx_len = sys_uart_read(uart_fd,rx_buf,0x40);
+            if ((0 < rx_len) && (retries_or_len = strncmp(rx_buf,"usb host",8), retries_or_len == 0)) {
               sys_log(1,"usb device connected");
               result = true;
-              goto LAB_0001967c;
+              goto usb_test_done;
             }
             sleep(1);
-            iVar2 = iVar2 + -1;
-          } while (iVar2 != 0);
+            counter_or_gpio = counter_or_gpio + -1;
+          } while (counter_or_gpio != 0);
           sys_log(3,"usb test timeout");
           result = false;
-LAB_0001967c:
-          sys_uart_close(iVar7);
+usb_test_done:
+          sys_uart_close(uart_fd);
           sys_shell("modprobe -r g_serial");
           sys_shell("modprobe -r usb_f_serial");
           sys_shell("modprobe -r usb_f_obex");
@@ -235,23 +235,23 @@ LAB_0001967c:
           sys_shell("modprobe -r ehci-platform");
           sys_shell("modprobe -r cdc-acm");
           sys_shell("modprobe -r sunxi");
-          item_00 = '\x01';
-          goto LAB_00019588;
+          report_item = '\x01';
+          goto report_result;
         }
-        pcVar6 = "uart set timeout failed";
+        str = "uart set timeout failed";
       }
       else {
-        pcVar6 = "uart set failed";
+        str = "uart set failed";
       }
     }
-LAB_0001960a:
-    sys_log(3,pcVar6);
+log_error:
+    sys_log(3,str);
     return;
   }
-  if (va0 == 2) {
+  if (test_type == 2) {
     sys_log(1,"380 upgrade test");
-    memset(acStack_a0,0,0x40);
-    memset(acStack_60,0,0x40);
+    memset(rx_accum,0,0x40);
+    memset(rx_buf,0,0x40);
     sys_shell("/root/etc/init.d/S99daemon stop 2>/dev/null");
     sys_shell("/root/etc/init.d/S70yg stop 2>/dev/null");
     sys_shell("killall -9 wpa_supplicant 2>/dev/null");
@@ -259,160 +259,160 @@ LAB_0001960a:
     sys_shell("killall -9 hostapd 2>/dev/null");
     sys_shell("killall -9 udhcpd 2>/dev/null");
     sys_shell("/root/etc/init.d/S51hoslam stop 2>/dev/null");
-    pcVar6 = getenv("DEV_HOSLAM_UPGRADE_380");
-    if (pcVar6 == (char *)0x0) {
-      pcVar6 = "/dev/ttyS0";
+    str = getenv("DEV_HOSLAM_UPGRADE_380");
+    if (str == (char *)0x0) {
+      str = "/dev/ttyS0";
     }
     else {
-      sys_log(1,"get %s = %s","DEV_HOSLAM_UPGRADE_380",pcVar6);
+      sys_log(1,"get %s = %s","DEV_HOSLAM_UPGRADE_380",str);
     }
-    iVar7 = sys_uart_open(pcVar6);
-    if (iVar7 < 0) {
-      pcVar6 = "uart0 open failed";
+    uart_fd = sys_uart_open(str);
+    if (uart_fd < 0) {
+      str = "uart0 open failed";
     }
     else {
-      iVar2 = sys_uart_set(iVar7,0x1c200,0,8,1,0x4e);
-      if (iVar2 == 0) {
-        iVar2 = sys_uart_set_timeout(iVar7,100);
-        if (iVar2 == 0) {
-          iVar2 = sys_uart_write(iVar7,&DAT_00029ad0,4);
-          if (iVar2 == 4) {
-            iVar8 = 0x14;
-            iVar2 = 0;
+      counter_or_gpio = sys_uart_set(uart_fd,0x1c200,0,8,1,0x4e);
+      if (counter_or_gpio == 0) {
+        counter_or_gpio = sys_uart_set_timeout(uart_fd,100);
+        if (counter_or_gpio == 0) {
+          counter_or_gpio = sys_uart_write(uart_fd,&s_uart_test_probe,4);
+          if (counter_or_gpio == 4) {
+            retries_or_len = 0x14;
+            counter_or_gpio = 0;
             do {
-              sVar3 = sys_uart_read(iVar7,acStack_60,0x40);
-              if (0 < (int)sVar3) {
-                memcpy(acStack_a0 + iVar2,acStack_60,sVar3);
-                iVar2 = iVar2 + sVar3;
-                iVar4 = strncmp(acStack_a0,"380",3);
-                if (iVar4 == 0) {
+              chunk_len = sys_uart_read(uart_fd,rx_buf,0x40);
+              if (0 < (int)chunk_len) {
+                memcpy(rx_accum + counter_or_gpio,rx_buf,chunk_len);
+                counter_or_gpio = counter_or_gpio + chunk_len;
+                cmp_or_low_count = strncmp(rx_accum,"380",3);
+                if (cmp_or_low_count == 0) {
                   sys_log(1,"uart test OK");
                   sys_shell("/root/etc/init.d/S99daemon stop 2>/dev/null");
-                  pcVar6 = getenv("GPIO_380_WAKEUP");
-                  if (pcVar6 == (char *)0x0) {
-                    iVar2 = 0x25;
+                  str = getenv("GPIO_380_WAKEUP");
+                  if (str == (char *)0x0) {
+                    counter_or_gpio = 0x25;
                     sys_shell("devmem 0x01c20840 32 0x1404");
                   }
                   else {
-                    iVar2 = atoi(pcVar6);
-                    sys_log(1,"hoslam_spi_io = %s",pcVar6);
+                    counter_or_gpio = atoi(str);
+                    sys_log(1,"hoslam_spi_io = %s",str);
                     sys_shell("devmem 0x4007200C 32 0x400");
                   }
-                  iVar4 = 0;
-                  iVar9 = 0;
-                  iVar8 = 200;
-                  sys_shell("echo %d > /sys/class/gpio/export 2>/dev/null",iVar2);
-                  sys_shell("echo in > /sys/class/gpio/gpio%d/direction",iVar2);
-                  goto LAB_000198f0;
+                  cmp_or_low_count = 0;
+                  high_count = 0;
+                  retries_or_len = 200;
+                  sys_shell("echo %d > /sys/class/gpio/export 2>/dev/null",counter_or_gpio);
+                  sys_shell("echo in > /sys/class/gpio/gpio%d/direction",counter_or_gpio);
+                  goto poll_irq_gpio;
                 }
               }
-              sys_log(1,"tmp test= %s",acStack_a0);
-              iVar8 = iVar8 + -1;
-              if (iVar8 == 0) {
+              sys_log(1,"tmp test= %s",rx_accum);
+              retries_or_len = retries_or_len + -1;
+              if (retries_or_len == 0) {
                 sys_log(3,"uart test NG");
-                sys_uart_close(iVar7);
+                sys_uart_close(uart_fd);
                 return;
               }
             } while( true );
           }
-          pcVar6 = "sys_uart_write ERROR";
+          str = "sys_uart_write ERROR";
         }
         else {
-          pcVar6 = "uart1 set timeout failed";
+          str = "uart1 set timeout failed";
         }
       }
       else {
-        pcVar6 = "uart0 set failed";
+        str = "uart0 set failed";
       }
     }
-    goto LAB_0001960a;
+    goto log_error;
   }
-  if (va0 != 0) {
+  if (test_type != 0) {
     return;
   }
-  iVar7 = 0xb;
-  FUN_000192c8();
-  while (iVar7 = iVar7 + -1, iVar7 != 0) {
-    unaff_r5 = sys_get_mac(acStack_60,0x20);
-    if (0 < unaff_r5) goto LAB_0001957c;
+  uart_fd = 0xb;
+  factory_stop_network_services();
+  while (uart_fd = uart_fd + -1, uart_fd != 0) {
+    mac_len = sys_get_mac(rx_buf,0x20);
+    if (0 < mac_len) goto wifi_ok;
     sleep(1);
   }
-  if (unaff_r5 == 0) {
-LAB_0001957c:
-    pcVar6 = "wifi test OK";
-LAB_0001957e:
-    sys_log(1,pcVar6);
+  if (mac_len == 0) {
+wifi_ok:
+    str = "wifi test OK";
+log_wifi_ok:
+    sys_log(1,str);
     result = true;
   }
   else {
     sys_shell("/root/etc/init.d/S60wifi restart");
     sys_shell("/root/etc/init.d/S61network restart");
-    iVar7 = sys_get_mac(acStack_60,0x20);
-    if (0 < iVar7) {
-      pcVar6 = "reset wifi, wifi test OK";
-      goto LAB_0001957e;
+    uart_fd = sys_get_mac(rx_buf,0x20);
+    if (0 < uart_fd) {
+      str = "reset wifi, wifi test OK";
+      goto log_wifi_ok;
     }
     sys_log(3,"wifi_app_factory_wifi_test: wifi test NG");
     result = false;
   }
-  item_00 = '\0';
-LAB_00019588:
-  factory_report_result(item_00,result);
+  report_item = '\0';
+report_result:
+  factory_report_result(report_item,result);
   return;
-LAB_000198f0:
-  iVar5 = sys_shell_result_to_int("cat /sys/class/gpio/gpio%d/value",iVar2);
-  if (iVar5 == 1) {
-    iVar9 = iVar9 + 1;
+poll_irq_gpio:
+  gpio_value = sys_shell_result_to_int("cat /sys/class/gpio/gpio%d/value",counter_or_gpio);
+  if (gpio_value == 1) {
+    high_count = high_count + 1;
   }
-  else if (iVar5 == 0) {
-    iVar4 = iVar4 + 1;
+  else if (gpio_value == 0) {
+    cmp_or_low_count = cmp_or_low_count + 1;
   }
-  if ((4 < iVar9) && (4 < iVar4)) {
+  if ((4 < high_count) && (4 < cmp_or_low_count)) {
     result = true;
     sys_log(1,"irq test OK");
-    goto LAB_00019914;
+    goto irq_test_done;
   }
-  iVar8 = iVar8 + -1;
-  if (iVar8 == 0) goto code_r0x000199b0;
+  retries_or_len = retries_or_len + -1;
+  if (retries_or_len == 0) goto irq_test_failed;
   usleep(5000);
-  goto LAB_000198f0;
-code_r0x000199b0:
+  goto poll_irq_gpio;
+irq_test_failed:
   sys_log(3,"irq test NG");
   result = false;
-LAB_00019914:
-  sys_shell("echo %d > /sys/class/gpio/unexport 2>/dev/null",iVar2);
+irq_test_done:
+  sys_shell("echo %d > /sys/class/gpio/unexport 2>/dev/null",counter_or_gpio);
   if (!result) {
     return;
   }
-  iVar8 = 0;
-  iVar2 = 0x14;
+  retries_or_len = 0;
+  counter_or_gpio = 0x14;
   sys_shell("/root/etc/init.d/S99daemon stop 2>/dev/null");
   sys_shell("/root/bin/reset380 &");
-  memset(acStack_a0,0,0x40);
-  memset(acStack_60,0,0x40);
+  memset(rx_accum,0,0x40);
+  memset(rx_buf,0,0x40);
   do {
-    sVar3 = sys_uart_read(iVar7,acStack_60,0x40);
-    if (0 < (int)sVar3) {
-      memcpy(acStack_a0 + iVar8,acStack_60,sVar3);
-      iVar8 = iVar8 + sVar3;
-      sys_log(1,"bootloader version:%s",acStack_a0);
-      iVar4 = strncmp(acStack_a0,"Amicro",6);
-      if (iVar4 == 0) {
+    chunk_len = sys_uart_read(uart_fd,rx_buf,0x40);
+    if (0 < (int)chunk_len) {
+      memcpy(rx_accum + retries_or_len,rx_buf,chunk_len);
+      retries_or_len = retries_or_len + chunk_len;
+      sys_log(1,"bootloader version:%s",rx_accum);
+      cmp_or_low_count = strncmp(rx_accum,"Amicro",6);
+      if (cmp_or_low_count == 0) {
         sys_log(1,"reset test OK");
-        goto LAB_0001998a;
+        goto reset_test_done;
       }
     }
-    iVar2 = iVar2 + -1;
-  } while (iVar2 != 0);
+    counter_or_gpio = counter_or_gpio + -1;
+  } while (counter_or_gpio != 0);
   sys_log(3,"reset test NG");
   result = false;
-LAB_0001998a:
-  sys_uart_close(iVar7);
+reset_test_done:
+  sys_uart_close(uart_fd);
   sys_shell("/root/etc/init.d/S51hoslam start 2>/dev/null");
   sleep(2);
-  item_00 = '\x02';
-  goto LAB_00019588;
+  report_item = '\x02';
+  goto report_result;
 }
-#undef acStack_a0
-#undef acStack_60
+#undef rx_accum
+#undef rx_buf
 

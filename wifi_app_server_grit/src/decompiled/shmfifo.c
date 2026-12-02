@@ -4,184 +4,184 @@
 #include "decomp.h"
 
 /* ---- sys_sem_array_init @ 0x1a838 ---- */
-undefined4 sys_sem_array_init(int param_1,int param_2,undefined4 param_3)
+undefined4 sys_sem_array_init(int semid,int semnum,undefined4 value)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  int ret;
+  undefined4 result;
   
-  iVar1 = semctl(param_1,param_2,0x10,param_3);
-  if (iVar1 == -1) {
+  ret = semctl(semid,semnum,0x10,value);
+  if (ret == -1) {
     perror("semctl");
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
   else {
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
 
 /* ---- sys_sem_array_create @ 0x1a85c ---- */
 int sys_sem_array_create(int key,int nsems)
 
 {
-  int iVar1;
+  int semid;
   
-  iVar1 = semget(key,nsems,0x7b6);
-  if (iVar1 == -1) {
+  semid = semget(key,nsems,0x7b6);
+  if (semid == -1) {
     perror("sem_creat");
   }
-  return iVar1;
+  return semid;
 }
 
 /* ---- sys_sem_array_get @ 0x1a87c ---- */
 int sys_sem_array_get(int key,int nsems)
 
 {
-  int iVar1;
+  int semid;
   
-  iVar1 = semget(key,nsems,0x1b6);
-  if (iVar1 == -1) {
+  semid = semget(key,nsems,0x1b6);
+  if (semid == -1) {
     perror("semget");
   }
-  return iVar1;
+  return semid;
 }
 
 /* ---- sys_sem_array_wait @ 0x1a89c ---- */
-void sys_sem_array_wait(int param_1,uint param_2,short param_3)
+void sys_sem_array_wait(int semid,uint semnum,short count)
 
 {
-  int iVar1;
-  int *piVar2;
+  int ret;
+  int *err;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x10] __attribute__((aligned(8))) = {0};
-#define local_10 (*(undefined8 *)(gh_frame + 0x0))
+#define op (*(undefined8 *)(gh_frame + 0x0))
   
-  PARTIAL2(local_10,2) = -param_3;
-  PARTIAL2(local_10,0) = (ushort)param_2;
-  PARTIAL4(local_10,4) = param_2 & 0xffff0000;
+  PARTIAL2(op,2) = -count;
+  PARTIAL2(op,0) = (ushort)semnum;
+  PARTIAL4(op,4) = semnum & 0xffff0000;
   do {
-    iVar1 = semop(param_1,(struct sembuf *)&local_10,1);
-    if (iVar1 == 0) {
+    ret = semop(semid,(struct sembuf *)&op,1);
+    if (ret == 0) {
       return;
     }
-    piVar2 = __errno_location();
-  } while (*piVar2 == 4);
+    err = __errno_location();
+  } while (*err == 4);
   return;
 }
-#undef local_10
+#undef op
 
 /* ---- sys_sem_array_signal @ 0x1a8cc ---- */
-void sys_sem_array_signal(int param_1,uint param_2,undefined4 param_3)
+void sys_sem_array_signal(int semid,uint semnum,undefined4 count)
 
 {
-  int iVar1;
+  int ret;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x10] __attribute__((aligned(8))) = {0};
-#define local_10 (*(undefined8 *)(gh_frame + 0x0))
-#define uStack_8 (*(undefined4 *)(gh_frame + 0x8))
+#define op (*(undefined8 *)(gh_frame + 0x0))
+#define op_pad (*(undefined4 *)(gh_frame + 0x8))
   
-  PARTIAL2(local_10,2) = (short)param_3;
-  PARTIAL2(local_10,0) = (ushort)param_2;
-  PARTIAL4(local_10,4) = param_2 & 0xffff0000;
-  uStack_8 = param_3;
-  iVar1 = semop(param_1,(struct sembuf *)&local_10,1);
-  if (iVar1 == -1) {
+  PARTIAL2(op,2) = (short)count;
+  PARTIAL2(op,0) = (ushort)semnum;
+  PARTIAL4(op,4) = semnum & 0xffff0000;
+  op_pad = count;
+  ret = semop(semid,(struct sembuf *)&op,1);
+  if (ret == -1) {
     perror("semop");
   }
   return;
 }
-#undef local_10
-#undef uStack_8
+#undef op
+#undef op_pad
 
 /* ---- sys_shmfifo_create @ 0x1a8f8 ---- */
 void * sys_shmfifo_create(int key,uint size)
 
 {
-  int *__ptr;
-  int __shmid;
-  int *piVar1;
-  char *pcVar2;
-  char *__format;
-  uint b;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  uint uVar6;
+  int *fifo;
+  int shmid;
+  int *shm_hdr;
+  char *msg;
+  char *err_fmt;
+  uint block_count;
+  int blocks_or_size;
+  int semid;
+  int data_size;
+  uint rounded;
   
-  __ptr = malloc(0x18);
-  __shmid = shmget(key,0,0);
-  if (__shmid == -1) {
-    __shmid = shmget(key,size,0x3b6);
-    if (__shmid == -1) {
-      piVar1 = __errno_location();
-      pcVar2 = strerror(*piVar1);
-      __format = "shmfifo shmget ERROR: %s";
-      goto LAB_0001a93a;
+  fifo = malloc(0x18);
+  shmid = shmget(key,0,0);
+  if (shmid == -1) {
+    shmid = shmget(key,size,0x3b6);
+    if (shmid == -1) {
+      shm_hdr = __errno_location();
+      msg = strerror(*shm_hdr);
+      err_fmt = "shmfifo shmget ERROR: %s";
+      goto fail;
     }
-    piVar1 = shmat(__shmid,(void *)0x0,0);
-    if (piVar1 != (int *)0x0) {
-      iVar5 = size - 0x18;
-      if (iVar5 < 0x8000) {
-        b = 1;
-        iVar3 = iVar5;
+    shm_hdr = shmat(shmid,(void *)0x0,0);
+    if (shm_hdr != (int *)0x0) {
+      data_size = size - 0x18;
+      if (data_size < 0x8000) {
+        block_count = 1;
+        blocks_or_size = data_size;
       }
       else {
-        b = __aeabi_idiv(size + 0x7fe6,0x7fff);
-        if ((b & 3) != 0) {
-          uVar6 = b + 3;
-          if ((int)uVar6 < 0) {
-            uVar6 = b + 6;
+        block_count = __aeabi_idiv(size + 0x7fe6,0x7fff);
+        if ((block_count & 3) != 0) {
+          rounded = block_count + 3;
+          if ((int)rounded < 0) {
+            rounded = block_count + 6;
           }
-          b = uVar6 & 0xfffffffc;
+          block_count = rounded & 0xfffffffc;
         }
-        iVar3 = __aeabi_idiv(iVar5,b);
-        iVar5 = iVar3 * b;
+        blocks_or_size = __aeabi_idiv(data_size,block_count);
+        data_size = blocks_or_size * block_count;
       }
-      __ptr[1] = (int)piVar1;
-      *piVar1 = iVar5;
-      piVar1[1] = iVar5;
-      piVar1[2] = 0;
-      piVar1[3] = 0;
-      piVar1[4] = 0;
-      piVar1[5] = b;
-      __ptr[2] = (int)(piVar1 + 6);
-      *__ptr = __shmid;
-      __ptr[3] = (int)(piVar1 + 6) + iVar5 + -1;
-      __ptr[4] = 0;
-      iVar4 = sys_sem_array_create(key,3);
-      __ptr[5] = iVar4;
-      sys_sem_array_init(iVar4,0,1);
-      sys_sem_array_init(__ptr[5],1,iVar3);
-      sys_sem_array_init(__ptr[5],2,0);
-      pcVar2 = "create shmfifo: shmid=%d, free=%d";
-      goto LAB_0001a9f4;
+      fifo[1] = (int)shm_hdr;
+      *shm_hdr = data_size;
+      shm_hdr[1] = data_size;
+      shm_hdr[2] = 0;
+      shm_hdr[3] = 0;
+      shm_hdr[4] = 0;
+      shm_hdr[5] = block_count;
+      fifo[2] = (int)(shm_hdr + 6);
+      *fifo = shmid;
+      fifo[3] = (int)(shm_hdr + 6) + data_size + -1;
+      fifo[4] = 0;
+      semid = sys_sem_array_create(key,3);
+      fifo[5] = semid;
+      sys_sem_array_init(semid,0,1);
+      sys_sem_array_init(fifo[5],1,blocks_or_size);
+      sys_sem_array_init(fifo[5],2,0);
+      msg = "create shmfifo: shmid=%d, free=%d";
+      goto log_ok;
     }
   }
   else {
-    piVar1 = shmat(__shmid,(void *)0x0,0);
-    if (piVar1 != (int *)0x0) {
-      iVar5 = *piVar1;
-      __ptr[2] = (int)(piVar1 + 6);
-      __ptr[1] = (int)piVar1;
-      *__ptr = __shmid;
-      __ptr[3] = (int)(piVar1 + 6) + iVar5 + -1;
-      __ptr[4] = 0;
-      iVar5 = sys_sem_array_get(key,3);
-      __ptr[5] = iVar5;
-      pcVar2 = "get shmfifo: shmid=%d, free=%d";
-      iVar5 = *(int *)(__ptr[1] + 4);
-LAB_0001a9f4:
-      printf(pcVar2,__shmid,iVar5);
-      return __ptr;
+    shm_hdr = shmat(shmid,(void *)0x0,0);
+    if (shm_hdr != (int *)0x0) {
+      data_size = *shm_hdr;
+      fifo[2] = (int)(shm_hdr + 6);
+      fifo[1] = (int)shm_hdr;
+      *fifo = shmid;
+      fifo[3] = (int)(shm_hdr + 6) + data_size + -1;
+      fifo[4] = 0;
+      data_size = sys_sem_array_get(key,3);
+      fifo[5] = data_size;
+      msg = "get shmfifo: shmid=%d, free=%d";
+      data_size = *(int *)(fifo[1] + 4);
+log_ok:
+      printf(msg,shmid,data_size);
+      return fifo;
     }
   }
-  piVar1 = __errno_location();
-  pcVar2 = strerror(*piVar1);
-  __format = "shmfifo shmat ERROR: %s";
-LAB_0001a93a:
-  printf(__format,pcVar2);
-  free(__ptr);
+  shm_hdr = __errno_location();
+  msg = strerror(*shm_hdr);
+  err_fmt = "shmfifo shmat ERROR: %s";
+fail:
+  printf(err_fmt,msg);
+  free(fifo);
   return (void *)0x0;
 }
 
@@ -201,95 +201,95 @@ int ulog_shmfifo_init(void)
 }
 
 /* ---- sys_shmfifo_read @ 0x1aa84 ---- */
-undefined4 sys_shmfifo_read(int param_1,void *param_2,undefined4 *param_3)
+undefined4 sys_shmfifo_read(int fifo,void *out,undefined4 *out_len)
 
 {
-  char *__format;
-  uint uVar1;
-  uint uVar2;
-  void *__src;
-  int iVar3;
-  size_t __n;
-  int va2;
-  size_t __n_00;
-  uint *puVar4;
-  void *va0;
-  uint uVar5;
-  uint uVar6;
-  uint uVar7;
-  ulonglong uVar8;
+  char *err_fmt;
+  uint blocks;
+  uint needed_blocks;
+  void *src;
+  int tries;
+  size_t copy_len;
+  int read_offset;
+  size_t tail_len;
+  uint *hdr;
+  void *record;
+  uint remaining;
+  uint block_size;
+  uint new_free;
+  ulonglong divmod;
   
-  if (((param_1 == 0) || (param_2 == (void *)0x0)) || (param_3 == (undefined4 *)0x0)) {
-    __format = "param is NULL!";
-LAB_0001aa96:
-    printf(__format);
+  if (((fifo == 0) || (out == (void *)0x0)) || (out_len == (undefined4 *)0x0)) {
+    err_fmt = "param is NULL!";
+fail:
+    printf(err_fmt);
     return 0xffffffff;
   }
-  if (0 < (int)*(uint *)(param_1 + 0x10)) {
-    uVar1 = __aeabi_uidiv(*(uint *)(param_1 + 0x10),*(uint *)(*(int *)(param_1 + 4) + 0x14));
-    sys_sem_array_wait(*(undefined4 *)(param_1 + 0x14),2,(int)(short)uVar1);
-    *(undefined4 *)(param_1 + 0x10) = 0;
+  if (0 < (int)*(uint *)(fifo + 0x10)) {
+    blocks = __aeabi_uidiv(*(uint *)(fifo + 0x10),*(uint *)(*(int *)(fifo + 4) + 0x14));
+    sys_sem_array_wait(*(undefined4 *)(fifo + 0x14),2,(int)(short)blocks);
+    *(undefined4 *)(fifo + 0x10) = 0;
   }
-  uVar1 = *(uint *)(*(int *)(param_1 + 4) + 0x14);
-  uVar1 = __aeabi_uidiv(uVar1 + 0xb,uVar1);
-  sys_sem_array_wait(*(undefined4 *)(param_1 + 0x14),2,(int)(short)uVar1);
-  va2 = *(int *)(*(int *)(param_1 + 4) + 0xc);
-  va0 = (void *)(*(int *)(param_1 + 8) + va2);
-  iVar3 = *(int *)(*(int *)(param_1 + 8) + va2);
-  if (iVar3 != 0x55aa5aa5) {
-    printf("magic ERROR, %p: 0x%08x, offset: %d",va0,iVar3,va2);
+  blocks = *(uint *)(*(int *)(fifo + 4) + 0x14);
+  blocks = __aeabi_uidiv(blocks + 0xb,blocks);
+  sys_sem_array_wait(*(undefined4 *)(fifo + 0x14),2,(int)(short)blocks);
+  read_offset = *(int *)(*(int *)(fifo + 4) + 0xc);
+  record = (void *)(*(int *)(fifo + 8) + read_offset);
+  tries = *(int *)(*(int *)(fifo + 8) + read_offset);
+  if (tries != 0x55aa5aa5) {
+    printf("magic ERROR, %p: 0x%08x, offset: %d",record,tries,read_offset);
   }
   do {
-    iVar3 = 1000;
+    tries = 1000;
     do {
-      if (*(int *)((int)va0 + 4) == 1) {
-        if (*(uint *)((int)va0 + 8) < 0x1001) {
-          uVar6 = *(uint *)(*(int *)(param_1 + 4) + 0x14);
-          uVar2 = __aeabi_uidiv(uVar6 + 0xb + *(uint *)((int)va0 + 8),uVar6);
-          if ((int)uVar1 < (int)uVar2) {
-            sys_sem_array_wait(*(undefined4 *)(param_1 + 0x14),2,
-                               (int)(short)((short)uVar2 - (short)uVar1));
+      if (*(int *)((int)record + 4) == 1) {
+        if (*(uint *)((int)record + 8) < 0x1001) {
+          block_size = *(uint *)(*(int *)(fifo + 4) + 0x14);
+          needed_blocks = __aeabi_uidiv(block_size + 0xb + *(uint *)((int)record + 8),block_size);
+          if ((int)blocks < (int)needed_blocks) {
+            sys_sem_array_wait(*(undefined4 *)(fifo + 0x14),2,
+                               (int)(short)((short)needed_blocks - (short)blocks));
           }
-          __src = (void *)((int)va0 + 0xc);
-          __n = *(uint *)((int)va0 + 8);
-          __n_00 = (*(int *)(param_1 + 0xc) - (int)__src) + 1;
-          if (__n_00 < __n) {
-            memcpy(param_2,__src,__n_00);
-            param_2 = (void *)((int)param_2 + __n_00);
-            __src = *(void **)(param_1 + 8);
-            __n = *(int *)((int)va0 + 8) - __n_00;
+          src = (void *)((int)record + 0xc);
+          copy_len = *(uint *)((int)record + 8);
+          tail_len = (*(int *)(fifo + 0xc) - (int)src) + 1;
+          if (tail_len < copy_len) {
+            memcpy(out,src,tail_len);
+            out = (void *)((int)out + tail_len);
+            src = *(void **)(fifo + 8);
+            copy_len = *(int *)((int)record + 8) - tail_len;
           }
-          memcpy(param_2,__src,__n);
-          *param_3 = *(undefined4 *)((int)va0 + 8);
-          sys_sem_array_wait(*(undefined4 *)(param_1 + 0x14),0,1);
-          puVar4 = *(uint **)(param_1 + 4);
-          uVar5 = *puVar4;
-          uVar7 = uVar2 * uVar6 + puVar4[1];
-          puVar4[1] = uVar7;
-          uVar8 = __aeabi_uidivmod(puVar4[3] + uVar2 * uVar6,uVar5);
-          uVar1 = (uint)(uVar8 >> 0x20);
-          uVar5 = uVar5 - uVar1;
-          puVar4[3] = uVar1;
-          if (uVar5 < 0xd) {
-            uVar6 = puVar4[5];
-            uVar1 = __aeabi_uidiv((uVar6 - 1) + uVar5,uVar6);
-            iVar3 = uVar1 * uVar6;
-            puVar4[1] = uVar7 + iVar3;
-            puVar4[3] = iVar3 - uVar5;
-            *(int *)(param_1 + 0x10) = iVar3;
-            sys_sem_array_signal(*(undefined4 *)(param_1 + 0x14),1,(int)(short)uVar1);
-            printf("shmfifo after read reserve: %d",uVar5);
+          memcpy(out,src,copy_len);
+          *out_len = *(undefined4 *)((int)record + 8);
+          sys_sem_array_wait(*(undefined4 *)(fifo + 0x14),0,1);
+          hdr = *(uint **)(fifo + 4);
+          remaining = *hdr;
+          new_free = needed_blocks * block_size + hdr[1];
+          hdr[1] = new_free;
+          divmod = __aeabi_uidivmod(hdr[3] + needed_blocks * block_size,remaining);
+          blocks = (uint)(divmod >> 0x20);
+          remaining = remaining - blocks;
+          hdr[3] = blocks;
+          if (remaining < 0xd) {
+            block_size = hdr[5];
+            blocks = __aeabi_uidiv((block_size - 1) + remaining,block_size);
+            tries = blocks * block_size;
+            hdr[1] = new_free + tries;
+            hdr[3] = tries - remaining;
+            *(int *)(fifo + 0x10) = tries;
+            sys_sem_array_signal(*(undefined4 *)(fifo + 0x14),1,(int)(short)blocks);
+            printf("shmfifo after read reserve: %d",remaining);
           }
-          sys_sem_array_signal(*(undefined4 *)(param_1 + 0x14),1,(int)(short)uVar2);
-          sys_sem_array_signal(*(undefined4 *)(param_1 + 0x14),0,1);
+          sys_sem_array_signal(*(undefined4 *)(fifo + 0x14),1,(int)(short)needed_blocks);
+          sys_sem_array_signal(*(undefined4 *)(fifo + 0x14),0,1);
           return 0;
         }
-        __format = "read fifo data length error";
-        goto LAB_0001aa96;
+        err_fmt = "read fifo data length error";
+        goto fail;
       }
       usleep(1000);
-      iVar3 = iVar3 + -1;
-    } while (iVar3 != 0);
+      tries = tries + -1;
+    } while (tries != 0);
     printf("wait date readable");
   } while( true );
 }
@@ -298,253 +298,253 @@ LAB_0001aa96:
 void * thread_recv_hoslam_msg(void *arg)
 
 {
-  key_t __key;
-  int va1;
-  int *piVar1;
-  char *pcVar2;
-  ssize_t sVar3;
+  key_t key;
+  int msqid;
+  int *err;
+  char *err_text;
+  ssize_t nread;
   char *fmt;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x1018] __attribute__((aligned(8))) = {0};
-#define local_1014 (*(undefined4 *)(gh_frame + 0x4))
-#define auStack_1010 (*(undefined1 (*)[4100])(gh_frame + 0x8))
+#define msg_mtype (*(undefined4 *)(gh_frame + 0x4))
+#define msg_mtext (*(undefined1 (*)[4100])(gh_frame + 0x8))
   
-  __key = ftok("/",0xf);
-  va1 = msgget(__key,0x3b6);
-  if (va1 == -1) {
-    piVar1 = __errno_location();
-    pcVar2 = strerror(*piVar1);
+  key = ftok("/",0xf);
+  msqid = msgget(key,0x3b6);
+  if (msqid == -1) {
+    err = __errno_location();
+    err_text = strerror(*err);
     fmt = "msgget: %s";
   }
   else {
-    sys_log(0,"recv_hoslam_msg: key=0x%08x id=%d",__key,va1);
+    sys_log(0,"recv_hoslam_msg: key=0x%08x id=%d",key,msqid);
     while( true ) {
-      memset(&local_1014,0,0x1004);
-      sVar3 = msgrcv(va1,&local_1014,0x1000,0,0);
-      if (sVar3 == -1) break;
-      recv_packet(local_1014,auStack_1010);
+      memset(&msg_mtype,0,0x1004);
+      nread = msgrcv(msqid,&msg_mtype,0x1000,0,0);
+      if (nread == -1) break;
+      recv_packet(msg_mtype,msg_mtext);
     }
-    piVar1 = __errno_location();
-    pcVar2 = strerror(*piVar1);
+    err = __errno_location();
+    err_text = strerror(*err);
     fmt = "receive_msg_from_hoslam_app: %s";
   }
-  sys_log(3,fmt,pcVar2);
+  sys_log(3,fmt,err_text);
   return (void *)0x0;
 }
-#undef local_1014
-#undef auStack_1010
+#undef msg_mtype
+#undef msg_mtext
 
 /* ---- thread_recv_hoslam_map @ 0x1aca0 ---- */
 void * thread_recv_hoslam_map(void *arg)
 
 {
-  uint uVar1;
-  key_t __key;
-  key_t kVar2;
+  uint data_type;
+  key_t shm_key;
+  key_t sem_key;
   int semid;
-  int va1;
-  int *piVar3;
-  char *pcVar4;
-  uint *puVar5;
-  uint *puVar6;
+  int shmid;
+  int *err;
+  char *msg;
+  uint *shm;
+  uint *dst;
   char *fmt;
-  uint uVar7;
-  uint *puVar8;
-  uint uVar9;
-  uint *puVar10;
-  size_t unaff_r5 = 0; /* register value undefined in the original */
-  size_t sVar11;
-  uint *puVar12;
+  uint size;
+  uint *src;
+  uint tmp;
+  uint *buf;
+  size_t buf_len = 0; /* register value undefined in the original */
+  size_t alloc_size;
+  uint *shm_payload;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x38] __attribute__((aligned(8))) = {0};
-#define local_38 (*(uint (*)[5])(gh_frame + 0x0))
+#define hdr (*(uint (*)[5])(gh_frame + 0x0))
   
-  __key = ftok("/",0xb);
-  kVar2 = ftok("/",0xc);
-  semid = sys_sem_create(kVar2,2);
-  if ((semid != -1) || (semid = sys_sem_get(kVar2,2), semid != -1)) {
-    va1 = shmget(__key,0x64000,0x3b6);
-    if (va1 == -1) {
-      piVar3 = __errno_location();
-      pcVar4 = strerror(*piVar3);
+  shm_key = ftok("/",0xb);
+  sem_key = ftok("/",0xc);
+  semid = sys_sem_create(sem_key,2);
+  if ((semid != -1) || (semid = sys_sem_get(sem_key,2), semid != -1)) {
+    shmid = shmget(shm_key,0x64000,0x3b6);
+    if (shmid == -1) {
+      err = __errno_location();
+      msg = strerror(*err);
       fmt = "shmget: %s";
     }
     else {
-      sys_log(0,"recv_map shm: key=0x%08x id=%d",__key,va1);
-      puVar5 = shmat(va1,(void *)0x0,0);
-      if (puVar5 != (uint *)0xffffffff) {
-        puVar12 = puVar5 + 4;
-LAB_0001ad28:
+      sys_log(0,"recv_map shm: key=0x%08x id=%d",shm_key,shmid);
+      shm = shmat(shmid,(void *)0x0,0);
+      if (shm != (uint *)0xffffffff) {
+        shm_payload = shm + 4;
+wait_next:
         do {
           sys_sem_wait(semid,1);
-          puVar10 = local_38;
-          puVar8 = puVar5;
+          buf = hdr;
+          src = shm;
           do {
-            puVar6 = puVar8 + 2;
-            uVar7 = puVar8[1];
-            *puVar10 = *puVar8;
-            uVar1 = local_38[0];
-            puVar10[1] = uVar7;
-            uVar7 = local_38[1];
-            puVar10 = puVar10 + 2;
-            puVar8 = puVar6;
-          } while (puVar6 != puVar12);
-          switch(local_38[0]) {
+            dst = src + 2;
+            size = src[1];
+            *buf = *src;
+            data_type = hdr[0];
+            buf[1] = size;
+            size = hdr[1];
+            buf = buf + 2;
+            src = dst;
+          } while (dst != shm_payload);
+          switch(hdr[0]) {
           case 0:
             sys_log(0,"recv_map: w=%d h=%d ox=%.2f oy=%.2f resolution=%.2f dx=%.2f dy=%.2f",
-                    puVar5[4],puVar5[5],(double)BITCAST(float, puVar5[6]),(double)BITCAST(float, puVar5[7]),
-                    (double)BITCAST(float, puVar5[10]),(double)BITCAST(float, puVar5[8]),(double)BITCAST(float, puVar5[9]));
-            uVar7 = local_38[1];
-            puVar6 = malloc(local_38[1]);
-            if (puVar6 == (uint *)0x0) {
-              pcVar4 = "recv_map: malloc ERROR!";
+                    shm[4],shm[5],(double)BITCAST(float, shm[6]),(double)BITCAST(float, shm[7]),
+                    (double)BITCAST(float, shm[10]),(double)BITCAST(float, shm[8]),(double)BITCAST(float, shm[9]));
+            size = hdr[1];
+            dst = malloc(hdr[1]);
+            if (dst == (uint *)0x0) {
+              msg = "recv_map: malloc ERROR!";
               break;
             }
-            puVar10 = puVar6;
-            unaff_r5 = uVar7;
-LAB_0001add4:
-            puVar8 = puVar12;
-LAB_0001add6:
-            memcpy(puVar6,puVar8,uVar7);
-            goto LAB_0001adda;
+            buf = dst;
+            buf_len = size;
+copy_payload:
+            src = shm_payload;
+copy_from:
+            memcpy(dst,src,size);
+            goto dispatch;
           case 1:
-            sVar11 = local_38[1] + 4;
-            puVar10 = malloc(sVar11);
-            if (puVar10 != (uint *)0x0) {
-LAB_0001ae3a:
-              puVar6 = puVar10 + 1;
-              *puVar10 = uVar7 >> 3;
-              unaff_r5 = uVar7 + 4;
-              goto LAB_0001add4;
+            alloc_size = hdr[1] + 4;
+            buf = malloc(alloc_size);
+            if (buf != (uint *)0x0) {
+fill_counted:
+              dst = buf + 1;
+              *buf = size >> 3;
+              buf_len = size + 4;
+              goto copy_payload;
             }
-            pcVar4 = "recv_position: malloc ERROR!";
-            uVar7 = sVar11;
+            msg = "recv_position: malloc ERROR!";
+            size = alloc_size;
             break;
           default:
-            puVar10 = (uint *)0x0;
-LAB_0001adda:
+            buf = (uint *)0x0;
+dispatch:
             sys_sem_signal(semid,0);
-            recv_data(uVar1,unaff_r5,puVar10);
-            free(puVar10);
-            goto LAB_0001ad28;
+            recv_data(data_type,buf_len,buf);
+            free(buf);
+            goto wait_next;
           case 3:
-            sVar11 = local_38[1] + 4;
-            sys_log(1,"recv_path: count = %d",local_38[1] >> 3);
-            puVar10 = malloc(sVar11);
-            if (puVar10 != (uint *)0x0) goto LAB_0001ae3a;
-            pcVar4 = "recv_path: malloc ERROR!";
-            uVar7 = sVar11;
+            alloc_size = hdr[1] + 4;
+            sys_log(1,"recv_path: count = %d",hdr[1] >> 3);
+            buf = malloc(alloc_size);
+            if (buf != (uint *)0x0) goto fill_counted;
+            msg = "recv_path: malloc ERROR!";
+            size = alloc_size;
             break;
           case 4:
-            uVar7 = local_38[1] - 0xc;
-            unaff_r5 = local_38[1] + 0x10;
-            sys_log(1,"recv_traj_path: count = %d",uVar7 / 0xc);
-            puVar10 = malloc(unaff_r5);
-            if (puVar10 != (uint *)0x0) {
-              *puVar10 = uVar7 / 0xc;
-              uVar9 = puVar5[5];
-              puVar10[1] = *puVar12;
-              puVar10[2] = uVar9;
-              puVar10[3] = puVar5[6];
-              puVar6 = puVar10 + 4;
-              puVar8 = puVar5 + 7;
-              goto LAB_0001add6;
+            size = hdr[1] - 0xc;
+            buf_len = hdr[1] + 0x10;
+            sys_log(1,"recv_traj_path: count = %d",size / 0xc);
+            buf = malloc(buf_len);
+            if (buf != (uint *)0x0) {
+              *buf = size / 0xc;
+              tmp = shm[5];
+              buf[1] = *shm_payload;
+              buf[2] = tmp;
+              buf[3] = shm[6];
+              dst = buf + 4;
+              src = shm + 7;
+              goto copy_from;
             }
-            pcVar4 = "recv_trajectory_path: malloc ERROR!\n";
-            uVar7 = unaff_r5;
+            msg = "recv_trajectory_path: malloc ERROR!\n";
+            size = buf_len;
           }
-          sys_log(3,pcVar4);
+          sys_log(3,msg);
           sys_sem_signal(semid,0);
-          unaff_r5 = uVar7;
+          buf_len = size;
         } while( true );
       }
-      piVar3 = __errno_location();
-      pcVar4 = strerror(*piVar3);
+      err = __errno_location();
+      msg = strerror(*err);
       fmt = "receive_map_from_hoslam_app: %s";
     }
-    sys_log(3,fmt,pcVar4);
+    sys_log(3,fmt,msg);
   }
   return (void *)0x0;
 }
-#undef local_38
+#undef hdr
 
 /* ---- thread_recv_wifi_msg @ 0x1aec8 ---- */
 void * thread_recv_wifi_msg(void *arg)
 
 {
-  key_t __key;
-  int va1;
-  int *piVar1;
-  char *pcVar2;
-  ssize_t sVar3;
+  key_t key;
+  int msqid;
+  int *err;
+  char *err_text;
+  ssize_t nread;
   char *fmt;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x1018] __attribute__((aligned(8))) = {0};
-#define local_1014 (*(int *)(gh_frame + 0x4))
-#define acStack_1010 (*(char (*)[4100])(gh_frame + 0x8))
+#define msg_mtype (*(int *)(gh_frame + 0x4))
+#define msg_mtext (*(char (*)[4100])(gh_frame + 0x8))
   
-  __key = ftok("/",1);
-  va1 = msgget(__key,0x3b6);
-  if (va1 == -1) {
-    piVar1 = __errno_location();
-    pcVar2 = strerror(*piVar1);
+  key = ftok("/",1);
+  msqid = msgget(key,0x3b6);
+  if (msqid == -1) {
+    err = __errno_location();
+    err_text = strerror(*err);
     fmt = "msgget: %s";
   }
   else {
-    sys_log(0,"recv_msg: key=0x%08x id=%d",__key,va1);
+    sys_log(0,"recv_msg: key=0x%08x id=%d",key,msqid);
     while( true ) {
-      memset(&local_1014,0,0x1004);
-      sVar3 = msgrcv(va1,&local_1014,0x1000,0,0);
-      if (sVar3 == -1) break;
-      recv_wifi_msg(local_1014,acStack_1010);
+      memset(&msg_mtype,0,0x1004);
+      nread = msgrcv(msqid,&msg_mtype,0x1000,0,0);
+      if (nread == -1) break;
+      recv_wifi_msg(msg_mtype,msg_mtext);
     }
-    piVar1 = __errno_location();
-    pcVar2 = strerror(*piVar1);
+    err = __errno_location();
+    err_text = strerror(*err);
     fmt = "receive_msg_from_wifi_app: %s";
   }
-  sys_log(3,fmt,pcVar2);
+  sys_log(3,fmt,err_text);
   return (void *)0x0;
 }
-#undef local_1014
-#undef acStack_1010
+#undef msg_mtype
+#undef msg_mtext
 
 /* ---- thread_recv_upgrade_msg @ 0x1af60 ---- */
 void * thread_recv_upgrade_msg(void *arg)
 
 {
-  key_t __key;
-  int va1;
-  int *piVar1;
-  char *pcVar2;
-  ssize_t sVar3;
+  key_t key;
+  int msqid;
+  int *err;
+  char *err_text;
+  ssize_t nread;
   char *fmt;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x1018] __attribute__((aligned(8))) = {0};
-#define local_1014 (*(undefined4 *)(gh_frame + 0x4))
-#define auStack_1010 (*(undefined1 (*)[4100])(gh_frame + 0x8))
+#define msg_mtype (*(undefined4 *)(gh_frame + 0x4))
+#define msg_mtext (*(undefined1 (*)[4100])(gh_frame + 0x8))
   
-  __key = ftok("/",0x16);
-  va1 = msgget(__key,0x3b6);
-  if (va1 == -1) {
-    piVar1 = __errno_location();
-    pcVar2 = strerror(*piVar1);
+  key = ftok("/",0x16);
+  msqid = msgget(key,0x3b6);
+  if (msqid == -1) {
+    err = __errno_location();
+    err_text = strerror(*err);
     fmt = "msgget: %s";
   }
   else {
-    sys_log(0,"recv_upgrade_msg: key=0x%08x id=%d",__key,va1);
+    sys_log(0,"recv_upgrade_msg: key=0x%08x id=%d",key,msqid);
     while( true ) {
-      memset(&local_1014,0,0x1004);
-      sVar3 = msgrcv(va1,&local_1014,0x1000,0,0);
-      if (sVar3 == -1) break;
-      wifi_app_firmware_upgrade_msg_parse(local_1014,auStack_1010);
+      memset(&msg_mtype,0,0x1004);
+      nread = msgrcv(msqid,&msg_mtype,0x1000,0,0);
+      if (nread == -1) break;
+      wifi_app_firmware_upgrade_msg_parse(msg_mtype,msg_mtext);
     }
-    piVar1 = __errno_location();
-    pcVar2 = strerror(*piVar1);
+    err = __errno_location();
+    err_text = strerror(*err);
     fmt = "receive_msg_from_upgrade_app: %s";
   }
-  sys_log(3,fmt,pcVar2);
+  sys_log(3,fmt,err_text);
   return (void *)0x0;
 }
-#undef local_1014
-#undef auStack_1010
+#undef msg_mtype
+#undef msg_mtext
 

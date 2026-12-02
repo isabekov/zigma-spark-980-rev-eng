@@ -3,323 +3,323 @@
  * Original address range 0x1b5b4-0x1bd28 */
 #include "decomp.h"
 
-/* ---- FUN_0001b5b4 @ 0x1b5b4 ---- */
-#define DAT_0003f608 (*(int *)G(0x3f608))
-#define DAT_00049d93 (*(undefined1 *)G(0x49d93))
-void FUN_0001b5b4(void)
+/* ---- voice_audio_enable @ 0x1b5b4 ---- */
+#define g_audio_speaker_gpio (*(int *)G(0x3f608))
+#define g_voice_audio_state (*(undefined1 *)G(0x49d93))
+void voice_audio_enable(void)
 
 {
   sys_log(0,"audio enable");
-  DAT_00049d93 = 1;
-  if (0 < DAT_0003f608) {
-    sys_shell("echo 1 > /sys/class/gpio/gpio%d/value",DAT_0003f608);
+  g_voice_audio_state = 1;
+  if (0 < g_audio_speaker_gpio) {
+    sys_shell("echo 1 > /sys/class/gpio/gpio%d/value",g_audio_speaker_gpio);
   }
-  if (DAT_0003f60c < 1) {
+  if (g_audio_pa_gpio < 1) {
     return;
   }
-  sys_shell("echo 1 > /sys/class/gpio/gpio%d/value",DAT_0003f60c);
+  sys_shell("echo 1 > /sys/class/gpio/gpio%d/value",g_audio_pa_gpio);
   usleep(20000);
-  sys_shell("echo 0 > /sys/class/gpio/gpio%d/value",DAT_0003f60c);
+  sys_shell("echo 0 > /sys/class/gpio/gpio%d/value",g_audio_pa_gpio);
   return;
 }
-#undef DAT_0003f608
-#undef DAT_00049d93
+#undef g_audio_speaker_gpio
+#undef g_voice_audio_state
 
-/* ---- FUN_0001b608 @ 0x1b608 ---- */
-#define DAT_0003f608 (*(int *)G(0x3f608))
-#define DAT_00049d93 (*(undefined1 *)G(0x49d93))
-void FUN_0001b608(void)
+/* ---- voice_audio_disable @ 0x1b608 ---- */
+#define g_audio_speaker_gpio (*(int *)G(0x3f608))
+#define g_voice_audio_state (*(undefined1 *)G(0x49d93))
+void voice_audio_disable(void)
 
 {
   sys_log(0,"audio disable");
-  DAT_00049d93 = 0;
-  if (0 < DAT_0003f608) {
-    sys_shell("echo 0 > /sys/class/gpio/gpio%d/value",DAT_0003f608);
+  g_voice_audio_state = 0;
+  if (0 < g_audio_speaker_gpio) {
+    sys_shell("echo 0 > /sys/class/gpio/gpio%d/value",g_audio_speaker_gpio);
   }
-  inform_voice_play_complete((uchar)DAT_00049d96);
+  inform_voice_play_complete((uchar)g_voice_current_arg);
   return;
 }
-#undef DAT_0003f608
-#undef DAT_00049d93
+#undef g_audio_speaker_gpio
+#undef g_voice_audio_state
 
-/* ---- FUN_0001b640 @ 0x1b640 ---- */
-#define DAT_00049dcc (*(int *)G(0x49dcc))
-bool FUN_0001b640(int param_1,int param_2,undefined4 param_3)
+/* ---- voice_file_filter @ 0x1b640 ---- */
+#define g_voice_play_id (*(int *)G(0x49dcc))
+bool voice_file_filter(int entry,int unused_r1,undefined4 unused_r2)
 
 {
-  char cVar1;
-  bool bVar2;
+  char matched;
+  bool match;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x10] __attribute__((aligned(8))) = {0};
-#define local_c (*(int *)(gh_frame + 0x4))
-#define uStack_8 (*(undefined4 *)(gh_frame + 0x8))
+#define file_id (*(int *)(gh_frame + 0x4))
+#define spill (*(undefined4 *)(gh_frame + 0x8))
   
-  if ((*(char *)(param_1 + 10) == '\b') &&
-     (local_c = param_2, uStack_8 = param_3,
-     cVar1 = __isoc99_sscanf((char *)(param_1 + 0xb),"%d_*",&local_c), cVar1 == '\x01')) {
-    bVar2 = local_c == DAT_00049dcc;
+  if ((*(char *)(entry + 10) == '\b') &&
+     (file_id = unused_r1, spill = unused_r2,
+     matched = __isoc99_sscanf((char *)(entry + 0xb),"%d_*",&file_id), matched == '\x01')) {
+    match = file_id == g_voice_play_id;
   }
   else {
-    bVar2 = false;
+    match = false;
   }
-  return bVar2;
+  return match;
 }
-#undef local_c
-#undef uStack_8
-#undef DAT_00049dcc
+#undef file_id
+#undef spill
+#undef g_voice_play_id
 
 /* ---- voice_uuid_get @ 0x1b674 ---- */
 int voice_uuid_get(char *path,char *version,char *uuid)
 
 {
-  int iVar1;
+  int ret;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x18] __attribute__((aligned(8))) = {0};
-#define local_14 (*(byte *)(gh_frame + 0x4))
-#define local_13 (*(byte *)(gh_frame + 0x5))
-#define local_12 (*(byte *)(gh_frame + 0x6))
-#define local_11 (*(byte *)(gh_frame + 0x7))
+#define ver_major (*(byte *)(gh_frame + 0x4))
+#define ver_minor (*(byte *)(gh_frame + 0x5))
+#define ver_patch (*(byte *)(gh_frame + 0x6))
+#define ver_build (*(byte *)(gh_frame + 0x7))
   
   if ((version == (char *)0x0) || (uuid == (char *)0x0)) {
-    iVar1 = -1;
+    ret = -1;
   }
   else {
-    iVar1 = sys_cat_file(path,uuid,0x24);
-    if (iVar1 == 0) {
+    ret = sys_cat_file(path,uuid,0x24);
+    if (ret == 0) {
       sys_log(1,"get voice uuid from file: %s",uuid);
-      iVar1 = 0;
+      ret = 0;
     }
     else {
-      __isoc99_sscanf(version,"%d.%d.%d.%d",&local_14,&local_13,&local_12,&local_11);
-      iVar1 = 0;
-      snprintf(uuid,0x24,"%03d%03d%03d%03d",(uint)local_14,(uint)local_13,(uint)local_12,
-               (uint)local_11);
+      __isoc99_sscanf(version,"%d.%d.%d.%d",&ver_major,&ver_minor,&ver_patch,&ver_build);
+      ret = 0;
+      snprintf(uuid,0x24,"%03d%03d%03d%03d",(uint)ver_major,(uint)ver_minor,(uint)ver_patch,
+               (uint)ver_build);
       sys_log(1,"get voice uuid from version: %s",uuid);
     }
   }
-  return iVar1;
+  return ret;
 }
-#undef local_14
-#undef local_13
-#undef local_12
-#undef local_11
+#undef ver_major
+#undef ver_minor
+#undef ver_patch
+#undef ver_build
 
 /* ---- wifi_app_voice_play @ 0x1b6fc ---- */
-#define DAT_00049d93 (*(char *)G(0x49d93))
-undefined4 wifi_app_voice_play(undefined2 param_1,int param_2,undefined2 param_3)
+#define g_voice_audio_state (*(char *)G(0x49d93))
+undefined4 wifi_app_voice_play(undefined2 voice_id,int interrupt,undefined2 voice_arg)
 
 {
-  int iVar1;
+  int ret;
   undefined2 *item;
-  char *fmt;
-  undefined4 uVar2;
+  char *err_msg;
+  undefined4 result;
   
-  if (DAT_00049dd0 == (sys_queue_t *)0x0) {
-    while (DAT_00049dd0 == (sys_queue_t *)0x0) {
+  if (g_voice_queue == (sys_queue_t *)0x0) {
+    while (g_voice_queue == (sys_queue_t *)0x0) {
       sleep(1);
     }
   }
-  pthread_mutex_lock((pthread_mutex_t *)&DAT_00049dd4);
-  if ((param_2 != 0) && (iVar1 = sys_queue_is_empty(DAT_00049dd0), iVar1 == 0)) {
-    sys_queue_clear(DAT_00049dd0);
+  pthread_mutex_lock((pthread_mutex_t *)&g_voice_queue_mutex);
+  if ((interrupt != 0) && (ret = sys_queue_is_empty(g_voice_queue), ret == 0)) {
+    sys_queue_clear(g_voice_queue);
     sys_log(1,"clear voice queue");
   }
-  iVar1 = sys_queue_is_full(DAT_00049dd0);
-  if (iVar1 == 0) {
+  ret = sys_queue_is_full(g_voice_queue);
+  if (ret == 0) {
     item = malloc(4);
     if (item != (undefined2 *)0x0) {
-      *item = param_1;
-      item[1] = param_3;
-      sys_queue_push_tail(DAT_00049dd0,item);
-      uVar2 = 0;
-      if ((param_2 != 0) && (DAT_00049d93 == '\x01')) {
+      *item = voice_id;
+      item[1] = voice_arg;
+      sys_queue_push_tail(g_voice_queue,item);
+      result = 0;
+      if ((interrupt != 0) && (g_voice_audio_state == '\x01')) {
         sys_log(1,"quit voice player");
         sys_shell("tinymix set 2 0");
         sys_shell("killall -9 madplay tinyplay 2>/dev/nul");
         sys_shell("tinymix set 2 1");
       }
-      goto LAB_0001b74c;
+      goto unlock;
     }
-    fmt = "malloc ERROR";
+    err_msg = "malloc ERROR";
   }
   else {
-    fmt = "voice_player_queue is full";
+    err_msg = "voice_player_queue is full";
   }
-  uVar2 = 0xffffffff;
-  sys_log(3,fmt);
-LAB_0001b74c:
-  pthread_mutex_unlock((pthread_mutex_t *)&DAT_00049dd4);
-  return uVar2;
+  result = 0xffffffff;
+  sys_log(3,err_msg);
+unlock:
+  pthread_mutex_unlock((pthread_mutex_t *)&g_voice_queue_mutex);
+  return result;
 }
-#undef DAT_00049d93
+#undef g_voice_audio_state
 
 /* ---- wifi_app_voice_mgr @ 0x1b7bc ---- */
-#define DAT_0003f608 (*(undefined4 *)G(0x3f608))
-#define DAT_00049d90 (*(char *)G(0x49d90))
-#define DAT_00049d92 (*(byte *)G(0x49d92))
-#define DAT_00049d93 (*(char *)G(0x49d93))
-#define DAT_00049dcc (*(uint *)G(0x49dcc))
+#define g_audio_speaker_gpio (*(undefined4 *)G(0x3f608))
+#define g_voice_enable (*(char *)G(0x49d90))
+#define g_voice_volume_percent (*(byte *)G(0x49d92))
+#define g_voice_audio_state (*(char *)G(0x49d93))
+#define g_voice_play_id (*(uint *)G(0x49dcc))
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void * wifi_app_voice_mgr(void *arg)
 
 {
-  struct dirent **ppdVar1;
-  int iVar2;
-  int iVar3;
-  uint *__ptr;
-  int *piVar4;
-  char *pcVar5;
-  uint uVar6;
+  struct dirent **entry;
+  int ret;
+  int i;
+  uint *item;
+  int *err;
+  char *str;
+  uint value;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0xa8] __attribute__((aligned(8))) = {0};
-#define local_a4 (*(struct dirent ** *)(gh_frame + 0x4))
-#define acStack_a0 (*(char (*)[128])(gh_frame + 0x8))
+#define namelist (*(struct dirent ** *)(gh_frame + 0x4))
+#define voice_path (*(char (*)[128])(gh_frame + 0x8))
   
-  iVar2 = pthread_mutex_init((pthread_mutex_t *)&DAT_00049dd4,(pthread_mutexattr_t *)0x0);
-  if (iVar2 == 0) {
-    DAT_00049dd0 = sys_queue_create(5);
-    if (DAT_00049dd0 != (sys_queue_t *)0x0) {
-      pcVar5 = getenv("GPIO_AUDIO_PA_380");
-      if (pcVar5 == (char *)0x0) {
-        iVar2 = 0x23;
+  ret = pthread_mutex_init((pthread_mutex_t *)&g_voice_queue_mutex,(pthread_mutexattr_t *)0x0);
+  if (ret == 0) {
+    g_voice_queue = sys_queue_create(5);
+    if (g_voice_queue != (sys_queue_t *)0x0) {
+      str = getenv("GPIO_AUDIO_PA_380");
+      if (str == (char *)0x0) {
+        ret = 0x23;
       }
       else {
-        iVar2 = atoi(pcVar5);
-        if (iVar2 < 1) {
-          iVar2 = 0x23;
+        ret = atoi(str);
+        if (ret < 1) {
+          ret = 0x23;
         }
       }
-      DAT_0003f60c = iVar2;
-      pcVar5 = getenv("BOARD_MODEL");
-      if ((pcVar5 == (char *)0x0) && (iVar3 = access("/sys/class/gpio/gpio147/value",4), iVar3 == 0)
+      g_audio_pa_gpio = ret;
+      str = getenv("BOARD_MODEL");
+      if ((str == (char *)0x0) && (i = access("/sys/class/gpio/gpio147/value",4), i == 0)
          ) {
-        DAT_0003f608 = 0x93;
+        g_audio_speaker_gpio = 0x93;
       }
       else {
-        DAT_0003f608 = 0xffffffff;
+        g_audio_speaker_gpio = 0xffffffff;
       }
-      sys_shell("echo %d > /sys/class/gpio/export 2>/dev/null",iVar2);
-      sys_shell("echo out > /sys/class/gpio/gpio%d/direction",DAT_0003f60c);
-      sys_shell("echo 0 > /sys/class/gpio/gpio%d/value",DAT_0003f60c);
-      _DAT_00049d94 = 0;
-      DAT_00049d90 = '\x01';
-      DAT_00049d93 = -1;
-      iVar2 = access("/root/etc/init.d/S00voice",4);
-      if (iVar2 == 0) {
-        uVar6 = sys_shell_result_to_int("/root/etc/init.d/S00voice volume");
-        sys_log(1,"get volume from file: %d",uVar6);
-        if (10 < uVar6 - 0x35) {
-          uVar6 = 0x3f;
+      sys_shell("echo %d > /sys/class/gpio/export 2>/dev/null",ret);
+      sys_shell("echo out > /sys/class/gpio/gpio%d/direction",g_audio_pa_gpio);
+      sys_shell("echo 0 > /sys/class/gpio/gpio%d/value",g_audio_pa_gpio);
+      g_voice_current_item = 0;
+      g_voice_enable = '\x01';
+      g_voice_audio_state = -1;
+      ret = access("/root/etc/init.d/S00voice",4);
+      if (ret == 0) {
+        value = sys_shell_result_to_int("/root/etc/init.d/S00voice volume");
+        sys_log(1,"get volume from file: %d",value);
+        if (10 < value - 0x35) {
+          value = 0x3f;
           sys_shell("sed -i \'s/^VOLUME=.*/VOLUME=%d/\' %s",0x3f,"/root/etc/init.d/S00voice");
         }
       }
       else {
-        uVar6 = 0xffffffff;
+        value = 0xffffffff;
         sys_log(3,"access S00voice FAILED");
       }
-      DAT_00049d91 = (undefined1)uVar6;
-      if ((uVar6 & 0xff) == 0xff) {
-        uVar6 = 0x4e;
+      g_voice_volume_level = (undefined1)value;
+      if ((value & 0xff) == 0xff) {
+        value = 0x4e;
       }
       else {
-        uVar6 = (uVar6 - 0x35) * 10 & 0xff;
+        value = (value - 0x35) * 10 & 0xff;
       }
-      DAT_00049d92 = (byte)uVar6;
-      if (uVar6 == 0) {
-        DAT_00049d90 = '\0';
+      g_voice_volume_percent = (byte)value;
+      if (value == 0) {
+        g_voice_enable = '\0';
       }
-      sys_cat_file("/root/voice/version",&DAT_00049d98,0x10);
-      sys_log(1,"get voice version from file: %s-%s","/root/voice/version",&DAT_00049d98);
-      voice_uuid_get("/root/voice/uuid",&DAT_00049d98,&DAT_00049da8);
-      sys_log(1,"voice volume percent: %d",(uint)DAT_00049d92);
-LAB_0001b8b4:
+      sys_cat_file("/root/voice/version",&g_voice_version,0x10);
+      sys_log(1,"get voice version from file: %s-%s","/root/voice/version",&g_voice_version);
+      voice_uuid_get("/root/voice/uuid",&g_voice_version,&g_voice_uuid);
+      sys_log(1,"voice volume percent: %d",(uint)g_voice_volume_percent);
+next_voice:
       do {
         do {
           while( true ) {
             usleep(50000);
-            pthread_mutex_lock((pthread_mutex_t *)&DAT_00049dd4);
-            iVar2 = sys_queue_is_empty(DAT_00049dd0);
-            if (iVar2 == 0) break;
-            if ((((DAT_00049d93 == -1) && (iVar2 = sys_is_process_exist("madplay"), iVar2 == 0)) &&
-                (iVar2 = sys_is_process_exist("tinyplay"), iVar2 == 0)) || (DAT_00049d93 == '\x01'))
+            pthread_mutex_lock((pthread_mutex_t *)&g_voice_queue_mutex);
+            ret = sys_queue_is_empty(g_voice_queue);
+            if (ret == 0) break;
+            if ((((g_voice_audio_state == -1) && (ret = sys_is_process_exist("madplay"), ret == 0)) &&
+                (ret = sys_is_process_exist("tinyplay"), ret == 0)) || (g_voice_audio_state == '\x01'))
             {
-              FUN_0001b608();
+              voice_audio_disable();
             }
-LAB_0001b8e6:
-            pthread_mutex_unlock((pthread_mutex_t *)&DAT_00049dd4);
+unlock_and_wait:
+            pthread_mutex_unlock((pthread_mutex_t *)&g_voice_queue_mutex);
           }
-          if ((DAT_00049d93 == -1) &&
-             ((iVar2 = sys_is_process_exist("madplay"), iVar2 == 1 ||
-              (iVar2 = sys_is_process_exist("tinyplay"), iVar2 == 1)))) goto LAB_0001b8e6;
-          __ptr = sys_queue_pop_head(DAT_00049dd0);
-          pthread_mutex_unlock((pthread_mutex_t *)&DAT_00049dd4);
-        } while (__ptr == (uint *)0x0);
-        _DAT_00049d94 = *__ptr;
-        free(__ptr);
-      } while (DAT_00049d90 == '\0');
-      uVar6 = _DAT_00049d94 & 0xffff;
-      DAT_00049dcc = uVar6;
-      iVar2 = scandir("/root/voice",&local_a4,FUN_0001b640,alphasort);
-      if (iVar2 < 0) {
-        piVar4 = __errno_location();
-        pcVar5 = strerror(*piVar4);
-        sys_log(3,"get voice file failed, %s",pcVar5);
+          if ((g_voice_audio_state == -1) &&
+             ((ret = sys_is_process_exist("madplay"), ret == 1 ||
+              (ret = sys_is_process_exist("tinyplay"), ret == 1)))) goto unlock_and_wait;
+          item = sys_queue_pop_head(g_voice_queue);
+          pthread_mutex_unlock((pthread_mutex_t *)&g_voice_queue_mutex);
+        } while (item == (uint *)0x0);
+        g_voice_current_item = *item;
+        free(item);
+      } while (g_voice_enable == '\0');
+      value = g_voice_current_item & 0xffff;
+      g_voice_play_id = value;
+      ret = scandir("/root/voice",&namelist,voice_file_filter,alphasort);
+      if (ret < 0) {
+        err = __errno_location();
+        str = strerror(*err);
+        sys_log(3,"get voice file failed, %s",str);
       }
-      else if (iVar2 != 0) {
-        sprintf(acStack_a0,"%s/%s","/root/voice",(*local_a4)->d_name);
-        iVar3 = 0;
+      else if (ret != 0) {
+        sprintf(voice_path,"%s/%s","/root/voice",(*namelist)->d_name);
+        i = 0;
         do {
-          ppdVar1 = local_a4 + iVar3;
-          iVar3 = iVar3 + 1;
-          free(*ppdVar1);
-        } while (iVar3 < iVar2);
-        free(local_a4);
-        sys_log(1,"wifi_app_voice_player: %d",uVar6);
-        pcVar5 = __xpg_basename(acStack_a0);
-        pcVar5 = strrchr(pcVar5,0x2e);
-        iVar2 = strncmp(pcVar5,".mp3",4);
-        if (iVar2 == 0) {
-          FUN_0001b5b4();
-          pcVar5 = "madplay -q %s";
+          entry = namelist + i;
+          i = i + 1;
+          free(*entry);
+        } while (i < ret);
+        free(namelist);
+        sys_log(1,"wifi_app_voice_player: %d",value);
+        str = __xpg_basename(voice_path);
+        str = strrchr(str,0x2e);
+        ret = strncmp(str,".mp3",4);
+        if (ret == 0) {
+          voice_audio_enable();
+          str = "madplay -q %s";
         }
         else {
-          iVar2 = strncmp(pcVar5,".wav",4);
-          if (iVar2 != 0) {
+          ret = strncmp(str,".wav",4);
+          if (ret != 0) {
             sys_log(3,"unsuport voice file!");
-            goto LAB_0001b8b4;
+            goto next_voice;
           }
-          FUN_0001b5b4();
-          pcVar5 = "tinyplay %s";
+          voice_audio_enable();
+          str = "tinyplay %s";
         }
-        sys_shell(pcVar5,acStack_a0);
-        goto LAB_0001b8b4;
+        sys_shell(str,voice_path);
+        goto next_voice;
       }
-      sys_log(3,"cannot find voice file name, %d",uVar6);
-      goto LAB_0001b8b4;
+      sys_log(3,"cannot find voice file name, %d",value);
+      goto next_voice;
     }
-    pcVar5 = "creat voice_player_queue ERROR";
-    DAT_00049dd0 = (sys_queue_t *)0x0;
+    str = "creat voice_player_queue ERROR";
+    g_voice_queue = (sys_queue_t *)0x0;
   }
   else {
-    pcVar5 = "init voice_player_mutex error";
+    str = "init voice_player_mutex error";
   }
-  sys_log(3,pcVar5);
+  sys_log(3,str);
   return (void *)0x0;
 }
-#undef local_a4
-#undef acStack_a0
-#undef DAT_0003f608
-#undef DAT_00049d90
-#undef DAT_00049d92
-#undef DAT_00049d93
-#undef DAT_00049dcc
+#undef namelist
+#undef voice_path
+#undef g_audio_speaker_gpio
+#undef g_voice_enable
+#undef g_voice_volume_percent
+#undef g_voice_audio_state
+#undef g_voice_play_id
 
 /* ---- wifi_app_voice_version_get @ 0x1baa0 ---- */
 int wifi_app_voice_version_get(char *buf,uint len)
 
 {
-  snprintf(buf,len,&DAT_00049d98);
+  snprintf(buf,len,&g_voice_version);
   return 0;
 }
 
@@ -327,42 +327,42 @@ int wifi_app_voice_version_get(char *buf,uint len)
 int wifi_app_voice_uuid_get(char *buf,uint len)
 
 {
-  snprintf(buf,len,&DAT_00049da8);
+  snprintf(buf,len,&g_voice_uuid);
   return 0;
 }
 
 /* ---- wifi_app_voice_volume_get @ 0x1bac0 ---- */
-#define DAT_00049d92 (*(undefined1 *)G(0x49d92))
+#define g_voice_volume_percent (*(undefined1 *)G(0x49d92))
 undefined1 wifi_app_voice_volume_get(void)
 
 {
-  return DAT_00049d92;
+  return g_voice_volume_percent;
 }
-#undef DAT_00049d92
+#undef g_voice_volume_percent
 
 /* ---- wifi_app_voice_enable_get @ 0x1bacc ---- */
-#define DAT_00049d90 (*(undefined1 *)G(0x49d90))
+#define g_voice_enable (*(undefined1 *)G(0x49d90))
 undefined1 wifi_app_voice_enable_get(void)
 
 {
-  return DAT_00049d90;
+  return g_voice_enable;
 }
-#undef DAT_00049d90
+#undef g_voice_enable
 
 /* ---- wifi_app_voice_enable_set @ 0x1bad8 ---- */
-#define DAT_00049d90 (*(uchar *)G(0x49d90))
+#define g_voice_enable (*(uchar *)G(0x49d90))
 void wifi_app_voice_enable_set(uchar enable)
 
 {
-  DAT_00049d90 = enable;
+  g_voice_enable = enable;
   sys_log(1,"set voice enable: %d",(uint)enable);
   return;
 }
-#undef DAT_00049d90
+#undef g_voice_enable
 
 /* ---- wifi_app_voice_volume_set @ 0x1baf4 (hand-fixed) ---- */
-#define DAT_00049d90 (*(char *)G(0x49d90))
-#define DAT_00049d92 (*(undefined1 *)G(0x49d92))
+#define g_voice_enable (*(char *)G(0x49d90))
+#define g_voice_volume_percent (*(undefined1 *)G(0x49d92))
 int wifi_app_voice_volume_set(int percent)
 {
   uchar pct = (uchar)percent;
@@ -380,104 +380,104 @@ int wifi_app_voice_volume_set(int percent)
   } else {
     if (level == 0x35)
       level = 0x36;
-    if (DAT_00049d90 == 0)
+    if (g_voice_enable == 0)
       wifi_app_voice_enable_set(1);
   }
   sys_shell("tinymix set 1 %d", level);
   sys_shell("sed -i 's/^VOLUME=.*/VOLUME=%d/' %s", level, "/root/etc/init.d/S00voice");
-  DAT_00049d91 = (undefined1)level;
-  DAT_00049d92 = pct;
+  g_voice_volume_level = (undefined1)level;
+  g_voice_volume_percent = pct;
   send_packet(0x22, &pct, 1);
   sys_log(1, "set voice volume: %d-%d", (uint)pct, level);
   return 0;
 }
-#undef DAT_00049d90
-#undef DAT_00049d92
+#undef g_voice_enable
+#undef g_voice_volume_percent
 
 /* ---- report_voice_config @ 0x1bb84 ---- */
-#define DAT_00049d90 (*(undefined1 *)G(0x49d90))
+#define g_voice_enable (*(undefined1 *)G(0x49d90))
 void report_voice_config(void)
 
 {
-  wifi_app_msg_send(0xf4,(void *)0x3c,&DAT_00049d90);
+  wifi_app_msg_send(0xf4,(void *)0x3c,&g_voice_enable);
   return;
 }
-#undef DAT_00049d90
+#undef g_voice_enable
 
 /* ---- wifi_app_voice_file_update @ 0x1bb94 ---- */
-int wifi_app_voice_file_update(char *param_1,char *param_2,char *param_3)
+int wifi_app_voice_file_update(char *pack_path,char *version,char *uuid)
 
 {
-  int iVar1;
-  char *pcVar2;
+  int ret;
+  char *str;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0xd0] __attribute__((aligned(8))) = {0};
-#define acStack_cc (*(char (*)[16])(gh_frame + 0x4))
-#define acStack_bc (*(char (*)[36])(gh_frame + 0x14))
-#define acStack_98 (*(char (*)[132])(gh_frame + 0x38))
+#define new_version (*(char (*)[16])(gh_frame + 0x4))
+#define new_uuid (*(char (*)[36])(gh_frame + 0x14))
+#define voice_dir (*(char (*)[132])(gh_frame + 0x38))
   
-  if (((param_1 == (char *)0x0) || (param_2 == (char *)0x0)) || (param_3 == (char *)0x0)) {
+  if (((pack_path == (char *)0x0) || (version == (char *)0x0)) || (uuid == (char *)0x0)) {
     sys_log(3,"para is NULL");
   }
   else {
-    iVar1 = strcmp(&DAT_00049d98,param_2);
-    if ((iVar1 == 0) && (iVar1 = strcmp(&DAT_00049da8,param_3), iVar1 == 0)) {
+    ret = strcmp(&g_voice_version,version);
+    if ((ret == 0) && (ret = strcmp(&g_voice_uuid,uuid), ret == 0)) {
       sys_log(1,"voice update: voice pack version is the same");
-      pcVar2 = "rm -f %s";
-LAB_0001bbd6:
-      sys_shell(pcVar2,param_1);
+      str = "rm -f %s";
+remove_path:
+      sys_shell(str,pack_path);
       return 0;
     }
-    iVar1 = access(param_1,4);
-    if (iVar1 == 0) {
-      sys_shell("mv -f %s /tmp/tmp.tar.gz",param_1);
+    ret = access(pack_path,4);
+    if (ret == 0) {
+      sys_shell("mv -f %s /tmp/tmp.tar.gz",pack_path);
       sys_shell("gzip -d /tmp/tmp.tar.gz");
       sys_shell("tar -xf /tmp/tmp.tar -C /tmp");
       sys_shell("rm -f /tmp/tmp.tar");
-      strcpy(acStack_98,"/tmp/voice");
-      iVar1 = access(acStack_98,4);
-      if (iVar1 == 0) {
-        sys_cat_file("/tmp/voice/version",acStack_cc,0x10);
-        sys_log(1,"get voice version from file: %s-%s","/tmp/voice/version",acStack_cc);
-        voice_uuid_get("/tmp/voice/uuid",acStack_cc,acStack_bc);
-        iVar1 = strcmp(acStack_cc,param_2);
-        if ((iVar1 == 0) && (iVar1 = strcmp(acStack_bc,param_3), iVar1 == 0)) {
-          pcVar2 = "/root/firmware/arobot/voice";
+      strcpy(voice_dir,"/tmp/voice");
+      ret = access(voice_dir,4);
+      if (ret == 0) {
+        sys_cat_file("/tmp/voice/version",new_version,0x10);
+        sys_log(1,"get voice version from file: %s-%s","/tmp/voice/version",new_version);
+        voice_uuid_get("/tmp/voice/uuid",new_version,new_uuid);
+        ret = strcmp(new_version,version);
+        if ((ret == 0) && (ret = strcmp(new_uuid,uuid), ret == 0)) {
+          str = "/root/firmware/arobot/voice";
           sys_set_firmware_partition_writeable(1);
-          iVar1 = sys_get_firmware_partition_exist_flag();
-          if (iVar1 == 0) {
-            pcVar2 = "/root/voice";
+          ret = sys_get_firmware_partition_exist_flag();
+          if (ret == 0) {
+            str = "/root/voice";
           }
-          iVar1 = sys_shell("rm -rf %s",pcVar2);
-          if ((iVar1 == 0) && (iVar1 = sys_shell("mv -f %s %s",acStack_98,pcVar2), iVar1 == 0)) {
+          ret = sys_shell("rm -rf %s",str);
+          if ((ret == 0) && (ret = sys_shell("mv -f %s %s",voice_dir,str), ret == 0)) {
             sys_shell("sync");
           }
           sys_set_firmware_partition_writeable(0);
-          if (iVar1 == 0) {
-            strncpy(&DAT_00049d98,acStack_cc,0x10);
-            strncpy(&DAT_00049da8,acStack_bc,0x24);
+          if (ret == 0) {
+            strncpy(&g_voice_version,new_version,0x10);
+            strncpy(&g_voice_uuid,new_uuid,0x24);
             inform_upgrade_state('\a');
-            sys_log(1,"voice update: succeed, verion=%s, uuid=%s",acStack_cc,acStack_bc);
+            sys_log(1,"voice update: succeed, verion=%s, uuid=%s",new_version,new_uuid);
             return 0;
           }
-          return iVar1;
+          return ret;
         }
         sys_log(3,"voice update: voice pack version ERROR");
-        param_1 = acStack_98;
-        pcVar2 = "rm -rf %s";
-        goto LAB_0001bbd6;
+        pack_path = voice_dir;
+        str = "rm -rf %s";
+        goto remove_path;
       }
-      param_1 = acStack_98;
-      pcVar2 = "voice update: folder is not exist(%s)";
+      pack_path = voice_dir;
+      str = "voice update: folder is not exist(%s)";
     }
     else {
-      pcVar2 = "voice update: file is not exist(%s)";
+      str = "voice update: file is not exist(%s)";
     }
-    sys_log(3,pcVar2,param_1);
+    sys_log(3,str,pack_path);
   }
   return -1;
 }
-#undef acStack_cc
-#undef acStack_bc
-#undef acStack_98
+#undef new_version
+#undef new_uuid
+#undef voice_dir
 

@@ -53,9 +53,11 @@ info: $(BUILD)/$(PROGRAM)
 	$(READELF) -h $< | grep -E 'Class|Machine|Flags' || true
 
 # Re-generate src/decompiled, include/decomp_*.h and src/data_image.c from the
-# Ghidra export (see re/README.md for producing analysis/ghidra_pass2).
+# Ghidra export (see re/README.md for producing analysis/ghidra_pass2), then
+# apply the human-readable names from re/renames.tsv.
 regen:
 	python3 -I re/gen_project.py original/$(PROGRAM) analysis/ghidra_pass2 .
+	python3 -I re/apply_renames.py .
 
 # Re-run the Ghidra pass (needs GHIDRA_INSTALL_DIR), then regenerate sources.
 ghidra:

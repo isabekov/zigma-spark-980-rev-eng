@@ -7,26 +7,26 @@
 sys_queue_t * sys_queue_create(int capacity)
 
 {
-  sys_queue_t *psVar1;
-  void **ppvVar2;
+  sys_queue_t *q;
+  void **items;
   
-  psVar1 = malloc(0x14);
-  if (psVar1 != (sys_queue_t *)0x0) {
+  q = malloc(0x14);
+  if (q != (sys_queue_t *)0x0) {
     if (capacity < 1) {
-      ppvVar2 = malloc(0x1000);
-      psVar1->items = ppvVar2;
-      psVar1->capacity = 0x400;
+      items = malloc(0x1000);
+      q->items = items;
+      q->capacity = 0x400;
     }
     else {
-      ppvVar2 = malloc(capacity << 2);
-      psVar1->capacity = capacity;
-      psVar1->items = ppvVar2;
+      items = malloc(capacity << 2);
+      q->capacity = capacity;
+      q->items = items;
     }
-    psVar1->count = 0;
-    psVar1->tail = 0;
-    psVar1->head = 0;
+    q->count = 0;
+    q->tail = 0;
+    q->head = 0;
   }
-  return psVar1;
+  return q;
 }
 
 /* ---- sys_queue_is_full @ 0x174d2 ---- */
@@ -47,19 +47,19 @@ int sys_queue_is_empty(sys_queue_t *q)
 void sys_queue_push_tail(sys_queue_t *q,void *item)
 
 {
-  int iVar1;
-  int b;
-  int iVar2;
-  longlong lVar3;
+  int tail;
+  int capacity;
+  int count;
+  longlong divmod;
   
-  iVar2 = q->count;
-  b = q->capacity;
-  if (iVar2 != b) {
-    iVar1 = q->tail;
-    q->items[iVar1] = item;
-    lVar3 = __aeabi_idivmod(iVar1 + 1,b);
-    q->count = iVar2 + 1;
-    q->tail = (int)((ulonglong)lVar3 >> 0x20);
+  count = q->count;
+  capacity = q->capacity;
+  if (count != capacity) {
+    tail = q->tail;
+    q->items[tail] = item;
+    divmod = __aeabi_idivmod(tail + 1,capacity);
+    q->count = count + 1;
+    q->tail = (int)((ulonglong)divmod >> 0x20);
   }
   return;
 }
@@ -68,35 +68,35 @@ void sys_queue_push_tail(sys_queue_t *q,void *item)
 void * sys_queue_pop_head(sys_queue_t *q)
 
 {
-  int iVar1;
-  void *pvVar2;
-  longlong lVar3;
+  int count;
+  void *item;
+  longlong divmod;
   
-  iVar1 = q->count;
-  if (iVar1 == 0) {
-    pvVar2 = (void *)0x0;
+  count = q->count;
+  if (count == 0) {
+    item = (void *)0x0;
   }
   else {
-    pvVar2 = q->items[q->head];
-    lVar3 = __aeabi_idivmod(q->head + 1,q->capacity);
-    q->count = iVar1 + -1;
-    q->head = (int)((ulonglong)lVar3 >> 0x20);
+    item = q->items[q->head];
+    divmod = __aeabi_idivmod(q->head + 1,q->capacity);
+    q->count = count + -1;
+    q->head = (int)((ulonglong)divmod >> 0x20);
   }
-  return pvVar2;
+  return item;
 }
 
 /* ---- sys_queue_clear @ 0x17532 ---- */
 void sys_queue_clear(sys_queue_t *q)
 
 {
-  longlong lVar1;
+  longlong divmod;
   
   while (q->count != 0) {
     if (q->items[q->head] != (void *)0x0) {
       free(q->items[q->head]);
     }
-    lVar1 = __aeabi_idivmod(q->head + 1,q->capacity);
-    q->head = (int)((ulonglong)lVar1 >> 0x20);
+    divmod = __aeabi_idivmod(q->head + 1,q->capacity);
+    q->head = (int)((ulonglong)divmod >> 0x20);
     q->count = q->count + -1;
   }
   return;

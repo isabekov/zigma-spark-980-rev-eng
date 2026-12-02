@@ -7,342 +7,342 @@
 void exception_signal_handler(int sig)
 
 {
-  char *pcVar1;
-  int va0;
-  void *__ptr;
-  int *piVar2;
-  int va0_00;
+  char *text;
+  int frame_count;
+  void *symbols;
+  int *err;
+  int i;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x40] __attribute__((aligned(8))) = {0};
-#define auStack_40 (*(undefined1 (*)[40])(gh_frame + 0x0))
+#define frames (*(undefined1 (*)[40])(gh_frame + 0x0))
   
-  pcVar1 = strsignal(sig);
-  sys_log(3,"Signal Handler: SIG is [%d] %s",sig,pcVar1);
+  text = strsignal(sig);
+  sys_log(3,"Signal Handler: SIG is [%d] %s",sig,text);
   sys_log(3,"Stack information:");
-  va0 = backtrace(auStack_40,10);
-  sys_log(3,"backtrace() returned %d addresses",va0);
-  __ptr = (void *)backtrace_symbols(auStack_40,va0);
-  if (__ptr == (void *)0x0) {
-    piVar2 = __errno_location();
-    pcVar1 = strerror(*piVar2);
-    sys_log(3,"backtrace_symbol: %s",pcVar1);
+  frame_count = backtrace(frames,10);
+  sys_log(3,"backtrace() returned %d addresses",frame_count);
+  symbols = (void *)backtrace_symbols(frames,frame_count);
+  if (symbols == (void *)0x0) {
+    err = __errno_location();
+    text = strerror(*err);
+    sys_log(3,"backtrace_symbol: %s",text);
   }
   else {
-    for (va0_00 = 0; va0_00 < va0; va0_00 = va0_00 + 1) {
-      sys_log(3,"[%d] %s",va0_00,*(void **)((int)__ptr + va0_00 * 4));
+    for (i = 0; i < frame_count; i = i + 1) {
+      sys_log(3,"[%d] %s",i,*(void **)((int)symbols + i * 4));
     }
     sys_log_save();
-    free(__ptr);
+    free(symbols);
   }
   signal(sig,(__sighandler_t)0x0);
   raise(sig);
   return;
 }
-#undef auStack_40
+#undef frames
 
 /* ---- send_msg_to_wifi_app @ 0x1b09c ---- */
 int send_msg_to_wifi_app(int type,char *msg)
 
 {
-  key_t __key;
-  int *piVar1;
-  char *pcVar2;
-  int iVar3;
+  key_t key;
+  int *err;
+  char *err_text;
+  int ret;
   char *fmt;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x1028] __attribute__((aligned(8))) = {0};
-#define local_1024 (*(int *)(gh_frame + 0x4))
-#define acStack_1020 (*(char (*)[4100])(gh_frame + 0x8))
+#define msg_mtype (*(int *)(gh_frame + 0x4))
+#define msg_mtext (*(char (*)[4100])(gh_frame + 0x8))
   
-  if (DAT_0003f5f0 == -1) {
-    __key = ftok("/",2);
-    DAT_0003f5f0 = msgget(__key,0x3b6);
-    if (DAT_0003f5f0 == -1) {
-      piVar1 = __errno_location();
-      pcVar2 = strerror(*piVar1);
+  if (g_wifi_app_msqid == -1) {
+    key = ftok("/",2);
+    g_wifi_app_msqid = msgget(key,0x3b6);
+    if (g_wifi_app_msqid == -1) {
+      err = __errno_location();
+      err_text = strerror(*err);
       fmt = "msgget: %s";
-      goto LAB_0001b0dc;
+      goto log_error;
     }
-    sys_log(0,"send_msg: key=0x%08x id=%d",__key,DAT_0003f5f0);
+    sys_log(0,"send_msg: key=0x%08x id=%d",key,g_wifi_app_msqid);
   }
-  memset(&local_1024,0,0x1004);
-  local_1024 = type;
-  strncpy(acStack_1020,msg,0x1000);
-  iVar3 = msgsnd(DAT_0003f5f0,&local_1024,0x1000,0x800);
-  if (iVar3 != -1) {
+  memset(&msg_mtype,0,0x1004);
+  msg_mtype = type;
+  strncpy(msg_mtext,msg,0x1000);
+  ret = msgsnd(g_wifi_app_msqid,&msg_mtype,0x1000,0x800);
+  if (ret != -1) {
     return 0;
   }
-  piVar1 = __errno_location();
-  pcVar2 = strerror(*piVar1);
+  err = __errno_location();
+  err_text = strerror(*err);
   fmt = "send_msg_to_wifi_app: %s";
-LAB_0001b0dc:
-  sys_log(3,fmt,pcVar2);
+log_error:
+  sys_log(3,fmt,err_text);
   return -1;
 }
-#undef local_1024
-#undef acStack_1020
+#undef msg_mtype
+#undef msg_mtext
 
 /* ---- send_map_to_wifi_app @ 0x1b154 ---- */
 char * send_map_to_wifi_app(char *map)
 
 {
-  char *__dest;
-  int *piVar1;
-  char *pcVar2;
-  key_t __key;
-  key_t kVar3;
-  int iVar4;
+  char *shm;
+  int *err;
+  char *err_text;
+  key_t shm_key;
+  key_t sem_key;
+  int ret;
   char *fmt;
   
-  if (DAT_0003f5f4 == (char *)0xffffffff) {
-    __key = ftok("/",3);
-    kVar3 = ftok("/",4);
-    DAT_0003f5f8 = sys_sem_create(kVar3,2);
-    if ((DAT_0003f5f8 == -1) && (DAT_0003f5f8 = sys_sem_get(kVar3,2), DAT_0003f5f8 == -1)) {
+  if (g_map_shmid == (char *)0xffffffff) {
+    shm_key = ftok("/",3);
+    sem_key = ftok("/",4);
+    g_map_semid = sys_sem_create(sem_key,2);
+    if ((g_map_semid == -1) && (g_map_semid = sys_sem_get(sem_key,2), g_map_semid == -1)) {
       return (char *)0xffffffff;
     }
-    iVar4 = sys_sem_init(DAT_0003f5f8,0,1);
-    if (iVar4 == -1) {
+    ret = sys_sem_init(g_map_semid,0,1);
+    if (ret == -1) {
       return (char *)0xffffffff;
     }
-    iVar4 = sys_sem_init(DAT_0003f5f8,1,0);
-    if (iVar4 == -1) {
+    ret = sys_sem_init(g_map_semid,1,0);
+    if (ret == -1) {
       return (char *)0xffffffff;
     }
-    __dest = (char *)shmget(__key,0x32000,0x3b6);
-    DAT_0003f5f4 = __dest;
-    if (__dest != (char *)0xffffffff) {
-      sys_log(0,"send_map shm: key=0x%08x id=%d",__key,(int)__dest);
+    shm = (char *)shmget(shm_key,0x32000,0x3b6);
+    g_map_shmid = shm;
+    if (shm != (char *)0xffffffff) {
+      sys_log(0,"send_map shm: key=0x%08x id=%d",shm_key,(int)shm);
       if (map == (char *)0x0) {
         return (char *)0x0;
       }
-      goto LAB_0001b162;
+      goto write_map;
     }
   }
   else {
-LAB_0001b162:
-    __dest = shmat((int)DAT_0003f5f4,(void *)0x0,0);
-    if (__dest != (char *)0xffffffff) {
-      sys_sem_wait(DAT_0003f5f8,0);
-      strncpy(__dest,map,0x32000);
-      sys_sem_signal(DAT_0003f5f8,1);
-      iVar4 = shmdt(__dest);
-      if (iVar4 != -1) {
+write_map:
+    shm = shmat((int)g_map_shmid,(void *)0x0,0);
+    if (shm != (char *)0xffffffff) {
+      sys_sem_wait(g_map_semid,0);
+      strncpy(shm,map,0x32000);
+      sys_sem_signal(g_map_semid,1);
+      ret = shmdt(shm);
+      if (ret != -1) {
         return (char *)0x0;
       }
-      piVar1 = __errno_location();
-      pcVar2 = strerror(*piVar1);
+      err = __errno_location();
+      err_text = strerror(*err);
       fmt = "shmdt: %s";
-      __dest = (char *)0xffffffff;
-      goto LAB_0001b180;
+      shm = (char *)0xffffffff;
+      goto log_error;
     }
   }
-  piVar1 = __errno_location();
-  pcVar2 = strerror(*piVar1);
+  err = __errno_location();
+  err_text = strerror(*err);
   fmt = "send_map_to_wifi_app: %s";
-LAB_0001b180:
-  sys_log(3,fmt,pcVar2);
-  return __dest;
+log_error:
+  sys_log(3,fmt,err_text);
+  return shm;
 }
 
 /* ---- send_msg_to_hoslam_app @ 0x1b250 ---- */
 int send_msg_to_hoslam_app(int type,void *data,uint len)
 
 {
-  key_t __key;
-  int *piVar1;
-  char *pcVar2;
-  int iVar3;
+  key_t key;
+  int *err;
+  char *err_text;
+  int ret;
   char *fmt;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x1028] __attribute__((aligned(8))) = {0};
-#define local_1024 (*(int *)(gh_frame + 0x4))
-#define auStack_1020 (*(undefined1 (*)[4100])(gh_frame + 0x8))
+#define msg_mtype (*(int *)(gh_frame + 0x4))
+#define msg_mtext (*(undefined1 (*)[4100])(gh_frame + 0x8))
   
   if (0x1000 < len) {
     sys_log(3,"ERROR len!");
     return -1;
   }
-  if (DAT_0003f5fc == -1) {
-    __key = ftok("/",0xe);
-    DAT_0003f5fc = msgget(__key,0x3b6);
-    if (DAT_0003f5fc == -1) {
-      piVar1 = __errno_location();
-      pcVar2 = strerror(*piVar1);
+  if (g_hoslam_msqid == -1) {
+    key = ftok("/",0xe);
+    g_hoslam_msqid = msgget(key,0x3b6);
+    if (g_hoslam_msqid == -1) {
+      err = __errno_location();
+      err_text = strerror(*err);
       fmt = "msgget: %s";
-      goto LAB_0001b2ae;
+      goto log_error;
     }
   }
-  memset(&local_1024,0,0x1004);
-  local_1024 = type;
+  memset(&msg_mtype,0,0x1004);
+  msg_mtype = type;
   if ((len != 0) && (data != (void *)0x0)) {
-    memcpy(auStack_1020,data,len);
+    memcpy(msg_mtext,data,len);
   }
-  iVar3 = msgsnd(DAT_0003f5fc,&local_1024,0x1000,0x800);
-  if (iVar3 != -1) {
+  ret = msgsnd(g_hoslam_msqid,&msg_mtype,0x1000,0x800);
+  if (ret != -1) {
     return 0;
   }
-  piVar1 = __errno_location();
-  pcVar2 = strerror(*piVar1);
+  err = __errno_location();
+  err_text = strerror(*err);
   fmt = "send_msg_to_hoslam_app: %s";
-LAB_0001b2ae:
-  sys_log(3,fmt,pcVar2);
+log_error:
+  sys_log(3,fmt,err_text);
   return -1;
 }
-#undef local_1024
-#undef auStack_1020
+#undef msg_mtype
+#undef msg_mtext
 
 /* ---- receive_extra_data_from_hoslam_app @ 0x1b314 ---- */
-undefined4 receive_extra_data_from_hoslam_app(undefined4 *param_1,undefined4 *param_2)
+undefined4 receive_extra_data_from_hoslam_app(undefined4 *out_data,undefined4 *out_len)
 
 {
-  key_t __key;
-  key_t kVar1;
-  int va1;
-  int *piVar2;
-  char *pcVar3;
-  void *__dest;
+  key_t shm_key;
+  key_t sem_key;
+  int shmid;
+  int *err;
+  char *err_text;
+  void *copy;
   char *fmt;
-  undefined4 uVar4;
+  undefined4 result;
   
-  if (DAT_00049d74 == (void *)0x0) {
-    __key = ftok("/",0x13);
-    kVar1 = ftok("/",0x12);
-    DAT_00049d78 = sys_sem_create(kVar1,2);
-    if ((DAT_00049d78 == -1) && (DAT_00049d78 = sys_sem_get(kVar1,2), DAT_00049d78 == -1)) {
+  if (g_hoslam_extra_rx_shm == (void *)0x0) {
+    shm_key = ftok("/",0x13);
+    sem_key = ftok("/",0x12);
+    g_hoslam_extra_rx_semid = sys_sem_create(sem_key,2);
+    if ((g_hoslam_extra_rx_semid == -1) && (g_hoslam_extra_rx_semid = sys_sem_get(sem_key,2), g_hoslam_extra_rx_semid == -1)) {
       return 0xffffffff;
     }
-    va1 = shmget(__key,0x8000,0x3b6);
-    if (va1 == -1) {
-      piVar2 = __errno_location();
-      pcVar3 = strerror(*piVar2);
+    shmid = shmget(shm_key,0x8000,0x3b6);
+    if (shmid == -1) {
+      err = __errno_location();
+      err_text = strerror(*err);
       fmt = "shmget: %s";
     }
     else {
-      sys_log(0,"recv_extra_data shm: key=0x%08x id=%d",__key,va1);
-      DAT_00049d74 = shmat(va1,(void *)0x0,0);
-      if (DAT_00049d74 != (void *)0xffffffff) goto LAB_0001b3b2;
-      piVar2 = __errno_location();
-      pcVar3 = strerror(*piVar2);
+      sys_log(0,"recv_extra_data shm: key=0x%08x id=%d",shm_key,shmid);
+      g_hoslam_extra_rx_shm = shmat(shmid,(void *)0x0,0);
+      if (g_hoslam_extra_rx_shm != (void *)0xffffffff) goto read_shm;
+      err = __errno_location();
+      err_text = strerror(*err);
       fmt = "receive_extra_data_from_hoslam_app: %s";
     }
-    uVar4 = 0xffffffff;
-    sys_log(3,fmt,pcVar3);
+    result = 0xffffffff;
+    sys_log(3,fmt,err_text);
   }
   else {
-LAB_0001b3b2:
-    sys_sem_wait(DAT_00049d78,1);
-    __dest = malloc(0x8000);
-    if (__dest == (void *)0x0) {
+read_shm:
+    sys_sem_wait(g_hoslam_extra_rx_semid,1);
+    copy = malloc(0x8000);
+    if (copy == (void *)0x0) {
       sys_log(3,"malloc ERROR!!");
     }
     else {
-      memcpy(__dest,DAT_00049d74,0x8000);
-      *param_1 = __dest;
-      *param_2 = 0x8000;
+      memcpy(copy,g_hoslam_extra_rx_shm,0x8000);
+      *out_data = copy;
+      *out_len = 0x8000;
     }
-    sys_sem_signal(DAT_00049d78,0);
-    uVar4 = 0;
+    sys_sem_signal(g_hoslam_extra_rx_semid,0);
+    result = 0;
   }
-  return uVar4;
+  return result;
 }
 
 /* ---- send_extra_data_to_hoslam_app @ 0x1b408 ---- */
-undefined4 send_extra_data_to_hoslam_app(void *param_1,size_t param_2)
+undefined4 send_extra_data_to_hoslam_app(void *data,size_t len)
 
 {
-  key_t __key;
-  key_t kVar1;
-  int va1;
-  int *piVar2;
-  char *pcVar3;
+  key_t shm_key;
+  key_t sem_key;
+  int shmid;
+  int *err;
+  char *err_text;
   char *fmt;
-  undefined4 uVar4;
+  undefined4 result;
   
-  if (DAT_00049d7c == (void *)0x0) {
-    __key = ftok("/",0x11);
-    kVar1 = ftok("/",0x10);
-    DAT_00049d80 = sys_sem_create(kVar1,2);
-    if ((DAT_00049d80 == -1) && (DAT_00049d80 = sys_sem_get(kVar1,2), DAT_00049d80 == -1)) {
+  if (g_hoslam_extra_tx_shm == (void *)0x0) {
+    shm_key = ftok("/",0x11);
+    sem_key = ftok("/",0x10);
+    g_hoslam_extra_tx_semid = sys_sem_create(sem_key,2);
+    if ((g_hoslam_extra_tx_semid == -1) && (g_hoslam_extra_tx_semid = sys_sem_get(sem_key,2), g_hoslam_extra_tx_semid == -1)) {
       return 0xffffffff;
     }
-    va1 = shmget(__key,0x8000,0x3b6);
-    if (va1 == -1) {
-      piVar2 = __errno_location();
-      pcVar3 = strerror(*piVar2);
+    shmid = shmget(shm_key,0x8000,0x3b6);
+    if (shmid == -1) {
+      err = __errno_location();
+      err_text = strerror(*err);
       fmt = "shmget: %s";
     }
     else {
-      sys_log(0,"recv_extra_data shm: key=0x%08x id=%d",__key,va1);
-      DAT_00049d7c = shmat(va1,(void *)0x0,0);
-      if (DAT_00049d7c != (void *)0xffffffff) goto LAB_0001b4a6;
-      piVar2 = __errno_location();
-      pcVar3 = strerror(*piVar2);
+      sys_log(0,"recv_extra_data shm: key=0x%08x id=%d",shm_key,shmid);
+      g_hoslam_extra_tx_shm = shmat(shmid,(void *)0x0,0);
+      if (g_hoslam_extra_tx_shm != (void *)0xffffffff) goto write_shm;
+      err = __errno_location();
+      err_text = strerror(*err);
       fmt = "receive_extra_data_from_hoslam_app: %s";
     }
-    uVar4 = 0xffffffff;
-    sys_log(3,fmt,pcVar3);
+    result = 0xffffffff;
+    sys_log(3,fmt,err_text);
   }
   else {
-LAB_0001b4a6:
-    if ((int)param_2 < 0x8001) {
-      sys_sem_wait(DAT_00049d80,0);
-      uVar4 = 0;
-      memcpy(DAT_00049d7c,param_1,param_2);
-      sys_sem_signal(DAT_00049d80,1);
+write_shm:
+    if ((int)len < 0x8001) {
+      sys_sem_wait(g_hoslam_extra_tx_semid,0);
+      result = 0;
+      memcpy(g_hoslam_extra_tx_shm,data,len);
+      sys_sem_signal(g_hoslam_extra_tx_semid,1);
     }
     else {
       sys_log(3,"send_extra_data_to_hoslam_app: len ERROR");
-      uVar4 = 0xffffffff;
+      result = 0xffffffff;
     }
   }
-  return uVar4;
+  return result;
 }
 
 /* ---- send_msg_to_upgrade_app @ 0x1b4f0 ---- */
 int send_msg_to_upgrade_app(int type,void *data,uint len)
 
 {
-  key_t __key;
-  int *piVar1;
-  char *pcVar2;
-  int iVar3;
+  key_t key;
+  int *err;
+  char *err_text;
+  int ret;
   char *fmt;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x1028] __attribute__((aligned(8))) = {0};
-#define local_1024 (*(int *)(gh_frame + 0x4))
-#define auStack_1020 (*(undefined1 (*)[4100])(gh_frame + 0x8))
+#define msg_mtype (*(int *)(gh_frame + 0x4))
+#define msg_mtext (*(undefined1 (*)[4100])(gh_frame + 0x8))
   
   if (0x1000 < len) {
     sys_log(3,"ERROR len!");
     return -1;
   }
-  if (DAT_0003f600 == -1) {
-    __key = ftok("/",0x15);
-    DAT_0003f600 = msgget(__key,0x3b6);
-    if (DAT_0003f600 == -1) {
-      piVar1 = __errno_location();
-      pcVar2 = strerror(*piVar1);
+  if (g_upgrade_msqid == -1) {
+    key = ftok("/",0x15);
+    g_upgrade_msqid = msgget(key,0x3b6);
+    if (g_upgrade_msqid == -1) {
+      err = __errno_location();
+      err_text = strerror(*err);
       fmt = "msgget: %s";
-      goto LAB_0001b54e;
+      goto log_error;
     }
   }
-  memset(&local_1024,0,0x1004);
-  local_1024 = type;
+  memset(&msg_mtype,0,0x1004);
+  msg_mtype = type;
   if ((len != 0) && (data != (void *)0x0)) {
-    memcpy(auStack_1020,data,len);
+    memcpy(msg_mtext,data,len);
   }
-  iVar3 = msgsnd(DAT_0003f600,&local_1024,0x1000,0x800);
-  if (iVar3 != -1) {
+  ret = msgsnd(g_upgrade_msqid,&msg_mtype,0x1000,0x800);
+  if (ret != -1) {
     return 0;
   }
-  piVar1 = __errno_location();
-  pcVar2 = strerror(*piVar1);
+  err = __errno_location();
+  err_text = strerror(*err);
   fmt = "send_msg_to_upgrade_app: %s";
-LAB_0001b54e:
-  sys_log(3,fmt,pcVar2);
+log_error:
+  sys_log(3,fmt,err_text);
   return -1;
 }
-#undef local_1024
-#undef auStack_1020
+#undef msg_mtype
+#undef msg_mtext
 

@@ -9,10 +9,10 @@
 void upgrade_restart_daemon(void)
 
 {
-  int iVar1;
+  int ret;
   
-  iVar1 = sys_shell("/root/app_server/daemon -c app_server -r 0x80000004");
-  if (iVar1 == 1) {
+  ret = sys_shell("/root/app_server/daemon -c app_server -r 0x80000004");
+  if (ret == 1) {
     return;
   }
   sys_shell("/root/etc/init.d/S99daemon start");
@@ -25,12 +25,12 @@ void upgrade_restart_daemon(void)
 void firmware_upgrade_delete_files(void)
 
 {
-  int iVar1;
+  int exists;
   
   sys_shell("rm -f %s","/root/firmware.bak");
   sys_shell("rm -f %s","/root/other.tar.gz");
-  iVar1 = sys_get_firmware_partition_exist_flag();
-  if (iVar1 != 0) {
+  exists = sys_get_firmware_partition_exist_flag();
+  if (exists != 0) {
     sys_set_firmware_partition_writeable(1);
     sys_shell("rm -f %s","/root/firmware/arobot/backup/firmware.bak");
     sys_shell("rm -f %s","/root/firmware/arobot/backup/other.tar.gz");
@@ -47,16 +47,16 @@ void firmware_upgrade_delete_files(void)
 int firmware_upgrade_backup_exists(void)
 
 {
-  int iVar1;
+  int ret;
   
-  iVar1 = access("/root/firmware.bak",0);
-  if ((iVar1 == 0) || (iVar1 = access("/root/other.tar.gz",0), iVar1 == 0)) {
+  ret = access("/root/firmware.bak",0);
+  if ((ret == 0) || (ret = access("/root/other.tar.gz",0), ret == 0)) {
     return 1;
   }
-  iVar1 = sys_get_firmware_partition_exist_flag();
-  if ((iVar1 != 0) &&
-     ((iVar1 = access("/root/firmware/arobot/backup/firmware.bak",0), iVar1 == 0 ||
-      (iVar1 = access("/root/firmware/arobot/backup/other.tar.gz",0), iVar1 == 0)))) {
+  ret = sys_get_firmware_partition_exist_flag();
+  if ((ret != 0) &&
+     ((ret = access("/root/firmware/arobot/backup/firmware.bak",0), ret == 0 ||
+      (ret = access("/root/firmware/arobot/backup/other.tar.gz",0), ret == 0)))) {
     sys_log(3,"delete incomplete save firmware");
     sys_set_firmware_partition_writeable(1);
     sys_shell("rm -f %s","/root/firmware/arobot/backup/firmware.bak");
@@ -68,121 +68,121 @@ int firmware_upgrade_backup_exists(void)
 }
 
 /* ---- firmware_upgrade_start @ 0x19b20 ---- */
-#define DAT_00049cf0 (*(undefined4 *)G(0x49cf0))
+#define g_upgrade_folder_valid (*(undefined4 *)G(0x49cf0))
 int firmware_upgrade_start(char *firmware_path,char *other_path)
 
 {
-  int iVar1;
-  char *pcVar2;
-  FILE *pFVar3;
-  int iVar4;
-  size_t sVar5;
-  size_t sVar6;
-  char *pcVar7;
+  int ret;
+  char *str;
+  FILE *fp;
+  int ret2;
+  size_t written;
+  size_t expected;
+  char *fmt;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x218] __attribute__((aligned(8))) = {0};
-#define acStack_218 (*(char (*)[64])(gh_frame + 0x0))
-#define local_1d8 (*(char (*)[64])(gh_frame + 0x40))
-#define acStack_198 (*(char (*)[128])(gh_frame + 0x80))
-#define acStack_118 (*(char (*)[128])(gh_frame + 0x100))
-#define local_98 (*(char (*)[132])(gh_frame + 0x180))
+#define other_name (*(char (*)[64])(gh_frame + 0x0))
+#define progress_or_md5 (*(char (*)[64])(gh_frame + 0x40))
+#define folder (*(char (*)[128])(gh_frame + 0x80))
+#define path (*(char (*)[128])(gh_frame + 0x100))
+#define dir_or_line (*(char (*)[132])(gh_frame + 0x180))
   
   if (firmware_path == (char *)0x0) {
     if (other_path == (char *)0x0) {
       return -1;
     }
-    iVar1 = access(other_path,4);
-    if (iVar1 != 0) {
+    ret = access(other_path,4);
+    if (ret != 0) {
       return -1;
     }
-    strncpy(acStack_118,other_path,0x80);
-    pcVar2 = __xpg_basename(acStack_118);
-    strncpy(acStack_198,pcVar2,0x40);
-    pcVar2 = dirname(acStack_118);
-    strncpy(local_98,pcVar2,0x80);
-    iVar1 = strncmp(local_98,"/tmp",4);
-    if (iVar1 != 0) {
+    strncpy(path,other_path,0x80);
+    str = __xpg_basename(path);
+    strncpy(folder,str,0x40);
+    str = dirname(path);
+    strncpy(dir_or_line,str,0x80);
+    ret = strncmp(dir_or_line,"/tmp",4);
+    if (ret != 0) {
       sys_shell("mv -f %s /tmp",other_path);
-      strcpy(local_98,"/tmp");
+      strcpy(dir_or_line,"/tmp");
     }
-    pcVar2 = strrchr(acStack_198,0x2e);
-    iVar1 = strncmp(pcVar2,".gz",3);
-    if (iVar1 == 0) {
-      sys_shell("gzip -d %s/%s",local_98,acStack_198);
-      *pcVar2 = '\0';
-      pcVar2 = strrchr(acStack_198,0x2e);
+    str = strrchr(folder,0x2e);
+    ret = strncmp(str,".gz",3);
+    if (ret == 0) {
+      sys_shell("gzip -d %s/%s",dir_or_line,folder);
+      *str = '\0';
+      str = strrchr(folder,0x2e);
     }
-    iVar1 = strncmp(pcVar2,".tar",4);
-    if (iVar1 == 0) {
-      sys_shell("tar -xf %s/%s -C /tmp",local_98,acStack_198);
-      sys_shell("rm -f %s/%s",local_98,acStack_198);
+    ret = strncmp(str,".tar",4);
+    if (ret == 0) {
+      sys_shell("tar -xf %s/%s -C /tmp",dir_or_line,folder);
+      sys_shell("rm -f %s/%s",dir_or_line,folder);
     }
-    snprintf(acStack_118,0x80,"/tmp/%s","ygclient");
-    iVar1 = access(acStack_118,4);
-    if (iVar1 != 0) {
-      pcVar7 = "ygclient is not exist(%s)";
-      pcVar2 = acStack_118;
-LAB_00019bec:
-      sys_log(3,pcVar7,pcVar2);
+    snprintf(path,0x80,"/tmp/%s","ygclient");
+    ret = access(path,4);
+    if (ret != 0) {
+      fmt = "ygclient is not exist(%s)";
+      str = path;
+log_error:
+      sys_log(3,fmt,str);
       return -1;
     }
     sys_set_firmware_partition_writeable(1);
-    iVar1 = sys_get_firmware_partition_exist_flag();
-    if (iVar1 == 0) {
-      pFVar3 = (FILE *)sys_popen("/root/etc/init.d/S70yg yg_path","r");
-      if (pFVar3 == (FILE *)0x0) {
+    ret = sys_get_firmware_partition_exist_flag();
+    if (ret == 0) {
+      fp = (FILE *)sys_popen("/root/etc/init.d/S70yg yg_path","r");
+      if (fp == (FILE *)0x0) {
         sys_log(3,"cannot get app path, type=%d",4);
       }
       else {
-        memset(local_98,0,0x80);
-        pcVar2 = fgets(local_98,0x80,pFVar3);
-        if (pcVar2 == (char *)0x0) {
-          iVar1 = -1;
+        memset(dir_or_line,0,0x80);
+        str = fgets(dir_or_line,0x80,fp);
+        if (str == (char *)0x0) {
+          ret = -1;
         }
         else {
-          sys_str_del_eol(local_98);
-          iVar1 = 0;
+          sys_str_del_eol(dir_or_line);
+          ret = 0;
         }
-        sys_pclose(pFVar3);
-        if (((iVar1 == 0) && (local_98[0] == '/')) && (iVar1 = access(local_98,4), iVar1 == 0))
-        goto LAB_00019c6c;
+        sys_pclose(fp);
+        if (((ret == 0) && (dir_or_line[0] == '/')) && (ret = access(dir_or_line,4), ret == 0))
+        goto have_yg_path;
       }
-      pcVar2 = "/root/yg";
+      str = "/root/yg";
     }
     else {
-      pcVar2 = "/root/firmware/arobot/yg";
+      str = "/root/firmware/arobot/yg";
     }
-    strncpy(local_98,pcVar2,0x80);
-LAB_00019c6c:
-    local_1d8[0] = '\x04';
-    local_1d8[1] = '\0';
-    local_1d8[2] = '\0';
-    local_1d8[3] = '\0';
-    local_1d8[4] = '\x03';
-    local_1d8[5] = '\0';
-    local_1d8[6] = '\0';
-    local_1d8[7] = '\0';
-    local_1d8[8] = '\0';
-    local_1d8[9] = '\0';
-    local_1d8[10] = '\0';
-    local_1d8[0xb] = '\0';
-    wifi_app_msg_send(0xb,(void *)0xc,local_1d8);
-    iVar1 = sys_shell("rm -f %s/%s",local_98,"ygclient");
-    if (iVar1 == 0) {
-      local_1d8[8] = '2';
-      local_1d8[9] = '\0';
-      local_1d8[10] = '\0';
-      local_1d8[0xb] = '\0';
-      wifi_app_msg_send(0xb,(void *)0xc,local_1d8);
-      iVar1 = sys_shell("cp -f %s %s",acStack_118,local_98);
-      if (iVar1 == 0) {
-        local_1d8[8] = 'Z';
-        local_1d8[9] = '\0';
-        local_1d8[10] = '\0';
-        local_1d8[0xb] = '\0';
-        wifi_app_msg_send(0xb,(void *)0xc,local_1d8);
-        iVar4 = sys_get_firmware_partition_exist_flag();
-        if (iVar4 != 0) {
+    strncpy(dir_or_line,str,0x80);
+have_yg_path:
+    progress_or_md5[0] = '\x04';
+    progress_or_md5[1] = '\0';
+    progress_or_md5[2] = '\0';
+    progress_or_md5[3] = '\0';
+    progress_or_md5[4] = '\x03';
+    progress_or_md5[5] = '\0';
+    progress_or_md5[6] = '\0';
+    progress_or_md5[7] = '\0';
+    progress_or_md5[8] = '\0';
+    progress_or_md5[9] = '\0';
+    progress_or_md5[10] = '\0';
+    progress_or_md5[0xb] = '\0';
+    wifi_app_msg_send(0xb,(void *)0xc,progress_or_md5);
+    ret = sys_shell("rm -f %s/%s",dir_or_line,"ygclient");
+    if (ret == 0) {
+      progress_or_md5[8] = '2';
+      progress_or_md5[9] = '\0';
+      progress_or_md5[10] = '\0';
+      progress_or_md5[0xb] = '\0';
+      wifi_app_msg_send(0xb,(void *)0xc,progress_or_md5);
+      ret = sys_shell("cp -f %s %s",path,dir_or_line);
+      if (ret == 0) {
+        progress_or_md5[8] = 'Z';
+        progress_or_md5[9] = '\0';
+        progress_or_md5[10] = '\0';
+        progress_or_md5[0xb] = '\0';
+        wifi_app_msg_send(0xb,(void *)0xc,progress_or_md5);
+        ret2 = sys_get_firmware_partition_exist_flag();
+        if (ret2 != 0) {
           sys_shell("rm -f %s/%s","/root/yg","ygclient");
           sys_shell("ln -s %s/%s %s/%s","/root/firmware/arobot/yg","ygclient","/root/yg","ygclient")
           ;
@@ -191,29 +191,29 @@ LAB_00019c6c:
       }
     }
     sys_set_firmware_partition_writeable(0);
-    if (iVar1 == 0) {
+    if (ret == 0) {
       sys_log(1,"upgrade ygclient complete");
       inform_upgrade_state('\x03');
-      local_1d8[0] = -1;
-      local_1d8[1] = '\0';
-      local_1d8[2] = '\0';
-      local_1d8[3] = '\0';
-      local_1d8[4] = '\x04';
-      local_1d8[5] = '\0';
-      local_1d8[6] = '\0';
-      local_1d8[7] = '\0';
-      local_1d8[8] = 'd';
-      local_1d8[9] = '\0';
-      local_1d8[10] = '\0';
-      local_1d8[0xb] = '\0';
-      wifi_app_msg_send(0xb,(void *)0xc,local_1d8);
+      progress_or_md5[0] = -1;
+      progress_or_md5[1] = '\0';
+      progress_or_md5[2] = '\0';
+      progress_or_md5[3] = '\0';
+      progress_or_md5[4] = '\x04';
+      progress_or_md5[5] = '\0';
+      progress_or_md5[6] = '\0';
+      progress_or_md5[7] = '\0';
+      progress_or_md5[8] = 'd';
+      progress_or_md5[9] = '\0';
+      progress_or_md5[10] = '\0';
+      progress_or_md5[0xb] = '\0';
+      wifi_app_msg_send(0xb,(void *)0xc,progress_or_md5);
       sleep(5);
       sys_shell("/root/etc/init.d/S51hoslam stop");
       sys_shell("/root/etc/init.d/S70yg stop");
       sys_log(1,"ygclient stop end");
       sys_file_remove("/root/other.tar.gz");
-      iVar4 = sys_get_firmware_partition_exist_flag();
-      if (iVar4 != 0) {
+      ret2 = sys_get_firmware_partition_exist_flag();
+      if (ret2 != 0) {
         sys_set_firmware_partition_writeable(1);
         sys_file_remove("/root/firmware/arobot/backup/other.tar.gz");
         sys_shell("sync");
@@ -226,339 +226,339 @@ LAB_00019c6c:
       sys_shell("/root/etc/init.d/S70yg start");
     }
     else {
-      local_1d8[0] = -1;
-      local_1d8[1] = '\0';
-      local_1d8[2] = '\0';
-      local_1d8[3] = '\0';
-      local_1d8[4] = '\x05';
-      local_1d8[5] = '\0';
-      local_1d8[6] = '\0';
-      local_1d8[7] = '\0';
-      local_1d8[8] = 'd';
-      local_1d8[9] = '\0';
-      local_1d8[10] = '\0';
-      local_1d8[0xb] = '\0';
-      wifi_app_msg_send(0xb,(void *)0xc,local_1d8);
+      progress_or_md5[0] = -1;
+      progress_or_md5[1] = '\0';
+      progress_or_md5[2] = '\0';
+      progress_or_md5[3] = '\0';
+      progress_or_md5[4] = '\x05';
+      progress_or_md5[5] = '\0';
+      progress_or_md5[6] = '\0';
+      progress_or_md5[7] = '\0';
+      progress_or_md5[8] = 'd';
+      progress_or_md5[9] = '\0';
+      progress_or_md5[10] = '\0';
+      progress_or_md5[0xb] = '\0';
+      wifi_app_msg_send(0xb,(void *)0xc,progress_or_md5);
     }
-    return iVar1;
+    return ret;
   }
   sys_shell("mv -f %s /tmp/tmp.tar.gz",firmware_path);
   sys_shell("gzip -d /tmp/tmp.tar.gz");
   sys_shell("tar -xf /tmp/tmp.tar -C /tmp");
   sys_shell("rm -f /tmp/tmp.tar");
-  snprintf(acStack_198,0x80,"/tmp/%s","firmware");
-  iVar1 = access(acStack_198,4);
-  if (iVar1 != 0) {
-    pcVar2 = acStack_198;
-    pcVar7 = "firmware_upgrade: folder is not exist(%s)";
-    goto LAB_00019bec;
+  snprintf(folder,0x80,"/tmp/%s","firmware");
+  ret = access(folder,4);
+  if (ret != 0) {
+    str = folder;
+    fmt = "firmware_upgrade: folder is not exist(%s)";
+    goto log_error;
   }
   if (other_path != (char *)0x0) {
-    iVar1 = access(other_path,4);
-    if (iVar1 != 0) goto LAB_00019f2c;
-    strncpy(acStack_118,other_path,0x80);
-    pcVar2 = __xpg_basename(acStack_118);
-    strncpy(acStack_218,pcVar2,0x40);
-    pcVar2 = dirname(acStack_118);
-    strncpy(local_98,pcVar2,0x80);
-    iVar1 = strncmp(local_98,"/tmp",4);
-    if (iVar1 != 0) {
+    ret = access(other_path,4);
+    if (ret != 0) goto grit_check_failed;
+    strncpy(path,other_path,0x80);
+    str = __xpg_basename(path);
+    strncpy(other_name,str,0x40);
+    str = dirname(path);
+    strncpy(dir_or_line,str,0x80);
+    ret = strncmp(dir_or_line,"/tmp",4);
+    if (ret != 0) {
       sys_shell("mv -f %s /tmp",other_path);
-      strcpy(local_98,"/tmp");
+      strcpy(dir_or_line,"/tmp");
     }
-    pcVar2 = strrchr(acStack_218,0x2e);
-    iVar1 = strncmp(pcVar2,".gz",3);
-    if (iVar1 == 0) {
-      sys_shell("gzip -d %s/%s",local_98,acStack_218);
-      *pcVar2 = '\0';
-      pcVar2 = strrchr(acStack_218,0x2e);
+    str = strrchr(other_name,0x2e);
+    ret = strncmp(str,".gz",3);
+    if (ret == 0) {
+      sys_shell("gzip -d %s/%s",dir_or_line,other_name);
+      *str = '\0';
+      str = strrchr(other_name,0x2e);
     }
-    iVar1 = strncmp(pcVar2,".tar",4);
-    if (iVar1 == 0) {
-      sys_shell("tar -xf %s/%s -C /tmp",local_98,acStack_218);
-      sys_shell("rm -f %s/%s",local_98,acStack_218);
+    ret = strncmp(str,".tar",4);
+    if (ret == 0) {
+      sys_shell("tar -xf %s/%s -C /tmp",dir_or_line,other_name);
+      sys_shell("rm -f %s/%s",dir_or_line,other_name);
     }
-    snprintf(acStack_118,0x80,"/tmp/%s","ygclient");
-    iVar1 = access(acStack_118,4);
-    if (iVar1 == 0) {
-      iVar1 = sys_shell("mv -f %s %s",acStack_118,acStack_198);
-      if (iVar1 != 0) {
+    snprintf(path,0x80,"/tmp/%s","ygclient");
+    ret = access(path,4);
+    if (ret == 0) {
+      ret = sys_shell("mv -f %s %s",path,folder);
+      if (ret != 0) {
         sys_log(3,"move ygclient ERROR");
-        goto LAB_00019f2c;
+        goto grit_check_failed;
       }
-      snprintf(acStack_118,0x80,"%s/%s",acStack_198,"ygclient");
-      iVar1 = access(acStack_118,4);
-      if (iVar1 == 0) {
-        memset(local_1d8,0,0x40);
-        iVar1 = sys_get_md5(acStack_118,local_1d8);
-        if (iVar1 == 0) {
-          snprintf(acStack_118,0x80,"%s/%s",acStack_198,"md5.txt");
-          iVar1 = access(acStack_118,4);
-          if (iVar1 == 0) {
-            pFVar3 = fopen(acStack_118,"a+");
-            snprintf(local_98,0x80,"\nygclient                :%s\n",local_1d8);
-            sVar5 = strlen(local_98);
-            sVar5 = fwrite(local_98,1,sVar5,pFVar3);
-            sVar6 = strlen(local_98);
-            if (sVar5 != sVar6) {
-              fclose(pFVar3);
-              goto LAB_00019f2c;
+      snprintf(path,0x80,"%s/%s",folder,"ygclient");
+      ret = access(path,4);
+      if (ret == 0) {
+        memset(progress_or_md5,0,0x40);
+        ret = sys_get_md5(path,progress_or_md5);
+        if (ret == 0) {
+          snprintf(path,0x80,"%s/%s",folder,"md5.txt");
+          ret = access(path,4);
+          if (ret == 0) {
+            fp = fopen(path,"a+");
+            snprintf(dir_or_line,0x80,"\nygclient                :%s\n",progress_or_md5);
+            written = strlen(dir_or_line);
+            written = fwrite(dir_or_line,1,written,fp);
+            expected = strlen(dir_or_line);
+            if (written != expected) {
+              fclose(fp);
+              goto grit_check_failed;
             }
-            fflush(pFVar3);
-            fclose(pFVar3);
-            goto LAB_00019fd4;
+            fflush(fp);
+            fclose(fp);
+            goto check_upgrader;
           }
-          pcVar2 = "md5 file is not exist (%s)";
+          str = "md5 file is not exist (%s)";
         }
         else {
-          pcVar2 = "ygclient get md5 failed(%s)";
+          str = "ygclient get md5 failed(%s)";
         }
       }
       else {
-        pcVar2 = "ygclient is not exist after move(%s)";
+        str = "ygclient is not exist after move(%s)";
       }
     }
     else {
-      pcVar2 = "ygclient is not exist(%s)";
+      str = "ygclient is not exist(%s)";
     }
-    sys_log(3,pcVar2,acStack_118);
-LAB_00019f2c:
+    sys_log(3,str,path);
+grit_check_failed:
     sys_log(3,"wifi_app_firmware_upgrade_grit_check ERROR");
     return -1;
   }
-LAB_00019fd4:
-  snprintf(acStack_118,0x80,"%s/%s",acStack_198,"firmware_upgrader");
-  iVar1 = access(acStack_118,4);
-  if (iVar1 == 0) {
-    snprintf(acStack_118,0x80,"%s/%s",acStack_198,"md5.txt");
-    iVar1 = access(acStack_118,4);
-    if (iVar1 == 0) {
-      pFVar3 = fopen(acStack_118,"r");
-      if (pFVar3 != (FILE *)0x0) {
-        memset(local_1d8,0,0x40);
+check_upgrader:
+  snprintf(path,0x80,"%s/%s",folder,"firmware_upgrader");
+  ret = access(path,4);
+  if (ret == 0) {
+    snprintf(path,0x80,"%s/%s",folder,"md5.txt");
+    ret = access(path,4);
+    if (ret == 0) {
+      fp = fopen(path,"r");
+      if (fp != (FILE *)0x0) {
+        memset(progress_or_md5,0,0x40);
         do {
-          iVar1 = feof(pFVar3);
-          if (iVar1 != 0) goto LAB_0001a074;
-          fgets(local_98,0x80,pFVar3);
-          iVar1 = strncmp(local_98,"firmware_upgrader",0x11);
-        } while (iVar1 != 0);
-        pcVar2 = strrchr(local_98,0x3a);
-        strncpy(local_1d8,pcVar2 + 1,0x40);
-LAB_0001a074:
-        fclose(pFVar3);
-        snprintf(acStack_118,0x80,"%s/%s",acStack_198,"firmware_upgrader");
-        iVar1 = sys_file_check_md5(acStack_118,local_1d8);
-        if (iVar1 != 0) {
-          iVar1 = sys_get_firmware_partition_exist_flag();
-          if (iVar1 != 0) {
-            iVar1 = access("/tmp/firmware/firmware_upgrader",4);
-            if (iVar1 == 0) {
+          ret = feof(fp);
+          if (ret != 0) goto md5_line_done;
+          fgets(dir_or_line,0x80,fp);
+          ret = strncmp(dir_or_line,"firmware_upgrader",0x11);
+        } while (ret != 0);
+        str = strrchr(dir_or_line,0x3a);
+        strncpy(progress_or_md5,str + 1,0x40);
+md5_line_done:
+        fclose(fp);
+        snprintf(path,0x80,"%s/%s",folder,"firmware_upgrader");
+        ret = sys_file_check_md5(path,progress_or_md5);
+        if (ret != 0) {
+          ret = sys_get_firmware_partition_exist_flag();
+          if (ret != 0) {
+            ret = access("/tmp/firmware/firmware_upgrader",4);
+            if (ret == 0) {
               sys_log(3,"begin");
-              iVar1 = sys_shell("strings -f %s | grep \"%s\"","/tmp/firmware/firmware_upgrader",
+              ret = sys_shell("strings -f %s | grep \"%s\"","/tmp/firmware/firmware_upgrader",
                                 "/root/firmware/arobot/");
-              if (iVar1 != 0) {
+              if (ret != 0) {
                 sys_log(3,"no find /root/firmware/arobot/,old upgrade");
-                sys_log(3,"end fail r = %d",iVar1);
-                pcVar2 = "rm %s";
-                goto LAB_0001a120;
+                sys_log(3,"end fail r = %d",ret);
+                str = "rm %s";
+                goto remove_folder;
               }
-              pcVar7 = "end success r = %d";
-              pcVar2 = (char *)0x0;
+              fmt = "end success r = %d";
+              str = (char *)0x0;
             }
             else {
-              pcVar2 = "/tmp/firmware/firmware_upgrader";
-              pcVar7 = "%s is not exist";
+              str = "/tmp/firmware/firmware_upgrader";
+              fmt = "%s is not exist";
             }
-            sys_log(3,pcVar7,pcVar2);
+            sys_log(3,fmt,str);
           }
-          DAT_00049cf0 = 1;
-          strncpy(&DAT_00049cf4,acStack_198,0x80);
-          sys_shell("chmod 777 %s/%s",acStack_198,"firmware_upgrader");
-          sys_shell("%s/%s &",acStack_198,"firmware_upgrader");
+          g_upgrade_folder_valid = 1;
+          strncpy(&g_upgrade_folder,folder,0x80);
+          sys_shell("chmod 777 %s/%s",folder,"firmware_upgrader");
+          sys_shell("%s/%s &",folder,"firmware_upgrader");
           sys_log(1,"firmware upgrader start");
           return 0;
         }
-        sys_log(3,"md5 check failed (%s, md5:%s)",acStack_118,local_1d8);
-        goto LAB_0001a014;
+        sys_log(3,"md5 check failed (%s, md5:%s)",path,progress_or_md5);
+        goto upgrader_missing;
       }
-      pcVar2 = "md5 file open error (%s)";
+      str = "md5 file open error (%s)";
     }
     else {
-      pcVar2 = "md5 file is not exist (%s)";
+      str = "md5 file is not exist (%s)";
     }
-    sys_log(3,pcVar2,acStack_118);
+    sys_log(3,str,path);
   }
-LAB_0001a014:
-  sys_log(3,"firmware_upgrade: upgrader is not exist(%s)",acStack_198);
-  pcVar2 = "rm -rf %s";
-LAB_0001a120:
-  sys_shell(pcVar2,acStack_198);
+upgrader_missing:
+  sys_log(3,"firmware_upgrade: upgrader is not exist(%s)",folder);
+  str = "rm -rf %s";
+remove_folder:
+  sys_shell(str,folder);
   return -1;
 }
-#undef acStack_218
-#undef local_1d8
-#undef acStack_198
-#undef acStack_118
-#undef local_98
-#undef DAT_00049cf0
+#undef other_name
+#undef progress_or_md5
+#undef folder
+#undef path
+#undef dir_or_line
+#undef g_upgrade_folder_valid
 
 /* ---- arobot_arf_file_format_parse @ 0x1a1c4 ---- */
-undefined4 arobot_arf_file_format_parse(char *param_1)
+undefined4 arobot_arf_file_format_parse(char *path)
 
 {
-  FILE *__stream;
-  size_t sVar1;
-  FILE *__s;
-  int iVar2;
-  int iVar3;
-  size_t sVar4;
-  char *pcVar5;
-  undefined4 uVar6;
-  int iVar7;
+  FILE *fp;
+  size_t nread;
+  FILE *tmp_fp;
+  int ret;
+  int at_eof;
+  size_t nwritten;
+  char *msg;
+  undefined4 result;
+  int total;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x630] __attribute__((aligned(8))) = {0};
-#define local_62c (*(int *)(gh_frame + 0x4))
-#define local_628 (*(ushort *)(gh_frame + 0x8))
-#define local_626 (*(ushort *)(gh_frame + 0xa))
-#define local_624 (*(ushort *)(gh_frame + 0xc))
-#define local_622 (*(ushort *)(gh_frame + 0xe))
-#define local_620 (*(ushort *)(gh_frame + 0x10))
-#define local_61e (*(ushort *)(gh_frame + 0x12))
-#define local_61c (*(int *)(gh_frame + 0x14))
-#define auStack_618 (*(undefined1 (*)[128])(gh_frame + 0x18))
-#define auStack_598 (*(undefined1 (*)[128])(gh_frame + 0x98))
-#define auStack_518 (*(undefined1 (*)[128])(gh_frame + 0x118))
-#define auStack_498 (*(undefined1 (*)[128])(gh_frame + 0x198))
-#define auStack_418 (*(undefined1 (*)[1024])(gh_frame + 0x218))
+#define hdr_magic (*(int *)(gh_frame + 0x4))
+#define hdr_crc16 (*(ushort *)(gh_frame + 0x8))
+#define hdr_machine (*(ushort *)(gh_frame + 0xa))
+#define hdr_version (*(ushort *)(gh_frame + 0xc))
+#define hdr_size (*(ushort *)(gh_frame + 0xe))
+#define v1_flags (*(ushort *)(gh_frame + 0x10))
+#define v1_mode (*(ushort *)(gh_frame + 0x12))
+#define v1_size (*(int *)(gh_frame + 0x14))
+#define v1_hash (*(undefined1 (*)[128])(gh_frame + 0x18))
+#define v1_key (*(undefined1 (*)[128])(gh_frame + 0x98))
+#define v1_path (*(undefined1 (*)[128])(gh_frame + 0x118))
+#define v1_startup (*(undefined1 (*)[128])(gh_frame + 0x198))
+#define chunk (*(undefined1 (*)[1024])(gh_frame + 0x218))
   
-  if (param_1 == (char *)0x0) {
-    pcVar5 = "file parse: params error\n";
-LAB_0001a1d0:
-    sys_log(3,pcVar5);
+  if (path == (char *)0x0) {
+    msg = "file parse: params error\n";
+log_fail:
+    sys_log(3,msg);
     return 0xffffffff;
   }
-  __stream = fopen(param_1,"rb+");
-  if (__stream == (FILE *)0x0) {
-    pcVar5 = "file parse: fopen error\n";
-    goto LAB_0001a1d0;
+  fp = fopen(path,"rb+");
+  if (fp == (FILE *)0x0) {
+    msg = "file parse: fopen error\n";
+    goto log_fail;
   }
-  sVar1 = fread(&local_62c,1,0xc,__stream);
-  if (sVar1 != 0xc) {
-    sys_log(1,"file parse: fread ident failed, ret=%d\n",sVar1);
-    fclose(__stream);
+  nread = fread(&hdr_magic,1,0xc,fp);
+  if (nread != 0xc) {
+    sys_log(1,"file parse: fread ident failed, ret=%d\n",nread);
+    fclose(fp);
     return 0xffffffff;
   }
-  sys_log(1,"file parse: magic=0x%X, version=%d, machien=%d, size=%d, crc16=0x%04X\n",local_62c,
-          (uint)local_624,(uint)local_626,(uint)local_622,(uint)local_628);
-  if (local_624 == 1) {
-    if (local_622 != 0x214) {
-      pcVar5 = "file parse v1: size ERROR\n";
-      goto LAB_0001a24a;
+  sys_log(1,"file parse: magic=0x%X, version=%d, machien=%d, size=%d, crc16=0x%04X\n",hdr_magic,
+          (uint)hdr_version,(uint)hdr_machine,(uint)hdr_size,(uint)hdr_crc16);
+  if (hdr_version == 1) {
+    if (hdr_size != 0x214) {
+      msg = "file parse v1: size ERROR\n";
+      goto log_header_error;
     }
-    sVar1 = fread(&local_620,1,0x208,__stream);
-    if (sVar1 == 0x208) {
+    nread = fread(&v1_flags,1,0x208,fp);
+    if (nread == 0x208) {
       sys_log(1,
               "file parse v1: file flags=0x%X, mode=%d, size=%d, hash=%s, key=%s, path=%s, startup=%s\n"
-              ,(uint)local_620,(uint)local_61e,local_61c,auStack_618,auStack_598,auStack_518,
-              auStack_498);
-      __s = fopen("/tmp/parse_file.tmp","wb+");
-      iVar7 = 0x208;
-      if (__s == (FILE *)0x0) {
-        pcVar5 = "file parse v1: fopen error\n";
-        goto LAB_0001a24a;
+              ,(uint)v1_flags,(uint)v1_mode,v1_size,v1_hash,v1_key,v1_path,
+              v1_startup);
+      tmp_fp = fopen("/tmp/parse_file.tmp","wb+");
+      total = 0x208;
+      if (tmp_fp == (FILE *)0x0) {
+        msg = "file parse v1: fopen error\n";
+        goto log_header_error;
       }
       do {
-        iVar2 = feof(__stream);
-        if (iVar2 != 0) {
-          if (iVar7 != 0) goto LAB_0001a2d8;
-          fseek(__stream,0,0);
-          fseek(__s,0,0);
-          iVar7 = 0;
-          goto LAB_0001a322;
+        ret = feof(fp);
+        if (ret != 0) {
+          if (total != 0) goto close_tmp;
+          fseek(fp,0,0);
+          fseek(tmp_fp,0,0);
+          total = 0;
+          goto copy_back_loop;
         }
-        memset(auStack_418,0,0x400);
-        sVar1 = fread(auStack_418,1,0x400,__stream);
-        if (0x3ff < sVar1 - 1) {
-          pcVar5 = "file parse v1: file read failed\n";
-          goto LAB_0001a2d2;
+        memset(chunk,0,0x400);
+        nread = fread(chunk,1,0x400,fp);
+        if (0x3ff < nread - 1) {
+          msg = "file parse v1: file read failed\n";
+          goto log_copy_error;
         }
-        sVar4 = fwrite(auStack_418,1,sVar1,__s);
-        iVar7 = 0;
-      } while (sVar1 == sVar4);
-      pcVar5 = "file parse v1: file write failed\n";
-LAB_0001a2d2:
-      sys_log(3,pcVar5);
-LAB_0001a2d8:
-      fclose(__s);
+        nwritten = fwrite(chunk,1,nread,tmp_fp);
+        total = 0;
+      } while (nread == nwritten);
+      msg = "file parse v1: file write failed\n";
+log_copy_error:
+      sys_log(3,msg);
+close_tmp:
+      fclose(tmp_fp);
       sys_file_remove("/tmp/parse_file.tmp");
     }
     else {
-      sys_log(3,"file parse v1: fread header failed, ret=%d\n",sVar1);
+      sys_log(3,"file parse v1: fread header failed, ret=%d\n",nread);
     }
   }
   else {
-    pcVar5 = "file parse: unknow version\n";
-LAB_0001a24a:
-    sys_log(3,pcVar5);
+    msg = "file parse: unknow version\n";
+log_header_error:
+    sys_log(3,msg);
   }
-LAB_0001a272:
-  uVar6 = 0xffffffff;
-LAB_0001a394:
-  fclose(__stream);
-  return uVar6;
-LAB_0001a322:
-  iVar3 = feof(__s);
-  iVar2 = 0;
-  if (iVar3 != 0) goto LAB_0001a35a;
-  memset(auStack_418,0,0x400);
-  sVar1 = fread(auStack_418,1,0x400,__s);
-  if (0x3ff < sVar1 - 1) {
-    pcVar5 = "file parse v1: tmp file read failed\n";
-LAB_0001a350:
-    iVar2 = -1;
-    sys_log(3,pcVar5);
-    goto LAB_0001a35a;
+fail:
+  result = 0xffffffff;
+close_file:
+  fclose(fp);
+  return result;
+copy_back_loop:
+  at_eof = feof(tmp_fp);
+  ret = 0;
+  if (at_eof != 0) goto copy_back_done;
+  memset(chunk,0,0x400);
+  nread = fread(chunk,1,0x400,tmp_fp);
+  if (0x3ff < nread - 1) {
+    msg = "file parse v1: tmp file read failed\n";
+log_copy_back_error:
+    ret = -1;
+    sys_log(3,msg);
+    goto copy_back_done;
   }
-  sVar4 = fwrite(auStack_418,1,sVar1,__stream);
-  if (sVar1 != sVar4) {
-    pcVar5 = "file parse v1: tmp file write failed\n";
-    goto LAB_0001a350;
+  nwritten = fwrite(chunk,1,nread,fp);
+  if (nread != nwritten) {
+    msg = "file parse v1: tmp file write failed\n";
+    goto log_copy_back_error;
   }
-  iVar7 = iVar7 + sVar1;
-  goto LAB_0001a322;
-LAB_0001a35a:
-  fclose(__s);
+  total = total + nread;
+  goto copy_back_loop;
+copy_back_done:
+  fclose(tmp_fp);
   sys_file_remove("/tmp/parse_file.tmp");
-  if (iVar2 == 0) {
-    if (local_61c != iVar7) {
-      sys_log(3,"file parse v1: file size error,total =%d,info->header.v1.size = %d\n",iVar7,
-              local_61c);
+  if (ret == 0) {
+    if (v1_size != total) {
+      sys_log(3,"file parse v1: file size error,total =%d,info->header.v1.size = %d\n",total,
+              v1_size);
     }
-    iVar2 = fileno(__stream);
-    ftruncate(iVar2,iVar7);
-    fflush(__stream);
-    fdatasync(iVar2);
-    uVar6 = 0;
-    goto LAB_0001a394;
+    ret = fileno(fp);
+    ftruncate(ret,total);
+    fflush(fp);
+    fdatasync(ret);
+    result = 0;
+    goto close_file;
   }
-  goto LAB_0001a272;
+  goto fail;
 }
-#undef local_62c
-#undef local_628
-#undef local_626
-#undef local_624
-#undef local_622
-#undef local_620
-#undef local_61e
-#undef local_61c
-#undef auStack_618
-#undef auStack_598
-#undef auStack_518
-#undef auStack_498
-#undef auStack_418
+#undef hdr_magic
+#undef hdr_crc16
+#undef hdr_machine
+#undef hdr_version
+#undef hdr_size
+#undef v1_flags
+#undef v1_mode
+#undef v1_size
+#undef v1_hash
+#undef v1_key
+#undef v1_path
+#undef v1_startup
+#undef chunk
 
 /* ---- wifi_app_firmware_upgrade_backup_check @ 0x1a3fc (hand-fixed) ---- */
-#define DAT_00049cf0 (*(int *)G(0x49cf0))
+#define g_upgrade_folder_valid (*(int *)G(0x49cf0))
 void * wifi_app_firmware_upgrade_backup_check(void *arg)
 {
   int waited;
@@ -580,10 +580,10 @@ void * wifi_app_firmware_upgrade_backup_check(void *arg)
   sys_shell("echo > %s", "/root/version");
   sys_log(1, "wifi_app_firmware_upgrade_version_clear");
   firmware_upgrade_delete_files();
-  if (DAT_00049cf0 != 0) {
-    sys_shell("rm -rf %s", &DAT_00049cf4);
+  if (g_upgrade_folder_valid != 0) {
+    sys_shell("rm -rf %s", &g_upgrade_folder);
     sys_log(1, "firmware_upgrade: delete upgrade folder");
-    DAT_00049cf0 = 0;
+    g_upgrade_folder_valid = 0;
   }
   sys_log(0, "wait time = %d\n", waited - 1);
 
@@ -619,152 +619,152 @@ retry_backup:
   }
   return NULL;
 }
-#undef DAT_00049cf0
+#undef g_upgrade_folder_valid
 
 /* ---- wifi_app_firmware_upgrade_msg_parse @ 0x1a564 ---- */
-#define DAT_00049cf0 (*(int *)G(0x49cf0))
-undefined4 wifi_app_firmware_upgrade_msg_parse(int param_1,void *param_2)
+#define g_upgrade_folder_valid (*(int *)G(0x49cf0))
+undefined4 wifi_app_firmware_upgrade_msg_parse(int status_type,void *status)
 
 {
-  int iVar1;
+  int value;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x98] __attribute__((aligned(8))) = {0};
-#define local_94 (*(undefined4 *)(gh_frame + 0x4))
-#define acStack_90 (*(char (*)[128])(gh_frame + 0x8))
+#define reply_type (*(undefined4 *)(gh_frame + 0x4))
+#define reply_folder (*(char (*)[128])(gh_frame + 0x8))
   
-  if (DAT_00049cf0 == 0) {
-    DAT_00049cf0 = 1;
-    snprintf(&DAT_00049cf4,0x80,"/tmp/%s","firmware");
-    iVar1 = firmware_upgrade_backup_exists();
-    sys_log(2,"firmware_upgrade: recv last msg, backup:%d",iVar1);
+  if (g_upgrade_folder_valid == 0) {
+    g_upgrade_folder_valid = 1;
+    snprintf(&g_upgrade_folder,0x80,"/tmp/%s","firmware");
+    value = firmware_upgrade_backup_exists();
+    sys_log(2,"firmware_upgrade: recv last msg, backup:%d",value);
   }
-  sys_log(1,"firmware_upgrade: recv status [%d] [%d] [%d]",param_1,*(int *)((int)param_2 + 4),
-          *(int *)((int)param_2 + 8));
-  if (0 < param_1) {
-    if (param_1 < 6) goto LAB_0001a5ce;
-    if (param_1 == 0xff) {
-      iVar1 = *(int *)((int)param_2 + 4);
-      if (iVar1 == 1) {
-        local_94 = 2;
-        strncpy(acStack_90,&DAT_00049cf4,0x80);
-        send_msg_to_upgrade_app(0xff,&local_94,0x84);
+  sys_log(1,"firmware_upgrade: recv status [%d] [%d] [%d]",status_type,*(int *)((int)status + 4),
+          *(int *)((int)status + 8));
+  if (0 < status_type) {
+    if (status_type < 6) goto forward_status;
+    if (status_type == 0xff) {
+      value = *(int *)((int)status + 4);
+      if (value == 1) {
+        reply_type = 2;
+        strncpy(reply_folder,&g_upgrade_folder,0x80);
+        send_msg_to_upgrade_app(0xff,&reply_type,0x84);
       }
-      else if (iVar1 == 4) {
+      else if (value == 4) {
         upgrade_success_wait = 1;
       }
-      else if (iVar1 == 5) {
+      else if (value == 5) {
         inform_upgrade_state('\x04');
         sys_log(3,"firmware upgrade: reboot to retry");
         sys_shell("/root/bin/hold380");
         sys_shell("reboot");
       }
-      goto LAB_0001a5ce;
+      goto forward_status;
     }
   }
-  sys_log(3,"firmware_upgrade: UNKNOWN TYPE(%d)",param_1);
-LAB_0001a5ce:
-  wifi_app_msg_send(0xb,(void *)0xc,param_2);
+  sys_log(3,"firmware_upgrade: UNKNOWN TYPE(%d)",status_type);
+forward_status:
+  wifi_app_msg_send(0xb,(void *)0xc,status);
   return 0;
 }
-#undef local_94
-#undef acStack_90
-#undef DAT_00049cf0
+#undef reply_type
+#undef reply_folder
+#undef g_upgrade_folder_valid
 
 /* ---- wifi_app_firmware_upgrade @ 0x1a644 ---- */
-int wifi_app_firmware_upgrade(char *param_1,char *param_2)
+int wifi_app_firmware_upgrade(char *firmware_path,char *other_path)
 
 {
-  int iVar1;
-  char *va1;
-  uchar v;
-  char *va1_00;
+  int ret;
+  char *firmware_dest;
+  uchar state;
+  char *other_dest;
   
-  if ((param_1 == (char *)0x0) && (param_2 == (char *)0x0)) {
+  if ((firmware_path == (char *)0x0) && (other_path == (char *)0x0)) {
     return -1;
   }
   inform_upgrade_state('\x02');
   sleep(2);
-  iVar1 = sys_shell("/root/app_server/daemon -c app_server -r 0x80000002");
-  if (iVar1 != 1) {
+  ret = sys_shell("/root/app_server/daemon -c app_server -r 0x80000002");
+  if (ret != 1) {
     sys_shell("%s stop","/root/etc/init.d/S99daemon");
   }
   sys_shell("%s stop","/root/etc/init.d/S51hoslam");
-  iVar1 = is_allow_to_upgrade();
-  if (iVar1 == 1) {
-    if ((param_1 == (char *)0x0) || (iVar1 = access(param_1,4), iVar1 == 0)) {
-      if ((param_2 == (char *)0x0) || (iVar1 = access(param_2,4), iVar1 == 0)) {
-        iVar1 = arobot_arf_file_format_parse(param_1);
-        if (iVar1 != 0) {
+  ret = is_allow_to_upgrade();
+  if (ret == 1) {
+    if ((firmware_path == (char *)0x0) || (ret = access(firmware_path,4), ret == 0)) {
+      if ((other_path == (char *)0x0) || (ret = access(other_path,4), ret == 0)) {
+        ret = arobot_arf_file_format_parse(firmware_path);
+        if (ret != 0) {
           sys_log(3,"arf file_format_parse error");
         }
-        va1_00 = "/root/firmware/arobot/backup/other.tar.gz";
+        other_dest = "/root/firmware/arobot/backup/other.tar.gz";
         sys_set_firmware_partition_writeable(1);
-        iVar1 = sys_get_firmware_partition_exist_flag();
-        va1 = "/root/firmware/arobot/backup/firmware.bak";
-        if (iVar1 == 0) {
-          va1_00 = "/root/other.tar.gz";
-          va1 = "/root/firmware.bak";
+        ret = sys_get_firmware_partition_exist_flag();
+        firmware_dest = "/root/firmware/arobot/backup/firmware.bak";
+        if (ret == 0) {
+          other_dest = "/root/other.tar.gz";
+          firmware_dest = "/root/firmware.bak";
         }
-        if (param_1 != (char *)0x0) {
-          sys_shell("cp -f %s %s",param_1,va1);
+        if (firmware_path != (char *)0x0) {
+          sys_shell("cp -f %s %s",firmware_path,firmware_dest);
         }
-        iVar1 = access("/root/firmware/arobot/backup/other.bak",4);
-        if ((iVar1 == 0) || (iVar1 = access("/root/other.bak",4), iVar1 == 0)) {
+        ret = access("/root/firmware/arobot/backup/other.bak",4);
+        if ((ret == 0) || (ret = access("/root/other.bak",4), ret == 0)) {
           sys_file_remove("/root/other.bak");
           sys_file_remove("/root/firmware/arobot/backup/other.bak");
           sys_log(1,"firmware_upgrade: delete old other file");
         }
-        if (param_2 != (char *)0x0) {
-          sys_shell("cp -f %s %s",param_2,va1_00);
+        if (other_path != (char *)0x0) {
+          sys_shell("cp -f %s %s",other_path,other_dest);
         }
-        iVar1 = sys_get_firmware_partition_exist_flag();
-        if (iVar1 != 0) {
-          if (param_1 != (char *)0x0) {
+        ret = sys_get_firmware_partition_exist_flag();
+        if (ret != 0) {
+          if (firmware_path != (char *)0x0) {
             sys_shell("ln -s %s %s","/root/firmware/arobot/backup/firmware.bak","/root/firmware.bak"
                      );
           }
-          if (param_2 != (char *)0x0) {
+          if (other_path != (char *)0x0) {
             sys_shell("ln -s %s %s","/root/firmware/arobot/backup/other.tar.gz","/root/other.tar.gz"
                      );
           }
         }
         sys_set_firmware_partition_writeable(0);
         sys_log(1,"firmware_upgrade: copy upgrade file to flash");
-        iVar1 = firmware_upgrade_start(param_1,param_2);
-        if (iVar1 == 0) {
+        ret = firmware_upgrade_start(firmware_path,other_path);
+        if (ret == 0) {
           upgrade_restart_daemon();
           return 0;
         }
-        v = '\x04';
+        state = '\x04';
         sys_log(3,"firmware_upgrade: start upgrader failed");
-        goto LAB_0001a772;
+        goto cleanup;
       }
     }
     else {
-      param_2 = param_1;
+      other_path = firmware_path;
     }
-    sys_log(3,"firmware_upgrade: file is not exist(%s)",param_2);
-    v = '\x04';
+    sys_log(3,"firmware_upgrade: file is not exist(%s)",other_path);
+    state = '\x04';
   }
   else {
-    if (iVar1 == 0) {
-      v = '\x01';
+    if (ret == 0) {
+      state = '\x01';
     }
     else {
-      v = '\x04';
+      state = '\x04';
     }
-    if (param_1 != (char *)0x0) {
-      sys_shell("rm -f %s",param_1);
+    if (firmware_path != (char *)0x0) {
+      sys_shell("rm -f %s",firmware_path);
     }
-    if (param_2 != (char *)0x0) {
-      sys_shell("rm -f %s",param_2);
+    if (other_path != (char *)0x0) {
+      sys_shell("rm -f %s",other_path);
     }
   }
-  iVar1 = -1;
-LAB_0001a772:
+  ret = -1;
+cleanup:
   sys_log(2,"%s(%d) %s, begin, ret = %d\n",
           "E:/2022/forbidden/app-server/wifi_app_server_grit/src/common/wifi_app_firmware_upgrade.c"
-          ,0x402,"wifi_app_firmware_upgrade",iVar1);
+          ,0x402,"wifi_app_firmware_upgrade",ret);
   firmware_upgrade_delete_files();
   sys_log(2,"%s(%d) %s, end\n",
           "E:/2022/forbidden/app-server/wifi_app_server_grit/src/common/wifi_app_firmware_upgrade.c"
@@ -773,7 +773,7 @@ LAB_0001a772:
   sys_shell("/root/etc/init.d/S51hoslam start");
   upgrade_restart_daemon();
   sleep(2);
-  inform_upgrade_state(v);
-  return iVar1;
+  inform_upgrade_state(state);
+  return ret;
 }
 

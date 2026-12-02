@@ -12,52 +12,52 @@ void init_map_path_mutex(void)
 }
 
 /* ---- change_log_file_name @ 0x1bd34 ---- */
-void change_log_file_name(undefined1 param_1)
+void change_log_file_name(undefined1 new_file_flag)
 
 {
-  struct tm *__tp;
-  time_t tStack_54;
+  struct tm *tm_now;
+  time_t now;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x50] __attribute__((aligned(8))) = {0};
-#define acStack_50 (*(char (*)[32])(gh_frame + 0x0))
-#define acStack_30 (*(char (*)[32])(gh_frame + 0x20))
+#define suffix (*(char (*)[32])(gh_frame + 0x0))
+#define old_path (*(char (*)[32])(gh_frame + 0x20))
   
-  time(&tStack_54);
-  __tp = localtime(&tStack_54);
-  strftime(acStack_50,0x20,"~%H%M",__tp);
-  strcpy(acStack_30,filepath);
+  time(&now);
+  tm_now = localtime(&now);
+  strftime(suffix,0x20,"~%H%M",tm_now);
+  strcpy(old_path,filepath);
   pthread_mutex_lock((pthread_mutex_t *)write_log_ptx);
-  sprintf(filepath,"%s%s",acStack_30,acStack_50);
-  sys_shell("mv %s %s",acStack_30,filepath);
+  sprintf(filepath,"%s%s",old_path,suffix);
+  sys_shell("mv %s %s",old_path,filepath);
   pthread_mutex_unlock((pthread_mutex_t *)write_log_ptx);
-  file_flag = param_1;
+  file_flag = new_file_flag;
   return;
 }
-#undef acStack_50
-#undef acStack_30
+#undef suffix
+#undef old_path
 
 /* ---- write_file_data @ 0x1bda0 ---- */
-void write_file_data(void *param_1,uint param_2)
+void write_file_data(void *data,uint len)
 
 {
-  struct tm *__tp;
-  FILE *__s;
-  time_t tStack_5c;
+  struct tm *tm_now;
+  FILE *fp;
+  time_t now;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x58] __attribute__((aligned(8))) = {0};
-#define acStack_58 (*(char (*)[32])(gh_frame + 0x0))
-#define acStack_38 (*(char (*)[36])(gh_frame + 0x20))
+#define timestamp (*(char (*)[32])(gh_frame + 0x0))
+#define dir (*(char (*)[36])(gh_frame + 0x20))
   
   if (tf_card != '\x01') {
     if (file_flag == '\0') {
       file_flag = '\x01';
-      time(&tStack_5c);
-      __tp = localtime(&tStack_5c);
-      strftime(acStack_58,0x20,"%m%d_%H%M",__tp);
-      printf("tmpbegin = %s\n",acStack_58);
+      time(&now);
+      tm_now = localtime(&now);
+      strftime(timestamp,0x20,"%m%d_%H%M",tm_now);
+      printf("tmpbegin = %s\n",timestamp);
       sys_shell("mkdir -p /mnt/AppserverDebug");
-      strcpy(acStack_38,"/mnt/AppserverDebug");
-      sprintf(filepath,"%s/%s.bin",acStack_38,acStack_58);
+      strcpy(dir,"/mnt/AppserverDebug");
+      sprintf(filepath,"%s/%s.bin",dir,timestamp);
       printf("filepath= %s\n",filepath);
     }
     if (file_flag == '\0') {
@@ -65,366 +65,366 @@ void write_file_data(void *param_1,uint param_2)
     }
   }
   if (tf_card == '\x01') {
-    ulog_write_appserver("app_debuglog.bin",param_1,param_2);
+    ulog_write_appserver("app_debuglog.bin",data,len);
   }
   else {
     pthread_mutex_lock((pthread_mutex_t *)write_log_ptx);
-    __s = fopen(filepath,"ab+");
-    if (__s == (FILE *)0x0) {
+    fp = fopen(filepath,"ab+");
+    if (fp == (FILE *)0x0) {
       puts("write_file_data fopen error");
       pthread_mutex_unlock((pthread_mutex_t *)write_log_ptx);
     }
     else {
-      fwrite(param_1,param_2,1,__s);
-      fclose(__s);
+      fwrite(data,len,1,fp);
+      fclose(fp);
       pthread_mutex_unlock((pthread_mutex_t *)write_log_ptx);
     }
   }
   return;
 }
-#undef acStack_58
-#undef acStack_38
+#undef timestamp
+#undef dir
 
 /* ---- send_conversion_protocol @ 0x1be8c ---- */
-void send_conversion_protocol(void *param_1,uint param_2,uint param_3)
+void send_conversion_protocol(void *payload,uint payload_len,uint record_type)
 
 {
-  undefined1 uVar1;
-  undefined2 *__ptr;
-  struct sysinfo local_60;
+  undefined1 checksum;
+  undefined2 *record;
+  struct sysinfo info;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x68] __attribute__((aligned(8))) = {0};
-#define local_64 (*(uint *)(gh_frame + 0x4))
+#define now (*(uint *)(gh_frame + 0x4))
   
-  __ptr = malloc(param_2 + 0x19);
-  if (__ptr == (undefined2 *)0x0) {
+  record = malloc(payload_len + 0x19);
+  if (record == (undefined2 *)0x0) {
     puts("send_conversion_protocol malloc error");
   }
   else {
-    *__ptr = 0xaa55;
-    sysinfo(&local_60);
-    time((time_t *)&local_64);
-    *(uint *)(__ptr + 1) =
-         local_60.uptime << 0x18 | ((uint)local_60.uptime >> 8 & 0xff) << 0x10 |
-         ((uint)local_60.uptime >> 0x10 & 0xff) << 8 | (uint)local_60.uptime >> 0x18;
-    __ptr[7] = (ushort)((param_3 & 0xff) << 8) | (ushort)(param_3 >> 8) & 0xff;
-    *(uint *)(__ptr + 3) =
-         local_64 << 0x18 | (local_64 >> 8 & 0xff) << 0x10 | (local_64 >> 0x10 & 0xff) << 8 |
-         local_64 >> 0x18;
-    *(uint *)(__ptr + 5) =
-         param_2 << 0x18 | (param_2 >> 8 & 0xff) << 0x10 | (param_2 >> 0x10 & 0xff) << 8 |
-         param_2 >> 0x18;
-    __ptr[8] = 0;
-    __ptr[9] = 0;
-    __ptr[10] = 0;
-    __ptr[0xb] = 0;
-    memcpy(__ptr + 0xc,param_1,param_2);
-    uVar1 = sys_tx_checksum(__ptr + 7,param_2 + 10);
-    *(undefined1 *)((int)__ptr + param_2 + 0x18) = uVar1;
-    write_file_data(__ptr,param_2 + 0x19);
-    free(__ptr);
+    *record = 0xaa55;
+    sysinfo(&info);
+    time((time_t *)&now);
+    *(uint *)(record + 1) =
+         info.uptime << 0x18 | ((uint)info.uptime >> 8 & 0xff) << 0x10 |
+         ((uint)info.uptime >> 0x10 & 0xff) << 8 | (uint)info.uptime >> 0x18;
+    record[7] = (ushort)((record_type & 0xff) << 8) | (ushort)(record_type >> 8) & 0xff;
+    *(uint *)(record + 3) =
+         now << 0x18 | (now >> 8 & 0xff) << 0x10 | (now >> 0x10 & 0xff) << 8 |
+         now >> 0x18;
+    *(uint *)(record + 5) =
+         payload_len << 0x18 | (payload_len >> 8 & 0xff) << 0x10 | (payload_len >> 0x10 & 0xff) << 8 |
+         payload_len >> 0x18;
+    record[8] = 0;
+    record[9] = 0;
+    record[10] = 0;
+    record[0xb] = 0;
+    memcpy(record + 0xc,payload,payload_len);
+    checksum = sys_tx_checksum(record + 7,payload_len + 10);
+    *(undefined1 *)((int)record + payload_len + 0x18) = checksum;
+    write_file_data(record,payload_len + 0x19);
+    free(record);
   }
   return;
 }
-#undef local_64
+#undef now
 
 /* ---- send_map_log @ 0x1bf20 ---- */
 void send_map_log(int *map)
 
 {
-  ushort *__s;
-  ushort *puVar1;
-  uint uVar2;
-  size_t __n;
-  uint uVar3;
-  int iVar4;
-  size_t __size;
-  int iVar5;
-  int iVar6;
-  byte *pbVar7;
-  bool bVar8;
+  ushort *rec;
+  ushort *out;
+  uint rem_or_shift;
+  size_t data_len;
+  uint packed;
+  int idx;
+  size_t be_size;
+  int cell_count;
+  int width_or_j;
+  byte *cell;
+  bool more;
   uint in_fpscr = 0;
-  float fVar9;
-  float fVar10;
-  int iVar11;
-  float fVar12;
+  float f_a;
+  float f_b;
+  int height_or_i;
+  float f_c;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x28] __attribute__((aligned(8))) = {0};
-#define uStack_28 (*(undefined4 *)(gh_frame + 0x0))
-#define local_24 (*(byte (*)[4])(gh_frame + 0x4))
+#define map_spill (*(undefined4 *)(gh_frame + 0x0))
+#define cells4 (*(byte (*)[4])(gh_frame + 0x4))
   
-  uStack_28 = map;
+  map_spill = map;
   if (map[7] == 0x74696232) {
-    __n = map[8];
-    __s = malloc(__n + 0x10);
-    if (__s == (ushort *)0x0) {
+    data_len = map[8];
+    rec = malloc(data_len + 0x10);
+    if (rec == (ushort *)0x0) {
       sys_log(3,"send_map: malloc ERROR!");
       return;
     }
-    fVar9 = BITCAST(float, map[2]);
-    iVar11 = map[1];
-    *__s = (ushort)DAT_00049dec;
-    DAT_00049dec = DAT_00049dec + 1;
-    __s[1] = 1;
-    fVar12 = BITCAST(float, VCVT_S32_TO_F32(iVar11,(byte)(in_fpscr >> 0x16) & 3));
-    __s[2] = (ushort)*map;
-    __s[3] = *(ushort *)(map + 1);
-    fVar10 = BITCAST(float, map[3]);
-    __s[4] = (ushort)(0.0 < fVar9 * 10.0) * (short)(int)(fVar9 * 10.0);
-    fVar9 = BITCAST(float, map[4]);
-    fVar10 = (fVar12 - fVar10) * 10.0;
-    fVar12 = BITCAST(float, map[5]);
-    __s[5] = (ushort)(0.0 < fVar10) * (short)(int)fVar10;
-    __s[6] = (ushort)(0.0 < fVar9 * 10.0) * (short)(int)(fVar9 * 10.0);
-    __s[7] = (ushort)(0.0 < fVar12 * 10.0) * (short)(int)(fVar12 * 10.0);
-    memcpy(__s + 8,map + 9,__n);
+    f_a = BITCAST(float, map[2]);
+    height_or_i = map[1];
+    *rec = (ushort)g_map_log_seq;
+    g_map_log_seq = g_map_log_seq + 1;
+    rec[1] = 1;
+    f_c = BITCAST(float, VCVT_S32_TO_F32(height_or_i,(byte)(in_fpscr >> 0x16) & 3));
+    rec[2] = (ushort)*map;
+    rec[3] = *(ushort *)(map + 1);
+    f_b = BITCAST(float, map[3]);
+    rec[4] = (ushort)(0.0 < f_a * 10.0) * (short)(int)(f_a * 10.0);
+    f_a = BITCAST(float, map[4]);
+    f_b = (f_c - f_b) * 10.0;
+    f_c = BITCAST(float, map[5]);
+    rec[5] = (ushort)(0.0 < f_b) * (short)(int)f_b;
+    rec[6] = (ushort)(0.0 < f_a * 10.0) * (short)(int)(f_a * 10.0);
+    rec[7] = (ushort)(0.0 < f_c * 10.0) * (short)(int)(f_c * 10.0);
+    memcpy(rec + 8,map + 9,data_len);
   }
   else {
-    iVar11 = map[1];
-    iVar6 = *map;
-    iVar5 = iVar11 * iVar6;
-    uVar3 = iVar5 + 3;
-    uVar2 = uVar3 & 3;
-    if (-1 < (int)-uVar3) {
-      uVar2 = -(-uVar3 & 3);
+    height_or_i = map[1];
+    width_or_j = *map;
+    cell_count = height_or_i * width_or_j;
+    packed = cell_count + 3;
+    rem_or_shift = packed & 3;
+    if (-1 < (int)-packed) {
+      rem_or_shift = -(-packed & 3);
     }
-    iVar4 = uVar3 - uVar2;
-    if (iVar4 < 0) {
-      iVar4 = iVar4 + 3;
+    idx = packed - rem_or_shift;
+    if (idx < 0) {
+      idx = idx + 3;
     }
-    __n = iVar4 >> 2;
-    __s = malloc(__n + 0x10);
-    memset(__s,0,__n + 0x10);
-    fVar9 = BITCAST(float, map[2]);
-    fVar12 = BITCAST(float, VCVT_U32_TO_F32(iVar11,(byte)(in_fpscr >> 0x16) & 3));
-    __s[3] = (ushort)iVar11;
-    *__s = (ushort)DAT_00049dec;
-    __s[1] = 1;
-    fVar10 = BITCAST(float, map[3]);
-    DAT_00049dec = DAT_00049dec + 1;
-    __s[4] = (ushort)(0.0 < fVar9 * 10.0) * (short)(int)(fVar9 * 10.0);
-    __s[2] = (ushort)iVar6;
-    fVar9 = BITCAST(float, map[4]);
-    fVar10 = (fVar12 - fVar10) * 10.0;
-    fVar12 = BITCAST(float, map[5]);
-    __s[5] = (ushort)(0.0 < fVar10) * (short)(int)fVar10;
-    __s[6] = (ushort)(0.0 < fVar9 * 10.0) * (short)(int)(fVar9 * 10.0);
-    __s[7] = (ushort)(0.0 < fVar12 * 10.0) * (short)(int)(fVar12 * 10.0);
-    puVar1 = __s + 8;
-    for (iVar11 = 0; iVar11 < (int)__n; iVar11 = iVar11 + 1) {
-      iVar6 = 0;
+    data_len = idx >> 2;
+    rec = malloc(data_len + 0x10);
+    memset(rec,0,data_len + 0x10);
+    f_a = BITCAST(float, map[2]);
+    f_c = BITCAST(float, VCVT_U32_TO_F32(height_or_i,(byte)(in_fpscr >> 0x16) & 3));
+    rec[3] = (ushort)height_or_i;
+    *rec = (ushort)g_map_log_seq;
+    rec[1] = 1;
+    f_b = BITCAST(float, map[3]);
+    g_map_log_seq = g_map_log_seq + 1;
+    rec[4] = (ushort)(0.0 < f_a * 10.0) * (short)(int)(f_a * 10.0);
+    rec[2] = (ushort)width_or_j;
+    f_a = BITCAST(float, map[4]);
+    f_b = (f_c - f_b) * 10.0;
+    f_c = BITCAST(float, map[5]);
+    rec[5] = (ushort)(0.0 < f_b) * (short)(int)f_b;
+    rec[6] = (ushort)(0.0 < f_a * 10.0) * (short)(int)(f_a * 10.0);
+    rec[7] = (ushort)(0.0 < f_c * 10.0) * (short)(int)(f_c * 10.0);
+    out = rec + 8;
+    for (height_or_i = 0; height_or_i < (int)data_len; height_or_i = height_or_i + 1) {
+      width_or_j = 0;
       do {
-        iVar4 = iVar6 + iVar11 * 4;
-        if (iVar4 < iVar5) {
-          local_24[iVar6] = *(byte *)((int)map + iVar4 + 0x1c);
+        idx = width_or_j + height_or_i * 4;
+        if (idx < cell_count) {
+          cells4[width_or_j] = *(byte *)((int)map + idx + 0x1c);
         }
         else {
-          local_24[iVar6] = 0;
+          cells4[width_or_j] = 0;
         }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 != 4);
-      pbVar7 = (byte *)((int)&uStack_28 + 3);
-      uVar3 = 0;
-      uVar2 = 6;
+        width_or_j = width_or_j + 1;
+      } while (width_or_j != 4);
+      cell = (byte *)((int)&map_spill + 3);
+      packed = 0;
+      rem_or_shift = 6;
       do {
-        pbVar7 = pbVar7 + 1;
-        if (*pbVar7 < 0x78) {
-          iVar6 = 1;
+        cell = cell + 1;
+        if (*cell < 0x78) {
+          width_or_j = 1;
         }
-        else if (*pbVar7 < 0x82) {
-          iVar6 = 3;
+        else if (*cell < 0x82) {
+          width_or_j = 3;
         }
         else {
-          iVar6 = 0;
+          width_or_j = 0;
         }
-        bVar8 = uVar2 != 0;
-        uVar3 = uVar3 | iVar6 << (uVar2 & 0xff) & 0xffU;
-        uVar2 = uVar2 - 2;
-      } while (bVar8);
-      *(char *)puVar1 = (char)uVar3;
-      puVar1 = (ushort *)((int)puVar1 + 1);
+        more = rem_or_shift != 0;
+        packed = packed | width_or_j << (rem_or_shift & 0xff) & 0xffU;
+        rem_or_shift = rem_or_shift - 2;
+      } while (more);
+      *(char *)out = (char)packed;
+      out = (ushort *)((int)out + 1);
     }
   }
-  if ((u_log_flag != '\0') && ((DAT_00049dec & 1) == 0)) {
-    __size = __n + 0x10;
-    puVar1 = malloc(__size);
-    memset(puVar1,0,__size);
-    *puVar1 = *__s << 8 | *__s >> 8;
-    puVar1[1] = __s[1] << 8 | __s[1] >> 8;
-    puVar1[2] = __s[2] << 8 | __s[2] >> 8;
-    puVar1[3] = __s[3] << 8 | __s[3] >> 8;
-    puVar1[4] = __s[4] << 8 | __s[4] >> 8;
-    puVar1[5] = __s[5] << 8 | __s[5] >> 8;
-    puVar1[6] = __s[6] << 8 | __s[6] >> 8;
-    puVar1[7] = __s[7] << 8 | __s[7] >> 8;
-    memcpy(puVar1 + 8,__s + 8,__n);
-    send_conversion_protocol(puVar1,__size,1);
-    free(puVar1);
+  if ((u_log_flag != '\0') && ((g_map_log_seq & 1) == 0)) {
+    be_size = data_len + 0x10;
+    out = malloc(be_size);
+    memset(out,0,be_size);
+    *out = *rec << 8 | *rec >> 8;
+    out[1] = rec[1] << 8 | rec[1] >> 8;
+    out[2] = rec[2] << 8 | rec[2] >> 8;
+    out[3] = rec[3] << 8 | rec[3] >> 8;
+    out[4] = rec[4] << 8 | rec[4] >> 8;
+    out[5] = rec[5] << 8 | rec[5] >> 8;
+    out[6] = rec[6] << 8 | rec[6] >> 8;
+    out[7] = rec[7] << 8 | rec[7] >> 8;
+    memcpy(out + 8,rec + 8,data_len);
+    send_conversion_protocol(out,be_size,1);
+    free(out);
   }
-  free(__s);
+  free(rec);
   return;
 }
-#undef uStack_28
-#undef local_24
+#undef map_spill
+#undef cells4
 
 /* ---- path_short_conversion_big @ 0x1c168 ---- */
-undefined4 path_short_conversion_big(ushort *param_1,ushort *param_2,int param_3)
+undefined4 path_short_conversion_big(ushort *src,ushort *dst,int extra_points)
 
 {
-  ushort uVar1;
-  ushort *puVar2;
-  ushort *puVar3;
-  int iVar4;
+  ushort count;
+  ushort *s;
+  ushort *d;
+  int i;
   
-  *param_2 = *param_1 << 8 | *param_1 >> 8;
-  param_2[1] = param_1[1] << 8 | param_1[1] >> 8;
-  param_2[2] = param_1[2] << 8 | param_1[2] >> 8;
-  uVar1 = param_1[2];
-  iVar4 = 0;
-  puVar2 = param_1 + 3;
-  puVar3 = param_2 + 3;
+  *dst = *src << 8 | *src >> 8;
+  dst[1] = src[1] << 8 | src[1] >> 8;
+  dst[2] = src[2] << 8 | src[2] >> 8;
+  count = src[2];
+  i = 0;
+  s = src + 3;
+  d = dst + 3;
   while( true ) {
-    if ((int)(param_3 + (uint)uVar1) <= iVar4) break;
-    iVar4 = iVar4 + 1;
-    *puVar3 = *puVar2 << 8 | *puVar2 >> 8;
-    puVar3[1] = puVar2[1] << 8 | puVar2[1] >> 8;
-    puVar2 = puVar2 + 2;
-    puVar3 = puVar3 + 2;
+    if ((int)(extra_points + (uint)count) <= i) break;
+    i = i + 1;
+    *d = *s << 8 | *s >> 8;
+    d[1] = s[1] << 8 | s[1] >> 8;
+    s = s + 2;
+    d = d + 2;
   }
   return 0;
 }
 
 /* ---- send_path_log @ 0x1c1bc ---- */
-undefined4 send_path_log(int *param_1)
+undefined4 send_path_log(int *path)
 
 {
-  float *pfVar1;
-  int iVar2;
-  undefined2 *__s;
-  char *__s_00;
-  int *piVar3;
-  void *__s_01;
-  undefined2 *puVar4;
-  int iVar5;
-  ushort uVar6;
-  size_t __size;
-  int iVar7;
-  float fVar8;
+  float *py;
+  int flags;
+  undefined2 *rec;
+  char *err_msg;
+  int *pt;
+  void *be_rec;
+  undefined2 *out;
+  int i;
+  ushort coord;
+  size_t rec_size;
+  int count;
+  float px;
   
-  iVar7 = *param_1;
-  if (iVar7 == DAT_00049df0) {
+  count = *path;
+  if (count == g_last_path_count) {
     return 1;
   }
-  __size = iVar7 * 4 + 10;
-  __s = malloc(__size);
-  if (__s == (undefined2 *)0x0) {
-    __s_00 = "send_path: malloc ERROR!";
+  rec_size = count * 4 + 10;
+  rec = malloc(rec_size);
+  if (rec == (undefined2 *)0x0) {
+    err_msg = "send_path: malloc ERROR!";
   }
   else {
-    memset(__s,0,__size);
-    iVar5 = 0;
-    piVar3 = param_1;
-    puVar4 = __s;
-    while (iVar5 != iVar7) {
-      pfVar1 = (float *)(piVar3 + 5);
-      iVar5 = iVar5 + 1;
-      fVar8 = BITCAST(float, piVar3[4]);
-      iVar2 = piVar3[6];
-      piVar3 = piVar3 + 3;
-      puVar4[3] = (short)(int)-(*pfVar1 * 20.0 * 10.0);
-      uVar6 = (ushort)(int)-(fVar8 * 20.0 * 10.0);
-      puVar4[4] = uVar6;
-      if ((char)iVar2 == '\x01') {
-        uVar6 = uVar6 & 0xfffe;
+    memset(rec,0,rec_size);
+    i = 0;
+    pt = path;
+    out = rec;
+    while (i != count) {
+      py = (float *)(pt + 5);
+      i = i + 1;
+      px = BITCAST(float, pt[4]);
+      flags = pt[6];
+      pt = pt + 3;
+      out[3] = (short)(int)-(*py * 20.0 * 10.0);
+      coord = (ushort)(int)-(px * 20.0 * 10.0);
+      out[4] = coord;
+      if ((char)flags == '\x01') {
+        coord = coord & 0xfffe;
       }
       else {
-        uVar6 = uVar6 | 1;
+        coord = coord | 1;
       }
-      puVar4[4] = uVar6;
-      puVar4 = puVar4 + 2;
+      out[4] = coord;
+      out = out + 2;
     }
-    fVar8 = BITCAST(float, param_1[2]);
-    __s[iVar7 * 2 + 4] = (ushort)(int)-(BITCAST(float, param_1[1]) * 20.0 * 10.0) | 1;
-    __s[iVar7 * 2 + 3] = (short)(int)-(fVar8 * 20.0 * 10.0);
-    *__s = (short)DAT_00049df4;
-    DAT_00049df4 = DAT_00049df4 + 1;
-    __s[1] = 4;
-    __s[2] = (short)(iVar5 + 1U);
-    if ((iVar5 + 1U & 0xffff) != 0) {
-      __s_01 = malloc(__size);
-      memset(__s_01,0,__size);
-      path_short_conversion_big(__s,__s_01,0);
-      send_conversion_protocol(__s_01,__size,2);
-      DAT_00049df0 = *param_1;
-      free(__s_01);
-      free(__s);
+    px = BITCAST(float, path[2]);
+    rec[count * 2 + 4] = (ushort)(int)-(BITCAST(float, path[1]) * 20.0 * 10.0) | 1;
+    rec[count * 2 + 3] = (short)(int)-(px * 20.0 * 10.0);
+    *rec = (short)g_path_log_seq;
+    g_path_log_seq = g_path_log_seq + 1;
+    rec[1] = 4;
+    rec[2] = (short)(i + 1U);
+    if ((i + 1U & 0xffff) != 0) {
+      be_rec = malloc(rec_size);
+      memset(be_rec,0,rec_size);
+      path_short_conversion_big(rec,be_rec,0);
+      send_conversion_protocol(be_rec,rec_size,2);
+      g_last_path_count = *path;
+      free(be_rec);
+      free(rec);
       return 0;
     }
-    __s_00 = "ERROR: send_path->num=0";
+    err_msg = "ERROR: send_path->num=0";
   }
-  puts(__s_00);
+  puts(err_msg);
   return 0xffffffff;
 }
 
 /* ---- sys_msg_trajectory_recieved @ 0x1c2f0 ---- */
-undefined4 sys_msg_trajectory_recieved(int *param_1)
+undefined4 sys_msg_trajectory_recieved(int *traj)
 
 {
-  undefined2 *__s;
-  char *__s_00;
-  int iVar1;
-  void *__s_01;
-  int iVar2;
-  undefined2 *puVar3;
-  float *pfVar4;
-  size_t __size;
-  uint uVar5;
-  float fVar6;
+  undefined2 *rec;
+  char *err_msg;
+  int count;
+  void *be_rec;
+  int i;
+  undefined2 *out;
+  float *pt;
+  size_t rec_size;
+  uint next_seq;
+  float px;
   
-  if (*param_1 == DAT_00049df8) {
+  if (*traj == g_last_traj_count) {
     return 1;
   }
-  __size = *param_1 * 4 + 6;
-  __s = malloc(__size);
-  if (__s == (undefined2 *)0x0) {
-    __s_00 = "send_path: malloc ERROR!";
-LAB_0001c310:
-    puts(__s_00);
+  rec_size = *traj * 4 + 6;
+  rec = malloc(rec_size);
+  if (rec == (undefined2 *)0x0) {
+    err_msg = "send_path: malloc ERROR!";
+fail:
+    puts(err_msg);
     return 0xffffffff;
   }
-  memset(__s,0,__size);
-  iVar1 = *param_1;
-  iVar2 = 0;
-  puVar3 = __s + 3;
-  pfVar4 = (float *)(param_1 + 1);
+  memset(rec,0,rec_size);
+  count = *traj;
+  i = 0;
+  out = rec + 3;
+  pt = (float *)(traj + 1);
   while( true ) {
-    if (iVar2 == iVar1) break;
-    iVar2 = iVar2 + 1;
-    fVar6 = *pfVar4;
-    *puVar3 = (short)(int)-(pfVar4[1] * 20.0 * 10.0);
-    puVar3[1] = (short)(int)-(fVar6 * 20.0 * 10.0);
-    puVar3 = puVar3 + 2;
-    pfVar4 = pfVar4 + 2;
+    if (i == count) break;
+    i = i + 1;
+    px = *pt;
+    *out = (short)(int)-(pt[1] * 20.0 * 10.0);
+    out[1] = (short)(int)-(px * 20.0 * 10.0);
+    out = out + 2;
+    pt = pt + 2;
   }
-  __s[2] = (short)iVar2;
-  uVar5 = DAT_00049dfc + 1;
-  *__s = (short)DAT_00049dfc;
-  DAT_00049dfc = uVar5;
-  __s[1] = 0;
-  if ((u_log_flag != '\0') && ((uVar5 & 1) == 0)) {
-    __s_01 = malloc(__size);
-    if (__s_01 == (void *)0x0) {
-      free(__s);
-      __s_00 = "send_big_path: malloc ERROR!";
-      goto LAB_0001c310;
+  rec[2] = (short)i;
+  next_seq = g_traj_log_seq + 1;
+  *rec = (short)g_traj_log_seq;
+  g_traj_log_seq = next_seq;
+  rec[1] = 0;
+  if ((u_log_flag != '\0') && ((next_seq & 1) == 0)) {
+    be_rec = malloc(rec_size);
+    if (be_rec == (void *)0x0) {
+      free(rec);
+      err_msg = "send_big_path: malloc ERROR!";
+      goto fail;
     }
-    memset(__s_01,0,__size);
-    path_short_conversion_big(__s,__s_01,0);
-    send_conversion_protocol(__s_01,__size,2);
-    DAT_00049df8 = *param_1;
-    free(__s_01);
+    memset(be_rec,0,rec_size);
+    path_short_conversion_big(rec,be_rec,0);
+    send_conversion_protocol(be_rec,rec_size,2);
+    g_last_traj_count = *traj;
+    free(be_rec);
   }
-  free(__s);
+  free(rec);
   return 0;
 }
 
@@ -432,267 +432,267 @@ LAB_0001c310:
 undefined4 sys_clear_navigation_recieved(void)
 
 {
-  undefined2 *__ptr;
-  char *__s;
-  undefined4 *__ptr_00;
+  undefined2 *rec;
+  char *err_msg;
+  undefined4 *be_rec;
   
-  __ptr = malloc(6);
-  if (__ptr == (undefined2 *)0x0) {
-    __s = "malloc error clear navi";
+  rec = malloc(6);
+  if (rec == (undefined2 *)0x0) {
+    err_msg = "malloc error clear navi";
   }
   else {
-    *__ptr = 0;
-    __ptr[1] = 3;
-    __ptr[2] = 0;
-    __ptr_00 = malloc(6);
-    if (__ptr_00 != (undefined4 *)0x0) {
-      *__ptr_00 = 0;
-      *(undefined2 *)(__ptr_00 + 1) = 0;
-      path_short_conversion_big(__ptr,__ptr_00,0);
-      send_conversion_protocol(__ptr_00,6,2);
-      free(__ptr_00);
-      free(__ptr);
+    *rec = 0;
+    rec[1] = 3;
+    rec[2] = 0;
+    be_rec = malloc(6);
+    if (be_rec != (undefined4 *)0x0) {
+      *be_rec = 0;
+      *(undefined2 *)(be_rec + 1) = 0;
+      path_short_conversion_big(rec,be_rec,0);
+      send_conversion_protocol(be_rec,6,2);
+      free(be_rec);
+      free(rec);
       return 0;
     }
-    free(__ptr);
-    __s = "send_big_path: malloc ERROR!";
+    free(rec);
+    err_msg = "send_big_path: malloc ERROR!";
   }
-  puts(__s);
+  puts(err_msg);
   return 0xffffffff;
 }
 
 /* ---- sys_msg_navigation_recieved @ 0x1c458 ---- */
-undefined4 sys_msg_navigation_recieved(int *param_1)
+undefined4 sys_msg_navigation_recieved(int *navi)
 
 {
-  undefined2 *__s;
-  char *__s_00;
-  float *pfVar1;
-  void *__s_01;
-  int iVar2;
-  undefined2 *puVar3;
-  int iVar4;
-  size_t __size;
-  float fVar5;
+  undefined2 *rec;
+  char *err_msg;
+  float *pt;
+  void *be_rec;
+  int count;
+  undefined2 *out;
+  int i;
+  size_t rec_size;
+  float py;
   
-  __size = *param_1 * 4 + 6;
-  __s = malloc(__size);
-  if (__s == (undefined2 *)0x0) {
-    __s_00 = "send_navi: malloc ERROR!";
+  rec_size = *navi * 4 + 6;
+  rec = malloc(rec_size);
+  if (rec == (undefined2 *)0x0) {
+    err_msg = "send_navi: malloc ERROR!";
   }
   else {
-    memset(__s,0,__size);
-    iVar2 = *param_1;
-    iVar4 = 0;
-    pfVar1 = (float *)(param_1 + 1);
-    puVar3 = __s + 3;
+    memset(rec,0,rec_size);
+    count = *navi;
+    i = 0;
+    pt = (float *)(navi + 1);
+    out = rec + 3;
     while( true ) {
-      if (iVar4 == iVar2) break;
-      iVar4 = iVar4 + 1;
-      fVar5 = pfVar1[1];
-      *puVar3 = (short)(int)(*pfVar1 * 20.0 * 10.0);
-      puVar3[1] = (short)(int)-(fVar5 * 20.0 * 10.0);
-      pfVar1 = pfVar1 + 2;
-      puVar3 = puVar3 + 2;
+      if (i == count) break;
+      i = i + 1;
+      py = pt[1];
+      *out = (short)(int)(*pt * 20.0 * 10.0);
+      out[1] = (short)(int)-(py * 20.0 * 10.0);
+      pt = pt + 2;
+      out = out + 2;
     }
-    __s[2] = (short)iVar4;
-    *__s = (short)DAT_00049e00;
-    DAT_00049e00 = DAT_00049e00 + 1;
-    __s[1] = 3;
-    __s_01 = malloc(__size);
-    if (__s_01 != (void *)0x0) {
-      memset(__s_01,0,__size);
-      path_short_conversion_big(__s,__s_01,0);
-      send_conversion_protocol(__s_01,__size,2);
-      free(__s_01);
-      free(__s);
+    rec[2] = (short)i;
+    *rec = (short)g_navi_log_seq;
+    g_navi_log_seq = g_navi_log_seq + 1;
+    rec[1] = 3;
+    be_rec = malloc(rec_size);
+    if (be_rec != (void *)0x0) {
+      memset(be_rec,0,rec_size);
+      path_short_conversion_big(rec,be_rec,0);
+      send_conversion_protocol(be_rec,rec_size,2);
+      free(be_rec);
+      free(rec);
       return 0;
     }
-    free(__s);
-    __s_00 = "send_big_path: malloc ERROR!";
+    free(rec);
+    err_msg = "send_big_path: malloc ERROR!";
   }
-  puts(__s_00);
+  puts(err_msg);
   return 0xffffffff;
 }
 
 /* ---- send_log_virtual_fobidden_wall @ 0x1c530 ---- */
-uint send_log_virtual_fobidden_wall(int *param_1,uint param_2)
+uint send_log_virtual_fobidden_wall(int *cfg,uint len)
 
 {
-  uint uVar1;
-  undefined1 *puVar2;
-  char *__s;
-  uint extraout_r0 = 0; /* register value undefined in the original */
-  float *pfVar3;
-  uint extraout_r0_00 = 0; /* register value undefined in the original */
-  uint va1;
-  int iVar4;
-  int iVar5;
-  undefined1 *puVar6;
-  int iVar7;
-  size_t sVar8;
-  int iVar9;
-  float fVar10;
-  float fVar11;
+  uint remaining;
+  undefined1 *rec;
+  char *err_msg;
+  uint ret_walls = 0; /* register value undefined in the original */
+  float *coords;
+  uint ret_zones = 0; /* register value undefined in the original */
+  uint needed;
+  int count;
+  int scaled;
+  undefined1 *out;
+  int wall_count;
+  size_t rec_size;
+  int zone_index;
+  float f_a;
+  float f_b;
   
-  if (param_2 < 4) {
-LAB_0001c53c:
-    printf("ERROR len: %d\n",param_2);
+  if (len < 4) {
+bad_len:
+    printf("ERROR len: %d\n",len);
     return 0xffffffff;
   }
-  iVar7 = *param_1;
-  iVar9 = iVar7 + 1;
-  va1 = iVar9 * 4;
-  if (param_2 < va1) {
-LAB_0001c55a:
-    printf("ERROR len: %d-%d\n",param_2,va1);
+  wall_count = *cfg;
+  zone_index = wall_count + 1;
+  needed = zone_index * 4;
+  if (len < needed) {
+bad_len2:
+    printf("ERROR len: %d-%d\n",len,needed);
     return 0xffffffff;
   }
-  uVar1 = param_2 + iVar9 * -4;
-  if (uVar1 < 4) goto LAB_0001c53c;
-  va1 = (param_1[iVar9] + 1) * 4;
-  if (uVar1 < va1) goto LAB_0001c55a;
-  if (iVar7 != 0) {
-    sVar8 = iVar7 * 8 + 1;
-    puVar2 = malloc(sVar8);
-    if (puVar2 == (undefined1 *)0x0) {
-      __s = "malloc error write_vwall robot_ctl_sync_vitual_wall";
-      goto LAB_0001c588;
+  remaining = len + zone_index * -4;
+  if (remaining < 4) goto bad_len;
+  needed = (cfg[zone_index] + 1) * 4;
+  if (remaining < needed) goto bad_len2;
+  if (wall_count != 0) {
+    rec_size = wall_count * 8 + 1;
+    rec = malloc(rec_size);
+    if (rec == (undefined1 *)0x0) {
+      err_msg = "malloc error write_vwall robot_ctl_sync_vitual_wall";
+      goto fail;
     }
-    iVar4 = *param_1;
-    *puVar2 = (char)iVar4;
-    pfVar3 = (float *)(param_1 + 2);
-    puVar6 = puVar2 + 1;
+    count = *cfg;
+    *rec = (char)count;
+    coords = (float *)(cfg + 2);
+    out = rec + 1;
     while( true ) {
-      if (pfVar3 + 5 == (float *)(param_1 + iVar4 * 5 + 7)) break;
-      fVar10 = pfVar3[1];
-      iVar5 = (short)(int)*pfVar3 * 10;
-      puVar6[1] = (char)iVar5;
-      fVar11 = pfVar3[2];
-      *puVar6 = (char)((uint)iVar5 >> 8);
-      iVar5 = (short)(int)fVar10 * 10;
-      puVar6[3] = (char)iVar5;
-      fVar10 = pfVar3[3];
-      puVar6[2] = (char)((uint)iVar5 >> 8);
-      iVar5 = (short)(int)fVar11 * 10;
-      puVar6[5] = (char)iVar5;
-      puVar6[4] = (char)((uint)iVar5 >> 8);
-      iVar5 = (short)(int)fVar10 * 10;
-      puVar6[7] = (char)iVar5;
-      puVar6[6] = (char)((uint)iVar5 >> 8);
-      pfVar3 = pfVar3 + 5;
-      puVar6 = puVar6 + 8;
+      if (coords + 5 == (float *)(cfg + count * 5 + 7)) break;
+      f_a = coords[1];
+      scaled = (short)(int)*coords * 10;
+      out[1] = (char)scaled;
+      f_b = coords[2];
+      *out = (char)((uint)scaled >> 8);
+      scaled = (short)(int)f_a * 10;
+      out[3] = (char)scaled;
+      f_a = coords[3];
+      out[2] = (char)((uint)scaled >> 8);
+      scaled = (short)(int)f_b * 10;
+      out[5] = (char)scaled;
+      out[4] = (char)((uint)scaled >> 8);
+      scaled = (short)(int)f_a * 10;
+      out[7] = (char)scaled;
+      out[6] = (char)((uint)scaled >> 8);
+      coords = coords + 5;
+      out = out + 8;
     }
-    send_conversion_protocol(puVar2,sVar8,3);
-    free(puVar2);
-    uVar1 = extraout_r0;
+    send_conversion_protocol(rec,rec_size,3);
+    free(rec);
+    remaining = ret_walls;
   }
-  if (param_1[iVar9] == 0) {
-    return uVar1;
+  if (cfg[zone_index] == 0) {
+    return remaining;
   }
-  sVar8 = param_1[iVar9] * 0x10 + 1;
-  puVar2 = malloc(sVar8);
-  if (puVar2 != (undefined1 *)0x0) {
-    iVar4 = param_1[iVar9];
-    *puVar2 = (char)iVar4;
-    pfVar3 = (float *)(param_1 + iVar7 + 3);
-    puVar6 = puVar2 + 1;
+  rec_size = cfg[zone_index] * 0x10 + 1;
+  rec = malloc(rec_size);
+  if (rec != (undefined1 *)0x0) {
+    count = cfg[zone_index];
+    *rec = (char)count;
+    coords = (float *)(cfg + wall_count + 3);
+    out = rec + 1;
     while( true ) {
-      if ((float *)(param_1 + iVar9 + iVar4 * 9 + 0xb) == pfVar3 + 9) break;
-      fVar10 = pfVar3[1];
-      iVar7 = (short)(int)*pfVar3 * 10;
-      puVar6[1] = (char)iVar7;
-      fVar11 = pfVar3[2];
-      *puVar6 = (char)((uint)iVar7 >> 8);
-      iVar7 = (short)(int)fVar10 * 10;
-      puVar6[3] = (char)iVar7;
-      fVar10 = pfVar3[3];
-      puVar6[2] = (char)((uint)iVar7 >> 8);
-      iVar7 = (short)(int)fVar11 * 10;
-      puVar6[5] = (char)iVar7;
-      fVar11 = pfVar3[4];
-      puVar6[4] = (char)((uint)iVar7 >> 8);
-      iVar7 = (short)(int)fVar10 * 10;
-      puVar6[7] = (char)iVar7;
-      fVar10 = pfVar3[5];
-      puVar6[6] = (char)((uint)iVar7 >> 8);
-      iVar7 = (short)(int)fVar11 * 10;
-      puVar6[9] = (char)iVar7;
-      fVar11 = pfVar3[6];
-      puVar6[8] = (char)((uint)iVar7 >> 8);
-      iVar7 = (short)(int)fVar10 * 10;
-      puVar6[0xb] = (char)iVar7;
-      fVar10 = pfVar3[7];
-      puVar6[10] = (char)((uint)iVar7 >> 8);
-      iVar7 = (short)(int)fVar11 * 10;
-      puVar6[0xd] = (char)iVar7;
-      puVar6[0xc] = (char)((uint)iVar7 >> 8);
-      iVar7 = (short)(int)fVar10 * 10;
-      puVar6[0xf] = (char)iVar7;
-      puVar6[0xe] = (char)((uint)iVar7 >> 8);
-      pfVar3 = pfVar3 + 9;
-      puVar6 = puVar6 + 0x10;
+      if ((float *)(cfg + zone_index + count * 9 + 0xb) == coords + 9) break;
+      f_a = coords[1];
+      wall_count = (short)(int)*coords * 10;
+      out[1] = (char)wall_count;
+      f_b = coords[2];
+      *out = (char)((uint)wall_count >> 8);
+      wall_count = (short)(int)f_a * 10;
+      out[3] = (char)wall_count;
+      f_a = coords[3];
+      out[2] = (char)((uint)wall_count >> 8);
+      wall_count = (short)(int)f_b * 10;
+      out[5] = (char)wall_count;
+      f_b = coords[4];
+      out[4] = (char)((uint)wall_count >> 8);
+      wall_count = (short)(int)f_a * 10;
+      out[7] = (char)wall_count;
+      f_a = coords[5];
+      out[6] = (char)((uint)wall_count >> 8);
+      wall_count = (short)(int)f_b * 10;
+      out[9] = (char)wall_count;
+      f_b = coords[6];
+      out[8] = (char)((uint)wall_count >> 8);
+      wall_count = (short)(int)f_a * 10;
+      out[0xb] = (char)wall_count;
+      f_a = coords[7];
+      out[10] = (char)((uint)wall_count >> 8);
+      wall_count = (short)(int)f_b * 10;
+      out[0xd] = (char)wall_count;
+      out[0xc] = (char)((uint)wall_count >> 8);
+      wall_count = (short)(int)f_a * 10;
+      out[0xf] = (char)wall_count;
+      out[0xe] = (char)((uint)wall_count >> 8);
+      coords = coords + 9;
+      out = out + 0x10;
     }
-    send_conversion_protocol(puVar2,sVar8,4);
-    free(puVar2);
-    return extraout_r0_00;
+    send_conversion_protocol(rec,rec_size,4);
+    free(rec);
+    return ret_zones;
   }
-  __s = "malloc error write_fb robot_ctl_sync_vitual_wall";
-LAB_0001c588:
-  puts(__s);
+  err_msg = "malloc error write_fb robot_ctl_sync_vitual_wall";
+fail:
+  puts(err_msg);
   return 0xffffffff;
 }
 
 /* ---- write_u_log @ 0x1c788 ---- */
-undefined4 write_u_log(int *param_1)
+undefined4 write_u_log(int *ulog)
 
 {
-  void *__ptr;
-  undefined4 extraout_r0 = 0; /* register value undefined in the original */
-  int iVar1;
+  void *tmp;
+  undefined4 ret = 0; /* register value undefined in the original */
+  int len;
   
-  iVar1 = *param_1;
-  __ptr = malloc(iVar1 + 1);
-  if (__ptr == (void *)0x0) {
+  len = *ulog;
+  tmp = malloc(len + 1);
+  if (tmp == (void *)0x0) {
     puts("u_data malloc error");
     return 0xffffffff;
   }
-  send_conversion_protocol(param_1 + 1,iVar1,6);
-  free(__ptr);
-  return extraout_r0 = 0; /* register value undefined in the original */
+  send_conversion_protocol(ulog + 1,len,6);
+  free(tmp);
+  return ret = 0; /* register value undefined in the original */
 }
 
 /* ---- send_log_room @ 0x1c7bc ---- */
-undefined4 send_log_room(int param_1,int param_2)
+undefined4 send_log_room(int room_count,int rooms)
 
 {
-  undefined1 *__ptr;
-  undefined4 extraout_r0 = 0; /* register value undefined in the original */
-  undefined4 *__dest;
-  undefined4 *puVar1;
-  void *__src;
-  size_t __size;
-  int iVar2;
+  undefined1 *rec;
+  undefined4 ret = 0; /* register value undefined in the original */
+  undefined4 *name_dst;
+  undefined4 *out;
+  void *name_src;
+  size_t rec_size;
+  int i;
   
-  __size = param_1 * 0x114 + 1;
-  __ptr = malloc(__size);
-  if (__ptr == (undefined1 *)0x0) {
+  rec_size = room_count * 0x114 + 1;
+  rec = malloc(rec_size);
+  if (rec == (undefined1 *)0x0) {
     puts("malloc send_room_data");
     return 0xffffffff;
   }
-  puVar1 = (undefined4 *)(__ptr + 1);
-  *__ptr = (char)param_1;
-  __src = (void *)(param_2 + 0x7c);
-  for (iVar2 = 0; iVar2 < param_1; iVar2 = iVar2 + 1) {
-    __dest = puVar1 + 5;
-    *puVar1 = *(undefined4 *)((int)__src + -0x7c);
-    *(char *)(puVar1 + 1) = (char)*(undefined4 *)((int)__src + -4);
-    puVar1 = puVar1 + 0x45;
-    memcpy(__dest,__src,0x100);
-    __src = (void *)((int)__src + 0x17c);
+  out = (undefined4 *)(rec + 1);
+  *rec = (char)room_count;
+  name_src = (void *)(rooms + 0x7c);
+  for (i = 0; i < room_count; i = i + 1) {
+    name_dst = out + 5;
+    *out = *(undefined4 *)((int)name_src + -0x7c);
+    *(char *)(out + 1) = (char)*(undefined4 *)((int)name_src + -4);
+    out = out + 0x45;
+    memcpy(name_dst,name_src,0x100);
+    name_src = (void *)((int)name_src + 0x17c);
   }
-  send_conversion_protocol(__ptr,__size,7);
-  free(__ptr);
-  return extraout_r0 = 0; /* register value undefined in the original */
+  send_conversion_protocol(rec,rec_size,7);
+  free(rec);
+  return ret = 0; /* register value undefined in the original */
 }
 

@@ -50,19 +50,19 @@ sys_timer_t * sys_timer_create(int interval_ms, void *callback)
 int sys_timer_start(sys_timer_t *t)
 
 {
-  int iVar1;
-  longlong lVar2;
-  struct itimerspec local_20;
+  int ret;
+  longlong divmod;
+  struct itimerspec its;
   
   if (t != (sys_timer_t *)0x0) {
-    iVar1 = t->interval_ms;
-    local_20.it_value.tv_sec = __aeabi_idiv(iVar1,1000);
-    lVar2 = __aeabi_idivmod(iVar1,1000);
-    local_20.it_interval.tv_sec = 0;
-    local_20.it_interval.tv_nsec = 0;
-    local_20.it_value.tv_nsec = (int)((ulonglong)lVar2 >> 0x20) * 1000000;
-    iVar1 = timer_settime(*(timer_t *)t->timerid,0,&local_20,(struct itimerspec *)0x0);
-    if (iVar1 != -1) {
+    ret = t->interval_ms;
+    its.it_value.tv_sec = __aeabi_idiv(ret,1000);
+    divmod = __aeabi_idivmod(ret,1000);
+    its.it_interval.tv_sec = 0;
+    its.it_interval.tv_nsec = 0;
+    its.it_value.tv_nsec = (int)((ulonglong)divmod >> 0x20) * 1000000;
+    ret = timer_settime(*(timer_t *)t->timerid,0,&its,(struct itimerspec *)0x0);
+    if (ret != -1) {
       t->running = 1;
       return 0;
     }
@@ -74,16 +74,16 @@ int sys_timer_start(sys_timer_t *t)
 int sys_timer_stop(sys_timer_t *t)
 
 {
-  int iVar1;
-  struct itimerspec local_20;
+  int ret;
+  struct itimerspec its;
   
   if (t != (sys_timer_t *)0x0) {
-    local_20.it_value.tv_sec = 0;
-    local_20.it_value.tv_nsec = 0;
-    local_20.it_interval.tv_sec = 0;
-    local_20.it_interval.tv_nsec = 0;
-    iVar1 = timer_settime(*(timer_t *)t->timerid,0,&local_20,(struct itimerspec *)0x0);
-    if (iVar1 != -1) {
+    its.it_value.tv_sec = 0;
+    its.it_value.tv_nsec = 0;
+    its.it_interval.tv_sec = 0;
+    its.it_interval.tv_nsec = 0;
+    ret = timer_settime(*(timer_t *)t->timerid,0,&its,(struct itimerspec *)0x0);
+    if (ret != -1) {
       t->running = 0;
       return 0;
     }
@@ -95,9 +95,9 @@ int sys_timer_stop(sys_timer_t *t)
 int sys_timer_delete(sys_timer_t *t)
 
 {
-  int iVar1;
+  int ret;
   
-  if ((t == (sys_timer_t *)0x0) || (iVar1 = timer_delete(*(timer_t *)t->timerid), iVar1 == -1)) {
+  if ((t == (sys_timer_t *)0x0) || (ret = timer_delete(*(timer_t *)t->timerid), ret == -1)) {
     return -1;
   }
   free(t);

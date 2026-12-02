@@ -4,408 +4,408 @@
 #include "decomp.h"
 
 /* ---- sys_shmfifo_create_ @ 0x26388 ---- */
-int * sys_shmfifo_create_(key_t param_1,size_t param_2)
+int * sys_shmfifo_create_(key_t key,size_t size)
 
 {
-  int *__ptr;
-  int iVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
+  int *fifo;
+  int shmid;
+  int *shm_hdr;
+  int blocks;
+  int mul_hi;
+  int block_size;
+  int stored_size;
+  int data_size;
   
-  __ptr = malloc(0x1c);
-  iVar1 = shmget(param_1,0,0);
-  if (iVar1 == -1) {
-    iVar1 = shmget(param_1,param_2,0x3b6);
-    if ((iVar1 != -1) && (piVar2 = shmat(iVar1,(void *)0x0,0), piVar2 != (int *)0x0)) {
-      iVar7 = param_2 - 0x14;
-      if (iVar7 < 0x8000) {
-        iVar5 = 1;
-        iVar3 = iVar7;
+  fifo = malloc(0x1c);
+  shmid = shmget(key,0,0);
+  if (shmid == -1) {
+    shmid = shmget(key,size,0x3b6);
+    if ((shmid != -1) && (shm_hdr = shmat(shmid,(void *)0x0,0), shm_hdr != (int *)0x0)) {
+      data_size = size - 0x14;
+      if (data_size < 0x8000) {
+        block_size = 1;
+        blocks = data_size;
       }
       else {
-        iVar5 = (int)(param_2 + 0x7fea) / 0x7fff;
-        iVar3 = __aeabi_idiv(iVar7,iVar5);
-        iVar7 = iVar3 * iVar5;
+        block_size = (int)(size + 0x7fea) / 0x7fff;
+        blocks = __aeabi_idiv(data_size,block_size);
+        data_size = blocks * block_size;
       }
-      __ptr[1] = (int)piVar2;
-      *piVar2 = iVar7;
-      piVar2[1] = iVar7;
-      piVar2[2] = 0;
-      piVar2[3] = 0;
-      piVar2[4] = 0;
-      __ptr[3] = iVar7 + -1 + (int)(piVar2 + 5);
-      __ptr[2] = (int)(piVar2 + 5);
-      __ptr[4] = 0;
-      *__ptr = iVar1;
-      __ptr[5] = iVar5;
-      iVar1 = sys_sem_array_create_(param_1,3);
-      __ptr[6] = iVar1;
-      sys_sem_array_init_(iVar1,0,1);
-      sys_sem_array_init_(__ptr[6],1,iVar3);
-      sys_sem_array_init_(__ptr[6],2,0);
-      return __ptr;
+      fifo[1] = (int)shm_hdr;
+      *shm_hdr = data_size;
+      shm_hdr[1] = data_size;
+      shm_hdr[2] = 0;
+      shm_hdr[3] = 0;
+      shm_hdr[4] = 0;
+      fifo[3] = data_size + -1 + (int)(shm_hdr + 5);
+      fifo[2] = (int)(shm_hdr + 5);
+      fifo[4] = 0;
+      *fifo = shmid;
+      fifo[5] = block_size;
+      shmid = sys_sem_array_create_(key,3);
+      fifo[6] = shmid;
+      sys_sem_array_init_(shmid,0,1);
+      sys_sem_array_init_(fifo[6],1,blocks);
+      sys_sem_array_init_(fifo[6],2,0);
+      return fifo;
     }
   }
   else {
-    piVar2 = shmat(iVar1,(void *)0x0,0);
-    if (piVar2 != (int *)0x0) {
-      iVar6 = *piVar2;
-      __ptr[1] = (int)piVar2;
-      iVar4 = 0;
-      __ptr[2] = (int)(piVar2 + 5);
-      iVar3 = iVar6 + -1;
-      iVar5 = (int)(piVar2 + 5) + iVar3;
-      iVar7 = iVar6;
-      if (0x7fff < iVar6) {
-        iVar7 = iVar6 + 0x7ffe;
-        iVar3 = -0x7ffefffd;
+    shm_hdr = shmat(shmid,(void *)0x0,0);
+    if (shm_hdr != (int *)0x0) {
+      stored_size = *shm_hdr;
+      fifo[1] = (int)shm_hdr;
+      mul_hi = 0;
+      fifo[2] = (int)(shm_hdr + 5);
+      blocks = stored_size + -1;
+      block_size = (int)(shm_hdr + 5) + blocks;
+      data_size = stored_size;
+      if (0x7fff < stored_size) {
+        data_size = stored_size + 0x7ffe;
+        blocks = -0x7ffefffd;
       }
-      __ptr[4] = 0;
-      if (0x7fff < iVar6) {
-        iVar4 = (int)((ulonglong)((longlong)iVar7 * (longlong)iVar3) >> 0x20);
+      fifo[4] = 0;
+      if (0x7fff < stored_size) {
+        mul_hi = (int)((ulonglong)((longlong)data_size * (longlong)blocks) >> 0x20);
       }
-      __ptr[3] = iVar5;
-      if (iVar6 < 0x8000) {
-        iVar7 = 1;
+      fifo[3] = block_size;
+      if (stored_size < 0x8000) {
+        data_size = 1;
       }
       else {
-        iVar5 = iVar7 >> 0x1f;
+        block_size = data_size >> 0x1f;
       }
-      *__ptr = iVar1;
-      if (0x7fff < iVar6) {
-        iVar7 = (iVar7 + iVar4 >> 0xe) - iVar5;
+      *fifo = shmid;
+      if (0x7fff < stored_size) {
+        data_size = (data_size + mul_hi >> 0xe) - block_size;
       }
-      __ptr[5] = iVar7;
-      iVar1 = sys_sem_array_get_(param_1,3);
-      __ptr[6] = iVar1;
-      return __ptr;
+      fifo[5] = data_size;
+      shmid = sys_sem_array_get_(key,3);
+      fifo[6] = shmid;
+      return fifo;
     }
   }
-  piVar2 = __errno_location();
-  strerror(*piVar2);
-  free(__ptr);
+  shm_hdr = __errno_location();
+  strerror(*shm_hdr);
+  free(fifo);
   return (int *)0x0;
 }
 
 /* ---- sys_shmfifo_destroy_ @ 0x264c8 ---- */
-void sys_shmfifo_destroy_(int *param_1)
+void sys_shmfifo_destroy_(int *fifo)
 
 {
-  if (param_1 == (int *)0x0) {
+  if (fifo == (int *)0x0) {
     return;
   }
-  shmdt((void *)param_1[1]);
-  shmctl(*param_1,0,(struct shmid_ds *)0x0);
-  sys_sem_array_delete_(param_1[6],3);
-  free(param_1);
+  shmdt((void *)fifo[1]);
+  shmctl(*fifo,0,(struct shmid_ds *)0x0);
+  sys_sem_array_delete_(fifo[6],3);
+  free(fifo);
   return;
 }
 
 /* ---- sys_shmfifo_write_ @ 0x264f0 ---- */
-undefined4 sys_shmfifo_write_(int param_1,void *param_2,uint param_3)
+undefined4 sys_shmfifo_write_(int fifo,void *data,uint len)
 
 {
-  int iVar1;
-  uint uVar2;
-  void *__dest;
-  undefined4 uVar3;
-  uint uVar4;
-  int b;
-  int iVar5;
-  uint *puVar6;
-  size_t __n;
-  int iVar7;
-  uint uVar8;
-  ulonglong uVar9;
+  int blocks;
+  uint write_offset;
+  void *dst;
+  undefined4 result;
+  uint free_bytes;
+  int block_size2;
+  int block_size;
+  uint *hdr;
+  size_t tail_len;
+  int record;
+  uint remaining;
+  ulonglong divmod;
   
-  if (param_2 == (void *)0x0 || param_1 == 0) {
-    uVar3 = 0xffffffff;
+  if (data == (void *)0x0 || fifo == 0) {
+    result = 0xffffffff;
   }
   else {
-    if ((0x800 < (int)param_3) || (**(uint **)(param_1 + 4) < param_3)) {
+    if ((0x800 < (int)len) || (**(uint **)(fifo + 4) < len)) {
       return 0xfffffffe;
     }
-    iVar5 = *(int *)(param_1 + 0x14);
-    iVar1 = __aeabi_idiv(iVar5 + param_3 + 0xb,iVar5);
-    sys_sem_array_wait_(*(undefined4 *)(param_1 + 0x18),1,(int)(short)iVar1);
-    sys_sem_array_wait_(*(undefined4 *)(param_1 + 0x18),0,1);
-    puVar6 = *(uint **)(param_1 + 4);
-    if (puVar6[4] != 0) {
-      uVar2 = __aeabi_uidiv(puVar6[4],*(uint *)(param_1 + 0x14));
-      sys_sem_array_wait_(*(undefined4 *)(param_1 + 0x18),1,(int)(short)uVar2);
-      puVar6 = *(uint **)(param_1 + 4);
-      puVar6[4] = 0;
+    block_size = *(int *)(fifo + 0x14);
+    blocks = __aeabi_idiv(block_size + len + 0xb,block_size);
+    sys_sem_array_wait_(*(undefined4 *)(fifo + 0x18),1,(int)(short)blocks);
+    sys_sem_array_wait_(*(undefined4 *)(fifo + 0x18),0,1);
+    hdr = *(uint **)(fifo + 4);
+    if (hdr[4] != 0) {
+      write_offset = __aeabi_uidiv(hdr[4],*(uint *)(fifo + 0x14));
+      sys_sem_array_wait_(*(undefined4 *)(fifo + 0x18),1,(int)(short)write_offset);
+      hdr = *(uint **)(fifo + 4);
+      hdr[4] = 0;
     }
-    uVar2 = puVar6[2];
-    iVar7 = *(int *)(param_1 + 8);
-    uVar4 = puVar6[1];
-    uVar8 = *puVar6;
-    *(undefined4 *)(iVar7 + uVar2) = 0x55aa5aa5;
-    iVar7 = iVar7 + uVar2;
-    uVar4 = uVar4 - iVar1 * iVar5;
-    *(undefined4 *)(iVar7 + 4) = 0;
-    puVar6[1] = uVar4;
-    uVar9 = __aeabi_uidivmod(uVar2 + iVar1 * iVar5,uVar8);
-    uVar2 = (uint)(uVar9 >> 0x20);
-    uVar8 = uVar8 - uVar2;
-    puVar6[2] = uVar2;
-    if (uVar8 < 0xd) {
-      b = *(int *)(param_1 + 0x14);
-      iVar5 = __aeabi_idiv(uVar8 + b + -1,b);
-      uVar2 = iVar5 * b;
-      puVar6[1] = uVar4 - uVar2;
-      puVar6[2] = uVar2 - uVar8;
-      puVar6[4] = uVar2;
-      sys_sem_array_signal_(*(undefined4 *)(param_1 + 0x18),2,(int)(short)iVar5);
+    write_offset = hdr[2];
+    record = *(int *)(fifo + 8);
+    free_bytes = hdr[1];
+    remaining = *hdr;
+    *(undefined4 *)(record + write_offset) = 0x55aa5aa5;
+    record = record + write_offset;
+    free_bytes = free_bytes - blocks * block_size;
+    *(undefined4 *)(record + 4) = 0;
+    hdr[1] = free_bytes;
+    divmod = __aeabi_uidivmod(write_offset + blocks * block_size,remaining);
+    write_offset = (uint)(divmod >> 0x20);
+    remaining = remaining - write_offset;
+    hdr[2] = write_offset;
+    if (remaining < 0xd) {
+      block_size2 = *(int *)(fifo + 0x14);
+      block_size = __aeabi_idiv(remaining + block_size2 + -1,block_size2);
+      write_offset = block_size * block_size2;
+      hdr[1] = free_bytes - write_offset;
+      hdr[2] = write_offset - remaining;
+      hdr[4] = write_offset;
+      sys_sem_array_signal_(*(undefined4 *)(fifo + 0x18),2,(int)(short)block_size);
     }
-    sys_sem_array_signal_(*(undefined4 *)(param_1 + 0x18),2,(int)(short)iVar1);
-    sys_sem_array_signal_(*(undefined4 *)(param_1 + 0x18),0,1);
-    __dest = (void *)(iVar7 + 0xc);
-    __n = (*(int *)(param_1 + 0xc) - (int)__dest) + 1;
-    if ((int)__n < (int)param_3) {
-      memcpy(__dest,param_2,__n);
-      memcpy(*(void **)(param_1 + 8),(void *)((int)param_2 + __n),param_3 - __n);
+    sys_sem_array_signal_(*(undefined4 *)(fifo + 0x18),2,(int)(short)blocks);
+    sys_sem_array_signal_(*(undefined4 *)(fifo + 0x18),0,1);
+    dst = (void *)(record + 0xc);
+    tail_len = (*(int *)(fifo + 0xc) - (int)dst) + 1;
+    if ((int)tail_len < (int)len) {
+      memcpy(dst,data,tail_len);
+      memcpy(*(void **)(fifo + 8),(void *)((int)data + tail_len),len - tail_len);
     }
     else {
-      memcpy(__dest,param_2,param_3);
+      memcpy(dst,data,len);
     }
-    uVar3 = 0;
-    *(uint *)(iVar7 + 8) = param_3;
-    *(undefined4 *)(iVar7 + 4) = 1;
+    result = 0;
+    *(uint *)(record + 8) = len;
+    *(undefined4 *)(record + 4) = 1;
   }
-  return uVar3;
+  return result;
 }
 
 /* ---- sys_shmfifo_read_ @ 0x26634 ---- */
-undefined4 sys_shmfifo_read_(int param_1,void *param_2,undefined4 *param_3)
+undefined4 sys_shmfifo_read_(int fifo,void *out,undefined4 *out_len)
 
 {
-  int iVar1;
-  uint uVar2;
-  void *__src;
-  int iVar3;
-  uint *puVar4;
-  size_t __n;
-  uint uVar5;
-  uint uVar6;
-  int iVar7;
-  ulonglong uVar8;
+  int blocks;
+  uint min_blocks;
+  void *src;
+  int record;
+  uint *hdr;
+  size_t tail_len;
+  uint remaining;
+  uint new_free;
+  int block_size;
+  ulonglong divmod;
   
-  if (param_1 == 0 || (param_3 == (undefined4 *)0x0 || param_2 == (void *)0x0)) {
+  if (fifo == 0 || (out_len == (undefined4 *)0x0 || out == (void *)0x0)) {
     return 0xffffffff;
   }
-  if (0 < *(int *)(param_1 + 0x10)) {
-    iVar1 = __aeabi_idiv(*(int *)(param_1 + 0x10),*(int *)(param_1 + 0x14));
-    sys_sem_array_wait_(*(undefined4 *)(param_1 + 0x18),2,(int)(short)iVar1);
-    *(undefined4 *)(param_1 + 0x10) = 0;
+  if (0 < *(int *)(fifo + 0x10)) {
+    blocks = __aeabi_idiv(*(int *)(fifo + 0x10),*(int *)(fifo + 0x14));
+    sys_sem_array_wait_(*(undefined4 *)(fifo + 0x18),2,(int)(short)blocks);
+    *(undefined4 *)(fifo + 0x10) = 0;
   }
-  uVar2 = __aeabi_uidiv(*(uint *)(param_1 + 0x14) + 0xb,*(uint *)(param_1 + 0x14));
-  sys_sem_array_wait_(*(undefined4 *)(param_1 + 0x18),2,(int)(short)uVar2);
-  iVar3 = *(int *)(param_1 + 8) + *(int *)(*(int *)(param_1 + 4) + 0xc);
-  iVar1 = *(int *)(iVar3 + 4);
-  while (iVar1 != 1) {
+  min_blocks = __aeabi_uidiv(*(uint *)(fifo + 0x14) + 0xb,*(uint *)(fifo + 0x14));
+  sys_sem_array_wait_(*(undefined4 *)(fifo + 0x18),2,(int)(short)min_blocks);
+  record = *(int *)(fifo + 8) + *(int *)(*(int *)(fifo + 4) + 0xc);
+  blocks = *(int *)(record + 4);
+  while (blocks != 1) {
     usleep(1000);
-    iVar1 = *(int *)(iVar3 + 4);
+    blocks = *(int *)(record + 4);
   }
-  iVar7 = *(int *)(param_1 + 0x14);
-  iVar1 = __aeabi_idiv(*(int *)(iVar3 + 8) + iVar7 + 0xb,iVar7);
-  sys_sem_array_wait_(*(undefined4 *)(param_1 + 0x18),2,(int)(short)((short)iVar1 - (short)uVar2));
-  __src = (void *)(iVar3 + 0xc);
-  __n = (*(int *)(param_1 + 0xc) - (int)__src) + 1;
-  if (__n < *(size_t *)(iVar3 + 8)) {
-    memcpy(param_2,__src,__n);
-    memcpy((void *)((int)param_2 + __n),*(void **)(param_1 + 8),*(int *)(iVar3 + 8) - __n);
+  block_size = *(int *)(fifo + 0x14);
+  blocks = __aeabi_idiv(*(int *)(record + 8) + block_size + 0xb,block_size);
+  sys_sem_array_wait_(*(undefined4 *)(fifo + 0x18),2,(int)(short)((short)blocks - (short)min_blocks));
+  src = (void *)(record + 0xc);
+  tail_len = (*(int *)(fifo + 0xc) - (int)src) + 1;
+  if (tail_len < *(size_t *)(record + 8)) {
+    memcpy(out,src,tail_len);
+    memcpy((void *)((int)out + tail_len),*(void **)(fifo + 8),*(int *)(record + 8) - tail_len);
   }
   else {
-    memcpy(param_2,__src,*(size_t *)(iVar3 + 8));
+    memcpy(out,src,*(size_t *)(record + 8));
   }
-  *param_3 = *(undefined4 *)(iVar3 + 8);
-  sys_sem_array_wait_(*(undefined4 *)(param_1 + 0x18),0,1);
-  puVar4 = *(uint **)(param_1 + 4);
-  uVar5 = *puVar4;
-  uVar6 = puVar4[1] + iVar1 * iVar7;
-  puVar4[1] = uVar6;
-  uVar8 = __aeabi_uidivmod(puVar4[3] + iVar1 * iVar7,uVar5);
-  uVar2 = (uint)(uVar8 >> 0x20);
-  uVar5 = uVar5 - uVar2;
-  puVar4[3] = uVar2;
-  if (uVar5 < 0xd) {
-    iVar7 = *(int *)(param_1 + 0x14);
-    iVar3 = __aeabi_idiv(uVar5 + iVar7 + -1,iVar7);
-    iVar7 = iVar3 * iVar7;
-    puVar4[1] = uVar6 + iVar7;
-    puVar4[3] = iVar7 - uVar5;
-    *(int *)(param_1 + 0x10) = iVar7;
-    sys_sem_array_signal_(*(undefined4 *)(param_1 + 0x18),1,(int)(short)iVar3);
+  *out_len = *(undefined4 *)(record + 8);
+  sys_sem_array_wait_(*(undefined4 *)(fifo + 0x18),0,1);
+  hdr = *(uint **)(fifo + 4);
+  remaining = *hdr;
+  new_free = hdr[1] + blocks * block_size;
+  hdr[1] = new_free;
+  divmod = __aeabi_uidivmod(hdr[3] + blocks * block_size,remaining);
+  min_blocks = (uint)(divmod >> 0x20);
+  remaining = remaining - min_blocks;
+  hdr[3] = min_blocks;
+  if (remaining < 0xd) {
+    block_size = *(int *)(fifo + 0x14);
+    record = __aeabi_idiv(remaining + block_size + -1,block_size);
+    block_size = record * block_size;
+    hdr[1] = new_free + block_size;
+    hdr[3] = block_size - remaining;
+    *(int *)(fifo + 0x10) = block_size;
+    sys_sem_array_signal_(*(undefined4 *)(fifo + 0x18),1,(int)(short)record);
   }
-  sys_sem_array_signal_(*(undefined4 *)(param_1 + 0x18),1,(int)(short)iVar1);
-  sys_sem_array_signal_(*(undefined4 *)(param_1 + 0x18),0,1);
+  sys_sem_array_signal_(*(undefined4 *)(fifo + 0x18),1,(int)(short)blocks);
+  sys_sem_array_signal_(*(undefined4 *)(fifo + 0x18),0,1);
   return 0;
 }
 
 /* ---- sys_shmfifo_get_total_ @ 0x26770 ---- */
-undefined4 sys_shmfifo_get_total_(int param_1)
+undefined4 sys_shmfifo_get_total_(int fifo)
 
 {
-  undefined4 uVar1;
+  undefined4 total;
   
-  uVar1 = 0;
-  if (param_1 != 0) {
-    uVar1 = **(undefined4 **)(param_1 + 4);
+  total = 0;
+  if (fifo != 0) {
+    total = **(undefined4 **)(fifo + 4);
   }
-  return uVar1;
+  return total;
 }
 
 /* ---- sys_shmfifo_get_free_ @ 0x26778 ---- */
-undefined4 sys_shmfifo_get_free_(int param_1)
+undefined4 sys_shmfifo_get_free_(int fifo)
 
 {
-  undefined4 uVar1;
+  undefined4 free_bytes;
   
-  uVar1 = 0;
-  if (param_1 != 0) {
-    sys_sem_array_wait_(*(undefined4 *)(param_1 + 0x18),0,1);
-    uVar1 = *(undefined4 *)(*(int *)(param_1 + 4) + 4);
-    sys_sem_array_signal_(*(undefined4 *)(param_1 + 0x18),0,1);
+  free_bytes = 0;
+  if (fifo != 0) {
+    sys_sem_array_wait_(*(undefined4 *)(fifo + 0x18),0,1);
+    free_bytes = *(undefined4 *)(*(int *)(fifo + 4) + 4);
+    sys_sem_array_signal_(*(undefined4 *)(fifo + 0x18),0,1);
   }
-  return uVar1;
+  return free_bytes;
 }
 
 /* ---- sys_shmfifo_clear_ @ 0x2679c ---- */
 int sys_shmfifo_clear_(void *fifo)
 
 {
-  uint uVar1;
-  uint b;
-  uint *puVar2;
+  uint total;
+  uint block_size;
+  uint *hdr;
   
   if (fifo == (void *)0x0) {
     return -1;
   }
   sys_sem_array_wait_(*(undefined4 *)((int)fifo + 0x18),0,1);
-  puVar2 = *(uint **)((int)fifo + 4);
-  b = *(uint *)((int)fifo + 0x14);
-  uVar1 = *puVar2;
-  puVar2[3] = 0;
-  puVar2[2] = 0;
-  puVar2[1] = uVar1;
-  puVar2[4] = 0;
+  hdr = *(uint **)((int)fifo + 4);
+  block_size = *(uint *)((int)fifo + 0x14);
+  total = *hdr;
+  hdr[3] = 0;
+  hdr[2] = 0;
+  hdr[1] = total;
+  hdr[4] = 0;
   *(undefined4 *)((int)fifo + 0x10) = 0;
-  uVar1 = __aeabi_uidiv(uVar1,b);
-  sys_sem_array_init_(*(undefined4 *)((int)fifo + 0x18),1,uVar1);
+  total = __aeabi_uidiv(total,block_size);
+  sys_sem_array_init_(*(undefined4 *)((int)fifo + 0x18),1,total);
   sys_sem_array_init_(*(undefined4 *)((int)fifo + 0x18),2,0);
   sys_sem_array_signal_(*(undefined4 *)((int)fifo + 0x18),0,1);
   return 0;
 }
 
 /* ---- sys_shmfifo_is_full @ 0x267ec ---- */
-uint sys_shmfifo_is_full(int param_1)
+uint sys_shmfifo_is_full(int fifo)
 
 {
-  if (param_1 == 0) {
+  if (fifo == 0) {
     return 0xffffffff;
   }
-  return (uint)(*(int *)(*(int *)(param_1 + 4) + 4) == 0);
+  return (uint)(*(int *)(*(int *)(fifo + 4) + 4) == 0);
 }
 
 /* ---- sys_shmfifo_is_empty_ @ 0x26800 ---- */
-uint sys_shmfifo_is_empty_(int param_1)
+uint sys_shmfifo_is_empty_(int fifo)
 
 {
-  if (param_1 == 0) {
+  if (fifo == 0) {
     return 0xffffffff;
   }
-  return (uint)((*(int **)(param_1 + 4))[1] == **(int **)(param_1 + 4));
+  return (uint)((*(int **)(fifo + 4))[1] == **(int **)(fifo + 4));
 }
 
 /* ---- sys_sem_create_ @ 0x26818 ---- */
-int sys_sem_create_(key_t param_1)
+int sys_sem_create_(key_t key)
 
 {
-  int iVar1;
+  int semid;
   
-  iVar1 = semget(param_1,1,0x7b6);
-  if (iVar1 == -1) {
+  semid = semget(key,1,0x7b6);
+  if (semid == -1) {
     perror("sem_creat");
     return -1;
   }
-  return iVar1;
+  return semid;
 }
 
 /* ---- sys_sem_get_ @ 0x26840 ---- */
-int sys_sem_get_(key_t param_1)
+int sys_sem_get_(key_t key)
 
 {
-  int iVar1;
+  int semid;
   
-  iVar1 = semget(param_1,0,0x1b6);
-  if (iVar1 == -1) {
+  semid = semget(key,0,0x1b6);
+  if (semid == -1) {
     perror("semget");
     return -1;
   }
-  return iVar1;
+  return semid;
 }
 
 /* ---- sys_sem_delete_ @ 0x26868 ---- */
-undefined4 sys_sem_delete_(int param_1)
+undefined4 sys_sem_delete_(int semid)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  int ret;
+  undefined4 result;
   
-  iVar1 = semctl(param_1,0,0);
-  if (iVar1 == -1) {
+  ret = semctl(semid,0,0);
+  if (ret == -1) {
     perror("semctl");
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
   else {
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
 
 /* ---- sys_sem_init_ @ 0x26890 ---- */
-undefined4 sys_sem_init_(int param_1,undefined4 param_2)
+undefined4 sys_sem_init_(int semid,undefined4 value)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  int ret;
+  undefined4 result;
   
-  iVar1 = semctl(param_1,0,0x10,param_2);
-  if (iVar1 == -1) {
+  ret = semctl(semid,0,0x10,value);
+  if (ret == -1) {
     perror("semctl");
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
   else {
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
 
 /* ---- sys_sem_get_value_ @ 0x268b8 ---- */
-void sys_sem_get_value_(int param_1)
+void sys_sem_get_value_(int semid)
 
 {
-  semctl(param_1,0,0xc);
+  semctl(semid,0,0xc);
   return;
 }
 
 /* ---- sys_sem_wait_ @ 0x268c4 ---- */
-void sys_sem_wait_(int param_1,short param_2)
+void sys_sem_wait_(int semid,short count)
 
 {
-  int iVar1;
-  struct sembuf local_10;
+  int ret;
+  struct sembuf op;
   
-  local_10.sem_op = -param_2;
-  local_10.sem_num = 0;
-  local_10.sem_flg = 0;
-  iVar1 = semop(param_1,&local_10,1);
-  if (iVar1 == -1) {
+  op.sem_op = -count;
+  op.sem_num = 0;
+  op.sem_flg = 0;
+  ret = semop(semid,&op,1);
+  if (ret == -1) {
     perror("semop");
     return;
   }
@@ -413,17 +413,17 @@ void sys_sem_wait_(int param_1,short param_2)
 }
 
 /* ---- sys_sem_signal_ @ 0x268f8 ---- */
-void sys_sem_signal_(int param_1,short param_2)
+void sys_sem_signal_(int semid,short count)
 
 {
-  int iVar1;
-  struct sembuf local_10 [2];
+  int ret;
+  struct sembuf op [2];
   
-  local_10[0].sem_num = 0;
-  local_10[0].sem_flg = 0;
-  local_10[0].sem_op = param_2;
-  iVar1 = semop(param_1,local_10,1);
-  if (iVar1 == -1) {
+  op[0].sem_num = 0;
+  op[0].sem_flg = 0;
+  op[0].sem_op = count;
+  ret = semop(semid,op,1);
+  if (ret == -1) {
     perror("semop");
     return;
   }
@@ -431,89 +431,89 @@ void sys_sem_signal_(int param_1,short param_2)
 }
 
 /* ---- sys_sem_array_create_ @ 0x26930 ---- */
-int sys_sem_array_create_(key_t param_1,int param_2)
+int sys_sem_array_create_(key_t key,int nsems)
 
 {
-  int iVar1;
+  int semid;
   
-  iVar1 = semget(param_1,param_2,0x7b6);
-  if (iVar1 == -1) {
+  semid = semget(key,nsems,0x7b6);
+  if (semid == -1) {
     perror("sem_creat");
     return -1;
   }
-  return iVar1;
+  return semid;
 }
 
 /* ---- sys_sem_array_get_ @ 0x26954 ---- */
-int sys_sem_array_get_(key_t param_1,int param_2)
+int sys_sem_array_get_(key_t key,int nsems)
 
 {
-  int iVar1;
+  int semid;
   
-  iVar1 = semget(param_1,param_2,0x1b6);
-  if (iVar1 == -1) {
+  semid = semget(key,nsems,0x1b6);
+  if (semid == -1) {
     perror("semget");
     return -1;
   }
-  return iVar1;
+  return semid;
 }
 
 /* ---- sys_sem_array_delete_ @ 0x26978 ---- */
-undefined4 sys_sem_array_delete_(int param_1,int param_2)
+undefined4 sys_sem_array_delete_(int semid,int nsems)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  int ret;
+  undefined4 result;
   
-  iVar1 = semctl(param_1,param_2,0);
-  if (iVar1 == -1) {
+  ret = semctl(semid,nsems,0);
+  if (ret == -1) {
     perror("semctl");
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
   else {
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
 
 /* ---- sys_sem_array_init_ @ 0x2699c ---- */
-undefined4 sys_sem_array_init_(int param_1,int param_2,undefined4 param_3)
+undefined4 sys_sem_array_init_(int semid,int semnum,undefined4 value)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  int ret;
+  undefined4 result;
   
-  iVar1 = semctl(param_1,param_2,0x10,param_3);
-  if (iVar1 == -1) {
+  ret = semctl(semid,semnum,0x10,value);
+  if (ret == -1) {
     perror("semctl");
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
   else {
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
 
 /* ---- sys_sem_array_get_value_ @ 0x269c4 ---- */
-void sys_sem_array_get_value_(int param_1,int param_2)
+void sys_sem_array_get_value_(int semid,int semnum)
 
 {
-  semctl(param_1,param_2,0xc,0);
+  semctl(semid,semnum,0xc,0);
   return;
 }
 
 /* ---- sys_sem_array_wait_ @ 0x269cc ---- */
-void sys_sem_array_wait_(int param_1,ushort param_2,short param_3)
+void sys_sem_array_wait_(int semid,ushort semnum,short count)
 
 {
-  int iVar1;
-  struct sembuf local_10;
+  int ret;
+  struct sembuf op;
   
-  local_10.sem_op = -param_3;
-  local_10.sem_flg = 0;
-  local_10.sem_num = param_2;
-  iVar1 = semop(param_1,&local_10,1);
-  if (iVar1 == -1) {
+  op.sem_op = -count;
+  op.sem_flg = 0;
+  op.sem_num = semnum;
+  ret = semop(semid,&op,1);
+  if (ret == -1) {
     perror("semop");
     return;
   }
@@ -521,17 +521,17 @@ void sys_sem_array_wait_(int param_1,ushort param_2,short param_3)
 }
 
 /* ---- sys_sem_array_signal_ @ 0x26a00 ---- */
-void sys_sem_array_signal_(int param_1,ushort param_2,short param_3)
+void sys_sem_array_signal_(int semid,ushort semnum,short count)
 
 {
-  int iVar1;
-  struct sembuf local_10 [2];
+  int ret;
+  struct sembuf op [2];
   
-  local_10[0].sem_flg = 0;
-  local_10[0].sem_num = param_2;
-  local_10[0].sem_op = param_3;
-  iVar1 = semop(param_1,local_10,1);
-  if (iVar1 == -1) {
+  op[0].sem_flg = 0;
+  op[0].sem_num = semnum;
+  op[0].sem_op = count;
+  ret = semop(semid,op,1);
+  if (ret == -1) {
     perror("semop");
     return;
   }

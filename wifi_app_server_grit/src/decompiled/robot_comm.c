@@ -7,323 +7,323 @@
 uchar packet_checksum(uchar *pkt)
 
 {
-  uchar *puVar1;
-  byte bVar2;
-  uint uVar3;
+  uchar *p;
+  byte sum;
+  uint len;
   
-  bVar2 = pkt[1];
-  uVar3 = (uint)bVar2;
-  if (uVar3 != 0) {
-    puVar1 = pkt + 1;
-    bVar2 = 0;
-    while (puVar1 != pkt + uVar3 + 1) {
-      puVar1 = puVar1 + 1;
-      bVar2 = bVar2 + *puVar1;
+  sum = pkt[1];
+  len = (uint)sum;
+  if (len != 0) {
+    p = pkt + 1;
+    sum = 0;
+    while (p != pkt + len + 1) {
+      p = p + 1;
+      sum = sum + *p;
     }
   }
-  return bVar2;
+  return sum;
 }
 
-/* ---- FUN_00017a50 @ 0x17a50 ---- */
-undefined4 FUN_00017a50(char *param_1,int param_2)
+/* ---- handle_am380_debug_request @ 0x17a50 ---- */
+undefined4 handle_am380_debug_request(char *payload,int payload_len)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  size_t sVar3;
-  int iVar4;
-  char *pcVar5;
+  char request_type;
+  undefined4 result;
+  size_t text_len;
+  int ret;
+  char *msg;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x110] __attribute__((aligned(8))) = {0};
-#define acStack_110 (*(char (*)[128])(gh_frame + 0x0))
-#define acStack_90 (*(char (*)[132])(gh_frame + 0x80))
+#define log_path (*(char (*)[128])(gh_frame + 0x0))
+#define kmsg_path (*(char (*)[132])(gh_frame + 0x80))
   
-  if ((param_1 == (char *)0x0) || (param_2 == 0)) {
-LAB_00017ab0:
-    uVar2 = 0xffffffff;
+  if ((payload == (char *)0x0) || (payload_len == 0)) {
+fail:
+    result = 0xffffffff;
   }
   else {
-    cVar1 = *param_1;
-    if (cVar1 == '\x03') {
-      sVar3 = strlen(param_1 + 1);
-      if (sVar3 == param_2 - 2U) {
-        sys_am380_log(param_1 + 1);
+    request_type = *payload;
+    if (request_type == '\x03') {
+      text_len = strlen(payload + 1);
+      if (text_len == payload_len - 2U) {
+        sys_am380_log(payload + 1);
       }
     }
     else {
-      if (cVar1 == '\x04') {
+      if (request_type == '\x04') {
         sys_log(1,"380 grab log");
-        iVar4 = sys_log_get(acStack_110,0x80);
-        if ((iVar4 == 0) && (iVar4 = access(acStack_110,4), iVar4 == 0)) {
-          sys_log(1,"get app server log: %s",acStack_110);
-          iVar4 = sys_kmsg_get(acStack_90,0x80);
-          if ((iVar4 != 0) || (iVar4 = access(acStack_90,4), iVar4 != 0)) {
-            pcVar5 = "get kernel msg ERROR";
-            goto LAB_00017aaa;
+        ret = sys_log_get(log_path,0x80);
+        if ((ret == 0) && (ret = access(log_path,4), ret == 0)) {
+          sys_log(1,"get app server log: %s",log_path);
+          ret = sys_kmsg_get(kmsg_path,0x80);
+          if ((ret != 0) || (ret = access(kmsg_path,4), ret != 0)) {
+            msg = "get kernel msg ERROR";
+            goto log_error;
           }
-          sys_log(1,"get kernel msg: %s",acStack_90);
-          iVar4 = access("/tmp/hoslam_log",4);
-          if (iVar4 == 0) {
-            pcVar5 = "rm -rf /tmp/hoslam_log/*";
+          sys_log(1,"get kernel msg: %s",kmsg_path);
+          ret = access("/tmp/hoslam_log",4);
+          if (ret == 0) {
+            msg = "rm -rf /tmp/hoslam_log/*";
           }
           else {
-            pcVar5 = "mkdir /tmp/hoslam_log";
+            msg = "mkdir /tmp/hoslam_log";
           }
-          sys_shell(pcVar5);
-          sys_shell("mv %s /tmp/hoslam_log",acStack_110);
-          sys_shell("mv %s /tmp/hoslam_log",acStack_90);
+          sys_shell(msg);
+          sys_shell("mv %s /tmp/hoslam_log",log_path);
+          sys_shell("mv %s /tmp/hoslam_log",kmsg_path);
           sys_shell("tar -c -C /tmp -f /tmp/hoslam_log.tar hoslam_log");
           sys_shell("rm -rf /tmp/hoslam_log");
-          iVar4 = access("/tmp/hoslam_log.tar.gz",4);
-          if (iVar4 == 0) {
+          ret = access("/tmp/hoslam_log.tar.gz",4);
+          if (ret == 0) {
             sys_shell("rm -rf /tmp/hoslam_log.tar.gz");
             sys_log(1,"rm /tmp/hoslam_log.tar.gz");
           }
           sys_shell("gzip /tmp/hoslam_log.tar");
-          strcpy(acStack_110,"/tmp/hoslam_log.tar.gz");
-          iVar4 = access(acStack_110,4);
-          if (iVar4 != 0) goto LAB_00017ab0;
-          wifi_app_msg_send(0xf8,(void *)0x80,acStack_110);
-          pcVar5 = "report 380log";
-          iVar4 = 1;
+          strcpy(log_path,"/tmp/hoslam_log.tar.gz");
+          ret = access(log_path,4);
+          if (ret != 0) goto fail;
+          wifi_app_msg_send(0xf8,(void *)0x80,log_path);
+          msg = "report 380log";
+          ret = 1;
         }
         else {
-          pcVar5 = "get log file ERROR";
-LAB_00017aaa:
-          iVar4 = 3;
+          msg = "get log file ERROR";
+log_error:
+          ret = 3;
         }
-        sys_log(iVar4,pcVar5);
-        goto LAB_00017ab0;
+        sys_log(ret,msg);
+        goto fail;
       }
-      if (cVar1 != '\x02') goto LAB_00017ab0;
+      if (request_type != '\x02') goto fail;
       sys_log(1,"380 request enter debug mode");
       sys_shell("/root/bin/startap");
       sys_shell("/root/bin/sshd.sh start");
     }
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
-#undef acStack_110
-#undef acStack_90
+#undef log_path
+#undef kmsg_path
 
-/* ---- FUN_00017bb4 @ 0x17bb4 ---- */
+/* ---- handle_hoslam_log_report @ 0x17bb4 ---- */
 /* float casts reviewed against disassembly: the float->int CAST is a double passed in r2:r3 */
 
-undefined4 FUN_00017bb4(int *param_1,uint param_2)
+undefined4 handle_hoslam_log_report(int *report,uint report_len)
 
 {
-  int iVar1;
-  char *pcVar2;
-  int *__name;
-  int *__name_00;
+  int ret;
+  char *msg;
+  int *hoslam_log_path2;
+  int *hoslam_log_path1;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x120] __attribute__((aligned(8))) = {0};
-#define local_11c (*(float *)(gh_frame + 0x4))
-#define local_118 (*(float *)(gh_frame + 0x8))
-#define local_114 (*(float *)(gh_frame + 0xc))
-#define acStack_110 (*(char (*)[128])(gh_frame + 0x10))
-#define acStack_90 (*(char (*)[128])(gh_frame + 0x90))
+#define gyro_kgtg (*(float *)(gh_frame + 0x4))
+#define laser_angle (*(float *)(gh_frame + 0x8))
+#define tof_offset (*(float *)(gh_frame + 0xc))
+#define log_path (*(char (*)[128])(gh_frame + 0x10))
+#define kmsg_path (*(char (*)[128])(gh_frame + 0x90))
   
-  read_cli_para_float_value(&local_11c,&local_118,&local_114);
-  sys_log(1,"gryo = %f, laser = %f, tof = %f",(double)local_11c,(double)local_118,(double)local_114);
-  if (param_2 < 0x104) {
-    sys_log(3,"ERROR len: %d",param_2);
+  read_cli_para_float_value(&gyro_kgtg,&laser_angle,&tof_offset);
+  sys_log(1,"gryo = %f, laser = %f, tof = %f",(double)gyro_kgtg,(double)laser_angle,(double)tof_offset);
+  if (report_len < 0x104) {
+    sys_log(3,"ERROR len: %d",report_len);
   }
   else {
-    if (*param_1 - 1U < 2) {
-      __name_00 = param_1 + 1;
-      __name = param_1 + 0x21;
-      sys_log(1,"recv hoslam log: %d %s %s",*param_1,__name_00,__name);
-      iVar1 = sys_log_get(acStack_110,0x80);
-      if ((iVar1 == 0) && (iVar1 = access(acStack_110,4), iVar1 == 0)) {
-        sys_log(1,"get app server log: %s",acStack_110);
-        iVar1 = sys_kmsg_get(acStack_90,0x80);
-        if ((iVar1 == 0) && (iVar1 = access(acStack_90,4), iVar1 == 0)) {
-          sys_log(1,"get kernel msg: %s",acStack_90);
-          iVar1 = access("/tmp/hoslam_log",4);
-          if (iVar1 == 0) {
-            pcVar2 = "rm -rf /tmp/hoslam_log/*";
+    if (*report - 1U < 2) {
+      hoslam_log_path1 = report + 1;
+      hoslam_log_path2 = report + 0x21;
+      sys_log(1,"recv hoslam log: %d %s %s",*report,hoslam_log_path1,hoslam_log_path2);
+      ret = sys_log_get(log_path,0x80);
+      if ((ret == 0) && (ret = access(log_path,4), ret == 0)) {
+        sys_log(1,"get app server log: %s",log_path);
+        ret = sys_kmsg_get(kmsg_path,0x80);
+        if ((ret == 0) && (ret = access(kmsg_path,4), ret == 0)) {
+          sys_log(1,"get kernel msg: %s",kmsg_path);
+          ret = access("/tmp/hoslam_log",4);
+          if (ret == 0) {
+            msg = "rm -rf /tmp/hoslam_log/*";
           }
           else {
-            pcVar2 = "mkdir /tmp/hoslam_log";
+            msg = "mkdir /tmp/hoslam_log";
           }
-          sys_shell(pcVar2);
-          sys_shell("mv %s /tmp/hoslam_log",acStack_110);
-          sys_shell("mv %s /tmp/hoslam_log",acStack_90);
-          iVar1 = access((char *)__name_00,4);
-          if (iVar1 == 0) {
-            sys_shell("mv %s /tmp/hoslam_log",__name_00);
+          sys_shell(msg);
+          sys_shell("mv %s /tmp/hoslam_log",log_path);
+          sys_shell("mv %s /tmp/hoslam_log",kmsg_path);
+          ret = access((char *)hoslam_log_path1,4);
+          if (ret == 0) {
+            sys_shell("mv %s /tmp/hoslam_log",hoslam_log_path1);
           }
-          iVar1 = access((char *)__name,4);
-          if (iVar1 == 0) {
-            sys_shell("mv %s /tmp/hoslam_log",__name);
+          ret = access((char *)hoslam_log_path2,4);
+          if (ret == 0) {
+            sys_shell("mv %s /tmp/hoslam_log",hoslam_log_path2);
           }
           sys_shell("tar -c -C /tmp -f /tmp/hoslam_log.tar hoslam_log");
           sys_shell("rm -rf /tmp/hoslam_log");
           sys_shell("gzip /tmp/hoslam_log.tar");
-          strcpy(acStack_110,"/tmp/hoslam_log.tar.gz");
-          iVar1 = access(acStack_110,4);
-          if (iVar1 == 0) {
-            wifi_app_msg_send(0xf6,(void *)0x80,acStack_110);
+          strcpy(log_path,"/tmp/hoslam_log.tar.gz");
+          ret = access(log_path,4);
+          if (ret == 0) {
+            wifi_app_msg_send(0xf6,(void *)0x80,log_path);
             sys_log(1,"report hoslam log");
             return 0;
           }
           return 0;
         }
-        pcVar2 = "get kernel msg ERROR";
+        msg = "get kernel msg ERROR";
       }
       else {
-        pcVar2 = "get log file ERROR";
+        msg = "get log file ERROR";
       }
     }
     else {
-      pcVar2 = "ERROR count";
+      msg = "ERROR count";
     }
-    sys_log(3,pcVar2);
+    sys_log(3,msg);
   }
   return 0xffffffff;
 }
-#undef local_11c
-#undef local_118
-#undef local_114
-#undef acStack_110
-#undef acStack_90
+#undef gyro_kgtg
+#undef laser_angle
+#undef tof_offset
+#undef log_path
+#undef kmsg_path
 
-/* ---- FUN_00017d44 @ 0x17d44 ---- */
-void FUN_00017d44(void)
+/* ---- wifi_fault_check_timer_cb @ 0x17d44 ---- */
+void wifi_fault_check_timer_cb(void)
 
 {
-  int iVar1;
+  int ret;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x28] __attribute__((aligned(8))) = {0};
-#define acStack_28 (*(char (*)[32])(gh_frame + 0x0))
+#define ip (*(char (*)[32])(gh_frame + 0x0))
   
-  if (DAT_000499f8 != (sys_timer_t *)0x0) {
-    memset(acStack_28,0,0x20);
-    iVar1 = sys_get_ip(acStack_28);
-    if ((iVar1 == -1) && (DAT_000499fc == 0)) {
+  if (g_wifi_fault_check_timer != (sys_timer_t *)0x0) {
+    memset(ip,0,0x20);
+    ret = sys_get_ip(ip);
+    if ((ret == -1) && (g_cpu_busy_state == 0)) {
       sys_log(1,"restart wifi ...");
       sys_shell("/root/etc/init.d/S60wifi restart");
       sys_shell("/root/etc/init.d/S61network restart");
       sys_shell("killall -9 udhcpc");
       sys_shell("udhcpc -i wlan0 -s /root/etc/udhcpc.script &");
     }
-    sys_timer_start(DAT_000499f8);
+    sys_timer_start(g_wifi_fault_check_timer);
     sys_log(1,"restart wifi fault check timer");
   }
   return;
 }
-#undef acStack_28
+#undef ip
 
-/* ---- FUN_00017db4 @ 0x17db4 ---- */
-void FUN_00017db4(void)
+/* ---- cpu_power_save_exit @ 0x17db4 ---- */
+void cpu_power_save_exit(void)
 
 {
-  if (DAT_00049a04 == 1) {
+  if (g_cpu_power_save == 1) {
     sys_shell("echo performance > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor");
-    DAT_00049a04 = 0;
+    g_cpu_power_save = 0;
     sys_log(1,"cpu power save exit");
     return;
   }
   return;
 }
 
-/* ---- FUN_00017de4 @ 0x17de4 ---- */
-void FUN_00017de4(void)
+/* ---- cpu_power_save_enter @ 0x17de4 ---- */
+void cpu_power_save_enter(void)
 
 {
-  if (DAT_00049a04 == 0) {
+  if (g_cpu_power_save == 0) {
     sys_shell("echo powersave > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor");
-    DAT_00049a04 = 1;
+    g_cpu_power_save = 1;
     sys_log(1,"cpu power save enter");
     return;
   }
   return;
 }
 
-/* ---- FUN_00017e10 @ 0x17e10 ---- */
-#define DAT_00049a00 (*(int *)G(0x49a00))
-void FUN_00017e10(void)
+/* ---- cpu_wakeup_timeout_cb @ 0x17e10 ---- */
+#define g_powersave_mode (*(int *)G(0x49a00))
+void cpu_wakeup_timeout_cb(void)
 
 {
-  if (DAT_00049a08 != (sys_timer_t *)0x0) {
+  if (g_cpu_wakeup_timer != (sys_timer_t *)0x0) {
     sys_log(1,"cpu wakeup timeout");
-    sys_timer_delete(DAT_00049a08);
-    DAT_00049a08 = (sys_timer_t *)0x0;
-    if (DAT_00049a00 - 2U < 2) {
-      FUN_00017de4();
+    sys_timer_delete(g_cpu_wakeup_timer);
+    g_cpu_wakeup_timer = (sys_timer_t *)0x0;
+    if (g_powersave_mode - 2U < 2) {
+      cpu_power_save_enter();
       return;
     }
   }
   return;
 }
-#undef DAT_00049a00
+#undef g_powersave_mode
 
-/* ---- FUN_00017e44 @ 0x17e44 ---- */
-undefined4 FUN_00017e44(int param_1)
+/* ---- handle_rooms_set_result @ 0x17e44 ---- */
+undefined4 handle_rooms_set_result(int result)
 
 {
-  sys_log(1,"recv rooms set result: %d",param_1);
-  if (param_1 == 0) {
+  sys_log(1,"recv rooms set result: %d",result);
+  if (result == 0) {
     send_msg_to_hoslam_app(0x2c,(void *)0x0,0);
     send_msg_to_hoslam_app(0x2d,(void *)0x0,0);
     send_msg_to_hoslam_app(0x10,(void *)0x0,0);
   }
   else {
-    wifi_app_msg_send_zone_operate_result(param_1);
+    wifi_app_msg_send_zone_operate_result(result);
   }
   return 0;
 }
 
 /* ---- get_clean_finish_flag @ 0x17e84 ---- */
-#define DAT_00049a0c (*(uchar *)G(0x49a0c))
+#define g_clean_finish_flag (*(uchar *)G(0x49a0c))
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 uchar get_clean_finish_flag(void)
 
 {
-  return DAT_00049a0c;
+  return g_clean_finish_flag;
 }
-#undef DAT_00049a0c
+#undef g_clean_finish_flag
 
 /* ---- set_clean_finish_flag @ 0x17e90 ---- */
-#define DAT_00049a0c (*(uchar *)G(0x49a0c))
+#define g_clean_finish_flag (*(uchar *)G(0x49a0c))
 void set_clean_finish_flag(uchar v)
 
 {
-  DAT_00049a0c = v;
+  g_clean_finish_flag = v;
   return;
 }
-#undef DAT_00049a0c
+#undef g_clean_finish_flag
 
 /* ---- get_clean_finish_state @ 0x17e9c ---- */
-#define DAT_00049a0d (*(uchar *)G(0x49a0d))
+#define g_clean_finish_state (*(uchar *)G(0x49a0d))
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 uchar get_clean_finish_state(void)
 
 {
-  return DAT_00049a0d;
+  return g_clean_finish_state;
 }
-#undef DAT_00049a0d
+#undef g_clean_finish_state
 
 /* ---- set_clean_finish_state @ 0x17ea8 ---- */
-#define DAT_00049a0d (*(uchar *)G(0x49a0d))
+#define g_clean_finish_state (*(uchar *)G(0x49a0d))
 void set_clean_finish_state(uchar v)
 
 {
-  DAT_00049a0d = v;
+  g_clean_finish_state = v;
   sys_log(1,"set_clean_finish_state = %d",(uint)v);
   return;
 }
-#undef DAT_00049a0d
+#undef g_clean_finish_state
 
 /* ---- robot_config_mutex_lock @ 0x17ec4 ---- */
 void robot_config_mutex_lock(void)
 
 {
-  pthread_mutex_lock((pthread_mutex_t *)&DAT_00049a10);
+  pthread_mutex_lock((pthread_mutex_t *)&g_robot_config_mutex);
   return;
 }
 
@@ -331,230 +331,230 @@ void robot_config_mutex_lock(void)
 void robot_config_mutex_unlock(void)
 
 {
-  pthread_mutex_unlock((pthread_mutex_t *)&DAT_00049a10);
+  pthread_mutex_unlock((pthread_mutex_t *)&g_robot_config_mutex);
   return;
 }
 
 /* ---- robot_start_remote_control @ 0x17edc ---- */
-#define DAT_00049a28 (*(int *)G(0x49a28))
-#define DAT_00049a2c (*(undefined4 *)G(0x49a2c))
-undefined4 robot_start_remote_control(int param_1)
+#define g_remote_control_active (*(int *)G(0x49a28))
+#define g_remote_control_last_cmd (*(undefined4 *)G(0x49a2c))
+undefined4 robot_start_remote_control(int direction)
 
 {
-  int iVar1;
-  sys_timer_t *t;
-  int iVar2;
-  undefined4 uVar3;
+  int zero;
+  sys_timer_t *timer;
+  int ret;
+  undefined4 result;
   
-  iVar1 = DAT_00049a28;
-  if (DAT_00049a28 == 0) {
-    uVar3 = 0;
-    if (param_1 != 4) {
-      t = sys_timer_create(200,robot_remote_control_tick);
-      if (t == (sys_timer_t *)0x0) {
+  zero = g_remote_control_active;
+  if (g_remote_control_active == 0) {
+    result = 0;
+    if (direction != 4) {
+      timer = sys_timer_create(200,robot_remote_control_tick);
+      if (timer == (sys_timer_t *)0x0) {
         sys_log(3,"sys_timer_create remote_control_timer ERROR");
       }
       else {
-        DAT_00049a2c = 0xffffffff;
-        DAT_00049a28 = 1;
-        DAT_00049a34 = iVar1;
-        DAT_00049a30 = param_1;
-        DAT_00049a38 = t;
-        iVar2 = sys_timer_start(t);
-        if (iVar2 != -1) {
+        g_remote_control_last_cmd = 0xffffffff;
+        g_remote_control_active = 1;
+        g_remote_control_idle_ticks = zero;
+        g_remote_control_cmd = direction;
+        g_remote_control_timer = timer;
+        ret = sys_timer_start(timer);
+        if (ret != -1) {
           sys_log(1,"remote control start");
           return 0;
         }
-        sys_timer_delete(t);
-        DAT_00049a38 = (sys_timer_t *)iVar1;
-        DAT_00049a34 = iVar1;
-        DAT_00049a2c = 0xffffffff;
-        DAT_00049a30 = -1;
-        DAT_00049a28 = iVar1;
+        sys_timer_delete(timer);
+        g_remote_control_timer = (sys_timer_t *)zero;
+        g_remote_control_idle_ticks = zero;
+        g_remote_control_last_cmd = 0xffffffff;
+        g_remote_control_cmd = -1;
+        g_remote_control_active = zero;
       }
-      uVar3 = 0xffffffff;
+      result = 0xffffffff;
     }
   }
   else {
-    uVar3 = 0;
-    DAT_00049a30 = param_1;
+    result = 0;
+    g_remote_control_cmd = direction;
   }
-  return uVar3;
+  return result;
 }
-#undef DAT_00049a28
-#undef DAT_00049a2c
+#undef g_remote_control_active
+#undef g_remote_control_last_cmd
 
 /* ---- send_packet @ 0x17f58 ---- */
 int send_packet(uchar cmd,void *data,uint len)
 
 {
-  uchar uVar1;
+  uchar checksum;
   
-  memset(&DAT_00049a3c,0,0x200);
-  DAT_00049a40 = 0xaa;
-  DAT_00049a41 = (char)len + '\x01';
-  DAT_00049a42 = cmd;
-  memcpy(&DAT_00049a43,data,len);
-  uVar1 = packet_checksum(&DAT_00049a40);
-  (&DAT_00049a43)[len] = uVar1;
-  DAT_00049a3c = (undefined1)(len + 4);
-  DAT_00049a3d = (undefined1)(len + 4 >> 8);
-  DAT_00049a3e = 0;
-  DAT_00049a3f = 0;
-  send_msg_to_hoslam_app(1,&DAT_00049a3c,len + 8);
+  memset(&g_hoslam_pkt_len_lo,0,0x200);
+  g_hoslam_pkt_header = 0xaa;
+  g_hoslam_pkt_length = (char)len + '\x01';
+  g_hoslam_pkt_cmd = cmd;
+  memcpy(&g_hoslam_pkt_data,data,len);
+  checksum = packet_checksum(&g_hoslam_pkt_header);
+  (&g_hoslam_pkt_data)[len] = checksum;
+  g_hoslam_pkt_len_lo = (undefined1)(len + 4);
+  g_hoslam_pkt_len_hi = (undefined1)(len + 4 >> 8);
+  g_hoslam_pkt_len_b2 = 0;
+  g_hoslam_pkt_len_b3 = 0;
+  send_msg_to_hoslam_app(1,&g_hoslam_pkt_len_lo,len + 8);
   return 0;
 }
 
 /* ---- robot_remote_control_tick @ 0x17fcc (hand-fixed) ---- */
-#define DAT_00049a28 (*(undefined4 *)G(0x49a28))
-#define DAT_00049a2c (*(int *)G(0x49a2c))
+#define g_remote_control_active (*(undefined4 *)G(0x49a28))
+#define g_remote_control_last_cmd (*(int *)G(0x49a2c))
 /* Timer callback driving remote control: re-sends the last direction command
  * (packet 0x21) every tick and stops after 20 ticks without a new command. */
 void robot_remote_control_tick(void)
 {
-  int cmd = DAT_00049a30;
+  int prev_cmd = g_remote_control_cmd;
   uchar pkt[2];
 
-  if (DAT_00049a30 == 4) {                 /* stop requested */
-    sys_timer_delete(DAT_00049a38);
-    DAT_00049a30 = -1;
-    DAT_00049a38 = NULL;
-    DAT_00049a34 = 0;
-    DAT_00049a28 = 0;
-    DAT_00049a2c = DAT_00049a30;
+  if (g_remote_control_cmd == 4) {                 /* stop requested */
+    sys_timer_delete(g_remote_control_timer);
+    g_remote_control_cmd = -1;
+    g_remote_control_timer = NULL;
+    g_remote_control_idle_ticks = 0;
+    g_remote_control_active = 0;
+    g_remote_control_last_cmd = g_remote_control_cmd;
     sys_log(1, "remote control stop");
     return;
   }
-  if (DAT_00049a30 == -1) {                /* no new command: repeat previous */
-    DAT_00049a34 = DAT_00049a34 + 1;
-    if (0x14 < DAT_00049a34) {
-      sys_timer_delete(DAT_00049a38);
-      DAT_00049a30 = cmd;
-      DAT_00049a38 = NULL;
-      DAT_00049a34 = 0;
-      DAT_00049a28 = 0;
-      DAT_00049a2c = DAT_00049a30;
+  if (g_remote_control_cmd == -1) {                /* no new command: repeat previous */
+    g_remote_control_idle_ticks = g_remote_control_idle_ticks + 1;
+    if (0x14 < g_remote_control_idle_ticks) {
+      sys_timer_delete(g_remote_control_timer);
+      g_remote_control_cmd = prev_cmd;
+      g_remote_control_timer = NULL;
+      g_remote_control_idle_ticks = 0;
+      g_remote_control_active = 0;
+      g_remote_control_last_cmd = g_remote_control_cmd;
       sys_log(1, "remote control timeout");
       return;
     }
     pkt[0] = 0x21;
-    pkt[1] = (uchar)DAT_00049a2c;
+    pkt[1] = (uchar)g_remote_control_last_cmd;
     send_packet(2, pkt, 2);
   } else {
     pkt[0] = 0x21;
-    pkt[1] = (uchar)DAT_00049a30;
+    pkt[1] = (uchar)g_remote_control_cmd;
     send_packet(2, pkt, 2);
-    DAT_00049a2c = cmd;
-    DAT_00049a30 = -1;
-    DAT_00049a34 = 0;
+    g_remote_control_last_cmd = prev_cmd;
+    g_remote_control_cmd = -1;
+    g_remote_control_idle_ticks = 0;
   }
-  sys_timer_start(DAT_00049a38);
+  sys_timer_start(g_remote_control_timer);
 }
-#undef DAT_00049a28
-#undef DAT_00049a2c
+#undef g_remote_control_active
+#undef g_remote_control_last_cmd
 
-/* ---- FUN_00018068 @ 0x18068 ---- */
-undefined4 FUN_00018068(void)
+/* ---- report_voice_version_to_hoslam @ 0x18068 ---- */
+undefined4 report_voice_version_to_hoslam(void)
 
 {
-  int iVar1;
+  int ret;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x498] __attribute__((aligned(8))) = {0};
-#define local_494 (*(byte *)(gh_frame + 0x4))
-#define local_493 (*(byte *)(gh_frame + 0x5))
-#define local_492 (*(byte *)(gh_frame + 0x6))
-#define local_491 (*(byte *)(gh_frame + 0x7))
-#define acStack_490 (*(char (*)[128])(gh_frame + 0x8))
-#define local_410 (*(byte *)(gh_frame + 0x88))
-#define local_40f (*(byte *)(gh_frame + 0x89))
-#define local_40e (*(byte *)(gh_frame + 0x8a))
-#define local_40d (*(byte *)(gh_frame + 0x8b))
+#define ver_major (*(byte *)(gh_frame + 0x4))
+#define ver_minor (*(byte *)(gh_frame + 0x5))
+#define ver_patch (*(byte *)(gh_frame + 0x6))
+#define ver_build (*(byte *)(gh_frame + 0x7))
+#define version_str (*(char (*)[128])(gh_frame + 0x8))
+#define pkt (*(byte *)(gh_frame + 0x88))
+#define pkt_minor (*(byte *)(gh_frame + 0x89))
+#define pkt_patch (*(byte *)(gh_frame + 0x8a))
+#define pkt_build (*(byte *)(gh_frame + 0x8b))
   
-  local_494 = 0;
-  local_493 = 0;
-  local_492 = 0;
-  local_491 = 0;
-  memset(acStack_490,0,0x80);
-  iVar1 = sys_cat_file("/root/voice/version",acStack_490,0x80);
-  if (iVar1 == 0) {
-    __isoc99_sscanf(acStack_490,"%d.%d.%d.%d",&local_494,&local_493,&local_492,&local_491);
-    sys_log(1,"get voice version: %d.%d.%d.%d",(uint)local_494,(uint)local_493,(uint)local_492,
-            (uint)local_491);
+  ver_major = 0;
+  ver_minor = 0;
+  ver_patch = 0;
+  ver_build = 0;
+  memset(version_str,0,0x80);
+  ret = sys_cat_file("/root/voice/version",version_str,0x80);
+  if (ret == 0) {
+    __isoc99_sscanf(version_str,"%d.%d.%d.%d",&ver_major,&ver_minor,&ver_patch,&ver_build);
+    sys_log(1,"get voice version: %d.%d.%d.%d",(uint)ver_major,(uint)ver_minor,(uint)ver_patch,
+            (uint)ver_build);
   }
   else {
     sys_log(3,"cat voice version failed");
   }
-  memset(&local_410,0,0x400);
-  local_410 = local_494;
-  local_40f = local_493;
-  local_40e = local_492;
-  local_40d = local_491;
-  send_packet('!',&local_410,4);
+  memset(&pkt,0,0x400);
+  pkt = ver_major;
+  pkt_minor = ver_minor;
+  pkt_patch = ver_patch;
+  pkt_build = ver_build;
+  send_packet('!',&pkt,4);
   return 0;
 }
-#undef local_494
-#undef local_493
-#undef local_492
-#undef local_491
-#undef acStack_490
-#undef local_410
-#undef local_40f
-#undef local_40e
-#undef local_40d
+#undef ver_major
+#undef ver_minor
+#undef ver_patch
+#undef ver_build
+#undef version_str
+#undef pkt
+#undef pkt_minor
+#undef pkt_patch
+#undef pkt_build
 
 /* ---- report_wifi_state @ 0x18118 ---- */
-#define DAT_00049c3c (*(int *)G(0x49c3c))
+#define g_wifi_config_in_progress (*(int *)G(0x49c3c))
 void report_wifi_state(int state)
 
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x408] __attribute__((aligned(8))) = {0};
-#define local_408 (*(undefined1 *)(gh_frame + 0x0))
-#define local_407 (*(undefined1 *)(gh_frame + 0x1))
-#define local_406 (*(undefined1 *)(gh_frame + 0x2))
+#define pkt (*(undefined1 *)(gh_frame + 0x0))
+#define pkt_state (*(undefined1 *)(gh_frame + 0x1))
+#define pkt_fault (*(undefined1 *)(gh_frame + 0x2))
   
-  memset(&local_408,0,0x400);
+  memset(&pkt,0,0x400);
   switch(state) {
   case 2:
-    local_408 = 1;
-    DAT_00049c3c = 1;
-    goto LAB_0001814a;
+    pkt = 1;
+    g_wifi_config_in_progress = 1;
+    goto send;
   case 3:
-    if (DAT_00049c3c == 0) goto LAB_0001814a;
-    local_408 = 1;
+    if (g_wifi_config_in_progress == 0) goto send;
+    pkt = 1;
     break;
   case 4:
-    if (DAT_00049c3c != 0) {
+    if (g_wifi_config_in_progress != 0) {
       return;
     }
     break;
   case 5:
-    local_407 = 1;
-    if (DAT_00049c3c != 0) {
-      DAT_00049c3c = 0;
-      goto LAB_0001813e;
+    pkt_state = 1;
+    if (g_wifi_config_in_progress != 0) {
+      g_wifi_config_in_progress = 0;
+      goto set_connected;
     }
-    goto LAB_00018142;
+    goto set_fault;
   case 6:
-    local_407 = 0xff;
-LAB_0001813e:
-    local_408 = local_407;
-LAB_00018142:
-    local_406 = local_407;
-    goto LAB_0001814a;
+    pkt_state = 0xff;
+set_connected:
+    pkt = pkt_state;
+set_fault:
+    pkt_fault = pkt_state;
+    goto send;
   default:
     sys_log(3,"unkown wifi state: %d",state);
     return;
   }
-  local_407 = 1;
-LAB_0001814a:
-  send_packet('\x05',&local_408,3);
+  pkt_state = 1;
+send:
+  send_packet('\x05',&pkt,3);
   return;
 }
-#undef local_408
-#undef local_407
-#undef local_406
-#undef DAT_00049c3c
+#undef pkt
+#undef pkt_state
+#undef pkt_fault
+#undef g_wifi_config_in_progress
 
 /* ---- robot_start_fullgo @ 0x181b4 (hand-fixed) ---- */
 void robot_start_fullgo(void)
@@ -576,81 +576,81 @@ void inform_voice_play_complete(uchar v)
 }
 
 /* ---- inform_wifi_state @ 0x18208 ---- */
-#define DAT_00049a00 (*(int *)G(0x49a00))
+#define g_powersave_mode (*(int *)G(0x49a00))
 int inform_wifi_state(int state)
 
 {
-  if (DAT_00049a00 == 0) {
+  if (g_powersave_mode == 0) {
     report_wifi_state(state);
   }
   return 0;
 }
-#undef DAT_00049a00
+#undef g_powersave_mode
 
 /* ---- wifi_fault_check @ 0x1821c ---- */
-undefined4 wifi_fault_check(int param_1)
+undefined4 wifi_fault_check(int wifi_state)
 
 {
-  int iVar1;
-  sys_timer_t *psVar2;
+  int ret;
+  sys_timer_t *timer;
   char *fmt;
-  undefined4 uVar3;
+  undefined4 result;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x30] __attribute__((aligned(8))) = {0};
-#define auStack_30 (*(undefined1 (*)[32])(gh_frame + 0x0))
+#define mac (*(undefined1 (*)[32])(gh_frame + 0x0))
   
-  psVar2 = DAT_00049c40;
-  if (DAT_00049c40 == (sys_timer_t *)0x0) {
-    iVar1 = sys_get_mac(auStack_30,0x20);
-    if (iVar1 < 1) {
+  timer = g_wifi_fault_timer_started;
+  if (g_wifi_fault_timer_started == (sys_timer_t *)0x0) {
+    ret = sys_get_mac(mac,0x20);
+    if (ret < 1) {
       sys_log(3,"inform_wifi_state: wifi FAULT");
-      uVar3 = 1;
+      result = 1;
       inform_wifi_state(6);
-      DAT_00049c40 = (sys_timer_t *)0x1;
+      g_wifi_fault_timer_started = (sys_timer_t *)0x1;
     }
     else {
-      uVar3 = 0;
-      if (param_1 != 0) {
-        if (param_1 == 4) {
-          if (DAT_000499f8 != (sys_timer_t *)0x0) {
+      result = 0;
+      if (wifi_state != 0) {
+        if (wifi_state == 4) {
+          if (g_wifi_fault_check_timer != (sys_timer_t *)0x0) {
             return 0;
           }
-          psVar2 = sys_timer_create(30000,FUN_00017d44);
-          if (psVar2 != (sys_timer_t *)0x0) {
-            iVar1 = sys_timer_start(psVar2);
-            if (iVar1 == -1) {
-              sys_timer_delete(psVar2);
+          timer = sys_timer_create(30000,wifi_fault_check_timer_cb);
+          if (timer != (sys_timer_t *)0x0) {
+            ret = sys_timer_start(timer);
+            if (ret == -1) {
+              sys_timer_delete(timer);
               return 0;
             }
             sys_log(1,"start wifi fault check timer");
-            DAT_000499f8 = psVar2;
+            g_wifi_fault_check_timer = timer;
             return 0;
           }
           fmt = "sys_timer_create wifi_check_timer ERROR";
-          iVar1 = 3;
+          ret = 3;
         }
         else {
-          if (param_1 != 5) {
+          if (wifi_state != 5) {
             return 0;
           }
-          if (DAT_000499f8 == (sys_timer_t *)0x0) {
+          if (g_wifi_fault_check_timer == (sys_timer_t *)0x0) {
             return 0;
           }
-          sys_timer_delete(DAT_000499f8);
-          DAT_000499f8 = psVar2;
-          iVar1 = 1;
+          sys_timer_delete(g_wifi_fault_check_timer);
+          g_wifi_fault_check_timer = timer;
+          ret = 1;
           fmt = "stop wifi fault check timer";
         }
-        sys_log(iVar1,fmt);
+        sys_log(ret,fmt);
       }
     }
   }
   else {
-    uVar3 = 1;
+    result = 1;
   }
-  return uVar3;
+  return result;
 }
-#undef auStack_30
+#undef mac
 
 /* ---- inform_upgrade_state @ 0x182c8 ---- */
 void inform_upgrade_state(uchar v)
@@ -658,12 +658,12 @@ void inform_upgrade_state(uchar v)
 {
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x10] __attribute__((aligned(8))) = {0};
-#define local_9 (*(undefined1 (*)[5])(gh_frame + 0x7))
+#define pkt (*(undefined1 (*)[5])(gh_frame + 0x7))
   
-  send_packet('\v',local_9,1);
+  send_packet('\v',pkt,1);
   return;
 }
-#undef local_9
+#undef pkt
 
 /* ---- inform_grit_factory_mode @ 0x182de (hand-fixed) ---- */
 void inform_grit_factory_mode(uchar v)
@@ -676,7 +676,7 @@ void inform_grit_factory_mode(uchar v)
 }
 
 /* ---- report_robot_state @ 0x182fc ---- */
-#define DAT_00049c44 (*(undefined4 *)G(0x49c44))
+#define g_sysinfo_state (*(undefined4 *)G(0x49c44))
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void report_robot_state(void)
@@ -685,356 +685,356 @@ void report_robot_state(void)
   if (system_info_init == 0) {
     sys_log(2,"report robot state with init state");
   }
-  wifi_app_msg_send(6,(void *)0x64,&DAT_00049c44);
+  wifi_app_msg_send(6,(void *)0x64,&g_sysinfo_state);
   return;
 }
-#undef DAT_00049c44
+#undef g_sysinfo_state
 
 /* ---- fwversion_get @ 0x18328 ---- */
 void fwversion_get(void)
 
 {
-  int iVar1;
+  int ret;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x30] __attribute__((aligned(8))) = {0};
-#define local_2b (*(byte *)(gh_frame + 0x5))
-#define local_2a (*(byte *)(gh_frame + 0x6))
-#define local_29 (*(byte *)(gh_frame + 0x7))
-#define acStack_28 (*(char (*)[32])(gh_frame + 0x8))
+#define ver_major (*(byte *)(gh_frame + 0x5))
+#define ver_minor (*(byte *)(gh_frame + 0x6))
+#define ver_patch (*(byte *)(gh_frame + 0x7))
+#define version_str (*(char (*)[32])(gh_frame + 0x8))
   
-  iVar1 = access("/root/fwversion",4);
-  if (iVar1 == 0) {
-    iVar1 = sys_cat_file("/root/fwversion",acStack_28,0x20);
-    if (iVar1 == 0) {
-      __isoc99_sscanf(acStack_28,"%d.%d.%d",&local_2b,&local_2a,&local_29);
-      sprintf(&DAT_00049ca8,"%d.%02d.%02d",(uint)local_2b,(uint)local_2a,(uint)local_29);
-      sys_log(1,"get fwversion: %s",&DAT_00049ca8);
+  ret = access("/root/fwversion",4);
+  if (ret == 0) {
+    ret = sys_cat_file("/root/fwversion",version_str,0x20);
+    if (ret == 0) {
+      __isoc99_sscanf(version_str,"%d.%d.%d",&ver_major,&ver_minor,&ver_patch);
+      sprintf(&g_fw_version,"%d.%02d.%02d",(uint)ver_major,(uint)ver_minor,(uint)ver_patch);
+      sys_log(1,"get fwversion: %s",&g_fw_version);
     }
     else {
-      DAT_00049ca8 = 0;
+      g_fw_version = 0;
       sys_log(3,"get fwversion FAILED");
     }
   }
   else {
-    DAT_00049ca8 = 0;
+    g_fw_version = 0;
   }
   return;
 }
-#undef local_2b
-#undef local_2a
-#undef local_29
-#undef acStack_28
+#undef ver_major
+#undef ver_minor
+#undef ver_patch
+#undef version_str
 
 /* ---- report_firmware_version @ 0x183b4 ---- */
 void report_firmware_version(void)
 
 {
-  void *arg1;
-  undefined *arg2;
+  void *len;
+  undefined *version;
   
-  arg2 = &DAT_00049c78;
-  if (DAT_00049ca8 == '\0') {
-    arg1 = (void *)0x28;
+  version = &g_default_fw_version;
+  if (g_fw_version == '\0') {
+    len = (void *)0x28;
   }
   else {
-    arg2 = &DAT_00049ca8;
-    arg1 = (void *)0x20;
+    version = &g_fw_version;
+    len = (void *)0x20;
   }
-  wifi_app_msg_send(4,arg1,arg2);
+  wifi_app_msg_send(4,len,version);
   return;
 }
 
 /* ---- is_allow_to_upgrade @ 0x183d8 ---- */
-#define DAT_00049c44 (*(int *)G(0x49c44))
+#define g_sysinfo_state (*(int *)G(0x49c44))
 undefined4 is_allow_to_upgrade(void)
 
 {
-  int iVar1;
+  int free_bytes;
   char *fmt;
   
-  iVar1 = sys_get_mem_free();
-  if (iVar1 < 0xa00000) {
-    sys_log(2,"out of memory, can not upgrade, mem_free: %d Byte",iVar1);
+  free_bytes = sys_get_mem_free();
+  if (free_bytes < 0xa00000) {
+    sys_log(2,"out of memory, can not upgrade, mem_free: %d Byte",free_bytes);
     return 0xffffffff;
   }
-  iVar1 = sys_get_firmware_partition_free();
-  if (iVar1 < 1) {
-    iVar1 = sys_get_disk_free();
-    if (iVar1 < 0x600000) {
+  free_bytes = sys_get_firmware_partition_free();
+  if (free_bytes < 1) {
+    free_bytes = sys_get_disk_free();
+    if (free_bytes < 0x600000) {
       fmt = "out of disk space, can not upgrade, disk_free: %d Byte";
-      goto LAB_00018404;
+      goto log_no_space;
     }
   }
-  else if (iVar1 < 0x400000) {
+  else if (free_bytes < 0x400000) {
     fmt = "out of flash space, can not upgrade, firmware partition free: %d Byte";
-LAB_00018404:
-    sys_log(2,fmt,iVar1);
+log_no_space:
+    sys_log(2,fmt,free_bytes);
     return 0xfffffffe;
   }
-  if (DAT_00049c50 != 0) {
-    if (DAT_00049c44 - 1U < 2) {
-      if (0x1d < DAT_00049c50) {
+  if (g_sysinfo_battery != 0) {
+    if (g_sysinfo_state - 1U < 2) {
+      if (0x1d < g_sysinfo_battery) {
         return 1;
       }
     }
-    else if (DAT_00049c44 == 4) {
-      if (0x1d < DAT_00049c50) {
+    else if (g_sysinfo_state == 4) {
+      if (0x1d < g_sysinfo_battery) {
         return 1;
       }
-      goto LAB_0001844a;
+      goto log_busy;
     }
-    if (1 < DAT_00049c44 - 0x1eU) {
-LAB_0001844a:
-      sys_log(2,"can not upgrade, state: %d, battery: %d",DAT_00049c44,DAT_00049c50);
+    if (1 < g_sysinfo_state - 0x1eU) {
+log_busy:
+      sys_log(2,"can not upgrade, state: %d, battery: %d",g_sysinfo_state,g_sysinfo_battery);
       return 0;
     }
   }
   return 1;
 }
-#undef DAT_00049c44
+#undef g_sysinfo_state
 
 /* ---- is_robot_moving @ 0x1846c ---- */
-#define DAT_00049c44 (*(int *)G(0x49c44))
+#define g_sysinfo_state (*(int *)G(0x49c44))
 bool is_robot_moving(void)
 
 {
-  if ((DAT_00049c44 - 0x14U < 3) || (DAT_00049c44 == 0x32)) {
+  if ((g_sysinfo_state - 0x14U < 3) || (g_sysinfo_state == 0x32)) {
     return true;
   }
-  return DAT_00049c44 - 10U < 6;
+  return g_sysinfo_state - 10U < 6;
 }
-#undef DAT_00049c44
+#undef g_sysinfo_state
 
 /* ---- get_robot_state @ 0x18494 ---- */
-#define DAT_00049c44 (*(undefined4 *)G(0x49c44))
+#define g_sysinfo_state (*(undefined4 *)G(0x49c44))
 undefined4 get_robot_state(void)
 
 {
-  return DAT_00049c44;
+  return g_sysinfo_state;
 }
-#undef DAT_00049c44
+#undef g_sysinfo_state
 
 /* ---- get_system_info @ 0x184a0 ---- */
-#define DAT_00049c44 (*(undefined4 *)G(0x49c44))
-void get_system_info(void *param_1)
+#define g_sysinfo_state (*(undefined4 *)G(0x49c44))
+void get_system_info(void *out)
 
 {
-  if (param_1 == (void *)0x0) {
+  if (out == (void *)0x0) {
     return;
   }
-  memcpy(param_1,&DAT_00049c44,100);
+  memcpy(out,&g_sysinfo_state,100);
   return;
 }
-#undef DAT_00049c44
+#undef g_sysinfo_state
 
 /* ---- recv_packet @ 0x184b0 ---- */
-#define DAT_00049a00 (*(uint *)G(0x49a00))
-#define DAT_00049a0c (*(undefined1 *)G(0x49a0c))
-#define DAT_00049a0d (*(char *)G(0x49a0d))
-#define DAT_00049a28 (*(undefined4 *)G(0x49a28))
-#define DAT_00049c3c (*(undefined4 *)G(0x49c3c))
-#define DAT_00049c44 (*(undefined4 *)G(0x49c44))
-undefined4 recv_packet(undefined4 param_1,uint *param_2)
+#define g_powersave_mode (*(uint *)G(0x49a00))
+#define g_clean_finish_flag (*(undefined1 *)G(0x49a0c))
+#define g_clean_finish_state (*(char *)G(0x49a0d))
+#define g_remote_control_active (*(undefined4 *)G(0x49a28))
+#define g_wifi_config_in_progress (*(undefined4 *)G(0x49c3c))
+#define g_sysinfo_state (*(undefined4 *)G(0x49c44))
+undefined4 recv_packet(undefined4 msg_type,uint *msg)
 
 {
-  byte bVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  byte bVar4;
-  int *__dest;
-  int iVar5;
-  byte *data;
-  char *pcVar6;
-  undefined1 uVar7;
-  uint __size;
-  float *pfVar8;
-  uint uVar9;
-  uint *__src;
-  uint uVar10;
-  int iVar11;
-  uint __size_00;
-  int va2;
+  byte rx_checksum;
+  undefined4 walls;
+  undefined4 zones;
+  byte cmd;
+  int *zone_copy;
+  int tmp;
+  byte *reply_data;
+  char *msg_text;
+  undefined1 voice_arg;
+  uint walls_size;
+  float *coords;
+  uint len;
+  uint *payload;
+  uint count;
+  int tmp2;
+  uint zones_size;
+  int tof_x1e6;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0xb0] __attribute__((aligned(8))) = {0};
-#define local_a9 (*(byte *)(gh_frame + 0x7))
-#define local_a8 (*(float *)(gh_frame + 0x8))
-#define local_a4 (*(float *)(gh_frame + 0xc))
-#define local_a0 (*(undefined4 *)(gh_frame + 0x10))
-#define local_9c (*(uint *)(gh_frame + 0x14))
-#define local_98 (*(uint *)(gh_frame + 0x18))
-#define local_94 (*(uint *)(gh_frame + 0x1c))
-#define local_90 (*(uint *)(gh_frame + 0x20))
-#define local_8c (*(uint *)(gh_frame + 0x24))
-#define local_88 (*(uint *)(gh_frame + 0x28))
-#define local_84 (*(uint *)(gh_frame + 0x2c))
-#define local_80 (*(uint *)(gh_frame + 0x30))
-#define local_7c (*(uint *)(gh_frame + 0x34))
-#define local_78 (*(uint *)(gh_frame + 0x38))
-#define local_74 (*(uint *)(gh_frame + 0x3c))
-#define local_70 (*(uint *)(gh_frame + 0x40))
-#define acStack_6c (*(char (*)[40])(gh_frame + 0x44))
-#define local_44 (*(uint *)(gh_frame + 0x6c))
-#define local_40 (*(uint *)(gh_frame + 0x70))
+#define byte_arg (*(byte *)(gh_frame + 0x7))
+#define gyro_kgtg (*(float *)(gh_frame + 0x8))
+#define laser_angle (*(float *)(gh_frame + 0xc))
+#define info_state (*(undefined4 *)(gh_frame + 0x10))
+#define info_fan (*(uint *)(gh_frame + 0x14))
+#define info_water (*(uint *)(gh_frame + 0x18))
+#define info_battery (*(uint *)(gh_frame + 0x1c))
+#define info_con_clean (*(uint *)(gh_frame + 0x20))
+#define info_y_type_mop (*(uint *)(gh_frame + 0x24))
+#define info_dnd_mode (*(uint *)(gh_frame + 0x28))
+#define info_obstacles_cross (*(uint *)(gh_frame + 0x2c))
+#define info_cliff_detect (*(uint *)(gh_frame + 0x30))
+#define info_area (*(uint *)(gh_frame + 0x34))
+#define info_time (*(uint *)(gh_frame + 0x38))
+#define info_errno (*(uint *)(gh_frame + 0x3c))
+#define info_powersave (*(uint *)(gh_frame + 0x40))
+#define info_afw_version (*(char (*)[40])(gh_frame + 0x44))
+#define info_unknown_44 (*(uint *)(gh_frame + 0x6c))
+#define info_fan_percent (*(uint *)(gh_frame + 0x70))
   
-  uVar9 = *param_2;
-  switch(param_1) {
+  len = *msg;
+  switch(msg_type) {
   case 3:
-    if ((char)param_2[1] == -0x56) {
-      uVar9 = (uint)*(byte *)((int)param_2 + 5);
-      bVar4 = *(byte *)((int)param_2 + 6);
-      bVar1 = *(byte *)((int)(param_2 + 1) + uVar9 + 2);
-      local_a9 = packet_checksum((uchar *)(param_2 + 1));
-      if (bVar1 == local_a9) {
-        if (bVar4 == 0x21) {
+    if ((char)msg[1] == -0x56) {
+      len = (uint)*(byte *)((int)msg + 5);
+      cmd = *(byte *)((int)msg + 6);
+      rx_checksum = *(byte *)((int)(msg + 1) + len + 2);
+      byte_arg = packet_checksum((uchar *)(msg + 1));
+      if (rx_checksum == byte_arg) {
+        if (cmd == 0x21) {
           sys_log(1,"request to get voice version");
-          FUN_00018068();
+          report_voice_version_to_hoslam();
           return 0;
         }
-        if (0x21 < bVar4) {
-          if (bVar4 != 0x24) {
-            if (bVar4 < 0x25) {
-              if (bVar4 != 0x22) {
-                if (bVar4 == 0x23) {
+        if (0x21 < cmd) {
+          if (cmd != 0x24) {
+            if (cmd < 0x25) {
+              if (cmd != 0x22) {
+                if (cmd == 0x23) {
                   sys_log(1,"request to wifi connection test");
-                  wifi_app_factory_wifi_connection_test((int)param_2 + 7,(int)param_2 + 0x27);
+                  wifi_app_factory_wifi_connection_test((int)msg + 7,(int)msg + 0x27);
                   return 0;
                 }
                 return 0;
               }
-              if (uVar9 != 2) {
+              if (len != 2) {
                 return 0;
               }
-              local_a9 = *(byte *)((int)param_2 + 7);
-              if (local_a9 != 0xff) {
-                wifi_app_voice_volume_set((uint)local_a9);
+              byte_arg = *(byte *)((int)msg + 7);
+              if (byte_arg != 0xff) {
+                wifi_app_voice_volume_set((uint)byte_arg);
                 report_voice_config();
                 return 0;
               }
-              local_a9 = wifi_app_voice_volume_get();
-              uVar9 = 1;
-              data = &local_a9;
-LAB_000189e6:
-              send_packet(bVar4,data,uVar9);
+              byte_arg = wifi_app_voice_volume_get();
+              len = 1;
+              reply_data = &byte_arg;
+send_reply:
+              send_packet(cmd,reply_data,len);
               return 0;
             }
-            if (bVar4 == 0x33) {
+            if (cmd == 0x33) {
               sys_log(0,"CMD_GET_CLI_DATA");
-              read_cli_para_float_value(&local_a8,&local_a4,&local_a0);
-              iVar5 = (int)(local_a8 * 1e+06);
-              iVar11 = (int)(local_a4 * 1e+06);
-              va2 = (int)(local_a0 * 1e+06);
-              sys_log(1,"gryo = %u, laser = %u, tof = %u",iVar5,iVar11,va2);
-              sys_log(1,"gryod = %d, laser = %d, tof = %d",iVar5,iVar11,va2);
-              DAT_00049ce1 = (undefined1)((uint)iVar5 >> 0x18);
-              DAT_00049ce4 = (undefined1)iVar5;
-              DAT_00049ce2 = (undefined1)((uint)iVar5 >> 0x10);
-              DAT_00049ce3 = (undefined1)((uint)iVar5 >> 8);
-              DAT_00049ce8 = (undefined1)iVar11;
-              DAT_00049ce5 = (undefined1)((uint)iVar11 >> 0x18);
-              DAT_00049cec = (undefined1)va2;
-              DAT_00049ce6 = (undefined1)((uint)iVar11 >> 0x10);
-              DAT_00049ce7 = (undefined1)((uint)iVar11 >> 8);
-              DAT_00049ce9 = (undefined1)((uint)va2 >> 0x18);
-              DAT_00049cea = (undefined1)((uint)va2 >> 0x10);
-              DAT_00049ceb = (undefined1)((uint)va2 >> 8);
-              iVar5 = 0;
+              read_cli_para_float_value(&gyro_kgtg,&laser_angle,&info_state);
+              tmp = (int)(gyro_kgtg * 1e+06);
+              tmp2 = (int)(laser_angle * 1e+06);
+              tof_x1e6 = (int)(info_state * 1e+06);
+              sys_log(1,"gryo = %u, laser = %u, tof = %u",tmp,tmp2,tof_x1e6);
+              sys_log(1,"gryod = %d, laser = %d, tof = %d",tmp,tmp2,tof_x1e6);
+              g_cli_data_pkt = (undefined1)((uint)tmp >> 0x18);
+              g_cli_data_pkt_3 = (undefined1)tmp;
+              g_cli_data_pkt_1 = (undefined1)((uint)tmp >> 0x10);
+              g_cli_data_pkt_2 = (undefined1)((uint)tmp >> 8);
+              g_cli_data_pkt_7 = (undefined1)tmp2;
+              g_cli_data_pkt_4 = (undefined1)((uint)tmp2 >> 0x18);
+              g_cli_data_pkt_11 = (undefined1)tof_x1e6;
+              g_cli_data_pkt_5 = (undefined1)((uint)tmp2 >> 0x10);
+              g_cli_data_pkt_6 = (undefined1)((uint)tmp2 >> 8);
+              g_cli_data_pkt_8 = (undefined1)((uint)tof_x1e6 >> 0x18);
+              g_cli_data_pkt_9 = (undefined1)((uint)tof_x1e6 >> 0x10);
+              g_cli_data_pkt_10 = (undefined1)((uint)tof_x1e6 >> 8);
+              tmp = 0;
               do {
-                iVar11 = iVar5 + 1;
-                printf("packet_buffer[%d] = %d\n",iVar5,(uint)(byte)(&DAT_00049ce1)[iVar5]);
-                iVar5 = iVar11;
-              } while (iVar11 != 0xc);
-              data = &DAT_00049ce1;
-              bVar4 = 0x33;
-              uVar9 = 0xc;
-              goto LAB_000189e6;
+                tmp2 = tmp + 1;
+                printf("packet_buffer[%d] = %d\n",tmp,(uint)(byte)(&g_cli_data_pkt)[tmp]);
+                tmp = tmp2;
+              } while (tmp2 != 0xc);
+              reply_data = &g_cli_data_pkt;
+              cmd = 0x33;
+              len = 0xc;
+              goto send_reply;
             }
-            if (bVar4 == 0xff) {
-              FUN_00017a50((int)param_2 + 7,uVar9 - 1);
+            if (cmd == 0xff) {
+              handle_am380_debug_request((int)msg + 7,len - 1);
               return 0;
             }
-            if (bVar4 != 0x25) {
+            if (cmd != 0x25) {
               return 0;
             }
-            local_a9 = *(byte *)((int)param_2 + 7);
-            if (local_a9 != 1) {
+            byte_arg = *(byte *)((int)msg + 7);
+            if (byte_arg != 1) {
               return 0;
             }
-            DAT_00049a0c = 1;
+            g_clean_finish_flag = 1;
             set_clean_finish_state('\x01');
             wifi_app_msg_send_current_map_updated();
-            iVar5 = 0x2c;
-            goto LAB_0001861e;
+            tmp = 0x2c;
+            goto send_hoslam_cmd;
           }
-          local_a9 = *(byte *)((int)param_2 + 7);
-          if (local_a9 == 1) {
+          byte_arg = *(byte *)((int)msg + 7);
+          if (byte_arg == 1) {
             wifi_app_msg_send(0x24,(void *)0x0,(void *)0x0);
             return 0;
           }
-          if (local_a9 != 2) {
+          if (byte_arg != 2) {
             return 0;
           }
-          uVar9 = (uint)(byte)param_2[2];
-          if (uVar9 != 0xff) {
-            bVar4 = *(byte *)((int)param_2 + 9);
-            sys_log(1,"recv factory test result: 0x%02X %d",uVar9,(uint)bVar4);
-            wifi_app_msg_save_factory_test_result(uVar9,(uint)bVar4);
+          len = (uint)(byte)msg[2];
+          if (len != 0xff) {
+            cmd = *(byte *)((int)msg + 9);
+            sys_log(1,"recv factory test result: 0x%02X %d",len,(uint)cmd);
+            wifi_app_msg_save_factory_test_result(len,(uint)cmd);
             return 0;
           }
-          pcVar6 = "ignore invalid test item";
-          iVar5 = 2;
-          local_a9 = 2;
-          goto LAB_00018a46;
+          msg_text = "ignore invalid test item";
+          tmp = 2;
+          byte_arg = 2;
+          goto log_and_return;
         }
-        if (bVar4 == 9) {
+        if (cmd == 9) {
           sys_log(1,"request to factory test");
-          local_a9 = *(byte *)((int)param_2 + 7);
-          wifi_app_factory_test(local_a9);
+          byte_arg = *(byte *)((int)msg + 7);
+          wifi_app_factory_test(byte_arg);
           return 0;
         }
-        if (9 < bVar4) {
-          if (bVar4 == 10) {
-            sys_log(0,"recv packet : cmd = %d,length = %d",10,uVar9);
-            if (uVar9 == 3) {
-              uVar7 = 0;
+        if (9 < cmd) {
+          if (cmd == 10) {
+            sys_log(0,"recv packet : cmd = %d,length = %d",10,len);
+            if (len == 3) {
+              voice_arg = 0;
             }
             else {
-              if (uVar9 != 4) {
+              if (len != 4) {
                 return 0;
               }
-              uVar7 = *(undefined1 *)((int)param_2 + 9);
+              voice_arg = *(undefined1 *)((int)msg + 9);
             }
-            wifi_app_voice_play(*(undefined1 *)((int)param_2 + 7),(char)param_2[2],uVar7);
+            wifi_app_voice_play(*(undefined1 *)((int)msg + 7),(char)msg[2],voice_arg);
             return 0;
           }
-          if (bVar4 != 0xc) {
+          if (cmd != 0xc) {
             return 0;
           }
           sys_log(0,"gei sys & appserver type");
-          sys_get_system_version((int *)&DAT_00049cd8,&DAT_00049cd9);
-          uVar9 = 9;
-          data = &DAT_00049cd8;
-          goto LAB_000189e6;
+          sys_get_system_version((int *)&g_sys_version_type,&g_sys_version);
+          len = 9;
+          reply_data = &g_sys_version_type;
+          goto send_reply;
         }
-        if (bVar4 != 6) {
-          if (bVar4 == 7) {
+        if (cmd != 6) {
+          if (cmd == 7) {
             sys_log(1,"wifi config start");
-            DAT_00049c3c = 1;
+            g_wifi_config_in_progress = 1;
             wifi_app_msg_send(7,(void *)0x0,(void *)0x0);
             inform_wifi_state(2);
             return 0;
           }
           return 0;
         }
-        memset(&local_a0,0,100);
-        DAT_00049cc8 = BITCAST(float, (uint)*(byte *)((int)param_2 + 10));
-        if (((PARTIAL4(robot_config,12) == 0) || (1 < BITCAST(int, DAT_00049cc8) - 1U)) &&
-           (DAT_00049cc8 == 2.10195e-44)) {
+        memset(&info_state,0,100);
+        g_last_robot_state = BITCAST(float, (uint)*(byte *)((int)msg + 10));
+        if (((PARTIAL4(robot_config,12) == 0) || (1 < BITCAST(int, g_last_robot_state) - 1U)) &&
+           (g_last_robot_state == 2.10195e-44)) {
           send_choice_clean_flag = 1;
         }
-        local_a0 = DAT_00049cc8;
+        info_state = g_last_robot_state;
         if (send_choice_clean_flag != 0) {
           robot_config_mutex_lock();
-          if ((0xf < BITCAST(uint, local_a0)) || (-1 < (int)((0x8016U >> (BITCAST(uint, local_a0) & 0xff)) << 0x1f)))
+          if ((0xf < BITCAST(uint, info_state)) || (-1 < (int)((0x8016U >> (BITCAST(uint, info_state) & 0xff)) << 0x1f)))
           {
             send_choice_clean_flag = 0;
             free((void *)PARTIAL4(robot_config,44));
@@ -1043,81 +1043,81 @@ LAB_000189e6:
           }
           robot_config_mutex_unlock();
         }
-        robot_work_state = local_a0;
-        local_98 = (uint)*(byte *)((int)param_2 + 0xb);
-        if (local_98 == 0xb) {
+        robot_work_state = info_state;
+        info_water = (uint)*(byte *)((int)msg + 0xb);
+        if (info_water == 0xb) {
           robot_config[0x10] = 1;
         }
-        local_9c = (uint)(byte)param_2[3];
-        if (local_9c == 0xb) {
+        info_fan = (uint)(byte)msg[3];
+        if (info_fan == 0xb) {
           robot_config[0x10] = 3;
         }
-        local_70 = (uint)*(byte *)((int)param_2 + 0xd);
-        if (((local_70 != 2) && (local_70 != 3)) && (local_70 != 1)) {
-          local_70 = 0;
+        info_powersave = (uint)*(byte *)((int)msg + 0xd);
+        if (((info_powersave != 2) && (info_powersave != 3)) && (info_powersave != 1)) {
+          info_powersave = 0;
         }
-        local_90 = (uint)*(byte *)((int)param_2 + 0xe);
-        local_8c = (uint)*(byte *)((int)param_2 + 0xf);
-        local_74 = (uint)*(byte *)((int)param_2 + 0x1f);
-        local_94 = (uint)(byte)param_2[8];
-        local_7c = (uint)*(ushort *)((int)param_2 + 0x21);
-        local_78 = (uint)*(ushort *)((int)param_2 + 0x23);
-        snprintf(acStack_6c,0x28,"%d.%02d.%02d",(uint)*(byte *)((int)param_2 + 0x25),
-                 (uint)*(byte *)((int)param_2 + 0x26),(uint)*(byte *)((int)param_2 + 0x27));
-        local_88 = (uint)*(byte *)((int)param_2 + 0x29);
-        local_84 = (uint)*(byte *)((int)param_2 + 0x2a);
-        local_80 = (uint)(*(char *)((int)param_2 + 0x2b) != '\x01');
-        local_44 = (uint)(byte)param_2[0xb];
-        local_40 = (uint)*(byte *)((int)param_2 + 0x42);
-        if (DAT_00049a0d != '\0') {
-          local_a0 = 9.80909e-44;
+        info_con_clean = (uint)*(byte *)((int)msg + 0xe);
+        info_y_type_mop = (uint)*(byte *)((int)msg + 0xf);
+        info_errno = (uint)*(byte *)((int)msg + 0x1f);
+        info_battery = (uint)(byte)msg[8];
+        info_area = (uint)*(ushort *)((int)msg + 0x21);
+        info_time = (uint)*(ushort *)((int)msg + 0x23);
+        snprintf(info_afw_version,0x28,"%d.%02d.%02d",(uint)*(byte *)((int)msg + 0x25),
+                 (uint)*(byte *)((int)msg + 0x26),(uint)*(byte *)((int)msg + 0x27));
+        info_dnd_mode = (uint)*(byte *)((int)msg + 0x29);
+        info_obstacles_cross = (uint)*(byte *)((int)msg + 0x2a);
+        info_cliff_detect = (uint)(*(char *)((int)msg + 0x2b) != '\x01');
+        info_unknown_44 = (uint)(byte)msg[0xb];
+        info_fan_percent = (uint)*(byte *)((int)msg + 0x42);
+        if (g_clean_finish_state != '\0') {
+          info_state = 9.80909e-44;
         }
         if (system_info_init == 0) {
           system_info_init = 1;
           memset(robot_config,0,0x44);
-          memset(&DAT_00049a28,0,0x14);
-          iVar5 = pthread_mutex_init((pthread_mutex_t *)&DAT_00049a10,(pthread_mutexattr_t *)0x0);
-          if (iVar5 != 0) {
-            pcVar6 = "init robot_config_mutex error";
-            goto LAB_00018568;
+          memset(&g_remote_control_active,0,0x14);
+          tmp = pthread_mutex_init((pthread_mutex_t *)&g_robot_config_mutex,(pthread_mutexattr_t *)0x0);
+          if (tmp != 0) {
+            msg_text = "init robot_config_mutex error";
+            goto log_critical;
           }
           send_msg_to_hoslam_app(0x2b,(void *)0x0,0);
-          sys_shell("echo \"app.afw:       %s\" > %s",acStack_6c,"/root/app_server/version");
+          sys_shell("echo \"app.afw:       %s\" > %s",info_afw_version,"/root/app_server/version");
           sys_shell("echo \"app_server:    %s\" >> %s","V3.0.12 23/7/27","/root/app_server/version")
           ;
-          if (DAT_00049ca8 != '\0') {
-            sys_shell("echo \"fwversion:     %s\" >> %s",&DAT_00049ca8,"/root/app_server/version");
+          if (g_fw_version != '\0') {
+            sys_shell("echo \"fwversion:     %s\" >> %s",&g_fw_version,"/root/app_server/version");
           }
         }
-        iVar5 = memcmp(&local_a0,&DAT_00049c44,100);
-        if (iVar5 == 0) {
+        tmp = memcmp(&info_state,&g_sysinfo_state,100);
+        if (tmp == 0) {
           return 0;
         }
-        if (((DAT_00049cd0 == '\0') && (local_a0 == 4.2039e-44)) && (DAT_00049c44 != 0x1e)) {
-          DAT_00049cd0 = '\x01';
+        if (((g_seat_charge_pending == '\0') && (info_state == 4.2039e-44)) && (g_sysinfo_state != 0x1e)) {
+          g_seat_charge_pending = '\x01';
         }
-        if (DAT_00049cd0 != '\0') {
+        if (g_seat_charge_pending != '\0') {
           send_msg_to_hoslam_app(0x2c,(void *)0x0,0);
           sys_log(1,"seat charge get working rooms");
-          DAT_00049cd0 = '\x01';
+          g_seat_charge_pending = '\x01';
         }
-        if (DAT_00049c5c == 0) {
-          if (local_88 == 1) goto LAB_000187c8;
+        if (g_sysinfo_dnd_mode == 0) {
+          if (info_dnd_mode == 1) goto sync_voice_enable;
         }
-        else if ((DAT_00049c5c == 1) && (local_88 == 0)) {
-LAB_000187c8:
-          wifi_app_voice_enable_set((uchar)DAT_00049c5c);
+        else if ((g_sysinfo_dnd_mode == 1) && (info_dnd_mode == 0)) {
+sync_voice_enable:
+          wifi_app_voice_enable_set((uchar)g_sysinfo_dnd_mode);
         }
-        memcpy(&DAT_00049c44,&local_a0,100);
+        memcpy(&g_sysinfo_state,&info_state,100);
         sys_log(1,
                 "state:%d battery:%d area:%d time:%d errno:%d fan:%d water:%d con_clean:%d y_type_mop:%d dnd_mode:%d obstacles_cross:%d cliff_detect:%d fan_precent : %d"
-                ,BITCAST(int, local_a0),local_94,local_7c,local_78,local_74,local_9c,local_98,local_90,
-                local_8c,local_88,local_84,local_80,local_40);
-        if (local_a0 == 5.60519e-45) {
-          if (local_70 == 0) goto LAB_000188ae;
-          if (DAT_00049a00 == 2) {
-LAB_000188d6:
-            if (local_70 == 3) {
+                ,BITCAST(int, info_state),info_battery,info_area,info_time,info_errno,info_fan,info_water,info_con_clean,
+                info_y_type_mop,info_dnd_mode,info_obstacles_cross,info_cliff_detect,info_fan_percent);
+        if (info_state == 5.60519e-45) {
+          if (info_powersave == 0) goto check_ygclient;
+          if (g_powersave_mode == 2) {
+check_deep_powersave:
+            if (info_powersave == 3) {
               send_msg_to_hoslam_app(8,(void *)0x0,0);
               sys_shell("%s stop","/root/etc/init.d/S00voice");
               sys_shell("%s stop","/root/etc/init.d/S99daemon");
@@ -1127,72 +1127,72 @@ LAB_000188d6:
               sys_shell("killall -9 hostapd");
               sys_shell("killall -9 udhcpd");
               sys_shell("%s stop","/root/etc/init.d/S61network");
-              pcVar6 = "/root/etc/init.d/S60wifi";
-LAB_00018898:
-              sys_shell("%s stop",pcVar6);
-              FUN_00017de4();
+              msg_text = "/root/etc/init.d/S60wifi";
+stop_service:
+              sys_shell("%s stop",msg_text);
+              cpu_power_save_enter();
             }
           }
           else {
-            if (local_70 == 2) {
+            if (info_powersave == 2) {
               send_msg_to_hoslam_app(8,(void *)0x0,0);
-              pcVar6 = "/root/etc/init.d/S00voice";
-              goto LAB_00018898;
+              msg_text = "/root/etc/init.d/S00voice";
+              goto stop_service;
             }
-            if (DAT_00049a00 != 3) goto LAB_000188d6;
+            if (g_powersave_mode != 3) goto check_deep_powersave;
           }
-          DAT_00049a00 = local_70;
-          sys_log(1,"enter powersave: %d",local_70);
-          goto LAB_000188ae;
+          g_powersave_mode = info_powersave;
+          sys_log(1,"enter powersave: %d",info_powersave);
+          goto check_ygclient;
         }
-        if (DAT_00049a00 == 0) goto LAB_000188ae;
-        if (DAT_00049a00 == 2) {
-          FUN_00017db4();
-          pcVar6 = "/root/etc/init.d/S00voice";
-LAB_00018930:
-          sys_shell("%s start",pcVar6);
+        if (g_powersave_mode == 0) goto check_ygclient;
+        if (g_powersave_mode == 2) {
+          cpu_power_save_exit();
+          msg_text = "/root/etc/init.d/S00voice";
+start_service:
+          sys_shell("%s start",msg_text);
         }
-        else if (DAT_00049a00 == 3) {
-          FUN_00017db4();
+        else if (g_powersave_mode == 3) {
+          cpu_power_save_exit();
           sys_shell("%s start","/root/etc/init.d/S00voice");
           sys_shell("%s start","/root/etc/init.d/S60wifi");
           sys_shell("%s start","/root/etc/init.d/S61network");
           sys_shell("%s start","/root/etc/init.d/S70yg");
-          pcVar6 = "/root/etc/init.d/S99daemon";
-          goto LAB_00018930;
+          msg_text = "/root/etc/init.d/S99daemon";
+          goto start_service;
         }
-        sys_log(1,"exit powersave: %d",DAT_00049a00);
-        DAT_00049a00 = 0;
-LAB_000188ae:
-        if ((DAT_00049cd4 == 0) && (iVar5 = sys_is_process_exist("ygclient"), iVar5 != 0)) {
-          DAT_00049cd4 = 1;
+        sys_log(1,"exit powersave: %d",g_powersave_mode);
+        g_powersave_mode = 0;
+check_ygclient:
+        if ((g_ygclient_running == 0) && (tmp = sys_is_process_exist("ygclient"), tmp != 0)) {
+          g_ygclient_running = 1;
         }
-        if (DAT_00049cd4 == 1) {
+        if (g_ygclient_running == 1) {
           report_robot_state();
           return 0;
         }
         return 0;
       }
-      pcVar6 = "recv packet checksum ERROR";
-      goto LAB_00018584;
+      msg_text = "recv packet checksum ERROR";
+      goto log_warning;
     }
-    pcVar6 = "recv packet header ERROR";
-LAB_00018568:
-    iVar5 = 3;
-    goto LAB_00018a46;
+    msg_text = "recv packet header ERROR";
+log_critical:
+    tmp = 3;
+    goto log_and_return;
   case 7:
     sys_log(1,"clear map");
     PARTIAL4(robot_config,0) = 1;
     PARTIAL4(robot_config,48) = 0;
     robot_config_mutex_lock();
     if (PARTIAL4(robot_config,32) == 0) {
-      if (PARTIAL4(robot_config,40) != 0) goto LAB_00018be2;
+      if (PARTIAL4(robot_config,40) != 0) goto clear_forbidden_zone;
     }
     else {
       free((void *)PARTIAL4(robot_config,32));
       PARTIAL4(robot_config,32) = 0;
       sys_log(1,"clear virtual wall");
-LAB_00018be2:
+clear_forbidden_zone:
       if (PARTIAL4(robot_config,40) != 0) {
         free((void *)PARTIAL4(robot_config,40));
         PARTIAL4(robot_config,40) = 0;
@@ -1211,185 +1211,185 @@ LAB_00018be2:
     break;
   case 9:
     sys_log(1,"hoslam wakeup");
-    FUN_00017db4();
-    iVar5 = 9;
-    goto LAB_0001861e;
+    cpu_power_save_exit();
+    tmp = 9;
+    goto send_hoslam_cmd;
   case 10:
-    iVar5 = get_rep_virtual_wall();
-    if ((iVar5 != 0) || (iVar5 = get_rep_fobidden(), iVar5 != 0)) {
-      wifi_app_msg_send_map_config_result(uVar9,param_2 + 1);
+    tmp = get_rep_virtual_wall();
+    if ((tmp != 0) || (tmp = get_rep_fobidden(), tmp != 0)) {
+      wifi_app_msg_send_map_config_result(len,msg + 1);
     }
     break;
   case 0xb:
-    FUN_00017de4();
+    cpu_power_save_enter();
     break;
   case 0x11:
-    __src = param_2 + 1;
+    payload = msg + 1;
     if (u_log_flag != '\0') {
-      send_log_virtual_fobidden_wall(__src,uVar9);
+      send_log_virtual_fobidden_wall(payload,len);
     }
-    if (3 < uVar9) {
-      sys_log(1,"recv virtual wall: %d",param_2[1]);
-      uVar10 = param_2[1];
-      __size = uVar10 * 0x14 + 4;
-      if (uVar9 < __size) {
-        __size_00 = __size;
-LAB_00018c4e:
-        sys_log(3,"ERROR len: %d-%d",uVar9,__size_00);
+    if (3 < len) {
+      sys_log(1,"recv virtual wall: %d",msg[1]);
+      count = msg[1];
+      walls_size = count * 0x14 + 4;
+      if (len < walls_size) {
+        zones_size = walls_size;
+log_bad_len:
+        sys_log(3,"ERROR len: %d-%d",len,zones_size);
         return 0;
       }
-      if (uVar9 - __size < 4) goto LAB_00018c2a;
-      sys_log(1,"recv forbidden zone: %d",__src[uVar10 * 5 + 1]);
-      __size_00 = __src[uVar10 * 5 + 1] * 0x24 + 4;
-      if (uVar9 - __size < __size_00) goto LAB_00018c4e;
+      if (len - walls_size < 4) goto log_short_len;
+      sys_log(1,"recv forbidden zone: %d",payload[count * 5 + 1]);
+      zones_size = payload[count * 5 + 1] * 0x24 + 4;
+      if (len - walls_size < zones_size) goto log_bad_len;
       robot_config_mutex_lock();
       if (PARTIAL4(robot_config,32) != 0) {
         free((void *)PARTIAL4(robot_config,32));
       }
-      PARTIAL4(robot_config,32) = malloc(__size);
+      PARTIAL4(robot_config,32) = malloc(walls_size);
       if ((void *)PARTIAL4(robot_config,32) == (void *)0x0) {
-        pcVar6 = "virtual wall: malloc ERROR";
-LAB_00018c9a:
-        sys_log(3,pcVar6);
+        msg_text = "virtual wall: malloc ERROR";
+log_malloc_error:
+        sys_log(3,msg_text);
       }
       else {
-        memcpy((void *)PARTIAL4(robot_config,32),__src,__size);
+        memcpy((void *)PARTIAL4(robot_config,32),payload,walls_size);
         if (PARTIAL4(robot_config,40) != 0) {
           free((void *)PARTIAL4(robot_config,40));
         }
-        __dest = malloc(__size_00);
-        PARTIAL4(robot_config,40) = __dest;
-        if (__dest == (int *)0x0) {
-          pcVar6 = "forbidden zone: malloc ERROR";
-          goto LAB_00018c9a;
+        zone_copy = malloc(zones_size);
+        PARTIAL4(robot_config,40) = zone_copy;
+        if (zone_copy == (int *)0x0) {
+          msg_text = "forbidden zone: malloc ERROR";
+          goto log_malloc_error;
         }
-        memcpy(__dest,__src + uVar10 * 5 + 1,__size_00);
-        sys_log(1,"robot_config.forbidden_class_zone.count = %d",*__dest);
+        memcpy(zone_copy,payload + count * 5 + 1,zones_size);
+        sys_log(1,"robot_config.forbidden_class_zone.count = %d",*zone_copy);
         if (PARTIAL4(robot_config,0) == 1) {
           PARTIAL4(robot_config,0) = 0;
         }
       }
       wifi_app_msg_send_map_config();
-      uVar2 = PARTIAL4(robot_config,32);
-      pfVar8 = (float *)(PARTIAL4(robot_config,32) + 8);
-      uVar9 = 0;
+      walls = PARTIAL4(robot_config,32);
+      coords = (float *)(PARTIAL4(robot_config,32) + 8);
+      len = 0;
       while( true ) {
-        uVar3 = PARTIAL4(robot_config,40);
-        if (*(uint *)uVar2 <= uVar9) break;
-        sys_log(1,"virtual wall[%d]: [(%.2f, %.2f), (%.2f, %.2f)]",uVar9,
-                (double)*pfVar8,(double)pfVar8[1],(double)pfVar8[2],(double)pfVar8[3]);
-        pfVar8 = pfVar8 + 5;
-        uVar9 = uVar9 + 1;
+        zones = PARTIAL4(robot_config,40);
+        if (*(uint *)walls <= len) break;
+        sys_log(1,"virtual wall[%d]: [(%.2f, %.2f), (%.2f, %.2f)]",len,
+                (double)*coords,(double)coords[1],(double)coords[2],(double)coords[3]);
+        coords = coords + 5;
+        len = len + 1;
       }
-      pfVar8 = (float *)(PARTIAL4(robot_config,40) + 8);
+      coords = (float *)(PARTIAL4(robot_config,40) + 8);
       sys_log(1,"zone.count = %d",*(int *)PARTIAL4(robot_config,40));
-      uVar9 = 0;
+      len = 0;
       while( true ) {
-        if (*(uint *)uVar3 <= uVar9) break;
+        if (*(uint *)zones <= len) break;
         sys_log(1,"forbidden zone[%d]: [(%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f)]",
-                uVar9,(double)*pfVar8,(double)pfVar8[1],(double)pfVar8[2],
-                (double)pfVar8[3],(double)pfVar8[4],(double)pfVar8[5],(double)pfVar8[6],
-                (double)pfVar8[7]);
-        pfVar8 = pfVar8 + 9;
-        uVar9 = uVar9 + 1;
+                len,(double)*coords,(double)coords[1],(double)coords[2],
+                (double)coords[3],(double)coords[4],(double)coords[5],(double)coords[6],
+                (double)coords[7]);
+        coords = coords + 9;
+        len = len + 1;
       }
-      goto LAB_00018cd4;
+      goto unlock_config;
     }
-LAB_00018c2a:
-    pcVar6 = "ERROR len: %d";
-    goto LAB_00018c2e;
+log_short_len:
+    msg_text = "ERROR len: %d";
+    goto log_critical_arg;
   case 0x13:
-    FUN_00017bb4(param_2 + 1,uVar9);
+    handle_hoslam_log_report(msg + 1,len);
     break;
   case 0x15:
-    wifi_app_msg_send_current_map_id(uVar9,param_2 + 1);
+    wifi_app_msg_send_current_map_id(len,msg + 1);
     break;
   case 0x17:
-    wifi_app_msg_send_current_map_file(uVar9,param_2 + 1);
+    wifi_app_msg_send_current_map_file(len,msg + 1);
     break;
   case 0x19:
-    wifi_app_msg_send_set_map_result(uVar9,param_2 + 1);
+    wifi_app_msg_send_set_map_result(len,msg + 1);
     break;
   case 0x1b:
-    wifi_app_msg_del_id_result(uVar9,param_2 + 1);
+    wifi_app_msg_del_id_result(len,msg + 1);
     break;
   case 0x1c:
-    uVar9 = param_2[1];
-    uVar10 = param_2[2];
-    sys_log(1,"recv get robot map result: %d,map_count = %d",uVar9,uVar10);
-    if (uVar9 == 0) {
-      map_id_info[4] = (char)uVar10;
-      iVar11 = 0;
-      for (iVar5 = 0; iVar5 < (int)uVar10; iVar5 = iVar5 + 1) {
-        uVar9 = param_2[3];
-        if ((char)param_2[4] == '\0') {
-          map_id_info[(iVar5 - iVar11) + 5] = (char)uVar9;
-          sys_log(1,"recv get allt robot map id: %d",uVar9 & 0xff);
+    len = msg[1];
+    count = msg[2];
+    sys_log(1,"recv get robot map result: %d,map_count = %d",len,count);
+    if (len == 0) {
+      map_id_info[4] = (char)count;
+      tmp2 = 0;
+      for (tmp = 0; tmp < (int)count; tmp = tmp + 1) {
+        len = msg[3];
+        if ((char)msg[4] == '\0') {
+          map_id_info[(tmp - tmp2) + 5] = (char)len;
+          sys_log(1,"recv get allt robot map id: %d",len & 0xff);
         }
         else {
-          iVar11 = 1;
-          PARTIAL4(map_id_info,0) = uVar9;
-          sys_log(1,"recv get current robot map id: %d",uVar9);
+          tmp2 = 1;
+          PARTIAL4(map_id_info,0) = len;
+          sys_log(1,"recv get current robot map id: %d",len);
         }
-        param_2 = param_2 + 4;
+        msg = msg + 4;
       }
       return 0;
     }
-    goto LAB_00018e18;
+    goto map_result_error;
   case 0x20:
-    if (uVar9 != 4) {
+    if (len != 4) {
       return 0;
     }
-    uVar9 = param_2[1];
-    iVar5 = 2;
-    pcVar6 = "recv rooms segment result: %d";
-    goto LAB_00018fda;
+    len = msg[1];
+    tmp = 2;
+    msg_text = "recv rooms segment result: %d";
+    goto log_room_result;
   case 0x22:
   case 0x2e:
-    if (uVar9 == 4) {
-      FUN_00017e44(param_2[1]);
+    if (len == 4) {
+      handle_rooms_set_result(msg[1]);
     }
     break;
   case 0x24:
-    uVar9 = param_2[1];
-    pcVar6 = "recv rooms split result: %d";
-    goto LAB_00018ff0;
+    len = msg[1];
+    msg_text = "recv rooms split result: %d";
+    goto log_room_result_info;
   case 0x25:
-    if (uVar9 != 4) {
+    if (len != 4) {
       return 0;
     }
-    uVar9 = param_2[1];
-    pcVar6 = "recv rooms merge result: %d";
-LAB_00018ff0:
-    sys_log(1,pcVar6,uVar9);
-    if ((int)uVar9 < 0) goto LAB_00018ffa;
-    goto LAB_00018fe0;
+    len = msg[1];
+    msg_text = "recv rooms merge result: %d";
+log_room_result_info:
+    sys_log(1,msg_text,len);
+    if ((int)len < 0) goto report_zone_error;
+    goto request_editing_rooms;
   case 0x28:
-    if (uVar9 != 4) {
+    if (len != 4) {
       return 0;
     }
-    uVar9 = param_2[1];
-    iVar5 = 1;
-    pcVar6 = "recv rooms clear result: %d";
-LAB_00018fda:
-    sys_log(iVar5,pcVar6,uVar9);
-    if (uVar9 != 0) {
-LAB_00018ffa:
-      wifi_app_msg_send_zone_operate_result(uVar9);
+    len = msg[1];
+    tmp = 1;
+    msg_text = "recv rooms clear result: %d";
+log_room_result:
+    sys_log(tmp,msg_text,len);
+    if (len != 0) {
+report_zone_error:
+      wifi_app_msg_send_zone_operate_result(len);
       return 0;
     }
-LAB_00018fe0:
-    iVar5 = 0x2d;
-    goto LAB_0001861e;
+request_editing_rooms:
+    tmp = 0x2d;
+    goto send_hoslam_cmd;
   case 0x2b:
-    if (uVar9 != 4) {
-      pcVar6 = "recv_map_editable_flag: len ERROR";
-      goto LAB_00018568;
+    if (len != 4) {
+      msg_text = "recv_map_editable_flag: len ERROR";
+      goto log_critical;
     }
-    uVar9 = param_2[1];
-    sys_log(1,"recv_map_editable_flag: %d",uVar9);
+    len = msg[1];
+    sys_log(1,"recv_map_editable_flag: %d",len);
     robot_config_mutex_lock();
-    if (uVar9 == 0) {
+    if (len == 0) {
       PARTIAL4(robot_config,48) = 1;
     }
     else {
@@ -1399,36 +1399,36 @@ LAB_00018fe0:
       sys_write_customzation_switch(room_mode_flag);
       wifi_app_msg_send_zone_enable();
     }
-LAB_00018cd4:
+unlock_config:
     robot_config_mutex_unlock();
     break;
   case 0x2c:
-    wifi_app_msg_send_working_v2_rooms(uVar9,param_2 + 1);
+    wifi_app_msg_send_working_v2_rooms(len,msg + 1);
     break;
   case 0x2d:
-    wifi_app_msg_send_editing_v2_rooms(uVar9,param_2 + 1);
+    wifi_app_msg_send_editing_v2_rooms(len,msg + 1);
     break;
   case 0x2f:
     sys_log(3,"MSG_ROOMS_GET_CURRENT_ROOM");
-    uVar10 = param_2[1];
-    uVar9 = 0;
-    sys_log(3,"recv rooms set result: %d",uVar10);
-    local_a0 = 4.2039e-45;
-    local_9c = 0;
+    count = msg[1];
+    len = 0;
+    sys_log(3,"recv rooms set result: %d",count);
+    info_state = 4.2039e-45;
+    info_fan = 0;
     if (room_mode_flag == 1) {
       if (BITCAST(int, robot_work_state) - 0xbU < 2) {
-        for (; uVar9 < (uint)PARTIAL4(robot_config,60); uVar9 = uVar9 + 1) {
-          iVar5 = PARTIAL4(robot_config,64) + uVar9 * 0x17c;
-          if (uVar10 == *(uint *)(PARTIAL4(robot_config,64) + uVar9 * 0x17c)) {
-            local_a0 = BITCAST(float, CONCAT13(*(char *)(iVar5 + 0x1a) == '\0',
-                                       CONCAT12(*(undefined1 *)(iVar5 + 0x19),
-                                                CONCAT11(*(undefined1 *)(iVar5 + 0x18),
-                                                         (char)local_a0))));
-            local_9c = CONCAT31(PARTIAL3(local_9c,1),*(undefined1 *)(iVar5 + 0x1b));
-            send_packet('%',&local_a0,5);
-            sys_log(0,"KEY = %d,strategy id = %d,fan = %d,water = %d,y_mod = %d, ground = %d",uVar10
-                    ,BITCAST(uint, local_a0) & 0xff,BITCAST(uint, local_a0) >> 8 & 0xff,BITCAST(uint, local_a0) >> 0x10 & 0xff,
-                    BITCAST(uint, local_a0) >> 0x18,local_9c & 0xff);
+        for (; len < (uint)PARTIAL4(robot_config,60); len = len + 1) {
+          tmp = PARTIAL4(robot_config,64) + len * 0x17c;
+          if (count == *(uint *)(PARTIAL4(robot_config,64) + len * 0x17c)) {
+            info_state = BITCAST(float, CONCAT13(*(char *)(tmp + 0x1a) == '\0',
+                                       CONCAT12(*(undefined1 *)(tmp + 0x19),
+                                                CONCAT11(*(undefined1 *)(tmp + 0x18),
+                                                         (char)info_state))));
+            info_fan = CONCAT31(PARTIAL3(info_fan,1),*(undefined1 *)(tmp + 0x1b));
+            send_packet('%',&info_state,5);
+            sys_log(0,"KEY = %d,strategy id = %d,fan = %d,water = %d,y_mod = %d, ground = %d",count
+                    ,BITCAST(uint, info_state) & 0xff,BITCAST(uint, info_state) >> 8 & 0xff,BITCAST(uint, info_state) >> 0x10 & 0xff,
+                    BITCAST(uint, info_state) >> 0x18,info_fan & 0xff);
           }
         }
         sys_log(0,"send robot_config.edit_data.count = %d",PARTIAL4(robot_config,60));
@@ -1436,182 +1436,182 @@ LAB_00018cd4:
       sys_log(3,"robot_work_state = %d, room_mode_flag=%d",BITCAST(int, robot_work_state),
               (uint)room_mode_flag);
     }
-    uVar9 = (uint)room_mode_flag;
-    pcVar6 = "room_mode_flag=%d";
-LAB_00018c2e:
-    iVar5 = 3;
-    goto LAB_00018c30;
+    len = (uint)room_mode_flag;
+    msg_text = "room_mode_flag=%d";
+log_critical_arg:
+    tmp = 3;
+    goto log_with_arg;
   case 0x33:
-    uVar9 = param_2[1];
-    pcVar6 = "MSG_GET_GRIDMAP_DATA_TYPE = %d";
-    goto LAB_00019122;
+    len = msg[1];
+    msg_text = "MSG_GET_GRIDMAP_DATA_TYPE = %d";
+    goto log_info_arg;
   case 0x35:
     if (u_log_flag != '\0') {
-      write_u_log(param_2);
+      write_u_log(msg);
     }
     break;
   case 0x40:
-    wifi_app_msg_send_choice_clean_result(uVar9,param_2 + 1);
+    wifi_app_msg_send_choice_clean_result(len,msg + 1);
     break;
   case 0x41:
     sys_log(1,"recv set default result");
-    if (uVar9 != 4) {
+    if (len != 4) {
       return 0;
     }
-    uVar9 = param_2[1];
-    pcVar6 = "recv set default result: %d";
-    goto LAB_00019122;
+    len = msg[1];
+    msg_text = "recv set default result: %d";
+    goto log_info_arg;
   case 0x42:
     sys_log(1,"recv set default result");
-    if (uVar9 != 4) {
+    if (len != 4) {
       return 0;
     }
-    uVar9 = param_2[1];
-    pcVar6 = "recv set restore result: %d";
-LAB_00019122:
-    iVar5 = 1;
-LAB_00018c30:
-    sys_log(iVar5,pcVar6,uVar9);
+    len = msg[1];
+    msg_text = "recv set restore result: %d";
+log_info_arg:
+    tmp = 1;
+log_with_arg:
+    sys_log(tmp,msg_text,len);
     break;
   case 0x45:
-    uVar9 = param_2[1];
-    uVar10 = param_2[2];
-    sys_log(1,"recv get robot map result: %d,map_count = %d",uVar9,uVar10);
-    if (uVar9 == 0) {
-      param_2 = param_2 + 7;
-      map_id_info[4] = (char)uVar10;
+    len = msg[1];
+    count = msg[2];
+    sys_log(1,"recv get robot map result: %d,map_count = %d",len,count);
+    if (len == 0) {
+      msg = msg + 7;
+      map_id_info[4] = (char)count;
       sys_shell("mkdir %s","/tmp/local_map/");
-      iVar11 = 0;
-      for (iVar5 = 0; iVar5 < (int)uVar10; iVar5 = iVar5 + 1) {
-        uVar9 = param_2[-4];
-        if ((char)param_2[-3] == '\0') {
-          map_id_info[(iVar5 - iVar11) + 5] = (char)uVar9;
-          sys_log(1,"recv get all robot map id: %d,path = %s",uVar9 & 0xff,param_2);
-          prase_totol_map_data(param_2,param_2[-4]);
+      tmp2 = 0;
+      for (tmp = 0; tmp < (int)count; tmp = tmp + 1) {
+        len = msg[-4];
+        if ((char)msg[-3] == '\0') {
+          map_id_info[(tmp - tmp2) + 5] = (char)len;
+          sys_log(1,"recv get all robot map id: %d,path = %s",len & 0xff,msg);
+          prase_totol_map_data(msg,msg[-4]);
         }
         else {
-          iVar11 = 1;
-          PARTIAL4(map_id_info,0) = uVar9;
-          sys_log(1,"recv get current robot map id: %d",uVar9);
-          prase_totol_map_data(param_2,param_2[-4]);
+          tmp2 = 1;
+          PARTIAL4(map_id_info,0) = len;
+          sys_log(1,"recv get current robot map id: %d",len);
+          prase_totol_map_data(msg,msg[-4]);
         }
-        param_2 = param_2 + 0x24;
+        msg = msg + 0x24;
       }
       wifi_file_info(PARTIAL4(map_id_info,0),PARTIAL4(map_id_info,4),PARTIAL4(map_id_info,8));
       sys_shell("rm /tmp/map_*");
       sys_shell("tar -c -C /tmp -f /tmp/local_map.tar %s","local_map");
       sys_shell("gzip /tmp/local_map.tar");
       sys_shell("rm -rf %s /tmp/local_map.tar","/tmp/local_map/");
-      strcpy((char *)&local_a0,"/tmp/local_map.tar.gz");
-      iVar5 = access((char *)&local_a0,4);
-      if (iVar5 == 0) {
+      strcpy((char *)&info_state,"/tmp/local_map.tar.gz");
+      tmp = access((char *)&info_state,4);
+      if (tmp == 0) {
         wifi_app_send_msg_totol_map("/tmp/local_map.tar.gz");
         return 0;
       }
       return 0;
     }
-LAB_00018e18:
-    pcVar6 = "recv get robot map result error";
-LAB_00018584:
-    iVar5 = 2;
-LAB_00018a46:
-    sys_log(iVar5,pcVar6);
+map_result_error:
+    msg_text = "recv get robot map result error";
+log_warning:
+    tmp = 2;
+log_and_return:
+    sys_log(tmp,msg_text);
     break;
   case 0x50:
     sys_log(1,"recv segment finish get map");
     send_msg_to_hoslam_app(0x2c,(void *)0x0,0);
-    iVar5 = 0x10;
-LAB_0001861e:
-    send_msg_to_hoslam_app(iVar5,(void *)0x0,0);
+    tmp = 0x10;
+send_hoslam_cmd:
+    send_msg_to_hoslam_app(tmp,(void *)0x0,0);
   }
   return 0;
 }
-#undef local_a9
-#undef local_a8
-#undef local_a4
-#undef local_a0
-#undef local_9c
-#undef local_98
-#undef local_94
-#undef local_90
-#undef local_8c
-#undef local_88
-#undef local_84
-#undef local_80
-#undef local_7c
-#undef local_78
-#undef local_74
-#undef local_70
-#undef acStack_6c
-#undef local_44
-#undef local_40
-#undef DAT_00049a00
-#undef DAT_00049a0c
-#undef DAT_00049a0d
-#undef DAT_00049a28
-#undef DAT_00049c3c
-#undef DAT_00049c44
+#undef byte_arg
+#undef gyro_kgtg
+#undef laser_angle
+#undef info_state
+#undef info_fan
+#undef info_water
+#undef info_battery
+#undef info_con_clean
+#undef info_y_type_mop
+#undef info_dnd_mode
+#undef info_obstacles_cross
+#undef info_cliff_detect
+#undef info_area
+#undef info_time
+#undef info_errno
+#undef info_powersave
+#undef info_afw_version
+#undef info_unknown_44
+#undef info_fan_percent
+#undef g_powersave_mode
+#undef g_clean_finish_flag
+#undef g_clean_finish_state
+#undef g_remote_control_active
+#undef g_wifi_config_in_progress
+#undef g_sysinfo_state
 
 /* ---- recv_data @ 0x19208 ---- */
-int recv_data(uint param_1,void *param_2,void *param_3)
+int recv_data(uint data_type,void *arg1,void *arg2)
 
 {
-  int iVar1;
+  int ret;
   
-  if ((param_1 < 5) && ((byte)(&DAT_00028621)[param_1] != 0)) {
-    iVar1 = wifi_app_msg_send((uint)(byte)(&DAT_00028621)[param_1],param_2,param_3);
-    return iVar1;
+  if ((data_type < 5) && ((byte)(&g_recv_data_msg_map)[data_type] != 0)) {
+    ret = wifi_app_msg_send((uint)(byte)(&g_recv_data_msg_map)[data_type],arg1,arg2);
+    return ret;
   }
   return 0;
 }
 
 /* ---- recv_wifi_msg @ 0x19220 ---- */
-#define DAT_00049a00 (*(int *)G(0x49a00))
+#define g_powersave_mode (*(int *)G(0x49a00))
 void recv_wifi_msg(int type,char *msg)
 
 {
-  sys_timer_t *t;
-  int iVar1;
+  sys_timer_t *timer;
+  int ret;
   
-  if (DAT_00049a04 == 1) {
-    FUN_00017db4();
-    if (DAT_00049a08 == (sys_timer_t *)0x0) {
-      t = sys_timer_create(30000,FUN_00017e10);
-      if (t == (sys_timer_t *)0x0) {
+  if (g_cpu_power_save == 1) {
+    cpu_power_save_exit();
+    if (g_cpu_wakeup_timer == (sys_timer_t *)0x0) {
+      timer = sys_timer_create(30000,cpu_wakeup_timeout_cb);
+      if (timer == (sys_timer_t *)0x0) {
         sys_log(3,"sys_timer_create cpu_wakeup_timer ERROR");
       }
       else {
-        iVar1 = sys_timer_start(t);
-        if (iVar1 == -1) {
-          sys_timer_delete(t);
+        ret = sys_timer_start(timer);
+        if (ret == -1) {
+          sys_timer_delete(timer);
         }
         else {
-          DAT_00049a08 = t;
+          g_cpu_wakeup_timer = timer;
         }
       }
     }
   }
-  else if ((DAT_00049a08 != (sys_timer_t *)0x0) && (DAT_00049a00 - 2U < 2)) {
-    sys_timer_start(DAT_00049a08);
+  else if ((g_cpu_wakeup_timer != (sys_timer_t *)0x0) && (g_powersave_mode - 2U < 2)) {
+    sys_timer_start(g_cpu_wakeup_timer);
   }
   wifi_app_msg_parse(type,msg);
   return;
 }
-#undef DAT_00049a00
+#undef g_powersave_mode
 
 /* ---- cpu_busy_check @ 0x1928c (hand-fixed) ---- */
 void cpu_busy_check(void)
 {
   /* Log transitions across the 71 % CPU threshold. */
   if (sys_get_cpu_use() < 0x47) {
-    if (DAT_000499fc != 1)
+    if (g_cpu_busy_state != 1)
       return;
-    DAT_000499fc = 0;
+    g_cpu_busy_state = 0;
     sys_log(1, "cpu free");
   } else {
-    if (DAT_000499fc != 0)
+    if (g_cpu_busy_state != 0)
       return;
-    DAT_000499fc = 1;
+    g_cpu_busy_state = 1;
     sys_log(1, "cpu busy");
   }
 }

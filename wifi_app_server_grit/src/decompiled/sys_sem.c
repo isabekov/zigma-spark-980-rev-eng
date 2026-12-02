@@ -4,108 +4,108 @@
 #include "decomp.h"
 
 /* ---- sys_sem_create @ 0x17574 ---- */
-int sys_sem_create(key_t param_1,int param_2)
+int sys_sem_create(key_t key,int nsems)
 
 {
-  int iVar1;
+  int semid;
   
-  iVar1 = semget(param_1,param_2,0x7b6);
-  if (iVar1 == -1) {
+  semid = semget(key,nsems,0x7b6);
+  if (semid == -1) {
     perror("sem_creat");
   }
-  return iVar1;
+  return semid;
 }
 
 /* ---- sys_sem_get @ 0x17594 ---- */
-int sys_sem_get(key_t param_1,int param_2)
+int sys_sem_get(key_t key,int nsems)
 
 {
-  int iVar1;
+  int semid;
   
-  iVar1 = semget(param_1,param_2,0x1b6);
-  if (iVar1 == -1) {
+  semid = semget(key,nsems,0x1b6);
+  if (semid == -1) {
     perror("semget");
   }
-  return iVar1;
+  return semid;
 }
 
 /* ---- sys_sem_delete @ 0x175b4 ---- */
-undefined4 sys_sem_delete(int param_1)
+undefined4 sys_sem_delete(int semid)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  int ret;
+  undefined4 result;
   
-  iVar1 = semctl(param_1,0,0);
-  if (iVar1 == -1) {
+  ret = semctl(semid,0,0);
+  if (ret == -1) {
     perror("semctl");
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
   else {
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
 
 /* ---- sys_sem_init @ 0x175d8 ---- */
-undefined4 sys_sem_init(int param_1,int param_2,undefined4 param_3)
+undefined4 sys_sem_init(int semid,int semnum,undefined4 value)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  int ret;
+  undefined4 result;
   
-  iVar1 = semctl(param_1,param_2,0x10,param_3);
-  if (iVar1 == -1) {
+  ret = semctl(semid,semnum,0x10,value);
+  if (ret == -1) {
     perror("semctl");
-    uVar2 = 0xffffffff;
+    result = 0xffffffff;
   }
   else {
-    uVar2 = 0;
+    result = 0;
   }
-  return uVar2;
+  return result;
 }
 
 /* ---- sys_sem_wait @ 0x175fc ---- */
 void sys_sem_wait(int semid,int num)
 
 {
-  int iVar1;
-  int *piVar2;
+  int ret;
+  int *err;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x10] __attribute__((aligned(8))) = {0};
-#define local_10 (*(undefined8 *)(gh_frame + 0x0))
+#define op (*(undefined8 *)(gh_frame + 0x0))
   
-  PARTIAL2(local_10,2) = -1;
-  PARTIAL2(local_10,0) = (ushort)num;
-  PARTIAL4(local_10,4) = num & 0xffff0000;
+  PARTIAL2(op,2) = -1;
+  PARTIAL2(op,0) = (ushort)num;
+  PARTIAL4(op,4) = num & 0xffff0000;
   do {
-    iVar1 = semop(semid,(struct sembuf *)&local_10,1);
-    if (iVar1 == 0) {
+    ret = semop(semid,(struct sembuf *)&op,1);
+    if (ret == 0) {
       return;
     }
-    piVar2 = __errno_location();
-  } while (*piVar2 == 4);
+    err = __errno_location();
+  } while (*err == 4);
   return;
 }
-#undef local_10
+#undef op
 
 /* ---- sys_sem_signal @ 0x1762c ---- */
 void sys_sem_signal(int semid,int num)
 
 {
-  int iVar1;
+  int ret;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x10] __attribute__((aligned(8))) = {0};
-#define local_10 (*(undefined8 *)(gh_frame + 0x0))
+#define op (*(undefined8 *)(gh_frame + 0x0))
   
-  PARTIAL2(local_10,2) = 1;
-  PARTIAL2(local_10,0) = (ushort)num;
-  PARTIAL4(local_10,4) = num & 0xffff0000;
-  iVar1 = semop(semid,(struct sembuf *)&local_10,1);
-  if (iVar1 == -1) {
+  PARTIAL2(op,2) = 1;
+  PARTIAL2(op,0) = (ushort)num;
+  PARTIAL4(op,4) = num & 0xffff0000;
+  ret = semop(semid,(struct sembuf *)&op,1);
+  if (ret == -1) {
     perror("semop");
   }
   return;
 }
-#undef local_10
+#undef op
 

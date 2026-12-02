@@ -19,1939 +19,1939 @@ undefined4 parse_log_request(void)
   return 0;
 }
 
-/* ---- FUN_0001ec74 @ 0x1ec74 ---- */
-#define DAT_00049e20 (*(undefined4 *)G(0x49e20))
-#define DAT_00049e28 (*(undefined4 *)G(0x49e28))
-#define DAT_00049e2c (*(undefined4 *)G(0x49e2c))
-#define DAT_00049e30 (*(undefined4 *)G(0x49e30))
+/* ---- parse_forbidden_zone_set @ 0x1ec74 ---- */
+#define g_map_cfg_count (*(undefined4 *)G(0x49e20))
+#define g_map_cfg_entry_x0 (*(undefined4 *)G(0x49e28))
+#define g_map_cfg_entry_y0 (*(undefined4 *)G(0x49e2c))
+#define g_map_cfg_entry_x1 (*(undefined4 *)G(0x49e30))
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
-int FUN_0001ec74(cJSON *param_1)
+int parse_forbidden_zone_set(cJSON *data)
 
 {
-  cJSON *pcVar1;
-  cJSON *pcVar2;
-  int iVar3;
-  int iVar4;
-  cJSON *pcVar5;
-  cJSON *array;
-  int iVar6;
-  cJSON *pcVar7;
-  int iVar8;
-  undefined1 uVar9;
-  char *fmt;
-  int iVar10;
-  int *__src;
-  int iVar11;
-  int iVar12;
-  int iVar13;
+  cJSON *zone_x;
+  cJSON *zone_y;
+  int zone_x_count;
+  int mop_x_count;
+  cJSON *mop_x;
+  cJSON *mop_y;
+  int set_type;
+  cJSON *item;
+  int zone_count;
+  undefined1 zone_type;
+  char *err_msg;
+  int dst_index;
+  int *saved_cfg;
+  int coord_index;
+  int entry_offset;
+  int dst_index2;
   uint in_fpscr = 0;
-  float fVar14;
-  undefined4 uVar15;
+  float last_y;
+  undefined4 coord;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x48] __attribute__((aligned(8))) = {0};
-#define local_44 (*(uint *)(gh_frame + 0x4))
+#define pkt_len (*(uint *)(gh_frame + 0x4))
   
-  if (param_1 != (cJSON *)0x0) {
-    pcVar1 = cJSON_GetObjectItem(param_1,"forbidden_zone_x");
-    pcVar2 = cJSON_GetObjectItem(param_1,"forbidden_zone_y");
-    iVar3 = cJSON_GetArraySize(pcVar1);
-    iVar4 = cJSON_GetArraySize(pcVar2);
-    if (iVar3 == iVar4) {
-      pcVar5 = cJSON_GetObjectItem(param_1,"forbidden_mop_zone_x");
-      array = cJSON_GetObjectItem(param_1,"forbidden_mop_zone_y");
-      iVar4 = cJSON_GetArraySize(pcVar5);
-      iVar6 = cJSON_GetArraySize(array);
-      if (iVar4 == iVar6) {
-        if (pcVar1 == (cJSON *)0x0) {
-          if (pcVar5 == (cJSON *)0x0) {
-            iVar6 = 0;
+  if (data != (cJSON *)0x0) {
+    zone_x = cJSON_GetObjectItem(data,"forbidden_zone_x");
+    zone_y = cJSON_GetObjectItem(data,"forbidden_zone_y");
+    zone_x_count = cJSON_GetArraySize(zone_x);
+    mop_x_count = cJSON_GetArraySize(zone_y);
+    if (zone_x_count == mop_x_count) {
+      mop_x = cJSON_GetObjectItem(data,"forbidden_mop_zone_x");
+      mop_y = cJSON_GetObjectItem(data,"forbidden_mop_zone_y");
+      mop_x_count = cJSON_GetArraySize(mop_x);
+      set_type = cJSON_GetArraySize(mop_y);
+      if (mop_x_count == set_type) {
+        if (zone_x == (cJSON *)0x0) {
+          if (mop_x == (cJSON *)0x0) {
+            set_type = 0;
           }
           else {
-            iVar6 = 3;
+            set_type = 3;
           }
         }
-        else if (pcVar5 == (cJSON *)0x0) {
-          iVar6 = 2;
+        else if (mop_x == (cJSON *)0x0) {
+          set_type = 2;
         }
         else {
-          iVar6 = 1;
+          set_type = 1;
         }
-        sys_log(1,"forbidden_set_type = %d",iVar6);
-        pcVar7 = cJSON_GetObjectItem(param_1,"forbidden_zone_info");
-        iVar8 = cJSON_GetArraySize(pcVar7);
+        sys_log(1,"forbidden_set_type = %d",set_type);
+        item = cJSON_GetObjectItem(data,"forbidden_zone_info");
+        zone_count = cJSON_GetArraySize(item);
         robot_config_mutex_lock();
-        if (pcVar7 == (cJSON *)0x0) {
-          if (iVar6 == 1) {
-            if (iVar3 < 0) {
-              iVar3 = iVar3 + 3;
+        if (item == (cJSON *)0x0) {
+          if (set_type == 1) {
+            if (zone_x_count < 0) {
+              zone_x_count = zone_x_count + 3;
             }
-            if (iVar4 < 0) {
-              iVar4 = iVar4 + 3;
+            if (mop_x_count < 0) {
+              mop_x_count = mop_x_count + 3;
             }
-            iVar4 = iVar4 >> 2;
-            iVar11 = 3;
-            iVar8 = (iVar3 >> 2) + iVar4;
-            sys_log(1,"forbidden zone: %d",iVar8);
-            memset(&DAT_00049e1c,0,0x400);
-            local_44 = iVar8 * 0x24 + 8;
-            DAT_00049e1c = local_44;
-            DAT_00049e20 = iVar8;
-            for (iVar6 = 0; iVar6 < iVar3 >> 2; iVar6 = iVar6 + 1) {
-              iVar12 = iVar6 * 0x24;
-              (&DAT_00049e24)[iVar12] = 3;
-              (&DAT_00049e25)[iVar12] = 0;
-              (&DAT_00049e26)[iVar12] = 0;
-              (&DAT_00049e27)[iVar12] = 0;
-              pcVar7 = cJSON_GetArrayItem(pcVar1,iVar6 << 2);
-              if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar7->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e28)[iVar6 * 9] = uVar15;
-              pcVar7 = cJSON_GetArrayItem(pcVar2,iVar6 << 2);
-              if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar7->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e2c)[iVar6 * 9] = uVar15;
-              pcVar7 = cJSON_GetArrayItem(pcVar1,iVar11 + -2);
-              if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar7->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e30)[iVar6 * 9] = uVar15;
-              pcVar7 = cJSON_GetArrayItem(pcVar2,iVar11 + -2);
-              if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar7->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e34)[iVar6 * 9] = uVar15;
-              pcVar7 = cJSON_GetArrayItem(pcVar1,iVar11 + -1);
-              if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar7->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e38)[iVar6 * 9] = uVar15;
-              pcVar7 = cJSON_GetArrayItem(pcVar2,iVar11 + -1);
-              if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar7->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e3c)[iVar6 * 9] = uVar15;
-              pcVar7 = cJSON_GetArrayItem(pcVar1,iVar11);
-              if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar7->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e40)[iVar6 * 9] = uVar15;
-              pcVar7 = cJSON_GetArrayItem(pcVar2,iVar11);
-              if ((pcVar7 == (cJSON *)0x0) || (iVar11 = iVar11 + 4, pcVar7->type != 8)) break;
-              fVar14 = BITCAST(float, VCVT_S32_TO_F32(-pcVar7->valueint,(byte)(in_fpscr >> 0x16) & 3));
-              (&DAT_00049e44)[iVar6 * 9] = fVar14;
+            mop_x_count = mop_x_count >> 2;
+            coord_index = 3;
+            zone_count = (zone_x_count >> 2) + mop_x_count;
+            sys_log(1,"forbidden zone: %d",zone_count);
+            memset(&g_map_cfg_pkt_len,0,0x400);
+            pkt_len = zone_count * 0x24 + 8;
+            g_map_cfg_pkt_len = pkt_len;
+            g_map_cfg_count = zone_count;
+            for (set_type = 0; set_type < zone_x_count >> 2; set_type = set_type + 1) {
+              entry_offset = set_type * 0x24;
+              (&g_map_cfg_entry_type)[entry_offset] = 3;
+              (&g_map_cfg_entry_pad1)[entry_offset] = 0;
+              (&g_map_cfg_entry_pad2)[entry_offset] = 0;
+              (&g_map_cfg_entry_pad3)[entry_offset] = 0;
+              item = cJSON_GetArrayItem(zone_x,set_type << 2);
+              if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+              coord = VCVT_S32_TO_F32(item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x0)[set_type * 9] = coord;
+              item = cJSON_GetArrayItem(zone_y,set_type << 2);
+              if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y0)[set_type * 9] = coord;
+              item = cJSON_GetArrayItem(zone_x,coord_index + -2);
+              if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+              coord = VCVT_S32_TO_F32(item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x1)[set_type * 9] = coord;
+              item = cJSON_GetArrayItem(zone_y,coord_index + -2);
+              if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y1)[set_type * 9] = coord;
+              item = cJSON_GetArrayItem(zone_x,coord_index + -1);
+              if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+              coord = VCVT_S32_TO_F32(item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x2)[set_type * 9] = coord;
+              item = cJSON_GetArrayItem(zone_y,coord_index + -1);
+              if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y2)[set_type * 9] = coord;
+              item = cJSON_GetArrayItem(zone_x,coord_index);
+              if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+              coord = VCVT_S32_TO_F32(item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x3)[set_type * 9] = coord;
+              item = cJSON_GetArrayItem(zone_y,coord_index);
+              if ((item == (cJSON *)0x0) || (coord_index = coord_index + 4, item->type != 8)) break;
+              last_y = BITCAST(float, VCVT_S32_TO_F32(-item->valueint,(byte)(in_fpscr >> 0x16) & 3));
+              (&g_map_cfg_entry_y3)[set_type * 9] = last_y;
               sys_log(1,
                       "forbidden zone[%d]: [(%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f)]"
-                      ,iVar6,(double)BITCAST(float, (&DAT_00049e28)[iVar6 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e2c)[iVar6 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e30)[iVar6 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e34)[iVar6 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e38)[iVar6 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e3c)[iVar6 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e40)[iVar6 * 9]),(double)fVar14);
+                      ,set_type,(double)BITCAST(float, (&g_map_cfg_entry_x0)[set_type * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y0)[set_type * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x1)[set_type * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y1)[set_type * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x2)[set_type * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y2)[set_type * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x3)[set_type * 9]),(double)last_y);
             }
-            iVar11 = 3;
-            sys_log(1,"mop_count = %d",iVar4);
-            for (iVar3 = 0; iVar3 < iVar4; iVar3 = iVar3 + 1) {
-              iVar13 = iVar6 + iVar3;
-              iVar12 = iVar13 * 0x24;
-              (&DAT_00049e25)[iVar12] = 0;
-              (&DAT_00049e26)[iVar12] = 0;
-              (&DAT_00049e27)[iVar12] = 0;
-              (&DAT_00049e24)[iVar12] = 1;
-              pcVar1 = cJSON_GetArrayItem(pcVar5,iVar3 << 2);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e28)[iVar13 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(array,iVar3 << 2);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e2c)[iVar13 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(pcVar5,iVar11 + -2);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e30)[iVar13 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(array,iVar11 + -2);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e34)[iVar13 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(pcVar5,iVar11 + -1);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e38)[iVar13 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(array,iVar11 + -1);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e3c)[iVar13 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(pcVar5,iVar11);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e40)[iVar13 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(array,iVar11);
-              if ((pcVar1 == (cJSON *)0x0) || (iVar11 = iVar11 + 4, pcVar1->type != 8)) break;
-              fVar14 = BITCAST(float, VCVT_S32_TO_F32(-pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3));
-              (&DAT_00049e44)[iVar13 * 9] = fVar14;
+            coord_index = 3;
+            sys_log(1,"mop_count = %d",mop_x_count);
+            for (zone_x_count = 0; zone_x_count < mop_x_count; zone_x_count = zone_x_count + 1) {
+              dst_index2 = set_type + zone_x_count;
+              entry_offset = dst_index2 * 0x24;
+              (&g_map_cfg_entry_pad1)[entry_offset] = 0;
+              (&g_map_cfg_entry_pad2)[entry_offset] = 0;
+              (&g_map_cfg_entry_pad3)[entry_offset] = 0;
+              (&g_map_cfg_entry_type)[entry_offset] = 1;
+              zone_x = cJSON_GetArrayItem(mop_x,zone_x_count << 2);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x0)[dst_index2 * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_y,zone_x_count << 2);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y0)[dst_index2 * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_x,coord_index + -2);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x1)[dst_index2 * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_y,coord_index + -2);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y1)[dst_index2 * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_x,coord_index + -1);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x2)[dst_index2 * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_y,coord_index + -1);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y2)[dst_index2 * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_x,coord_index);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x3)[dst_index2 * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_y,coord_index);
+              if ((zone_x == (cJSON *)0x0) || (coord_index = coord_index + 4, zone_x->type != 8)) break;
+              last_y = BITCAST(float, VCVT_S32_TO_F32(-zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3));
+              (&g_map_cfg_entry_y3)[dst_index2 * 9] = last_y;
               sys_log(1,
                       "mop forbidden zone[%d]: [(%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f)]"
-                      ,iVar3,(double)BITCAST(float, (&DAT_00049e28)[iVar13 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e2c)[iVar13 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e30)[iVar13 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e34)[iVar13 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e38)[iVar13 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e3c)[iVar13 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e40)[iVar13 * 9]),(double)fVar14);
+                      ,zone_x_count,(double)BITCAST(float, (&g_map_cfg_entry_x0)[dst_index2 * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y0)[dst_index2 * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x1)[dst_index2 * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y1)[dst_index2 * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x2)[dst_index2 * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y2)[dst_index2 * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x3)[dst_index2 * 9]),(double)last_y);
             }
           }
-          else if (iVar6 == 2) {
-            if (iVar3 < 0) {
-              iVar3 = iVar3 + 3;
+          else if (set_type == 2) {
+            if (zone_x_count < 0) {
+              zone_x_count = zone_x_count + 3;
             }
-            iVar8 = 0;
+            zone_count = 0;
             if (PARTIAL4(robot_config,40) != 0) {
               sys_log(1,"robot_config.forbidden_class_zone->count: %d",*(int *)PARTIAL4(robot_config,40));
-              iVar8 = 0;
-              iVar4 = 0;
-              while (iVar4 != *(int *)PARTIAL4(robot_config,40)) {
-                iVar6 = iVar4 * 0x24;
-                iVar4 = iVar4 + 1;
-                if (*(int *)(iVar6 + PARTIAL4(robot_config,40) + 4) == 1) {
-                  iVar8 = iVar8 + 1;
+              zone_count = 0;
+              mop_x_count = 0;
+              while (mop_x_count != *(int *)PARTIAL4(robot_config,40)) {
+                set_type = mop_x_count * 0x24;
+                mop_x_count = mop_x_count + 1;
+                if (*(int *)(set_type + PARTIAL4(robot_config,40) + 4) == 1) {
+                  zone_count = zone_count + 1;
                 }
               }
             }
-            iVar6 = 3;
-            iVar8 = iVar8 + (iVar3 >> 2);
-            sys_log(1,"forbidden zone: %d",iVar8);
-            memset(&DAT_00049e1c,0,0x400);
-            local_44 = iVar8 * 0x24 + 8;
-            DAT_00049e1c = local_44;
-            DAT_00049e20 = iVar8;
-            for (iVar4 = 0; iVar4 < iVar3 >> 2; iVar4 = iVar4 + 1) {
-              iVar11 = iVar4 * 0x24;
-              (&DAT_00049e24)[iVar11] = 3;
-              (&DAT_00049e25)[iVar11] = 0;
-              (&DAT_00049e26)[iVar11] = 0;
-              (&DAT_00049e27)[iVar11] = 0;
-              pcVar5 = cJSON_GetArrayItem(pcVar1,iVar4 << 2);
-              if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e28)[iVar4 * 9] = uVar15;
-              pcVar5 = cJSON_GetArrayItem(pcVar2,iVar4 << 2);
-              if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e2c)[iVar4 * 9] = uVar15;
-              pcVar5 = cJSON_GetArrayItem(pcVar1,iVar6 + -2);
-              if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e30)[iVar4 * 9] = uVar15;
-              pcVar5 = cJSON_GetArrayItem(pcVar2,iVar6 + -2);
-              if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e34)[iVar4 * 9] = uVar15;
-              pcVar5 = cJSON_GetArrayItem(pcVar1,iVar6 + -1);
-              if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e38)[iVar4 * 9] = uVar15;
-              pcVar5 = cJSON_GetArrayItem(pcVar2,iVar6 + -1);
-              if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e3c)[iVar4 * 9] = uVar15;
-              pcVar5 = cJSON_GetArrayItem(pcVar1,iVar6);
-              if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e40)[iVar4 * 9] = uVar15;
-              pcVar5 = cJSON_GetArrayItem(pcVar2,iVar6);
-              if ((pcVar5 == (cJSON *)0x0) || (iVar6 = iVar6 + 4, pcVar5->type != 8)) break;
-              fVar14 = BITCAST(float, VCVT_S32_TO_F32(-pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3));
-              (&DAT_00049e44)[iVar4 * 9] = fVar14;
+            set_type = 3;
+            zone_count = zone_count + (zone_x_count >> 2);
+            sys_log(1,"forbidden zone: %d",zone_count);
+            memset(&g_map_cfg_pkt_len,0,0x400);
+            pkt_len = zone_count * 0x24 + 8;
+            g_map_cfg_pkt_len = pkt_len;
+            g_map_cfg_count = zone_count;
+            for (mop_x_count = 0; mop_x_count < zone_x_count >> 2; mop_x_count = mop_x_count + 1) {
+              coord_index = mop_x_count * 0x24;
+              (&g_map_cfg_entry_type)[coord_index] = 3;
+              (&g_map_cfg_entry_pad1)[coord_index] = 0;
+              (&g_map_cfg_entry_pad2)[coord_index] = 0;
+              (&g_map_cfg_entry_pad3)[coord_index] = 0;
+              mop_x = cJSON_GetArrayItem(zone_x,mop_x_count << 2);
+              if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x0)[mop_x_count * 9] = coord;
+              mop_x = cJSON_GetArrayItem(zone_y,mop_x_count << 2);
+              if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y0)[mop_x_count * 9] = coord;
+              mop_x = cJSON_GetArrayItem(zone_x,set_type + -2);
+              if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x1)[mop_x_count * 9] = coord;
+              mop_x = cJSON_GetArrayItem(zone_y,set_type + -2);
+              if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y1)[mop_x_count * 9] = coord;
+              mop_x = cJSON_GetArrayItem(zone_x,set_type + -1);
+              if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x2)[mop_x_count * 9] = coord;
+              mop_x = cJSON_GetArrayItem(zone_y,set_type + -1);
+              if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y2)[mop_x_count * 9] = coord;
+              mop_x = cJSON_GetArrayItem(zone_x,set_type);
+              if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x3)[mop_x_count * 9] = coord;
+              mop_x = cJSON_GetArrayItem(zone_y,set_type);
+              if ((mop_x == (cJSON *)0x0) || (set_type = set_type + 4, mop_x->type != 8)) break;
+              last_y = BITCAST(float, VCVT_S32_TO_F32(-mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3));
+              (&g_map_cfg_entry_y3)[mop_x_count * 9] = last_y;
               sys_log(1,
                       "forbidden zone[%d]: [(%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f)]"
-                      ,iVar4,(double)BITCAST(float, (&DAT_00049e28)[iVar4 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e2c)[iVar4 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e30)[iVar4 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e34)[iVar4 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e38)[iVar4 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e3c)[iVar4 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e40)[iVar4 * 9]),(double)fVar14);
+                      ,mop_x_count,(double)BITCAST(float, (&g_map_cfg_entry_x0)[mop_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y0)[mop_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x1)[mop_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y1)[mop_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x2)[mop_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y2)[mop_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x3)[mop_x_count * 9]),(double)last_y);
             }
             if (PARTIAL4(robot_config,40) != 0) {
-              iVar12 = *(int *)PARTIAL4(robot_config,40);
-              iVar6 = 0;
-              iVar3 = PARTIAL4(robot_config,40);
-              for (iVar11 = 0; iVar11 != iVar12; iVar11 = iVar11 + 1) {
-                if (*(int *)(iVar3 + 4) == 1) {
-                  iVar10 = iVar4 + iVar6;
-                  iVar13 = iVar10 * 0x24;
-                  iVar6 = iVar6 + 1;
-                  (&DAT_00049e28)[iVar10 * 9] = *(undefined4 *)(iVar3 + 8);
-                  uVar15 = *(undefined4 *)(iVar3 + 0xc);
-                  (&DAT_00049e24)[iVar13] = 1;
-                  (&DAT_00049e25)[iVar13] = 0;
-                  (&DAT_00049e2c)[iVar10 * 9] = uVar15;
-                  uVar15 = *(undefined4 *)(iVar3 + 0x10);
-                  (&DAT_00049e26)[iVar13] = 0;
-                  (&DAT_00049e27)[iVar13] = 0;
-                  (&DAT_00049e30)[iVar10 * 9] = uVar15;
-                  (&DAT_00049e34)[iVar10 * 9] = *(undefined4 *)(iVar3 + 0x14);
-                  (&DAT_00049e38)[iVar10 * 9] = *(undefined4 *)(iVar3 + 0x18);
-                  (&DAT_00049e3c)[iVar10 * 9] = *(undefined4 *)(iVar3 + 0x1c);
-                  (&DAT_00049e40)[iVar10 * 9] = *(undefined4 *)(iVar3 + 0x20);
-                  (&DAT_00049e44)[iVar10 * 9] = *(undefined4 *)(iVar3 + 0x24);
+              entry_offset = *(int *)PARTIAL4(robot_config,40);
+              set_type = 0;
+              zone_x_count = PARTIAL4(robot_config,40);
+              for (coord_index = 0; coord_index != entry_offset; coord_index = coord_index + 1) {
+                if (*(int *)(zone_x_count + 4) == 1) {
+                  dst_index = mop_x_count + set_type;
+                  dst_index2 = dst_index * 0x24;
+                  set_type = set_type + 1;
+                  (&g_map_cfg_entry_x0)[dst_index * 9] = *(undefined4 *)(zone_x_count + 8);
+                  coord = *(undefined4 *)(zone_x_count + 0xc);
+                  (&g_map_cfg_entry_type)[dst_index2] = 1;
+                  (&g_map_cfg_entry_pad1)[dst_index2] = 0;
+                  (&g_map_cfg_entry_y0)[dst_index * 9] = coord;
+                  coord = *(undefined4 *)(zone_x_count + 0x10);
+                  (&g_map_cfg_entry_pad2)[dst_index2] = 0;
+                  (&g_map_cfg_entry_pad3)[dst_index2] = 0;
+                  (&g_map_cfg_entry_x1)[dst_index * 9] = coord;
+                  (&g_map_cfg_entry_y1)[dst_index * 9] = *(undefined4 *)(zone_x_count + 0x14);
+                  (&g_map_cfg_entry_x2)[dst_index * 9] = *(undefined4 *)(zone_x_count + 0x18);
+                  (&g_map_cfg_entry_y2)[dst_index * 9] = *(undefined4 *)(zone_x_count + 0x1c);
+                  (&g_map_cfg_entry_x3)[dst_index * 9] = *(undefined4 *)(zone_x_count + 0x20);
+                  (&g_map_cfg_entry_y3)[dst_index * 9] = *(undefined4 *)(zone_x_count + 0x24);
                 }
-                iVar3 = iVar3 + 0x24;
+                zone_x_count = zone_x_count + 0x24;
               }
             }
           }
           else {
-            __src = (int *)0x0;
-            if (iVar6 != 3) goto LAB_0001ed3e;
-            if (iVar4 < 0) {
-              iVar4 = iVar4 + 3;
+            saved_cfg = (int *)0x0;
+            if (set_type != 3) goto send_config;
+            if (mop_x_count < 0) {
+              mop_x_count = mop_x_count + 3;
             }
             if (PARTIAL4(robot_config,40) == 0) {
-              iVar8 = 0;
+              zone_count = 0;
             }
             else {
-              iVar8 = 0;
-              iVar3 = 0;
-              while (iVar3 != *(int *)PARTIAL4(robot_config,40)) {
-                iVar6 = iVar3 * 0x24;
-                iVar3 = iVar3 + 1;
-                if (*(int *)(iVar6 + PARTIAL4(robot_config,40) + 4) == 3) {
-                  iVar8 = iVar8 + 1;
+              zone_count = 0;
+              zone_x_count = 0;
+              while (zone_x_count != *(int *)PARTIAL4(robot_config,40)) {
+                set_type = zone_x_count * 0x24;
+                zone_x_count = zone_x_count + 1;
+                if (*(int *)(set_type + PARTIAL4(robot_config,40) + 4) == 3) {
+                  zone_count = zone_count + 1;
                 }
               }
             }
-            iVar8 = iVar8 + (iVar4 >> 2);
-            iVar6 = 3;
-            sys_log(1,"forbidden zone: %d",iVar8);
-            memset(&DAT_00049e1c,0,0x400);
-            local_44 = iVar8 * 0x24 + 8;
-            DAT_00049e1c = local_44;
-            DAT_00049e20 = iVar8;
-            for (iVar3 = 0; iVar3 < iVar4 >> 2; iVar3 = iVar3 + 1) {
-              iVar11 = iVar3 * 0x24;
-              (&DAT_00049e24)[iVar11] = 1;
-              (&DAT_00049e25)[iVar11] = 0;
-              (&DAT_00049e26)[iVar11] = 0;
-              (&DAT_00049e27)[iVar11] = 0;
-              pcVar1 = cJSON_GetArrayItem(pcVar5,iVar3 << 2);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e28)[iVar3 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(array,iVar3 << 2);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e2c)[iVar3 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(pcVar5,iVar6 + -2);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e30)[iVar3 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(array,iVar6 + -2);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e34)[iVar3 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(pcVar5,iVar6 + -1);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e38)[iVar3 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(array,iVar6 + -1);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(-pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e3c)[iVar3 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(pcVar5,iVar6);
-              if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-              uVar15 = VCVT_S32_TO_F32(pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3);
-              (&DAT_00049e40)[iVar3 * 9] = uVar15;
-              pcVar1 = cJSON_GetArrayItem(array,iVar6);
-              if ((pcVar1 == (cJSON *)0x0) || (iVar6 = iVar6 + 4, pcVar1->type != 8)) break;
-              fVar14 = BITCAST(float, VCVT_S32_TO_F32(-pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3));
-              (&DAT_00049e44)[iVar3 * 9] = fVar14;
+            zone_count = zone_count + (mop_x_count >> 2);
+            set_type = 3;
+            sys_log(1,"forbidden zone: %d",zone_count);
+            memset(&g_map_cfg_pkt_len,0,0x400);
+            pkt_len = zone_count * 0x24 + 8;
+            g_map_cfg_pkt_len = pkt_len;
+            g_map_cfg_count = zone_count;
+            for (zone_x_count = 0; zone_x_count < mop_x_count >> 2; zone_x_count = zone_x_count + 1) {
+              coord_index = zone_x_count * 0x24;
+              (&g_map_cfg_entry_type)[coord_index] = 1;
+              (&g_map_cfg_entry_pad1)[coord_index] = 0;
+              (&g_map_cfg_entry_pad2)[coord_index] = 0;
+              (&g_map_cfg_entry_pad3)[coord_index] = 0;
+              zone_x = cJSON_GetArrayItem(mop_x,zone_x_count << 2);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x0)[zone_x_count * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_y,zone_x_count << 2);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y0)[zone_x_count * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_x,set_type + -2);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x1)[zone_x_count * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_y,set_type + -2);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y1)[zone_x_count * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_x,set_type + -1);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x2)[zone_x_count * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_y,set_type + -1);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(-zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_y2)[zone_x_count * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_x,set_type);
+              if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+              coord = VCVT_S32_TO_F32(zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+              (&g_map_cfg_entry_x3)[zone_x_count * 9] = coord;
+              zone_x = cJSON_GetArrayItem(mop_y,set_type);
+              if ((zone_x == (cJSON *)0x0) || (set_type = set_type + 4, zone_x->type != 8)) break;
+              last_y = BITCAST(float, VCVT_S32_TO_F32(-zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3));
+              (&g_map_cfg_entry_y3)[zone_x_count * 9] = last_y;
               sys_log(1,
                       "forbidden zone[%d]: [(%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f)]"
-                      ,iVar3,(double)BITCAST(float, (&DAT_00049e28)[iVar3 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e2c)[iVar3 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e30)[iVar3 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e34)[iVar3 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e38)[iVar3 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e3c)[iVar3 * 9]),
-                      (double)BITCAST(float, (&DAT_00049e40)[iVar3 * 9]),(double)fVar14);
+                      ,zone_x_count,(double)BITCAST(float, (&g_map_cfg_entry_x0)[zone_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y0)[zone_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x1)[zone_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y1)[zone_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x2)[zone_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_y2)[zone_x_count * 9]),
+                      (double)BITCAST(float, (&g_map_cfg_entry_x3)[zone_x_count * 9]),(double)last_y);
             }
             if (PARTIAL4(robot_config,40) != 0) {
-              iVar12 = *(int *)PARTIAL4(robot_config,40);
-              iVar6 = 0;
-              iVar4 = PARTIAL4(robot_config,40);
-              for (iVar11 = 0; iVar11 != iVar12; iVar11 = iVar11 + 1) {
-                if (*(int *)(iVar4 + 4) == 3) {
-                  iVar10 = iVar3 + iVar6;
-                  iVar13 = iVar10 * 0x24;
-                  iVar6 = iVar6 + 1;
-                  (&DAT_00049e28)[iVar10 * 9] = *(undefined4 *)(iVar4 + 8);
-                  uVar15 = *(undefined4 *)(iVar4 + 0xc);
-                  (&DAT_00049e24)[iVar13] = 3;
-                  (&DAT_00049e25)[iVar13] = 0;
-                  (&DAT_00049e2c)[iVar10 * 9] = uVar15;
-                  uVar15 = *(undefined4 *)(iVar4 + 0x10);
-                  (&DAT_00049e26)[iVar13] = 0;
-                  (&DAT_00049e27)[iVar13] = 0;
-                  (&DAT_00049e30)[iVar10 * 9] = uVar15;
-                  (&DAT_00049e34)[iVar10 * 9] = *(undefined4 *)(iVar4 + 0x14);
-                  (&DAT_00049e38)[iVar10 * 9] = *(undefined4 *)(iVar4 + 0x18);
-                  (&DAT_00049e3c)[iVar10 * 9] = *(undefined4 *)(iVar4 + 0x1c);
-                  (&DAT_00049e40)[iVar10 * 9] = *(undefined4 *)(iVar4 + 0x20);
-                  (&DAT_00049e44)[iVar10 * 9] = *(undefined4 *)(iVar4 + 0x24);
+              entry_offset = *(int *)PARTIAL4(robot_config,40);
+              set_type = 0;
+              mop_x_count = PARTIAL4(robot_config,40);
+              for (coord_index = 0; coord_index != entry_offset; coord_index = coord_index + 1) {
+                if (*(int *)(mop_x_count + 4) == 3) {
+                  dst_index = zone_x_count + set_type;
+                  dst_index2 = dst_index * 0x24;
+                  set_type = set_type + 1;
+                  (&g_map_cfg_entry_x0)[dst_index * 9] = *(undefined4 *)(mop_x_count + 8);
+                  coord = *(undefined4 *)(mop_x_count + 0xc);
+                  (&g_map_cfg_entry_type)[dst_index2] = 3;
+                  (&g_map_cfg_entry_pad1)[dst_index2] = 0;
+                  (&g_map_cfg_entry_y0)[dst_index * 9] = coord;
+                  coord = *(undefined4 *)(mop_x_count + 0x10);
+                  (&g_map_cfg_entry_pad2)[dst_index2] = 0;
+                  (&g_map_cfg_entry_pad3)[dst_index2] = 0;
+                  (&g_map_cfg_entry_x1)[dst_index * 9] = coord;
+                  (&g_map_cfg_entry_y1)[dst_index * 9] = *(undefined4 *)(mop_x_count + 0x14);
+                  (&g_map_cfg_entry_x2)[dst_index * 9] = *(undefined4 *)(mop_x_count + 0x18);
+                  (&g_map_cfg_entry_y2)[dst_index * 9] = *(undefined4 *)(mop_x_count + 0x1c);
+                  (&g_map_cfg_entry_x3)[dst_index * 9] = *(undefined4 *)(mop_x_count + 0x20);
+                  (&g_map_cfg_entry_y3)[dst_index * 9] = *(undefined4 *)(mop_x_count + 0x24);
                 }
-                iVar4 = iVar4 + 0x24;
+                mop_x_count = mop_x_count + 0x24;
               }
             }
           }
         }
         else {
-          sys_log(1,"forbidden zone: %d",iVar8);
-          memset(&DAT_00049e1c,0,0x400);
-          local_44 = iVar8 * 0x24 + 8;
-          DAT_00049e1c = local_44;
-          DAT_00049e20 = iVar8;
-          for (iVar3 = 0; iVar3 < iVar8; iVar3 = iVar3 + 1) {
-            pcVar1 = cJSON_GetArrayItem(pcVar7,iVar3);
-            pcVar2 = cJSON_GetObjectItem(pcVar1,"can_clean");
-            if (pcVar2 == (cJSON *)0x0) {
-              iVar4 = 0;
+          sys_log(1,"forbidden zone: %d",zone_count);
+          memset(&g_map_cfg_pkt_len,0,0x400);
+          pkt_len = zone_count * 0x24 + 8;
+          g_map_cfg_pkt_len = pkt_len;
+          g_map_cfg_count = zone_count;
+          for (zone_x_count = 0; zone_x_count < zone_count; zone_x_count = zone_x_count + 1) {
+            zone_x = cJSON_GetArrayItem(item,zone_x_count);
+            zone_y = cJSON_GetObjectItem(zone_x,"can_clean");
+            if (zone_y == (cJSON *)0x0) {
+              mop_x_count = 0;
             }
             else {
-              iVar4 = pcVar2->valueint;
+              mop_x_count = zone_y->valueint;
             }
-            pcVar5 = cJSON_GetObjectItem(pcVar1,"can_mop");
-            if (pcVar2 == (cJSON *)0x0) {
-              if (iVar4 != 0) goto LAB_0001ede8;
-              iVar6 = 0;
-LAB_0001f938:
-              if (iVar4 == 0 && iVar6 == 0) goto LAB_0001f940;
-              if ((iVar4 == 0) || (iVar6 == 0)) goto LAB_0001f968;
-              (&DAT_00049e24)[iVar3 * 0x24] = 0;
-LAB_0001edf4:
-              iVar4 = iVar3 * 0x24;
-              (&DAT_00049e25)[iVar4] = 0;
-              (&DAT_00049e26)[iVar4] = 0;
-              (&DAT_00049e27)[iVar4] = 0;
+            mop_x = cJSON_GetObjectItem(zone_x,"can_mop");
+            if (zone_y == (cJSON *)0x0) {
+              if (mop_x_count != 0) goto type_clean_only;
+              set_type = 0;
+check_both:
+              if (mop_x_count == 0 && set_type == 0) goto type_forbid_all;
+              if ((mop_x_count == 0) || (set_type == 0)) goto read_points;
+              (&g_map_cfg_entry_type)[zone_x_count * 0x24] = 0;
+clear_type_pad:
+              mop_x_count = zone_x_count * 0x24;
+              (&g_map_cfg_entry_pad1)[mop_x_count] = 0;
+              (&g_map_cfg_entry_pad2)[mop_x_count] = 0;
+              (&g_map_cfg_entry_pad3)[mop_x_count] = 0;
             }
             else {
-              iVar6 = pcVar5->valueint;
-              if (iVar4 != 0) {
-                if (iVar6 != 0) goto LAB_0001f938;
-LAB_0001ede8:
-                uVar9 = 1;
-LAB_0001edf2:
-                (&DAT_00049e24)[iVar3 * 0x24] = uVar9;
-                goto LAB_0001edf4;
+              set_type = mop_x->valueint;
+              if (mop_x_count != 0) {
+                if (set_type != 0) goto check_both;
+type_clean_only:
+                zone_type = 1;
+set_type_byte:
+                (&g_map_cfg_entry_type)[zone_x_count * 0x24] = zone_type;
+                goto clear_type_pad;
               }
-              if (iVar6 == 0) {
-LAB_0001f940:
-                uVar9 = 3;
-                goto LAB_0001edf2;
+              if (set_type == 0) {
+type_forbid_all:
+                zone_type = 3;
+                goto set_type_byte;
               }
-              iVar4 = iVar3 * 0x24;
-              (&DAT_00049e24)[iVar4] = 2;
-              (&DAT_00049e25)[iVar4] = 0;
-              (&DAT_00049e26)[iVar4] = 0;
-              (&DAT_00049e27)[iVar4] = 0;
+              mop_x_count = zone_x_count * 0x24;
+              (&g_map_cfg_entry_type)[mop_x_count] = 2;
+              (&g_map_cfg_entry_pad1)[mop_x_count] = 0;
+              (&g_map_cfg_entry_pad2)[mop_x_count] = 0;
+              (&g_map_cfg_entry_pad3)[mop_x_count] = 0;
             }
-LAB_0001f968:
-            pcVar2 = cJSON_GetObjectItem(pcVar1,"x");
-            pcVar1 = cJSON_GetObjectItem(pcVar1,"y");
-            iVar4 = cJSON_GetArraySize(pcVar2);
-            iVar6 = cJSON_GetArraySize(pcVar1);
-            if (iVar4 != iVar6) goto LAB_0001eca2;
-            pcVar5 = cJSON_GetArrayItem(pcVar2,0);
-            if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-            uVar15 = VCVT_S32_TO_F32(pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-            (&DAT_00049e28)[iVar3 * 9] = uVar15;
-            pcVar5 = cJSON_GetArrayItem(pcVar1,0);
-            if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-            uVar15 = VCVT_S32_TO_F32(-pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-            (&DAT_00049e2c)[iVar3 * 9] = uVar15;
-            pcVar5 = cJSON_GetArrayItem(pcVar2,1);
-            if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-            uVar15 = VCVT_S32_TO_F32(pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-            (&DAT_00049e30)[iVar3 * 9] = uVar15;
-            pcVar5 = cJSON_GetArrayItem(pcVar1,1);
-            if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-            uVar15 = VCVT_S32_TO_F32(-pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-            (&DAT_00049e34)[iVar3 * 9] = uVar15;
-            pcVar5 = cJSON_GetArrayItem(pcVar2,2);
-            if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-            uVar15 = VCVT_S32_TO_F32(pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-            (&DAT_00049e38)[iVar3 * 9] = uVar15;
-            pcVar5 = cJSON_GetArrayItem(pcVar1,2);
-            if ((pcVar5 == (cJSON *)0x0) || (pcVar5->type != 8)) break;
-            uVar15 = VCVT_S32_TO_F32(-pcVar5->valueint,(byte)(in_fpscr >> 0x16) & 3);
-            (&DAT_00049e3c)[iVar3 * 9] = uVar15;
-            pcVar2 = cJSON_GetArrayItem(pcVar2,3);
-            if ((pcVar2 == (cJSON *)0x0) || (pcVar2->type != 8)) break;
-            uVar15 = VCVT_S32_TO_F32(pcVar2->valueint,(byte)(in_fpscr >> 0x16) & 3);
-            (&DAT_00049e40)[iVar3 * 9] = uVar15;
-            pcVar1 = cJSON_GetArrayItem(pcVar1,3);
-            if ((pcVar1 == (cJSON *)0x0) || (pcVar1->type != 8)) break;
-            fVar14 = BITCAST(float, VCVT_S32_TO_F32(-pcVar1->valueint,(byte)(in_fpscr >> 0x16) & 3));
-            (&DAT_00049e44)[iVar3 * 9] = fVar14;
+read_points:
+            zone_y = cJSON_GetObjectItem(zone_x,"x");
+            zone_x = cJSON_GetObjectItem(zone_x,"y");
+            mop_x_count = cJSON_GetArraySize(zone_y);
+            set_type = cJSON_GetArraySize(zone_x);
+            if (mop_x_count != set_type) goto size_error;
+            mop_x = cJSON_GetArrayItem(zone_y,0);
+            if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+            coord = VCVT_S32_TO_F32(mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+            (&g_map_cfg_entry_x0)[zone_x_count * 9] = coord;
+            mop_x = cJSON_GetArrayItem(zone_x,0);
+            if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+            coord = VCVT_S32_TO_F32(-mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+            (&g_map_cfg_entry_y0)[zone_x_count * 9] = coord;
+            mop_x = cJSON_GetArrayItem(zone_y,1);
+            if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+            coord = VCVT_S32_TO_F32(mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+            (&g_map_cfg_entry_x1)[zone_x_count * 9] = coord;
+            mop_x = cJSON_GetArrayItem(zone_x,1);
+            if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+            coord = VCVT_S32_TO_F32(-mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+            (&g_map_cfg_entry_y1)[zone_x_count * 9] = coord;
+            mop_x = cJSON_GetArrayItem(zone_y,2);
+            if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+            coord = VCVT_S32_TO_F32(mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+            (&g_map_cfg_entry_x2)[zone_x_count * 9] = coord;
+            mop_x = cJSON_GetArrayItem(zone_x,2);
+            if ((mop_x == (cJSON *)0x0) || (mop_x->type != 8)) break;
+            coord = VCVT_S32_TO_F32(-mop_x->valueint,(byte)(in_fpscr >> 0x16) & 3);
+            (&g_map_cfg_entry_y2)[zone_x_count * 9] = coord;
+            zone_y = cJSON_GetArrayItem(zone_y,3);
+            if ((zone_y == (cJSON *)0x0) || (zone_y->type != 8)) break;
+            coord = VCVT_S32_TO_F32(zone_y->valueint,(byte)(in_fpscr >> 0x16) & 3);
+            (&g_map_cfg_entry_x3)[zone_x_count * 9] = coord;
+            zone_x = cJSON_GetArrayItem(zone_x,3);
+            if ((zone_x == (cJSON *)0x0) || (zone_x->type != 8)) break;
+            last_y = BITCAST(float, VCVT_S32_TO_F32(-zone_x->valueint,(byte)(in_fpscr >> 0x16) & 3));
+            (&g_map_cfg_entry_y3)[zone_x_count * 9] = last_y;
             sys_log(1,
                     "forbidden zone[%d]:type = %d [(%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f), (%.2f, %.2f)]"
-                    ,iVar3,*(undefined4 *)(&DAT_00049e24 + iVar3 * 0x24),
-                    (double)BITCAST(float, (&DAT_00049e28)[iVar3 * 9]),
-                    (double)BITCAST(float, (&DAT_00049e2c)[iVar3 * 9]),
-                    (double)BITCAST(float, (&DAT_00049e30)[iVar3 * 9]),
-                    (double)BITCAST(float, (&DAT_00049e34)[iVar3 * 9]),
-                    (double)BITCAST(float, (&DAT_00049e38)[iVar3 * 9]),
-                    (double)BITCAST(float, (&DAT_00049e3c)[iVar3 * 9]),
-                    (double)BITCAST(float, (&DAT_00049e40)[iVar3 * 9]),(double)fVar14);
+                    ,zone_x_count,*(undefined4 *)(&g_map_cfg_entry_type + zone_x_count * 0x24),
+                    (double)BITCAST(float, (&g_map_cfg_entry_x0)[zone_x_count * 9]),
+                    (double)BITCAST(float, (&g_map_cfg_entry_y0)[zone_x_count * 9]),
+                    (double)BITCAST(float, (&g_map_cfg_entry_x1)[zone_x_count * 9]),
+                    (double)BITCAST(float, (&g_map_cfg_entry_y1)[zone_x_count * 9]),
+                    (double)BITCAST(float, (&g_map_cfg_entry_x2)[zone_x_count * 9]),
+                    (double)BITCAST(float, (&g_map_cfg_entry_y2)[zone_x_count * 9]),
+                    (double)BITCAST(float, (&g_map_cfg_entry_x3)[zone_x_count * 9]),(double)last_y);
           }
         }
-        __src = &DAT_00049e20;
-LAB_0001ed3e:
+        saved_cfg = &g_map_cfg_count;
+send_config:
         set_map_config_operation(2);
-        iVar3 = send_msg_to_hoslam_app(6,&DAT_00049e1c,local_44);
-        if (iVar3 == 0) {
-          if ((PARTIAL4(robot_config,40) != 0) && (*(int *)PARTIAL4(robot_config,40) != iVar8)) {
+        zone_x_count = send_msg_to_hoslam_app(6,&g_map_cfg_pkt_len,pkt_len);
+        if (zone_x_count == 0) {
+          if ((PARTIAL4(robot_config,40) != 0) && (*(int *)PARTIAL4(robot_config,40) != zone_count)) {
             free((void *)PARTIAL4(robot_config,40));
             PARTIAL4(robot_config,40) = 0;
           }
-          local_44 = iVar8 * 0x24 + 4;
+          pkt_len = zone_count * 0x24 + 4;
           if ((PARTIAL4(robot_config,40) == 0) &&
-             (PARTIAL4(robot_config,40) = malloc(local_44), (void *)PARTIAL4(robot_config,40) == (void *)0x0)) {
+             (PARTIAL4(robot_config,40) = malloc(pkt_len), (void *)PARTIAL4(robot_config,40) == (void *)0x0)) {
             sys_log(3,"forbidden zone: malloc ERROR");
           }
           else {
-            memcpy((void *)PARTIAL4(robot_config,40),__src,local_44);
+            memcpy((void *)PARTIAL4(robot_config,40),saved_cfg,pkt_len);
           }
         }
         robot_config_mutex_unlock();
-        sys_log(1,"robot_config.forbidden_class_zone size = %d",local_44);
-        return iVar3;
+        sys_log(1,"robot_config.forbidden_class_zone size = %d",pkt_len);
+        return zone_x_count;
       }
-      fmt = "forbidden zone:mop size error";
+      err_msg = "forbidden zone:mop size error";
     }
     else {
-LAB_0001eca2:
-      fmt = "forbidden zone: size error";
+size_error:
+      err_msg = "forbidden zone: size error";
     }
-    sys_log(3,fmt);
+    sys_log(3,err_msg);
   }
   return -1;
 }
-#undef local_44
-#undef DAT_00049e20
-#undef DAT_00049e28
-#undef DAT_00049e2c
-#undef DAT_00049e30
+#undef pkt_len
+#undef g_map_cfg_count
+#undef g_map_cfg_entry_x0
+#undef g_map_cfg_entry_y0
+#undef g_map_cfg_entry_x1
 
-/* ---- FUN_0001fb84 @ 0x1fb84 ---- */
-#define DAT_00049e20 (*(undefined4 *)G(0x49e20))
-#define DAT_00049e28 (*(undefined4 *)G(0x49e28))
-#define DAT_00049e2c (*(undefined4 *)G(0x49e2c))
-#define DAT_00049e30 (*(undefined4 *)G(0x49e30))
-int FUN_0001fb84(cJSON *param_1)
+/* ---- parse_virtual_wall_set @ 0x1fb84 ---- */
+#define g_map_cfg_count (*(undefined4 *)G(0x49e20))
+#define g_map_cfg_entry_x0 (*(undefined4 *)G(0x49e28))
+#define g_map_cfg_entry_y0 (*(undefined4 *)G(0x49e2c))
+#define g_map_cfg_entry_x1 (*(undefined4 *)G(0x49e30))
+int parse_virtual_wall_set(cJSON *data)
 
 {
-  int iVar1;
-  cJSON *array;
-  cJSON *array_00;
-  int iVar2;
-  int iVar3;
-  cJSON *pcVar4;
-  uint len;
-  size_t __size;
-  int index;
+  int entry_offset;
+  cJSON *line_x;
+  cJSON *line_y;
+  int wall_count;
+  int i_or_ret;
+  cJSON *item;
+  uint pkt_len;
+  size_t cfg_size;
+  int coord_index;
   uint in_fpscr = 0;
-  float fVar5;
-  undefined4 uVar6;
+  float last_y;
+  undefined4 coord;
   
-  if (param_1 != (cJSON *)0x0) {
-    array = cJSON_GetObjectItem(param_1,"laser_wall_line_x");
-    array_00 = cJSON_GetObjectItem(param_1,"laser_wall_line_y");
-    if ((((array != (cJSON *)0x0) && (array->type == 0x20)) && (array_00 != (cJSON *)0x0)) &&
-       (array_00->type == 0x20)) {
-      iVar2 = cJSON_GetArraySize(array);
-      iVar3 = cJSON_GetArraySize(array_00);
-      if (iVar2 == iVar3) {
-        iVar2 = iVar2 / 2;
+  if (data != (cJSON *)0x0) {
+    line_x = cJSON_GetObjectItem(data,"laser_wall_line_x");
+    line_y = cJSON_GetObjectItem(data,"laser_wall_line_y");
+    if ((((line_x != (cJSON *)0x0) && (line_x->type == 0x20)) && (line_y != (cJSON *)0x0)) &&
+       (line_y->type == 0x20)) {
+      wall_count = cJSON_GetArraySize(line_x);
+      i_or_ret = cJSON_GetArraySize(line_y);
+      if (wall_count == i_or_ret) {
+        wall_count = wall_count / 2;
         robot_config_mutex_lock();
-        sys_log(1,"virtual wall: %d",iVar2);
-        memset(&DAT_00049e1c,0,0x400);
-        len = iVar2 * 0x14 + 8;
-        DAT_00049e1c = len;
-        DAT_00049e20 = iVar2;
-        for (iVar3 = 0; iVar3 < iVar2; iVar3 = iVar3 + 1) {
-          index = iVar3 * 2;
-          iVar1 = iVar3 * 0x14;
-          (&DAT_00049e24)[iVar1] = 3;
-          (&DAT_00049e25)[iVar1] = 0;
-          (&DAT_00049e26)[iVar1] = 0;
-          (&DAT_00049e27)[iVar1] = 0;
-          pcVar4 = cJSON_GetArrayItem(array,index);
-          if ((pcVar4 == (cJSON *)0x0) || (pcVar4->type != 8)) break;
-          uVar6 = VCVT_S32_TO_F32(pcVar4->valueint,(byte)(in_fpscr >> 0x16) & 3);
-          (&DAT_00049e28)[iVar3 * 5] = uVar6;
-          pcVar4 = cJSON_GetArrayItem(array_00,index);
-          if ((pcVar4 == (cJSON *)0x0) || (pcVar4->type != 8)) break;
-          uVar6 = VCVT_S32_TO_F32(-pcVar4->valueint,(byte)(in_fpscr >> 0x16) & 3);
-          (&DAT_00049e2c)[iVar3 * 5] = uVar6;
-          pcVar4 = cJSON_GetArrayItem(array,index + 1);
-          if ((pcVar4 == (cJSON *)0x0) || (pcVar4->type != 8)) break;
-          uVar6 = VCVT_S32_TO_F32(pcVar4->valueint,(byte)(in_fpscr >> 0x16) & 3);
-          (&DAT_00049e30)[iVar3 * 5] = uVar6;
-          pcVar4 = cJSON_GetArrayItem(array_00,index + 1);
-          if ((pcVar4 == (cJSON *)0x0) || (pcVar4->type != 8)) break;
-          fVar5 = BITCAST(float, VCVT_S32_TO_F32(-pcVar4->valueint,(byte)(in_fpscr >> 0x16) & 3));
-          (&DAT_00049e34)[iVar3 * 5] = fVar5;
-          sys_log(1,"wall[%d]: [(%.2f, %.2f), (%.2f, %.2f)]",iVar3,
-                  (double)BITCAST(float, (&DAT_00049e28)[iVar3 * 5]),
-                  (double)BITCAST(float, (&DAT_00049e2c)[iVar3 * 5]),
-                  (double)BITCAST(float, (&DAT_00049e30)[iVar3 * 5]),(double)fVar5);
+        sys_log(1,"virtual wall: %d",wall_count);
+        memset(&g_map_cfg_pkt_len,0,0x400);
+        pkt_len = wall_count * 0x14 + 8;
+        g_map_cfg_pkt_len = pkt_len;
+        g_map_cfg_count = wall_count;
+        for (i_or_ret = 0; i_or_ret < wall_count; i_or_ret = i_or_ret + 1) {
+          coord_index = i_or_ret * 2;
+          entry_offset = i_or_ret * 0x14;
+          (&g_map_cfg_entry_type)[entry_offset] = 3;
+          (&g_map_cfg_entry_pad1)[entry_offset] = 0;
+          (&g_map_cfg_entry_pad2)[entry_offset] = 0;
+          (&g_map_cfg_entry_pad3)[entry_offset] = 0;
+          item = cJSON_GetArrayItem(line_x,coord_index);
+          if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+          coord = VCVT_S32_TO_F32(item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+          (&g_map_cfg_entry_x0)[i_or_ret * 5] = coord;
+          item = cJSON_GetArrayItem(line_y,coord_index);
+          if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+          coord = VCVT_S32_TO_F32(-item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+          (&g_map_cfg_entry_y0)[i_or_ret * 5] = coord;
+          item = cJSON_GetArrayItem(line_x,coord_index + 1);
+          if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+          coord = VCVT_S32_TO_F32(item->valueint,(byte)(in_fpscr >> 0x16) & 3);
+          (&g_map_cfg_entry_x1)[i_or_ret * 5] = coord;
+          item = cJSON_GetArrayItem(line_y,coord_index + 1);
+          if ((item == (cJSON *)0x0) || (item->type != 8)) break;
+          last_y = BITCAST(float, VCVT_S32_TO_F32(-item->valueint,(byte)(in_fpscr >> 0x16) & 3));
+          (&g_map_cfg_entry_y1)[i_or_ret * 5] = last_y;
+          sys_log(1,"wall[%d]: [(%.2f, %.2f), (%.2f, %.2f)]",i_or_ret,
+                  (double)BITCAST(float, (&g_map_cfg_entry_x0)[i_or_ret * 5]),
+                  (double)BITCAST(float, (&g_map_cfg_entry_y0)[i_or_ret * 5]),
+                  (double)BITCAST(float, (&g_map_cfg_entry_x1)[i_or_ret * 5]),(double)last_y);
         }
         set_map_config_operation(1);
-        iVar3 = send_msg_to_hoslam_app(5,&DAT_00049e1c,len);
-        if (iVar3 == 0) {
-          if ((PARTIAL4(robot_config,32) != 0) && (iVar2 != *(int *)PARTIAL4(robot_config,32))) {
+        i_or_ret = send_msg_to_hoslam_app(5,&g_map_cfg_pkt_len,pkt_len);
+        if (i_or_ret == 0) {
+          if ((PARTIAL4(robot_config,32) != 0) && (wall_count != *(int *)PARTIAL4(robot_config,32))) {
             free((void *)PARTIAL4(robot_config,32));
             PARTIAL4(robot_config,32) = 0;
           }
-          __size = iVar2 * 0x14 + 4;
+          cfg_size = wall_count * 0x14 + 4;
           if ((PARTIAL4(robot_config,32) == 0) &&
-             (PARTIAL4(robot_config,32) = malloc(__size), (void *)PARTIAL4(robot_config,32) == (void *)0x0)) {
+             (PARTIAL4(robot_config,32) = malloc(cfg_size), (void *)PARTIAL4(robot_config,32) == (void *)0x0)) {
             sys_log(3,"virtual wall: malloc ERROR");
           }
           else {
-            memcpy((void *)PARTIAL4(robot_config,32),&DAT_00049e20,__size);
+            memcpy((void *)PARTIAL4(robot_config,32),&g_map_cfg_count,cfg_size);
           }
         }
         robot_config_mutex_unlock();
-        return iVar3;
+        return i_or_ret;
       }
     }
   }
   return -1;
 }
-#undef DAT_00049e20
-#undef DAT_00049e28
-#undef DAT_00049e2c
-#undef DAT_00049e30
+#undef g_map_cfg_count
+#undef g_map_cfg_entry_x0
+#undef g_map_cfg_entry_y0
+#undef g_map_cfg_entry_x1
 
-/* ---- FUN_0001fd80 @ 0x1fd80 ---- */
-#define DAT_00049e20 (*(undefined4 *)G(0x49e20))
-int FUN_0001fd80(cJSON *param_1)
+/* ---- parse_room_zone_save @ 0x1fd80 ---- */
+#define g_map_cfg_count (*(undefined4 *)G(0x49e20))
+int parse_room_zone_save(cJSON *policy)
 
 {
-  bool bVar1;
-  undefined4 va0;
-  cJSON *array;
-  int iVar2;
-  cJSON *pcVar3;
-  cJSON *pcVar4;
-  void *__dest;
-  cJSON *pcVar5;
-  byte bVar6;
-  char *pcVar7;
-  int iVar8;
-  size_t __size;
-  int iVar9;
-  uint uVar10;
-  int index;
-  cJSON *unaff_r8 = 0; /* register value undefined in the original */
-  int iVar11;
+  bool found;
+  undefined4 room_count_saved;
+  cJSON *rooms;
+  int room_count;
+  cJSON *room;
+  cJSON *policy_obj;
+  void *rooms_copy;
+  cJSON *item;
+  byte forbid_flags;
+  char *err_msg;
+  int flag_value;
+  size_t rooms_size;
+  int room_index;
+  uint i;
+  int order;
+  cJSON *clean_times = 0; /* register value undefined in the original */
+  int value;
   
-  array = cJSON_GetObjectItem(param_1,"room_zone_info");
-  iVar2 = cJSON_GetArraySize(array);
-  sys_log(1,"zone save: %d",iVar2);
-  if (0 < iVar2) {
+  rooms = cJSON_GetObjectItem(policy,"room_zone_info");
+  room_count = cJSON_GetArraySize(rooms);
+  sys_log(1,"zone save: %d",room_count);
+  if (0 < room_count) {
     robot_config_mutex_lock();
-    if (PARTIAL4(robot_config,60) != iVar2) {
-      sys_log(3,"room count error size = %d,robot_config.edit_data.count= %d",iVar2,
+    if (PARTIAL4(robot_config,60) != room_count) {
+      sys_log(3,"room count error size = %d,robot_config.edit_data.count= %d",room_count,
               PARTIAL4(robot_config,60));
       robot_config_mutex_unlock();
       return -1;
     }
-    index = 0;
-    bVar1 = false;
+    order = 0;
+    found = false;
     do {
-      pcVar3 = cJSON_GetArrayItem(array,index);
-      pcVar4 = cJSON_GetObjectItem(pcVar3,"room_id");
-      if ((pcVar4 == (cJSON *)0x0) || (pcVar4->type != 8)) {
+      room = cJSON_GetArrayItem(rooms,order);
+      policy_obj = cJSON_GetObjectItem(room,"room_id");
+      if ((policy_obj == (cJSON *)0x0) || (policy_obj->type != 8)) {
         sys_log(3,"missing room id");
         break;
       }
-      iVar11 = pcVar4->valueint;
-      iVar9 = 0;
-      sys_log(0,"id_value = %d",iVar11);
+      value = policy_obj->valueint;
+      room_index = 0;
+      sys_log(0,"id_value = %d",value);
       do {
-        if (iVar11 == *(int *)(PARTIAL4(robot_config,64) + iVar9 * 0x17c)) {
-          sys_log(0,"save id = %d",iVar11);
-          bVar1 = true;
-          goto LAB_0001fe9c;
+        if (value == *(int *)(PARTIAL4(robot_config,64) + room_index * 0x17c)) {
+          sys_log(0,"save id = %d",value);
+          found = true;
+          goto parse_clean_policy;
         }
-        iVar9 = iVar9 + 1;
-      } while (iVar2 != iVar9);
-      if (!bVar1) {
+        room_index = room_index + 1;
+      } while (room_count != room_index);
+      if (!found) {
         sys_log(3,"wifi_app_msg_json_parser_zone_save room_id error");
       }
-LAB_0001fe9c:
-      pcVar4 = cJSON_GetObjectItem(pcVar3,"clean_policy");
-      if ((pcVar4 == (cJSON *)0x0) || (pcVar4->type != 0x40)) {
-        pcVar7 = "missing room clean policy";
-LAB_0001feb0:
-        sys_log(3,pcVar7);
+parse_clean_policy:
+      policy_obj = cJSON_GetObjectItem(room,"clean_policy");
+      if ((policy_obj == (cJSON *)0x0) || (policy_obj->type != 0x40)) {
+        err_msg = "missing room clean policy";
+log_clean_error:
+        sys_log(3,err_msg);
       }
       else {
-        unaff_r8 = cJSON_GetObjectItem(pcVar4,"times");
-        if (unaff_r8 == (cJSON *)0x0) {
+        clean_times = cJSON_GetObjectItem(policy_obj,"times");
+        if (clean_times == (cJSON *)0x0) {
           sys_log(3,"missing room clean times");
         }
         else {
-          *(short *)(iVar9 * 0x17c + PARTIAL4(robot_config,64) + 8) = (short)unaff_r8->valueint;
+          *(short *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 8) = (short)clean_times->valueint;
         }
-        pcVar5 = cJSON_GetObjectItem(pcVar4,"noisy");
-        if (pcVar5 == (cJSON *)0x0) {
+        item = cJSON_GetObjectItem(policy_obj,"noisy");
+        if (item == (cJSON *)0x0) {
           sys_log(3,"missing room fan noisy");
         }
         else {
-          iVar11 = wifi_app_data_map_fan_mode(pcVar5->valuestring);
-          sys_log(1,"item_noisy->valuestring = %s,data_enum = %d",pcVar5->valuestring,iVar11);
-          *(char *)(iVar9 * 0x17c + PARTIAL4(robot_config,64) + 0x18) = (char)iVar11;
+          value = wifi_app_data_map_fan_mode(item->valuestring);
+          sys_log(1,"item_noisy->valuestring = %s,data_enum = %d",item->valuestring,value);
+          *(char *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x18) = (char)value;
         }
-        pcVar4 = cJSON_GetObjectItem(pcVar4,"clean_on");
-        if (pcVar4 == (cJSON *)0x0) {
-          pcVar7 = "missing room clean on";
-          goto LAB_0001feb0;
+        policy_obj = cJSON_GetObjectItem(policy_obj,"clean_on");
+        if (policy_obj == (cJSON *)0x0) {
+          err_msg = "missing room clean on";
+          goto log_clean_error;
         }
-        iVar8 = pcVar4->valueint;
-        iVar11 = iVar9 * 0x17c + PARTIAL4(robot_config,64);
-        bVar6 = *(byte *)(iVar11 + 0x14);
-        if (iVar8 == 0) {
-          bVar6 = bVar6 | 1;
+        flag_value = policy_obj->valueint;
+        value = room_index * 0x17c + PARTIAL4(robot_config,64);
+        forbid_flags = *(byte *)(value + 0x14);
+        if (flag_value == 0) {
+          forbid_flags = forbid_flags | 1;
         }
         else {
-          bVar6 = bVar6 & 0xfe;
+          forbid_flags = forbid_flags & 0xfe;
         }
-        *(byte *)(iVar11 + 0x14) = bVar6;
+        *(byte *)(value + 0x14) = forbid_flags;
         sys_log(3,"clean fibidden = %d,origin =%d",
-                *(byte *)(iVar9 * 0x17c + PARTIAL4(robot_config,64) + 0x14) & 1,iVar8);
+                *(byte *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x14) & 1,flag_value);
       }
-      pcVar4 = cJSON_GetObjectItem(pcVar3,"mop_policy");
-      if (pcVar4 == (cJSON *)0x0) {
-        pcVar7 = "missing room clean policy";
-LAB_0001fec6:
-        sys_log(3,pcVar7);
+      policy_obj = cJSON_GetObjectItem(room,"mop_policy");
+      if (policy_obj == (cJSON *)0x0) {
+        err_msg = "missing room clean policy";
+log_mop_error:
+        sys_log(3,err_msg);
       }
       else {
-        pcVar5 = cJSON_GetObjectItem(pcVar4,"times");
-        if (unaff_r8 == (cJSON *)0x0) {
+        item = cJSON_GetObjectItem(policy_obj,"times");
+        if (clean_times == (cJSON *)0x0) {
           sys_log(3,"missing room clean times");
         }
         else {
-          iVar11 = pcVar5->valueint;
-          *(short *)(PARTIAL4(robot_config,64) + iVar9 * 0x17c + 10) = (short)iVar11;
-          sys_log(1,"item_times->valueint = %d",iVar11);
-          iVar11 = PARTIAL4(robot_config,64) + iVar9 * 0x17c;
-          if (*(short *)(iVar11 + 10) == 0) {
-            *(byte *)(iVar11 + 0x14) = *(byte *)(iVar11 + 0x14) | 2;
+          value = item->valueint;
+          *(short *)(PARTIAL4(robot_config,64) + room_index * 0x17c + 10) = (short)value;
+          sys_log(1,"item_times->valueint = %d",value);
+          value = PARTIAL4(robot_config,64) + room_index * 0x17c;
+          if (*(short *)(value + 10) == 0) {
+            *(byte *)(value + 0x14) = *(byte *)(value + 0x14) | 2;
           }
         }
-        pcVar5 = cJSON_GetObjectItem(pcVar4,"water_rate");
-        if (pcVar5 == (cJSON *)0x0) {
+        item = cJSON_GetObjectItem(policy_obj,"water_rate");
+        if (item == (cJSON *)0x0) {
           sys_log(3,"missing room water level");
         }
         else {
-          iVar11 = wifi_app_data_map_water_adjust(pcVar5->valuestring);
-          sys_log(1,"item_water->valuestring = %s,data_enum = %d",pcVar5->valuestring,iVar11);
-          *(char *)(iVar9 * 0x17c + PARTIAL4(robot_config,64) + 0x19) = (char)iVar11;
+          value = wifi_app_data_map_water_adjust(item->valuestring);
+          sys_log(1,"item_water->valuestring = %s,data_enum = %d",item->valuestring,value);
+          *(char *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x19) = (char)value;
         }
-        pcVar5 = cJSON_GetObjectItem(pcVar4,"ymop_mode");
-        if (pcVar5 == (cJSON *)0x0) {
+        item = cJSON_GetObjectItem(policy_obj,"ymop_mode");
+        if (item == (cJSON *)0x0) {
           sys_log(3,"missing room y mop");
         }
         else {
-          *(bool *)(iVar9 * 0x17c + PARTIAL4(robot_config,64) + 0x1a) = pcVar5->valueint == 0;
+          *(bool *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x1a) = item->valueint == 0;
         }
-        pcVar4 = cJSON_GetObjectItem(pcVar4,"mop_on");
-        if (pcVar4 == (cJSON *)0x0) {
-          pcVar7 = "missing room mop on";
-          goto LAB_0001fec6;
+        policy_obj = cJSON_GetObjectItem(policy_obj,"mop_on");
+        if (policy_obj == (cJSON *)0x0) {
+          err_msg = "missing room mop on";
+          goto log_mop_error;
         }
-        iVar8 = pcVar4->valueint;
-        iVar11 = iVar9 * 0x17c + PARTIAL4(robot_config,64);
-        bVar6 = *(byte *)(iVar11 + 0x14);
-        if (iVar8 == 0) {
-          bVar6 = bVar6 | 2;
+        flag_value = policy_obj->valueint;
+        value = room_index * 0x17c + PARTIAL4(robot_config,64);
+        forbid_flags = *(byte *)(value + 0x14);
+        if (flag_value == 0) {
+          forbid_flags = forbid_flags | 2;
         }
         else {
-          bVar6 = bVar6 & 0xfd;
+          forbid_flags = forbid_flags & 0xfd;
         }
-        *(byte *)(iVar11 + 0x14) = bVar6;
+        *(byte *)(value + 0x14) = forbid_flags;
         sys_log(3,"mop fibidden = %d,origin =%d",
-                (*(byte *)(iVar9 * 0x17c + PARTIAL4(robot_config,64) + 0x14) & 3) >> 1,iVar8);
+                (*(byte *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x14) & 3) >> 1,flag_value);
       }
-      pcVar3 = cJSON_GetObjectItem(pcVar3,"ground_policy");
-      if (pcVar3 == (cJSON *)0x0) {
+      room = cJSON_GetObjectItem(room,"ground_policy");
+      if (room == (cJSON *)0x0) {
         sys_log(3,"miss ground policy");
       }
       else {
-        pcVar3 = cJSON_GetObjectItem(pcVar3,"cliff_enable");
-        if (pcVar3 == (cJSON *)0x0) {
+        room = cJSON_GetObjectItem(room,"cliff_enable");
+        if (room == (cJSON *)0x0) {
           sys_log(3,"miss ground cliff enable");
         }
-        iVar11 = pcVar3->valueint;
-        *(bool *)(iVar9 * 0x17c + PARTIAL4(robot_config,64) + 0x1b) = iVar11 == 0;
-        sys_log(1,"ground_policy->valueint = %d",iVar11);
+        value = room->valueint;
+        *(bool *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x1b) = value == 0;
+        sys_log(1,"ground_policy->valueint = %d",value);
       }
-      *(int *)(iVar9 * 0x17c + PARTIAL4(robot_config,64) + 4) = index;
-      index = index + 1;
-    } while (iVar2 != index);
+      *(int *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 4) = order;
+      order = order + 1;
+    } while (room_count != order);
     robot_config_mutex_unlock();
   }
-  for (uVar10 = 0; uVar10 < (uint)PARTIAL4(robot_config,60); uVar10 = uVar10 + 1) {
-    iVar2 = PARTIAL4(robot_config,64) + uVar10 * 0x17c;
+  for (i = 0; i < (uint)PARTIAL4(robot_config,60); i = i + 1) {
+    room_count = PARTIAL4(robot_config,64) + i * 0x17c;
     sys_log(2,
             "zone: id=%d order = %d sweep_count=%d fan = %d sweep_forbidden=%d mop_count=%d  water = %d y_mode = %d mop_forbidden=%d ground =%d  point_count=%d"
-            ,*(int *)(PARTIAL4(robot_config,64) + uVar10 * 0x17c),*(int *)(iVar2 + 4),
-            (uint)*(ushort *)(iVar2 + 8),(int)*(char *)(iVar2 + 0x18),*(byte *)(iVar2 + 0x14) & 1,
-            (uint)*(ushort *)(iVar2 + 10),(int)*(char *)(iVar2 + 0x19),(int)*(char *)(iVar2 + 0x1a),
-            (*(byte *)(iVar2 + 0x14) & 3) >> 1,(int)*(char *)(iVar2 + 0x1b),*(int *)(iVar2 + 0x78));
+            ,*(int *)(PARTIAL4(robot_config,64) + i * 0x17c),*(int *)(room_count + 4),
+            (uint)*(ushort *)(room_count + 8),(int)*(char *)(room_count + 0x18),*(byte *)(room_count + 0x14) & 1,
+            (uint)*(ushort *)(room_count + 10),(int)*(char *)(room_count + 0x19),(int)*(char *)(room_count + 0x1a),
+            (*(byte *)(room_count + 0x14) & 3) >> 1,(int)*(char *)(room_count + 0x1b),*(int *)(room_count + 0x78));
   }
   robot_config_mutex_lock();
-  va0 = PARTIAL4(robot_config,60);
-  __size = PARTIAL4(robot_config,60) * 0x17c;
-  __dest = malloc(__size);
-  if (__dest == (void *)0x0) {
+  room_count_saved = PARTIAL4(robot_config,60);
+  rooms_size = PARTIAL4(robot_config,60) * 0x17c;
+  rooms_copy = malloc(rooms_size);
+  if (rooms_copy == (void *)0x0) {
     sys_log(3,"malloc ERROR");
-    iVar2 = -1;
+    room_count = -1;
   }
   else {
-    iVar2 = 0;
-    memcpy(__dest,(void *)PARTIAL4(robot_config,64),__size);
+    room_count = 0;
+    memcpy(rooms_copy,(void *)PARTIAL4(robot_config,64),rooms_size);
   }
   robot_config_mutex_unlock();
-  if (iVar2 != 0) {
+  if (room_count != 0) {
     return -1;
   }
-  memset(&DAT_00049e1c,0,0x400);
-  DAT_00049e1c = 8;
-  DAT_00049e20 = va0;
-  iVar2 = send_extra_data_to_hoslam_app(__dest,__size);
-  if (iVar2 == 0) {
-    iVar2 = send_msg_to_hoslam_app(0x2e,&DAT_00049e1c,8);
+  memset(&g_map_cfg_pkt_len,0,0x400);
+  g_map_cfg_pkt_len = 8;
+  g_map_cfg_count = room_count_saved;
+  room_count = send_extra_data_to_hoslam_app(rooms_copy,rooms_size);
+  if (room_count == 0) {
+    room_count = send_msg_to_hoslam_app(0x2e,&g_map_cfg_pkt_len,8);
   }
-  sys_log(1,"save zones: count=%d ret=%d",va0,iVar2);
-  free(__dest);
-  return iVar2;
+  sys_log(1,"save zones: count=%d ret=%d",room_count_saved,room_count);
+  free(rooms_copy);
+  return room_count;
 }
-#undef DAT_00049e20
+#undef g_map_cfg_count
 
 /* ---- parse_clean_policy @ 0x201c4 ---- */
-cJSON * parse_clean_policy(cJSON *param_1)
+cJSON * parse_clean_policy(cJSON *msg)
 
 {
-  cJSON *pcVar1;
   cJSON *item;
-  cJSON_bool cVar2;
-  int iVar3;
-  FILE *__stream;
-  size_t __size;
-  char *pcVar4;
+  cJSON *extend;
+  cJSON_bool is_string;
+  int ret;
+  FILE *fp;
+  size_t file_size;
+  char *str;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0xa0] __attribute__((aligned(8))) = {0};
-#define acStack_a0 (*(char (*)[128])(gh_frame + 0x0))
+#define policy_path (*(char (*)[128])(gh_frame + 0x0))
   
-  pcVar1 = cJSON_GetObjectItem(param_1,"cmd");
-  item = cJSON_GetObjectItem(param_1,"extend");
-  if ((pcVar1 == (cJSON *)0x0) || (cVar2 = cJSON_IsString(pcVar1), cVar2 == 0)) {
-    pcVar4 = "cmd object ERROR";
+  item = cJSON_GetObjectItem(msg,"cmd");
+  extend = cJSON_GetObjectItem(msg,"extend");
+  if ((item == (cJSON *)0x0) || (is_string = cJSON_IsString(item), is_string == 0)) {
+    str = "cmd object ERROR";
   }
   else {
-    sys_log(1,"%s: %s",pcVar1->string,pcVar1->valuestring);
-    iVar3 = strcmp(pcVar1->valuestring,"set_clean_policy");
-    if (iVar3 != 0) {
+    sys_log(1,"%s: %s",item->string,item->valuestring);
+    ret = strcmp(item->valuestring,"set_clean_policy");
+    if (ret != 0) {
       sys_log(3,"miss str clean policy");
-      pcVar1 = 0; /* original returned an undefined value */
-      return pcVar1;
+      item = 0; /* original returned an undefined value */
+      return item;
     }
-    pcVar1 = cJSON_Duplicate(item,1);
-    set_zone_operation_cmd(0x2c706,pcVar1);
-    pcVar1 = cJSON_GetObjectItem(param_1,"policy_file_path");
-    if (pcVar1 == (cJSON *)0x0) {
-      pcVar4 = "miss clean policy file";
+    item = cJSON_Duplicate(extend,1);
+    set_zone_operation_cmd(0x2c706,item);
+    item = cJSON_GetObjectItem(msg,"policy_file_path");
+    if (item == (cJSON *)0x0) {
+      str = "miss clean policy file";
     }
     else {
-      if (pcVar1->type != 0x10) {
-        return pcVar1;
+      if (item->type != 0x10) {
+        return item;
       }
-      strncpy(acStack_a0,pcVar1->valuestring,0x80);
-      iVar3 = access(acStack_a0,4);
-      if (iVar3 != 0) {
-        sys_log(3,"file is not exist: %s",acStack_a0);
+      strncpy(policy_path,item->valuestring,0x80);
+      ret = access(policy_path,4);
+      if (ret != 0) {
+        sys_log(3,"file is not exist: %s",policy_path);
         return (cJSON *)0xffffffff;
       }
-      __stream = fopen(acStack_a0,"rb");
-      if (__stream == (FILE *)0x0) {
-        pcVar4 = "fopen clean policy error";
+      fp = fopen(policy_path,"rb");
+      if (fp == (FILE *)0x0) {
+        str = "fopen clean policy error";
       }
       else {
-        fseek(__stream,0,2);
-        __size = ftell(__stream);
-        fseek(__stream,0,0);
-        pcVar4 = malloc(__size);
-        if (pcVar4 != (char *)0x0) {
-          fread(pcVar4,__size,1,__stream);
+        fseek(fp,0,2);
+        file_size = ftell(fp);
+        fseek(fp,0,0);
+        str = malloc(file_size);
+        if (str != (char *)0x0) {
+          fread(str,file_size,1,fp);
           edit_rooms_flag = '\0';
           send_msg_to_hoslam_app(0x2d,(void *)0x0,0);
-          pcVar1 = cJSON_Parse(pcVar4);
-          iVar3 = 0;
-          while ((edit_rooms_flag == '\0' && (iVar3 != 0x15))) {
-            iVar3 = iVar3 + 1;
+          item = cJSON_Parse(str);
+          ret = 0;
+          while ((edit_rooms_flag == '\0' && (ret != 0x15))) {
+            ret = ret + 1;
             usleep(50000);
-            sys_log(0,"count = %d",iVar3);
+            sys_log(0,"count = %d",ret);
           }
           sys_log(0,"$$$@@## read edit rooms sucess\n");
           if (edit_rooms_flag == '\0') {
             sys_log(3,"no read edit room");
           }
           else {
-            FUN_0001fd80(pcVar1);
+            parse_room_zone_save(item);
           }
-          fclose(__stream);
-          free(pcVar4);
-          cJSON_Delete(pcVar1);
-          pcVar1 = (cJSON *)sys_shell("rm %s",acStack_a0);
-          return pcVar1;
+          fclose(fp);
+          free(str);
+          cJSON_Delete(item);
+          item = (cJSON *)sys_shell("rm %s",policy_path);
+          return item;
         }
-        pcVar4 = "malloc clean policy error";
+        str = "malloc clean policy error";
       }
     }
   }
-  sys_log(3,pcVar4);
+  sys_log(3,str);
   return (cJSON *)0xffffffff;
 }
-#undef acStack_a0
+#undef policy_path
 
 /* ---- parse_debug_cmd @ 0x20368 ---- */
-undefined4 parse_debug_cmd(cJSON *param_1)
+undefined4 parse_debug_cmd(cJSON *msg)
 
 {
-  cJSON *pcVar1;
-  int iVar2;
+  cJSON *cmd;
+  int cmp;
   undefined4 *data;
-  char *pcVar3;
-  undefined4 unaff_r4 = 0; /* register value undefined in the original */
-  undefined4 uVar4;
-  undefined4 uVar5;
+  char *str;
+  undefined4 result_undefined = 0; /* register value undefined in the original */
+  undefined4 result;
+  undefined4 log_switch;
   
-  pcVar1 = cJSON_GetObjectItem(param_1,"cmd");
-  if (pcVar1 == (cJSON *)0x0) {
-    return unaff_r4;
+  cmd = cJSON_GetObjectItem(msg,"cmd");
+  if (cmd == (cJSON *)0x0) {
+    return result_undefined;
   }
-  if (pcVar1->type == 0x10) {
-    pcVar3 = pcVar1->valuestring;
-    iVar2 = strcmp(pcVar3,"enter_debug_mode");
-    if (iVar2 == 0) {
+  if (cmd->type == 0x10) {
+    str = cmd->valuestring;
+    cmp = strcmp(str,"enter_debug_mode");
+    if (cmp == 0) {
       sys_log(1,"request enter debug mode");
       sys_shell("/root/bin/startap");
       sys_shell("/root/bin/sshd.sh start");
       return 0;
     }
-    iVar2 = strcmp(pcVar3,"realtime_log_begin");
-    if (iVar2 == 0) {
+    cmp = strcmp(str,"realtime_log_begin");
+    if (cmp == 0) {
       sys_log(1,"request realtime log begin");
       data = malloc(8);
       if (data == (undefined4 *)0x0) {
         sys_log(3,"packet_buff malloc error");
       }
-      uVar5 = 1;
+      log_switch = 1;
       *data = 4;
     }
     else {
-      iVar2 = strcmp(pcVar3,"realtime_log_stop");
-      if (iVar2 != 0) {
-        pcVar3 = "parser_upgrade: unkown upgrade status";
-        goto LAB_0002037a;
+      cmp = strcmp(str,"realtime_log_stop");
+      if (cmp != 0) {
+        str = "parser_upgrade: unkown upgrade status";
+        goto log_error;
       }
       sys_log(1,"request realtime log stop");
       data = malloc(8);
       if (data == (undefined4 *)0x0) {
         sys_log(3,"packet_buff malloc error");
       }
-      uVar5 = 0;
+      log_switch = 0;
       *data = 4;
     }
-    uVar4 = 0;
-    data[1] = uVar5;
+    result = 0;
+    data[1] = log_switch;
     send_msg_to_hoslam_app(0x48,data,8);
-    set_real_log_switch_value(uVar5);
+    set_real_log_switch_value(log_switch);
     free(data);
   }
   else {
-    pcVar3 = "cjson status error";
-LAB_0002037a:
-    uVar4 = 0xffffffff;
-    sys_log(3,pcVar3);
+    str = "cjson status error";
+log_error:
+    result = 0xffffffff;
+    sys_log(3,str);
   }
-  return uVar4;
+  return result;
 }
 
 /* ---- parse_zone_cmd @ 0x20458 ---- */
-#define DAT_00049e20 (*(int *)G(0x49e20))
-#define DAT_00049e28 (*(float *)G(0x49e28))
-#define DAT_00049e2c (*(float *)G(0x49e2c))
-#define DAT_00049e30 (*(float *)G(0x49e30))
+#define g_map_cfg_count (*(int *)G(0x49e20))
+#define g_map_cfg_entry_x0 (*(float *)G(0x49e28))
+#define g_map_cfg_entry_y0 (*(float *)G(0x49e2c))
+#define g_map_cfg_entry_x1 (*(float *)G(0x49e30))
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 parse_zone_cmd(cJSON *param_1)
+undefined4 parse_zone_cmd(cJSON *msg)
 
 {
-  bool bVar1;
-  cJSON *pcVar2;
-  cJSON_bool cVar3;
-  cJSON *pcVar4;
-  int iVar5;
-  undefined4 uVar6;
-  cJSON *pcVar7;
-  int *__s;
-  void *__dest;
-  cJSON *pcVar8;
-  byte bVar9;
-  char *pcVar10;
-  undefined4 *data;
-  uint len;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  size_t __size;
-  int *piVar14;
-  int iVar15;
+  bool found;
+  cJSON *data;
+  cJSON_bool ok;
+  cJSON *item;
+  int ret;
+  undefined4 result;
+  cJSON *sub;
+  int *zone_sets;
+  void *rooms_copy;
+  cJSON *field;
+  byte forbid_flags;
+  char *str;
+  undefined4 *hoslam_data;
+  uint hoslam_len;
+  int room_ptr;
+  int value;
+  int i;
+  size_t rooms_size;
+  int *zone_set;
+  int room_index;
   uint in_fpscr = 0;
-  double dVar16;
-  ulonglong uVar17;
+  double coord;
+  ulonglong flags64;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x50] __attribute__((aligned(8))) = {0};
-#define local_4c (*(int *)(gh_frame + 0x4))
-#define local_48 (*(cJSON * *)(gh_frame + 0x8))
+#define copy_status (*(int *)(gh_frame + 0x4))
+#define clean_times (*(cJSON * *)(gh_frame + 0x8))
   
-  if (param_1 == (cJSON *)0x0) {
+  if (msg == (cJSON *)0x0) {
     return 0xffffffff;
   }
-  pcVar2 = cJSON_GetObjectItem(param_1,"cmd");
-  if ((pcVar2 == (cJSON *)0x0) || (cVar3 = cJSON_IsString(pcVar2), cVar3 == 0)) {
-    pcVar10 = "cmd object ERROR";
-LAB_00020472:
-    sys_log(3,pcVar10);
+  data = cJSON_GetObjectItem(msg,"cmd");
+  if ((data == (cJSON *)0x0) || (ok = cJSON_IsString(data), ok == 0)) {
+    str = "cmd object ERROR";
+log_error:
+    sys_log(3,str);
     return 0xffffffff;
   }
-  pcVar10 = pcVar2->valuestring;
-  sys_log(1,"%s: %s",pcVar2->string,pcVar10);
-  pcVar2 = cJSON_GetObjectItem(param_1,"data");
-  pcVar4 = cJSON_GetObjectItem(param_1,"extend");
-  if (pcVar4 == (cJSON *)0x0) {
-    pcVar10 = "extend object ERROR";
-    goto LAB_00020472;
+  str = data->valuestring;
+  sys_log(1,"%s: %s",data->string,str);
+  data = cJSON_GetObjectItem(msg,"data");
+  item = cJSON_GetObjectItem(msg,"extend");
+  if (item == (cJSON *)0x0) {
+    str = "extend object ERROR";
+    goto log_error;
   }
-  iVar5 = strcmp(pcVar10,"req_zone_info");
-  if (iVar5 == 0) {
-    pcVar2 = cJSON_Duplicate(pcVar4,1);
-    iVar5 = set_zone_operation_cmd((int)"zone_info_rsp",pcVar2);
-    if (iVar5 != 0) {
+  ret = strcmp(str,"req_zone_info");
+  if (ret == 0) {
+    data = cJSON_Duplicate(item,1);
+    ret = set_zone_operation_cmd((int)"zone_info_rsp",data);
+    if (ret != 0) {
       return 0;
     }
     robot_config_mutex_lock();
-    uVar6 = PARTIAL4(robot_config,48);
+    result = PARTIAL4(robot_config,48);
     robot_config_mutex_unlock();
-    if (uVar6 == 0) {
+    if (result == 0) {
       wifi_app_msg_send_zone_operate_result(1);
       return 0;
     }
-    iVar5 = 0x2d;
-    data = (undefined4 *)0x0;
-    len = 0;
-LAB_000204ee:
-    iVar5 = send_msg_to_hoslam_app(iVar5,data,len);
-joined_r0x00020cf2:
-    if (iVar5 == 0) {
+    ret = 0x2d;
+    hoslam_data = (undefined4 *)0x0;
+    hoslam_len = 0;
+send_to_hoslam:
+    ret = send_msg_to_hoslam_app(ret,hoslam_data,hoslam_len);
+check_send_result:
+    if (ret == 0) {
       return 0;
     }
-    goto LAB_000204f6;
+    goto clear_operation;
   }
-  iVar5 = strcmp(pcVar10,"zone_split");
-  if (iVar5 == 0) {
-    pcVar4 = cJSON_Duplicate(pcVar4,1);
-    iVar5 = set_zone_operation_cmd((int)"zone_split_rsp",pcVar4);
-    if (iVar5 != 0) {
+  ret = strcmp(str,"zone_split");
+  if (ret == 0) {
+    item = cJSON_Duplicate(item,1);
+    ret = set_zone_operation_cmd((int)"zone_split_rsp",item);
+    if (ret != 0) {
       return 0;
     }
-    if ((pcVar2 != (cJSON *)0x0) && (cVar3 = cJSON_IsArray(pcVar2), cVar3 != 0)) {
-      iVar5 = cJSON_GetArraySize(pcVar2);
-      if (iVar5 == 1) {
-        pcVar2 = cJSON_GetArrayItem(pcVar2,0);
-        if (pcVar2 == (cJSON *)0x0) {
-LAB_0002054e:
-          pcVar10 = "array item ERROR";
+    if ((data != (cJSON *)0x0) && (ok = cJSON_IsArray(data), ok != 0)) {
+      ret = cJSON_GetArraySize(data);
+      if (ret == 1) {
+        data = cJSON_GetArrayItem(data,0);
+        if (data == (cJSON *)0x0) {
+bad_array_item:
+          str = "array item ERROR";
         }
         else {
-          pcVar4 = cJSON_GetObjectItem(pcVar2,"room_id");
-          if ((pcVar4 == (cJSON *)0x0) || (pcVar4->type != 8)) {
-LAB_00020570:
-            pcVar10 = "room id missing";
+          item = cJSON_GetObjectItem(data,"room_id");
+          if ((item == (cJSON *)0x0) || (item->type != 8)) {
+missing_room_id:
+            str = "room id missing";
           }
           else {
-            pcVar7 = cJSON_GetObjectItem(pcVar2,"split_line_x");
-            pcVar2 = cJSON_GetObjectItem(pcVar2,"split_line_y");
-            if ((((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 0x20)) || (pcVar2 == (cJSON *)0x0))
-               || (pcVar2->type != 0x20)) {
-              pcVar10 = "line array missing";
+            sub = cJSON_GetObjectItem(data,"split_line_x");
+            data = cJSON_GetObjectItem(data,"split_line_y");
+            if ((((sub == (cJSON *)0x0) || (sub->type != 0x20)) || (data == (cJSON *)0x0))
+               || (data->type != 0x20)) {
+              str = "line array missing";
             }
             else {
-              iVar5 = cJSON_GetArraySize(pcVar7);
-              if ((iVar5 == 2) && (iVar5 = cJSON_GetArraySize(pcVar2), iVar5 == 2)) {
-                memset(&DAT_00049e1c,0,0x400);
-                DAT_00049e20 = pcVar4->valueint;
-                DAT_00049e1c = 0x18;
-                pcVar4 = cJSON_GetArrayItem(pcVar7,0);
-                dVar16 = BITCAST(double, VCVT_S32_TO_F64(pcVar4->valueint,(byte)(in_fpscr >> 0x16) & 3));
-                _DAT_00049e24 = (float)((dVar16 * 0.05) / 10.0);
-                pcVar4 = cJSON_GetArrayItem(pcVar7,1);
-                dVar16 = BITCAST(double, VCVT_S32_TO_F64(pcVar4->valueint,(byte)(in_fpscr >> 0x16) & 3));
-                DAT_00049e2c = (float)((dVar16 * 0.05) / 10.0);
-                pcVar4 = cJSON_GetArrayItem(pcVar2,0);
-                dVar16 = BITCAST(double, VCVT_S32_TO_F64(pcVar4->valueint,(byte)(in_fpscr >> 0x16) & 3));
-                DAT_00049e28 = (float)((dVar16 * 0.05) / -10.0);
-                pcVar2 = cJSON_GetArrayItem(pcVar2,1);
-                dVar16 = BITCAST(double, VCVT_S32_TO_F64(pcVar2->valueint,(byte)(in_fpscr >> 0x16) & 3));
-                DAT_00049e30 = (float)((dVar16 * 0.05) / -10.0);
-                sys_log(1,"zone split: id=%d line=[(%.2f, %.2f), (%.2f, %.2f)]",DAT_00049e20,(double)_DAT_00049e24,(double)DAT_00049e28,
-                        (double)DAT_00049e2c,(double)DAT_00049e30);
-                len = 0x18;
-                data = &DAT_00049e1c;
-                iVar5 = 0x24;
-                goto LAB_000204ee;
+              ret = cJSON_GetArraySize(sub);
+              if ((ret == 2) && (ret = cJSON_GetArraySize(data), ret == 2)) {
+                memset(&g_map_cfg_pkt_len,0,0x400);
+                g_map_cfg_count = item->valueint;
+                g_map_cfg_pkt_len = 0x18;
+                item = cJSON_GetArrayItem(sub,0);
+                coord = BITCAST(double, VCVT_S32_TO_F64(item->valueint,(byte)(in_fpscr >> 0x16) & 3));
+                g_map_cfg_entry_word0 = (float)((coord * 0.05) / 10.0);
+                item = cJSON_GetArrayItem(sub,1);
+                coord = BITCAST(double, VCVT_S32_TO_F64(item->valueint,(byte)(in_fpscr >> 0x16) & 3));
+                g_map_cfg_entry_y0 = (float)((coord * 0.05) / 10.0);
+                item = cJSON_GetArrayItem(data,0);
+                coord = BITCAST(double, VCVT_S32_TO_F64(item->valueint,(byte)(in_fpscr >> 0x16) & 3));
+                g_map_cfg_entry_x0 = (float)((coord * 0.05) / -10.0);
+                data = cJSON_GetArrayItem(data,1);
+                coord = BITCAST(double, VCVT_S32_TO_F64(data->valueint,(byte)(in_fpscr >> 0x16) & 3));
+                g_map_cfg_entry_x1 = (float)((coord * 0.05) / -10.0);
+                sys_log(1,"zone split: id=%d line=[(%.2f, %.2f), (%.2f, %.2f)]",g_map_cfg_count,(double)g_map_cfg_entry_word0,(double)g_map_cfg_entry_x0,
+                        (double)g_map_cfg_entry_y0,(double)g_map_cfg_entry_x1);
+                hoslam_len = 0x18;
+                hoslam_data = &g_map_cfg_pkt_len;
+                ret = 0x24;
+                goto send_to_hoslam;
               }
-              pcVar10 = "line array size ERROR";
+              str = "line array size ERROR";
             }
           }
         }
       }
       else {
-LAB_0002053e:
-        pcVar10 = "array size ERROR";
+bad_array_size:
+        str = "array size ERROR";
       }
-LAB_00020550:
-      sys_log(3,pcVar10);
+log_and_fail:
+      sys_log(3,str);
     }
-LAB_00020556:
-    uVar6 = 0xffffff9c;
+fail_minus_100:
+    result = 0xffffff9c;
   }
   else {
-    iVar5 = strcmp(pcVar10,"zone_merge");
-    if (iVar5 == 0) {
-      pcVar4 = cJSON_Duplicate(pcVar4,1);
-      iVar5 = set_zone_operation_cmd((int)"zone_merge_rsp",pcVar4);
-      if (iVar5 != 0) {
+    ret = strcmp(str,"zone_merge");
+    if (ret == 0) {
+      item = cJSON_Duplicate(item,1);
+      ret = set_zone_operation_cmd((int)"zone_merge_rsp",item);
+      if (ret != 0) {
         return 0;
       }
-      if ((pcVar2 != (cJSON *)0x0) && (cVar3 = cJSON_IsArray(pcVar2), cVar3 != 0)) {
-        iVar5 = cJSON_GetArraySize(pcVar2);
-        if (iVar5 != 1) goto LAB_0002053e;
-        pcVar2 = cJSON_GetArrayItem(pcVar2,0);
-        if (pcVar2 == (cJSON *)0x0) goto LAB_0002054e;
-        pcVar2 = cJSON_GetObjectItem(pcVar2,"merge_room_ids");
-        if ((pcVar2 == (cJSON *)0x0) || (pcVar2->type != 0x20)) goto LAB_00020570;
-        iVar5 = cJSON_GetArraySize(pcVar2);
-        if (iVar5 != 2) {
-          pcVar10 = "id array size ERROR";
-          goto LAB_00020550;
+      if ((data != (cJSON *)0x0) && (ok = cJSON_IsArray(data), ok != 0)) {
+        ret = cJSON_GetArraySize(data);
+        if (ret != 1) goto bad_array_size;
+        data = cJSON_GetArrayItem(data,0);
+        if (data == (cJSON *)0x0) goto bad_array_item;
+        data = cJSON_GetObjectItem(data,"merge_room_ids");
+        if ((data == (cJSON *)0x0) || (data->type != 0x20)) goto missing_room_id;
+        ret = cJSON_GetArraySize(data);
+        if (ret != 2) {
+          str = "id array size ERROR";
+          goto log_and_fail;
         }
-        memset(&DAT_00049e1c,0,0x400);
-        DAT_00049e1c = 0xc;
-        pcVar4 = cJSON_GetArrayItem(pcVar2,0);
-        DAT_00049e20 = pcVar4->valueint;
-        pcVar2 = cJSON_GetArrayItem(pcVar2,1);
-        _DAT_00049e24 = BITCAST(float, pcVar2->valueint);
-        sys_log(1,"zone merge: id=[%d, %d]",DAT_00049e20,BITCAST(int, _DAT_00049e24));
-        len = 0xc;
-        data = &DAT_00049e1c;
-        iVar5 = 0x25;
-        goto LAB_000204ee;
+        memset(&g_map_cfg_pkt_len,0,0x400);
+        g_map_cfg_pkt_len = 0xc;
+        item = cJSON_GetArrayItem(data,0);
+        g_map_cfg_count = item->valueint;
+        data = cJSON_GetArrayItem(data,1);
+        g_map_cfg_entry_word0 = BITCAST(float, data->valueint);
+        sys_log(1,"zone merge: id=[%d, %d]",g_map_cfg_count,BITCAST(int, g_map_cfg_entry_word0));
+        hoslam_len = 0xc;
+        hoslam_data = &g_map_cfg_pkt_len;
+        ret = 0x25;
+        goto send_to_hoslam;
       }
-      goto LAB_00020556;
+      goto fail_minus_100;
     }
-    iVar5 = strcmp(pcVar10,"set_clean_policy");
-    if (iVar5 != 0) {
-      iVar5 = strcmp(pcVar10,"save_zone_info");
-      if (iVar5 != 0) {
+    ret = strcmp(str,"set_clean_policy");
+    if (ret != 0) {
+      ret = strcmp(str,"save_zone_info");
+      if (ret != 0) {
         return 0;
       }
-      pcVar4 = cJSON_Duplicate(pcVar4,1);
-      iVar5 = set_zone_operation_cmd((int)"zone_save_rsp",pcVar4);
-      if (iVar5 != 0) {
+      item = cJSON_Duplicate(item,1);
+      ret = set_zone_operation_cmd((int)"zone_save_rsp",item);
+      if (ret != 0) {
         return 0;
       }
-      iVar5 = cJSON_GetArraySize(pcVar2);
-      sys_log(1,"zone save: %d",iVar5);
-      if (0 < iVar5) {
+      ret = cJSON_GetArraySize(data);
+      sys_log(1,"zone save: %d",ret);
+      if (0 < ret) {
         robot_config_mutex_lock();
-        if (PARTIAL4(robot_config,60) == iVar5) {
-          iVar13 = 0;
-          bVar1 = false;
+        if (PARTIAL4(robot_config,60) == ret) {
+          i = 0;
+          found = false;
           do {
-            pcVar4 = cJSON_GetArrayItem(pcVar2,iVar13);
-            pcVar7 = cJSON_GetObjectItem(pcVar4,"room_id");
-            if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) {
+            item = cJSON_GetArrayItem(data,i);
+            sub = cJSON_GetObjectItem(item,"room_id");
+            if ((sub == (cJSON *)0x0) || (sub->type != 8)) {
               sys_log(3,"missing room id");
               break;
             }
-            iVar15 = 0;
+            room_index = 0;
             do {
-              if (pcVar7->valueint == *(int *)(PARTIAL4(robot_config,64) + iVar15 * 0x17c)) {
-                sys_log(0,"save id = %d",pcVar7->valueint);
-                bVar1 = true;
-                goto LAB_000209ee;
+              if (sub->valueint == *(int *)(PARTIAL4(robot_config,64) + room_index * 0x17c)) {
+                sys_log(0,"save id = %d",sub->valueint);
+                found = true;
+                goto parse_policies;
               }
-              iVar15 = iVar15 + 1;
-            } while (iVar5 != iVar15);
-            if (!bVar1) {
+              room_index = room_index + 1;
+            } while (ret != room_index);
+            if (!found) {
               sys_log(3,"wifi_app_msg_json_parser_zone_save room_id error");
             }
-LAB_000209ee:
-            pcVar7 = cJSON_GetObjectItem(pcVar4,"clean_policy");
-            if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 0x40)) {
-              pcVar10 = "missing room clean policy";
-LAB_00020a02:
-              sys_log(3,pcVar10);
+parse_policies:
+            sub = cJSON_GetObjectItem(item,"clean_policy");
+            if ((sub == (cJSON *)0x0) || (sub->type != 0x40)) {
+              str = "missing room clean policy";
+log_clean_error:
+              sys_log(3,str);
             }
             else {
-              local_48 = cJSON_GetObjectItem(pcVar7,"times");
-              if (local_48 == (cJSON *)0x0) {
+              clean_times = cJSON_GetObjectItem(sub,"times");
+              if (clean_times == (cJSON *)0x0) {
                 sys_log(3,"missing room clean times");
               }
               else {
-                *(short *)(iVar15 * 0x17c + PARTIAL4(robot_config,64) + 8) = (short)local_48->valueint;
+                *(short *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 8) = (short)clean_times->valueint;
               }
-              pcVar8 = cJSON_GetObjectItem(pcVar7,"noisy");
-              if (pcVar8 == (cJSON *)0x0) {
+              field = cJSON_GetObjectItem(sub,"noisy");
+              if (field == (cJSON *)0x0) {
                 sys_log(3,"missing room fan noisy");
               }
               else {
-                iVar12 = wifi_app_data_map_fan_mode(pcVar8->valuestring);
-                sys_log(1,"item_noisy->valuestring = %s,data_enum = %d",pcVar8->valuestring,iVar12);
-                *(char *)(iVar15 * 0x17c + PARTIAL4(robot_config,64) + 0x18) = (char)iVar12;
+                value = wifi_app_data_map_fan_mode(field->valuestring);
+                sys_log(1,"item_noisy->valuestring = %s,data_enum = %d",field->valuestring,value);
+                *(char *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x18) = (char)value;
               }
-              pcVar7 = cJSON_GetObjectItem(pcVar7,"clean_on");
-              if (pcVar7 == (cJSON *)0x0) {
-                pcVar10 = "missing room clean on";
-                goto LAB_00020a02;
+              sub = cJSON_GetObjectItem(sub,"clean_on");
+              if (sub == (cJSON *)0x0) {
+                str = "missing room clean on";
+                goto log_clean_error;
               }
-              iVar12 = pcVar7->valueint;
-              if (iVar12 == 0) {
-                iVar11 = iVar15 * 0x17c + PARTIAL4(robot_config,64);
-                bVar9 = *(byte *)(iVar11 + 0x14) | 1;
+              value = sub->valueint;
+              if (value == 0) {
+                room_ptr = room_index * 0x17c + PARTIAL4(robot_config,64);
+                forbid_flags = *(byte *)(room_ptr + 0x14) | 1;
               }
               else {
-                iVar11 = iVar15 * 0x17c + PARTIAL4(robot_config,64);
-                bVar9 = *(byte *)(iVar11 + 0x14) & 0xfe;
+                room_ptr = room_index * 0x17c + PARTIAL4(robot_config,64);
+                forbid_flags = *(byte *)(room_ptr + 0x14) & 0xfe;
               }
-              *(byte *)(iVar11 + 0x14) = bVar9;
+              *(byte *)(room_ptr + 0x14) = forbid_flags;
               sys_log(3,"clean fibidden = %d,origin =%d",
-                      *(byte *)(iVar15 * 0x17c + PARTIAL4(robot_config,64) + 0x14) & 1,iVar12);
+                      *(byte *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x14) & 1,value);
             }
-            pcVar7 = cJSON_GetObjectItem(pcVar4,"mop_policy");
-            if (pcVar7 == (cJSON *)0x0) {
-              pcVar10 = "missing room clean policy";
-LAB_00020a1a:
-              sys_log(3,pcVar10);
+            sub = cJSON_GetObjectItem(item,"mop_policy");
+            if (sub == (cJSON *)0x0) {
+              str = "missing room clean policy";
+log_mop_error:
+              sys_log(3,str);
             }
             else {
-              cJSON_GetObjectItem(pcVar7,"times");
-              if (local_48 == (cJSON *)0x0) {
+              cJSON_GetObjectItem(sub,"times");
+              if (clean_times == (cJSON *)0x0) {
                 sys_log(3,"missing room clean times");
               }
               else {
-                iVar12 = local_48->valueint;
-                *(short *)(PARTIAL4(robot_config,64) + iVar15 * 0x17c + 10) = (short)iVar12;
-                sys_log(1,"item_times->valueint = %d",iVar12);
-                iVar12 = PARTIAL4(robot_config,64) + iVar15 * 0x17c;
-                if (*(short *)(iVar12 + 10) == 0) {
-                  *(byte *)(iVar12 + 0x14) = *(byte *)(iVar12 + 0x14) | 2;
+                value = clean_times->valueint;
+                *(short *)(PARTIAL4(robot_config,64) + room_index * 0x17c + 10) = (short)value;
+                sys_log(1,"item_times->valueint = %d",value);
+                value = PARTIAL4(robot_config,64) + room_index * 0x17c;
+                if (*(short *)(value + 10) == 0) {
+                  *(byte *)(value + 0x14) = *(byte *)(value + 0x14) | 2;
                 }
               }
-              pcVar8 = cJSON_GetObjectItem(pcVar7,"water_rate");
-              if (pcVar8 == (cJSON *)0x0) {
+              field = cJSON_GetObjectItem(sub,"water_rate");
+              if (field == (cJSON *)0x0) {
                 sys_log(3,"missing room water level");
               }
               else {
-                iVar12 = wifi_app_data_map_water_adjust(pcVar8->valuestring);
-                sys_log(1,"item_water->valuestring = %s,data_enum = %d",pcVar8->valuestring,iVar12);
-                *(char *)(iVar15 * 0x17c + PARTIAL4(robot_config,64) + 0x19) = (char)iVar12;
+                value = wifi_app_data_map_water_adjust(field->valuestring);
+                sys_log(1,"item_water->valuestring = %s,data_enum = %d",field->valuestring,value);
+                *(char *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x19) = (char)value;
               }
-              pcVar8 = cJSON_GetObjectItem(pcVar7,"ymop_mode");
-              if (pcVar8 == (cJSON *)0x0) {
+              field = cJSON_GetObjectItem(sub,"ymop_mode");
+              if (field == (cJSON *)0x0) {
                 sys_log(3,"missing room y mop");
               }
               else {
-                *(bool *)(iVar15 * 0x17c + PARTIAL4(robot_config,64) + 0x1a) = pcVar8->valueint == 0;
+                *(bool *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x1a) = field->valueint == 0;
               }
-              pcVar7 = cJSON_GetObjectItem(pcVar7,"mop_on");
-              if (pcVar7 == (cJSON *)0x0) {
-                pcVar10 = "missing room mop on";
-                goto LAB_00020a1a;
+              sub = cJSON_GetObjectItem(sub,"mop_on");
+              if (sub == (cJSON *)0x0) {
+                str = "missing room mop on";
+                goto log_mop_error;
               }
-              iVar12 = pcVar7->valueint;
-              if (iVar12 == 0) {
-                iVar11 = iVar15 * 0x17c + PARTIAL4(robot_config,64);
-                bVar9 = *(byte *)(iVar11 + 0x14) | 2;
+              value = sub->valueint;
+              if (value == 0) {
+                room_ptr = room_index * 0x17c + PARTIAL4(robot_config,64);
+                forbid_flags = *(byte *)(room_ptr + 0x14) | 2;
               }
               else {
-                iVar11 = iVar15 * 0x17c + PARTIAL4(robot_config,64);
-                bVar9 = *(byte *)(iVar11 + 0x14) & 0xfd;
+                room_ptr = room_index * 0x17c + PARTIAL4(robot_config,64);
+                forbid_flags = *(byte *)(room_ptr + 0x14) & 0xfd;
               }
-              *(byte *)(iVar11 + 0x14) = bVar9;
+              *(byte *)(room_ptr + 0x14) = forbid_flags;
               sys_log(3,"mop fibidden = %d,origin =%d",
-                      (*(byte *)(iVar15 * 0x17c + PARTIAL4(robot_config,64) + 0x14) & 3) >> 1,iVar12);
+                      (*(byte *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x14) & 3) >> 1,value);
             }
-            pcVar4 = cJSON_GetObjectItem(pcVar4,"ground_policy");
-            if (pcVar4 == (cJSON *)0x0) {
+            item = cJSON_GetObjectItem(item,"ground_policy");
+            if (item == (cJSON *)0x0) {
               sys_log(3,"miss ground policy");
             }
             else {
-              pcVar4 = cJSON_GetObjectItem(pcVar4,"cliff_enable");
-              if (pcVar4 == (cJSON *)0x0) {
+              item = cJSON_GetObjectItem(item,"cliff_enable");
+              if (item == (cJSON *)0x0) {
                 sys_log(3,"miss ground cliff enable");
               }
-              iVar12 = pcVar4->valueint;
-              *(bool *)(iVar15 * 0x17c + PARTIAL4(robot_config,64) + 0x1b) = iVar12 == 0;
-              sys_log(1,"ground_policy->valueint = %d",iVar12);
+              value = item->valueint;
+              *(bool *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 0x1b) = value == 0;
+              sys_log(1,"ground_policy->valueint = %d",value);
             }
-            *(int *)(iVar15 * 0x17c + PARTIAL4(robot_config,64) + 4) = iVar13;
-            iVar13 = iVar13 + 1;
-          } while (iVar5 != iVar13);
+            *(int *)(room_index * 0x17c + PARTIAL4(robot_config,64) + 4) = i;
+            i = i + 1;
+          } while (ret != i);
         }
         else {
-          sys_log(3,"room count error size = %d,robot_config.edit_data.count= %d",iVar5,
+          sys_log(3,"room count error size = %d,robot_config.edit_data.count= %d",ret,
                   PARTIAL4(robot_config,60));
         }
-        iVar13 = 0;
+        i = 0;
         robot_config_mutex_unlock();
         do {
-          iVar15 = iVar13 * 0x17c;
-          iVar13 = iVar13 + 1;
-          iVar12 = PARTIAL4(robot_config,64) + iVar15;
-          uVar17 = (ulonglong)CONCAT24(*(undefined2 *)(iVar12 + 10),(uint)*(byte *)(iVar12 + 0x14))
+          room_index = i * 0x17c;
+          i = i + 1;
+          value = PARTIAL4(robot_config,64) + room_index;
+          flags64 = (ulonglong)CONCAT24(*(undefined2 *)(value + 10),(uint)*(byte *)(value + 0x14))
                    & 0xffffffff00000001;
           sys_log(2,
                   "zone: id=%d order = %d sweep_count=%d fan = %d sweep_forbidden=%d mop_count=%d  water = %d y_mode = %d mop_forbidden=%d ground =%d  point_count=%d"
-                  ,*(int *)(PARTIAL4(robot_config,64) + iVar15),*(int *)(iVar12 + 4),
-                  (uint)*(ushort *)(iVar12 + 8),(int)*(char *)(iVar12 + 0x18),(int)uVar17,
-                  (int)(uVar17 >> 0x20),(int)*(char *)(iVar12 + 0x19),(int)*(char *)(iVar12 + 0x1a),
-                  (*(byte *)(iVar12 + 0x14) & 3) >> 1,(int)*(char *)(iVar12 + 0x1b),
-                  *(int *)(iVar12 + 0x78));
-        } while (iVar5 != iVar13);
+                  ,*(int *)(PARTIAL4(robot_config,64) + room_index),*(int *)(value + 4),
+                  (uint)*(ushort *)(value + 8),(int)*(char *)(value + 0x18),(int)flags64,
+                  (int)(flags64 >> 0x20),(int)*(char *)(value + 0x19),(int)*(char *)(value + 0x1a),
+                  (*(byte *)(value + 0x14) & 3) >> 1,(int)*(char *)(value + 0x1b),
+                  *(int *)(value + 0x78));
+        } while (ret != i);
       }
       robot_config_mutex_lock();
-      uVar6 = PARTIAL4(robot_config,60);
-      __size = PARTIAL4(robot_config,60) * 0x17c;
-      __dest = malloc(__size);
-      if (__dest == (void *)0x0) {
+      result = PARTIAL4(robot_config,60);
+      rooms_size = PARTIAL4(robot_config,60) * 0x17c;
+      rooms_copy = malloc(rooms_size);
+      if (rooms_copy == (void *)0x0) {
         sys_log(3,"malloc ERROR");
-        local_4c = -1;
+        copy_status = -1;
       }
       else {
-        memcpy(__dest,(void *)PARTIAL4(robot_config,64),__size);
-        local_4c = 0;
+        memcpy(rooms_copy,(void *)PARTIAL4(robot_config,64),rooms_size);
+        copy_status = 0;
       }
       robot_config_mutex_unlock();
-      if (local_4c != 0) goto LAB_000204f6;
-      memset(&DAT_00049e1c,0,0x400);
-      DAT_00049e1c = 8;
-      DAT_00049e20 = uVar6;
-      iVar5 = send_extra_data_to_hoslam_app(__dest,__size);
-      if (iVar5 == 0) {
-        iVar5 = send_msg_to_hoslam_app(0x2e,&DAT_00049e1c,8);
+      if (copy_status != 0) goto clear_operation;
+      memset(&g_map_cfg_pkt_len,0,0x400);
+      g_map_cfg_pkt_len = 8;
+      g_map_cfg_count = result;
+      ret = send_extra_data_to_hoslam_app(rooms_copy,rooms_size);
+      if (ret == 0) {
+        ret = send_msg_to_hoslam_app(0x2e,&g_map_cfg_pkt_len,8);
       }
-      sys_log(1,"save zones: count=%d ret=%d",uVar6,iVar5);
-      free(__dest);
-      goto joined_r0x00020cf2;
+      sys_log(1,"save zones: count=%d ret=%d",result,ret);
+      free(rooms_copy);
+      goto check_send_result;
     }
-    pcVar4 = cJSON_Duplicate(pcVar4,1);
-    iVar5 = set_zone_operation_cmd((int)"policy_set_rsp",pcVar4);
-    if (iVar5 != 0) {
+    item = cJSON_Duplicate(item,1);
+    ret = set_zone_operation_cmd((int)"policy_set_rsp",item);
+    if (ret != 0) {
       return 0;
     }
-    pcVar2 = cJSON_GetObjectItem(pcVar2,"zone_clean_policy");
-    if (pcVar2 != (cJSON *)0x0) {
-      iVar5 = cJSON_GetArraySize(pcVar2);
-      sys_log(1,"zone set: %d",iVar5);
-      if (0 < iVar5) {
-        __s = malloc(iVar5 * 0x114);
-        if (__s != (int *)0x0) {
-          memset(__s,0,iVar5 * 0x114);
-          iVar13 = 0;
-          piVar14 = __s;
+    data = cJSON_GetObjectItem(data,"zone_clean_policy");
+    if (data != (cJSON *)0x0) {
+      ret = cJSON_GetArraySize(data);
+      sys_log(1,"zone set: %d",ret);
+      if (0 < ret) {
+        zone_sets = malloc(ret * 0x114);
+        if (zone_sets != (int *)0x0) {
+          memset(zone_sets,0,ret * 0x114);
+          i = 0;
+          zone_set = zone_sets;
           do {
-            pcVar4 = cJSON_GetArrayItem(pcVar2,iVar13);
-            pcVar7 = cJSON_GetObjectItem(pcVar4,"room_id");
-            if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) {
-              pcVar10 = "missing room id";
-LAB_0002084c:
-              sys_log(3,pcVar10);
-              if (iVar13 < iVar5) {
-                free(__s);
-                goto LAB_00020824;
+            item = cJSON_GetArrayItem(data,i);
+            sub = cJSON_GetObjectItem(item,"room_id");
+            if ((sub == (cJSON *)0x0) || (sub->type != 8)) {
+              str = "missing room id";
+log_zone_set_error:
+              sys_log(3,str);
+              if (i < ret) {
+                free(zone_sets);
+                goto fail;
               }
               break;
             }
-            iVar15 = pcVar7->valueint;
-            *piVar14 = iVar15;
-            pcVar7 = cJSON_GetObjectItem(pcVar4,"clean_times");
-            if ((pcVar7 == (cJSON *)0x0) || (pcVar7->type != 8)) {
-              pcVar10 = "missing room clean times";
-              goto LAB_0002084c;
+            room_index = sub->valueint;
+            *zone_set = room_index;
+            sub = cJSON_GetObjectItem(item,"clean_times");
+            if ((sub == (cJSON *)0x0) || (sub->type != 8)) {
+              str = "missing room clean times";
+              goto log_zone_set_error;
             }
-            iVar12 = pcVar7->valueint;
-            piVar14[1] = iVar12;
-            if (iVar12 == 0) {
-              piVar14[3] = 1;
+            value = sub->valueint;
+            zone_set[1] = value;
+            if (value == 0) {
+              zone_set[3] = 1;
             }
-            pcVar4 = cJSON_GetObjectItem(pcVar4,"clean_order");
-            if ((pcVar4 == (cJSON *)0x0) || (pcVar4->type != 8)) {
-              pcVar10 = "missing room clean order";
-              goto LAB_0002084c;
+            item = cJSON_GetObjectItem(item,"clean_order");
+            if ((item == (cJSON *)0x0) || (item->type != 8)) {
+              str = "missing room clean order";
+              goto log_zone_set_error;
             }
-            iVar11 = pcVar4->valueint;
-            iVar13 = iVar13 + 1;
-            piVar14[2] = iVar11;
-            piVar14 = piVar14 + 0x45;
-            sys_log(1,"zone set: id=%d count=%d order=%d",iVar15,iVar12,iVar11);
-          } while (iVar5 != iVar13);
+            room_ptr = item->valueint;
+            i = i + 1;
+            zone_set[2] = room_ptr;
+            zone_set = zone_set + 0x45;
+            sys_log(1,"zone set: id=%d count=%d order=%d",room_index,value,room_ptr);
+          } while (ret != i);
           wifi_app_msg_send_zone_operate_result(0);
-          free(__s);
-          goto LAB_000204f6;
+          free(zone_sets);
+          goto clear_operation;
         }
         sys_log(3,"malloc ERROR");
       }
     }
-LAB_00020824:
-    uVar6 = 0xffffffff;
+fail:
+    result = 0xffffffff;
   }
-  wifi_app_msg_send_zone_operate_result(uVar6);
-LAB_000204f6:
+  wifi_app_msg_send_zone_operate_result(result);
+clear_operation:
   set_zone_operation_cmd(0,(cJSON *)0x0);
   return 0;
 }
-#undef local_4c
-#undef local_48
-#undef DAT_00049e20
-#undef DAT_00049e28
-#undef DAT_00049e2c
-#undef DAT_00049e30
+#undef copy_status
+#undef clean_times
+#undef g_map_cfg_count
+#undef g_map_cfg_entry_x0
+#undef g_map_cfg_entry_y0
+#undef g_map_cfg_entry_x1
 
 /* ---- parse_factory_test @ 0x20d54 ---- */
-undefined4 parse_factory_test(cJSON *param_1)
+undefined4 parse_factory_test(cJSON *msg)
 
 {
-  uchar v;
-  cJSON *pcVar1;
-  int iVar2;
-  char *__s1;
+  uchar result_code;
+  cJSON *item;
+  int value;
+  char *result_str;
   
-  if (param_1 == (cJSON *)0x0) {
+  if (msg == (cJSON *)0x0) {
     return 0xffffffff;
   }
-  pcVar1 = cJSON_GetObjectItem(param_1,"FactoryTestMode");
-  if (((pcVar1 != (cJSON *)0x0) && (pcVar1->type - 1U < 2)) &&
-     (iVar2 = pcVar1->valueint, sys_log(1,"%s: %d",pcVar1->string,iVar2), iVar2 != 0)) {
+  item = cJSON_GetObjectItem(msg,"FactoryTestMode");
+  if (((item != (cJSON *)0x0) && (item->type - 1U < 2)) &&
+     (value = item->valueint, sys_log(1,"%s: %d",item->string,value), value != 0)) {
     inform_grit_factory_mode('\x01');
   }
-  pcVar1 = cJSON_GetObjectItem(param_1,"FactoryTestResult");
-  if ((pcVar1 != (cJSON *)0x0) && (pcVar1->type == 0x10)) {
-    __s1 = pcVar1->valuestring;
-    sys_log(1,"%s: %s",pcVar1->string,__s1);
-    iVar2 = strcmp(__s1,"successed");
-    if (iVar2 == 0) {
-      v = '\x02';
+  item = cJSON_GetObjectItem(msg,"FactoryTestResult");
+  if ((item != (cJSON *)0x0) && (item->type == 0x10)) {
+    result_str = item->valuestring;
+    sys_log(1,"%s: %s",item->string,result_str);
+    value = strcmp(result_str,"successed");
+    if (value == 0) {
+      result_code = '\x02';
     }
     else {
-      iVar2 = strcmp(__s1,"failed");
-      if (iVar2 != 0) {
+      value = strcmp(result_str,"failed");
+      if (value != 0) {
         return 0;
       }
-      v = '\x03';
+      result_code = '\x03';
     }
-    inform_grit_factory_mode(v);
+    inform_grit_factory_mode(result_code);
   }
   return 0;
 }
 
 /* ---- parse_map_cmd @ 0x20dec ---- */
-#define DAT_00049e20 (*(int *)G(0x49e20))
-undefined4 parse_map_cmd(cJSON *param_1)
+#define g_map_cfg_count (*(int *)G(0x49e20))
+undefined4 parse_map_cmd(cJSON *msg)
 
 {
-  cJSON *pcVar1;
-  cJSON *pcVar2;
-  cJSON *pcVar3;
-  cJSON *pcVar4;
-  cJSON *array;
-  size_t sVar5;
-  int iVar6;
-  int iVar7;
-  char *fmt;
-  undefined4 *data;
-  uint uVar8;
-  int *data_00;
+  cJSON *his_map_id;
+  cJSON *his_file_path;
+  cJSON *cmd;
+  cJSON *map_type;
+  cJSON *del_ids;
+  size_t cmd_len;
+  int ret_or_msg;
+  int ret;
+  char *err_fmt;
+  undefined4 *hoslam_data;
+  uint len_or_i;
+  int *del_id_ptr;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0xe0] __attribute__((aligned(8))) = {0};
-#define acStack_e0 (*(char (*)[32])(gh_frame + 0x0))
-#define acStack_c0 (*(char (*)[32])(gh_frame + 0x20))
-#define acStack_a0 (*(char (*)[132])(gh_frame + 0x40))
+#define cmd_str (*(char (*)[32])(gh_frame + 0x0))
+#define map_type_str (*(char (*)[32])(gh_frame + 0x20))
+#define map_path (*(char (*)[132])(gh_frame + 0x40))
   
-  if (param_1 == (cJSON *)0x0) {
+  if (msg == (cJSON *)0x0) {
     return 0xffffffff;
   }
-  pcVar1 = cJSON_GetObjectItem(param_1,"HisMapId");
-  pcVar2 = cJSON_GetObjectItem(param_1,"HisFilePath");
-  pcVar3 = cJSON_GetObjectItem(param_1,"cmd");
-  pcVar4 = cJSON_GetObjectItem(param_1,"MapType");
-  array = cJSON_GetObjectItem(param_1,"DelHismapIds");
-  if ((pcVar3 != (cJSON *)0x0) && (pcVar3->type == 0x10)) {
-    strncpy(acStack_e0,pcVar3->valuestring,0x20);
-    sys_log(1,"cmd = %s",acStack_e0);
-    sVar5 = strlen(acStack_e0);
-    iVar6 = strncmp(acStack_e0,"req_local_map",sVar5);
-    if (iVar6 == 0) {
-      if ((pcVar4 != (cJSON *)0x0) && (pcVar4->type == 0x10)) {
-        strncpy(acStack_c0,pcVar4->valuestring,0x20);
-        sys_log(1,"cmd = %s",acStack_c0);
-        sVar5 = strlen(acStack_c0);
-        iVar6 = strncmp(acStack_c0,"total_local_maps",sVar5);
-        if (iVar6 == 0) {
+  his_map_id = cJSON_GetObjectItem(msg,"HisMapId");
+  his_file_path = cJSON_GetObjectItem(msg,"HisFilePath");
+  cmd = cJSON_GetObjectItem(msg,"cmd");
+  map_type = cJSON_GetObjectItem(msg,"MapType");
+  del_ids = cJSON_GetObjectItem(msg,"DelHismapIds");
+  if ((cmd != (cJSON *)0x0) && (cmd->type == 0x10)) {
+    strncpy(cmd_str,cmd->valuestring,0x20);
+    sys_log(1,"cmd = %s",cmd_str);
+    cmd_len = strlen(cmd_str);
+    ret_or_msg = strncmp(cmd_str,"req_local_map",cmd_len);
+    if (ret_or_msg == 0) {
+      if ((map_type != (cJSON *)0x0) && (map_type->type == 0x10)) {
+        strncpy(map_type_str,map_type->valuestring,0x20);
+        sys_log(1,"cmd = %s",map_type_str);
+        cmd_len = strlen(map_type_str);
+        ret_or_msg = strncmp(map_type_str,"total_local_maps",cmd_len);
+        if (ret_or_msg == 0) {
           sys_log(1,"request get totol map");
-          iVar6 = 0x45;
-          data = (undefined4 *)0x0;
-          uVar8 = 0;
-          goto LAB_00020eaa;
+          ret_or_msg = 0x45;
+          hoslam_data = (undefined4 *)0x0;
+          len_or_i = 0;
+          goto send_to_hoslam;
         }
-        iVar6 = strncmp(acStack_c0,"current_reuse_map",sVar5);
-        if (iVar6 == 0) goto LAB_00020ebe;
+        ret_or_msg = strncmp(map_type_str,"current_reuse_map",cmd_len);
+        if (ret_or_msg == 0) goto request_current_map;
       }
     }
     else {
-      iVar6 = strncmp(acStack_e0,"del_local_map",sVar5);
-      if ((iVar6 == 0) && (array != (cJSON *)0x0)) {
-        uVar8 = cJSON_GetArraySize(array);
-        del_count = (byte)uVar8;
-        sys_log(1,"del_count = %s",(void *)(uVar8 & 0xff));
-        data_00 = (int *)del_id;
-        for (uVar8 = 0; uVar8 < del_count; uVar8 = uVar8 + 1) {
-          pcVar1 = cJSON_GetArrayItem(array,uVar8);
-          if (pcVar1 != (cJSON *)0x0) {
-            iVar6 = atoi(pcVar1->valuestring);
-            *data_00 = iVar6;
+      ret_or_msg = strncmp(cmd_str,"del_local_map",cmd_len);
+      if ((ret_or_msg == 0) && (del_ids != (cJSON *)0x0)) {
+        len_or_i = cJSON_GetArraySize(del_ids);
+        del_count = (byte)len_or_i;
+        sys_log(1,"del_count = %s",(void *)(len_or_i & 0xff));
+        del_id_ptr = (int *)del_id;
+        for (len_or_i = 0; len_or_i < del_count; len_or_i = len_or_i + 1) {
+          his_map_id = cJSON_GetArrayItem(del_ids,len_or_i);
+          if (his_map_id != (cJSON *)0x0) {
+            ret_or_msg = atoi(his_map_id->valuestring);
+            *del_id_ptr = ret_or_msg;
           }
-          sys_log(1,"del_id = %s",(void *)*data_00);
-          send_msg_to_hoslam_app(0x1b,data_00,4);
-          data_00 = data_00 + 1;
+          sys_log(1,"del_id = %s",(void *)*del_id_ptr);
+          send_msg_to_hoslam_app(0x1b,del_id_ptr,4);
+          del_id_ptr = del_id_ptr + 1;
         }
         return 0;
       }
     }
   }
-  if (pcVar1 == (cJSON *)0x0) {
-    if (pcVar2 != (cJSON *)0x0) {
+  if (his_map_id == (cJSON *)0x0) {
+    if (his_file_path != (cJSON *)0x0) {
       return 0;
     }
-LAB_00020ebe:
+request_current_map:
     sys_log(1,"request get current map");
     send_msg_to_hoslam_app(0x16,(void *)0x0,0);
     return 0;
   }
-  if (pcVar1->type != 0x10) {
+  if (his_map_id->type != 0x10) {
     return 0;
   }
-  if (pcVar2 == (cJSON *)0x0) {
+  if (his_file_path == (cJSON *)0x0) {
     return 0;
   }
-  if (pcVar2->type != 0x10) {
+  if (his_file_path->type != 0x10) {
     return 0;
   }
-  sys_log(2,"request set current map: %s %s",pcVar1->valuestring,pcVar2->valuestring);
-  iVar6 = atoi(pcVar1->valuestring);
-  strncpy(acStack_a0,pcVar2->valuestring,0x80);
-  iVar7 = access(acStack_a0,4);
-  if (iVar7 == 0) {
-    pcVar1 = cJSON_GetObjectItem(param_1,"extend");
-    if (pcVar1 == (cJSON *)0x0) {
+  sys_log(2,"request set current map: %s %s",his_map_id->valuestring,his_file_path->valuestring);
+  ret_or_msg = atoi(his_map_id->valuestring);
+  strncpy(map_path,his_file_path->valuestring,0x80);
+  ret = access(map_path,4);
+  if (ret == 0) {
+    his_map_id = cJSON_GetObjectItem(msg,"extend");
+    if (his_map_id == (cJSON *)0x0) {
       set_reuse_map((cJSON *)0x0);
       sys_log(3,"miss set map extend");
     }
     else {
-      pcVar1 = cJSON_Duplicate(pcVar1,1);
-      set_reuse_map(pcVar1);
+      his_map_id = cJSON_Duplicate(his_map_id,1);
+      set_reuse_map(his_map_id);
     }
-    sys_shell("mv -f %s /tmp/tmp.tar.gz",acStack_a0);
+    sys_shell("mv -f %s /tmp/tmp.tar.gz",map_path);
     sys_shell("gzip -d /tmp/tmp.tar.gz");
     sys_shell("tar -xf /tmp/tmp.tar -C /tmp");
     sys_shell("rm -f /tmp/tmp.tar");
-    strcpy(acStack_a0,"/tmp/hoslam_map");
-    iVar7 = access(acStack_a0,4);
-    if (iVar7 == 0) {
-      memset(&DAT_00049e1c,0,0x400);
-      DAT_00049e1c = 0x84;
-      DAT_00049e20 = iVar6;
-      memcpy(&DAT_00049e24,acStack_a0,0x80);
-      uVar8 = 0x84;
-      data = &DAT_00049e1c;
-      iVar6 = 0x18;
-LAB_00020eaa:
-      send_msg_to_hoslam_app(iVar6,data,uVar8);
+    strcpy(map_path,"/tmp/hoslam_map");
+    ret = access(map_path,4);
+    if (ret == 0) {
+      memset(&g_map_cfg_pkt_len,0,0x400);
+      g_map_cfg_pkt_len = 0x84;
+      g_map_cfg_count = ret_or_msg;
+      memcpy(&g_map_cfg_entry_type,map_path,0x80);
+      len_or_i = 0x84;
+      hoslam_data = &g_map_cfg_pkt_len;
+      ret_or_msg = 0x18;
+send_to_hoslam:
+      send_msg_to_hoslam_app(ret_or_msg,hoslam_data,len_or_i);
       return 0;
     }
-    fmt = "hoslam map is not exist: %s";
+    err_fmt = "hoslam map is not exist: %s";
   }
   else {
-    fmt = "file is not exist: %s";
+    err_fmt = "file is not exist: %s";
   }
-  sys_log(3,fmt,acStack_a0);
+  sys_log(3,err_fmt,map_path);
   return 0xffffffff;
 }
-#undef acStack_e0
-#undef acStack_c0
-#undef acStack_a0
-#undef DAT_00049e20
+#undef cmd_str
+#undef map_type_str
+#undef map_path
+#undef g_map_cfg_count
 
 /* ---- parse_settings @ 0x21074 ---- */
-int parse_settings(cJSON *param_1)
+int parse_settings(cJSON *msg)
 
 {
-  undefined1 uVar1;
-  uchar enable;
-  cJSON *pcVar2;
-  cJSON_bool cVar3;
-  cJSON *pcVar4;
-  cJSON *pcVar5;
-  bool bVar6;
-  uint uVar7;
-  int iVar8;
-  char *pcVar9;
-  char *va0;
-  char *va1;
+  undefined1 cliff_value;
+  uchar voice_enable;
+  cJSON *item;
+  cJSON_bool ok;
+  cJSON *pack_version;
+  cJSON *pack_uuid;
+  bool handled;
+  uint value;
+  int ret;
+  char *str;
+  char *version_str;
+  char *uuid_str;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x20] __attribute__((aligned(8))) = {0};
-#define local_1c (*(char *)(gh_frame + 0x4))
-#define local_1b (*(undefined1 *)(gh_frame + 0x5))
+#define pkt_cmd (*(char *)(gh_frame + 0x4))
+#define pkt_value (*(undefined1 *)(gh_frame + 0x5))
   
-  if (param_1 == (cJSON *)0x0) {
-LAB_00021294:
-    iVar8 = -1;
+  if (msg == (cJSON *)0x0) {
+fail:
+    ret = -1;
   }
   else {
-    pcVar2 = cJSON_GetObjectItem(param_1,"VoiceSwitch");
-    if ((pcVar2 == (cJSON *)0x0) || (pcVar2->type != 0x10)) {
-LAB_0002108c:
-      bVar6 = false;
+    item = cJSON_GetObjectItem(msg,"VoiceSwitch");
+    if ((item == (cJSON *)0x0) || (item->type != 0x10)) {
+voice_not_set:
+      handled = false;
     }
     else {
-      pcVar9 = pcVar2->valuestring;
-      sys_log(1,"%s: %s",pcVar2->string,pcVar9);
-      iVar8 = strcmp(pcVar9,"On");
-      if (iVar8 == 0) {
-        enable = '\x01';
+      str = item->valuestring;
+      sys_log(1,"%s: %s",item->string,str);
+      ret = strcmp(str,"On");
+      if (ret == 0) {
+        voice_enable = '\x01';
       }
       else {
-        iVar8 = strcmp(pcVar9,"Off");
-        if (iVar8 != 0) goto LAB_0002108c;
-        enable = '\0';
+        ret = strcmp(str,"Off");
+        if (ret != 0) goto voice_not_set;
+        voice_enable = '\0';
       }
-      wifi_app_voice_enable_set(enable);
-      bVar6 = true;
+      wifi_app_voice_enable_set(voice_enable);
+      handled = true;
     }
-    pcVar2 = cJSON_GetObjectItem(param_1,"Volume");
-    if ((pcVar2 != (cJSON *)0x0) && (pcVar2->type == 8)) {
-      uVar7 = pcVar2->valueint;
-      sys_log(1,"%s: %d",pcVar2->string,uVar7);
-      bVar6 = true;
-      wifi_app_voice_volume_set(uVar7 & 0xff);
+    item = cJSON_GetObjectItem(msg,"Volume");
+    if ((item != (cJSON *)0x0) && (item->type == 8)) {
+      value = item->valueint;
+      sys_log(1,"%s: %d",item->string,value);
+      handled = true;
+      wifi_app_voice_volume_set(value & 0xff);
     }
-    pcVar2 = cJSON_GetObjectItem(param_1,"SetYMopMode");
-    if ((pcVar2 != (cJSON *)0x0) && (cVar3 = cJSON_IsBool(pcVar2), cVar3 != 0)) {
-      iVar8 = pcVar2->valueint;
-      sys_log(1,"%s: %d",pcVar2->string,iVar8);
-      local_1b = (undefined1)iVar8;
-      bVar6 = true;
-      local_1c = '(';
-      send_packet('\x02',&local_1c,2);
+    item = cJSON_GetObjectItem(msg,"SetYMopMode");
+    if ((item != (cJSON *)0x0) && (ok = cJSON_IsBool(item), ok != 0)) {
+      ret = item->valueint;
+      sys_log(1,"%s: %d",item->string,ret);
+      pkt_value = (undefined1)ret;
+      handled = true;
+      pkt_cmd = '(';
+      send_packet('\x02',&pkt_cmd,2);
     }
-    pcVar2 = cJSON_GetObjectItem(param_1,"UndisturbMode");
-    if ((pcVar2 != (cJSON *)0x0) && (cVar3 = cJSON_IsBool(pcVar2), cVar3 != 0)) {
-      iVar8 = pcVar2->valueint;
-      sys_log(1,"%s: %d",pcVar2->string,iVar8);
-      local_1b = (undefined1)iVar8;
-      bVar6 = true;
-      local_1c = '*';
-      send_packet('\x02',&local_1c,2);
+    item = cJSON_GetObjectItem(msg,"UndisturbMode");
+    if ((item != (cJSON *)0x0) && (ok = cJSON_IsBool(item), ok != 0)) {
+      ret = item->valueint;
+      sys_log(1,"%s: %d",item->string,ret);
+      pkt_value = (undefined1)ret;
+      handled = true;
+      pkt_cmd = '*';
+      send_packet('\x02',&pkt_cmd,2);
     }
-    pcVar2 = cJSON_GetObjectItem(param_1,"over_ridge");
-    if ((pcVar2 != (cJSON *)0x0) && (cVar3 = cJSON_IsBool(pcVar2), cVar3 != 0)) {
-      iVar8 = pcVar2->valueint;
-      sys_log(1,"%s: %d",pcVar2->string,iVar8);
-      local_1b = (undefined1)iVar8;
-      bVar6 = true;
-      local_1c = ',';
-      send_packet('\x02',&local_1c,2);
+    item = cJSON_GetObjectItem(msg,"over_ridge");
+    if ((item != (cJSON *)0x0) && (ok = cJSON_IsBool(item), ok != 0)) {
+      ret = item->valueint;
+      sys_log(1,"%s: %d",item->string,ret);
+      pkt_value = (undefined1)ret;
+      handled = true;
+      pkt_cmd = ',';
+      send_packet('\x02',&pkt_cmd,2);
     }
-    pcVar2 = cJSON_GetObjectItem(param_1,"cliff_detect");
-    if ((pcVar2 != (cJSON *)0x0) && (cVar3 = cJSON_IsString(pcVar2), cVar3 != 0)) {
-      pcVar9 = pcVar2->valuestring;
-      sys_log(1,"%s: %s",pcVar2->string,pcVar9);
-      iVar8 = strcmp(pcVar9,"enable");
-      uVar1 = 0;
-      if (iVar8 != 0) {
-        iVar8 = strcmp(pcVar9,"disable");
-        if (iVar8 != 0) goto LAB_00021192;
-        uVar1 = 1;
+    item = cJSON_GetObjectItem(msg,"cliff_detect");
+    if ((item != (cJSON *)0x0) && (ok = cJSON_IsString(item), ok != 0)) {
+      str = item->valuestring;
+      sys_log(1,"%s: %s",item->string,str);
+      ret = strcmp(str,"enable");
+      cliff_value = 0;
+      if (ret != 0) {
+        ret = strcmp(str,"disable");
+        if (ret != 0) goto check_zone_policy;
+        cliff_value = 1;
       }
-      local_1b = uVar1;
-      local_1c = 'A';
-      bVar6 = true;
-      send_packet('\x02',&local_1c,2);
+      pkt_value = cliff_value;
+      pkt_cmd = 'A';
+      handled = true;
+      send_packet('\x02',&pkt_cmd,2);
     }
-LAB_00021192:
-    pcVar2 = cJSON_GetObjectItem(param_1,"zone_policy_enable");
-    if ((pcVar2 == (cJSON *)0x0) || (cVar3 = cJSON_IsBool(pcVar2), cVar3 == 0)) {
-      if (!bVar6) {
-        pcVar2 = cJSON_GetObjectItem(param_1,"ResetRobot");
-        if ((pcVar2 != (cJSON *)0x0) && (cVar3 = cJSON_IsString(pcVar2), cVar3 != 0)) {
+check_zone_policy:
+    item = cJSON_GetObjectItem(msg,"zone_policy_enable");
+    if ((item == (cJSON *)0x0) || (ok = cJSON_IsBool(item), ok == 0)) {
+      if (!handled) {
+        item = cJSON_GetObjectItem(msg,"ResetRobot");
+        if ((item != (cJSON *)0x0) && (ok = cJSON_IsString(item), ok != 0)) {
           sys_log(1,"request factory reset");
-          local_1c = '@';
-          local_1b = 1;
-          send_packet('\x02',&local_1c,2);
+          pkt_cmd = '@';
+          pkt_value = 1;
+          send_packet('\x02',&pkt_cmd,2);
           return 0;
         }
-        pcVar2 = cJSON_GetObjectItem(param_1,"VoicePackPath");
-        pcVar4 = cJSON_GetObjectItem(param_1,"VoicePackVersion");
-        pcVar5 = cJSON_GetObjectItem(param_1,"VoicePackUuid");
-        if (((pcVar2 != (cJSON *)0x0) && (pcVar4 != (cJSON *)0x0)) && (pcVar5 != (cJSON *)0x0)) {
-          pcVar9 = pcVar2->valuestring;
-          va0 = pcVar4->valuestring;
-          va1 = pcVar5->valuestring;
-          sys_log(1,"voice_upgrade: version[%s] uuid[%s] file[%s]",va0,va1,pcVar9);
-          iVar8 = wifi_app_voice_file_update(pcVar9,va0,va1);
-          local_1c = iVar8 == 0;
-          wifi_app_msg_send(0xf5,(void *)0x1,&local_1c);
-          if (local_1c == '\0') {
-            return iVar8;
+        item = cJSON_GetObjectItem(msg,"VoicePackPath");
+        pack_version = cJSON_GetObjectItem(msg,"VoicePackVersion");
+        pack_uuid = cJSON_GetObjectItem(msg,"VoicePackUuid");
+        if (((item != (cJSON *)0x0) && (pack_version != (cJSON *)0x0)) && (pack_uuid != (cJSON *)0x0)) {
+          str = item->valuestring;
+          version_str = pack_version->valuestring;
+          uuid_str = pack_uuid->valuestring;
+          sys_log(1,"voice_upgrade: version[%s] uuid[%s] file[%s]",version_str,uuid_str,str);
+          ret = wifi_app_voice_file_update(str,version_str,uuid_str);
+          pkt_cmd = ret == 0;
+          wifi_app_msg_send(0xf5,(void *)0x1,&pkt_cmd);
+          if (pkt_cmd == '\0') {
+            return ret;
           }
           report_robot_state();
           return 0;
         }
         sys_log(3,"voice_upgrade: item is not exist");
-        goto LAB_00021294;
+        goto fail;
       }
     }
     else {
-      uVar7 = pcVar2->valueint;
-      sys_log(1,"%s: %d",pcVar2->string,uVar7);
-      if (uVar7 != room_mode_flag) {
-        room_mode_flag = (byte)uVar7;
-        sys_log(1,"room_mode_flag = %d",uVar7 & 0xff);
+      value = item->valueint;
+      sys_log(1,"%s: %d",item->string,value);
+      if (value != room_mode_flag) {
+        room_mode_flag = (byte)value;
+        sys_log(1,"room_mode_flag = %d",value & 0xff);
         sys_write_customzation_switch(room_mode_flag);
-        if (uVar7 == 1) {
-          iVar8 = 0x42;
+        if (value == 1) {
+          ret = 0x42;
         }
         else {
-          iVar8 = 0x41;
+          ret = 0x41;
         }
-        send_msg_to_hoslam_app(iVar8,(void *)0x0,0);
+        send_msg_to_hoslam_app(ret,(void *)0x0,0);
         send_msg_to_hoslam_app(0x2f,(void *)0x0,0);
         wifi_app_msg_send_zone_enable();
       }
     }
-    iVar8 = 0;
+    ret = 0;
     report_voice_config();
   }
-  return iVar8;
+  return ret;
 }
-#undef local_1c
-#undef local_1b
+#undef pkt_cmd
+#undef pkt_value
 
 /* ---- parse_wifi_status @ 0x21354 ---- */
-#define DAT_0004a21c (*(int *)G(0x4a21c))
-undefined4 parse_wifi_status(cJSON *param_1)
+#define g_wifi_state_to_report (*(int *)G(0x4a21c))
+undefined4 parse_wifi_status(cJSON *msg)
 
 {
-  cJSON *pcVar1;
-  int va1;
-  int va1_00;
+  cJSON *item;
+  int connected;
+  int pwd_error;
   
-  pcVar1 = cJSON_GetObjectItem(param_1,"Connected");
-  if ((pcVar1 == (cJSON *)0x0) || (1 < pcVar1->type - 1U)) {
-    va1 = -1;
+  item = cJSON_GetObjectItem(msg,"Connected");
+  if ((item == (cJSON *)0x0) || (1 < item->type - 1U)) {
+    connected = -1;
   }
   else {
-    va1 = pcVar1->valueint;
-    sys_log(1,"%s: %d",pcVar1->string,va1);
+    connected = item->valueint;
+    sys_log(1,"%s: %d",item->string,connected);
   }
-  pcVar1 = cJSON_GetObjectItem(param_1,"WifiPwdError");
-  if ((pcVar1 == (cJSON *)0x0) || (1 < pcVar1->type - 1U)) {
-    va1_00 = 0;
+  item = cJSON_GetObjectItem(msg,"WifiPwdError");
+  if ((item == (cJSON *)0x0) || (1 < item->type - 1U)) {
+    pwd_error = 0;
   }
   else {
-    va1_00 = pcVar1->valueint;
-    sys_log(1,"%s: %d",pcVar1->string,va1_00);
+    pwd_error = item->valueint;
+    sys_log(1,"%s: %d",item->string,pwd_error);
   }
-  pcVar1 = cJSON_GetObjectItem(param_1,"send_map_flag");
-  if ((pcVar1 != (cJSON *)0x0) && (pcVar1->type - 1U < 2)) {
-    set_app_online_flag(pcVar1->valueint);
+  item = cJSON_GetObjectItem(msg,"send_map_flag");
+  if ((item != (cJSON *)0x0) && (item->type - 1U < 2)) {
+    set_app_online_flag(item->valueint);
   }
-  if (va1 == 1) {
+  if (connected == 1) {
     set_app_request_info();
     report_robot_state();
     report_voice_config();
     wifi_app_msg_send_map_config();
     read_wifi_mode_value();
-    DAT_0004a21c = 5;
+    g_wifi_state_to_report = 5;
   }
-  else if (va1_00 == 1) {
-    DAT_0004a21c = 3;
+  else if (pwd_error == 1) {
+    g_wifi_state_to_report = 3;
   }
-  else if (va1 == 0) {
-    DAT_0004a21c = 4;
+  else if (connected == 0) {
+    g_wifi_state_to_report = 4;
   }
-  if (DAT_0004a21c != 0) {
-    inform_wifi_state(DAT_0004a21c);
+  if (g_wifi_state_to_report != 0) {
+    inform_wifi_state(g_wifi_state_to_report);
   }
   return 0;
 }
-#undef DAT_0004a21c
+#undef g_wifi_state_to_report
 
 /* ---- parse_work_status @ 0x2140c (hand-fixed) ---- */
-#define DAT_00049e20 (*(undefined4 *)G(0x49e20))
-#define DAT_00049e28 (*(undefined4 *)G(0x49e28))
-#define DAT_00049e2c (*(undefined4 *)G(0x49e2c))
-#define DAT_00049e30 (*(undefined4 *)G(0x49e30))
-undefined4 parse_work_status(cJSON *param_1)
+#define g_map_cfg_count (*(undefined4 *)G(0x49e20))
+#define g_map_cfg_entry_x0 (*(undefined4 *)G(0x49e28))
+#define g_map_cfg_entry_y0 (*(undefined4 *)G(0x49e2c))
+#define g_map_cfg_entry_x1 (*(undefined4 *)G(0x49e30))
+undefined4 parse_work_status(cJSON *msg)
 
 {
-  bool bVar1;
-  cJSON *pcVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  cJSON_bool cVar6;
-  undefined4 *data;
-  cJSON *pcVar7;
-  cJSON *pcVar8;
-  uint uVar9;
-  int iVar10;
-  char *pcVar11;
-  size_t __size;
+  bool map_cfg_changed;
+  cJSON *item;
+  int value;
+  int robot_state_or_i;
+  int tmp;
+  cJSON_bool has;
+  undefined4 *hoslam_data;
+  cJSON *rect_y_or_sub;
+  cJSON *elem;
+  uint pkt_len;
+  int coord_or_offset;
+  char *str;
+  size_t selected_size;
   uint in_fpscr = 0;
-  undefined4 uVar12;
-  float fVar13;
-  float fVar14;
+  undefined4 coord;
+  float goto_y;
+  float goto_x;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x40] __attribute__((aligned(8))) = {0};
-#define local_40 (*(int *)(gh_frame + 0x0))
+#define array_index (*(int *)(gh_frame + 0x0))
   
-  memset(&DAT_00049e1c,0,0x400);
-  pcVar2 = cJSON_GetObjectItem(param_1,"WorkStatus");
-  if ((pcVar2 != (cJSON *)0x0) && (pcVar2->type == 0x10)) {
-    sys_log(1,"%s: %s",pcVar2->string,pcVar2->valuestring);
-    pcVar11 = pcVar2->valuestring;
-    iVar3 = wifi_app_data_map_manual_control(pcVar11);
-    if (iVar3 == -1) {
-      iVar3 = wifi_app_data_map_clean_mode(pcVar11);
-      if (iVar3 == -1) {
-        iVar3 = wifi_app_data_map_start_pause(pcVar11);
-        if (iVar3 == -1) {
-          iVar3 = strcmp(pcVar11,"LocationAlarm");
-          if (iVar3 != 0) {
-            iVar3 = strcmp(pcVar11,"RoomDetect");
-            if (iVar3 == 0) {
+  memset(&g_map_cfg_pkt_len,0,0x400);
+  item = cJSON_GetObjectItem(msg,"WorkStatus");
+  if ((item != (cJSON *)0x0) && (item->type == 0x10)) {
+    sys_log(1,"%s: %s",item->string,item->valuestring);
+    str = item->valuestring;
+    value = wifi_app_data_map_manual_control(str);
+    if (value == -1) {
+      value = wifi_app_data_map_clean_mode(str);
+      if (value == -1) {
+        value = wifi_app_data_map_start_pause(str);
+        if (value == -1) {
+          value = strcmp(str,"LocationAlarm");
+          if (value != 0) {
+            value = strcmp(str,"RoomDetect");
+            if (value == 0) {
               send_msg_to_hoslam_app(0x38,(void *)0x0,0);
-              uVar9 = 0;
+              pkt_len = 0;
             }
             else {
-              iVar3 = strcmp(pcVar11,"ClearMap");
-              if (iVar3 == 0) {
-                iVar3 = is_robot_moving();
-                if (iVar3 != 0) {
-                  pcVar11 = "do not clear map at moving";
-                  iVar3 = 2;
-                  goto LAB_00021818;
+              value = strcmp(str,"ClearMap");
+              if (value == 0) {
+                value = is_robot_moving();
+                if (value != 0) {
+                  str = "do not clear map at moving";
+                  value = 2;
+                  goto log_and_skip;
                 }
-                iVar3 = strcmp(&DAT_0004a220,"ClearMap");
-                if ((iVar3 == 0) && (iVar3 = sys_get_system_uptime(), iVar3 - DAT_0004a240 < 4)) {
-                  pcVar11 = "ignore repeated clear map cmd";
-                  goto LAB_000216a4;
+                value = strcmp(&g_last_work_cmd,"ClearMap");
+                if ((value == 0) && (value = sys_get_system_uptime(), value - g_last_work_cmd_time < 4)) {
+                  str = "ignore repeated clear map cmd";
+                  goto log_info_and_skip;
                 }
-                data = malloc(8);
-                if (data == (undefined4 *)0x0) {
+                hoslam_data = malloc(8);
+                if (hoslam_data == (undefined4 *)0x0) {
                   sys_log(3,"packet_buff malloc error");
                   return 0xffffffff;
                 }
-                *data = 4;
-                iVar3 = get_map_id();
-                data[1] = iVar3;
-                sys_log(1,"remove mapid = %d",iVar3);
-                send_msg_to_hoslam_app(0x1b,data,8);
-                free(data);
+                *hoslam_data = 4;
+                value = get_map_id();
+                hoslam_data[1] = value;
+                sys_log(1,"remove mapid = %d",value);
+                send_msg_to_hoslam_app(0x1b,hoslam_data,8);
+                free(hoslam_data);
                 robot_config_mutex_lock();
                 PARTIAL4(robot_config,48) = 0;
                 robot_config_mutex_unlock();
-                uVar9 = 0;
+                pkt_len = 0;
               }
               else {
-                iVar3 = strcmp(pcVar11,"PlanningLocation");
-                if (iVar3 != 0) goto LAB_00021ec8;
-                iVar3 = is_robot_moving();
-                if (iVar3 != 0) {
-                  pcVar11 = "ignore goto position at moving";
-                  goto LAB_000216b4;
+                value = strcmp(str,"PlanningLocation");
+                if (value != 0) goto save_cmd_no_packet;
+                value = is_robot_moving();
+                if (value != 0) {
+                  str = "ignore goto position at moving";
+                  goto log_warn_and_report;
                 }
-                cVar6 = cJSON_HasObjectItem(param_1,"goto_point");
-                if (cVar6 == 0) {
+                has = cJSON_HasObjectItem(msg,"goto_point");
+                if (has == 0) {
                   robot_config_mutex_lock();
                   if (PARTIAL4(robot_config,20) == 0) {
                     sys_log(2,"goto_pos is NULL, can not continue");
                     robot_config_mutex_unlock();
-                    goto LAB_00021480;
+                    goto parse_other_fields;
                   }
-                  uVar9 = 0xd;
-                  PARTIAL1(DAT_00049e1c,0) = 0x20;
-                  uVar12 = *(undefined4 *)PARTIAL4(robot_config,20);
-                  PARTIAL1(DAT_00049e1c,1) = (undefined1)uVar12;
-                  PARTIAL2(DAT_00049e1c,2) = (undefined2)((uint)uVar12 >> 8);
-                  DAT_00049e25 = 0;
-                  DAT_00049e26 = 0;
-                  PARTIAL3_SET(DAT_00049e20,1,(undefined3)*(undefined4 *)(PARTIAL4(robot_config,20) + 4));
-                  DAT_00049e20 = CONCAT31(PARTIAL3(DAT_00049e20,1),(char)((uint)uVar12 >> 0x18));
-                  DAT_00049e24 = (undefined1)
+                  pkt_len = 0xd;
+                  PARTIAL1(g_map_cfg_pkt_len,0) = 0x20;
+                  coord = *(undefined4 *)PARTIAL4(robot_config,20);
+                  PARTIAL1(g_map_cfg_pkt_len,1) = (undefined1)coord;
+                  PARTIAL2(g_map_cfg_pkt_len,2) = (undefined2)((uint)coord >> 8);
+                  g_map_cfg_entry_pad1 = 0;
+                  g_map_cfg_entry_pad2 = 0;
+                  PARTIAL3_SET(g_map_cfg_count,1,(undefined3)*(undefined4 *)(PARTIAL4(robot_config,20) + 4));
+                  g_map_cfg_count = CONCAT31(PARTIAL3(g_map_cfg_count,1),(char)((uint)coord >> 0x18));
+                  g_map_cfg_entry_type = (undefined1)
                                  ((uint)*(undefined4 *)(PARTIAL4(robot_config,20) + 4) >> 0x18);
-                  DAT_00049e27 = 0;
-                  PARTIAL1(DAT_00049e28,0) = 0;
+                  g_map_cfg_entry_pad3 = 0;
+                  PARTIAL1(g_map_cfg_entry_x0,0) = 0;
                   robot_config_mutex_unlock();
                 }
                 else {
                   sys_log(1,"start goto position, do not send cmd now");
-                  uVar9 = 0;
+                  pkt_len = 0;
                 }
               }
             }
-            goto LAB_000217c6;
+            goto save_last_cmd;
           }
-          PARTIAL1(DAT_00049e1c,0) = 0x29;
-          PARTIAL1(DAT_00049e1c,1) = 1;
+          PARTIAL1(g_map_cfg_pkt_len,0) = 0x29;
+          PARTIAL1(g_map_cfg_pkt_len,1) = 1;
           report_robot_state();
-LAB_000217ac:
-          uVar9 = 2;
-          goto LAB_000217c6;
+send_two_bytes:
+          pkt_len = 2;
+          goto save_last_cmd;
         }
-        iVar4 = is_robot_moving();
-        if (iVar4 == 0) {
-          pcVar11 = "ignore pause cmd";
-          goto LAB_00021468;
+        robot_state_or_i = is_robot_moving();
+        if (robot_state_or_i == 0) {
+          str = "ignore pause cmd";
+          goto log_info_and_report;
         }
-        PARTIAL1(DAT_00049e1c,1) = (undefined1)iVar3;
-        PARTIAL1(DAT_00049e1c,0) = 0x26;
+        PARTIAL1(g_map_cfg_pkt_len,1) = (undefined1)value;
+        PARTIAL1(g_map_cfg_pkt_len,0) = 0x26;
         PARTIAL4(robot_config,12) = 0;
         printf("&&&&robot_config.pause_flag = %d\n",0);
         if (PARTIAL4(robot_config,44) != 0) {
@@ -1970,182 +1970,182 @@ LAB_000217ac:
           wifi_app_msg_send_zone_clean();
           sys_log(1,"clear zone clean2");
         }
-LAB_00021684:
-        if (pcVar11 != (char *)0x0) goto LAB_000217ac;
-        uVar9 = 2;
-        goto LAB_000217e8;
+send_or_save:
+        if (str != (char *)0x0) goto send_two_bytes;
+        pkt_len = 2;
+        goto send_work_packet;
       }
-      iVar4 = get_robot_state();
-      if (iVar3 == 2) {
-        iVar5 = is_robot_moving();
-        if ((iVar5 == 0) || (iVar4 == 0x16)) {
-          iVar5 = wifi_app_data_map_clean_mode(&DAT_0004a220);
-          if ((iVar5 != 2) ||
-             ((iVar4 == 0xc || (iVar4 = sys_get_system_uptime(), 3 < iVar4 - DAT_0004a240))))
-          goto LAB_00021ebc;
-          pcVar11 = "ignore repeated auto clean cmd";
+      robot_state_or_i = get_robot_state();
+      if (value == 2) {
+        tmp = is_robot_moving();
+        if ((tmp == 0) || (robot_state_or_i == 0x16)) {
+          tmp = wifi_app_data_map_clean_mode(&g_last_work_cmd);
+          if ((tmp != 2) ||
+             ((robot_state_or_i == 0xc || (robot_state_or_i = sys_get_system_uptime(), 3 < robot_state_or_i - g_last_work_cmd_time))))
+          goto send_clean_mode;
+          str = "ignore repeated auto clean cmd";
         }
         else {
-          pcVar11 = "ignore auto clean cmd";
+          str = "ignore auto clean cmd";
         }
-LAB_00021468:
-        iVar3 = 1;
+log_info_and_report:
+        value = 1;
       }
       else {
-        if (iVar3 == 3) {
-          if ((iVar4 == 0x16) || (iVar4 - 0x1eU < 2)) {
-            pcVar11 = "ignore going back cmd";
+        if (value == 3) {
+          if ((robot_state_or_i == 0x16) || (robot_state_or_i - 0x1eU < 2)) {
+            str = "ignore going back cmd";
           }
           else {
-            iVar4 = wifi_app_data_map_clean_mode(&DAT_0004a220);
-            if ((iVar4 != 3) || (iVar4 = sys_get_system_uptime(), 3 < iVar4 - DAT_0004a240))
-            goto LAB_00021ebc;
-            pcVar11 = "ignore repeated going back cmd";
+            robot_state_or_i = wifi_app_data_map_clean_mode(&g_last_work_cmd);
+            if ((robot_state_or_i != 3) || (robot_state_or_i = sys_get_system_uptime(), 3 < robot_state_or_i - g_last_work_cmd_time))
+            goto send_clean_mode;
+            str = "ignore repeated going back cmd";
           }
-          goto LAB_00021468;
+          goto log_info_and_report;
         }
-        if (iVar3 == 0) {
-          PARTIAL1(DAT_00049e1c,0) = 0x26;
+        if (value == 0) {
+          PARTIAL1(g_map_cfg_pkt_len,0) = 0x26;
           PARTIAL4(robot_config,12) = 1;
-          PARTIAL1(DAT_00049e1c,1) = (char)iVar3;
+          PARTIAL1(g_map_cfg_pkt_len,1) = (char)value;
           printf("robot_config.pause_flag = %d\n",1);
-          goto LAB_00021684;
+          goto send_or_save;
         }
-        if (iVar3 != 4) {
-LAB_00021ebc:
-          PARTIAL1(DAT_00049e1c,0) = 0x22;
-          PARTIAL1(DAT_00049e1c,1) = (char)iVar3;
-          goto LAB_00021684;
+        if (value != 4) {
+send_clean_mode:
+          PARTIAL1(g_map_cfg_pkt_len,0) = 0x22;
+          PARTIAL1(g_map_cfg_pkt_len,1) = (char)value;
+          goto send_or_save;
         }
-        cVar6 = cJSON_HasObjectItem(param_1,"planning_rect_x");
-        if ((cVar6 != 0) && (cVar6 = cJSON_HasObjectItem(param_1,"planning_rect_y"), cVar6 != 0)) {
-          pcVar11 = "reset zone clean, do not send zone clean cmd";
-LAB_000216a4:
-          iVar3 = 1;
-LAB_00021818:
-          sys_log(iVar3,pcVar11);
-          goto LAB_00021480;
+        has = cJSON_HasObjectItem(msg,"planning_rect_x");
+        if ((has != 0) && (has = cJSON_HasObjectItem(msg,"planning_rect_y"), has != 0)) {
+          str = "reset zone clean, do not send zone clean cmd";
+log_info_and_skip:
+          value = 1;
+log_and_skip:
+          sys_log(value,str);
+          goto parse_other_fields;
         }
-        if (PARTIAL4(robot_config,24) != 0) goto LAB_00021ebc;
-        pcVar11 = "ERROR: do not send zone clean cmd";
-LAB_000216b4:
-        iVar3 = 2;
+        if (PARTIAL4(robot_config,24) != 0) goto send_clean_mode;
+        str = "ERROR: do not send zone clean cmd";
+log_warn_and_report:
+        value = 2;
       }
-      sys_log(iVar3,pcVar11);
+      sys_log(value,str);
       report_robot_state();
     }
     else {
-      iVar4 = get_robot_state();
-      iVar5 = is_robot_moving();
-      if ((iVar5 != 0) && (iVar4 != 0x15)) {
-        pcVar11 = "ignore manual control cmd";
-        goto LAB_00021468;
+      robot_state_or_i = get_robot_state();
+      tmp = is_robot_moving();
+      if ((tmp != 0) && (robot_state_or_i != 0x15)) {
+        str = "ignore manual control cmd";
+        goto log_info_and_report;
       }
-      robot_start_remote_control(iVar3);
-      if (pcVar11 == (char *)0x0) goto LAB_00021480;
-LAB_00021ec8:
-      uVar9 = 0;
-LAB_000217c6:
-      strncpy(&DAT_0004a220,pcVar11,0x20);
-      DAT_0004a240 = sys_get_system_uptime();
-      sys_log(0,"save last valid cmd: %s",&DAT_0004a220);
-      if (uVar9 != 0) {
-LAB_000217e8:
-        send_packet('\x02',&DAT_00049e1c,uVar9);
-        memset(&DAT_00049e1c,0,0x400);
+      robot_start_remote_control(value);
+      if (str == (char *)0x0) goto parse_other_fields;
+save_cmd_no_packet:
+      pkt_len = 0;
+save_last_cmd:
+      strncpy(&g_last_work_cmd,str,0x20);
+      g_last_work_cmd_time = sys_get_system_uptime();
+      sys_log(0,"save last valid cmd: %s",&g_last_work_cmd);
+      if (pkt_len != 0) {
+send_work_packet:
+        send_packet('\x02',&g_map_cfg_pkt_len,pkt_len);
+        memset(&g_map_cfg_pkt_len,0,0x400);
       }
     }
   }
-LAB_00021480:
-  pcVar2 = cJSON_GetObjectItem(param_1,"FanStatus");
-  if ((pcVar2 != (cJSON *)0x0) && (pcVar2->type == 0x10)) {
-    sys_log(1,"%s: %s",pcVar2->string,pcVar2->valuestring);
-    pcVar11 = pcVar2->valuestring;
-    iVar3 = wifi_app_data_map_fan_mode(pcVar11);
-    if (iVar3 == -1) {
-      iVar3 = atoi(pcVar11);
-      PARTIAL1(DAT_00049e1c,1) = (undefined1)iVar3;
-      PARTIAL1(DAT_00049e1c,0) = 0x39;
-      sys_log(1,"fan percent= %s,data_enum = %d",pcVar2->valuestring,iVar3);
+parse_other_fields:
+  item = cJSON_GetObjectItem(msg,"FanStatus");
+  if ((item != (cJSON *)0x0) && (item->type == 0x10)) {
+    sys_log(1,"%s: %s",item->string,item->valuestring);
+    str = item->valuestring;
+    value = wifi_app_data_map_fan_mode(str);
+    if (value == -1) {
+      value = atoi(str);
+      PARTIAL1(g_map_cfg_pkt_len,1) = (undefined1)value;
+      PARTIAL1(g_map_cfg_pkt_len,0) = 0x39;
+      sys_log(1,"fan percent= %s,data_enum = %d",item->valuestring,value);
     }
     else {
-      PARTIAL1(DAT_00049e1c,1) = (undefined1)iVar3;
-      PARTIAL1(DAT_00049e1c,0) = 0x24;
+      PARTIAL1(g_map_cfg_pkt_len,1) = (undefined1)value;
+      PARTIAL1(g_map_cfg_pkt_len,0) = 0x24;
     }
-    send_packet('\x02',&DAT_00049e1c,2);
-    memset(&DAT_00049e1c,0,0x400);
+    send_packet('\x02',&g_map_cfg_pkt_len,2);
+    memset(&g_map_cfg_pkt_len,0,0x400);
   }
-  pcVar2 = cJSON_GetObjectItem(param_1,"WaterLevel");
-  if ((pcVar2 != (cJSON *)0x0) && (pcVar2->type == 0x10)) {
-    sys_log(1,"%s: %s",pcVar2->string,pcVar2->valuestring);
-    iVar3 = wifi_app_data_map_water_adjust(pcVar2->valuestring);
-    if (iVar3 != -1) {
-      PARTIAL1(DAT_00049e1c,1) = (undefined1)iVar3;
-      PARTIAL1(DAT_00049e1c,0) = 0x25;
-      send_packet('\x02',&DAT_00049e1c,2);
-      memset(&DAT_00049e1c,0,0x400);
+  item = cJSON_GetObjectItem(msg,"WaterLevel");
+  if ((item != (cJSON *)0x0) && (item->type == 0x10)) {
+    sys_log(1,"%s: %s",item->string,item->valuestring);
+    value = wifi_app_data_map_water_adjust(item->valuestring);
+    if (value != -1) {
+      PARTIAL1(g_map_cfg_pkt_len,1) = (undefined1)value;
+      PARTIAL1(g_map_cfg_pkt_len,0) = 0x25;
+      send_packet('\x02',&g_map_cfg_pkt_len,2);
+      memset(&g_map_cfg_pkt_len,0,0x400);
     }
   }
-  pcVar2 = cJSON_GetObjectItem(param_1,"ContinueCleaning");
-  if (pcVar2 != (cJSON *)0x0) {
-    sys_log(1,"%s: %d",pcVar2->string,pcVar2->valueint);
-    PARTIAL1(DAT_00049e1c,0) = 0x27;
-    PARTIAL1(DAT_00049e1c,1) = (undefined1)pcVar2->valueint;
-    send_packet('\x02',&DAT_00049e1c,2);
-    memset(&DAT_00049e1c,0,0x400);
+  item = cJSON_GetObjectItem(msg,"ContinueCleaning");
+  if (item != (cJSON *)0x0) {
+    sys_log(1,"%s: %d",item->string,item->valueint);
+    PARTIAL1(g_map_cfg_pkt_len,0) = 0x27;
+    PARTIAL1(g_map_cfg_pkt_len,1) = (undefined1)item->valueint;
+    send_packet('\x02',&g_map_cfg_pkt_len,2);
+    memset(&g_map_cfg_pkt_len,0,0x400);
   }
-  pcVar2 = cJSON_GetObjectItem(param_1,"goto_point");
-  if (pcVar2 != (cJSON *)0x0) {
-    iVar3 = is_robot_moving();
-    if (iVar3 == 0) {
+  item = cJSON_GetObjectItem(msg,"goto_point");
+  if (item != (cJSON *)0x0) {
+    value = is_robot_moving();
+    if (value == 0) {
       robot_config_mutex_lock();
-      if (pcVar2->type == 0x20) {
-        iVar3 = cJSON_GetArraySize(pcVar2);
-        if (iVar3 == 0) {
+      if (item->type == 0x20) {
+        value = cJSON_GetArraySize(item);
+        if (value == 0) {
           if (PARTIAL4(robot_config,20) != 0) {
             free((void *)PARTIAL4(robot_config,20));
-            PARTIAL4(robot_config,20) = iVar3;
+            PARTIAL4(robot_config,20) = value;
             sys_log(1,"clear goto pos");
           }
           clear_send_goto_pos();
         }
-        else if (((iVar3 == 2) && (pcVar7 = cJSON_GetArrayItem(pcVar2,0), pcVar7 != (cJSON *)0x0))
-                && (pcVar7->type == 8)) {
-          iVar3 = pcVar7->valueint;
-          pcVar7 = cJSON_GetArrayItem(pcVar2,1);
-          if ((pcVar7 != (cJSON *)0x0) && (pcVar7->type == 8)) {
-            fVar14 = BITCAST(float, VCVT_S32_TO_F32(iVar3,(byte)(in_fpscr >> 0x16) & 3));
-            fVar13 = BITCAST(float, VCVT_S32_TO_F32(-pcVar7->valueint,(byte)(in_fpscr >> 0x16) & 3));
-            iVar3 = get_robot_state();
-            if (((iVar3 == 0x14) &&
+        else if (((value == 2) && (rect_y_or_sub = cJSON_GetArrayItem(item,0), rect_y_or_sub != (cJSON *)0x0))
+                && (rect_y_or_sub->type == 8)) {
+          value = rect_y_or_sub->valueint;
+          rect_y_or_sub = cJSON_GetArrayItem(item,1);
+          if ((rect_y_or_sub != (cJSON *)0x0) && (rect_y_or_sub->type == 8)) {
+            goto_x = BITCAST(float, VCVT_S32_TO_F32(value,(byte)(in_fpscr >> 0x16) & 3));
+            goto_y = BITCAST(float, VCVT_S32_TO_F32(-rect_y_or_sub->valueint,(byte)(in_fpscr >> 0x16) & 3));
+            value = get_robot_state();
+            if (((value == 0x14) &&
                 ((PARTIAL4(robot_config,20) != 0 &&
-                 (in_fpscr = in_fpscr & 0xfffffff, fVar14 == *(float *)PARTIAL4(robot_config,20))))) &&
-               (fVar13 == *(float *)(PARTIAL4(robot_config,20) + 4))) {
-              pcVar11 = "goto_position: ignore the same cmd";
-              iVar3 = 1;
-LAB_000219b6:
-              sys_log(iVar3,pcVar11);
+                 (in_fpscr = in_fpscr & 0xfffffff, goto_x == *(float *)PARTIAL4(robot_config,20))))) &&
+               (goto_y == *(float *)(PARTIAL4(robot_config,20) + 4))) {
+              str = "goto_position: ignore the same cmd";
+              value = 1;
+log_goto:
+              sys_log(value,str);
             }
             else {
-              sys_log(1,"%s: [%.2f, %.2f]",pcVar2->string,(double)fVar14,(double)fVar13); /* doubles passed on stack (0x219bc-0x219cc) */
-              memset(&DAT_00049e1c,0,0x400);
-              PARTIAL1(DAT_00049e1c,0) = 0x20;
-              PARTIAL1(DAT_00049e1c,1) = SUB41(fVar14,0);
-              PARTIAL2(DAT_00049e1c,2) = (undefined2)(BITCAST(uint, fVar14) >> 8);
-              PARTIAL3_SET(DAT_00049e20,1,SUB43(fVar13,0));
-              DAT_00049e20 = CONCAT31(PARTIAL3(DAT_00049e20,1),(char)(BITCAST(uint, fVar14) >> 0x18));
-              DAT_00049e24 = (undefined1)(BITCAST(uint, fVar13) >> 0x18);
-              iVar3 = send_packet('\x02',&DAT_00049e1c,0xd);
-              if (iVar3 == 0) {
+              sys_log(1,"%s: [%.2f, %.2f]",item->string,(double)goto_x,(double)goto_y); /* doubles passed on stack (0x219bc-0x219cc) */
+              memset(&g_map_cfg_pkt_len,0,0x400);
+              PARTIAL1(g_map_cfg_pkt_len,0) = 0x20;
+              PARTIAL1(g_map_cfg_pkt_len,1) = SUB41(goto_x,0);
+              PARTIAL2(g_map_cfg_pkt_len,2) = (undefined2)(BITCAST(uint, goto_x) >> 8);
+              PARTIAL3_SET(g_map_cfg_count,1,SUB43(goto_y,0));
+              g_map_cfg_count = CONCAT31(PARTIAL3(g_map_cfg_count,1),(char)(BITCAST(uint, goto_x) >> 0x18));
+              g_map_cfg_entry_type = (undefined1)(BITCAST(uint, goto_y) >> 0x18);
+              value = send_packet('\x02',&g_map_cfg_pkt_len,0xd);
+              if (value == 0) {
                 if ((PARTIAL4(robot_config,20) == 0) &&
                    (PARTIAL4(robot_config,20) = malloc(8), (void *)PARTIAL4(robot_config,20) == (void *)0x0)) {
-                  pcVar11 = "goto_position: malloc ERROR";
-                  iVar3 = 3;
-                  goto LAB_000219b6;
+                  str = "goto_position: malloc ERROR";
+                  value = 3;
+                  goto log_goto;
                 }
-                uVar12 = PARTIAL4(robot_config,20);
-                *(float *)PARTIAL4(robot_config,20) = fVar14;
-                *(float *)(uVar12 + 4) = fVar13;
+                coord = PARTIAL4(robot_config,20);
+                *(float *)PARTIAL4(robot_config,20) = goto_x;
+                *(float *)(coord + 4) = goto_y;
               }
             }
           }
@@ -2157,105 +2157,105 @@ LAB_000219b6:
       sys_log(2,"goto_position at moving state");
     }
   }
-  cVar6 = cJSON_HasObjectItem(param_1,"planning_rect_x");
-  if (((cVar6 != 0) && (cVar6 = cJSON_HasObjectItem(param_1,"planning_rect_y"), cVar6 != 0)) &&
-     (param_1 != (cJSON *)0x0)) {
-    iVar3 = is_robot_moving();
-    if (iVar3 == 0) {
-      pcVar2 = cJSON_GetObjectItem(param_1,"planning_rect_x");
-      pcVar7 = cJSON_GetObjectItem(param_1,"planning_rect_y");
-      if (((pcVar2 != (cJSON *)0x0) && (pcVar2->type == 0x20)) &&
-         ((pcVar7 != (cJSON *)0x0 && (pcVar7->type == 0x20)))) {
-        iVar3 = cJSON_GetArraySize(pcVar2);
-        iVar4 = cJSON_GetArraySize(pcVar7);
-        if (iVar3 == iVar4) {
-          if (iVar3 == 0) {
+  has = cJSON_HasObjectItem(msg,"planning_rect_x");
+  if (((has != 0) && (has = cJSON_HasObjectItem(msg,"planning_rect_y"), has != 0)) &&
+     (msg != (cJSON *)0x0)) {
+    value = is_robot_moving();
+    if (value == 0) {
+      item = cJSON_GetObjectItem(msg,"planning_rect_x");
+      rect_y_or_sub = cJSON_GetObjectItem(msg,"planning_rect_y");
+      if (((item != (cJSON *)0x0) && (item->type == 0x20)) &&
+         ((rect_y_or_sub != (cJSON *)0x0 && (rect_y_or_sub->type == 0x20)))) {
+        value = cJSON_GetArraySize(item);
+        robot_state_or_i = cJSON_GetArraySize(rect_y_or_sub);
+        if (value == robot_state_or_i) {
+          if (value == 0) {
             if (PARTIAL4(robot_config,24) != 0) {
               free((void *)PARTIAL4(robot_config,24));
-              pcVar11 = "clear zone clean";
+              str = "clear zone clean";
               PARTIAL4(robot_config,24) = 0;
-              iVar3 = 1;
-              goto LAB_0002158c;
+              value = 1;
+              goto log_zone_clean;
             }
           }
           else {
             robot_config_mutex_lock();
-            if (iVar3 < 0) {
-              iVar3 = iVar3 + 3;
+            if (value < 0) {
+              value = value + 3;
             }
-            iVar3 = iVar3 >> 2;
-            sys_log(1,"zone clean: %d",iVar3);
-            if ((PARTIAL4(robot_config,24) != 0) && (*(int *)PARTIAL4(robot_config,24) != iVar3)) {
+            value = value >> 2;
+            sys_log(1,"zone clean: %d",value);
+            if ((PARTIAL4(robot_config,24) != 0) && (*(int *)PARTIAL4(robot_config,24) != value)) {
               free((void *)PARTIAL4(robot_config,24));
               PARTIAL4(robot_config,24) = 0;
             }
             if ((PARTIAL4(robot_config,24) == 0) &&
-               (PARTIAL4(robot_config,24) = malloc(iVar3 * 0x20 + 4),
+               (PARTIAL4(robot_config,24) = malloc(value * 0x20 + 4),
                (void *)PARTIAL4(robot_config,24) == (void *)0x0)) {
               sys_log(3,"zone clean: malloc ERROR");
             }
             else {
-              *(int *)PARTIAL4(robot_config,24) = iVar3;
-              memset(&DAT_00049e1c,0,0x400);
-              uVar9 = iVar3 * 0x10 + 8;
-              PARTIAL1(DAT_00049e1c,0) = (undefined1)uVar9;
-              PARTIAL1(DAT_00049e1c,1) = (undefined1)(uVar9 >> 8);
-              PARTIAL2(DAT_00049e1c,2) = (undefined2)(uVar9 >> 0x10);
-              local_40 = 3;
-              iVar4 = 0;
-              DAT_00049e20 = iVar3;
-              while (iVar4 < iVar3) {
-                pcVar8 = cJSON_GetArrayItem(pcVar2,iVar4 << 2);
-                if ((pcVar8 == (cJSON *)0x0) || (pcVar8->type != 8)) break;
-                iVar5 = iVar4 * 0x20;
-                uVar12 = VCVT_S32_TO_F32(pcVar8->valueint,(byte)(in_fpscr >> 0x16) & 3);
-                *(undefined4 *)(&DAT_00049e24 + iVar4 * 0x10) = uVar12;
-                *(undefined4 *)(PARTIAL4(robot_config,24) + iVar5 + 4) = uVar12;
-                pcVar8 = cJSON_GetArrayItem(pcVar7,iVar4 << 2);
-                if ((pcVar8 == (cJSON *)0x0) || (pcVar8->type != 8)) break;
-                iVar10 = pcVar8->valueint;
-                uVar12 = VCVT_S32_TO_F32(-iVar10,(byte)(in_fpscr >> 0x16) & 3);
-                (&DAT_00049e28)[iVar4 * 4] = uVar12;
-                uVar12 = VCVT_S32_TO_F32(iVar10,(byte)(in_fpscr >> 0x16) & 3);
-                *(undefined4 *)(PARTIAL4(robot_config,24) + iVar5 + 8) = uVar12;
-                pcVar8 = cJSON_GetArrayItem(pcVar2,local_40 + -2);
-                if ((pcVar8 == (cJSON *)0x0) || (pcVar8->type != 8)) break;
-                uVar12 = VCVT_S32_TO_F32(pcVar8->valueint,(byte)(in_fpscr >> 0x16) & 3);
-                *(undefined4 *)(PARTIAL4(robot_config,24) + iVar5 + 0xc) = uVar12;
-                pcVar8 = cJSON_GetArrayItem(pcVar7,local_40 + -2);
-                if ((pcVar8 == (cJSON *)0x0) || (pcVar8->type != 8)) break;
-                uVar12 = VCVT_S32_TO_F32(pcVar8->valueint,(byte)(in_fpscr >> 0x16) & 3);
-                *(undefined4 *)(PARTIAL4(robot_config,24) + iVar5 + 0x10) = uVar12;
-                pcVar8 = cJSON_GetArrayItem(pcVar2,local_40 + -1);
-                if ((pcVar8 == (cJSON *)0x0) || (pcVar8->type != 8)) break;
-                iVar5 = iVar4 * 0x20;
-                uVar12 = VCVT_S32_TO_F32(pcVar8->valueint,(byte)(in_fpscr >> 0x16) & 3);
-                (&DAT_00049e2c)[iVar4 * 4] = uVar12;
-                *(undefined4 *)(PARTIAL4(robot_config,24) + iVar5 + 0x14) = uVar12;
-                pcVar8 = cJSON_GetArrayItem(pcVar7,local_40 + -1);
-                if ((pcVar8 == (cJSON *)0x0) || (pcVar8->type != 8)) break;
-                iVar10 = pcVar8->valueint;
-                uVar12 = VCVT_S32_TO_F32(-iVar10,(byte)(in_fpscr >> 0x16) & 3);
-                (&DAT_00049e30)[iVar4 * 4] = uVar12;
-                uVar12 = VCVT_S32_TO_F32(iVar10,(byte)(in_fpscr >> 0x16) & 3);
-                *(undefined4 *)(PARTIAL4(robot_config,24) + iVar5 + 0x18) = uVar12;
-                pcVar8 = cJSON_GetArrayItem(pcVar2,local_40);
-                if ((pcVar8 == (cJSON *)0x0) || (pcVar8->type != 8)) break;
-                uVar12 = VCVT_S32_TO_F32(pcVar8->valueint,(byte)(in_fpscr >> 0x16) & 3);
-                *(undefined4 *)(PARTIAL4(robot_config,24) + iVar5 + 0x1c) = uVar12;
-                pcVar8 = cJSON_GetArrayItem(pcVar7,local_40);
-                if ((pcVar8 == (cJSON *)0x0) || (local_40 = local_40 + 4, pcVar8->type != 8)) break;
-                uVar12 = VCVT_S32_TO_F32(pcVar8->valueint,(byte)(in_fpscr >> 0x16) & 3);
-                *(undefined4 *)(PARTIAL4(robot_config,24) + iVar5 + 0x20) = uVar12;
-                sys_log(1,"zone clean[%d]: [(%.2f, %.2f), (%.2f, %.2f)]",iVar4,
-                        (double)*(float *)(&DAT_00049e24 + iVar4 * 0x10),
-                        (double)BITCAST(float, (&DAT_00049e28)[iVar4 * 4]),
-                        (double)BITCAST(float, (&DAT_00049e2c)[iVar4 * 4]),
-                        (double)BITCAST(float, (&DAT_00049e30)[iVar4 * 4]));
-                iVar4 = iVar4 + 1;
+              *(int *)PARTIAL4(robot_config,24) = value;
+              memset(&g_map_cfg_pkt_len,0,0x400);
+              pkt_len = value * 0x10 + 8;
+              PARTIAL1(g_map_cfg_pkt_len,0) = (undefined1)pkt_len;
+              PARTIAL1(g_map_cfg_pkt_len,1) = (undefined1)(pkt_len >> 8);
+              PARTIAL2(g_map_cfg_pkt_len,2) = (undefined2)(pkt_len >> 0x10);
+              array_index = 3;
+              robot_state_or_i = 0;
+              g_map_cfg_count = value;
+              while (robot_state_or_i < value) {
+                elem = cJSON_GetArrayItem(item,robot_state_or_i << 2);
+                if ((elem == (cJSON *)0x0) || (elem->type != 8)) break;
+                tmp = robot_state_or_i * 0x20;
+                coord = VCVT_S32_TO_F32(elem->valueint,(byte)(in_fpscr >> 0x16) & 3);
+                *(undefined4 *)(&g_map_cfg_entry_type + robot_state_or_i * 0x10) = coord;
+                *(undefined4 *)(PARTIAL4(robot_config,24) + tmp + 4) = coord;
+                elem = cJSON_GetArrayItem(rect_y_or_sub,robot_state_or_i << 2);
+                if ((elem == (cJSON *)0x0) || (elem->type != 8)) break;
+                coord_or_offset = elem->valueint;
+                coord = VCVT_S32_TO_F32(-coord_or_offset,(byte)(in_fpscr >> 0x16) & 3);
+                (&g_map_cfg_entry_x0)[robot_state_or_i * 4] = coord;
+                coord = VCVT_S32_TO_F32(coord_or_offset,(byte)(in_fpscr >> 0x16) & 3);
+                *(undefined4 *)(PARTIAL4(robot_config,24) + tmp + 8) = coord;
+                elem = cJSON_GetArrayItem(item,array_index + -2);
+                if ((elem == (cJSON *)0x0) || (elem->type != 8)) break;
+                coord = VCVT_S32_TO_F32(elem->valueint,(byte)(in_fpscr >> 0x16) & 3);
+                *(undefined4 *)(PARTIAL4(robot_config,24) + tmp + 0xc) = coord;
+                elem = cJSON_GetArrayItem(rect_y_or_sub,array_index + -2);
+                if ((elem == (cJSON *)0x0) || (elem->type != 8)) break;
+                coord = VCVT_S32_TO_F32(elem->valueint,(byte)(in_fpscr >> 0x16) & 3);
+                *(undefined4 *)(PARTIAL4(robot_config,24) + tmp + 0x10) = coord;
+                elem = cJSON_GetArrayItem(item,array_index + -1);
+                if ((elem == (cJSON *)0x0) || (elem->type != 8)) break;
+                tmp = robot_state_or_i * 0x20;
+                coord = VCVT_S32_TO_F32(elem->valueint,(byte)(in_fpscr >> 0x16) & 3);
+                (&g_map_cfg_entry_y0)[robot_state_or_i * 4] = coord;
+                *(undefined4 *)(PARTIAL4(robot_config,24) + tmp + 0x14) = coord;
+                elem = cJSON_GetArrayItem(rect_y_or_sub,array_index + -1);
+                if ((elem == (cJSON *)0x0) || (elem->type != 8)) break;
+                coord_or_offset = elem->valueint;
+                coord = VCVT_S32_TO_F32(-coord_or_offset,(byte)(in_fpscr >> 0x16) & 3);
+                (&g_map_cfg_entry_x1)[robot_state_or_i * 4] = coord;
+                coord = VCVT_S32_TO_F32(coord_or_offset,(byte)(in_fpscr >> 0x16) & 3);
+                *(undefined4 *)(PARTIAL4(robot_config,24) + tmp + 0x18) = coord;
+                elem = cJSON_GetArrayItem(item,array_index);
+                if ((elem == (cJSON *)0x0) || (elem->type != 8)) break;
+                coord = VCVT_S32_TO_F32(elem->valueint,(byte)(in_fpscr >> 0x16) & 3);
+                *(undefined4 *)(PARTIAL4(robot_config,24) + tmp + 0x1c) = coord;
+                elem = cJSON_GetArrayItem(rect_y_or_sub,array_index);
+                if ((elem == (cJSON *)0x0) || (array_index = array_index + 4, elem->type != 8)) break;
+                coord = VCVT_S32_TO_F32(elem->valueint,(byte)(in_fpscr >> 0x16) & 3);
+                *(undefined4 *)(PARTIAL4(robot_config,24) + tmp + 0x20) = coord;
+                sys_log(1,"zone clean[%d]: [(%.2f, %.2f), (%.2f, %.2f)]",robot_state_or_i,
+                        (double)*(float *)(&g_map_cfg_entry_type + robot_state_or_i * 0x10),
+                        (double)BITCAST(float, (&g_map_cfg_entry_x0)[robot_state_or_i * 4]),
+                        (double)BITCAST(float, (&g_map_cfg_entry_y0)[robot_state_or_i * 4]),
+                        (double)BITCAST(float, (&g_map_cfg_entry_x1)[robot_state_or_i * 4]));
+                robot_state_or_i = robot_state_or_i + 1;
               }
-              iVar3 = send_msg_to_hoslam_app(4,&DAT_00049e1c,uVar9);
-              if (iVar3 == 0) {
+              value = send_msg_to_hoslam_app(4,&g_map_cfg_pkt_len,pkt_len);
+              if (value == 0) {
                 wifi_app_msg_send_zone_clean();
               }
             }
@@ -2266,221 +2266,221 @@ LAB_000219b6:
     }
     else {
       wifi_app_msg_send_zone_clean();
-      pcVar11 = "zone clean at moving state";
-      iVar3 = 2;
-LAB_0002158c:
-      sys_log(iVar3,pcVar11);
+      str = "zone clean at moving state";
+      value = 2;
+log_zone_clean:
+      sys_log(value,str);
     }
   }
-  cVar6 = cJSON_HasObjectItem(param_1,"forbidden_zone_x");
-  if (((cVar6 == 0) || (cVar6 = cJSON_HasObjectItem(param_1,"forbidden_zone_y"), cVar6 == 0)) &&
-     (cVar6 = cJSON_HasObjectItem(param_1,"forbidden_zone_info"), cVar6 == 0)) {
-    bVar1 = false;
+  has = cJSON_HasObjectItem(msg,"forbidden_zone_x");
+  if (((has == 0) || (has = cJSON_HasObjectItem(msg,"forbidden_zone_y"), has == 0)) &&
+     (has = cJSON_HasObjectItem(msg,"forbidden_zone_info"), has == 0)) {
+    map_cfg_changed = false;
   }
   else {
-    bVar1 = true;
-    DAT_0004a244 = 1;
-    FUN_0001ec74(param_1);
+    map_cfg_changed = true;
+    g_rep_forbidden = 1;
+    parse_forbidden_zone_set(msg);
   }
-  cVar6 = cJSON_HasObjectItem(param_1,"laser_wall_line_x");
-  if ((cVar6 == 0) || (cVar6 = cJSON_HasObjectItem(param_1,"laser_wall_line_y"), cVar6 == 0)) {
-    if (!bVar1) goto LAB_00021d7e;
+  has = cJSON_HasObjectItem(msg,"laser_wall_line_x");
+  if ((has == 0) || (has = cJSON_HasObjectItem(msg,"laser_wall_line_y"), has == 0)) {
+    if (!map_cfg_changed) goto parse_selected_zone;
   }
   else {
-    DAT_0004a245 = 1;
-    FUN_0001fb84(param_1);
+    g_rep_virtual_wall = 1;
+    parse_virtual_wall_set(msg);
   }
   send_msg_to_hoslam_app(0x10,(void *)0x0,0);
-LAB_00021d7e:
-  cVar6 = cJSON_HasObjectItem(param_1,"selected_zone");
-  if (((cVar6 != 0) && (param_1 != (cJSON *)0x0)) &&
-     ((pcVar2 = cJSON_GetObjectItem(param_1,"selected_zone"), pcVar2 != (cJSON *)0x0 &&
-      (pcVar2->type == 0x20)))) {
-    iVar3 = cJSON_GetArraySize(pcVar2);
+parse_selected_zone:
+  has = cJSON_HasObjectItem(msg,"selected_zone");
+  if (((has != 0) && (msg != (cJSON *)0x0)) &&
+     ((item = cJSON_GetObjectItem(msg,"selected_zone"), item != (cJSON *)0x0 &&
+      (item->type == 0x20)))) {
+    value = cJSON_GetArraySize(item);
     robot_config_mutex_lock();
-    __size = iVar3 * 0x10 + 4;
-    sys_log(1,"select clean num: %d",iVar3);
-    memset(&DAT_00049e1c,0,0x400);
-    PARTIAL1(DAT_00049e1c,0) = (undefined1)__size;
-    PARTIAL1(DAT_00049e1c,1) = (undefined1)(__size >> 8);
-    PARTIAL2(DAT_00049e1c,2) = (undefined2)(__size >> 0x10);
-    DAT_00049e20 = iVar3;
-    for (iVar4 = 0; iVar4 < iVar3; iVar4 = iVar4 + 1) {
-      pcVar7 = cJSON_GetArrayItem(pcVar2,iVar4);
-      iVar10 = iVar4 * 0x10;
-      pcVar8 = cJSON_GetObjectItem(pcVar7,"room_id");
-      iVar5 = pcVar8->valueint;
-      (&DAT_00049e28)[iVar4 * 4] = iVar4;
-      *(int *)(&DAT_00049e24 + iVar10) = iVar5;
-      pcVar7 = cJSON_GetObjectItem(pcVar7,"times");
-      if (pcVar7 == (cJSON *)0x0) {
-        pcVar11 = "###clean_count = %d\n";
-        *(undefined1 *)(&DAT_00049e2c + iVar4 * 4) = 1;
-        *(undefined1 *)((int)&DAT_00049e2c + iVar10 + 1) = 0;
-        *(undefined1 *)((int)&DAT_00049e2c + iVar10 + 2) = 0;
-        *(undefined1 *)((int)&DAT_00049e2c + iVar10 + 3) = 0;
+    selected_size = value * 0x10 + 4;
+    sys_log(1,"select clean num: %d",value);
+    memset(&g_map_cfg_pkt_len,0,0x400);
+    PARTIAL1(g_map_cfg_pkt_len,0) = (undefined1)selected_size;
+    PARTIAL1(g_map_cfg_pkt_len,1) = (undefined1)(selected_size >> 8);
+    PARTIAL2(g_map_cfg_pkt_len,2) = (undefined2)(selected_size >> 0x10);
+    g_map_cfg_count = value;
+    for (robot_state_or_i = 0; robot_state_or_i < value; robot_state_or_i = robot_state_or_i + 1) {
+      rect_y_or_sub = cJSON_GetArrayItem(item,robot_state_or_i);
+      coord_or_offset = robot_state_or_i * 0x10;
+      elem = cJSON_GetObjectItem(rect_y_or_sub,"room_id");
+      tmp = elem->valueint;
+      (&g_map_cfg_entry_x0)[robot_state_or_i * 4] = robot_state_or_i;
+      *(int *)(&g_map_cfg_entry_type + coord_or_offset) = tmp;
+      rect_y_or_sub = cJSON_GetObjectItem(rect_y_or_sub,"times");
+      if (rect_y_or_sub == (cJSON *)0x0) {
+        str = "###clean_count = %d\n";
+        *(undefined1 *)(&g_map_cfg_entry_y0 + robot_state_or_i * 4) = 1;
+        *(undefined1 *)((int)&g_map_cfg_entry_y0 + coord_or_offset + 1) = 0;
+        *(undefined1 *)((int)&g_map_cfg_entry_y0 + coord_or_offset + 2) = 0;
+        *(undefined1 *)((int)&g_map_cfg_entry_y0 + coord_or_offset + 3) = 0;
       }
       else {
-        pcVar11 = "clean_count = %d\n";
-        (&DAT_00049e2c)[iVar4 * 4] = pcVar7->valueint;
+        str = "clean_count = %d\n";
+        (&g_map_cfg_entry_y0)[robot_state_or_i * 4] = rect_y_or_sub->valueint;
       }
-      sys_log(1,pcVar11);
-      sys_log(1,"select roomid[%d]: [clean_count = %d],order = %d",*(int *)(&DAT_00049e24 + iVar10),
-              (&DAT_00049e2c)[iVar4 * 4],(&DAT_00049e28)[iVar4 * 4]);
+      sys_log(1,str);
+      sys_log(1,"select roomid[%d]: [clean_count = %d],order = %d",*(int *)(&g_map_cfg_entry_type + coord_or_offset),
+              (&g_map_cfg_entry_y0)[robot_state_or_i * 4],(&g_map_cfg_entry_x0)[robot_state_or_i * 4]);
     }
-    iVar4 = send_msg_to_hoslam_app(0x40,&DAT_00049e1c,iVar3 * 0x10 + 8);
-    if (iVar4 == 0) {
-      if ((PARTIAL4(robot_config,44) != 0) && (iVar3 != *(int *)PARTIAL4(robot_config,44))) {
+    robot_state_or_i = send_msg_to_hoslam_app(0x40,&g_map_cfg_pkt_len,value * 0x10 + 8);
+    if (robot_state_or_i == 0) {
+      if ((PARTIAL4(robot_config,44) != 0) && (value != *(int *)PARTIAL4(robot_config,44))) {
         free((void *)PARTIAL4(robot_config,44));
         PARTIAL4(robot_config,44) = 0;
       }
       if ((PARTIAL4(robot_config,44) == 0) &&
-         (PARTIAL4(robot_config,44) = malloc(__size), (void *)PARTIAL4(robot_config,44) == (void *)0x0)) {
+         (PARTIAL4(robot_config,44) = malloc(selected_size), (void *)PARTIAL4(robot_config,44) == (void *)0x0)) {
         sys_log(3,"select clean: malloc ERROR");
       }
       else {
-        memcpy((void *)PARTIAL4(robot_config,44),&DAT_00049e20,__size);
+        memcpy((void *)PARTIAL4(robot_config,44),&g_map_cfg_count,selected_size);
       }
     }
     robot_config_mutex_unlock();
   }
   return 0;
 }
-#undef local_40
-#undef DAT_00049e20
-#undef DAT_00049e28
-#undef DAT_00049e2c
-#undef DAT_00049e30
+#undef array_index
+#undef g_map_cfg_count
+#undef g_map_cfg_entry_x0
+#undef g_map_cfg_entry_y0
+#undef g_map_cfg_entry_x1
 
 /* ---- parse_device_info_request @ 0x21ef8 ---- */
-#define DAT_0004a21c (*(undefined4 *)G(0x4a21c))
+#define g_wifi_state_to_report (*(undefined4 *)G(0x4a21c))
 undefined4 parse_device_info_request(void)
 
 {
-  int iVar1;
+  int has_saved_log;
   
   sys_log(1,"request device info");
-  DAT_0004a21c = 1;
+  g_wifi_state_to_report = 1;
   set_app_request_info();
   report_robot_state();
   report_voice_config();
-  iVar1 = sys_log_save_check();
-  if (iVar1 == 1) {
+  has_saved_log = sys_log_save_check();
+  if (has_saved_log == 1) {
     sys_log(1,"request to get log");
     send_msg_to_hoslam_app(0x12,(void *)0x0,0);
   }
   return 0;
 }
-#undef DAT_0004a21c
+#undef g_wifi_state_to_report
 
 /* ---- parse_upgrade @ 0x21f40 ---- */
-int parse_upgrade(cJSON *param_1)
+int parse_upgrade(cJSON *msg)
 
 {
-  uchar v;
-  cJSON *pcVar1;
-  int iVar2;
-  cJSON *array;
-  cJSON *array_00;
-  int iVar3;
-  cJSON *pcVar4;
-  int iVar5;
-  char *pcVar6;
-  char *pcVar7;
-  char *pcVar8;
+  uchar upgrade_state;
+  cJSON *item;
+  int count_or_ret;
+  cJSON *versions;
+  cJSON *file_paths;
+  int i;
+  cJSON *elem;
+  int cmp;
+  char *str;
+  char *other_path;
+  char *firmware_path;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x40] __attribute__((aligned(8))) = {0};
-#define local_3c (*(char * *)(gh_frame + 0x4))
-#define local_34 (*(undefined4 *)(gh_frame + 0xc))
-#define local_30 (*(undefined4 *)(gh_frame + 0x10))
-#define local_2c (*(undefined4 *)(gh_frame + 0x14))
+#define version (*(char * *)(gh_frame + 0x4))
+#define status_type (*(undefined4 *)(gh_frame + 0xc))
+#define status_code (*(undefined4 *)(gh_frame + 0x10))
+#define status_progress (*(undefined4 *)(gh_frame + 0x14))
   
-  pcVar1 = cJSON_GetObjectItem(param_1,"UpgradeStatus");
-  if (pcVar1 == (cJSON *)0x0) {
-    pcVar1 = cJSON_GetObjectItem(param_1,"Upgrade");
-    array = cJSON_GetObjectItem(param_1,"UpgradeVersion");
-    array_00 = cJSON_GetObjectItem(param_1,"UpgradeFilePath");
-    if (((pcVar1 == (cJSON *)0x0) || (array == (cJSON *)0x0)) || (array_00 == (cJSON *)0x0)) {
-      pcVar7 = "parser_upgrade: item is not exist";
+  item = cJSON_GetObjectItem(msg,"UpgradeStatus");
+  if (item == (cJSON *)0x0) {
+    item = cJSON_GetObjectItem(msg,"Upgrade");
+    versions = cJSON_GetObjectItem(msg,"UpgradeVersion");
+    file_paths = cJSON_GetObjectItem(msg,"UpgradeFilePath");
+    if (((item == (cJSON *)0x0) || (versions == (cJSON *)0x0)) || (file_paths == (cJSON *)0x0)) {
+      other_path = "parser_upgrade: item is not exist";
     }
     else {
-      iVar2 = cJSON_GetArraySize(pcVar1);
-      if ((iVar2 == 0) || (2 < iVar2)) {
-        sys_log(3,"parser_upgrade: upgrade_object=%d",iVar2);
+      count_or_ret = cJSON_GetArraySize(item);
+      if ((count_or_ret == 0) || (2 < count_or_ret)) {
+        sys_log(3,"parser_upgrade: upgrade_object=%d",count_or_ret);
         return -1;
       }
-      iVar3 = cJSON_GetArraySize(array);
-      if ((iVar2 == iVar3) && (iVar3 = cJSON_GetArraySize(array_00), iVar2 == iVar3)) {
-        pcVar7 = (char *)0x0;
-        iVar3 = 0;
-        pcVar8 = (char *)0x0;
+      i = cJSON_GetArraySize(versions);
+      if ((count_or_ret == i) && (i = cJSON_GetArraySize(file_paths), count_or_ret == i)) {
+        other_path = (char *)0x0;
+        i = 0;
+        firmware_path = (char *)0x0;
         do {
-          if (iVar2 <= iVar3) {
-            iVar2 = wifi_app_firmware_upgrade(pcVar8,pcVar7);
-            if (iVar2 == 0) {
+          if (count_or_ret <= i) {
+            count_or_ret = wifi_app_firmware_upgrade(firmware_path,other_path);
+            if (count_or_ret == 0) {
               return 0;
             }
-            local_34 = 0xff;
-            local_30 = 5;
-            local_2c = 0;
-            wifi_app_msg_send(0xb,(void *)0xc,&local_34);
-            return iVar2;
+            status_type = 0xff;
+            status_code = 5;
+            status_progress = 0;
+            wifi_app_msg_send(0xb,(void *)0xc,&status_type);
+            return count_or_ret;
           }
-          pcVar4 = cJSON_GetArrayItem(pcVar1,iVar3);
-          pcVar6 = pcVar4->valuestring;
-          iVar5 = strcmp(pcVar6,"Firmware");
-          if (iVar5 == 0) {
-            pcVar4 = cJSON_GetArrayItem(array,iVar3);
-            local_3c = pcVar4->valuestring;
-            pcVar4 = cJSON_GetArrayItem(array_00,iVar3);
-            pcVar6 = pcVar4->valuestring;
-            pcVar8 = pcVar6;
-LAB_00022054:
-            sys_log(1,"parser_upgrade: version[%s] file[%s]",local_3c,pcVar6);
+          elem = cJSON_GetArrayItem(item,i);
+          str = elem->valuestring;
+          cmp = strcmp(str,"Firmware");
+          if (cmp == 0) {
+            elem = cJSON_GetArrayItem(versions,i);
+            version = elem->valuestring;
+            elem = cJSON_GetArrayItem(file_paths,i);
+            str = elem->valuestring;
+            firmware_path = str;
+log_upgrade_item:
+            sys_log(1,"parser_upgrade: version[%s] file[%s]",version,str);
           }
           else {
-            iVar5 = strcmp(pcVar6,"YGclient");
-            if (iVar5 == 0) {
-              pcVar4 = cJSON_GetArrayItem(array,iVar3);
-              local_3c = pcVar4->valuestring;
-              pcVar4 = cJSON_GetArrayItem(array_00,iVar3);
-              pcVar6 = pcVar4->valuestring;
-              pcVar7 = pcVar6;
-              goto LAB_00022054;
+            cmp = strcmp(str,"YGclient");
+            if (cmp == 0) {
+              elem = cJSON_GetArrayItem(versions,i);
+              version = elem->valuestring;
+              elem = cJSON_GetArrayItem(file_paths,i);
+              str = elem->valuestring;
+              other_path = str;
+              goto log_upgrade_item;
             }
           }
-          iVar3 = iVar3 + 1;
+          i = i + 1;
         } while( true );
       }
-      pcVar7 = "parser_upgrade: upgrade_object is not matched";
+      other_path = "parser_upgrade: upgrade_object is not matched";
     }
-LAB_00021f86:
-    sys_log(3,pcVar7);
+log_error:
+    sys_log(3,other_path);
     return -1;
   }
-  if (pcVar1->type != 0x10) {
+  if (item->type != 0x10) {
     return -1;
   }
-  pcVar7 = pcVar1->valuestring;
-  iVar2 = strcmp(pcVar7,"Downloading");
-  if (iVar2 == 0) {
-    v = '\x05';
+  other_path = item->valuestring;
+  count_or_ret = strcmp(other_path,"Downloading");
+  if (count_or_ret == 0) {
+    upgrade_state = '\x05';
   }
   else {
-    iVar2 = strcmp(pcVar7,"DownloadFailed");
-    if (iVar2 != 0) {
-      pcVar7 = "parser_upgrade: unkown upgrade status";
-      goto LAB_00021f86;
+    count_or_ret = strcmp(other_path,"DownloadFailed");
+    if (count_or_ret != 0) {
+      other_path = "parser_upgrade: unkown upgrade status";
+      goto log_error;
     }
-    v = '\x06';
+    upgrade_state = '\x06';
   }
-  inform_upgrade_state(v);
+  inform_upgrade_state(upgrade_state);
   return 0;
 }
-#undef local_3c
-#undef local_34
-#undef local_30
-#undef local_2c
+#undef version
+#undef status_type
+#undef status_code
+#undef status_progress
 
 /* ---- parse_msg5_ignored @ 0x220bc ---- */
 undefined4 parse_msg5_ignored(void)
@@ -2493,14 +2493,14 @@ undefined4 parse_msg5_ignored(void)
 undefined1 get_rep_virtual_wall(void)
 
 {
-  return DAT_0004a245;
+  return g_rep_virtual_wall;
 }
 
 /* ---- set_rep_virtual_wall @ 0x220cc ---- */
-void set_rep_virtual_wall(undefined1 param_1)
+void set_rep_virtual_wall(undefined1 value)
 
 {
-  DAT_0004a245 = param_1;
+  g_rep_virtual_wall = value;
   return;
 }
 
@@ -2508,14 +2508,14 @@ void set_rep_virtual_wall(undefined1 param_1)
 undefined1 get_rep_fobidden(void)
 
 {
-  return DAT_0004a244;
+  return g_rep_forbidden;
 }
 
 /* ---- set_rep_fobidden @ 0x220e4 ---- */
-void set_rep_fobidden(undefined1 param_1)
+void set_rep_fobidden(undefined1 value)
 
 {
-  DAT_0004a244 = param_1;
+  g_rep_forbidden = value;
   return;
 }
 
@@ -2523,143 +2523,143 @@ void set_rep_fobidden(undefined1 param_1)
 void read_policy_file(void)
 
 {
-  char cVar1;
-  undefined2 uVar2;
-  char *pcVar3;
-  int iVar4;
-  FILE *__stream;
-  size_t __size;
-  cJSON *object;
-  cJSON_bool cVar5;
-  undefined4 uVar6;
-  char *pcVar7;
-  char *pcVar8;
-  char *pcVar9;
+  char tail_char;
+  undefined2 tail_short;
+  char *src;
+  int ret;
+  FILE *fp;
+  size_t file_size;
+  cJSON *root;
+  cJSON_bool has;
+  undefined4 word;
+  char *dst_prev;
+  char *src_prev;
+  char *str;
   /* Ghidra stack variables at their original offsets below the entry SP */
   uint8_t gh_frame[0x58] __attribute__((aligned(8))) = {0};
-#define local_58 (*(char (*)[4])(gh_frame + 0x0))
-#define auStack_54 (*(undefined4 (*)[2])(gh_frame + 0x4))
-#define uStack_4c (*(undefined2 *)(gh_frame + 0xc))
-#define acStack_4a (*(char (*)[9])(gh_frame + 0xe))
-#define auStack_41 (*(undefined1 (*)[45])(gh_frame + 0x17))
+#define policy_path (*(char (*)[4])(gh_frame + 0x0))
+#define policy_path_4 (*(undefined4 (*)[2])(gh_frame + 0x4))
+#define policy_path_12 (*(undefined2 *)(gh_frame + 0xc))
+#define policy_path_14 (*(char (*)[9])(gh_frame + 0xe))
+#define policy_path_tail (*(undefined1 (*)[45])(gh_frame + 0x17))
   
-  pcVar9 = local_58;
-  pcVar3 = "/tmp/clean_policy.json";
+  str = policy_path;
+  src = "/tmp/clean_policy.json";
   do {
-    pcVar8 = pcVar3;
-    pcVar7 = pcVar9;
-    uVar6 = *(undefined4 *)(pcVar8 + 4);
-    *(undefined4 *)pcVar7 = *(undefined4 *)pcVar8;
-    *(undefined4 *)(pcVar7 + 4) = uVar6;
-    pcVar9 = pcVar7 + 8;
-    pcVar3 = pcVar8 + 8;
-  } while (pcVar8 + 8 != "y.json");
-  uVar2 = *(undefined2 *)(pcVar8 + 0xc);
-  cVar1 = pcVar8[0xe];
-  pcVar9[0] = 'y';
-  pcVar9[1] = '.';
-  pcVar9[2] = 'j';
-  pcVar9[3] = 's';
-  *(undefined2 *)(pcVar7 + 0xc) = uVar2;
-  pcVar7[0xe] = cVar1;
-  memset(auStack_41,0,0x29);
-  iVar4 = access(local_58,4);
-  if (iVar4 == 0) {
-    __stream = fopen(local_58,"rb");
-    if (__stream == (FILE *)0x0) {
-      pcVar9 = "fopen clean policy error";
+    src_prev = src;
+    dst_prev = str;
+    word = *(undefined4 *)(src_prev + 4);
+    *(undefined4 *)dst_prev = *(undefined4 *)src_prev;
+    *(undefined4 *)(dst_prev + 4) = word;
+    str = dst_prev + 8;
+    src = src_prev + 8;
+  } while (src_prev + 8 != "y.json");
+  tail_short = *(undefined2 *)(src_prev + 0xc);
+  tail_char = src_prev[0xe];
+  str[0] = 'y';
+  str[1] = '.';
+  str[2] = 'j';
+  str[3] = 's';
+  *(undefined2 *)(dst_prev + 0xc) = tail_short;
+  dst_prev[0xe] = tail_char;
+  memset(policy_path_tail,0,0x29);
+  ret = access(policy_path,4);
+  if (ret == 0) {
+    fp = fopen(policy_path,"rb");
+    if (fp == (FILE *)0x0) {
+      str = "fopen clean policy error";
     }
     else {
-      fseek(__stream,0,2);
-      __size = ftell(__stream);
-      fseek(__stream,0,0);
-      pcVar9 = malloc(__size);
-      if (pcVar9 != (char *)0x0) {
-        fread(pcVar9,__size,1,__stream);
-        object = cJSON_Parse(pcVar9);
-        printf("size = %d,root = %s\n",__size,object);
-        cVar5 = cJSON_HasObjectItem(object,"forbidden_zone_x");
-        if (((cVar5 == 0) || (cVar5 = cJSON_HasObjectItem(object,"forbidden_zone_y"), cVar5 == 0))
-           && (cVar5 = cJSON_HasObjectItem(object,"forbidden_zone_info"), cVar5 == 0)) {
+      fseek(fp,0,2);
+      file_size = ftell(fp);
+      fseek(fp,0,0);
+      str = malloc(file_size);
+      if (str != (char *)0x0) {
+        fread(str,file_size,1,fp);
+        root = cJSON_Parse(str);
+        printf("size = %d,root = %s\n",file_size,root);
+        has = cJSON_HasObjectItem(root,"forbidden_zone_x");
+        if (((has == 0) || (has = cJSON_HasObjectItem(root,"forbidden_zone_y"), has == 0))
+           && (has = cJSON_HasObjectItem(root,"forbidden_zone_info"), has == 0)) {
           sys_log(3,"miss fobidden");
         }
         else {
-          DAT_0004a244 = 1;
+          g_rep_forbidden = 1;
           sys_log(1,"set rep forbidden usleep");
           usleep(150000);
-          FUN_0001ec74(object);
+          parse_forbidden_zone_set(root);
         }
-        cVar5 = cJSON_HasObjectItem(object,"laser_wall_line_x");
-        if ((cVar5 == 0) || (cVar5 = cJSON_HasObjectItem(object,"laser_wall_line_y"), cVar5 == 0)) {
+        has = cJSON_HasObjectItem(root,"laser_wall_line_x");
+        if ((has == 0) || (has = cJSON_HasObjectItem(root,"laser_wall_line_y"), has == 0)) {
           sys_log(3,"miss virtual");
         }
         else {
-          DAT_0004a245 = 1;
+          g_rep_virtual_wall = 1;
           sys_log(1,"set rep virtual");
-          FUN_0001fb84(object);
+          parse_virtual_wall_set(root);
         }
-        FUN_0001fd80(object);
-        fclose(__stream);
-        free(pcVar9);
-        cJSON_Delete(object);
+        parse_room_zone_save(root);
+        fclose(fp);
+        free(str);
+        cJSON_Delete(root);
         return;
       }
-      pcVar9 = "malloc clean policy error";
+      str = "malloc clean policy error";
     }
-    sys_log(3,pcVar9);
+    sys_log(3,str);
   }
   else {
-    sys_log(3,"file is not exist: %s",local_58);
+    sys_log(3,"file is not exist: %s",policy_path);
   }
   return;
 }
-#undef local_58
-#undef auStack_54
-#undef uStack_4c
-#undef acStack_4a
-#undef auStack_41
+#undef policy_path
+#undef policy_path_4
+#undef policy_path_12
+#undef policy_path_14
+#undef policy_path_tail
 
 /* ---- wifi_app_msg_parse @ 0x22274 ---- */
 int wifi_app_msg_parse(int type,char *msg)
 
 {
-  cJSON *object;
-  cJSON *pcVar1;
-  int iVar2;
+  cJSON *root;
+  cJSON *version;
+  int ret;
   
-  object = cJSON_Parse(msg);
-  if (object == (cJSON *)0x0) {
+  root = cJSON_Parse(msg);
+  if (root == (cJSON *)0x0) {
     sys_log(3,"msg is not json string!!");
   }
   else {
-    pcVar1 = cJSON_GetObjectItem(object,"ProtocolVersion");
-    if (((pcVar1 != (cJSON *)0x0) && (pcVar1->type == 0x10)) &&
-       (iVar2 = strcmp(pcVar1->valuestring,"1.0"), iVar2 == 0)) {
-      iVar2 = 0;
+    version = cJSON_GetObjectItem(root,"ProtocolVersion");
+    if (((version != (cJSON *)0x0) && (version->type == 0x10)) &&
+       (ret = strcmp(version->valuestring,"1.0"), ret == 0)) {
+      ret = 0;
       do {
-        if (type == *(int *)(&DAT_0002c1ac + iVar2 * 8)) {
-          iVar2 = (**(code **)(&DAT_0002c1b0 + iVar2 * 8))(object);
-          goto LAB_000222c6;
+        if (type == *(int *)(&g_wifi_msg_dispatch_type + ret * 8)) {
+          ret = (**(code **)(&g_wifi_msg_dispatch_handler + ret * 8))(root);
+          goto done;
         }
-        iVar2 = iVar2 + 1;
-      } while (iVar2 != 0xd);
-      iVar2 = -1;
-LAB_000222c6:
-      cJSON_Delete(object);
-      return iVar2;
+        ret = ret + 1;
+      } while (ret != 0xd);
+      ret = -1;
+done:
+      cJSON_Delete(root);
+      return ret;
     }
   }
   return -1;
 }
 
 /* ---- get_wifi_state @ 0x222ec ---- */
-#define DAT_0004a21c (*(undefined4 *)G(0x4a21c))
+#define g_wifi_state_to_report (*(undefined4 *)G(0x4a21c))
 undefined4 get_wifi_state(void)
 
 {
-  return DAT_0004a21c;
+  return g_wifi_state_to_report;
 }
-#undef DAT_0004a21c
+#undef g_wifi_state_to_report
 
 /* ---- wifi_app_json_new @ 0x222f8 ---- */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
@@ -2667,36 +2667,36 @@ undefined4 get_wifi_state(void)
 cJSON * wifi_app_json_new(void)
 
 {
-  cJSON *object;
+  cJSON *root;
   
-  object = cJSON_CreateObject();
-  if (object != (cJSON *)0x0) {
-    cJSON_AddStringToObject(object,"ProtocolVersion","1.0");
+  root = cJSON_CreateObject();
+  if (root != (cJSON *)0x0) {
+    cJSON_AddStringToObject(root,"ProtocolVersion","1.0");
   }
-  return object;
+  return root;
 }
 
 /* ---- send_wifi_config_cloud @ 0x22318 ---- */
 undefined4 send_wifi_config_cloud(void)
 
 {
-  cJSON *object;
-  int iVar1;
-  char *msg;
+  cJSON *root;
+  int wifi_mode;
+  char *json;
   
-  object = wifi_app_json_new();
-  cJSON_AddStringToObject(object,"SoftAPMode","On");
-  iVar1 = read_wifi_mode_value();
-  if (iVar1 == 2) {
+  root = wifi_app_json_new();
+  cJSON_AddStringToObject(root,"SoftAPMode","On");
+  wifi_mode = read_wifi_mode_value();
+  if (wifi_mode == 2) {
     sys_shell("bt.sh stop");
     usleep(500000);
     sys_shell("bt.sh start");
   }
-  cJSON_AddBoolToObject(object,"BleSupport",(uint)(iVar1 == 2));
-  msg = cJSON_PrintUnformatted(object);
-  send_msg_to_wifi_app(1,msg);
-  free(msg);
-  cJSON_Delete(object);
+  cJSON_AddBoolToObject(root,"BleSupport",(uint)(wifi_mode == 2));
+  json = cJSON_PrintUnformatted(root);
+  send_msg_to_wifi_app(1,json);
+  free(json);
+  cJSON_Delete(root);
   return 0;
 }
 
