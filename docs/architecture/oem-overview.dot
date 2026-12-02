@@ -1,0 +1,69 @@
+// Factory (OEM) system overview, without Zigma Free: the vendor programs, the channels between
+// them, and how the two binaries analyzed in this repository reach the hardware.
+// Derived from zigma-spark-980-free docs/architecture/1-overview.dot (df4dd9fd) and from the
+// decompiled sources here: IPC keys are ftok("/", N), from wifi_app_server_grit/src/decompiled/
+// ipc_msg.c + shmfifo.c and demo_rplidar/src/app/comm_vslam.cpp + map_appserver_writer.cc.
+digraph oem_overview {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.5, compound=true, newrank=true,
+         label="Factory firmware (no Zigma Free): who talks to whom", labelloc=t, fontsize=16];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.15,0.07"];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  subgraph cluster_user { label="Your devices"; style="rounded,dashed"; color="#7c3aed"; fontcolor="#7c3aed";
+    phone  [label="Vendor phone app", fillcolor="#ede9fe", color="#7c3aed"];
+    remote [label="IR remote", fillcolor="#ede9fe", color="#7c3aed"];
+  }
+  cloud [label="Vendor cloud", shape=ellipse, fillcolor="#f3f4f6", color="#9ca3af"];
+
+  subgraph cluster_linux { label="AM580 main board (Linux)"; style=rounded; color="#2563eb"; fontcolor="#2563eb";
+    subgraph cluster_vendor { label="Factory programs (/root/firmware/arobot, started by /root/etc/init.d)"; style="rounded,filled"; fillcolor="#fff7ed"; color="#ea580c"; fontcolor="#ea580c";
+      daemon [label="daemon (S99daemon)\nsupervisor", fillcolor="#ffedd5", color="#ea580c"];
+      yg     [label="ygclient (S70yg)\ncloud client, Wi-Fi pairing", fillcolor="#ffedd5", color="#ea580c"];
+      upg    [label="firmware_upgrader\n(SoC + AM380 images)", fillcolor="#ffedd5", color="#ea580c"];
+      app [label="wifi_app_server_grit  [analyzed here]\n\"app server\": cleaning state machine,\nsettings, voice, records, map catalog,\nfactory test, upgrade control", fillcolor="#fed7aa", color="#ea580c", penwidth=2];
+      nav [label="demo_rplidar  [analyzed here]\nhoslam (S51hoslam): LiDAR driver, SLAM,\npose, path, zones, chassis RPC", fillcolor="#fed7aa", color="#ea580c", penwidth=2];
+    }
+    ipc_up [label="System V IPC (app side)\nmsgq 1 (JSON in), msgq 2 (JSON out),\nshm 3 + sem 4 (map frames)", shape=cylinder, fillcolor="#f1f5f9", color="#64748b"];
+    ipc_nav [label="System V IPC (hoslam side)\nmsgq 0xe (commands), msgq 0xf (events),\nshm 0xb/0xc/0xd (map frames),\nshm 0x11/0x10 + 0x13/0x12 (bulk data)", shape=cylinder, fillcolor="#f1f5f9", color="#64748b"];
+  }
+
+  subgraph cluster_hw { label="Hardware"; style=rounded; color="#16a34a"; fontcolor="#16a34a";
+    lidar [label="Camsense LiDAR", fillcolor="#dcfce7", color="#16a34a"];
+    mcu   [label="AM380 chassis MCU\nmotors, brushes, fan, bumpers,\ncliff/IR sensors, buttons, LEDs", fillcolor="#dcfce7", color="#16a34a"];
+    wifi  [label="Wi-Fi chip", fillcolor="#dcfce7", color="#16a34a"];
+    spk   [label="Speaker", fillcolor="#dcfce7", color="#16a34a"];
+  }
+
+  phone -> cloud  [label="Internet", dir=both];
+  cloud -> yg     [label="Internet (Wi-Fi)", dir=both];
+  yg -> wifi      [label="wpa_supplicant, udhcpc,\nhostapd (pairing AP)"];
+  daemon -> yg    [label="starts, watches", style=dashed];
+  daemon -> app   [label="starts, watches", style=dashed];
+  daemon -> nav   [label="starts, watches", style=dashed];
+
+  yg -> ipc_up    [label="msgq 1"];
+  ipc_up -> app   [label="msgq 1"];
+  app -> ipc_up   [label="msgq 2 + shm 3"];
+  ipc_up -> yg    [label="replies, maps"];
+
+  app -> upg      [label="msgq 0x15 /\nmsgq 0x16", dir=both];
+
+  app -> ipc_nav  [label="msgq 0xe, shm 0x11"];
+  ipc_nav -> app  [label="msgq 0xf, shm 0xb, 0x13"];
+  ipc_nav -> nav  [dir=both];
+
+  nav -> lidar [label="UART /dev/ttyS1, 36-byte frames\n+ power on GPIO 34", dir=both];
+  nav -> mcu   [label="SPI /dev/spidev0.1, CRC-16 frames,\nprotobuf RPC + wake IRQ /dev/spi_irq", dir=both];
+  app -> mcu   [label="UART /dev/ttyS0\n(factory test only)", dir=both, style=dashed];
+  upg -> mcu   [label="hold380 / reset380,\nflash MCU", style=dashed];
+  app -> spk   [label="madplay / tinyplay\n(voice prompts)"];
+  remote -> mcu [label="infrared", style=dashed, constraint=false];
+
+  {rank=same; phone; remote}
+  {rank=same; daemon; yg}
+  {rank=same; ipc_up}
+  {rank=same; app; upg}
+  {rank=same; ipc_nav}
+  {rank=same; nav}
+  {rank=same; lidar; mcu; wifi; spk}
+}

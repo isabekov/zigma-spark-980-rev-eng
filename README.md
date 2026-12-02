@@ -17,19 +17,12 @@ The robot has two processors:
 `demo_rplidar` talks to the MCU over SPI and receives scans from the lidar over UART.
 `wifi_app_server_grit` connects the Wi-Fi/cloud app to hoslam and the firmware upgrader.
 
-```
- Wi-Fi app / cloud
-        │ JSON messages
-        ▼
- wifi_app_server_grit ──SysV IPC──▶ demo_rplidar (hoslam SLAM) ──SPI /dev/spidev0.1──▶ AM380 MCU
-                                        ▲
-                                        │ UART /dev/ttyS1 (power: GPIO34)
-                                    Camsense lidar
-```
 
-A fuller architecture overview, from the `zigma-spark-980-free` documentation:
+The factory system without Zigma Free, with the IPC keys and device paths recovered from the
+two binaries analyzed here ([source](docs/architecture/oem-overview.dot)):
 
-[![Zigma Spark 980 architecture overview](https://raw.githubusercontent.com/isabekov/zigma-spark-980-free/df4dd9fd12a5f3153435d932a31ea7bb9c3faf11/docs/architecture/1-overview.svg)](https://github.com/isabekov/zigma-spark-980-free/blob/df4dd9fd12a5f3153435d932a31ea7bb9c3faf11/docs/architecture/1-overview.svg)
+![Factory firmware architecture overview](docs/architecture/oem-overview.svg)
+
 
 ## Communication protocols
 
