@@ -31,6 +31,22 @@ A fuller architecture overview, from the `zigma-spark-980-free` documentation:
 
 [![Zigma Spark 980 architecture overview](https://raw.githubusercontent.com/isabekov/zigma-spark-980-free/df4dd9fd12a5f3153435d932a31ea7bb9c3faf11/docs/architecture/1-overview.svg)](https://github.com/isabekov/zigma-spark-980-free/blob/df4dd9fd12a5f3153435d932a31ea7bb9c3faf11/docs/architecture/1-overview.svg)
 
+## Communication protocols
+
+The links in the diagram above, recovered from the decompiled `demo_rplidar` and checked on a
+live robot:
+
+| Link | Document | Contents |
+|---|---|---|
+| Lidar ⇄ SoC, UART `/dev/ttyS1` | [demo_rplidar/analysis/lidar_protocol/README.md](demo_rplidar/analysis/lidar_protocol/README.md) | Camsense 36-byte frame format and checksum, receiver state machine, angle/range conversion and scan building, lidar power via GPIO 34, error escalation, a capture taken during a cleaning run |
+| AM380 MCU ⇄ SoC, SPI `/dev/spidev0.1` | [demo_rplidar/analysis/spi_protocol/README.md](demo_rplidar/analysis/spi_protocol/README.md) | SPI framing and CRC-16, TX ring, sequence/ack/retransmit RPC layer, flat (0x4xxx) and protobuf (0x8xxx) message tables, SLAM state machine, link sleep/wake, live traffic |
+| protobuf schema | [demo_rplidar/analysis/spi_protocol/hoslam_rpc.proto](demo_rplidar/analysis/spi_protocol/hoslam_rpc.proto) | the 49 message types used by the 0x8xxx messages, extracted from the binary |
+
+Each directory also holds the tools used on the robot (`lidar_peek.py`, `lidar_monitor.sh`,
+`spi_peek.py`) and, for the lidar, the captured frames. The code these documents describe
+carries matching names in `demo_rplidar/src/` (see
+[demo_rplidar/RENAMING.md](demo_rplidar/RENAMING.md#names-from-the-protocol-analyses)).
+
 ## Projects
 
 | Directory | Target | Result |

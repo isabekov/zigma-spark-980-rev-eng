@@ -38,6 +38,21 @@ runnable binary:
 
 Use it to read, search and cross-reference the vendor logic, and as a base for re-implementing parts of it.
 
+## Communication protocols
+
+How `demo_rplidar` talks to the hardware, recovered from this code and checked on a live robot:
+
+| Link | Document | Contents |
+|---|---|---|
+| Lidar ⇄ SoC, UART `/dev/ttyS1` | [analysis/lidar_protocol/README.md](analysis/lidar_protocol/README.md) | Camsense 36-byte frame format and checksum, receiver state machine, angle/range conversion and scan building, lidar power via GPIO 34, error escalation, a capture taken during a cleaning run |
+| AM380 MCU ⇄ SoC, SPI `/dev/spidev0.1` | [analysis/spi_protocol/README.md](analysis/spi_protocol/README.md) | SPI framing and CRC-16, TX ring, sequence/ack/retransmit RPC layer, flat (0x4xxx) and protobuf (0x8xxx) message tables, SLAM state machine, link sleep/wake, live traffic |
+| protobuf schema | [analysis/spi_protocol/hoslam_rpc.proto](analysis/spi_protocol/hoslam_rpc.proto) | the 49 message types used by the 0x8xxx messages, extracted from the binary |
+
+Each directory also holds the tools used on the robot (`lidar_peek.py`, `lidar_monitor.sh`,
+`spi_peek.py`) and, for the lidar, the captured frames (`captured_frames.txt`). The functions,
+globals and locals these documents identify carry their names in `src/` (see
+[RENAMING.md](RENAMING.md#names-from-the-protocol-analyses)).
+
 ## Layout
 
 ```
@@ -58,6 +73,8 @@ analysis/rea_decompile_all/  REA decompile-all of the whole binary (9,579 functi
 analysis/ghidra_export/      Ghidra export of the vendor range (input of the generator)
 analysis/attrib, rtti/       per-function evidence, recovered classes and vtables
 analysis/attribution.tsv     function -> source file, with the evidence used
+analysis/lidar_protocol/     lidar UART protocol: analysis, frame decoder, captured frames
+analysis/spi_protocol/       MCU SPI protocol: analysis, frame decoder, protobuf schema
 re/                          the reproducible pipeline
 ```
 
