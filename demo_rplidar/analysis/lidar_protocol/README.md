@@ -5,14 +5,14 @@ over UART. Recovered from the decompiled binary and checked on a live robot.
 
 | Evidence | Where |
 |---|---|
-| Lidar receiver (sync, checksum, decoding, scan building) | `src/app/laser_camsense.cc` `LaserCamsense_vf05` (`0x1561ec`, thread `camsense`) |
-| Scan hand-off to SLAM | `src/app/laser_camsense.cc` `FUN_00155e28` |
-| Driver object constructor | `src/app/laser_camsense.cc` `FUN_00155810` (object 0xcb70 bytes, vtable `0x462460`) |
-| Driver selection, callbacks, start-up port write | `src/app/hoslam_sdk_main.cc` `FUN_00040540` (around lines 24680–25580) |
-| Lidar model / angle settings | `src/app/utilities.cc` `FUN_0004bda4` (`HOSLAM_LIDAR_MODEL`), `FUN_0004bc94` (`HOSLAM_LASER_ANGLE`) |
-| Lidar power GPIO | `src/app/state_control.cc` `FUN_0009b74c` (`set_laser on/off`) |
-| Laser error escalation | `src/app/hoslam_sdk_main.cc` `FUN_000328f0`; `src/app/comm_vslam.cpp` `CommVSLAM_vf40` |
-| Serial port library (wjwwood `serial`, vendor-modified) | `src/app/serial/src/impl/unix.cc`; wrappers in `src/app/region_cleanning/region_cleaning.cpp` `FUN_000d38bc`…`FUN_000d3964` |
+| Lidar receiver (sync, checksum, decoding, scan building) | `src/app/laser_camsense.cc` `LaserCamsense_receive_thread` (`0x1561ec`, thread `camsense`) |
+| Scan hand-off to SLAM | `src/app/laser_camsense.cc` `LaserCamsense_push_ranges` (`0x155e28`) |
+| Driver object constructor | `src/app/laser_camsense.cc` `LaserCamsense_ctor` (`0x155810`) (object 0xcb70 bytes, vtable `0x462460`) |
+| Driver selection, callbacks, start-up port write | `src/app/hoslam_sdk_main.cc` `hoslam_main` (`0x40540`) (around lines 24680–25580) |
+| Lidar model / angle settings | `src/app/utilities.cc` `get_lidar_model` (`0x4bda4`) (`HOSLAM_LIDAR_MODEL`), `get_laser_angle_config` (`0x4bc94`) (`HOSLAM_LASER_ANGLE`) |
+| Lidar power GPIO | `src/app/state_control.cc` `StateControl_set_laser_power` (`0x9b74c`) (`set_laser on/off`) |
+| Laser error escalation | `src/app/hoslam_sdk_main.cc` `hoslam_on_laser_error` (`0x328f0`); `src/app/comm_vslam.cpp` `CommVSLAM_send_error` |
+| Serial port library (wjwwood `serial`, vendor-modified) | `src/app/serial/src/impl/unix.cc`; wrappers in `src/app/region_cleanning/region_cleaning.cpp` `Serial_open` (`0xd38bc`)…`Serial_write` (`0xd3964`) |
 | Live check | robot `192.168.0.79`, PID 186, 2026-12-02: `/proc/186/{environ,fd,task}`, `stty`, and `/proc/186/mem` snapshots of the receive buffer, the `serial::Serial` object and globals |
 
 Labels used below: **[live]** = observed on the running robot; **[code]** = read from the
@@ -94,7 +94,7 @@ responses, message format and states. The running robot was available over SSH.
 V-REP). `HOSLAM_LIDAR_MODEL=camsense` selects `amicro::LaserCamsense`, which is also the
 fallback for any unknown model name **[live]**. Its frame format is the Camsense X1 format:
 fixed 36-byte frames of 8 samples. **[live]**: the robot has a thread named `camsense`, and a
-return address in that thread's stack (`0x1564db`) lies inside `LaserCamsense_vf05`.
+return address in that thread's stack (`0x1564db`) lies inside `LaserCamsense_receive_thread`.
 
 **How the link works.**
 - **One-way stream.** The lidar sends frames continuously while it has power. demo_rplidar
@@ -120,12 +120,12 @@ return address in that thread's stack (`0x1564db`) lies inside `LaserCamsense_vf
    ▼
  serial::Serial (VMIN=36, VTIME=4, read timeout 400 ms)
    ▼
- LaserCamsense_vf05  thread "camsense", SCHED_RR prio 99
+ LaserCamsense_receive_thread  thread "camsense", SCHED_RR prio 99
    ├─ sync on 55 AA 03 08, checksum, speed/angle checks
    ├─ per-sample angle/distance → ranges[360] + point list
    ├─ sector windows  → laser_bump_handler(-30,30), laser_dir_handler(-90,90)
-   ├─ error callback  → FUN_000328f0 → (escalation) → SPI 0x4048 SendError
-   └─ per revolution  → FUN_00155e28: scan callback, scan list (+0x70), laser_writer buffer
+   ├─ error callback  → hoslam_on_laser_error → (escalation) → SPI 0x4048 SendError
+   └─ per revolution  → LaserCamsense_push_ranges: scan callback, scan list (+0x70), laser_writer buffer
 ```
 
 ## 2. Physical layer
@@ -134,8 +134,8 @@ return address in that thread's stack (`0x1564db`) lies inside `LaserCamsense_vf
 
 | Item | Value | Source |
 |---|---|---|
-| Device | `/dev/ttyS1` (override: env `DEV_HOSLAM_RADAR`) | [code] `LaserCamsense_vf05`; [live] fd 4 → `/dev/ttyS1` |
-| Baud | 115200 (`0x1c200`) | [code] `FUN_000d38bc(…, 0x1c200, …)`; [live] `stty`, Serial object +0x38 |
+| Device | `/dev/ttyS1` (override: env `DEV_HOSLAM_RADAR`) | [code] `LaserCamsense_receive_thread`; [live] fd 4 → `/dev/ttyS1` |
+| Baud | 115200 (`0x1c200`) | [code] `Serial_open(…, 0x1c200, …)`; [live] `stty`, Serial object +0x38 |
 | Frame | 8 data bits, no parity, 1 stop bit, no flow control | [live] Serial object +0x40..+0x4c = `0, 8, 1, 0`; `stty`: `cs8 -parenb -cstopb -crtscts -ixon` |
 | Mode | raw (`-icanon -echo -opost`, …) | [live] `stty` |
 | `VMIN` / `VTIME` | 36 / 4 (0.4 s) | [code] vendor change in `unix.cc` `reconfigurePort`: `c_cc[VMIN]=impl+0x50`, `c_cc[VTIME]=impl+0x51`; [live] bytes `24 04` at impl+0x50, `stty` `min = 36; time = 4` |
@@ -155,7 +155,7 @@ thread's stack):
 +48 stopbits = 1    +4c flowcontrol = none     +50 VMIN = 0x24   +51 VTIME = 0x04
 ```
 
-### 2.2 Power — GPIO 34 **[code]** `FUN_0009b74c`, **[live]**
+### 2.2 Power — GPIO 34 **[code]** `StateControl_set_laser_power` (`0x9b74c`), **[live]**
 
 `set_laser(on)`, logged as `set_laser on|off`:
 1. Stores the flag in the state object (+0x40) and calls an optional listener.
@@ -170,7 +170,7 @@ thread's stack):
 
 ### 2.3 The single start-up write **[code]**
 
-In `main` (`FUN_00040540`), before the driver is created:
+In `hoslam_main` (`0x40540`), before the driver is created:
 
 - `serial::Serial(DEV_HOSLAM_RADAR or "/dev/ttyS1", 115200, Timeout{max, 100, 0, 100, 0})`
 - `write(&zero, 1)`: one `0x00` byte (the source variable is set to 0 just before)
@@ -215,7 +215,7 @@ Every frame is 36 bytes, little-endian, and comes from the lidar:
 The 8 samples cover 6.4°, so the step is 0.91°. Across the capture the median span is 6.28°
 (0.897°/sample, ≈401 samples per revolution).
 
-### 3.2 Checksum **[code]** (`LaserCamsense_vf05`, line 0x3f), verified [live]
+### 3.2 Checksum **[code]** (`LaserCamsense_receive_thread`, line 0x3f), verified [live]
 
 The first 34 bytes are read as 17 little-endian 16-bit words `w0..w16`:
 
@@ -230,7 +230,7 @@ This is the same as the usual Camsense formula `chk = ((c & 0x7FFF) + (c >> 15))
 All 135 distinct frames captured on the robot pass it. The 165 snapshots that failed were all
 torn: they were read while `read()` was overwriting the buffer.
 
-## 4. Receiver state machine **[code]** `LaserCamsense_vf05`
+## 4. Receiver state machine **[code]** `LaserCamsense_receive_thread`
 
 The 36-byte receive buffer is the global `0x4c307c`. The fill count is a local variable.
 
@@ -280,7 +280,7 @@ range_i   = ((dist_hi & 0x3F) << 8 | dist_lo) / 1000.0        metres
 ```
 
 - `290` is a fixed mounting offset in the code.
-- `HOSLAM_LASER_ANGLE` is read through `FUN_0004bc94` (config store, falling back to the env).
+- `HOSLAM_LASER_ANGLE` is read through `get_laser_angle_config` (`0x4bc94`) (config store, falling back to the env).
   [live] it is `-3.243356` (env and global `0x48f060`), so the total offset is +286.76°. The
   MCU can change it with SPI message 0x402a (see `../spi_protocol/README.md`).
 - `s_laser_correct_type` (global `0x48f6b4`) is set to 1 for this model [live]. It is used by
@@ -310,9 +310,9 @@ The scan `{stamp = t0_prev, duration = dur}` is pushed only if **more than 200 s
 collected and `0.75·T < dur < 1.25·T`. Otherwise it logs
 `laser not good to push=<count>,<dur>,<T>`. Either way `t0_prev = t0`, the buffers are cleared,
 and the sample count restarts at 1. The first revolution after power-on is therefore always
-dropped. `now_us()` is `FUN_0004be44`.
+dropped. `now_us()` is at `0x4be44`.
 
-### 5.3 Scan record (0x1c28 bytes) and where it goes — `FUN_00155e28`
+### 5.3 Scan record (0x1c28 bytes) and where it goes — `LaserCamsense_push_ranges` (`0x155e28`)
 
 | Offset | Type | Value |
 |---|---|---|
@@ -357,7 +357,7 @@ full scan.
 
 ## 6. States
 
-### 6.1 Lidar power, driven by the SLAM state machine (`FUN_0009bd90`)
+### 6.1 Lidar power, driven by the SLAM state machine (`StateControl_command` (`0x9bd90`))
 
 | SLAM command (SPI 0x402e) | Effect on the lidar |
 |---|---|
@@ -384,7 +384,7 @@ on the read timeout. No error is raised.
 ### 6.3 Health and errors
 
 The driver reports problems through the `std::function` at +0xcb1c. main binds it to
-`FUN_000328f0`, which logs `Laser error=<code>`, counts events in sliding time windows, and
+`hoslam_on_laser_error` (`0x328f0`), which logs `Laser error=<code>`, counts events in sliding time windows, and
 raises a SLAM error once a threshold is reached:
 
 | Driver code | Counter / log | Window | Threshold | Fired error |
@@ -393,7 +393,7 @@ raises a SLAM error once a threshold is reached:
 | 2 | `laser_no_data N` | 3 s | 5 events | 5 |
 | 3 | `laser_data_error N` | 62 s | 310 events | 2 |
 
-A fired error is logged as `hoslam fire error n` and calls `CommVSLAM_vf40`. That sends SPI
+A fired error is logged as `hoslam fire error n` and calls `CommVSLAM_send_error`. That sends SPI
 **0x4048 SendError `{u32 n}`** (reply 0x4049) to the MCU. The Camsense driver only produces
 code 1. Codes 2 and 3 come from elsewhere; their source was not found.
 
@@ -401,7 +401,7 @@ code 1. Codes 2 and 3 come from elsewhere; their source was not found.
 
 1. **Identify the driver.**
    - env `HOSLAM_LIDAR_MODEL=camsense`, `HOSLAM_LASER_ANGLE=-3.243356`
-   - thread `camsense` (TID 318); a return address inside `LaserCamsense_vf05` on its stack
+   - thread `camsense` (TID 318); a return address inside `LaserCamsense_receive_thread` on its stack
 2. **Read the port settings.** `stty -F /dev/ttyS1 -a` was read-only. The `serial::SerialImpl`
    object was dumped from `/proc/186/mem` (§2.1).
 3. **Capture frames.**
@@ -511,4 +511,4 @@ correction. They are not used on this robot and are not documented here.
 - **Flag bit 14 (`dist_hi & 0x40`)** was never seen set. Bit 15 marks "no return".
 - **Sources of driver error codes 2 and 3** (no data / data error) were not found.
 - **The scan callback at +0xcb0c.** The functions it binds were found (invoker `0x2a740` via
-  `FUN_00026614`) but not followed further.
+  `std_function_manager_26614` (`0x26614`)) but not followed further.

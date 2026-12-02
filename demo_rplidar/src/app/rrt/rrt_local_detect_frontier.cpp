@@ -388,12 +388,12 @@ undefined4 LocalRRT_thread(int self)
     *(float **)(self + 0xa8) = (__typeof__(*(float **)(self + 0xa8)))(pfVar10 + 2);
   }
   DataMemoryBarrier(0x1b);
-  uVar13 = DAT_0048e548 & 1;
-  if (((DAT_0048e548 & 1) == 0) && (iVar5 = __cxa_guard_acquire(&DAT_0048e548), iVar5 != 0)) {
-    (*(undefined1 *)&DAT_0048e54c) = 1;
-    (*(uint *)&DAT_0048e550) = 1;
-    DAT_0048e54d = (undefined1)uVar13;
-    DAT_0048e558 = DAT_0048e54d;
+  uVar13 = g_state_control_guard & 1;
+  if (((g_state_control_guard & 1) == 0) && (iVar5 = __cxa_guard_acquire(&g_state_control_guard), iVar5 != 0)) {
+    (*(undefined1 *)&g_state_control) = 1;
+    (*(uint *)&g_state_control_state) = 1;
+    g_state_control_start_pending = (undefined1)uVar13;
+    DAT_0048e558 = g_state_control_start_pending;
     DAT_0048e55c = uVar13;
     DAT_0048e560 = uVar13;
     DAT_0048e564 = uVar13;
@@ -401,13 +401,13 @@ undefined4 LocalRRT_thread(int self)
     DAT_0048e56c = uVar13;
     DAT_0048e570 = uVar13;
     DAT_0048e57c = uVar13;
-    DAT_0048e584 = uVar13;
-    DAT_0048e588 = uVar13;
-    DAT_0048e58d = DAT_0048e54d;
-    __cxa_guard_release(&DAT_0048e548);
-    __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
+    g_state_control_show_map = uVar13;
+    g_state_control_relocation_status = uVar13;
+    g_state_control_cal_state = g_state_control_start_pending;
+    __cxa_guard_release(&g_state_control_guard);
+    __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
   }
-  if (((*(uint *)&DAT_0048e550) & 0xfffffffb) == 3 && *(int *)(self + 0x88) == 1) {
+  if (((*(uint *)&g_state_control_state) & 0xfffffffb) == 3 && *(int *)(self + 0x88) == 1) {
     fVar4 = 0.0;
     do {
       if (*(int *)(self + 0x1c) != *(int *)(self + 0x20)) {
@@ -593,12 +593,12 @@ undefined4 LocalRRT_thread(int self)
         }
       }
       DataMemoryBarrier(0x1b);
-      uVar13 = DAT_0048e548 & 1;
-      if (((DAT_0048e548 & 1) == 0) && (iVar5 = __cxa_guard_acquire(&DAT_0048e548), iVar5 != 0)) {
-        (*(undefined1 *)&DAT_0048e54c) = 1;
-        (*(uint *)&DAT_0048e550) = 1;
-        DAT_0048e54d = (undefined1)uVar13;
-        DAT_0048e558 = DAT_0048e54d;
+      uVar13 = g_state_control_guard & 1;
+      if (((g_state_control_guard & 1) == 0) && (iVar5 = __cxa_guard_acquire(&g_state_control_guard), iVar5 != 0)) {
+        (*(undefined1 *)&g_state_control) = 1;
+        (*(uint *)&g_state_control_state) = 1;
+        g_state_control_start_pending = (undefined1)uVar13;
+        DAT_0048e558 = g_state_control_start_pending;
         DAT_0048e55c = uVar13;
         DAT_0048e560 = uVar13;
         DAT_0048e564 = uVar13;
@@ -606,13 +606,13 @@ undefined4 LocalRRT_thread(int self)
         DAT_0048e56c = uVar13;
         DAT_0048e570 = uVar13;
         DAT_0048e57c = uVar13;
-        DAT_0048e584 = uVar13;
-        DAT_0048e588 = uVar13;
-        DAT_0048e58d = DAT_0048e54d;
-        __cxa_guard_release(&DAT_0048e548);
-        __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
+        g_state_control_show_map = uVar13;
+        g_state_control_relocation_status = uVar13;
+        g_state_control_cal_state = g_state_control_start_pending;
+        __cxa_guard_release(&g_state_control_guard);
+        __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
       }
-      uVar13 = (*(uint *)&DAT_0048e550) & 0xfffffffb;
+      uVar13 = (*(uint *)&g_state_control_state) & 0xfffffffb;
       sleep_ms((int)(0x14));
     } while (*(int *)(self + 0x88) == 1 && uVar13 == 3);
   }

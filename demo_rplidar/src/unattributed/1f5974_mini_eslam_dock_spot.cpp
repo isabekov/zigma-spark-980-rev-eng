@@ -224,28 +224,28 @@ void tiny_leaf_1f5e7c(undefined4 *param_1,undefined4 *param_2)
   return;
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_11 @ 0x1f5eb0 [unattributed]
-void Comm_vslam_GetRRTGoal_helper_11(undefined2 param_1,undefined2 param_2)
+// ---- eslam_set_shorts_and_signs @ 0x1f5eb0 [unattributed]
+void eslam_set_shorts_and_signs(undefined2 param_1,undefined2 param_2)
 
 {
   DAT_004d5e9a = param_1;
   DAT_004d5ec2 = param_2;
-  Comm_vslam_GetRRTGoal_helper_12((int)(0x4d5e88));
-  Comm_vslam_GetRRTGoal_helper_12((int)(0x4d5eb0));
+  set_sign_flag_from_field_0x12((int)(0x4d5e88));
+  set_sign_flag_from_field_0x12((int)(0x4d5eb0));
   return;
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_12 @ 0x1f5f00 [unattributed]
-void Comm_vslam_GetRRTGoal_helper_12(int self)
+// ---- set_sign_flag_from_field_0x12 @ 0x1f5f00 [unattributed]
+void set_sign_flag_from_field_0x12(int param_1)
 
 {
-  if (*(short *)(self + 0x12) < 1) {
-    if (*(short *)(self + 0x12) < 0) {
-      *(undefined1 *)(self + 0x14) = 0xff;
+  if (*(short *)(param_1 + 0x12) < 1) {
+    if (*(short *)(param_1 + 0x12) < 0) {
+      *(undefined1 *)(param_1 + 0x14) = 0xff;
     }
   }
   else {
-    *(undefined1 *)(self + 0x14) = 1;
+    *(undefined1 *)(param_1 + 0x14) = 1;
   }
   return;
 }
@@ -2264,8 +2264,8 @@ undefined4 tiny_leaf_1f9334(undefined4 param_1)
   return 0;
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_9 @ 0x1f9358 [unattributed]
-void Comm_vslam_GetRRTGoal_helper_9(undefined4 param_1)
+// ---- eslam_call_sensor_hook_1 @ 0x1f9358 [unattributed]
+void eslam_call_sensor_hook_1(undefined4 param_1)
 
 {
   if ((*(undefined1 **)&DAT_004d63cc) != (code *)0x0) {
@@ -2289,8 +2289,8 @@ undefined4 FUN_001f9388(void)
   return uVar1;
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_10 @ 0x1f93b0 [unattributed]
-void Comm_vslam_GetRRTGoal_helper_10(undefined1 param_1,undefined4 param_2,undefined1 param_3)
+// ---- eslam_call_sensor_hook_2 @ 0x1f93b0 [unattributed]
+void eslam_call_sensor_hook_2(undefined1 param_1,undefined4 param_2,undefined1 param_3)
 
 {
   if ((*(undefined1 **)&DAT_004d63c4) != (code *)0x0) {

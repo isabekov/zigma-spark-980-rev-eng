@@ -183,11 +183,11 @@ void ImuAdapter_push_sample(undefined4 param_1,undefined4 param_2,int param_3,un
   }
   *(int *)(param_3 + 0x18) = *(int *)(param_3 + 0x18) + 1;
   if (*(int *)(param_3 + 0x10) == 0 && *(int *)(param_3 + 0x14) == 0) {
-    lVar6 = now_ms();
+    lVar6 = now_us();
     *(longlong *)(param_3 + 0x10) = lVar6;
     return;
   }
-  lVar6 = now_ms();
+  lVar6 = now_us();
   lVar6 = lVar6 - *(longlong *)(param_3 + 0x10);
   iVar1 = (int)((ulonglong)lVar6 >> 0x20);
   bVar4 = iVar1 == 0;
@@ -203,14 +203,14 @@ void ImuAdapter_push_sample(undefined4 param_1,undefined4 param_2,int param_3,un
   std____ostream_insert_char_std__char_traits_char(poVar2,"imu running with ",0x11);
   dVar5 = BITCAST(double, VCVT_U32_TO_F64
                             (*(undefined4 *)(param_3 + 0x18),(byte)(in_fpscr >> 0x16) & 3));
-  lVar6 = now_ms();
+  lVar6 = now_us();
   uVar7 = __aeabi_ul2d(lVar6 - *(longlong *)(param_3 + 0x10));
   poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double
                      ((dVar5 * 1000000.0) /
                       BITCAST(double, ((uVar7 & 0xffffffff00000000) + (uVar7 & 0xffffffff)))));
   std____ostream_insert_char_std__char_traits_char(poVar2,"fps\n",4);
   glog_LogMessage_dtor((undefined4 *)(log_msg));
-  lVar6 = now_ms();
+  lVar6 = now_us();
   *(longlong *)(param_3 + 0x10) = lVar6;
   *(undefined4 *)(param_3 + 0x18) = 0;
   return;
@@ -1165,8 +1165,8 @@ undefined4 get_laser_angle_config(void)
   long parsed_value;
   uint va0;
   
-  if (DAT_0048f064 != '\0') {
-    return DAT_0048f060;
+  if (g_laser_angle_loaded != '\0') {
+    return g_laser_angle;
   }
   DataMemoryBarrier(0x1b);
   if ((-1 < (int)((uint)DAT_0048efcc << 0x1f)) &&
@@ -1184,9 +1184,9 @@ undefined4 get_laser_angle_config(void)
     __cxa_guard_release(&DAT_0048efcc);
     __aeabi_atexit(&DAT_0048efd0,utilities_noop,&DAT_004687e8);
   }
-  DAT_0048f060 = config_partition_get_float(0.0,(int *)(&DAT_0048efd0),(char *)("HOSLAM_LASER_ANGLE"));
-  DAT_0048f064 = 1;
-  return DAT_0048f060;
+  g_laser_angle = config_partition_get_float(0.0,(int *)(&DAT_0048efd0),(char *)("HOSLAM_LASER_ANGLE"));
+  g_laser_angle_loaded = 1;
+  return g_laser_angle;
 }
 
 // ---- getenv_laser_angle @ 0x4bd70 [between]
@@ -1198,11 +1198,11 @@ void getenv_laser_angle(void)
   
   env_value = (__typeof__(env_value))(getenv("HOSLAM_LASER_ANGLE"));
   if (env_value == (char *)0x0) {
-    DAT_0048f060 = 0.0;
+    g_laser_angle = 0.0;
   }
   else {
     dVar1 = strtod(env_value,(char **)0x0);
-    DAT_0048f060 = (float)dVar1;
+    g_laser_angle = (float)dVar1;
   }
   return;
 }
@@ -1266,8 +1266,8 @@ bool is_debug_enabled(void)
   return iVar1 != 0;
 }
 
-// ---- now_ms @ 0x4be44 [between]
-longlong now_ms(void)
+// ---- now_us @ 0x4be44 [between]
+longlong now_us(void)
 
 {
   longlong lVar1;

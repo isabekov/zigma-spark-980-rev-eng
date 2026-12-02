@@ -690,11 +690,11 @@ undefined4 adebug_msg_writer_thread(byte *param_1)
       adebug_shared_helper();
       FUN_000f3958((int)(10));
       if (DAT_00468cc4 == -1 && DAT_00468cc0 == -1) {
-        uVar3 = now_ms();
+        uVar3 = now_us();
         uVar3 = __aeabi_uldivmod(uVar3,1000);
       }
       else {
-        uVar3 = now_ms();
+        uVar3 = now_us();
         __aeabi_uldivmod(uVar3,1000);
         uVar3 = CONCAT44(DAT_00468cc4,DAT_00468cc0);
       }
@@ -1126,11 +1126,11 @@ void AdebugHelper_send_eslam_state(int self,undefined4 param_2,uint param_3,int 
       FUN_000f30d4();
       *(int *)(self + 0xc4) = *(int *)(self + 0xc4) + 1;
       if (*(int *)(self + 200) == 0 && *(int *)(self + 0xcc) == 0) {
-        lVar6 = now_ms();
+        lVar6 = now_us();
         *(longlong *)(self + 200) = lVar6;
       }
       else {
-        lVar6 = now_ms();
+        lVar6 = now_us();
         lVar6 = lVar6 - *(longlong *)(self + 200);
         iVar3 = (int)((ulonglong)lVar6 >> 0x20);
         bVar4 = iVar3 == 0;
@@ -1146,14 +1146,14 @@ void AdebugHelper_send_eslam_state(int self,undefined4 param_2,uint param_3,int 
                     (poVar2,"eslam position running with ",0x1c);
           dVar5 = BITCAST(double, VCVT_U32_TO_F64
                                     (*(undefined4 *)(self + 0xc4),(byte)(in_fpscr >> 0x16) & 3));
-          lVar6 = now_ms();
+          lVar6 = now_us();
           uVar7 = __aeabi_ul2d(lVar6 - *(longlong *)(self + 200));
           poVar2 = (__typeof__(poVar2))(std__ostream___M_insert_double
                              ((dVar5 * 1000000.0) /
                               BITCAST(double, ((uVar7 & 0xffffffff00000000) + (uVar7 & 0xffffffff)))));
           std____ostream_insert_char_std__char_traits_char(poVar2,"fps\n",4);
           glog_LogMessage_dtor((undefined4 *)(log_msg));
-          lVar6 = now_ms();
+          lVar6 = now_us();
           *(longlong *)(self + 200) = lVar6;
           *(undefined4 *)(self + 0xc4) = 0;
         }
@@ -1236,7 +1236,7 @@ LAB_000eeaa2:
       local_338 = (int)*(short *)((int)param_4 + 0x1e);
       AdebugHelper_send_eslam_state_helper_2();
       *(int *)(self + 0xd4) = *(int *)(self + 0xd4) + 2;
-      lVar6 = now_ms();
+      lVar6 = now_us();
       if (*(int *)(self + 0xd8) == 0 && *(int *)(self + 0xdc) == 0) {
         *(longlong *)(self + 0xd8) = lVar6;
       }

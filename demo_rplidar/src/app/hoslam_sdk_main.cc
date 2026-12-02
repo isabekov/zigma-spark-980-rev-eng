@@ -1897,11 +1897,11 @@ void preload_log(undefined4 param_1,char *param_2)
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar1);
   }
-  t_start = now_ms();
+  t_start = now_us();
   if (DAT_0048eb34 != (int *)0x0) {
     (**(code **)(*DAT_0048eb34 + 0x34))();
   }
-  t_end = now_ms();
+  t_end = now_us();
   uVar6 = t_end - t_start;
   iVar1 = (int)(uVar6 >> 0x20);
   bVar3 = iVar1 == 0;
@@ -2356,18 +2356,18 @@ undefined1 * StateControl_instance(void)
   uint uVar2;
   
   DataMemoryBarrier(0x1b);
-  uVar2 = DAT_0048e548 & 1;
-  if ((DAT_0048e548 & 1) != 0) {
-    return (undefined1 *)(&DAT_0048e54c);
+  uVar2 = g_state_control_guard & 1;
+  if ((g_state_control_guard & 1) != 0) {
+    return (undefined1 *)(&g_state_control);
   }
-  guard_acquired = __cxa_guard_acquire(&DAT_0048e548);
+  guard_acquired = __cxa_guard_acquire(&g_state_control_guard);
   if (guard_acquired == 0) {
-    return (undefined1 *)(&DAT_0048e54c);
+    return (undefined1 *)(&g_state_control);
   }
-  (*(undefined1 *)&DAT_0048e54c) = 1;
-  DAT_0048e550 = 1;
-  DAT_0048e54d = (undefined1)uVar2;
-  DAT_0048e558 = DAT_0048e54d;
+  (*(undefined1 *)&g_state_control) = 1;
+  g_state_control_state = 1;
+  g_state_control_start_pending = (undefined1)uVar2;
+  DAT_0048e558 = g_state_control_start_pending;
   DAT_0048e55c = uVar2;
   DAT_0048e560 = uVar2;
   DAT_0048e564 = uVar2;
@@ -2375,12 +2375,12 @@ undefined1 * StateControl_instance(void)
   DAT_0048e56c = uVar2;
   DAT_0048e570 = uVar2;
   DAT_0048e57c = uVar2;
-  DAT_0048e584 = uVar2;
-  DAT_0048e588 = uVar2;
-  DAT_0048e58d = DAT_0048e54d;
-  __cxa_guard_release(&DAT_0048e548);
-  __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
-  return (undefined1 *)(&DAT_0048e54c);
+  g_state_control_show_map = uVar2;
+  g_state_control_relocation_status = uVar2;
+  g_state_control_cal_state = g_state_control_start_pending;
+  __cxa_guard_release(&g_state_control_guard);
+  __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
+  return (undefined1 *)(&g_state_control);
 }
 
 // ---- hoslam_laser_error @ 0x29938 [anchor]
@@ -3370,7 +3370,7 @@ undefined4 origin_to_2bit(int *param_1,int param_2,int param_3)
     glog_LogMessage_dtor((undefined4 *)(log_msg));
     return 0xffffffff;
   }
-  now_ms();
+  now_us();
   iVar9 = *param_1;
   uVar11 = param_1[1] - iVar9;
   if (uVar11 >> 2 == 0) {
@@ -3437,7 +3437,7 @@ undefined4 origin_to_2bit(int *param_1,int param_2,int param_3)
   ;
   poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"origin_to_2bit,ts=",0x12);
-  t_start = now_ms();
+  t_start = now_us();
   std__ostream___M_insert_unsigned_long_long(CONCAT44((int)((ulonglong)t_start >> 0x20),poVar4));
   glog_LogMessage_dtor((undefined4 *)(log_msg));
   return 0;
@@ -4281,20 +4281,20 @@ undefined4 StateControl_command_on_instance(void)
   uint uVar2;
   
   DataMemoryBarrier(0x1b);
-  uVar2 = DAT_0048e548 & 1;
-  if ((DAT_0048e548 & 1) != 0) {
-    StateControl_command((char *)(&DAT_0048e54c),(int)(2));
+  uVar2 = g_state_control_guard & 1;
+  if ((g_state_control_guard & 1) != 0) {
+    StateControl_command((char *)(&g_state_control),(int)(2));
     return 0;
   }
-  guard_acquired = __cxa_guard_acquire(&DAT_0048e548);
+  guard_acquired = __cxa_guard_acquire(&g_state_control_guard);
   if (guard_acquired == 0) {
-    StateControl_command((char *)(&DAT_0048e54c),(int)(2));
+    StateControl_command((char *)(&g_state_control),(int)(2));
     return 0;
   }
-  (*(undefined1 *)&DAT_0048e54c) = 1;
-  DAT_0048e550 = 1;
-  DAT_0048e54d = (undefined1)uVar2;
-  DAT_0048e558 = DAT_0048e54d;
+  (*(undefined1 *)&g_state_control) = 1;
+  g_state_control_state = 1;
+  g_state_control_start_pending = (undefined1)uVar2;
+  DAT_0048e558 = g_state_control_start_pending;
   DAT_0048e55c = uVar2;
   DAT_0048e560 = uVar2;
   DAT_0048e564 = uVar2;
@@ -4302,12 +4302,12 @@ undefined4 StateControl_command_on_instance(void)
   DAT_0048e56c = uVar2;
   DAT_0048e570 = uVar2;
   DAT_0048e57c = uVar2;
-  DAT_0048e584 = uVar2;
-  DAT_0048e588 = uVar2;
-  DAT_0048e58d = DAT_0048e54d;
-  __cxa_guard_release(&DAT_0048e548);
-  __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
-  StateControl_command((char *)(&DAT_0048e54c),(int)(2));
+  g_state_control_show_map = uVar2;
+  g_state_control_relocation_status = uVar2;
+  g_state_control_cal_state = g_state_control_start_pending;
+  __cxa_guard_release(&g_state_control_guard);
+  __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
+  StateControl_command((char *)(&g_state_control),(int)(2));
   return 0;
 }
 
@@ -4319,20 +4319,20 @@ undefined4 StateControl_command_on_instance_2(void)
   uint uVar2;
   
   DataMemoryBarrier(0x1b);
-  uVar2 = DAT_0048e548 & 1;
-  if ((DAT_0048e548 & 1) != 0) {
-    StateControl_command((char *)(&DAT_0048e54c),(int)(1));
+  uVar2 = g_state_control_guard & 1;
+  if ((g_state_control_guard & 1) != 0) {
+    StateControl_command((char *)(&g_state_control),(int)(1));
     return 0;
   }
-  guard_acquired = __cxa_guard_acquire(&DAT_0048e548);
+  guard_acquired = __cxa_guard_acquire(&g_state_control_guard);
   if (guard_acquired == 0) {
-    StateControl_command((char *)(&DAT_0048e54c),(int)(1));
+    StateControl_command((char *)(&g_state_control),(int)(1));
     return 0;
   }
-  (*(undefined1 *)&DAT_0048e54c) = 1;
-  DAT_0048e550 = 1;
-  DAT_0048e54d = (undefined1)uVar2;
-  DAT_0048e558 = DAT_0048e54d;
+  (*(undefined1 *)&g_state_control) = 1;
+  g_state_control_state = 1;
+  g_state_control_start_pending = (undefined1)uVar2;
+  DAT_0048e558 = g_state_control_start_pending;
   DAT_0048e55c = uVar2;
   DAT_0048e560 = uVar2;
   DAT_0048e564 = uVar2;
@@ -4340,12 +4340,12 @@ undefined4 StateControl_command_on_instance_2(void)
   DAT_0048e56c = uVar2;
   DAT_0048e570 = uVar2;
   DAT_0048e57c = uVar2;
-  DAT_0048e584 = uVar2;
-  DAT_0048e588 = uVar2;
-  DAT_0048e58d = DAT_0048e54d;
-  __cxa_guard_release(&DAT_0048e548);
-  __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
-  StateControl_command((char *)(&DAT_0048e54c),(int)(1));
+  g_state_control_show_map = uVar2;
+  g_state_control_relocation_status = uVar2;
+  g_state_control_cal_state = g_state_control_start_pending;
+  __cxa_guard_release(&g_state_control_guard);
+  __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
+  StateControl_command((char *)(&g_state_control),(int)(1));
   return 0;
 }
 
@@ -4393,7 +4393,7 @@ ulonglong FUN_0002bda0(void)
 {
   ulonglong uVar1;
   
-  uVar1 = now_ms();
+  uVar1 = now_us();
   uVar1 = __aeabi_uldivmod(uVar1,1000);
   return uVar1;
 }
@@ -5051,7 +5051,7 @@ LAB_0002cab0:
       uVar5 = (((((iVar10 * 0x20 | uVar9 >> 0x1b) - iVar10) - (uint)(uVar9 * 0x20 < uVar9)) * 4 |
                uVar9 * 0x1f >> 0x1e) + iVar10 + (uint)CARRY4(uVar9 * 0x7c,uVar9)) * 8 |
               uVar9 * 0x7d >> 0x1d;
-      now_ms();
+      now_us();
       glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),
                    (undefined4)(0xe74));
@@ -5119,9 +5119,9 @@ LAB_0002ca40:
   return;
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_3 @ 0x2cf5c [between]
+// ---- eslam_on_sensor_frame @ 0x2cf5c [between]
 undefined4
-Comm_vslam_GetRRTGoal_helper_3(undefined4 param_1,undefined4 param_2,undefined4 param_3,float param_4,uint param_5,
+eslam_on_sensor_frame(undefined4 param_1,undefined4 param_2,undefined4 param_3,float param_4,uint param_5,
             int param_6,undefined4 param_7,undefined4 param_8,int param_9)
 
 {
@@ -5131,7 +5131,7 @@ Comm_vslam_GetRRTGoal_helper_3(undefined4 param_1,undefined4 param_2,undefined4 
   set_dat_004d5d48_1f55f8((undefined4)(param_2));
   set_dat_004d5d54_dat_004d5d58_1f5788((undefined4)(param_3),(undefined4)(param_4));
   if (param_9 != 0) {
-    Comm_vslam_GetRRTGoal_helper_6((void *)((void *)param_9));
+    eslam_store_sensor_frame((void *)((void *)param_9));
   }
   return 0;
 }
@@ -5544,7 +5544,7 @@ void denosie_detached_group(int param_1,int *param_2)
   if (*(int *)(param_1 + 0x1c) == *(int *)(param_1 + 0x18)) {
     return;
   }
-  t_start = now_ms();
+  t_start = now_us();
   container_copy_2d528((undefined4 *)(&local_34),(int *)((int *)(param_1 + 0x18)));
   if (local_30 != local_34) {
     pcVar4 = (__typeof__(pcVar4))(local_34);
@@ -5622,7 +5622,7 @@ void denosie_detached_group(int param_1,int *param_2)
       iVar5 = iVar5 + 1;
     } while (iVar5 < iVar6);
   }
-  t_end = now_ms();
+  t_end = now_us();
   glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),(undefined4)(0x405))
   ;
@@ -10955,8 +10955,8 @@ LAB_000328c4:
   return;
 }
 
-// ---- laser_data_error @ 0x328f0 [between]
-void laser_data_error(undefined4 *param_1,int *param_2)
+// ---- hoslam_on_laser_error @ 0x328f0 [between]
+void hoslam_on_laser_error(undefined4 *param_1,int *error_code)
 
 {
   uint *puVar1;
@@ -10976,7 +10976,7 @@ void laser_data_error(undefined4 *param_1,int *param_2)
   longlong lStack_38;
   undefined4 log_msg [3];
   
-  iVar13 = *param_2;
+  iVar13 = *error_code;
   glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),(undefined4)(0x14c2)
               );
@@ -10987,7 +10987,7 @@ void laser_data_error(undefined4 *param_1,int *param_2)
   piVar5 = (__typeof__(piVar5))(*(int **)*param_1);
   if (iVar13 != 2) {
     if (iVar13 == 3) {
-      lStack_38 = now_ms();
+      lStack_38 = now_us();
       puVar1 = (__typeof__(puVar1))((*(uint **)&DAT_0048e734));
       uVar4 = (uint)((ulonglong)lStack_38 >> 0x20);
       uVar3 = (uint)lStack_38;
@@ -11154,7 +11154,7 @@ code_r0x00032c3e:
     if (iVar13 != 1) {
       return;
     }
-    lStack_38 = now_ms();
+    lStack_38 = now_us();
     puVar1 = (__typeof__(puVar1))((*(uint **)&DAT_0048e68c));
     uVar4 = (uint)((ulonglong)lStack_38 >> 0x20);
     uVar3 = (uint)lStack_38;
@@ -11318,7 +11318,7 @@ code_r0x00032a5c:
     iVar13 = 1;
     goto code_r0x00032ae6;
   }
-  lStack_38 = now_ms();
+  lStack_38 = now_us();
   puVar1 = (__typeof__(puVar1))((*(uint **)&DAT_0048e640));
   uVar4 = (uint)((ulonglong)lStack_38 >> 0x20);
   uVar3 = (uint)lStack_38;
@@ -13644,10 +13644,10 @@ void sendmap_before_map(int *param_1,int *param_2,int *param_3,int param_4,char 
   glog_LogMessage_dtor((undefined4 *)(&log_msg));
   mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)&DAT_0048e74c));
   if (param_4 != 0) {
-    t_start = now_ms();
+    t_start = now_us();
     vector_realloc_insert_2dc6c((int *)(param_2 + 6),(int *)(param_2));
     MapBuilder_serialize_submaps((int)((int)param_2));
-    t_end = now_ms();
+    t_end = now_us();
     log_msg = (__typeof__(log_msg))((void *)0x0);
     local_30 = (__typeof__(local_30))((float *)0x0);
     local_2c = (__typeof__(local_2c))((float *)0x0);
@@ -13690,7 +13690,7 @@ void sendmap_before_map(int *param_1,int *param_2,int *param_3,int param_4,char 
         denosie_detached_group((int)((int)param_2),(int *)((int *)&log_msg));
       }
     }
-    t_now = now_ms();
+    t_now = now_us();
     glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),
                  (undefined4)(0x530));
@@ -14012,12 +14012,12 @@ joined_r0x0003512a:
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_0048e66c);
       if ((param_3 != (int *)0x0) && (local_bc != local_b8)) {
         DataMemoryBarrier(0x1b);
-        uVar15 = DAT_0048e548 & 1;
-        if (((DAT_0048e548 & 1) == 0) && (iVar4 = __cxa_guard_acquire(&DAT_0048e548), iVar4 != 0)) {
-          (*(undefined1 *)&DAT_0048e54c) = 1;
-          DAT_0048e550 = 1;
-          DAT_0048e54d = (undefined1)uVar15;
-          DAT_0048e558 = DAT_0048e54d;
+        uVar15 = g_state_control_guard & 1;
+        if (((g_state_control_guard & 1) == 0) && (iVar4 = __cxa_guard_acquire(&g_state_control_guard), iVar4 != 0)) {
+          (*(undefined1 *)&g_state_control) = 1;
+          g_state_control_state = 1;
+          g_state_control_start_pending = (undefined1)uVar15;
+          DAT_0048e558 = g_state_control_start_pending;
           DAT_0048e55c = uVar15;
           DAT_0048e560 = uVar15;
           DAT_0048e564 = uVar15;
@@ -14025,13 +14025,13 @@ joined_r0x0003512a:
           DAT_0048e56c = uVar15;
           DAT_0048e570 = uVar15;
           DAT_0048e57c = uVar15;
-          DAT_0048e584 = uVar15;
-          DAT_0048e588 = uVar15;
-          DAT_0048e58d = DAT_0048e54d;
-          __cxa_guard_release(&DAT_0048e548);
-          __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
+          g_state_control_show_map = uVar15;
+          g_state_control_relocation_status = uVar15;
+          g_state_control_cal_state = g_state_control_start_pending;
+          __cxa_guard_release(&g_state_control_guard);
+          __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
         }
-        iVar4 = StateControl_is_state_1_2_or_4((int)((int)&DAT_0048e54c));
+        iVar4 = StateControl_is_stopped((int)((int)&g_state_control));
         if (iVar4 == 0) {
           glog_LogMessage_ctor((undefined4 *)(log_msg),
                        (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc")
@@ -18341,14 +18341,14 @@ int FindPath_dispatch(float param_1,float param_2,int *param_3,int param_4,float
       goto LAB_000394b4;
     }
     local_160 = 1;
-    t_start = now_ms();
+    t_start = now_us();
     __s = (__typeof__(__s))("AREA_NO_QUARTER_TURN_PP");
   }
   else {
     local_160 = 0;
     __s = (__typeof__(__s))("AREA_QUARTER_TURN_PP");
 LAB_000394b4:
-    t_start = now_ms();
+    t_start = now_us();
   }
   if (param_4 == 0) {
 LAB_00039d64:
@@ -19136,10 +19136,10 @@ LAB_00039a6c:
     operator_delete(pfVar2);
   }
 LAB_00039bf2:
-  t_end = now_ms();
+  t_end = now_us();
   build_coverage_grid((int **)(ppiVar46),(undefined4 *)(&local_104),fVar29,local_158,(undefined4)(iVar42),(undefined4)(iVar45),(float *)((float *)&local_d0),
                (float *)((float *)&local_c4),(char)((char)((param_12 & 0x3ff) >> 9)),(char)(local_160 < 2));
-  t_now = now_ms();
+  t_now = now_us();
   *param_8 = uVar13;
   iVar45 = compute_path((float *)(local_104),(float *)(&local_100),(float *)(&local_f8),(int *)(param_7),(uint *)(param_8),(undefined4)(param_9),(undefined4 *)(param_10),(char)('\0'),
                         (byte)(local_160 < 2),(char)('\x01'),(char)('\x01'));
@@ -19183,7 +19183,7 @@ LAB_00039bf2:
     std__operator(poVar3,"FindPath fail");
   }
   glog_LogMessage_dtor((undefined4 *)(puVar5));
-  t_now_2 = now_ms();
+  t_now_2 = now_us();
   glog_LogMessage_ctor((undefined4 *)((undefined4 *)local_d8),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),(undefined4)(0xac4))
   ;
@@ -19701,7 +19701,7 @@ void get_clean_point(undefined4 *param_1,undefined4 param_2,float *param_3,float
   local_2d8 = 0;
   local_2d4 = 0;
   piVar13 = (__typeof__(piVar13))((int *)(uint)param_6);
-  t_start = now_ms();
+  t_start = now_us();
   iVar2 = pthread_mutex_lock((pthread_mutex_t *)&DAT_0048e77c);
   if (iVar2 != 0) {
                     /* WARNING: Subroutine does not return */
@@ -19911,7 +19911,7 @@ void get_clean_point(undefined4 *param_1,undefined4 param_2,float *param_3,float
   DAT_0048ea98 = DAT_0048ea98 + 1;
   poVar5 = (__typeof__(poVar5))((ostream *)std__ostream__operator(poVar5,DAT_0048ea98));
   std____ostream_insert_char_std__char_traits_char(poVar5,"] cpusd time=",0xd);
-  t_end = now_ms();
+  t_end = now_us();
   uVar21 = __aeabi_uldivmod(t_end - t_start,1000);
   std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar21 >> 0x20),poVar5));
   glog_LogMessage_dtor((undefined4 *)(&log_msg));
@@ -20090,10 +20090,10 @@ void wait_first_laser(undefined4 *param_1)
   longlong t_end;
   undefined4 log_msg [3];
   
-  t_start = now_ms();
+  t_start = now_us();
   iVar2 = *(int *)param_1[1];
   while (iVar2 == 0) {
-    t_end = now_ms();
+    t_end = now_us();
     iVar2 = (int)((ulonglong)(t_end - t_start) >> 0x20);
     bVar3 = iVar2 == 0;
     if (iVar2 == 0) {
@@ -20151,12 +20151,12 @@ void Relocation_RRTBuildMapThread(void)
     bVar1 = true;
     while( true ) {
       DataMemoryBarrier(0x1b);
-      uVar6 = DAT_0048e548 & 1;
-      if (((DAT_0048e548 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0048e548), iVar2 != 0)) {
-        (*(undefined1 *)&DAT_0048e54c) = 1;
-        (*(uint *)&DAT_0048e550) = 1;
-        DAT_0048e54d = (undefined1)uVar6;
-        DAT_0048e558 = DAT_0048e54d;
+      uVar6 = g_state_control_guard & 1;
+      if (((g_state_control_guard & 1) == 0) && (iVar2 = __cxa_guard_acquire(&g_state_control_guard), iVar2 != 0)) {
+        (*(undefined1 *)&g_state_control) = 1;
+        (*(uint *)&g_state_control_state) = 1;
+        g_state_control_start_pending = (undefined1)uVar6;
+        DAT_0048e558 = g_state_control_start_pending;
         DAT_0048e55c = uVar6;
         DAT_0048e560 = uVar6;
         DAT_0048e564 = uVar6;
@@ -20164,13 +20164,13 @@ void Relocation_RRTBuildMapThread(void)
         DAT_0048e56c = uVar6;
         DAT_0048e570 = uVar6;
         DAT_0048e57c = uVar6;
-        DAT_0048e584 = uVar6;
-        DAT_0048e588 = uVar6;
-        DAT_0048e58d = DAT_0048e54d;
-        __cxa_guard_release(&DAT_0048e548);
-        __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
+        g_state_control_show_map = uVar6;
+        g_state_control_relocation_status = uVar6;
+        g_state_control_cal_state = g_state_control_start_pending;
+        __cxa_guard_release(&g_state_control_guard);
+        __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
       }
-      if (((*(uint *)&DAT_0048e550) & 0xfffffffb) != 3) break;
+      if (((*(uint *)&g_state_control_state) & 0xfffffffb) != 3) break;
       log_msg_2 = (__typeof__(log_msg_2))((void *)0x0);
       local_70 = (__typeof__(local_70))((void *)0x0);
       local_6c = 0;
@@ -21216,7 +21216,7 @@ int hoslam_update_room_area(float param_1,float param_2,float param_3,float para
   local_204 = param_2;
   local_200 = param_3;
   local_1fc = param_4;
-  t_start = now_ms();
+  t_start = now_us();
   uVar7 = param_12;
   if ((int)(param_12 << 0x1e) < 0) {
     local_210 = CONCAT44(PARTIAL4(local_210,4),(int)(*local_214 / fVar32));
@@ -21260,7 +21260,7 @@ LAB_0003cfe8:
       }
     }
     if ((int)(param_12 << 0x1b) < 0) {
-      t_end = now_ms();
+      t_end = now_us();
       mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)&DAT_0048e77c));
       if (*(code **)(*DAT_0048e634 + 0x28) == MapBuilder_vf10) {
         piVar13 = (__typeof__(piVar13))((int *)DAT_0048e634[0x70]);
@@ -21337,7 +21337,7 @@ LAB_0003d1a6:
                    (undefined4)(0xaf0));
       poVar9 = (__typeof__(poVar9))((ostream *)glog_LogMessage_stream((int)((int)puVar6)));
       std____ostream_insert_char_std__char_traits_char(poVar9,"clear area path obs time=",0x19);
-      t_now = now_ms();
+      t_now = now_us();
       uVar34 = __aeabi_uldivmod(t_now - t_end,1000);
       std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar34 >> 0x20),poVar9));
       goto LAB_0003c716;
@@ -21348,7 +21348,7 @@ joined_r0x0003d028:
     iVar5 = param_12 << 0x1b;
     param_12 = uVar7;
     if (iVar5 < 0) {
-      local_228 = now_ms();
+      local_228 = now_us();
       mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)&DAT_0048e77c));
       if (*(code **)(*DAT_0048e634 + 0x28) == MapBuilder_vf10) {
         piVar13 = (__typeof__(piVar13))((int *)DAT_0048e634[0x70]);
@@ -21432,19 +21432,19 @@ LAB_0003c6a6:
       poVar9 = (__typeof__(poVar9))((ostream *)glog_LogMessage_stream((int)((int)puVar6)));
       std____ostream_insert_char_std__char_traits_char(poVar9,"clear all map path obs time=",0x1c)
       ;
-      t_now = now_ms();
+      t_now = now_us();
       uVar34 = __aeabi_uldivmod(t_now - local_228,1000);
       std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar34 >> 0x20),poVar9));
 LAB_0003c716:
       glog_LogMessage_dtor((undefined4 *)(puVar6));
     }
   }
-  local_210 = now_ms();
+  local_210 = now_us();
   mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)&DAT_0048e77c));
-  local_228 = now_ms();
+  local_228 = now_us();
   iVar5 = build_map_with_manual(fVar32,(int)((int)&local_c0));
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_0048e77c);
-  t_end = now_ms();
+  t_end = now_us();
   if ((iVar5 != 0) && ((int)(param_12 << 0x17) < 0)) {
     container_copy_2d528((undefined4 *)((undefined4 *)local_7c),(int *)((int *)&local_c0));
     container_copy_2d528((undefined4 *)(local_70),(int *)(&local_b4));
@@ -21499,7 +21499,7 @@ LAB_0003c716:
       goto LAB_0003cec2;
     }
   }
-  t_now_2 = now_ms();
+  t_now_2 = now_us();
   if (iVar5 != 0) {
     if ((int)(param_12 << 0xf) < 0) {
       topo_graph = (__typeof__(topo_graph))((pthread_mutex_t *)TopoGraph_instance());
@@ -21800,7 +21800,7 @@ LAB_0003c716:
       }
     }
   }
-  local_248 = now_ms();
+  local_248 = now_us();
   glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),(undefined4)(0xb5c))
   ;
@@ -21927,7 +21927,7 @@ void FillArea(float *param_1,int param_2,int param_3,int param_4)
   }
   local_b0 = (__typeof__(local_b0))(param_1);
   local_a4 = param_3;
-  t_start = now_ms();
+  t_start = now_us();
   mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)&DAT_0048e77c));
   if (*(code **)(*DAT_0048e634 + 0x28) == MapBuilder_vf10) {
     piVar6 = (__typeof__(piVar6))((int *)DAT_0048e634[0x70]);
@@ -22086,7 +22086,7 @@ LAB_0003d9da:
   ;
   log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)puVar4)));
   std____ostream_insert_char_std__char_traits_char(log_stream,"FillArea time=",0xe);
-  t_end = now_ms();
+  t_end = now_us();
   uVar17 = __aeabi_uldivmod(t_end - t_start,1000);
   std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar17 >> 0x20),log_stream));
   glog_LogMessage_dtor((undefined4 *)(puVar4));
@@ -22418,7 +22418,7 @@ LAB_0003df1a:
       local_50 = (__typeof__(local_50))((uint *)0x0);
       local_4c = (__typeof__(local_4c))((uint *)0x0);
       local_174 = (__typeof__(local_174))(p_Var6);
-      uVar34 = now_ms();
+      uVar34 = now_us();
       local_48 = __aeabi_uldivmod(uVar34,1000);
       local_40 = 0;
       if (*(char *)(iVar11 + 0x54) == '\0') {
@@ -22442,7 +22442,7 @@ LAB_0003df1a:
         }
         local_50 = (__typeof__(local_50))(local_50 + 6);
       }
-      uVar34 = now_ms();
+      uVar34 = now_us();
       local_180 = __aeabi_uldivmod(uVar34,1000);
       local_170 = (uint)(double *)local_48;
       iStack_16c = PARTIAL4(local_48,4);
@@ -22577,7 +22577,7 @@ LAB_0003e406:
           }
           local_50 = (__typeof__(local_50))(local_50 + 6);
         }
-        uVar34 = now_ms();
+        uVar34 = now_us();
         uVar34 = __aeabi_uldivmod(uVar34,1000);
         local_160 = (__typeof__(local_160))((double *)local_48);
         uStack_15c = PARTIAL4(local_48,4);
@@ -22618,7 +22618,7 @@ LAB_0003e406:
           }
           local_50 = (__typeof__(local_50))(local_50 + 6);
         }
-        uVar34 = now_ms();
+        uVar34 = now_us();
         uVar34 = __aeabi_uldivmod(uVar34,1000);
         local_13c = ((int)uVar34 - (int)(double *)local_48) - (int)local_40;
         if (local_5c == local_58) {
@@ -22859,12 +22859,12 @@ void debug_helper_thread(_Rb_tree_node_base *param_1,int *param_2,int param_3)
     do {
       if (param_2 != (int *)0x0 || param_3 != 0) {
         DataMemoryBarrier(0x1b);
-        uVar4 = DAT_0048e548 & 1;
-        if (((DAT_0048e548 & 1) == 0) && (iVar1 = __cxa_guard_acquire(&DAT_0048e548), iVar1 != 0)) {
-          (*(undefined1 *)&DAT_0048e54c) = 1;
-          DAT_0048e550 = 1;
-          DAT_0048e54d = (undefined1)uVar4;
-          DAT_0048e558 = DAT_0048e54d;
+        uVar4 = g_state_control_guard & 1;
+        if (((g_state_control_guard & 1) == 0) && (iVar1 = __cxa_guard_acquire(&g_state_control_guard), iVar1 != 0)) {
+          (*(undefined1 *)&g_state_control) = 1;
+          g_state_control_state = 1;
+          g_state_control_start_pending = (undefined1)uVar4;
+          DAT_0048e558 = g_state_control_start_pending;
           DAT_0048e55c = uVar4;
           DAT_0048e560 = uVar4;
           DAT_0048e564 = uVar4;
@@ -22872,15 +22872,15 @@ void debug_helper_thread(_Rb_tree_node_base *param_1,int *param_2,int param_3)
           DAT_0048e56c = uVar4;
           DAT_0048e570 = uVar4;
           DAT_0048e57c = uVar4;
-          DAT_0048e584 = uVar4;
-          DAT_0048e588 = uVar4;
-          DAT_0048e58d = DAT_0048e54d;
-          __cxa_guard_release(&DAT_0048e548);
-          __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
-          iVar1 = StateControl_is_state_1_2_or_4((int)((int)&DAT_0048e54c));
+          g_state_control_show_map = uVar4;
+          g_state_control_relocation_status = uVar4;
+          g_state_control_cal_state = g_state_control_start_pending;
+          __cxa_guard_release(&g_state_control_guard);
+          __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
+          iVar1 = StateControl_is_stopped((int)((int)&g_state_control));
         }
         else {
-          iVar1 = StateControl_is_state_1_2_or_4((int)((int)&DAT_0048e54c));
+          iVar1 = StateControl_is_stopped((int)((int)&g_state_control));
         }
         if (iVar1 == 0) {
           iVar1 = pthread_mutex_lock((pthread_mutex_t *)&DAT_0048e77c);
@@ -23190,7 +23190,7 @@ undefined4 imu_pose_predict(double *param_1,double *param_2,longlong *param_3)
   local_174 = (uint)DAT_00468ae0 | (uint)local_148;
   if (local_174 != 0) {
     local_144 = (__typeof__(local_144))((pthread_mutex_t *)&DAT_0048e5d4);
-    lVar38 = now_ms();
+    lVar38 = now_us();
     pcVar18 = (__typeof__(pcVar18))(local_168);
     log_msg_6 = (__typeof__(log_msg_6))(local_280);
     do {
@@ -23274,7 +23274,7 @@ LAB_0003f0a0:
         if (iVar4 != -1) break;
         piVar7 = (__typeof__(piVar7))(__errno_location());
       } while (*piVar7 == 4);
-      t_start = now_ms();
+      t_start = now_us();
       iVar4 = (int)((ulonglong)(t_start - lVar38) >> 0x20);
       bVar26 = iVar4 == 0;
       if (iVar4 == 0) {
@@ -25451,7 +25451,7 @@ LAB_00040ab8:
   local_58a8 = (__typeof__(local_58a8))((string *)(local_5990 + -0x30));
   local_38ac = 0x2a741;
   local_38b0 = 0x26615;
-  hoslam_main_helper_16((undefined4 *)((undefined4 *)local_5894),(undefined4 *)(local_5898),(int)(2));
+  std_function_manager_26614((undefined4 *)((undefined4 *)local_5894),(undefined4 *)(local_5898),(int)(2));
   fVar38 = *(float *)(psVar47 + 4);
   *(float *)local_58a8 = *(float *)psVar47;
   *(float *)(local_58a8 + 4) = fVar38;
@@ -25604,7 +25604,7 @@ LAB_00040ab8:
   }
   piVar48 = (__typeof__(piVar48))(local_588c);
   lVar88 = (**(code **)(*(int *)*local_588c + 0x10))();
-  local_58a0 = now_ms();
+  local_58a0 = now_us();
   ppuVar4 = (__typeof__(ppuVar4))(local_58b8);
   local_58a0 = local_58a0 + 1000000;
   p_Var68 = (__typeof__(p_Var68))((_Rb_tree_node_base *)(log_msg_4 + -6));
@@ -26725,7 +26725,7 @@ LAB_00042692:
       *(undefined4 *)(local_58dc + -0x7c) = 0;
       container_dtor_27eb0();
       puVar13 = (__typeof__(puVar13))(StateControl_instance());
-      StateControl_set_pending((undefined1 *)(puVar13));
+      StateControl_set_done((undefined1 *)(puVar13));
       puVar18 = (__typeof__(puVar18))(MapData_instance());
       Relocation_ResetMemoryAllInfo((int)((int)puVar18));
       mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)&DAT_0048e9d0));
@@ -26917,7 +26917,7 @@ LAB_00042692:
         poVar15 = (__typeof__(poVar15))((ostream *)glog_LogMessage_stream((int)((int)log_msg_8)));
         std____ostream_insert_char_std__char_traits_char(poVar15,"imu_time_sync_reset",0x13);
         glog_LogMessage_dtor((undefined4 *)(log_msg_8));
-        local_58b0 = now_ms();
+        local_58b0 = now_us();
         mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)&DAT_0048e77c));
         if (DAT_0048e634 != (int *)0x0) {
           local_5964 = (__typeof__(local_5964))((code *)local_58b8[0x317]);
@@ -27016,7 +27016,7 @@ LAB_00046e3e:
         if (local_5890 != (undefined1 *)0x0) {
           pthread_mutex_unlock((pthread_mutex_t *)&DAT_0048e77c);
         }
-        lVar88 = now_ms();
+        lVar88 = now_us();
         puVar17 = (__typeof__(puVar17))((undefined4 *)((int)local_58a0 + -0x2c));
         glog_LogMessage_ctor((undefined4 *)(puVar17),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),
@@ -27043,7 +27043,7 @@ LAB_00046e3e:
         DAT_0048e764 = 0;
         puVar13 = (__typeof__(puVar13))(StateControl_instance());
         puVar13[0xd] = 0;
-        local_59b0 = now_ms();
+        local_59b0 = now_us();
         local_58e4 = (__typeof__(local_58e4))((pthread_mutex_t *)0x3);
       }
       else if (ppVar72 == (pthread_mutex_t *)0x4) {
@@ -27058,7 +27058,7 @@ LAB_00046e3e:
       goto LAB_00042fdc;
     }
     pbVar63 = (__typeof__(pbVar63))(StateControl_instance());
-    bVar9 = StateControl_is_idle((byte *)(pbVar63));
+    bVar9 = StateControl_is_not_done((byte *)(pbVar63));
   } while (bVar9 != 0);
   puVar17 = (__typeof__(puVar17))((undefined4 *)((int)local_58a0 + -0x3c));
   glog_LogMessage_ctor((undefined4 *)(puVar17),
@@ -27069,7 +27069,7 @@ LAB_00046e3e:
   glog_LogMessage_dtor((undefined4 *)(puVar17));
   piVar48 = (__typeof__(piVar48))(local_588c);
   *(undefined4 *)(*local_588c + 4) = 3;
-  local_59a8 = now_ms();
+  local_59a8 = now_us();
   enable_imu((undefined1)(1));
   (**(code **)(*(int *)*piVar48 + 8))();
   (**(code **)(*DAT_0048eb34 + 0x38))();
@@ -27436,7 +27436,7 @@ LAB_0004348a:
     goto LAB_00042692;
   }
   if (cVar7 != '\0') goto LAB_0004348a;
-  t_start = now_ms();
+  t_start = now_us();
   iVar46 = 10;
   if (local_5890 == (undefined1 *)0x0) {
     ppVar65 = (__typeof__(ppVar65))((pthread_mutex_t *)&SUB_0000000a);
@@ -27492,7 +27492,7 @@ LAB_0004365e:
     } while (iVar46 != 0);
   }
   puVar13 = (__typeof__(puVar13))(StateControl_instance());
-  iVar46 = StateControl_is_state_1_2_or_4((int)((int)puVar13));
+  iVar46 = StateControl_is_stopped((int)((int)puVar13));
   if (iVar46 == 0) {
     puVar17 = (__typeof__(puVar17))((undefined4 *)((int)local_58a0 + -0x1c));
     glog_LogMessage_ctor((undefined4 *)(puVar17),
@@ -27502,11 +27502,11 @@ LAB_0004365e:
     std__operator(poVar15,"get ranges failed.\n");
     glog_LogMessage_dtor((undefined4 *)(puVar17));
   }
-  lVar88 = now_ms();
+  lVar88 = now_us();
   puVar18 = (__typeof__(puVar18))((undefined1 *)((uint)lVar88 - (uint)local_59a8));
   uVar14 = (int)((ulonglong)lVar88 >> 0x20) - PARTIAL4(local_59a8,4);
   uVar1 = (uint)((uint)lVar88 < (uint)local_59a8);
-  lVar88 = now_ms();
+  lVar88 = now_us();
   puVar54 = (__typeof__(puVar54))((undefined1 *)((uint)lVar88 - (uint)local_59b0));
   uVar73 = (int)((ulonglong)lVar88 >> 0x20) - PARTIAL4(local_59b0,4);
   uVar24 = (uint)((uint)lVar88 < (uint)local_59b0);
@@ -27517,7 +27517,7 @@ LAB_0004365e:
   if (ppVar72 == (pthread_mutex_t *)&DAT_00000005 && !bVar6) {
     if (DAT_0048e7c9 == '\0') {
       DAT_0048e7c9 = '\x01';
-      lVar88 = now_ms();
+      lVar88 = now_us();
       DAT_0048e854 = (undefined4)((ulonglong)lVar88 >> 0x20);
       DAT_0048e850 = (undefined4)lVar88;
       glog_LogMessage_ctor((undefined4 *)(log_msg_14),
@@ -27530,7 +27530,7 @@ LAB_0004365e:
     else {
       piVar48 = (__typeof__(piVar48))((int *)*local_58d4);
       iVar10 = *local_588c;
-      lVar88 = now_ms();
+      lVar88 = now_us();
       ppVar65 = (__typeof__(ppVar65))((pthread_mutex_t *)&((pthread_mutex_t *)0x0)->__data);
       lVar88 = lVar88 - CONCAT44(DAT_0048e854,DAT_0048e850);
       iVar46 = (int)((ulonglong)lVar88 >> 0x20);
@@ -27559,7 +27559,7 @@ LAB_0004365e:
   if (ppVar72 == (pthread_mutex_t *)0x3 && !bVar6) {
     if (DAT_0048e818 == '\0') {
       DAT_0048e818 = '\x01';
-      lVar88 = now_ms();
+      lVar88 = now_us();
       DAT_0048e834 = (undefined4)((ulonglong)lVar88 >> 0x20);
       DAT_0048e830 = (undefined4)lVar88;
       glog_LogMessage_ctor((undefined4 *)(log_msg_16),
@@ -27572,7 +27572,7 @@ LAB_0004365e:
     else {
       piVar48 = (__typeof__(piVar48))((int *)*local_58d4);
       iVar10 = *local_588c;
-      lVar88 = now_ms();
+      lVar88 = now_us();
       lVar88 = lVar88 - CONCAT44(DAT_0048e834,DAT_0048e830);
       iVar46 = (int)((ulonglong)lVar88 >> 0x20);
       bVar6 = iVar46 == 0;
@@ -27604,7 +27604,7 @@ LAB_0004365e:
   memset(local_5978 + 0x14,0,0x5a0);
   ppiVar5 = (__typeof__(ppiVar5))(local_5898);
   local_5898[0x171] = (__typeof__(local_5898[0x171]))((int *)0x0);
-  lVar88 = now_ms();
+  lVar88 = now_us();
   bVar6 = false;
   *(longlong *)ppiVar5 = lVar88 + -300000;
   lVar88 = CONCAT44(DAT_0048e854,DAT_0048e850);
@@ -27640,7 +27640,7 @@ LAB_0004336c:
     enable_imu((undefined1)(1));
     goto LAB_00042692;
   }
-  local_58b0 = now_ms();
+  local_58b0 = now_us();
   if (bVar6) {
     local_58c0 = CONCAT44(PARTIAL4(local_58c0,4),*local_58b4);
     local_58c8 = CONCAT44(PARTIAL4(local_58c8,4),*local_58d4);
@@ -27655,7 +27655,7 @@ LAB_0004336c:
       puVar18 = (__typeof__(puVar18))(MapData_instance());
       Relocation_setRelocationReconstructionMapFlag((int)((int)puVar18),(undefined1)(0));
       puVar13 = (__typeof__(puVar13))(StateControl_instance());
-      bVar6 = StateControl_state_is_2_or_4((int)((int)puVar13));
+      bVar6 = StateControl_relocation_finished((int)((int)puVar13));
       if (bVar6) {
         puVar18 = (__typeof__(puVar18))(MapData_instance());
         Relocation_sack_map((int)((int)puVar18),(int)(1));
@@ -27682,7 +27682,7 @@ LAB_0004336c:
       poVar15 = (__typeof__(poVar15))((ostream *)glog_LogMessage_stream((int)((int)log_msg_19)));
       std__operator(poVar15,"relocation: laser ready");
       glog_LogMessage_dtor((undefined4 *)(log_msg_19));
-      local_58d0 = now_ms();
+      local_58d0 = now_us();
       hoslam_locked_accessor_48dfc((int)(10));
       glog_LogMessage_ctor((undefined4 *)(log_msg_20),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),
@@ -27740,7 +27740,7 @@ LAB_00046d3e:
 LAB_00046d90:
         glog_LogMessage_dtor((undefined4 *)(puVar17));
         puVar13 = (__typeof__(puVar13))(StateControl_instance());
-        StateControl_set_state((int)((int)puVar13),(undefined4)(iVar10));
+        StateControl_set_relocation_status((int)((int)puVar13),(undefined4)(iVar10));
       }
       else if (uVar14 == 3) {
         puVar18 = (__typeof__(puVar18))(MapData_instance());
@@ -27811,7 +27811,7 @@ LAB_000484c8:
         std__ostream__operator(poVar15,iVar10);
         glog_LogMessage_dtor((undefined4 *)(log_msg_22));
         puVar13 = (__typeof__(puVar13))(StateControl_instance());
-        StateControl_set_state((int)((int)puVar13),(undefined4)(2));
+        StateControl_set_relocation_status((int)((int)puVar13),(undefined4)(2));
       }
       else if (uVar14 == 4) {
         puVar18 = (__typeof__(puVar18))(MapData_instance());
@@ -27841,10 +27841,10 @@ LAB_000484c8:
         std__endl_char_std__char_traits_char(poVar15);
         glog_LogMessage_dtor((undefined4 *)(log_msg_23));
         puVar13 = (__typeof__(puVar13))(StateControl_instance());
-        StateControl_set_state((int)((int)puVar13),(undefined4)(iVar10));
+        StateControl_set_relocation_status((int)((int)puVar13),(undefined4)(iVar10));
         container_dtor_2aa44((undefined4 *)(piVar76));
       }
-      lVar88 = now_ms();
+      lVar88 = now_us();
       iVar10 = (int)((ulonglong)(lVar88 - local_58d0) >> 0x20);
       bVar6 = iVar10 == 0;
       if (iVar10 == 0) {
@@ -28042,10 +28042,10 @@ LAB_0004440a:
     std__endl_char_std__char_traits_char(poVar15);
     glog_LogMessage_dtor((undefined4 *)(log_msg_29));
   }
-  local_58c0 = now_ms();
+  local_58c0 = now_us();
   puVar18 = (__typeof__(puVar18))(MapData_instance());
   cVar7 = Relocation_get_field_0xe28((int)((int)puVar18));
-  lVar88 = now_ms();
+  lVar88 = now_us();
   puVar13 = (__typeof__(puVar13))(local_5920);
   if (cVar7 == '\0') {
     (*(undefined1 *)&DAT_0048e7e9) = 1;
@@ -28083,7 +28083,7 @@ LAB_0004440a:
     }
     local_59b8 = 0;
   }
-  local_58c8 = now_ms();
+  local_58c8 = now_us();
   local_5958 = (__typeof__(local_5958))(auStack_56e8);
   glog_LogMessage_ctor((undefined4 *)(log_msg_30),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),(undefined4)(0x1773)
@@ -28216,7 +28216,7 @@ LAB_0004495a:
   if (local_5890 != (undefined1 *)0x0) {
     pthread_mutex_unlock((pthread_mutex_t *)(iVar46 + 0x7c));
   }
-  t_end = now_ms();
+  t_end = now_us();
   puVar13 = (__typeof__(puVar13))(local_5978 + 0x88);
   iVar46 = local_58e8;
   iVar10 = local_58e8;
@@ -28266,7 +28266,7 @@ LAB_0004495a:
     std__ostream___M_insert_double(0.03999999910593033);
     glog_LogMessage_dtor((undefined4 *)(puVar17));
     if (DAT_0048e7e4 == '\0') {
-      lVar88 = now_ms();
+      lVar88 = now_us();
       DAT_0048e9cc = (undefined4)((ulonglong)lVar88 >> 0x20);
       DAT_0048e9c8 = (undefined4)lVar88;
       puVar17 = (__typeof__(puVar17))((undefined4 *)(local_5958 + -0x54));
@@ -28278,7 +28278,7 @@ LAB_0004495a:
       std__operator(poVar15,"laser_covering_timer start!");
     }
     else {
-      lVar87 = now_ms();
+      lVar87 = now_us();
       lVar88 = CONCAT44(DAT_0048e9cc,DAT_0048e9c8);
       iVar46 = (int)((ulonglong)(lVar87 - lVar88) >> 0x20);
       bVar6 = iVar46 == 0;
@@ -28300,7 +28300,7 @@ LAB_0004495a:
   }
   else {
     DAT_0048e7e4 = '\0';
-    lVar88 = now_ms();
+    lVar88 = now_us();
   }
 LAB_00044b54:
   piVar48 = (__typeof__(piVar48))(local_5984);
@@ -28462,7 +28462,7 @@ LAB_00044b54:
                       (uint)CARRY4((int)pdVar19 * 5,(int)pdVar19 * 5)));
   iVar10 = piVar48[-6];
   iVar71 = piVar48[-5];
-  t_now = now_ms();
+  t_now = now_us();
   hoslam_main_helper_11();
   iVar46 = imu_pose_predict((double *)(pdVar19),(double *)(pdVar44),(longlong *)((longlong *)local_591c));
   if (iVar46 != 0) {
@@ -28474,7 +28474,7 @@ LAB_00044b54:
     std__operator(poVar15,"may be kidnapped.");
     glog_LogMessage_dtor((undefined4 *)(puVar17));
   }
-  t_now_2 = now_ms();
+  t_now_2 = now_us();
   mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)&DAT_0048eb38));
   puVar17 = (__typeof__(puVar17))(local_5950);
   uVar28 = *(undefined4 *)local_59ec;
@@ -28694,7 +28694,7 @@ LAB_00044b54:
   std____ostream_insert_char_std__char_traits_char(poVar15,"node_id=",8);
   std__ostream__operator(poVar15,BITCAST(int, fVar23));
   glog_LogMessage_dtor((undefined4 *)(puVar17));
-  t_now_3 = now_ms();
+  t_now_3 = now_us();
   puVar17 = (__typeof__(puVar17))(local_58a4);
   local_59f0 = (__typeof__(local_59f0))(local_4998);
   piVar48 = (__typeof__(piVar48))(local_58a4 + -7);
@@ -28714,7 +28714,7 @@ LAB_00044b54:
   dVar82 = *(double *)(psVar47 + 0x10);
   local_5a20 = *(double *)((int)local_592c + 0x88);
   dVar86 = *(double *)((int)local_592c + 0x80);
-  t_now_4 = now_ms();
+  t_now_4 = now_us();
   iVar46 = (*(int *)&DAT_0048e740);
   uVar14 = (*(int *)&DAT_0048e744) - (*(int *)&DAT_0048e740) >> 4;
   if (uVar14 < 10) {
@@ -28961,7 +28961,7 @@ LAB_000474c8:
       iVar46 = 0;
       pvVar55 = (__typeof__(pvVar55))((void *)0x0);
     }
-    lVar88 = now_ms();
+    lVar88 = now_us();
     glog_LogMessage_ctor((undefined4 *)(log_msg_32),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/hoslam_sdk_main.cc"),
                  (undefined4)(0x1265));
@@ -29010,7 +29010,7 @@ LAB_000474c8:
     }
     container_dtor_32354((undefined4)(auStack_5390),(void *)(local_5388));
   }
-  local_58c0 = now_ms();
+  local_58c0 = now_us();
   puVar17 = (__typeof__(puVar17))(local_58a4);
   uVar73 = iVar46 - (int)pvVar55;
   piVar48 = (__typeof__(piVar48))(singleton_instance_2a9a8());
@@ -29040,7 +29040,7 @@ LAB_000474c8:
   if ((void *)*piVar76 != (void *)0x0) {
     operator_delete((void *)*piVar76);
   }
-  local_58c8 = now_ms();
+  local_58c8 = now_us();
   psVar47 = (__typeof__(psVar47))(local_5894);
   ppVar65 = (__typeof__(ppVar65))(local_592c);
   if (*local_58d4 != 0) {
@@ -29059,15 +29059,15 @@ LAB_000474c8:
       (**(code **)(*(int *)*local_58d4 + 0x1c))((int *)*local_58d4,log_msg_3);
     }
   }
-  local_58d0 = now_ms();
+  local_58d0 = now_us();
   if (*local_59f4 != 0) {
     AdebugHelper_send_position((undefined4)(local_5a08),local_5a0c,local_59c8);
   }
   local_597c = (float)*(double *)((int)local_592c + 0x88);
   fVar64 = (float)*(double *)((int)local_592c + 0x80);
-  local_58f0 = now_ms();
+  local_58f0 = now_us();
   hoslam_main_helper_5((int)((int)local_5898),(int *)((int *)0x0));
-  local_58f8 = now_ms();
+  local_58f8 = now_us();
   pfVar50 = (__typeof__(pfVar50))(local_59f0);
   piVar48 = (__typeof__(piVar48))((int *)*local_58d4);
   if (piVar48 == (int *)0x0) goto LAB_00045762;
@@ -29307,7 +29307,7 @@ LAB_00046ccc:
   std__ostream___M_insert_double((double)BITCAST(float, (*(uint **)&DAT_0048e9b8)));
   glog_LogMessage_dtor((undefined4 *)((undefined4 *)p_Var68));
 LAB_00045762:
-  local_58b0 = now_ms();
+  local_58b0 = now_us();
   if (local_5954 == (float)local_5910) {
     puVar18 = (__typeof__(puVar18))(CommVSLAM_instance());
     fVar38 = *(float *)(puVar18 + 0x1148);
@@ -29430,11 +29430,11 @@ LAB_0004584e:
       pthread_mutex_unlock((pthread_mutex_t *)&DAT_0048e9d0);
     }
   }
-  lVar88 = now_ms();
+  lVar88 = now_us();
   puVar13 = (__typeof__(puVar13))(StateControl_instance());
-  StateControl_finish_pending_pause((int)((int)puVar13));
-  local_5900 = now_ms();
-  lVar87 = now_ms();
+  StateControl_finish_start((int)((int)puVar13));
+  local_5900 = now_us();
+  lVar87 = now_us();
   p_Var68 = (__typeof__(p_Var68))(local_5914 + -0x34);
   *local_5a2c = *local_5a2c + 1;
   glog_LogMessage_ctor((undefined4 *)((undefined4 *)p_Var68),
@@ -29579,12 +29579,12 @@ LAB_0004330e:
   poVar15 = (__typeof__(poVar15))((ostream *)glog_LogMessage_stream((int)((int)puVar17)));
   std__operator(poVar15,"get ranges ok");
   glog_LogMessage_dtor((undefined4 *)(puVar17));
-  lVar88 = now_ms();
+  lVar88 = now_us();
   DAT_0048e834 = (undefined4)((ulonglong)lVar88 >> 0x20);
   DAT_0048e830 = (undefined4)lVar88;
   DAT_0048e818 = '\0';
   DAT_0048e7c9 = '\0';
-  lVar88 = now_ms();
+  lVar88 = now_us();
   bVar6 = true;
   goto LAB_0004336c;
 LAB_00045f22:

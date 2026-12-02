@@ -68,7 +68,7 @@ void Relo380_relocation_helper_7(undefined4 param_1)
   undefined1 *state_control;
   
   state_control = (__typeof__(state_control))(StateControl_instance());
-  StateControl_set_state((int)((int)state_control),(undefined4)(param_1));
+  StateControl_set_relocation_status((int)((int)state_control),(undefined4)(param_1));
   return;
 }
 
@@ -7707,8 +7707,8 @@ void log_laser_fobs_dir(float param_1,byte param_2)
   return;
 }
 
-// ---- CommVSLAM_vf44_helper @ 0x1f38f0 [unattributed]
-void CommVSLAM_vf44_helper(void *param_1)
+// ---- CommVSLAM_send_rapid_dir_ranges_helper @ 0x1f38f0 [unattributed]
+void CommVSLAM_send_rapid_dir_ranges_helper(void *param_1)
 
 {
   memcpy(&DAT_004d58dc,param_1,0x40);
@@ -8437,13 +8437,13 @@ void tiny_leaf_1f4d14(undefined2 *param_1,undefined2 *param_2)
   return;
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_8 @ 0x1f4d4c [unattributed]
-void Comm_vslam_GetRRTGoal_helper_8(short param_1,short param_2)
+// ---- eslam_set_sensor_frame_shorts @ 0x1f4d4c [unattributed]
+void eslam_set_sensor_frame_shorts(short param_1,short param_2)
 
 {
   (*(short *)&DAT_004d5b72) = param_1;
   (*(short *)&DAT_004d5ba6) = param_2;
-  Comm_vslam_GetRRTGoal_helper_11((undefined2)(param_1),(undefined2)(param_2));
+  eslam_set_shorts_and_signs((undefined2)(param_1),(undefined2)(param_2));
   return;
 }
 

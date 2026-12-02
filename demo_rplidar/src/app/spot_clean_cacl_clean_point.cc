@@ -9003,7 +9003,7 @@ byte CleanPoint_target_pose_in_region(float param_1,undefined4 param_2,int param
   int local_74;
   float local_70;
   
-  t_start = now_ms();
+  t_start = now_us();
   fVar21 = BITCAST(float, grid_world_to_cell_checked(0.0,(undefined4)(param_3),(int)((int)param_4),(float *)(param_5)));
   local_e0 = fVar21;
   local_d0 = BITCAST(float, in_d0);
@@ -9237,7 +9237,7 @@ LAB_00057670:
   glog_LogMessage_dtor((undefined4 *)(log_msg));
   fVar31 = robot_cfg_width_mm();
   CleanPoint_collect_region_cells((undefined4)(param_3),(int *)((int *)&local_a0),(int)(iVar32),(undefined4)(iVar22),(float *)(&local_110),(undefined4)((int)((fVar31 / 2000.0) / fVar33)));
-  t_end = now_ms();
+  t_end = now_us();
   glog_LogMessage_ctor((undefined4 *)(&log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/spot_clean_cacl_clean_point.cc")
                ,(undefined4)(0xb4b));
@@ -12189,7 +12189,7 @@ LAB_0005a0ac:
   }
   local_198 = local_198 - local_198;
   local_194 = local_194 - local_194;
-  t_start = now_ms();
+  t_start = now_us();
   CleanPoint_fill_pose((undefined4)(self),(int)((int)local_3f4),(undefined4 *)(&local_2b8));
   local_340 = -1.0;
   local_33c = -1.0;
@@ -12264,7 +12264,7 @@ LAB_0005a4e0:
   CleanPoint_extract_segments((int)(self),(int)((int)local_3f4),(int)((int)param_2),(float *)(local_3e0),(float *)(param_5),(undefined1)(param_10));
   CleanPoint_extract_segments_2((undefined4)(self),(int)((int)&local_f8),(undefined4)(iVar18),(undefined4)(iVar19),(float *)(local_3cc),(undefined1)(0x40));
   grid_mark_line((undefined4)(self),(int)((int)local_3f4),(int)((int)param_7));
-  t_end = now_ms();
+  t_end = now_us();
   local_2ac = (__typeof__(local_2ac))((float *)0x0);
   local_2a8 = (__typeof__(local_2a8))((float *)0x0);
   local_2a4 = 0;
@@ -12357,7 +12357,7 @@ LAB_0005a6d0:
     }
   }
   else {
-    t_now = now_ms();
+    t_now = now_us();
     pfVar30 = (__typeof__(pfVar30))((float *)0x0);
     local_2a0 = (__typeof__(local_2a0))((int *)0x0);
     local_29c = (__typeof__(local_29c))((int *)0x0);
@@ -12866,7 +12866,7 @@ joined_r0x0005ab70:
         } while (puVar33 != puVar35);
       }
     }
-    t_now_2 = now_ms();
+    t_now_2 = now_us();
     puVar34 = (__typeof__(puVar34))((undefined4 *)param_3[1]);
     puVar33 = (__typeof__(puVar33))((undefined4 *)*param_3);
     for (puVar35 = (undefined4 *)(puVar33); puVar35 != puVar34; puVar35 = (undefined4 *)(puVar35 + 3)) {
@@ -13298,7 +13298,7 @@ LAB_0005bd70:
     copy_pose_pair((undefined4 *)(&local_204),(undefined4 *)(&local_148));
     container_dtor_26aac((undefined4 *)(&local_148));
     container_dtor_26aac((undefined4 *)(local_3f0));
-    t_now_3 = now_ms();
+    t_now_3 = now_us();
     local_318 = *param_6;
     local_314 = param_6[1];
     local_168 = (__typeof__(local_168))((void *)0x0);
@@ -13313,7 +13313,7 @@ LAB_0005bd70:
     local_150 = (__typeof__(local_150))((undefined4 *)0x0);
     local_14c = 0.0;
     vector_scan_line_assign((undefined4 *)(&local_1ec),(undefined4 *)(&local_204));
-    t_now_4 = now_ms();
+    t_now_4 = now_us();
     local_3cc = (__typeof__(local_3cc))((float *)((int)local_20c - (int)local_210));
     if (((int)local_3cc >> 2) * -0x55555555 != 0) {
       do {
@@ -13788,7 +13788,7 @@ LAB_0005c6a8:
     }
     vector_scan_line_copy((undefined4 *)((undefined4 *)(self + 0x28)),(undefined4 *)(&local_288));
     vector_scan_line_copy((undefined4 *)((undefined4 *)(self + 0x34)),(undefined4 *)(&local_27c));
-    t_now_5 = now_ms();
+    t_now_5 = now_us();
     glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/spot_clean_cacl_clean_point.cc")
                  ,(undefined4)(0xa6b));

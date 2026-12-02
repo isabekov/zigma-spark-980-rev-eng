@@ -65,7 +65,7 @@ done and the decisions taken).
   original `hoslam/cartographer/src/1.0/app/` source tree. Examples: lidar drivers, docking,
   room segmentation, region cleaning, DWA/RRT/GVD planning, relocation, map files, RPC,
   `mini_eslam`.
-- **Readable names:** 4,526 of the 4,989 unnamed (`FUN_`) functions (91%) have names
+- **Readable names:** 4,528 of the 4,989 unnamed (`FUN_`) functions (91%) have names
   inferred from log strings, library structure, the call graph and the code itself. Local
   variables get pattern-based names (`self`, `log_msg`, `t_start`). The machine code is
   unchanged, and the method and confidence levels are documented in

@@ -392,7 +392,7 @@ LAB_0015fe28:
   }
   std__ostream__put('0');
   std__ostream__flush();
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(self + 0x32d6) = t_start;
   return (undefined4 *)(self);
 }
@@ -433,7 +433,7 @@ void LaserLD08_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,unde
   param_2[7] = 0x3e23d70a;
   param_2[8] = 0x40c00000;
   param_2[6] = 0xbc8efa35;
-  t_start = now_ms();
+  t_start = now_us();
   lVar9 = (t_start - *(longlong *)(self + 0xcb58)) + -0x23668;
   iVar5 = (int)((ulonglong)lVar9 >> 0x20);
   bVar6 = iVar5 == 0;
@@ -452,7 +452,7 @@ void LaserLD08_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,unde
   if (*(int *)(self + 0xcb14) != 0) {
     (**(code **)(self + 0xcb18))(self + 0xcb0c,param_2);
   }
-  now_ms();
+  now_us();
   iVar5 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x7c));
   if (iVar5 == 0) {
     p_Var2 = (__typeof__(p_Var2))(operator_new(0x1c30));
@@ -460,7 +460,7 @@ void LaserLD08_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,unde
     std____detail___List_node_base___M_hook(p_Var2);
     *(int *)(self + 0x78) = *(int *)(self + 0x78) + 1;
     pthread_mutex_unlock((pthread_mutex_t *)(self + 0x7c));
-    now_ms();
+    now_us();
     iVar5 = pthread_mutex_lock((pthread_mutex_t *)(self + 0xcb3c));
     if (iVar5 == 0) {
       __dest = (__typeof__(__dest))(*(void **)(self + 0xcb34));
@@ -495,14 +495,14 @@ void LaserLD08_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,unde
         }
       }
       pthread_mutex_unlock((pthread_mutex_t *)(self + 0xcb3c));
-      now_ms();
+      now_us();
       *(int *)(self + 0x68) = *(int *)(self + 0x68) + 1;
       if (*(int *)(self + 100) == 0 && *(int *)(self + 0x60) == 0) {
-        lVar9 = now_ms();
+        lVar9 = now_us();
         *(longlong *)(self + 0x60) = lVar9;
       }
       else {
-        lVar9 = now_ms();
+        lVar9 = now_us();
         lVar9 = lVar9 - *(longlong *)(self + 0x60);
         iVar5 = (int)((ulonglong)lVar9 >> 0x20);
         bVar6 = iVar5 == 0;
@@ -517,14 +517,14 @@ void LaserLD08_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,unde
           std____ostream_insert_char_std__char_traits_char(poVar1,"laser running with ",0x13);
           dVar7 = BITCAST(double, VCVT_U32_TO_F64
                                     (*(undefined4 *)(self + 0x68),(byte)(in_fpscr >> 0x16) & 3));
-          lVar9 = now_ms();
+          lVar9 = now_us();
           uVar10 = __aeabi_ul2d(lVar9 - *(longlong *)(self + 0x60));
           poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double
                              ((dVar7 * 1000000.0) /
                               BITCAST(double, ((uVar10 & 0xffffffff00000000) + (uVar10 & 0xffffffff)))));
           std____ostream_insert_char_std__char_traits_char(poVar1,"fps\n",4);
           glog_LogMessage_dtor((undefined4 *)(log_msg));
-          lVar9 = now_ms();
+          lVar9 = now_us();
           *(longlong *)(self + 0x60) = lVar9;
           *(undefined4 *)(self + 0x68) = 0;
         }
@@ -738,7 +738,7 @@ LAB_001608c8:
         }
       } while (bVar22 == 0);
     }
-    t_start = now_ms();
+    t_start = now_us();
     uVar19 = uVar17 & 0xffff;
     if (uVar19 != 0) {
       uVar8 = 1;
@@ -836,7 +836,7 @@ LAB_001609c0:
     fVar28 = BITCAST(float, VCVT_S32_TO_F32(uVar17,(byte)(in_fpscr >> 0x16) & 3));
     bVar11 = 0x5a0 < uVar17;
     if (bVar23) {
-      t_end = now_ms();
+      t_end = now_us();
       iVar7 = (int)((ulonglong)(t_end - local_2858) >> 0x20);
       bVar23 = iVar7 == 0;
       if (iVar7 == 0) {
@@ -854,7 +854,7 @@ LAB_001609c0:
           uStack_284c = 1;
           (**(code **)(self + 0xcb28))(self + 0xcb1c,&uStack_284c);
         }
-        local_2858 = now_ms();
+        local_2858 = now_us();
       }
     }
     if (uVar17 == 0) {

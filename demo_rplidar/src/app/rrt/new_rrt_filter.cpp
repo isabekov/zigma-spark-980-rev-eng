@@ -1700,12 +1700,12 @@ undefined4 RRTFilter_thread(int *self)
   sprintf(acStack_78,"renice +0 %d\n",va0);
   system(acStack_78);
   DataMemoryBarrier(0x1b);
-  uVar10 = DAT_0048e548 & 1;
-  if (((DAT_0048e548 & 1) == 0) && (iVar1 = __cxa_guard_acquire(&DAT_0048e548), iVar1 != 0)) {
-    (*(undefined1 *)&DAT_0048e54c) = 1;
-    (*(uint *)&DAT_0048e550) = 1;
-    DAT_0048e54d = (undefined1)uVar10;
-    DAT_0048e558 = DAT_0048e54d;
+  uVar10 = g_state_control_guard & 1;
+  if (((g_state_control_guard & 1) == 0) && (iVar1 = __cxa_guard_acquire(&g_state_control_guard), iVar1 != 0)) {
+    (*(undefined1 *)&g_state_control) = 1;
+    (*(uint *)&g_state_control_state) = 1;
+    g_state_control_start_pending = (undefined1)uVar10;
+    DAT_0048e558 = g_state_control_start_pending;
     DAT_0048e55c = uVar10;
     DAT_0048e560 = uVar10;
     DAT_0048e564 = uVar10;
@@ -1713,13 +1713,13 @@ undefined4 RRTFilter_thread(int *self)
     DAT_0048e56c = uVar10;
     DAT_0048e570 = uVar10;
     DAT_0048e57c = uVar10;
-    DAT_0048e584 = uVar10;
-    DAT_0048e588 = uVar10;
-    DAT_0048e58d = DAT_0048e54d;
-    __cxa_guard_release(&DAT_0048e548);
-    __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
+    g_state_control_show_map = uVar10;
+    g_state_control_relocation_status = uVar10;
+    g_state_control_cal_state = g_state_control_start_pending;
+    __cxa_guard_release(&g_state_control_guard);
+    __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
   }
-  if (((*(uint *)&DAT_0048e550) & 0xfffffffb) == 3) {
+  if (((*(uint *)&g_state_control_state) & 0xfffffffb) == 3) {
     bVar4 = *(byte *)(self + 0x37) & 1;
     bVar5 = bVar4;
   }
@@ -1958,12 +1958,12 @@ LAB_00177fdc:
       *(undefined1 *)(self + 0x43) = 1;
       sleep_ms((int)(0x32));
       DataMemoryBarrier(0x1b);
-      uVar10 = DAT_0048e548 & 1;
-      if (((DAT_0048e548 & 1) == 0) && (iVar1 = __cxa_guard_acquire(&DAT_0048e548), iVar1 != 0)) {
-        (*(undefined1 *)&DAT_0048e54c) = 1;
-        (*(uint *)&DAT_0048e550) = 1;
-        DAT_0048e54d = (undefined1)uVar10;
-        DAT_0048e558 = DAT_0048e54d;
+      uVar10 = g_state_control_guard & 1;
+      if (((g_state_control_guard & 1) == 0) && (iVar1 = __cxa_guard_acquire(&g_state_control_guard), iVar1 != 0)) {
+        (*(undefined1 *)&g_state_control) = 1;
+        (*(uint *)&g_state_control_state) = 1;
+        g_state_control_start_pending = (undefined1)uVar10;
+        DAT_0048e558 = g_state_control_start_pending;
         DAT_0048e55c = uVar10;
         DAT_0048e560 = uVar10;
         DAT_0048e564 = uVar10;
@@ -1971,13 +1971,13 @@ LAB_00177fdc:
         DAT_0048e56c = uVar10;
         DAT_0048e570 = uVar10;
         DAT_0048e57c = uVar10;
-        DAT_0048e584 = uVar10;
-        DAT_0048e588 = uVar10;
-        DAT_0048e58d = DAT_0048e54d;
-        __cxa_guard_release(&DAT_0048e548);
-        __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
+        g_state_control_show_map = uVar10;
+        g_state_control_relocation_status = uVar10;
+        g_state_control_cal_state = g_state_control_start_pending;
+        __cxa_guard_release(&g_state_control_guard);
+        __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
       }
-      uVar10 = (*(uint *)&DAT_0048e550) & 0xfffffffb;
+      uVar10 = (*(uint *)&g_state_control_state) & 0xfffffffb;
       pthread_mutex_unlock((pthread_mutex_t *)(self + 0x25));
       if (local_a0 != (float *)0x0) {
         operator_delete(local_a0);

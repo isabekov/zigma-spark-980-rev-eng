@@ -527,17 +527,17 @@ void _INIT_9(void)
   DAT_0048f3ec = 0;
   __aeabi_atexit(&DAT_0048f3e4,container_dtor_5de44,&DAT_004687e8);
   FUN_0005e8c4((uint *)((uint *)local_30),(char *)("rpc_thread"));
-  rpc_service_register((undefined4 *)((undefined4 *)&DAT_0048f1e0),(undefined4)(4),(undefined4 *)(local_30),(undefined1)(0));
+  rpc_service_register((undefined4 *)((undefined4 *)&g_rpc_pool),(undefined4)(4),(undefined4 *)(local_30),(undefined1)(0));
   if (local_30[0] != auStack_28) {
     operator_delete(local_30[0]);
   }
-  __aeabi_atexit(&DAT_0048f1e0,rpc_service_ctor_2,&DAT_004687e8);
+  __aeabi_atexit(&g_rpc_pool,rpc_service_ctor_2,&DAT_004687e8);
   FUN_0005e8c4((uint *)((uint *)local_30),(char *)("rpc_thread"));
-  rpc_service_register((undefined4 *)((undefined4 *)&DAT_0048f138),(undefined4)(1),(undefined4 *)(local_30),(undefined1)(1));
+  rpc_service_register((undefined4 *)((undefined4 *)&g_rpc_sensor_pool),(undefined4)(1),(undefined4 *)(local_30),(undefined1)(1));
   if (local_30[0] != auStack_28) {
     operator_delete(local_30[0]);
   }
-  __aeabi_atexit(&DAT_0048f138,rpc_service_ctor_2,&DAT_004687e8);
+  __aeabi_atexit(&g_rpc_sensor_pool,rpc_service_ctor_2,&DAT_004687e8);
   FUN_0005e8c4((uint *)((uint *)local_30),(char *)("bg_rpc"));
   rpc_service_register((undefined4 *)((undefined4 *)&DAT_0048f2a0),(undefined4)(4),(undefined4 *)(local_30),(undefined1)(0));
   if (local_30[0] != auStack_28) {
@@ -6975,8 +6975,8 @@ undefined4 FUN_000265e8(undefined4 *param_1,undefined4 *param_2,int param_3)
   return 0;
 }
 
-// ---- hoslam_main_helper_16 @ 0x26614 [unattributed]
-undefined4 hoslam_main_helper_16(undefined4 *param_1,undefined4 *param_2,int param_3)
+// ---- std_function_manager_26614 @ 0x26614 [unattributed]
+undefined4 std_function_manager_26614(undefined4 *param_1,undefined4 *param_2,int param_3)
 
 {
   if (param_3 == 1) {

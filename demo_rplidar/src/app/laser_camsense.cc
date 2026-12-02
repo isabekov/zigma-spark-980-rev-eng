@@ -9,7 +9,7 @@ void LaserCamsense_vf02(int self)
 {
   longlong t_start;
   
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(self + 0xcb60) = t_start;
   *(undefined4 *)(self + 0xcb68) = 0;
   *(undefined4 *)(self + 0xcb6c) = 0;
@@ -409,7 +409,7 @@ LAB_00155a06:
   }
   std__ostream__put('0');
   std__ostream__flush();
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(self + 0x32d6) = t_start;
   return (undefined4 *)(self);
 }
@@ -417,7 +417,7 @@ LAB_00155a06:
 // ---- LaserCamsense_push_ranges @ 0x155e28 [anchor]
 /* WARNING: Removing unreachable block (ram,0x001560cc) */
 
-void LaserCamsense_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4)
+void LaserCamsense_push_ranges(int self,undefined4 *scan,undefined4 *stamp,undefined4 *duration)
 
 {
   ostream *poVar1;
@@ -432,26 +432,26 @@ void LaserCamsense_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,
   bool bVar6;
   uint in_fpscr = 0;
   double dVar7;
-  longlong t_start;
+  longlong t_now;
   longlong lVar9;
   ulonglong uVar10;
   undefined4 local_50;
   undefined4 uStack_4c;
   undefined4 log_msg [3];
   
-  uVar4 = param_3[1];
-  *param_2 = *param_3;
-  param_2[1] = uVar4;
-  uVar4 = param_4[1];
-  param_2[2] = *param_4;
-  param_2[3] = uVar4;
-  param_2[4] = 0;
-  param_2[5] = 0x40c880e0;
-  param_2[7] = 0x3df5c28f;
-  param_2[8] = 0x41000000;
-  param_2[6] = 0xbc8efa35;
-  t_start = now_ms();
-  lVar9 = (t_start - *(longlong *)(self + 0xcb58)) + -150000;
+  uVar4 = stamp[1];
+  *scan = *stamp;
+  scan[1] = uVar4;
+  uVar4 = duration[1];
+  scan[2] = *duration;
+  scan[3] = uVar4;
+  scan[4] = 0;
+  scan[5] = 0x40c880e0;
+  scan[7] = 0x3df5c28f;
+  scan[8] = 0x41000000;
+  scan[6] = 0xbc8efa35;
+  t_now = now_us();
+  lVar9 = (t_now - *(longlong *)(self + 0xcb58)) + -150000;
   iVar5 = (int)((ulonglong)lVar9 >> 0x20);
   bVar6 = iVar5 == 0;
   if (iVar5 == 0) {
@@ -467,28 +467,28 @@ void LaserCamsense_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,
     glog_LogMessage_dtor((undefined4 *)(log_msg));
   }
   if (*(int *)(self + 0xcb14) != 0) {
-    (**(code **)(self + 0xcb18))(self + 0xcb0c,param_2);
+    (**(code **)(self + 0xcb18))(self + 0xcb0c,scan);
   }
-  now_ms();
+  now_us();
   iVar5 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x7c));
   if (iVar5 == 0) {
     p_Var2 = (__typeof__(p_Var2))(operator_new(0x1c30));
-    memcpy(p_Var2 + 8,param_2,0x1c28);
+    memcpy(p_Var2 + 8,scan,0x1c28);
     std____detail___List_node_base___M_hook(p_Var2);
     *(int *)(self + 0x78) = *(int *)(self + 0x78) + 1;
     pthread_mutex_unlock((pthread_mutex_t *)(self + 0x7c));
-    now_ms();
+    now_us();
     iVar5 = pthread_mutex_lock((pthread_mutex_t *)(self + 0xcb3c));
     if (iVar5 == 0) {
       __dest = (__typeof__(__dest))(*(void **)(self + 0xcb34));
       if ((uint)((int)__dest - *(int *)(self + 0xcb30)) < 1000000) {
         if (__dest == *(void **)(self + 0xcb38)) {
-          vector_realloc_insert_2f218((int *)((int *)(self + 0xcb30)),(void *)(param_2));
+          vector_realloc_insert_2f218((int *)((int *)(self + 0xcb30)),(void *)(scan));
         }
         else {
           pvVar3 = (__typeof__(pvVar3))((void *)0x0);
           if (__dest != (void *)0x0) {
-            pvVar3 = (__typeof__(pvVar3))(memcpy(__dest,param_2,0x1c28));
+            pvVar3 = (__typeof__(pvVar3))(memcpy(__dest,scan,0x1c28));
           }
           *(int *)(self + 0xcb34) = (int)pvVar3 + 0x1c28;
         }
@@ -512,14 +512,14 @@ void LaserCamsense_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,
         }
       }
       pthread_mutex_unlock((pthread_mutex_t *)(self + 0xcb3c));
-      now_ms();
+      now_us();
       *(int *)(self + 0x68) = *(int *)(self + 0x68) + 1;
       if (*(int *)(self + 100) == 0 && *(int *)(self + 0x60) == 0) {
-        lVar9 = now_ms();
+        lVar9 = now_us();
         *(longlong *)(self + 0x60) = lVar9;
       }
       else {
-        lVar9 = now_ms();
+        lVar9 = now_us();
         lVar9 = lVar9 - *(longlong *)(self + 0x60);
         iVar5 = (int)((ulonglong)lVar9 >> 0x20);
         bVar6 = iVar5 == 0;
@@ -534,14 +534,14 @@ void LaserCamsense_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,
           std____ostream_insert_char_std__char_traits_char(poVar1,"laser running with ",0x13);
           dVar7 = BITCAST(double, VCVT_U32_TO_F64
                                     (*(undefined4 *)(self + 0x68),(byte)(in_fpscr >> 0x16) & 3));
-          lVar9 = now_ms();
+          lVar9 = now_us();
           uVar10 = __aeabi_ul2d(lVar9 - *(longlong *)(self + 0x60));
           poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double
                              ((dVar7 * 1000000.0) /
                               BITCAST(double, ((uVar10 & 0xffffffff00000000) + (uVar10 & 0xffffffff)))));
           std____ostream_insert_char_std__char_traits_char(poVar1,"fps\n",4);
           glog_LogMessage_dtor((undefined4 *)(log_msg));
-          lVar9 = now_ms();
+          lVar9 = now_us();
           *(longlong *)(self + 0x60) = lVar9;
           *(undefined4 *)(self + 0x68) = 0;
         }
@@ -555,8 +555,8 @@ void LaserCamsense_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,
       std____ostream_insert_char_std__char_traits_char(poVar1,",dt=",4);
       std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1_01,poVar1));
       glog_LogMessage_dtor((undefined4 *)(log_msg));
-      local_50 = (undefined4)t_start;
-      uStack_4c = (undefined4)((ulonglong)t_start >> 0x20);
+      local_50 = (undefined4)t_now;
+      uStack_4c = (undefined4)((ulonglong)t_now >> 0x20);
       *(undefined4 *)(self + 0xcb58) = local_50;
       *(undefined4 *)(self + 0xcb5c) = uStack_4c;
       return;
@@ -566,21 +566,21 @@ void LaserCamsense_push_ranges(int self,undefined4 *param_2,undefined4 *param_3,
   std____throw_system_error(iVar5);
 }
 
-// ---- LaserCamsense_vf05 @ 0x1561ec [anchor]
+// ---- LaserCamsense_receive_thread @ 0x1561ec [anchor]
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-undefined4 LaserCamsense_vf05(int self)
+undefined4 LaserCamsense_receive_thread(int self)
 
 {
-  bool bVar1;
-  bool bVar2;
+  bool bump_was_inside;
+  bool dir_was_inside;
   char cVar3;
   pthread_t __target_thread;
   ostream *poVar4;
   char *env_value;
-  int *piVar5;
+  int *serial;
   int iVar6;
   uint uVar7;
   int iVar8;
@@ -591,11 +591,11 @@ undefined4 LaserCamsense_vf05(int self)
   undefined1 *extraout_r3 = 0; /* register value undefined in the original */
   undefined1 *extraout_r3_00 = 0; /* register value undefined in the original */
   undefined4 uVar12;
-  int iVar13;
+  int sample_deg;
   uint uVar14;
-  int iVar15;
-  undefined1 *puVar16;
-  uint uVar17;
+  int sample_idx;
+  undefined1 *sample;
+  uint rev_t0_lo;
   uint uVar18;
   byte bVar19;
   bool bVar20;
@@ -603,148 +603,148 @@ undefined4 LaserCamsense_vf05(int self)
   bool bVar22;
   uint in_fpscr = 0;
   uint uVar23;
-  float fVar24;
+  float laser_angle_offset;
   float fVar25;
-  int iVar26;
+  int sample_dt_us;
   float fVar27;
   double dVar28;
   float fVar29;
-  float fVar30;
-  longlong t_start;
-  longlong t_end;
-  uint local_28b0;
-  int iStack_28ac;
-  uint local_28a4;
-  int local_28a0;
-  longlong local_2840;
-  char local_2838 [4];
-  undefined4 uStack_2834;
-  int *piStack_2830;
-  int iStack_282c;
-  int iStack_2828;
-  sched_param *psStack_2824;
-  int iStack_2820;
-  int iStack_281c;
+  float start_angle_deg;
+  longlong t_frame;
+  longlong t_now;
+  uint t_frame_lo;
+  int t_frame_hi;
+  uint t_until_frame_end;
+  int rev_sample_count;
+  longlong t_last_unstable_report;
+  char frame_header [4];
+  undefined4 error_code;
+  int *bump_cb_ranges;
+  int bump_cb_end;
+  int bump_cb_start;
+  sched_param *dir_cb_ranges;
+  int dir_cb_end;
+  int dir_cb_start;
   undefined4 log_msg [2];
   undefined4 log_msg_2 [2];
   undefined4 log_msg_3 [2];
+  undefined4 log_msg_4 [2];
+  undefined4 log_msg_8 [2];
   undefined4 log_msg_5 [2];
-  undefined4 log_msg_9 [2];
   undefined4 log_msg_6 [2];
   undefined4 log_msg_7 [2];
-  undefined4 log_msg_8 [2];
-  uint log_msg_4;
-  int iStack_27d4;
-  char *local_27d0;
-  char *local_27cc;
-  char local_27c8 [8];
+  uint rev_duration;
+  int rev_duration_hi;
+  char *dev_path;
+  char *dev_path_len;
+  char dev_path_buf [8];
   undefined2 local_27c0;
   undefined1 local_27be;
-  int aiStack_27b8 [10];
+  int bump_window_ranges [10];
   undefined1 auStack_2790 [1400];
-  sched_param asStack_2218 [2];
+  sched_param dir_window_ranges [2];
   undefined1 local_2210 [1432];
-  float afStack_1c78 [9];
-  float afStack_1c54 [360];
-  int local_16b4;
+  float scan [9];
+  float scan_ranges [360];
+  int scan_point_count;
   
   prctl(0xf,"camsense",0,0,0);
-  asStack_2218[0].__sched_priority = 99;
-  aiStack_27b8[0] = 0;
+  dir_window_ranges[0].__sched_priority = 99;
+  bump_window_ranges[0] = 0;
   __target_thread = pthread_self();
-  pthread_setschedparam(__target_thread,2,asStack_2218);
-  asStack_2218[0].__sched_priority = 0;
-  pthread_getschedparam(__target_thread,aiStack_27b8,asStack_2218);
-  glog_LogMessage_ctor((undefined4 *)(afStack_1c78),
+  pthread_setschedparam(__target_thread,2,dir_window_ranges);
+  dir_window_ranges[0].__sched_priority = 0;
+  pthread_getschedparam(__target_thread,bump_window_ranges,dir_window_ranges);
+  glog_LogMessage_ctor((undefined4 *)(scan),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),(undefined4)(0xa9));
-  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)afStack_1c78)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)scan)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"laser policy=",0xd);
-  poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,aiStack_27b8[0]));
+  poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,bump_window_ranges[0]));
   std____ostream_insert_char_std__char_traits_char(poVar4,",priority=",10);
-  std__ostream__operator(poVar4,asStack_2218[0].__sched_priority);
-  glog_LogMessage_dtor((undefined4 *)(afStack_1c78));
-  fVar24 = BITCAST(float, get_laser_angle_config());
-  glog_LogMessage_ctor((undefined4 *)(afStack_1c78),
+  std__ostream__operator(poVar4,dir_window_ranges[0].__sched_priority);
+  glog_LogMessage_dtor((undefined4 *)(scan));
+  laser_angle_offset = BITCAST(float, get_laser_angle_config());
+  glog_LogMessage_ctor((undefined4 *)(scan),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),(undefined4)(0xaf));
-  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)afStack_1c78)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)scan)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"camsense angle=",0xf);
-  dVar28 = (double)fVar24;
+  dVar28 = (double)laser_angle_offset;
   std__ostream___M_insert_double(dVar28);
-  glog_LogMessage_dtor((undefined4 *)(afStack_1c78));
-  printf("camsense angle=%f\n",&local_27d0,SUB84(dVar28,0),(int)(BITCAST(ulonglong, dVar28) >> 0x20));
-  local_27d0 = (__typeof__(local_27d0))(local_27c8);
-  local_27cc = (__typeof__(local_27cc))(&SUB_0000000a);
-  builtin_strncpy(local_27c8,"/dev/tty",8);
+  glog_LogMessage_dtor((undefined4 *)(scan));
+  printf("camsense angle=%f\n",&dev_path,SUB84(dVar28,0),(int)(BITCAST(ulonglong, dVar28) >> 0x20));
+  dev_path = (__typeof__(dev_path))(dev_path_buf);
+  dev_path_len = (__typeof__(dev_path_len))(&SUB_0000000a);
+  builtin_strncpy(dev_path_buf,"/dev/tty",8);
   local_27c0 = 0x3153;
   local_27be = 0;
   env_value = (__typeof__(env_value))(getenv("DEV_HOSLAM_RADAR"));
   if (env_value != (char *)0x0) {
     strlen(env_value);
-    std____cxx11__string___M_replace((uint)&local_27d0,0,local_27cc,(uint)env_value);
+    std____cxx11__string___M_replace((uint)&dev_path,0,dev_path_len,(uint)env_value);
   }
   glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),(undefined4)(0xb8));
   poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"DEV_HOSLAM_RADAR=",0x11);
-  std____ostream_insert_char_std__char_traits_char(poVar4,local_27d0,(int)local_27cc);
+  std____ostream_insert_char_std__char_traits_char(poVar4,dev_path,(int)dev_path_len);
   glog_LogMessage_dtor((undefined4 *)(log_msg));
-  sprintf((char *)afStack_1c78,"setserial %s low_latency\n",local_27d0);
-  system((char *)afStack_1c78);
-  asStack_2218[0].__sched_priority = -1;
-  piVar5 = (__typeof__(piVar5))(operator_new(8));
-  Serial_open((undefined4 *)(piVar5),(undefined4)(&local_27d0),(undefined4)(0x1c200),(undefined4)(asStack_2218[0].__sched_priority));
+  sprintf((char *)scan,"setserial %s low_latency\n",dev_path);
+  system((char *)scan);
+  dir_window_ranges[0].__sched_priority = -1;
+  serial = (__typeof__(serial))(operator_new(8));
+  Serial_open((undefined4 *)(serial),(undefined4)(&dev_path),(undefined4)(0x1c200),(undefined4)(dir_window_ranges[0].__sched_priority));
   glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),(undefined4)(200));
   poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_2)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"camsense serial open success",0x1c);
   glog_LogMessage_dtor((undefined4 *)(log_msg_2));
-  cVar3 = Serial_is_open((int)((int)piVar5));
+  cVar3 = Serial_is_open((int)((int)serial));
   if (cVar3 == '\0') {
     std____ostream_insert_char_std__char_traits_char
               ((ostream *)&std__cout,"serial port open failed.",0x18);
-    piVar5 = (__typeof__(piVar5))(*(int **)(fdatasync + *(int *)(std__cout + -0xc)));
-    if (piVar5 == (int *)0x0) {
+    serial = (__typeof__(serial))(*(int **)(fdatasync + *(int *)(std__cout + -0xc)));
+    if (serial == (int *)0x0) {
                     /* WARNING: Subroutine does not return */
       std____throw_bad_cast();
     }
-    if ((char)piVar5[7] == '\0') {
+    if ((char)serial[7] == '\0') {
       std__ctype_char____M_widen_init();
-      if (*(code **)(*piVar5 + 0x18) != (code *)&LAB_000260ac_1) {
-        (**(code **)(*piVar5 + 0x18))(piVar5,10);
+      if (*(code **)(*serial + 0x18) != (code *)&LAB_000260ac_1) {
+        (**(code **)(*serial + 0x18))(serial,10);
       }
     }
     std__ostream__put('0');
     std__ostream__flush();
     uVar12 = 0xffffffff;
 LAB_0015659c:
-    if (local_27d0 != local_27c8) {
-      operator_delete(local_27d0);
+    if (dev_path != dev_path_buf) {
+      operator_delete(dev_path);
     }
     return uVar12;
   }
-  now_ms();
-  iVar13 = 0;
+  now_us();
+  sample_deg = 0;
   *(undefined4 *)(self + 4) = 0;
-  bVar2 = false;
-  memset(afStack_1c54,0,0x5a0);
-  local_16b4 = 0;
+  dir_was_inside = false;
+  memset(scan_ranges,0,0x5a0);
+  scan_point_count = 0;
   uVar14 = 0;
-  memset(aiStack_27b8,0,0x5a0);
-  bVar1 = false;
-  memset(asStack_2218,0,0x5a0);
-  local_28a0 = 0;
-  local_2838[0] = 'U';
-  local_2838[1] = -0x56;
-  local_2838[2] = '\x03';
-  local_2838[3] = '\b';
-  local_2840 = 0;
+  memset(bump_window_ranges,0,0x5a0);
+  bump_was_inside = false;
+  memset(dir_window_ranges,0,0x5a0);
+  rev_sample_count = 0;
+  frame_header[0] = 'U';
+  frame_header[1] = -0x56;
+  frame_header[2] = '\x03';
+  frame_header[3] = '\b';
+  t_last_unstable_report = 0;
   bVar22 = false;
 LAB_001564bc:
   if (*(char *)(self + 8) == '\0') {
 LAB_001564c2:
     if ((int)uVar14 < 0x24) {
       do {
-        iVar6 = Serial_read((int)((int)piVar5),(undefined4)(&DAT_004c307c + uVar14),(undefined4)(0x24 - uVar14));
+        iVar6 = Serial_read((int)((int)serial),(undefined4)(&g_camsense_rx_buf + uVar14),(undefined4)(0x24 - uVar14));
         bVar21 = *(byte *)(self + 8);
         uVar14 = uVar14 + iVar6;
         if (0x23 < (int)uVar14) {
@@ -752,13 +752,13 @@ LAB_001564c2:
         }
       } while (bVar21 == 0);
     }
-    t_start = now_ms();
+    t_frame = now_us();
     uVar18 = uVar14 & 0xffff;
     if (uVar18 != 0) {
       uVar7 = 1;
       uVar9 = 0;
       do {
-        if ((&DAT_004c307c)[uVar7 - 1 & 0xffff] == local_2838[uVar9]) {
+        if ((&g_camsense_rx_buf)[uVar7 - 1 & 0xffff] == frame_header[uVar9]) {
           uVar9 = uVar9 + 1 & 0xffff;
           if ((uVar18 <= uVar7) || (3 < uVar9)) goto LAB_00156536;
         }
@@ -773,9 +773,9 @@ LAB_001564c2:
     goto LAB_0015653c;
   }
 LAB_0015658c:
-  Serial_close((int)((int)piVar5));
+  Serial_close((int)((int)serial));
   uVar12 = 0;
-  (**(code **)(*piVar5 + 4))(piVar5);
+  (**(code **)(*serial + 4))(serial);
   goto LAB_0015659c;
 LAB_00156536:
   uVar7 = uVar7 - uVar9 & 0xffff;
@@ -783,7 +783,7 @@ LAB_0015653c:
   uVar14 = uVar14 - uVar7;
   if (0x23 < (int)uVar14) goto LAB_001565ba;
   if (0 < (int)uVar14) {
-    memcpy(&DAT_004c307c,&DAT_004c307c + uVar7,uVar14);
+    memcpy(&g_camsense_rx_buf,&g_camsense_rx_buf + uVar7,uVar14);
   }
   glog_LogMessage_ctor((undefined4 *)(log_msg_3),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),(undefined4)(0xf8));
@@ -794,7 +794,7 @@ LAB_0015653c:
   if (*(char *)(self + 8) != '\0') goto LAB_0015658c;
   goto LAB_001564c2;
 LAB_001565ba:
-  uVar18 = (uint)DAT_004c309c +
+  uVar18 = (uint)g_camsense_rx_end_angle +
            ((uint)CONCAT11(DAT_004c309b,DAT_004c309a) +
            ((uint)CONCAT11(DAT_004c3099,DAT_004c3098) +
            ((uint)CONCAT11(DAT_004c3097,DAT_004c3096) +
@@ -807,32 +807,32 @@ LAB_001565ba:
            ((uint)CONCAT11(DAT_004c3089,DAT_004c3088) +
            ((uint)CONCAT11(DAT_004c3087,DAT_004c3086) +
            ((uint)CONCAT11(DAT_004c3085,DAT_004c3084) +
-           ((uint)DAT_004c3082 +
-           ((uint)DAT_004c3080 +
+           ((uint)g_camsense_rx_start_angle +
+           ((uint)g_camsense_rx_speed +
            ((uint)CONCAT11(DAT_004c307f,DAT_004c307e) +
-           (uint)CONCAT11(DAT_004c307d,(*(undefined1 *)&DAT_004c307c)) * 2) * 2) * 2) * 2) * 2) * 2) * 2) * 2) * 2) *
+           (uint)CONCAT11(DAT_004c307d,(*(undefined1 *)&g_camsense_rx_buf)) * 2) * 2) * 2) * 2) * 2) * 2) * 2) * 2) * 2) *
            2) * 2) * 2) * 2) * 2) * 2) * 2;
   uVar18 = uVar18 + (uVar18 >> 0xf);
   uVar7 = uVar18 & 0xff;
   uVar18 = (uVar18 & 0x7fff) >> 8;
-  if ((DAT_004c309e != uVar7) || (DAT_004c309f != uVar18)) {
-    printf("check %x %x|%x %x\n",(uint)DAT_004c309e,(uint)DAT_004c309f,uVar7,uVar18);
-    glog_LogMessage_ctor((undefined4 *)(&log_msg_4),
+  if ((g_camsense_rx_checksum_lo != uVar7) || (g_camsense_rx_checksum_hi != uVar18)) {
+    printf("check %x %x|%x %x\n",(uint)g_camsense_rx_checksum_lo,(uint)g_camsense_rx_checksum_hi,uVar7,uVar18);
+    glog_LogMessage_ctor((undefined4 *)(&rev_duration),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),(undefined4)(0x3f))
     ;
-    poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)&log_msg_4)));
+    poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)&rev_duration)));
     std____ostream_insert_char_std__char_traits_char(poVar4,"checksum fail",0xd);
-    glog_LogMessage_dtor((undefined4 *)(&log_msg_4));
-    glog_LogMessage_ctor((undefined4 *)(log_msg_5),
+    glog_LogMessage_dtor((undefined4 *)(&rev_duration));
+    glog_LogMessage_ctor((undefined4 *)(log_msg_4),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),(undefined4)(0x102)
                 );
-    poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
+    poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_4)));
     std____ostream_insert_char_std__char_traits_char(poVar4,"checksum fail",0xd);
-    glog_LogMessage_dtor((undefined4 *)(log_msg_5));
+    glog_LogMessage_dtor((undefined4 *)(log_msg_4));
     uVar7 = 1;
     uVar18 = 0;
     do {
-      if ((&DAT_004c3080)[uVar7 - 1 & 0xffff] == local_2838[uVar18]) {
+      if ((&g_camsense_rx_speed)[uVar7 - 1 & 0xffff] == frame_header[uVar18]) {
         uVar18 = uVar18 + 1 & 0xffff;
         if ((0x1f < uVar7) || (3 < uVar18)) goto LAB_0015681e;
       }
@@ -843,138 +843,138 @@ LAB_001565ba:
       uVar7 = uVar7 + 1 & 0xffff;
     } while( true );
   }
-  fVar30 = BITCAST(float, VCVT_S32_TO_F32(DAT_004c3082 - 0xa000,(byte)(in_fpscr >> 0x16) & 3));
-  fVar27 = BITCAST(float, VCVT_S32_TO_F32(DAT_004c309c - 0xa000,(byte)(in_fpscr >> 0x16) & 3));
-  fVar30 = fVar30 * 0.015625;
+  start_angle_deg = BITCAST(float, VCVT_S32_TO_F32(g_camsense_rx_start_angle - 0xa000,(byte)(in_fpscr >> 0x16) & 3));
+  fVar27 = BITCAST(float, VCVT_S32_TO_F32(g_camsense_rx_end_angle - 0xa000,(byte)(in_fpscr >> 0x16) & 3));
+  start_angle_deg = start_angle_deg * 0.015625;
   in_fpscr = in_fpscr & 0xfffffff;
-  if (fVar27 * 0.015625 == fVar30) {
+  if (fVar27 * 0.015625 == start_angle_deg) {
     uVar14 = 0;
   }
   else {
-    uVar18 = (uint)DAT_004c3080;
+    uVar18 = (uint)g_camsense_rx_speed;
     if (0x3c00 < uVar18) {
       bVar22 = false;
     }
     if (bVar22) {
-      t_end = now_ms();
-      iVar6 = (int)((ulonglong)(t_end - local_2840) >> 0x20);
+      t_now = now_us();
+      iVar6 = (int)((ulonglong)(t_now - t_last_unstable_report) >> 0x20);
       bVar22 = iVar6 == 0;
       if (iVar6 == 0) {
-        bVar22 = (uint)(t_end - local_2840) < 0xf4241;
+        bVar22 = (uint)(t_now - t_last_unstable_report) < 0xf4241;
       }
       if (!bVar22) {
-        glog_LogMessage_ctor((undefined4 *)(log_msg_6),
+        glog_LogMessage_ctor((undefined4 *)(log_msg_5),
                      (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),
                      (undefined4)(0x118));
-        poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
+        poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_5)));
         std____ostream_insert_char_std__char_traits_char(poVar4,"unstable speed ",0xf);
         std__ostream__operator(poVar4,uVar18);
-        glog_LogMessage_dtor((undefined4 *)(log_msg_6));
+        glog_LogMessage_dtor((undefined4 *)(log_msg_5));
         if (*(int *)(self + 0xcb24) != 0) {
-          uStack_2834 = 1;
-          (**(code **)(self + 0xcb28))(self + 0xcb1c,&uStack_2834);
+          error_code = 1;
+          (**(code **)(self + 0xcb28))(self + 0xcb1c,&error_code);
         }
-        local_2840 = now_ms();
+        t_last_unstable_report = now_us();
       }
     }
     if (uVar18 == 0) {
-      glog_LogMessage_ctor((undefined4 *)(log_msg_7),
+      glog_LogMessage_ctor((undefined4 *)(log_msg_6),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),
                    (undefined4)(0x11e));
-      poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
+      poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_6)));
       std____ostream_insert_char_std__char_traits_char(poVar4,"Invalid speed=",0xe);
       std__ostream__operator(poVar4,0);
       bVar22 = false;
-      glog_LogMessage_dtor((undefined4 *)(log_msg_7));
+      glog_LogMessage_dtor((undefined4 *)(log_msg_6));
       uVar14 = 0;
     }
     else {
-      fVar27 = fVar27 * 0.015625 - fVar30;
+      fVar27 = fVar27 * 0.015625 - start_angle_deg;
       in_fpscr = in_fpscr & 0xfffffff;
-      puVar16 = (__typeof__(puVar16))(&DAT_004c307c);
+      sample = (__typeof__(sample))(&g_camsense_rx_buf);
       if (fVar27 < 0.0) {
         fVar27 = fVar27 + 360.0;
       }
       uVar14 = __aeabi_uidiv(3840000000,uVar18);
       fVar25 = BITCAST(float, VCVT_U32_TO_F32(uVar14,(byte)(in_fpscr >> 0x16) & 3));
       uVar7 = uVar14 / 0x168;
-      local_28b0 = (uint)t_start;
-      iStack_28ac = (int)((ulonglong)t_start >> 0x20);
-      iVar15 = 0;
+      t_frame_lo = (uint)t_frame;
+      t_frame_hi = (int)((ulonglong)t_frame >> 0x20);
+      sample_idx = 0;
       fVar25 = ((fVar25 * fVar27) / 360.0) / 7.0;
-      iVar26 = (uint)(0.0 < fVar25) * (int)fVar25;
-      local_28a4 = iVar26 * 7;
-      iVar6 = iVar13;
+      sample_dt_us = (uint)(0.0 < fVar25) * (int)fVar25;
+      t_until_frame_end = sample_dt_us * 7;
+      iVar6 = sample_deg;
       do {
-        fVar25 = BITCAST(float, VCVT_S32_TO_F32(iVar15,(byte)(in_fpscr >> 0x16) & 3));
-        fVar25 = fVar30 + fVar25 * (fVar27 / 7.0) + 290.0 + fVar24;
+        fVar25 = BITCAST(float, VCVT_S32_TO_F32(sample_idx,(byte)(in_fpscr >> 0x16) & 3));
+        fVar25 = start_angle_deg + fVar25 * (fVar27 / 7.0) + 290.0 + laser_angle_offset;
         uVar9 = in_fpscr & 0xfffffff | (uint)(fVar25 < 360.0) << 0x1f;
         uVar23 = uVar9 | (uint)GH_ISNAN(fVar25) << 0x1c;
         if ((byte)(uVar9 >> 0x1f) != ((byte)(uVar23 >> 0x1c) & 1)) goto LAB_001569c4;
         do {
           fVar25 = fVar25 - 360.0;
           uVar9 = uVar23 & 0xfffffff;
-          uVar17 = uVar9 | (uint)(fVar25 < 360.0) << 0x1f;
-          uVar23 = uVar17 | (uint)GH_ISNAN(fVar25) << 0x1c;
-        } while ((byte)(uVar17 >> 0x1f) == ((byte)(uVar23 >> 0x1c) & 1));
+          rev_t0_lo = uVar9 | (uint)(fVar25 < 360.0) << 0x1f;
+          uVar23 = rev_t0_lo | (uint)GH_ISNAN(fVar25) << 0x1c;
+        } while ((byte)(rev_t0_lo >> 0x1f) == ((byte)(uVar23 >> 0x1c) & 1));
         while (uVar23 = uVar9, fVar25 < 0.0) {
           fVar25 = fVar25 + 360.0;
 LAB_001569c4:
           uVar9 = uVar23 & 0xfffffff;
         }
-        iVar13 = (int)fVar25;
-        if (iVar13 < iVar6) {
-          uVar9 = (local_28b0 - 0x1fbd) - local_28a4;
-          uVar17 = uVar9 - uVar7 * iVar13;
-          iVar6 = ((iStack_28ac + -1 + (uint)(0x1fbc < local_28b0)) -
-                  (uint)(local_28b0 - 0x1fbd < local_28a4)) - (uint)(uVar9 < uVar7 * iVar13);
-          log_msg_4 = (uVar17 - uVar7) - DAT_004c30a8;
-          iStack_27d4 = ((iVar6 - (uint)(uVar17 < uVar7)) - DAT_004c30ac) -
-                        (uint)(uVar17 - uVar7 < DAT_004c30a8);
-          if (local_28a0 < 0xc9) {
+        sample_deg = (int)fVar25;
+        if (sample_deg < iVar6) {
+          uVar9 = (t_frame_lo - 0x1fbd) - t_until_frame_end;
+          rev_t0_lo = uVar9 - uVar7 * sample_deg;
+          iVar6 = ((t_frame_hi + -1 + (uint)(0x1fbc < t_frame_lo)) -
+                  (uint)(t_frame_lo - 0x1fbd < t_until_frame_end)) - (uint)(uVar9 < uVar7 * sample_deg);
+          rev_duration = (rev_t0_lo - uVar7) - g_camsense_rev_t0_lo;
+          rev_duration_hi = ((iVar6 - (uint)(rev_t0_lo < uVar7)) - g_camsense_rev_t0_hi) -
+                        (uint)(rev_t0_lo - uVar7 < g_camsense_rev_t0_lo);
+          if (rev_sample_count < 0xc9) {
 LAB_00156c84:
-            glog_LogMessage_ctor((undefined4 *)(log_msg_8),
+            glog_LogMessage_ctor((undefined4 *)(log_msg_7),
                          (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc")
                          ,(undefined4)(0x143));
-            poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_8)));
+            poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
             std____ostream_insert_char_std__char_traits_char
                       (poVar4,"laser not good to push=",0x17);
-            poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,local_28a0));
+            poVar4 = (__typeof__(poVar4))((ostream *)std__ostream__operator(poVar4,rev_sample_count));
             std____ostream_insert_char_std__char_traits_char(poVar4,",",1);
             poVar4 = (__typeof__(poVar4))(std__ostream___M_insert_unsigned_long_long(CONCAT44(extraout_r1,poVar4)));
             std____ostream_insert_char_std__char_traits_char(poVar4,",",1);
             std__ostream___M_insert_unsigned_long((ulong)poVar4);
-            glog_LogMessage_dtor((undefined4 *)(log_msg_8));
+            glog_LogMessage_dtor((undefined4 *)(log_msg_7));
           }
           else {
-            bVar22 = iStack_27d4 == 0;
-            if (iStack_27d4 == 0) {
-              bVar22 = log_msg_4 <= uVar14 * 3 >> 2;
+            bVar22 = rev_duration_hi == 0;
+            if (rev_duration_hi == 0) {
+              bVar22 = rev_duration <= uVar14 * 3 >> 2;
             }
-            if ((bVar22) || (iStack_27d4 != 0 || uVar14 * 5 >> 2 <= log_msg_4)) goto LAB_00156c84;
-            LaserCamsense_push_ranges((int)(self),(undefined4 *)(afStack_1c78),(undefined4 *)(&DAT_004c30a8),(undefined4 *)(&log_msg_4));
+            if ((bVar22) || (rev_duration_hi != 0 || uVar14 * 5 >> 2 <= rev_duration)) goto LAB_00156c84;
+            LaserCamsense_push_ranges((int)(self),(undefined4 *)(scan),(undefined4 *)(&g_camsense_rev_t0_lo),(undefined4 *)(&rev_duration));
           }
-          local_28a0 = 1;
-          DAT_004c30a8 = uVar17;
-          DAT_004c30ac = iVar6;
-          memset(afStack_1c54,0,0x5a0);
-          local_16b4 = 0;
+          rev_sample_count = 1;
+          g_camsense_rev_t0_lo = rev_t0_lo;
+          g_camsense_rev_t0_hi = iVar6;
+          memset(scan_ranges,0,0x5a0);
+          scan_point_count = 0;
         }
         else {
-          local_28a0 = local_28a0 + 1;
+          rev_sample_count = rev_sample_count + 1;
         }
-        fVar29 = BITCAST(float, VCVT_S32_TO_F32(((byte)puVar16[9] & 0x3f) << 8 | (uint)(byte)puVar16[8],
+        fVar29 = BITCAST(float, VCVT_S32_TO_F32(((byte)sample[9] & 0x3f) << 8 | (uint)(byte)sample[8],
                                             (byte)(uVar23 >> 0x16) & 3));
         fVar29 = fVar29 * 0.001;
         uVar9 = uVar23 & 0xfffffff | (uint)(fVar29 < 0.0) << 0x1f | (uint)(fVar29 == 0.0) << 0x1e;
         in_fpscr = uVar9 | (uint)GH_ISNAN(fVar29) << 0x1c;
         bVar21 = (byte)(uVar9 >> 0x18);
-        afStack_1c54[iVar13] = fVar29;
+        scan_ranges[sample_deg] = fVar29;
         if ((!(bool)(bVar21 >> 6 & 1) && bVar21 >> 7 == ((byte)(in_fpscr >> 0x1c) & 1)) &&
-           (local_16b4 < 0x168)) {
-          afStack_1c78[local_16b4 + 0x172] = fVar25;
-          afStack_1c78[local_16b4 + 0x366] = fVar29;
-          local_16b4 = local_16b4 + 1;
+           (scan_point_count < 0x168)) {
+          scan[scan_point_count + 0x172] = fVar25;
+          scan[scan_point_count + 0x366] = fVar29;
+          scan_point_count = scan_point_count + 1;
         }
         iVar6 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x48));
         if (iVar6 != 0) {
@@ -991,21 +991,21 @@ LAB_00156c84:
                     /* WARNING: Do nothing block with infinite loop */
             } while( true );
           }
-          iVar10 = iVar13 - iVar10;
+          iVar10 = sample_deg - iVar10;
           if (iVar10 < 0) {
             iVar10 = iVar10 + 0x168;
           }
           bVar22 = iVar10 <= iVar8;
           if (bVar22) {
-            bVar1 = false;
+            bump_was_inside = false;
           }
           puVar11 = (__typeof__(puVar11))((undefined1 *)0x0);
-          if (bVar1) {
-            piStack_2830 = (__typeof__(piStack_2830))(aiStack_27b8);
-            iStack_282c = *(int *)(self + 0x1c);
-            iStack_2828 = iVar6;
-            (**(code **)(self + 0x2c))(self + 0x20,&iStack_2828,&iStack_282c,&piStack_2830);
-            memset(aiStack_27b8,0,0x5a0);
+          if (bump_was_inside) {
+            bump_cb_ranges = (__typeof__(bump_cb_ranges))(bump_window_ranges);
+            bump_cb_end = *(int *)(self + 0x1c);
+            bump_cb_start = iVar6;
+            (**(code **)(self + 0x2c))(self + 0x20,&bump_cb_start,&bump_cb_end,&bump_cb_ranges);
+            memset(bump_window_ranges,0,0x5a0);
             puVar11 = (__typeof__(puVar11))(extraout_r3_00);
           }
           uVar9 = in_fpscr & 0xfffffff | (uint)(fVar29 < 0.0) << 0x1f |
@@ -1016,9 +1016,9 @@ LAB_00156c84:
           bVar20 = (bool)(bVar21 >> 6 & 1);
           bVar21 = (byte)(in_fpscr >> 0x1c) & 1;
           if (!bVar20 && bVar19 == bVar21) {
-            puVar11 = (__typeof__(puVar11))(auStack_2790 + iVar13 * 4);
+            puVar11 = (__typeof__(puVar11))(auStack_2790 + sample_deg * 4);
           }
-          bVar1 = bVar22;
+          bump_was_inside = bVar22;
           if (!bVar20 && bVar19 == bVar21) {
             *(float *)(puVar11 + -0x28) = fVar29;
           }
@@ -1033,21 +1033,21 @@ LAB_00156c84:
                     /* WARNING: Do nothing block with infinite loop */
             } while( true );
           }
-          iVar10 = iVar13 - iVar10;
+          iVar10 = sample_deg - iVar10;
           if (iVar10 < 0) {
             iVar10 = iVar10 + 0x168;
           }
           bVar22 = iVar10 <= iVar8;
           if (bVar22) {
-            bVar2 = false;
+            dir_was_inside = false;
           }
           puVar11 = (__typeof__(puVar11))((undefined1 *)0x0);
-          if (bVar2) {
-            psStack_2824 = (__typeof__(psStack_2824))(asStack_2218);
-            iStack_2820 = *(int *)(self + 0x34);
-            iStack_281c = iVar6;
-            (**(code **)(self + 0x44))(self + 0x38,&iStack_281c,&iStack_2820,&psStack_2824);
-            memset(asStack_2218,0,0x5a0);
+          if (dir_was_inside) {
+            dir_cb_ranges = (__typeof__(dir_cb_ranges))(dir_window_ranges);
+            dir_cb_end = *(int *)(self + 0x34);
+            dir_cb_start = iVar6;
+            (**(code **)(self + 0x44))(self + 0x38,&dir_cb_start,&dir_cb_end,&dir_cb_ranges);
+            memset(dir_window_ranges,0,0x5a0);
             puVar11 = (__typeof__(puVar11))(extraout_r3);
           }
           uVar9 = in_fpscr & 0xfffffff | (uint)(fVar29 < 0.0) << 0x1f |
@@ -1058,19 +1058,19 @@ LAB_00156c84:
           bVar20 = (bool)(bVar21 >> 6 & 1);
           bVar21 = (byte)(in_fpscr >> 0x1c) & 1;
           if (!bVar20 && bVar19 == bVar21) {
-            puVar11 = (__typeof__(puVar11))(local_2210 + iVar13 * 4);
+            puVar11 = (__typeof__(puVar11))(local_2210 + sample_deg * 4);
           }
-          bVar2 = bVar22;
+          dir_was_inside = bVar22;
           if (!bVar20 && bVar19 == bVar21) {
             *(float *)(puVar11 + -8) = fVar29;
           }
         }
         pthread_mutex_unlock((pthread_mutex_t *)(self + 0x48));
-        iVar15 = iVar15 + 1;
-        puVar16 = (__typeof__(puVar16))(puVar16 + 3);
-        local_28a4 = local_28a4 - iVar26;
-        iVar6 = iVar13;
-      } while (iVar15 != 8);
+        sample_idx = sample_idx + 1;
+        sample = (__typeof__(sample))(sample + 3);
+        t_until_frame_end = t_until_frame_end - sample_dt_us;
+        iVar6 = sample_deg;
+      } while (sample_idx != 8);
       uVar14 = 0;
       bVar22 = 0x3c00 < uVar18;
     }
@@ -1080,14 +1080,14 @@ LAB_0015681e:
   uVar18 = uVar7 - uVar18 & 0xffff;
   uVar14 = uVar14 - (uVar18 + 4);
   if (0 < (int)uVar14) {
-    memcpy(&DAT_004c307c,&DAT_004c3080 + uVar18,uVar14);
+    memcpy(&g_camsense_rx_buf,&g_camsense_rx_speed + uVar18,uVar14);
   }
-  glog_LogMessage_ctor((undefined4 *)(log_msg_9),
+  glog_LogMessage_ctor((undefined4 *)(log_msg_8),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/laser_camsense.cc"),(undefined4)(0x108));
-  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_9)));
+  poVar4 = (__typeof__(poVar4))((ostream *)glog_LogMessage_stream((int)((int)log_msg_8)));
   std____ostream_insert_char_std__char_traits_char(poVar4,"data may usefull:",0x11);
   std__ostream__operator(poVar4,uVar14);
-  glog_LogMessage_dtor((undefined4 *)(log_msg_9));
+  glog_LogMessage_dtor((undefined4 *)(log_msg_8));
   goto LAB_001564bc;
 }
 

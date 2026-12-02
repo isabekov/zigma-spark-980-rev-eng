@@ -2956,14 +2956,14 @@ undefined8 Relocation_get_centroid(undefined4 param_1,undefined4 param_2,float p
   float local_34;
   
   __mutex = (__typeof__(__mutex))((pthread_mutex_t *)(param_4 + 0x46f0));
-  t_start = now_ms();
+  t_start = now_us();
   while( true ) {
     iVar1 = pthread_mutex_lock(__mutex);
     if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
       std____throw_system_error(iVar1);
     }
-    lVar6 = now_ms();
+    lVar6 = now_us();
     lVar6 = lVar6 - *(longlong *)(param_4 + 0x46e8);
     iVar1 = (int)((ulonglong)lVar6 >> 0x20);
     bVar4 = iVar1 == 0;
@@ -2972,7 +2972,7 @@ undefined8 Relocation_get_centroid(undefined4 param_1,undefined4 param_2,float p
     }
     if (bVar4) break;
     pthread_mutex_unlock(__mutex);
-    lVar6 = now_ms();
+    lVar6 = now_us();
     iVar1 = (int)((ulonglong)(lVar6 - t_start) >> 0x20);
     bVar4 = iVar1 == 0;
     if (iVar1 == 0) {
@@ -3020,7 +3020,7 @@ void Relocation_set_timestamp_locked(undefined4 param_1,undefined4 param_2,int p
   mutex_lock_or_throw((pthread_mutex_t *)((pthread_mutex_t *)(param_3 + 0x46f0)));
   *(undefined4 *)(param_3 + 0x46dc) = param_1;
   *(undefined4 *)(param_3 + 0x46e0) = param_2;
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(param_3 + 0x46e8) = t_start;
   pthread_mutex_unlock((pthread_mutex_t *)(param_3 + 0x46f0));
   return;
@@ -4047,7 +4047,7 @@ undefined4 * Timer_start(undefined4 *self)
   self[3] = 0;
   self[4] = 0;
   self[5] = 0;
-  uVar1 = now_ms();
+  uVar1 = now_us();
   uVar1 = __aeabi_uldivmod(uVar1,1000);
   *(ulonglong *)(self + 6) = uVar1;
   self[8] = 0;
@@ -14933,7 +14933,7 @@ void Relocation_reEmploy(void *self,undefined4 *param_2)
       if (local_1a80 != local_1a78) {
         operator_delete(local_1a80);
       }
-      t_start = now_ms();
+      t_start = now_us();
       local_1a80 = (__typeof__(local_1a80))(local_1a78);
       local_1a7c = 0;
       local_1a78[0] = 0;
@@ -14968,7 +14968,7 @@ void Relocation_reEmploy(void *self,undefined4 *param_2)
         do {
           bVar2 = AmFileExists((undefined4 *)((undefined4 *)&puStack_1ab0));
           if (bVar2) break;
-          t_end = now_ms();
+          t_end = now_us();
           iVar8 = (int)((ulonglong)(t_end - t_start) >> 0x20);
           bVar2 = iVar8 == 0;
           if (iVar8 == 0) {
@@ -14981,7 +14981,7 @@ void Relocation_reEmploy(void *self,undefined4 *param_2)
         log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg_3)));
         std____ostream_insert_char_std__char_traits_char(log_stream,"Relocation::reEmploy(),ct=",0x1a)
         ;
-        t_start = now_ms();
+        t_start = now_us();
         std__ostream___M_insert_unsigned_long_long
                   (CONCAT44((int)((ulonglong)t_start >> 0x20),log_stream));
         glog_LogMessage_dtor((undefined4 *)(log_msg_3));
@@ -15144,7 +15144,7 @@ undefined4 Relocation_mapChoice(void *self,int param_2)
   std__ostream___M_insert_unsigned_long((ulong)poVar3);
   glog_LogMessage_dtor((undefined4 *)(log_msg));
   state_control = (__typeof__(state_control))(StateControl_instance());
-  iVar5 = StateControl_is_state_1_2_or_4((int)((int)state_control));
+  iVar5 = StateControl_is_stopped((int)((int)state_control));
   if (iVar5 == 0) {
     glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x5f1));
@@ -21487,12 +21487,12 @@ int Relocation_save_info(int self,int *param_2,int param_3,void *param_4,int par
     return 0;
   }
   rss_kb = get_process_rss_kb();
-  t_start = now_ms();
+  t_start = now_us();
   iVar5 = Relocation_save_submaps((undefined4)(self),(int *)(param_2),(int)(param_3),(void *)(param_4));
   if (iVar5 == 0) {
     return 0;
   }
-  t_end = now_ms();
+  t_end = now_us();
   if (param_12 != '\0') {
     if (*(code **)(*param_2 + 0x28) == MapBuilder_vf10) {
       piVar7 = (__typeof__(piVar7))((int *)param_2[0x70]);
@@ -21521,7 +21521,7 @@ int Relocation_save_info(int self,int *param_2,int param_3,void *param_4,int par
     }
     container_dtor_307f4((undefined4)((string *)&local_6c),(void *)((void *)0x0));
   }
-  t_now = now_ms();
+  t_now = now_us();
   if (param_13 != '\0') {
     Relocation_GetCleanInfo((int)(self),(undefined4 *)(param_6));
   }
@@ -21567,7 +21567,7 @@ int Relocation_save_info(int self,int *param_2,int param_3,void *param_4,int par
   if (local_6c != &local_64) {
     operator_delete(local_6c);
   }
-  t_now_2 = now_ms();
+  t_now_2 = now_us();
   iVar8 = get_process_rss_kb();
   glog_LogMessage_ctor((undefined4 *)((undefined4 *)&local_6c),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x168b));
@@ -21637,7 +21637,7 @@ void Relocation_SaveInfo(void *self,int *param_2,int param_3,pthread_mutex_t *pa
   poVar3 = (__typeof__(poVar3))(std__ostream___M_insert_bool(SUB41(poVar3,0)));
   std__operator(poVar3,")");
   glog_LogMessage_dtor((undefined4 *)(log_msg));
-  t_start = now_ms();
+  t_start = now_us();
   state_control = (__typeof__(state_control))(StateControl_instance());
   iVar10 = *(int *)(state_control + 4);
   state_control = (__typeof__(state_control))(StateControl_instance());
@@ -21675,7 +21675,7 @@ LAB_000c385e:
       }
       uVar12 = *(uint *)((int)self + 0xbf0);
       uVar13 = *(int *)((int)self + 0xbf4) + (uint)(0xffd2393f < uVar12);
-      t_end = now_ms();
+      t_end = now_us();
       uVar9 = (uint)((ulonglong)t_end >> 0x20);
       bVar1 = uVar13 <= uVar9;
       if (uVar9 == uVar13) {
@@ -21708,7 +21708,7 @@ LAB_000c385e:
       TopoGraph_SaveTopo((pthread_mutex_t *)(ppVar11),(void *)((void *)((int)self + 0x47c4)));
     }
   }
-  t_end = now_ms();
+  t_end = now_us();
   glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x656));
   poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
@@ -21773,7 +21773,7 @@ LAB_000c3c1e:
   }
   pthread_mutex_unlock((pthread_mutex_t *)((int)self + 0xd90));
 LAB_000c3998:
-  t_now = now_ms();
+  t_now = now_us();
   glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0x677));
   poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
@@ -21817,7 +21817,7 @@ void Relocation_wrong_map_save(int self,int *param_2,int param_3,undefined4 *par
   *(char *)(self + 0xbe0) = (char)iVar2;
   *(undefined4 *)(self + 0xbe8) = uVar3;
   *(undefined4 *)(self + 0xbec) = uVar4;
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(self + 0xbf0) = t_start;
   glog_LogMessage_ctor((undefined4 *)(log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),
                (undefined4)(0xf8c));
@@ -24212,7 +24212,7 @@ uint Relocation_CalcLaserPosition(int self,void *param_2,byte param_3,int param_
   std____ostream_insert_char_std__char_traits_char(poVar7,", xscore=",9);
   std__ostream___M_insert_double((double)fVar31);
   glog_LogMessage_dtor((undefined4 *)(&log_msg));
-  t_start = now_ms();
+  t_start = now_us();
   if (param_4 == 0) {
     glog_LogMessage_ctor((undefined4 *)(&log_msg),(undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc")
                  ,(undefined4)(0x82a));
@@ -24250,7 +24250,7 @@ uint Relocation_CalcLaserPosition(int self,void *param_2,byte param_3,int param_
   ProbabilityGrid_new((undefined4 *)(&local_120));
   local_128 = CONCAT44(PARTIAL4(local_128,4),__pthread_key_create);
   pthread_mutex_unlock(__mutex);
-  t_end = now_ms();
+  t_end = now_us();
   mutex_lock_or_throw((pthread_mutex_t *)(__mutex));
   local_12c = (uint)*(byte *)(self + 0xd30);
   if (local_12c == 0) {
@@ -24284,7 +24284,7 @@ uint Relocation_CalcLaserPosition(int self,void *param_2,byte param_3,int param_
   if ((double *******)local_128 != (double *******)0x0) {
     pthread_mutex_unlock(__mutex);
   }
-  t_now = now_ms();
+  t_now = now_us();
   local_148 = (__typeof__(local_148))(&local_ac);
   Relocation_ranges_to_point_cloud((undefined4 *)(local_148),(undefined4)(self),(int)((int)local_130));
   piVar18 = (__typeof__(piVar18))(local_120);
@@ -24315,15 +24315,15 @@ uint Relocation_CalcLaserPosition(int self,void *param_2,byte param_3,int param_
       if (local_120 != (int *)0x0) {
         (**(code **)(*local_120 + 4))(local_120);
       }
-      t_now_2 = now_ms();
+      t_now_2 = now_us();
       local_1b0 = 0;
       uStack_1ac = 0;
       local_1a8 = 0;
       uStack_1a4 = 0;
       local_1a0 = 0;
       uStack_19c = 0;
-      now_ms();
-      now_ms();
+      now_us();
+      now_us();
       glog_LogMessage_ctor((undefined4 *)(log_msg_7),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x8ac));
       poVar7 = (__typeof__(poVar7))((ostream *)glog_LogMessage_stream((int)((int)log_msg_7)));
@@ -24394,7 +24394,7 @@ uint Relocation_CalcLaserPosition(int self,void *param_2,byte param_3,int param_
       local_12c = cartographer_20e39c((int)(*(int *)(self + 0xd2c)),(undefined4)(local_148),(undefined4)(&local_118),(undefined4)(&local_1b0),
                                       (undefined4)(log_msg_14),(undefined4)(ppvVar14),(byte)(1),(double *)((double *)(double *******)local_128),
                                       (int *)((int *)(self + 0x47b8)));
-      t_now_3 = now_ms();
+      t_now_3 = now_us();
       if (local_11c == (double ******)0x0) {
         ProbabilityGrid_new((undefined4 *)(&local_114));
         (**(code **)(*local_114 + 0x10))(&local_110,local_114);
@@ -24408,7 +24408,7 @@ uint Relocation_CalcLaserPosition(int self,void *param_2,byte param_3,int param_
         }
         (**(code **)(*local_114 + 4))(local_114);
       }
-      t_now_4 = now_ms();
+      t_now_4 = now_us();
       if (local_12c != 0) {
         ppvVar14 = (__typeof__(ppvVar14))(log_msg_15);
         local_12c = Relocation_select_best_pose((int)(self),(int *)((int *)&local_11c),(int)((int)local_130),(int *)((int *)local_148),
@@ -24625,7 +24625,7 @@ LAB_000c6792:
       if (local_a0 != (void *)0x0) {
         operator_delete(local_a0);
       }
-      local_128 = now_ms();
+      local_128 = now_us();
       if (local_12c == 0) {
         local_144 = (__typeof__(local_144))((double *******)(self + 0x570));
         local_70 = (__typeof__(local_70))(*local_144);
@@ -24737,7 +24737,7 @@ LAB_000c6990:
                 (poVar7,"Relocation::CalcLaserPosition result=",0x25);
       std__ostream___M_insert_bool(SUB41(poVar7,0));
       glog_LogMessage_dtor((undefined4 *)(log_msg_12));
-      t_now_5 = now_ms();
+      t_now_5 = now_us();
       log_msg_13 = (__typeof__(log_msg_13))(local_b4);
       glog_LogMessage_ctor((undefined4 *)(log_msg_13),
                    (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/relocation.cc"),(undefined4)(0x946));

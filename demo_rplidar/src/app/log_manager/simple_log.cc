@@ -858,13 +858,13 @@ void SimpleLog_flush_thread(int self)
   undefined1 local_38 [20];
   
   prctl(0xf,"simplelog",0,0,0);
-  local_50 = now_ms();
+  local_50 = now_us();
   cVar1 = *(char *)(self + 0x5c);
   do {
     if (cVar1 != '\0') {
       return;
     }
-    t_start = now_ms();
+    t_start = now_us();
     iVar3 = (int)((ulonglong)(t_start - local_50) >> 0x20);
     bVar5 = iVar3 == 0;
     if (iVar3 == 0) {

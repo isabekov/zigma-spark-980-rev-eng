@@ -451,7 +451,6 @@
 0x69b8c	lVar9	t_end
 0x69b8c	poVar2	log_stream
 0x69d08	param_1	self
-0x69e00	puVar3	buf
 0x69e00	puVar4	new_obj
 0x6a3fc	__ptr	buf
 0x6a3fc	pcVar6	state_control
@@ -459,7 +458,6 @@
 0x6a52c	param_1	self
 0x6a52c	pcVar6	state_control
 0x6a740	iVar3	lock_ret
-0x6a740	puVar4	buf
 0x6a740	puVar5	new_obj
 0x6ada8	iVar1	lock_ret
 0x6ada8	param_1	self
@@ -486,6 +484,7 @@
 0x6e61c	auStack_20	log_msg
 0x6e61c	poVar1	log_stream
 0x6e61c	puVar2	map_data
+0x6e6c4	param_1	self
 0x6e6c4	puVar4	map_data
 0x6e970	auStack_30	log_msg
 0x6e970	puVar1	map_data
@@ -581,7 +580,6 @@
 0x79df0	iVar2	lock_ret
 0x79df0	local_6c	log_msg
 0x79df0	poVar1	log_stream
-0x7a2b8	param_1	self
 0x7a314	param_1	self
 0x7a4ec	local_5e4	log_msg
 0x7a4ec	poVar3	log_stream
@@ -720,6 +718,7 @@
 0x89f0c	local_78	log_msg
 0x89f0c	local_f0	log_msg_4
 0x89f0c	local_fc	log_msg_3
+0x89f0c	param_1	self
 0x89f0c	puVar11	adebug_helper
 0x89f0c	pvVar6	buf
 0x8b2e0	auStack_d8	log_msg
@@ -1149,20 +1148,16 @@
 0x155810	poVar4	log_stream
 0x155810	uVar2	env_flag
 0x155e28	auStack_38	log_msg
-0x155e28	lVar8	t_start
 0x155e28	param_1	self
 0x1561ec	__s	env_value
-0x1561ec	auStack_27e0	log_msg_8
-0x1561ec	auStack_27e8	log_msg_7
-0x1561ec	auStack_27f0	log_msg_6
-0x1561ec	auStack_27f8	log_msg_9
-0x1561ec	auStack_2800	log_msg_5
+0x1561ec	auStack_27e0	log_msg_7
+0x1561ec	auStack_27e8	log_msg_6
+0x1561ec	auStack_27f0	log_msg_5
+0x1561ec	auStack_27f8	log_msg_8
+0x1561ec	auStack_2800	log_msg_4
 0x1561ec	auStack_2808	log_msg_3
 0x1561ec	auStack_2810	log_msg_2
 0x1561ec	auStack_2818	log_msg
-0x1561ec	lVar31	t_start
-0x1561ec	lVar32	t_end
-0x1561ec	local_27d8	log_msg_4
 0x1561ec	param_1	self
 0x156ea4	lVar1	t_start
 0x156ea4	param_1	self
@@ -1881,15 +1876,11 @@
 0xdf5e8	iVar1	lock_ret
 0xdf5e8	poVar2	log_stream
 0xdf5e8	sVar3	len
-0xdf698	local_228	log_msg
-0xdf698	local_250	log_msg_2
 0xdfc0c	auStack_30	log_msg
 0xdfc0c	iVar1	lock_ret
 0xdfc0c	poVar2	log_stream
 0xdfc0c	sVar3	len
 0xdfcc0	__fd	fd
-0xdfcc0	lVar8	t_start
-0xdfcc0	lVar9	t_end
 0xdfcc0	local_30	log_msg
 0xdffa8	__s	env_value
 0xdffa8	auStack_4c	log_msg_2
@@ -3623,7 +3614,6 @@
 0x1cc20c	param_1	self
 0x1cd8ec	param_1	self
 0x1ce604	fVar2	robot_width_mm
-0x1cee7c	param_1	self
 0x1d00da	param_1	self
 0x1d0b0c	fVar5	robot_width_mm
 0x1d0f00	fVar2	robot_width_mm
@@ -3718,7 +3708,6 @@
 0x1f4d90	param_1	self
 0x1f4dd8	fVar1	robot_width_mm
 0x1f5a50	param_1	self
-0x1f5f00	param_1	self
 0x1f6380	local_2c	angle
 0x1f6380	local_30	angle_2
 0x1f69fc	param_1	self

@@ -3,8 +3,8 @@
 // Address range 0x9b4d8-0x9bd90, 13 functions; attribution evidence: anchor 5, between 2, boundary 6
 #include "decomp.hpp"
 
-// ---- StateControl_finish_pending_pause @ 0x9b4d8 [boundary]
-void StateControl_finish_pending_pause(int self)
+// ---- StateControl_finish_start @ 0x9b4d8 [boundary]
+void StateControl_finish_start(int self)
 
 {
   if (*(char *)(self + 1) != '\0') {
@@ -16,16 +16,16 @@ void StateControl_finish_pending_pause(int self)
   return;
 }
 
-// ---- StateControl_set_pending @ 0x9b4ec [boundary]
-void StateControl_set_pending(undefined1 *param_1)
+// ---- StateControl_set_done @ 0x9b4ec [boundary]
+void StateControl_set_done(undefined1 *param_1)
 
 {
   *param_1 = 1;
   return;
 }
 
-// ---- StateControl_is_idle @ 0x9b4f4 [boundary]
-byte StateControl_is_idle(byte *param_1)
+// ---- StateControl_is_not_done @ 0x9b4f4 [boundary]
+byte StateControl_is_not_done(byte *param_1)
 
 {
   return *param_1 ^ 1;
@@ -41,16 +41,16 @@ void hoslam_reset_modules(void)
   return;
 }
 
-// ---- StateControl_set_state @ 0x9b510 [boundary]
-void StateControl_set_state(int self,undefined4 param_2)
+// ---- StateControl_set_relocation_status @ 0x9b510 [boundary]
+void StateControl_set_relocation_status(int self,undefined4 param_2)
 
 {
   *(undefined4 *)(self + 0x3c) = param_2;
   return;
 }
 
-// ---- StateControl_state_is_2_or_4 @ 0x9b514 [boundary]
-bool StateControl_state_is_2_or_4(int self)
+// ---- StateControl_relocation_finished @ 0x9b514 [boundary]
+bool StateControl_relocation_finished(int self)
 
 {
   return (*(int *)(self + 0x3c) - 2U & 0xfffffffd) == 0;
@@ -77,7 +77,7 @@ void StateControl_wait_save_map(char *param_1)
   glog_LogMessage_dtor((undefined4 *)(log_msg));
   *param_1 = '\0';
   hoslam_locked_accessor_48dfc((int)(0));
-  t_start = now_ms();
+  t_start = now_us();
   cVar1 = *param_1;
   while (cVar1 == '\0') {
     sleep_ms((int)(0x32));
@@ -87,7 +87,7 @@ void StateControl_wait_save_map(char *param_1)
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0xc0));
   log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(log_stream,"reset time=",0xb);
-  t_end = now_ms();
+  t_end = now_us();
   uVar5 = __aeabi_uldivmod(t_end - t_start,1000);
   std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar5 >> 0x20),log_stream));
   glog_LogMessage_dtor((undefined4 *)(log_msg));
@@ -108,16 +108,16 @@ void StateControl_wait_relocation(int self)
   
   *(undefined4 *)(self + 0x3c) = 1;
   hoslam_locked_accessor_48dfc((int)(2));
-  t_start = now_ms();
+  t_start = now_us();
   if (*(int *)(self + 0x3c) == 1) {
     do {
       DataMemoryBarrier(0x1b);
-      uVar3 = DAT_0048e548 & 1;
-      if (((DAT_0048e548 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0048e548), iVar2 != 0)) {
-        (*(undefined1 *)&DAT_0048e54c) = 1;
-        DAT_0048e550 = 1;
-        DAT_0048e54d = (undefined1)uVar3;
-        DAT_0048e558 = DAT_0048e54d;
+      uVar3 = g_state_control_guard & 1;
+      if (((g_state_control_guard & 1) == 0) && (iVar2 = __cxa_guard_acquire(&g_state_control_guard), iVar2 != 0)) {
+        (*(undefined1 *)&g_state_control) = 1;
+        g_state_control_state = 1;
+        g_state_control_start_pending = (undefined1)uVar3;
+        DAT_0048e558 = g_state_control_start_pending;
         DAT_0048e55c = uVar3;
         DAT_0048e560 = uVar3;
         DAT_0048e564 = uVar3;
@@ -125,11 +125,11 @@ void StateControl_wait_relocation(int self)
         DAT_0048e56c = uVar3;
         DAT_0048e570 = uVar3;
         DAT_0048e57c = uVar3;
-        DAT_0048e584 = uVar3;
-        DAT_0048e588 = uVar3;
-        DAT_0048e58d = DAT_0048e54d;
-        __cxa_guard_release(&DAT_0048e548);
-        __aeabi_atexit(&DAT_0048e54c,FUN_000260b8,&DAT_004687e8);
+        g_state_control_show_map = uVar3;
+        g_state_control_relocation_status = uVar3;
+        g_state_control_cal_state = g_state_control_start_pending;
+        __cxa_guard_release(&g_state_control_guard);
+        __aeabi_atexit(&g_state_control,FUN_000260b8,&DAT_004687e8);
       }
       if (DAT_0048e559 != '\0') {
         glog_LogMessage_ctor((undefined4 *)(log_msg),
@@ -149,7 +149,7 @@ void StateControl_wait_relocation(int self)
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0xdc));
   log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
   std____ostream_insert_char_std__char_traits_char(log_stream,"relocate time=",0xe);
-  t_end = now_ms();
+  t_end = now_us();
   uVar6 = __aeabi_uldivmod(t_end - t_start,1000);
   std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar6 >> 0x20),log_stream));
   glog_LogMessage_dtor((undefined4 *)(log_msg));
@@ -157,7 +157,7 @@ void StateControl_wait_relocation(int self)
 }
 
 // ---- StateControl_set_laser_power @ 0x9b74c [anchor]
-void StateControl_set_laser_power(int self,int param_2)
+void StateControl_set_laser_power(int self,int on)
 
 {
   byte bVar1;
@@ -192,10 +192,10 @@ void StateControl_set_laser_power(int self,int param_2)
     std____throw_system_error(iVar3);
   }
   if (*(int *)(self + 0x30) != 0) {
-    local_85 = (char)param_2;
+    local_85 = (char)on;
     (**(code **)(self + 0x34))(self + 0x28,&local_85);
   }
-  if (param_2 == 0) {
+  if (on == 0) {
     pcVar8 = (__typeof__(pcVar8))((char *)&DAT_003d069c);
   }
   else {
@@ -209,7 +209,7 @@ void StateControl_set_laser_power(int self,int param_2)
   len = strlen(pcVar8);
   std____ostream_insert_char_std__char_traits_char(log_stream,pcVar8,len);
   glog_LogMessage_dtor((undefined4 *)(log_msg));
-  *(char *)(self + 0x40) = (char)param_2;
+  *(char *)(self + 0x40) = (char)on;
   if (*(char *)(self + 0xc) != '\0') goto LAB_0009b7e2;
   uVar7 = (uint)DAT_0048f638;
   DataMemoryBarrier(0x1b);
@@ -375,7 +375,7 @@ LAB_0009ba5e:
   }
   file_exists = AmFileExists((undefined4 *)(&DAT_0048f678));
   if (file_exists) {
-    if (param_2 != 0) goto LAB_0009ba94;
+    if (on != 0) goto LAB_0009ba94;
 LAB_0009ba84:
     pcVar8 = (__typeof__(pcVar8))("0");
   }
@@ -397,7 +397,7 @@ LAB_0009ba84:
       operator_delete(local_40);
     }
     write_sysfs_file((undefined4 *)(&DAT_0048f648),(char *)("out"),(int)(3));
-    if (param_2 == 0) goto LAB_0009ba84;
+    if (on == 0) goto LAB_0009ba84;
 LAB_0009ba94:
     pcVar8 = (__typeof__(pcVar8))("1");
   }
@@ -407,8 +407,8 @@ LAB_0009b7e2:
   return;
 }
 
-// ---- StateControl_is_state_1_2_or_4 @ 0x9bd08 [between]
-int StateControl_is_state_1_2_or_4(int self)
+// ---- StateControl_is_stopped @ 0x9bd08 [between]
+int StateControl_is_stopped(int self)
 
 {
   int iVar1;
@@ -469,7 +469,7 @@ undefined1 StateControl_get_cal_state(int self)
 }
 
 // ---- StateControl_command @ 0x9bd90 [anchor]
-void StateControl_command(char *self,int param_2)
+void StateControl_command(char *self,int cmd)
 
 {
   bool bVar1;
@@ -478,7 +478,7 @@ void StateControl_command(char *self,int param_2)
   int iVar4;
   undefined4 log_msg [3];
   
-  switch(param_2) {
+  switch(cmd) {
   case 0:
     glog_LogMessage_ctor((undefined4 *)(log_msg),
                  (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/state_control.cc"),(undefined4)(0x1e));
@@ -557,7 +557,7 @@ void StateControl_command(char *self,int param_2)
     std____ostream_insert_char_std__char_traits_char(log_stream,"sleeping hoslam...",0x12);
     std__ostream__operator(log_stream,*(int *)(self + 4));
     glog_LogMessage_dtor((undefined4 *)(log_msg));
-    bVar1 = comm_is_sleeping();
+    bVar1 = comm_uses_mu_transport();
     if (!bVar1) {
       if (*(int *)(self + 4) == 4) {
         return;
@@ -632,13 +632,13 @@ LAB_0009c00c:
     std____ostream_insert_char_std__char_traits_char(log_stream,"wake hoslam...",0xe);
     std__ostream__operator(log_stream,*(int *)(self + 4));
     glog_LogMessage_dtor((undefined4 *)(log_msg));
-    bVar1 = comm_is_sleeping();
+    bVar1 = comm_uses_mu_transport();
     if (bVar1) {
       comm_set_mu_off((byte)(0));
     }
     if (*(int *)(self + 4) == 4) {
       *(undefined4 *)(self + 4) = *(undefined4 *)(self + 8);
-      if (param_2 == 9) {
+      if (cmd == 9) {
         iVar4 = 0x31;
         *self = '\0';
         hoslam_wakeup((uint)(0));

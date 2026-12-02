@@ -290,7 +290,7 @@ void LidarDockEstimator_vote_best_pose(int *self)
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar9);
   }
-  t_start = now_ms();
+  t_start = now_us();
   plVar19 = (__typeof__(plVar19))((longlong *)*self);
   plVar21 = (__typeof__(plVar21))((longlong *)self[1]);
   iVar9 = ((int)plVar21 - (int)plVar19 >> 3) * -0x33333333;
@@ -737,7 +737,7 @@ void LidarDockEstimator_best_with_intensity(int *self)
                     /* WARNING: Subroutine does not return */
     std____throw_system_error(iVar4);
   }
-  t_start = now_ms();
+  t_start = now_us();
   plVar14 = (__typeof__(plVar14))((longlong *)*self);
   plVar13 = (__typeof__(plVar13))((longlong *)self[1]);
   iVar4 = ((int)plVar13 - (int)plVar14 >> 3) * -0x33333333;
@@ -2052,7 +2052,7 @@ LAB_001449ee:
           fVar50 = fVar50 - fVar30 * 6.2831855;
         }
         memset(&local_c8,0,0x28);
-        local_c8 = now_ms();
+        local_c8 = now_us();
         local_b0 = (1.0 - ABS(fVar50 - 3.1415927) / 1.5707964) * 0.5 +
                    (1.0 - (fVar43 - 0.15) / 1.35) * 0.5;
         local_c0 = fVar47;
@@ -2095,7 +2095,7 @@ LAB_001449ee:
   std__ostream__operator(poVar8,*(int *)(param_3 + 0x5c4));
   iVar22 = 0;
   glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_c8));
-  now_ms();
+  now_us();
   iVar23 = *param_2;
   p_Var1 = (__typeof__(p_Var1))((_Rb_tree_node_base *)&local_188);
   local_1bc = (__typeof__(local_1bc))((undefined4 *)0x0);
@@ -2556,7 +2556,7 @@ LAB_001451ce:
       glog_LogMessage_dtor((undefined4 *)(&log_msg));
       memset(&t_start,0,0x28);
       local_138 = 0x3f800000;
-      t_start = now_ms();
+      t_start = now_us();
       local_148 = fVar40;
       local_144 = fVar43;
       local_140 = fVar39;
@@ -2652,7 +2652,7 @@ void LidarDockEstimator_update(undefined4 param_1,undefined4 param_2,undefined4 
   
   env_flag = getenv_bool((char *)("HOSLAM_ENABLE_LIDAR_DOCK_ESTIMATOR"),(uint)(0));
   if (env_flag != 0) {
-    t_start = now_ms();
+    t_start = now_us();
     local_40 = param_1;
     local_3c = param_2;
     local_38 = param_3;

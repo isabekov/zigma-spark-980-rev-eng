@@ -986,7 +986,7 @@ void MultipleMap_reload(uint *self)
   undefined1 local_1848;
   
   MapsFile_clear((undefined4 *)(auStack_3388));
-  now_ms();
+  now_us();
   local_19a8 = (__typeof__(local_19a8))(local_19a0);
   local_19a4 = 6;
   local_199c = (__typeof__(local_199c))((uint *)((uint)PARTIAL1(local_199c,3) << 0x18));
@@ -1551,7 +1551,7 @@ LAB_00173380:
   MapFileInput_dtor((undefined4 *)((undefined4 *)&local_19a8));
 LAB_00172d3a:
   *(undefined1 *)(self + 0x14) = 1;
-  now_ms();
+  now_us();
   glog_LogMessage_ctor((undefined4 *)(&log_msg_3),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_file/multiple_maps.cc")
                ,(undefined4)(0x87));

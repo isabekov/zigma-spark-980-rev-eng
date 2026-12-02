@@ -6838,9 +6838,9 @@ void zlog_check_mount_point(undefined4 *param_1)
   ulonglong uVar6;
   undefined4 log_msg [3];
   
-  t_start = now_ms();
+  t_start = now_us();
   while (iVar2 = IsMountPoint((char *)((char *)*param_1)), iVar2 == 0) {
-    t_end = now_ms();
+    t_end = now_us();
     iVar2 = (int)((ulonglong)(t_end - t_start) >> 0x20);
     bVar1 = iVar2 == 0;
     if (iVar2 == 0) {
@@ -6850,7 +6850,7 @@ void zlog_check_mount_point(undefined4 *param_1)
     sleep_ms((int)(200));
   }
   iVar2 = IsMountPoint((char *)((char *)*param_1));
-  t_end = now_ms();
+  t_end = now_us();
   uVar6 = __aeabi_uldivmod(t_end - t_start,1000);
   printf("check_mount_point(ms=%d,ret=%d)\n",(int)uVar6,iVar2);
   if (iVar2 == 0) {
@@ -6864,7 +6864,7 @@ void zlog_check_mount_point(undefined4 *param_1)
                  (undefined4)(0x2c5));
     poVar3 = (__typeof__(poVar3))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char(poVar3,"check_mount_point(ms=",0x15);
-    t_end = now_ms();
+    t_end = now_us();
     uVar6 = __aeabi_uldivmod(t_end - t_start,1000);
     poVar3 = (__typeof__(poVar3))((ostream *)std__ostream__operator(poVar3,(int)uVar6));
     std____ostream_insert_char_std__char_traits_char(poVar3,")",1);

@@ -1196,7 +1196,7 @@ undefined1 OverLay_judge(int param_1,int param_2,int *param_3,int *param_4,undef
   local_2b8 = local_2bc;
   local_2ac = (__typeof__(local_2ac))(local_2a8);
   local_2a8[0] = param_1;
-  t_start = now_ms();
+  t_start = now_us();
   bVar6 = is_debug_enabled();
   if (bVar6) {
     get_debug_dir((uint *)((uint *)&local_35c));
@@ -1321,7 +1321,7 @@ LAB_0017c132:
     local_c4[0] = (__typeof__(local_c4[0]))(pwrite);
     std__ios_base___ios_base((ios_base *)local_c4);
   }
-  t_end = now_ms();
+  t_end = now_us();
   if ((local_300 == 0) || (local_2c8 == 0)) {
 LAB_0017bed8:
     local_434 = 0;
@@ -1773,7 +1773,7 @@ LAB_0017c68e:
       operator_delete(puVar13);
     }
   }
-  t_now = now_ms();
+  t_now = now_us();
   glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/over_lay/overLay_interface.cpp")
                ,(undefined4)(0x1c9));

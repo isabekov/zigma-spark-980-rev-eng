@@ -5648,7 +5648,7 @@ float * DWA_evaluate(undefined4 param_1,undefined4 param_2,undefined4 param_3,fl
                 local_e50 = (__typeof__(local_e50))(local_c68 + local_e58);
                 local_e54 = (__typeof__(local_e54))(log_msg + local_e58);
                 do {
-                  now_ms();
+                  now_us();
                   if (0.0 <= *(float *)(param_12 + 0x14)) {
                     fVar22 = 0.0;
                     fVar20 = (fVar24 + fVar23) * 0.5;
@@ -5696,7 +5696,7 @@ float * DWA_evaluate(undefined4 param_1,undefined4 param_2,undefined4 param_3,fl
                   *local_e54 = fVar16;
                   local_e54 = (__typeof__(local_e54))(local_e54 + 1);
                   fVar17 = fVar17 + fVar16;
-                  now_ms();
+                  now_us();
                   if ((uint)((*(int *)&DAT_0048fd00) - (*(int *)&DAT_0048fcfc)) >> 3 == 0) {
                     *pfVar12 = 0.6944444;
                     fVar16 = 0.6944444;
@@ -5708,7 +5708,7 @@ LAB_000d19c0:
                     *pfVar12 = fVar16;
                     if (fVar16 < 100000.0) goto LAB_000d19c0;
                   }
-                  now_ms();
+                  now_us();
                   pfVar12 = (__typeof__(pfVar12))(pfVar12 + 1);
                   pfVar13 = (__typeof__(pfVar13))(pfVar13 + 0x54);
                   local_e58 = local_e58 + 1;

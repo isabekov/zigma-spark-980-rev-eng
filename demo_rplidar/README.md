@@ -72,8 +72,8 @@ Each function header comment gives its address and attribution evidence, for exa
 | `comm_vslam_log_5f75c` | per-file `printf`-style log helper (`char *fmt, ...`). 49 functions. |
 | `opencv_2829f4`, `cartographer_…`, `glog_…` | library function called from vendor code, named after the library range it lies in. 178 functions. |
 | `std__…`, `operator_delete` | import, with C++ names turned into identifiers (originals in comments in `prototypes.h`). |
-| `Relocation_requestEmployer`, `world_to_cell`, `rpc_SendCtrlCommand`, … | readable names from `re/renames.tsv`: 4,526 of the 4,989 `FUN_` functions (91%) and 66 globals. Locals get pattern-based names (`self`, `log_msg`, `t_start`, …). Every naming form, how each kind was inferred and how far to trust it are in [RENAMING.md](RENAMING.md). |
-| `FUN_xxxxxxxx`, `DAT_xxxxxxxx` | not named (463 functions, most globals) |
+| `Relocation_requestEmployer`, `world_to_cell`, `rpc_SendCtrlCommand`, … | readable names from `re/renames.tsv`: 4,528 of the 4,989 `FUN_` functions (91%) and 121 globals. Locals get pattern-based names (`self`, `log_msg`, `t_start`, …). Every naming form, how each kind was inferred and how far to trust it are in [RENAMING.md](RENAMING.md). |
+| `FUN_xxxxxxxx`, `DAT_xxxxxxxx` | not named (461 functions, most globals) |
 
 `src_raw/` (not committed; `make regen` recreates it) holds the generator output before
 renaming. Renaming does not change the code: `.text` is byte-identical between the two

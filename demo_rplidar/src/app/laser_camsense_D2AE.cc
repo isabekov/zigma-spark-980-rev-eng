@@ -9,7 +9,7 @@ void LaserCamsenseD2AE_vf02(int self)
 {
   longlong t_start;
   
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(self + 0xcb60) = t_start;
   *(undefined4 *)(self + 0xcb68) = 0;
   *(undefined4 *)(self + 0xcb6c) = 0;
@@ -409,7 +409,7 @@ LAB_0015751a:
   }
   std__ostream__put('0');
   std__ostream__flush();
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(self + 0x32d6) = t_start;
   return (undefined4 *)(self);
 }
@@ -450,7 +450,7 @@ void LaserCamsenseD2AE_push_ranges(int self,undefined4 *param_2,undefined4 *para
   param_2[7] = 0x3df5c28f;
   param_2[8] = 0x41000000;
   param_2[6] = 0xbc8efa35;
-  t_start = now_ms();
+  t_start = now_us();
   lVar9 = (t_start - *(longlong *)(self + 0xcb58)) + -150000;
   iVar5 = (int)((ulonglong)lVar9 >> 0x20);
   bVar6 = iVar5 == 0;
@@ -469,7 +469,7 @@ void LaserCamsenseD2AE_push_ranges(int self,undefined4 *param_2,undefined4 *para
   if (*(int *)(self + 0xcb14) != 0) {
     (**(code **)(self + 0xcb18))(self + 0xcb0c,param_2);
   }
-  now_ms();
+  now_us();
   iVar5 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x7c));
   if (iVar5 == 0) {
     p_Var2 = (__typeof__(p_Var2))(operator_new(0x1c30));
@@ -477,7 +477,7 @@ void LaserCamsenseD2AE_push_ranges(int self,undefined4 *param_2,undefined4 *para
     std____detail___List_node_base___M_hook(p_Var2);
     *(int *)(self + 0x78) = *(int *)(self + 0x78) + 1;
     pthread_mutex_unlock((pthread_mutex_t *)(self + 0x7c));
-    now_ms();
+    now_us();
     iVar5 = pthread_mutex_lock((pthread_mutex_t *)(self + 0xcb3c));
     if (iVar5 == 0) {
       __dest = (__typeof__(__dest))(*(void **)(self + 0xcb34));
@@ -512,14 +512,14 @@ void LaserCamsenseD2AE_push_ranges(int self,undefined4 *param_2,undefined4 *para
         }
       }
       pthread_mutex_unlock((pthread_mutex_t *)(self + 0xcb3c));
-      now_ms();
+      now_us();
       *(int *)(self + 0x68) = *(int *)(self + 0x68) + 1;
       if (*(int *)(self + 100) == 0 && *(int *)(self + 0x60) == 0) {
-        lVar9 = now_ms();
+        lVar9 = now_us();
         *(longlong *)(self + 0x60) = lVar9;
       }
       else {
-        lVar9 = now_ms();
+        lVar9 = now_us();
         lVar9 = lVar9 - *(longlong *)(self + 0x60);
         iVar5 = (int)((ulonglong)lVar9 >> 0x20);
         bVar6 = iVar5 == 0;
@@ -534,14 +534,14 @@ void LaserCamsenseD2AE_push_ranges(int self,undefined4 *param_2,undefined4 *para
           std____ostream_insert_char_std__char_traits_char(poVar1,"laser running with ",0x13);
           dVar7 = BITCAST(double, VCVT_U32_TO_F64
                                     (*(undefined4 *)(self + 0x68),(byte)(in_fpscr >> 0x16) & 3));
-          lVar9 = now_ms();
+          lVar9 = now_us();
           uVar10 = __aeabi_ul2d(lVar9 - *(longlong *)(self + 0x60));
           poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double
                              ((dVar7 * 1000000.0) /
                               BITCAST(double, ((uVar10 & 0xffffffff00000000) + (uVar10 & 0xffffffff)))));
           std____ostream_insert_char_std__char_traits_char(poVar1,"fps\n",4);
           glog_LogMessage_dtor((undefined4 *)(log_msg));
-          lVar9 = now_ms();
+          lVar9 = now_us();
           *(longlong *)(self + 0x60) = lVar9;
           *(undefined4 *)(self + 0x68) = 0;
         }
@@ -757,7 +757,7 @@ LAB_0015812c:
     }
     return uVar18;
   }
-  now_ms();
+  now_us();
   iVar19 = 0;
   *(undefined4 *)(self + 4) = 0;
   bVar4 = false;
@@ -787,7 +787,7 @@ LAB_00158052:
         }
       } while (bVar26 == 0);
     }
-    t_start = now_ms();
+    t_start = now_us();
     uVar23 = uVar20 & 0xffff;
     if (uVar23 != 0) {
       uVar11 = 1;
@@ -866,7 +866,7 @@ LAB_001580cc:
         bVar27 = false;
       }
       if (bVar27) {
-        t_end = now_ms();
+        t_end = now_us();
         iVar10 = (int)((ulonglong)(t_end - local_2860) >> 0x20);
         bVar27 = iVar10 == 0;
         if (iVar10 == 0) {
@@ -884,7 +884,7 @@ LAB_001580cc:
             uStack_2854 = 1;
             (**(code **)(self + 0xcb28))(self + 0xcb1c,&uStack_2854);
           }
-          local_2860 = now_ms();
+          local_2860 = now_us();
         }
       }
       if (uVar20 == 0) {

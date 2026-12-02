@@ -392,7 +392,7 @@ LAB_0016494c:
   }
   std__ostream__put('0');
   std__ostream__flush();
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(self + 0x32d6) = t_start;
   return (undefined4 *)(self);
 }
@@ -539,7 +539,7 @@ void LaserYDlidarS2N_push_ranges(int self,undefined4 *param_2,undefined4 *param_
   param_2[7] = 0x3e19999a;
   param_2[8] = 0x41000000;
   param_2[6] = 0xbc8efa35;
-  t_start = now_ms();
+  t_start = now_us();
   lVar9 = (t_start - *(longlong *)(self + 0xcb58)) + -150000;
   iVar5 = (int)((ulonglong)lVar9 >> 0x20);
   bVar6 = iVar5 == 0;
@@ -558,7 +558,7 @@ void LaserYDlidarS2N_push_ranges(int self,undefined4 *param_2,undefined4 *param_
   if (*(int *)(self + 0xcb14) != 0) {
     (**(code **)(self + 0xcb18))(self + 0xcb0c,param_2);
   }
-  now_ms();
+  now_us();
   iVar5 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x7c));
   if (iVar5 == 0) {
     p_Var2 = (__typeof__(p_Var2))(operator_new(0x1c30));
@@ -566,7 +566,7 @@ void LaserYDlidarS2N_push_ranges(int self,undefined4 *param_2,undefined4 *param_
     std____detail___List_node_base___M_hook(p_Var2);
     *(int *)(self + 0x78) = *(int *)(self + 0x78) + 1;
     pthread_mutex_unlock((pthread_mutex_t *)(self + 0x7c));
-    now_ms();
+    now_us();
     iVar5 = pthread_mutex_lock((pthread_mutex_t *)(self + 0xcb3c));
     if (iVar5 == 0) {
       __dest = (__typeof__(__dest))(*(void **)(self + 0xcb34));
@@ -601,14 +601,14 @@ void LaserYDlidarS2N_push_ranges(int self,undefined4 *param_2,undefined4 *param_
         }
       }
       pthread_mutex_unlock((pthread_mutex_t *)(self + 0xcb3c));
-      now_ms();
+      now_us();
       *(int *)(self + 0x68) = *(int *)(self + 0x68) + 1;
       if (*(int *)(self + 100) == 0 && *(int *)(self + 0x60) == 0) {
-        lVar9 = now_ms();
+        lVar9 = now_us();
         *(longlong *)(self + 0x60) = lVar9;
       }
       else {
-        lVar9 = now_ms();
+        lVar9 = now_us();
         lVar9 = lVar9 - *(longlong *)(self + 0x60);
         iVar5 = (int)((ulonglong)lVar9 >> 0x20);
         bVar6 = iVar5 == 0;
@@ -623,14 +623,14 @@ void LaserYDlidarS2N_push_ranges(int self,undefined4 *param_2,undefined4 *param_
           std____ostream_insert_char_std__char_traits_char(poVar1,"laser running with ",0x13);
           dVar7 = BITCAST(double, VCVT_U32_TO_F64
                                     (*(undefined4 *)(self + 0x68),(byte)(in_fpscr >> 0x16) & 3));
-          lVar9 = now_ms();
+          lVar9 = now_us();
           uVar10 = __aeabi_ul2d(lVar9 - *(longlong *)(self + 0x60));
           poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double
                              ((dVar7 * 1000000.0) /
                               BITCAST(double, ((uVar10 & 0xffffffff00000000) + (uVar10 & 0xffffffff)))));
           std____ostream_insert_char_std__char_traits_char(poVar1,"fps\n",4);
           glog_LogMessage_dtor((undefined4 *)(log_msg));
-          lVar9 = now_ms();
+          lVar9 = now_us();
           *(longlong *)(self + 0x60) = lVar9;
           *(undefined4 *)(self + 0x68) = 0;
         }
@@ -810,7 +810,7 @@ undefined4 LaserYDlidarS2N_vf05(int self)
   std____ostream_insert_char_std__char_traits_char
             (poVar4,"LaserYDlidarS2N serial open success",0x23);
   glog_LogMessage_dtor((undefined4 *)(log_msg_2));
-  now_ms();
+  now_us();
   *(undefined4 *)(self + 4) = 0;
   uVar6 = getenv_bool((char *)("YDLIDAR_FILTER_SUN_NOISE"),(uint)(0));
   uVar7 = getenv_bool((char *)("YDLIDAR_FILTER_GRASS_NOISE"),(uint)(0));
@@ -827,7 +827,7 @@ undefined4 LaserYDlidarS2N_vf05(int self)
   std__ostream___M_insert_bool(SUB41(poVar4,0));
   glog_LogMessage_dtor((undefined4 *)(log_msg_3));
   printf("ydlidar s3k filter, sun=%d, grass=%d\n",uVar6,uVar7);
-  now_ms();
+  now_us();
   memset(afStack_1c6c,0,0x5a0);
   local_16cc = 0;
   memset(&local_29d8,0,0x208);
@@ -929,7 +929,7 @@ LAB_0016575e:
       } while ((int)uVar6 <= iVar10);
     }
   }
-  t_start = now_ms();
+  t_start = now_us();
   uVar9 = (local_2acc + 5) * 2;
   uVar7 = ((uVar9 & 0xff) - 10 & 0x1ffff) >> 1;
   uVar14 = local_29d8 ^ local_29d6 ^ local_29d4 ^ local_29d2;
@@ -1014,7 +1014,7 @@ LAB_0016575e:
     bVar26 = false;
   }
   if (bVar26) {
-    t_end = now_ms();
+    t_end = now_us();
     iVar10 = (int)((ulonglong)(t_end - local_2a70) >> 0x20);
     bVar26 = iVar10 == 0;
     if (iVar10 == 0) {
@@ -1032,7 +1032,7 @@ LAB_0016575e:
       uStack_2a5c = 1;
       (**(code **)(self + 0xcb28))(self + 0xcb1c,&uStack_2a5c);
     }
-    local_2a70 = now_ms();
+    local_2a70 = now_us();
     uVar6 = uVar7 & 0xfffffff | (uint)(fVar37 == 0.0) << 0x1e;
     in_fpscr = uVar6 | (uint)(0.0 <= fVar37) << 0x1d;
     if (!(!(bool)((byte)(in_fpscr >> 0x1d) & 1) || SUB41(uVar6 >> 0x1e,0))) goto LAB_00165a22;

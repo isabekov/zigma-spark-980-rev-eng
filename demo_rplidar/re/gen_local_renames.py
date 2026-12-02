@@ -53,7 +53,7 @@ RESULT = {
     'atan2f': 'angle', 'atan2': 'angle', 'hypotf': 'dist', 'opendir': 'dir', 'readdir': 'dir_entry',
     'fork': 'pid', 'pthread_create': 'thread_ret', 'access': 'access_ret', 'stat': 'stat_ret',
     'MapFileInput_parse': 'parse_ok', 'AmFileExists': 'file_exists',
-    'get_process_rss_kb': 'rss_kb', 'StateControl_is_state_1_2_or_4': 'robot_busy',
+    'get_process_rss_kb': 'rss_kb', 'StateControl_is_stopped': 'slam_stopped',
 }
 TIMES = ('t_start', 't_end')
 INSTANCE = re.compile(r'^([A-Z]\w*?)_(?:get_)?instance(?:_\d+)?$')
@@ -146,7 +146,7 @@ def main():
             if total != len(callees):
                 continue
             c = callees[0]
-            if c == 'now_ms':
+            if c == 'now_us':
                 give(var, TIMES[t_idx] if t_idx < len(TIMES) else 't_now')
                 t_idx += 1
             elif c in RESULT:

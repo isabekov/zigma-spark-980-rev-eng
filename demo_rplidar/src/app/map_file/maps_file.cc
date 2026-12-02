@@ -128,7 +128,7 @@ undefined1 MapsFile_parse(int self,undefined4 *param_2)
   undefined4 local_2c;
   
   *(undefined1 *)(self + 4) = 0;
-  t_start = now_ms();
+  t_start = now_us();
   std__ios_base__ios_base((ios_base *)local_b0);
   uVar1 = hypot;
   pcVar8 = (__typeof__(pcVar8))(append);
@@ -217,7 +217,7 @@ undefined1 MapsFile_parse(int self,undefined4 *param_2)
     std__ios__clear((char *)((int)&local_140 + *(int *)(local_140 + -0xc)),
                     *(uint *)((int)auStack_12c + *(int *)(local_140 + -0xc)) | 4);
   }
-  now_ms();
+  now_us();
   glog_LogMessage_ctor((undefined4 *)(log_msg_2),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_file/maps_file.cc"),
                (undefined4)(0x6f));
@@ -288,7 +288,7 @@ undefined4 MapsFile_write(int *self,undefined4 *param_2)
   undefined4 local_30;
   undefined4 local_2c;
   
-  t_start = now_ms();
+  t_start = now_us();
   uVar6 = self[10] - self[9] & 0xfffffff0;
   if (*self < 1) {
     __n = 0x118;
@@ -367,7 +367,7 @@ undefined4 MapsFile_write(int *self,undefined4 *param_2)
     uVar8 = 0;
   }
   operator_delete_array(new_array);
-  now_ms();
+  now_us();
   glog_LogMessage_ctor((undefined4 *)(log_msg),
                (undefined4)("E:/Xusongzhou/release_4.5/hoslam/cartographer/src/1.0/app/map_file/maps_file.cc"),
                (undefined4)(0xb4));

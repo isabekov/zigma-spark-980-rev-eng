@@ -3639,7 +3639,7 @@ int * RoomSegment_getConnectList(int *self,int param_2,int *param_3,int *param_4
   local_15c = (__typeof__(local_15c))((uint *)0x0);
   local_158 = (__typeof__(local_158))((uint *)0x0);
   local_154 = (__typeof__(local_154))((uint *)0x0);
-  uVar30 = now_ms();
+  uVar30 = now_us();
   local_150 = __aeabi_uldivmod(uVar30,1000);
   ppvVar16 = (__typeof__(ppvVar16))((void **)*param_4);
   ppvVar23 = (__typeof__(ppvVar23))((void **)param_4[1]);
@@ -3976,7 +3976,7 @@ LAB_001358cc:
     }
     local_158 = (__typeof__(local_158))(puVar4 + 6);
   }
-  uVar30 = now_ms();
+  uVar30 = now_us();
   uVar30 = __aeabi_uldivmod(uVar30,1000);
   local_1f0 = (int)local_150;
   uStack_1ec = PARTIAL4(local_150,4);
@@ -4114,7 +4114,7 @@ LAB_00135ac4:
     }
     local_158 = (__typeof__(local_158))(puVar4 + 6);
   }
-  uVar30 = now_ms();
+  uVar30 = now_us();
   uVar30 = __aeabi_uldivmod(uVar30,1000);
   local_1b0 = ((int)uVar30 - (int)local_150) - (int)local_148;
   if (local_164 == local_160) {
@@ -4729,7 +4729,7 @@ undefined4 separateRooms(undefined4 *******param_1,int *param_2,int param_3)
   local_dbc = (__typeof__(local_dbc))((void *)0x0);
   local_db8 = (__typeof__(local_db8))((void *)0x0);
   local_db4 = 0;
-  a = now_ms();
+  a = now_us();
   local_db0 = __aeabi_uldivmod(a,1000);
   ppppppuVar40 = (__typeof__(ppppppuVar40))(param_1[2]);
   local_da8 = 0;

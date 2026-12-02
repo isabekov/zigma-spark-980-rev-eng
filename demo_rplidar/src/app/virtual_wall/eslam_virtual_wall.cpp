@@ -3775,7 +3775,7 @@ LAB_00150bd4:
     __cxa_guard_release(&DAT_0047e434);
     __aeabi_atexit(&DAT_0047e440,CommVSLAM_vf00,&DAT_004687e8);
   }
-  CommVSLAM_vf46((undefined4)(&DAT_0047e440),(undefined4)(0x16),(undefined4)(0),(void *)(&DAT_00470d58),(int)(0xf));
+  CommVSLAM_send_float_info((undefined4)(&DAT_0047e440),(undefined4)(0x16),(undefined4)(0),(void *)(&DAT_00470d58),(int)(0xf));
   pthread_mutex_unlock((pthread_mutex_t *)&DAT_004c26ac);
   return;
 }

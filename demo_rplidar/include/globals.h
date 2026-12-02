@@ -334,11 +334,11 @@ extern float g_custom_model_wheelbase_mm; /* 0x468c8c */
 extern float g_custom_model_param4_mm; /* 0x468c90 */
 extern float g_custom_model_radius_mm; /* 0x468c94 */
 extern undefined4 DAT_00468c98; /* 0x468c98 */
-extern int DAT_00468c9c; /* 0x468c9c */
-extern int g_comm_sleep_state; /* 0x468ca0 */
-extern int DAT_00468ca4; /* 0x468ca4 */
-extern int DAT_00468ca8; /* 0x468ca8 */
-extern int DAT_00468cac; /* 0x468cac */
+extern int g_spi_fd; /* 0x468c9c */
+extern int g_comm_transport; /* 0x468ca0 */
+extern int g_devmem_fd; /* 0x468ca4 */
+extern int g_mu_msgctl_fd; /* 0x468ca8 */
+extern int g_mu_shmem; /* 0x468cac */
 extern undefined1 DAT_00468cb0; /* address label referenced as data */
 extern int DAT_00468cc0; /* 0x468cc0 */
 extern int DAT_00468cc4; /* 0x468cc4 */
@@ -1070,10 +1070,10 @@ extern undefined4 DAT_0048e3a4; /* 0x48e3a4 */
 extern undefined4 DAT_0048e3a8; /* 0x48e3a8 */
 extern undefined4 DAT_0048e3ac; /* 0x48e3ac */
 extern undefined1 DAT_0048e3b0; /* 0x48e3b0 */
-extern byte DAT_0048e548; /* 0x48e548 */
-extern undefined1 DAT_0048e54c; /* address label referenced as data */
-extern undefined1 DAT_0048e54d; /* 0x48e54d */
-extern undefined4 DAT_0048e550; /* 0x48e550 */
+extern byte g_state_control_guard; /* 0x48e548 */
+extern undefined1 g_state_control; /* address label referenced as data */
+extern undefined1 g_state_control_start_pending; /* 0x48e54d */
+extern undefined4 g_state_control_state; /* 0x48e550 */
 extern undefined1 DAT_0048e558; /* 0x48e558 */
 extern char DAT_0048e559; /* 0x48e559 */
 extern uint DAT_0048e55c; /* 0x48e55c */
@@ -1083,10 +1083,10 @@ extern uint DAT_0048e568; /* 0x48e568 */
 extern uint DAT_0048e56c; /* 0x48e56c */
 extern uint DAT_0048e570; /* 0x48e570 */
 extern uint DAT_0048e57c; /* 0x48e57c */
-extern uint DAT_0048e584; /* 0x48e584 */
-extern uint DAT_0048e588; /* 0x48e588 */
+extern uint g_state_control_show_map; /* 0x48e584 */
+extern uint g_state_control_relocation_status; /* 0x48e588 */
 extern char DAT_0048e58c; /* 0x48e58c */
-extern undefined1 DAT_0048e58d; /* 0x48e58d */
+extern undefined1 g_state_control_cal_state; /* 0x48e58d */
 extern byte DAT_0048e590; /* 0x48e590 */
 extern undefined1 DAT_0048e594; /* address label referenced as data */
 extern byte DAT_0048e5b8; /* 0x48e5b8 */
@@ -1358,8 +1358,8 @@ extern undefined4 *DAT_0048f030; /* 0x48f030 */
 extern undefined4 DAT_0048f034; /* 0x48f034 */
 extern undefined1 DAT_0048f038; /* 0x48f038 */
 extern undefined1 g_debug_info_mutex; /* address label referenced as data */
-extern float DAT_0048f060; /* 0x48f060 */
-extern char DAT_0048f064; /* 0x48f064 */
+extern float g_laser_angle; /* 0x48f060 */
+extern char g_laser_angle_loaded; /* 0x48f064 */
 extern undefined1 DAT_0048f068; /* address label referenced as data */
 extern undefined1 DAT_0048f06c; /* address label referenced as data */
 extern int *DAT_0048f070; /* 0x48f070 */
@@ -1367,11 +1367,11 @@ extern byte DAT_0048f074; /* 0x48f074 */
 extern undefined1 DAT_0048f080; /* address label referenced as data */
 extern byte DAT_0048f0e0; /* 0x48f0e0 */
 extern undefined1 DAT_0048f0e4; /* address label referenced as data */
-extern undefined1 DAT_0048f138; /* address label referenced as data */
+extern undefined1 g_rpc_sensor_pool; /* address label referenced as data */
 extern undefined4 *DAT_0048f13c; /* 0x48f13c */
 extern undefined4 *DAT_0048f140; /* 0x48f140 */
 extern uint DAT_0048f1bc; /* 0x48f1bc */
-extern undefined1 DAT_0048f1e0; /* address label referenced as data */
+extern undefined1 g_rpc_pool; /* address label referenced as data */
 extern undefined4 *DAT_0048f1e4; /* 0x48f1e4 */
 extern undefined4 *DAT_0048f1e8; /* 0x48f1e8 */
 extern uint DAT_0048f264; /* 0x48f264 */
@@ -1382,7 +1382,7 @@ extern undefined4 *DAT_0048f2a8; /* 0x48f2a8 */
 extern uint DAT_0048f324; /* 0x48f324 */
 extern undefined1 DAT_0048f348; /* 0x48f348 */
 extern undefined1 DAT_0048f34c; /* address label referenced as data */
-extern undefined1 DAT_0048f364; /* address label referenced as data */
+extern undefined1 g_rpc_rx_out_of_order_seqs; /* address label referenced as data */
 extern uint DAT_0048f368; /* 0x48f368 */
 extern uint DAT_0048f36c; /* 0x48f36c */
 extern uint DAT_0048f370; /* 0x48f370 */
@@ -1398,23 +1398,23 @@ extern uint DAT_0048f394; /* 0x48f394 */
 extern uint DAT_0048f398; /* 0x48f398 */
 extern uint DAT_0048f39c; /* 0x48f39c */
 extern uint DAT_0048f3a0; /* 0x48f3a0 */
-extern undefined4 *DAT_0048f3a4; /* 0x48f3a4 */
-extern undefined1 DAT_0048f3a8; /* address label referenced as data */
-extern undefined1 DAT_0048f3c0; /* address label referenced as data */
+extern undefined4 *g_comm_vslam; /* 0x48f3a4 */
+extern undefined1 g_rpc_seq_mutex; /* address label referenced as data */
+extern undefined1 g_rpc_pending_mutex; /* address label referenced as data */
 extern undefined4 DAT_0048f3d8; /* 0x48f3d8 */
 extern undefined4 DAT_0048f3dc; /* 0x48f3dc */
 extern undefined4 DAT_0048f3e0; /* 0x48f3e0 */
 extern undefined4 DAT_0048f3e4; /* 0x48f3e4 */
 extern undefined4 DAT_0048f3e8; /* 0x48f3e8 */
 extern undefined4 DAT_0048f3ec; /* 0x48f3ec */
-extern undefined4 DAT_0048f3f0; /* 0x48f3f0 */
-extern undefined1 DAT_0048f3f4; /* address label referenced as data */
-extern undefined4 DAT_0048f40c; /* 0x48f40c */
-extern undefined2 DAT_0048f410; /* 0x48f410 */
-extern undefined1 DAT_0048f412; /* 0x48f412 */
-extern undefined1 DAT_0048f413; /* 0x48f413 */
-extern undefined4 DAT_0048f414; /* 0x48f414 */
-extern undefined4 *DAT_0048f418; /* 0x48f418 */
+extern undefined4 g_rpc_next_seq; /* 0x48f3f0 */
+extern undefined1 g_rpc_send_mutex; /* address label referenced as data */
+extern undefined4 g_rpc_pending_seq; /* 0x48f40c */
+extern undefined2 g_rpc_pending_msg_id; /* 0x48f410 */
+extern undefined1 g_rpc_pending_acked; /* 0x48f412 */
+extern undefined1 g_rpc_pending_responded; /* 0x48f413 */
+extern undefined4 g_rpc_pending_response; /* 0x48f414 */
+extern undefined4 *g_rpc_pending_waiter; /* 0x48f418 */
 extern undefined4 DAT_0048f41c; /* 0x48f41c */
 extern undefined4 *DAT_0048f428; /* 0x48f428 */
 extern undefined4 DAT_0048f42c; /* 0x48f42c */
@@ -1446,7 +1446,7 @@ extern undefined4 DAT_0048f4ec; /* 0x48f4ec */
 extern undefined4 *DAT_0048f4f8; /* 0x48f4f8 */
 extern undefined4 DAT_0048f4fc; /* 0x48f4fc */
 extern undefined4 *DAT_0048f508; /* 0x48f508 */
-extern undefined4 DAT_0048f50c; /* 0x48f50c */
+extern undefined4 g_rpc_rx_last_contig_seq; /* 0x48f50c */
 extern void *DAT_0048f510; /* 0x48f510 */
 extern void *DAT_0048f514; /* 0x48f514 */
 extern undefined1 DAT_0048f518; /* address label referenced as data */
@@ -1597,25 +1597,25 @@ extern undefined4 DAT_004a4f68; /* 0x4a4f68 */
 extern undefined4 DAT_004a4f6c; /* 0x4a4f6c */
 extern undefined4 DAT_004a4f70; /* 0x4a4f70 */
 extern undefined1 DAT_004a4f74; /* address label referenced as data */
-extern int DAT_004a4f78; /* 0x4a4f78 */
-extern undefined1 DAT_004a4f7c; /* address label referenced as data */
-extern undefined1 DAT_004a4f94; /* address label referenced as data */
-extern char g_comm_use_mu; /* 0x4a5794 */
-extern undefined1 DAT_004a5798; /* address label referenced as data */
-extern char DAT_004a57b0; /* 0x4a57b0 */
-extern uint DAT_004a57b4; /* 0x4a57b4 */
+extern int g_crc16_table; /* 0x4a4f78 */
+extern undefined1 g_comm_log_mutex; /* address label referenced as data */
+extern undefined1 g_rx_reassembly_buf; /* address label referenced as data */
+extern char g_comm_mu_off; /* 0x4a5794 */
+extern undefined1 g_console_serial_mutex; /* address label referenced as data */
+extern char g_spi_off; /* 0x4a57b0 */
+extern uint g_rx_reassembly_len; /* 0x4a57b4 */
 extern undefined1 g_comm_ready; /* 0x4a57b8 */
-extern undefined1 *DAT_004a57bc; /* 0x4a57bc */
-extern undefined1 DAT_004a57c0; /* address label referenced as data */
+extern undefined1 *g_comm_rx_callback; /* 0x4a57bc */
+extern undefined1 g_comm_log_buf; /* address label referenced as data */
 extern undefined1 DAT_004a58c0; /* address label referenced as data */
 extern size_t DAT_004a58c4; /* 0x4a58c4 */
 extern void *DAT_004a58d4; /* 0x4a58d4 */
 extern int DAT_004a58d8; /* 0x4a58d8 */
 extern size_t DAT_004a58dc; /* 0x4a58dc */
 extern undefined4 DAT_004a58e0; /* 0x4a58e0 */
-extern int DAT_004a58e8; /* 0x4a58e8 */
-extern int DAT_004a58ec; /* 0x4a58ec */
-extern undefined4 DAT_004a58f0; /* 0x4a58f0 */
+extern int g_console_serial; /* 0x4a58e8 */
+extern int g_rpc_tx_count; /* 0x4a58ec */
+extern undefined4 g_comm_reader_step; /* 0x4a58f0 */
 extern byte DAT_004a58f4; /* 0x4a58f4 */
 extern uint DAT_004a58f8; /* 0x4a58f8 */
 extern uint DAT_004a58fc; /* 0x4a58fc */
@@ -1924,12 +1924,12 @@ extern int DAT_004c306c; /* 0x4c306c */
 extern undefined4 DAT_004c3070; /* 0x4c3070 */
 extern undefined4 DAT_004c3074; /* 0x4c3074 */
 extern undefined4 DAT_004c3078; /* 0x4c3078 */
-extern undefined1 DAT_004c307c; /* address label referenced as data */
+extern undefined1 g_camsense_rx_buf; /* address label referenced as data */
 extern undefined1 DAT_004c307d; /* 0x4c307d */
 extern undefined1 DAT_004c307e; /* 0x4c307e */
 extern undefined1 DAT_004c307f; /* 0x4c307f */
-extern ushort DAT_004c3080; /* 0x4c3080 */
-extern ushort DAT_004c3082; /* 0x4c3082 */
+extern ushort g_camsense_rx_speed; /* 0x4c3080 */
+extern ushort g_camsense_rx_start_angle; /* 0x4c3082 */
 extern undefined1 DAT_004c3084; /* 0x4c3084 */
 extern undefined1 DAT_004c3085; /* 0x4c3085 */
 extern undefined1 DAT_004c3086; /* 0x4c3086 */
@@ -1954,12 +1954,12 @@ extern undefined1 DAT_004c3098; /* 0x4c3098 */
 extern undefined1 DAT_004c3099; /* 0x4c3099 */
 extern undefined1 DAT_004c309a; /* 0x4c309a */
 extern undefined1 DAT_004c309b; /* 0x4c309b */
-extern ushort DAT_004c309c; /* 0x4c309c */
-extern byte DAT_004c309e; /* 0x4c309e */
-extern byte DAT_004c309f; /* 0x4c309f */
+extern ushort g_camsense_rx_end_angle; /* 0x4c309c */
+extern byte g_camsense_rx_checksum_lo; /* 0x4c309e */
+extern byte g_camsense_rx_checksum_hi; /* 0x4c309f */
 extern undefined1 DAT_004c30a0; /* address label referenced as data */
-extern uint DAT_004c30a8; /* 0x4c30a8 */
-extern int DAT_004c30ac; /* 0x4c30ac */
+extern uint g_camsense_rev_t0_lo; /* 0x4c30a8 */
+extern int g_camsense_rev_t0_hi; /* 0x4c30ac */
 extern undefined4 DAT_004c30b0; /* 0x4c30b0 */
 extern undefined4 DAT_004c30b4; /* 0x4c30b4 */
 extern undefined4 DAT_004c30b8; /* 0x4c30b8 */
@@ -2236,14 +2236,14 @@ extern undefined4 DAT_004cfdcc; /* 0x4cfdcc */
 extern undefined1 DAT_004cfdd0; /* address label referenced as data */
 extern undefined1 DAT_004cfde0; /* address label referenced as data */
 extern int DAT_004cfde4; /* 0x4cfde4 */
-extern undefined1 DAT_004cfde8; /* address label referenced as data */
-extern undefined1 DAT_004cfdec; /* address label referenced as data */
-extern uint DAT_004d1238; /* 0x4d1238 */
-extern undefined4 DAT_004d123c; /* 0x4d123c */
-extern int DAT_004d1240; /* 0x4d1240 */
-extern undefined1 DAT_004d1244; /* address label referenced as data */
-extern undefined1 DAT_004d125c; /* address label referenced as data */
-extern undefined4 DAT_004d126c; /* 0x4d126c */
+extern undefined1 g_spi_tx_ring; /* address label referenced as data */
+extern undefined1 g_spi_tx_ring_slot0_len; /* address label referenced as data */
+extern uint g_spi_tx_fill_offset; /* 0x4d1238 */
+extern undefined4 g_spi_tx_read_slot; /* 0x4d123c */
+extern int g_spi_tx_write_slot; /* 0x4d1240 */
+extern undefined1 g_spi_tx_ring_mutex; /* address label referenced as data */
+extern undefined1 g_spi_tx_ring_sem; /* address label referenced as data */
+extern undefined4 g_spi_tx_flow_state; /* 0x4d126c */
 extern byte DAT_004d1270; /* 0x4d1270 */
 extern undefined4 *DAT_004d1274; /* 0x4d1274 */
 extern undefined4 *DAT_004d1278; /* 0x4d1278 */

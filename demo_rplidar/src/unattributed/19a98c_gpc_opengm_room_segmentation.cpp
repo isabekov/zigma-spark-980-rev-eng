@@ -2164,31 +2164,31 @@ LAB_0019c2ac:
   goto LAB_0019b9a2;
 }
 
-// ---- comm_spi_irq_thread_helper @ 0x19d0d0 [unattributed]
-undefined4 comm_spi_irq_thread_helper(int *param_1,undefined4 *param_2,undefined4 *param_3)
+// ---- spi_tx_ring_get_status @ 0x19d0d0 [unattributed]
+undefined4 spi_tx_ring_get_status(int *out_write_slot,undefined4 *out_write_slot_state,undefined4 *out_read_slot)
 
 {
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = DAT_004d1240;
-  *param_3 = DAT_004d123c;
-  *param_1 = iVar1;
-  uVar2 = DAT_004d126c;
-  *param_2 = *(undefined4 *)(&DAT_004cfde8 + iVar1 * 0x208);
+  iVar1 = g_spi_tx_write_slot;
+  *out_read_slot = g_spi_tx_read_slot;
+  *out_write_slot = iVar1;
+  uVar2 = g_spi_tx_flow_state;
+  *out_write_slot_state = *(undefined4 *)(&g_spi_tx_ring + iVar1 * 0x208);
   return uVar2;
 }
 
-// ---- pthread_mutex_init_thunk_19d10c @ 0x19d10c [unattributed]
-void pthread_mutex_init_thunk_19d10c(void)
+// ---- spi_tx_ring_init @ 0x19d10c [unattributed]
+void spi_tx_ring_init(void)
 
 {
-  pthread_mutex_init((pthread_mutex_t *)&DAT_004d1244,(pthread_mutexattr_t *)0x0);
+  pthread_mutex_init((pthread_mutex_t *)&g_spi_tx_ring_mutex,(pthread_mutexattr_t *)0x0);
   return;
 }
 
-// ---- comm_send_rpc_helper @ 0x19d11c [unattributed]
-void * comm_send_rpc_helper(int param_1)
+// ---- spi_tx_ring_reserve @ 0x19d11c [unattributed]
+void * spi_tx_ring_reserve(int frame_size)
 
 {
   uint uVar1;
@@ -2197,121 +2197,121 @@ void * comm_send_rpc_helper(int param_1)
   void *__s;
   int iVar4;
   
-  pthread_mutex_lock((pthread_mutex_t *)&DAT_004d1244);
-  iVar4 = *(int *)(&DAT_004cfde8 + DAT_004d1240 * 0x208);
+  pthread_mutex_lock((pthread_mutex_t *)&g_spi_tx_ring_mutex);
+  iVar4 = *(int *)(&g_spi_tx_ring + g_spi_tx_write_slot * 0x208);
   if (iVar4 - 3U < 2) {
-    pthread_mutex_unlock((pthread_mutex_t *)&DAT_004d1244);
-    iVar3 = DAT_004d1240 << 6;
-    iVar4 = DAT_004d1240;
-    if ((*(int *)&DAT_004d126c) == 0) goto LAB_0019d286;
+    pthread_mutex_unlock((pthread_mutex_t *)&g_spi_tx_ring_mutex);
+    iVar3 = g_spi_tx_write_slot << 6;
+    iVar4 = g_spi_tx_write_slot;
+    if ((*(int *)&g_spi_tx_flow_state) == 0) goto LAB_0019d286;
 LAB_0019d256:
-    if (*(int *)(&DAT_004cfde8 + (iVar3 + iVar4) * 8) == 0) goto LAB_0019d1f6;
+    if (*(int *)(&g_spi_tx_ring + (iVar3 + iVar4) * 8) == 0) goto LAB_0019d1f6;
   }
   else {
-    *(undefined4 *)(&DAT_004cfde8 + DAT_004d1240 * 0x208) = 1;
-    pthread_mutex_unlock((pthread_mutex_t *)&DAT_004d1244);
-    iVar3 = DAT_004d1240;
+    *(undefined4 *)(&g_spi_tx_ring + g_spi_tx_write_slot * 0x208) = 1;
+    pthread_mutex_unlock((pthread_mutex_t *)&g_spi_tx_ring_mutex);
+    iVar3 = g_spi_tx_write_slot;
     if (iVar4 == 0) {
-      iVar4 = DAT_004d1240 * 0x40;
-      memset((void *)(DAT_004d1240 * 0x208 + 0x4cfdf0),0,0x200);
-      DAT_004d1238 = 0;
+      iVar4 = g_spi_tx_write_slot * 0x40;
+      memset((void *)(g_spi_tx_write_slot * 0x208 + 0x4cfdf0),0,0x200);
+      g_spi_tx_fill_offset = 0;
     }
     else {
-      iVar4 = DAT_004d1240 << 6;
-      uVar1 = DAT_004d1238 + 6;
-      if (-1 < (int)(DAT_004d1238 + 3)) {
-        uVar1 = DAT_004d1238 + 3;
+      iVar4 = g_spi_tx_write_slot << 6;
+      uVar1 = g_spi_tx_fill_offset + 6;
+      if (-1 < (int)(g_spi_tx_fill_offset + 3)) {
+        uVar1 = g_spi_tx_fill_offset + 3;
       }
-      DAT_004d1238 = uVar1 & 0xfffffffc;
+      g_spi_tx_fill_offset = uVar1 & 0xfffffffc;
     }
-    if (param_1 + DAT_004d1238 < 0x201) {
-      return (void *)((void *)(DAT_004d1238 + (iVar4 + iVar3) * 8 + 0x4cfdf0));
+    if (frame_size + g_spi_tx_fill_offset < 0x201) {
+      return (void *)((void *)(g_spi_tx_fill_offset + (iVar4 + iVar3) * 8 + 0x4cfdf0));
     }
-    *(undefined4 *)(&DAT_004cfde8 + (iVar3 + iVar4) * 8) = 3;
-    DAT_004d1240 = (iVar3 + 1) % 10;
-    iVar3 = DAT_004d1240 * 0x40;
-    iVar2 = DAT_004d1240 * 0x208;
-    iVar4 = *(int *)(&DAT_004cfde8 + iVar2);
+    *(undefined4 *)(&g_spi_tx_ring + (iVar3 + iVar4) * 8) = 3;
+    g_spi_tx_write_slot = (iVar3 + 1) % 10;
+    iVar3 = g_spi_tx_write_slot * 0x40;
+    iVar2 = g_spi_tx_write_slot * 0x208;
+    iVar4 = *(int *)(&g_spi_tx_ring + iVar2);
     if (iVar4 == 0) {
-      *(undefined4 *)(&DAT_004cfde8 + iVar2) = 1;
-      DAT_004d1238 = iVar4;
+      *(undefined4 *)(&g_spi_tx_ring + iVar2) = 1;
+      g_spi_tx_fill_offset = iVar4;
       memset((void *)(iVar2 + 0x4cfdf0),0,0x200);
       return (void *)((void *)(iVar2 + 0x4cfdf0));
     }
-    if ((*(int *)&DAT_004d126c) == 0) {
+    if ((*(int *)&g_spi_tx_flow_state) == 0) {
 LAB_0019d286:
-      iVar4 = DAT_004d1240;
-      sem_init((sem_t *)&DAT_004d125c,0,0);
+      iVar4 = g_spi_tx_write_slot;
+      sem_init((sem_t *)&g_spi_tx_ring_sem,0,0);
       goto LAB_0019d256;
     }
   }
   do {
-    (*(int *)&DAT_004d126c) = 1;
+    (*(int *)&g_spi_tx_flow_state) = 1;
     comm_check_sleep_mode();
-    sem_wait((sem_t *)&DAT_004d125c);
-    iVar3 = DAT_004d1240 * 0x40;
-    iVar4 = DAT_004d1240;
-  } while (*(int *)(&DAT_004cfde8 + DAT_004d1240 * 0x208) != 0);
+    sem_wait((sem_t *)&g_spi_tx_ring_sem);
+    iVar3 = g_spi_tx_write_slot * 0x40;
+    iVar4 = g_spi_tx_write_slot;
+  } while (*(int *)(&g_spi_tx_ring + g_spi_tx_write_slot * 0x208) != 0);
 LAB_0019d1f6:
   iVar4 = (iVar4 + iVar3) * 8;
   __s = (__typeof__(__s))((void *)(iVar4 + 0x4cfdf0));
-  *(undefined4 *)(&DAT_004cfde8 + iVar4) = 1;
-  (*(int *)&DAT_004d126c) = 2;
-  DAT_004d1238 = 0;
+  *(undefined4 *)(&g_spi_tx_ring + iVar4) = 1;
+  (*(int *)&g_spi_tx_flow_state) = 2;
+  g_spi_tx_fill_offset = 0;
   memset(__s,0,0x200);
   return (void *)(__s);
 }
 
-// ---- comm_send_rpc_helper_2 @ 0x19d308 [unattributed]
-void comm_send_rpc_helper_2(undefined4 param_1,int param_2)
+// ---- spi_tx_ring_commit @ 0x19d308 [unattributed]
+void spi_tx_ring_commit(undefined4 frame,int frame_size)
 
 {
   int iVar1;
   int iVar2;
   
-  iVar1 = param_2 + (*(int *)&DAT_004d1238);
-  iVar2 = DAT_004d1240 * 0x208;
-  (*(int *)&DAT_004d1238) = iVar1;
-  *(undefined4 *)(&DAT_004cfde8 + iVar2) = 2;
-  *(int *)(&DAT_004cfdec + iVar2) = iVar1;
+  iVar1 = frame_size + (*(int *)&g_spi_tx_fill_offset);
+  iVar2 = g_spi_tx_write_slot * 0x208;
+  (*(int *)&g_spi_tx_fill_offset) = iVar1;
+  *(undefined4 *)(&g_spi_tx_ring + iVar2) = 2;
+  *(int *)(&g_spi_tx_ring_slot0_len + iVar2) = iVar1;
   return;
 }
 
-// ---- comm_reader_thread_helper @ 0x19d340 [unattributed]
-int comm_reader_thread_helper(undefined4 *param_1)
+// ---- spi_tx_ring_take @ 0x19d340 [unattributed]
+int spi_tx_ring_take(undefined4 *out_len)
 
 {
   int iVar1;
   
-  pthread_mutex_lock((pthread_mutex_t *)&DAT_004d1244);
-  iVar1 = (*(int *)&DAT_004d123c);
-  if (1 < *(int *)(&DAT_004cfde8 + (*(int *)&DAT_004d123c) * 0x208) - 2U) {
-    pthread_mutex_unlock((pthread_mutex_t *)&DAT_004d1244);
+  pthread_mutex_lock((pthread_mutex_t *)&g_spi_tx_ring_mutex);
+  iVar1 = (*(int *)&g_spi_tx_read_slot);
+  if (1 < *(int *)(&g_spi_tx_ring + (*(int *)&g_spi_tx_read_slot) * 0x208) - 2U) {
+    pthread_mutex_unlock((pthread_mutex_t *)&g_spi_tx_ring_mutex);
     return 0;
   }
-  *(undefined4 *)(&DAT_004cfde8 + (*(int *)&DAT_004d123c) * 0x208) = 4;
-  if (iVar1 == DAT_004d1240) {
+  *(undefined4 *)(&g_spi_tx_ring + (*(int *)&g_spi_tx_read_slot) * 0x208) = 4;
+  if (iVar1 == g_spi_tx_write_slot) {
     iVar1 = (iVar1 + 1) % 10;
-    if (*(int *)(&DAT_004cfde8 + iVar1 * 0x208) == 0) {
-      DAT_004d1240 = iVar1;
+    if (*(int *)(&g_spi_tx_ring + iVar1 * 0x208) == 0) {
+      g_spi_tx_write_slot = iVar1;
     }
   }
-  pthread_mutex_unlock((pthread_mutex_t *)&DAT_004d1244);
-  iVar1 = (*(int *)&DAT_004d123c) * 0x208;
-  *param_1 = *(undefined4 *)(&DAT_004cfdec + iVar1);
+  pthread_mutex_unlock((pthread_mutex_t *)&g_spi_tx_ring_mutex);
+  iVar1 = (*(int *)&g_spi_tx_read_slot) * 0x208;
+  *out_len = *(undefined4 *)(&g_spi_tx_ring_slot0_len + iVar1);
   return iVar1 + 0x4cfdf0;
 }
 
-// ---- sem_post_thunk_19d3ec @ 0x19d3ec [unattributed]
-void sem_post_thunk_19d3ec(int param_1)
+// ---- spi_tx_ring_release @ 0x19d3ec [unattributed]
+void spi_tx_ring_release(int slot_data)
 
 {
-  if (param_1 == (*(int *)&DAT_004d123c) * 0x208 + 0x4cfdf0) {
-    *(undefined4 *)(&DAT_004cfde8 + (*(int *)&DAT_004d123c) * 0x208) = 0;
-    (*(int *)&DAT_004d123c) = ((*(int *)&DAT_004d123c) + 1) % 10;
+  if (slot_data == (*(int *)&g_spi_tx_read_slot) * 0x208 + 0x4cfdf0) {
+    *(undefined4 *)(&g_spi_tx_ring + (*(int *)&g_spi_tx_read_slot) * 0x208) = 0;
+    (*(int *)&g_spi_tx_read_slot) = ((*(int *)&g_spi_tx_read_slot) + 1) % 10;
   }
-  if ((*(int *)&DAT_004d126c) == 1) {
-    sem_post((sem_t *)&DAT_004d125c);
+  if ((*(int *)&g_spi_tx_flow_state) == 1) {
+    sem_post((sem_t *)&g_spi_tx_ring_sem);
     return;
   }
   return;
@@ -48685,7 +48685,7 @@ void hoslam_set_mode(uint param_1)
     (*(uint *)&DAT_004d151c) = (*(uint *)&DAT_004d1518);
     (*(uint *)&DAT_004d1518) = local_14;
     local_c = cxx_template_glue_1ea1ba((undefined4)(0x66),(undefined4)(&local_14),(undefined4)(4));
-    bVar1 = comm_is_sleeping();
+    bVar1 = comm_uses_mu_transport();
     if (((bVar1) && (local_14 == 4)) && (((*(int *)&DAT_004d1530) == 2 || ((*(int *)&DAT_004d1530) == 3)))) {
       comm_set_mu_off((byte)(1));
     }
@@ -49504,8 +49504,8 @@ undefined1 get_dat_004d152f_1c97a0(void)
   return DAT_004d152f;
 }
 
-// ---- send_rooms_from_backup_helper @ 0x1c97b8 [unattributed]
-undefined1 send_rooms_from_backup_helper(void)
+// ---- CommVSLAM_send_hoslam_status_helper @ 0x1c97b8 [unattributed]
+undefined1 CommVSLAM_send_hoslam_status_helper(void)
 
 {
   bool bVar1;
@@ -49705,9 +49705,9 @@ undefined4 tiny_leaf_1c9a70(undefined4 param_1)
   return 1;
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_4 @ 0x1c9a94 [unattributed]
+// ---- eslam_on_msg_4107 @ 0x1c9a94 [unattributed]
 undefined4
-Comm_vslam_GetRRTGoal_helper_4(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+eslam_on_msg_4107(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
             undefined2 param_5,short param_6)
 
 {
@@ -49727,7 +49727,7 @@ Comm_vslam_GetRRTGoal_helper_4(undefined4 param_1,undefined4 param_2,undefined4 
   local_14 = param_2;
   local_10 = param_3;
   local_c = param_4;
-  Comm_vslam_GetRRTGoal_helper_5((void *)(&local_18),(undefined2)(param_5),(short)(param_6));
+  eslam_store_msg_4107((void *)(&local_18),(undefined2)(param_5),(short)(param_6));
   if ((*(undefined1 **)&DAT_004d1654) == (code *)0x0) {
     uVar1 = 0;
   }
@@ -53004,17 +53004,17 @@ void pp_go(float param_1,float param_2,undefined4 param_3,int *param_4,float *pa
   return;
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_5 @ 0x1cee7c [unattributed]
-void Comm_vslam_GetRRTGoal_helper_5(void *self,undefined2 param_2,short param_3)
+// ---- eslam_store_msg_4107 @ 0x1cee7c [unattributed]
+void eslam_store_msg_4107(void *param_1,undefined2 param_2,short param_3)
 
 {
-  if (self != (void *)0x0) {
-    memcpy(&DAT_00470da8,self,0x10);
+  if (param_1 != (void *)0x0) {
+    memcpy(&DAT_00470da8,param_1,0x10);
   }
   (*(undefined2 *)&DAT_00470db8) = param_2;
   DAT_00470dba = param_3;
   if (param_3 != 0) {
-    Comm_vslam_GetRRTGoal_helper_7(*(float *)((int)self + 8),*(float *)((int)self + 0xc),(undefined4)(0));
+    eslam_set_scale_xy(*(float *)((int)param_1 + 8),*(float *)((int)param_1 + 0xc),(undefined4)(0));
   }
   return;
 }
@@ -58315,8 +58315,8 @@ undefined4 * run_queue_tick(undefined4 param_1)
   return (undefined4 *)(&DAT_004d2604);
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_6 @ 0x1d6aa8 [unattributed]
-void Comm_vslam_GetRRTGoal_helper_6(void *param_1)
+// ---- eslam_store_sensor_frame @ 0x1d6aa8 [unattributed]
+void eslam_store_sensor_frame(void *param_1)
 
 {
   uint uVar1;
@@ -58337,8 +58337,8 @@ void Comm_vslam_GetRRTGoal_helper_6(void *param_1)
     FUN_001f1a3c((undefined4)(auStack_20));
     iVar2 = get_dat_004d1518_1c8370();
     if ((iVar2 != 0) && (iVar2 = get_dat_004d1518_1c8370(), iVar2 != 5)) {
-      Comm_vslam_GetRRTGoal_helper_10((undefined1)(local_9),(undefined4)(auStack_20),(undefined1)(1));
-      Comm_vslam_GetRRTGoal_helper_9((undefined4)(local_18));
+      eslam_call_sensor_hook_2((undefined1)(local_9),(undefined4)(auStack_20),(undefined1)(1));
+      eslam_call_sensor_hook_1((undefined4)(local_18));
     }
   }
   local_10 = BITCAST(float, VCVT_S32_TO_F32((int)DAT_004d268e,(byte)(in_fpscr >> 0x16) & 3));
@@ -58346,7 +58346,7 @@ void Comm_vslam_GetRRTGoal_helper_6(void *param_1)
   local_14 = BITCAST(float, VCVT_S32_TO_F32((int)DAT_004d268c,(byte)(in_fpscr >> 0x16) & 3));
   local_14 = local_14 / 1000.0;
   rpc_static_instance_getter_752cc((undefined4)(local_10),(undefined4)(local_14));
-  Comm_vslam_GetRRTGoal_helper_8((short)((*(short *)&DAT_004d268a)),(short)((*(short *)&DAT_004d2688)));
+  eslam_set_sensor_frame_shorts((short)((*(short *)&DAT_004d268a)),(short)((*(short *)&DAT_004d2688)));
   set_dat_00470e5a_1cf870((undefined2)((short)DAT_004d26a4));
   return;
 }
@@ -58482,8 +58482,8 @@ undefined1 FUN_001d6e28(void)
   return uVar1;
 }
 
-// ---- Comm_vslam_GetRRTGoal_helper_7 @ 0x1d6e54 [unattributed]
-void Comm_vslam_GetRRTGoal_helper_7(float param_1,float param_2,undefined4 param_3)
+// ---- eslam_set_scale_xy @ 0x1d6e54 [unattributed]
+void eslam_set_scale_xy(float param_1,float param_2,undefined4 param_3)
 
 {
   if (param_1 == 0.0) {

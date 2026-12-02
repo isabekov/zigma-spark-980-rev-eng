@@ -147,7 +147,7 @@ class amicro::CommVSLAM : public amicro::CommAdapter {   // typeinfo @ 0x46400c
     //   [ 2] CommVSLAM_vf02
     //   [ 3] CommVSLAM_vf03
     //   [ 4] CommVSLAM_vf04
-    //   [ 5] CommVSLAM_vf05
+    //   [ 5] CommVSLAM_send_pose
     //   [ 6] CommVSLAM_vf06
     //   [ 7] CommVSLAM_vf07
     //   [ 8] CommVSLAM_vf08
@@ -176,21 +176,21 @@ class amicro::CommVSLAM : public amicro::CommAdapter {   // typeinfo @ 0x46400c
     //   [31] CommVSLAM_vf31
     //   [32] CommVSLAM_vf32
     //   [33] CommVSLAM_vf33
-    //   [34] CommVSLAM_vf34
+    //   [34] CommVSLAM_send_virtual_wall
     //   [35] CommVSLAM_vf35
     //   [36] CommVSLAM_vf36
     //   [37] CommVSLAM_vf37
-    //   [38] CommVSLAM_vf38
+    //   [38] CommVSLAM_process_laser_ranges
     //   [39] CommVSLAM_vf39
-    //   [40] CommVSLAM_vf40
+    //   [40] CommVSLAM_send_error
     //   [41] CommVSLAM_vf41
     //   [42] CommVSLAM_vf42
     //   [43] CommVSLAM_vf43
-    //   [44] CommVSLAM_vf44
+    //   [44] CommVSLAM_send_rapid_dir_ranges
     //   [45] CommVSLAM_vf45
-    //   [46] CommVSLAM_vf46
+    //   [46] CommVSLAM_send_float_info
     //   [47] CommVSLAM_vf47
-    //   [48] CommVSLAM_vf48
+    //   [48] CommVSLAM_set_cleaning_strategy
     //   [49] CommVSLAM_vf49
     //   [50] CommVSLAM_vf50
     //   [51] CommVSLAM_vf51
@@ -201,10 +201,10 @@ class amicro::CommVSLAM : public amicro::CommAdapter {   // typeinfo @ 0x46400c
     //   [56] CommVSLAM_vf56
     //   [57] CommVSLAM_vf57
     //   [58] CommVSLAM_vf58
-    //   [59] CommVSLAM_vf59
-    //   [60] CommVSLAM_vf60
+    //   [59] CommVSLAM_send_msg_4090
+    //   [60] CommVSLAM_send_msg_4093
     //   [61] CommVSLAM_vf61
-    //   [62] CommVSLAM_vf62
+    //   [62] CommVSLAM_send_ctrl_command
     //   [63] CommVSLAM_vf63
     //   [64] CommVSLAM_vf64
     //   [65] CommVSLAM_vf65
@@ -750,7 +750,7 @@ class amicro::LaserCamsense : public amicro::LaserAdapter {   // typeinfo @ 0x46
     //   [ 2] LaserCamsense_vf02
     //   [ 3] LaserAdapter_vf03
     //   [ 4] LaserAdapter_vf04
-    //   [ 5] LaserCamsense_vf05
+    //   [ 5] LaserCamsense_receive_thread
 };
 
 class amicro::LaserCamsenseD2AE : public amicro::LaserAdapter {   // typeinfo @ 0x464504

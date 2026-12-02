@@ -3022,7 +3022,7 @@ int VirtualWall_calc_voxels(float param_1,int param_2,int *param_3)
     *(int *)(param_2 + 0x10) = param_2 + 4;
     return param_2;
   }
-  t_start = now_ms();
+  t_start = now_us();
   local_ac = 0;
   local_b8 = 0;
   local_bc = 0;
@@ -3272,7 +3272,7 @@ int VirtualWall_calc_voxels(float param_1,int param_2,int *param_3)
                ,(undefined4)(0x1f8));
   poVar1 = (__typeof__(poVar1))((ostream *)glog_LogMessage_stream((int)((int)&local_90)));
   std____ostream_insert_char_std__char_traits_char(poVar1,"calc_voxels, time=",0x12);
-  t_end = now_ms();
+  t_end = now_us();
   uVar26 = __aeabi_uldivmod(t_end - t_start,1000);
   std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar26 >> 0x20),poVar1));
   glog_LogMessage_dtor((undefined4 *)((undefined4 *)&local_90));
@@ -4190,7 +4190,7 @@ void VirtualWall_for_each_voxel(int *self,int param_2,int param_3)
   undefined4 auStack_38 [2];
   undefined4 auStack_30 [3];
   
-  t_start = now_ms();
+  t_start = now_us();
   iVar1 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x24));
   if (iVar1 != 0) {
                     /* WARNING: Subroutine does not return */
@@ -4230,7 +4230,7 @@ void VirtualWall_for_each_voxel(int *self,int param_2,int param_3)
                  ,(undefined4)(0x125));
     log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)puVar4)));
     std____ostream_insert_char_std__char_traits_char(log_stream,"for_each_voxels, time=",0x16);
-    t_end = now_ms();
+    t_end = now_us();
     uVar9 = __aeabi_uldivmod(t_end - t_start,1000);
     std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar9 >> 0x20),log_stream));
   }

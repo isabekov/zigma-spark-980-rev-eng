@@ -28,7 +28,7 @@ undefined4 * CommVSLAM_vf01(undefined4 *param_1); /* CommVSLAM_vf01 @ 0x710f0 */
 void CommVSLAM_vf02(void); /* CommVSLAM_vf02 @ 0x5ecec */
 void CommVSLAM_vf03(int *self); /* CommVSLAM_vf03 @ 0x6e56c */
 void CommVSLAM_vf04(int self); /* CommVSLAM_vf04 @ 0x6e510 */
-void CommVSLAM_vf05(undefined4 param_1, float param_2, float param_3, undefined4 param_4, int param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8); /* CommVSLAM_vf05 @ 0x62de8 */
+void CommVSLAM_send_pose(undefined4 param_1, float param_2, float param_3, undefined4 param_4, int param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8); /* CommVSLAM_send_pose @ 0x62de8 */
 void CommVSLAM_vf06(int self, undefined4 param_2); /* CommVSLAM_vf06 @ 0x5e2d4 */
 void CommVSLAM_vf07(int self, int param_2); /* CommVSLAM_vf07 @ 0x7a314 */
 void CommVSLAM_vf08(int self); /* CommVSLAM_vf08 @ 0x71508 */
@@ -57,21 +57,21 @@ void CommVSLAM_vf30(int self, undefined4 param_2); /* CommVSLAM_vf30 @ 0x5d0ec *
 void CommVSLAM_vf31(int self, int param_2); /* CommVSLAM_vf31 @ 0x5d0f8 */
 void CommVSLAM_vf32(undefined4 param_1); /* CommVSLAM_vf32 @ 0x81564 */
 void CommVSLAM_vf33(int self, undefined4 *param_2, double *param_3); /* CommVSLAM_vf33 @ 0x7beb0 */
-void CommVSLAM_vf34(undefined4 param_1, undefined4 param_2, void *param_3, int param_4); /* CommVSLAM_vf34 @ 0x6a264 */
+void CommVSLAM_send_virtual_wall(undefined4 param_1, undefined4 param_2, void *param_3, int param_4); /* CommVSLAM_send_virtual_wall @ 0x6a264 */
 undefined1 CommVSLAM_vf35(int self); /* CommVSLAM_vf35 @ 0x5d108 */
 undefined1 CommVSLAM_vf36(int self); /* CommVSLAM_vf36 @ 0x5d110 */
 void CommVSLAM_vf37(int self, int param_2); /* CommVSLAM_vf37 @ 0x5d470 */
-void CommVSLAM_vf38(int *self); /* CommVSLAM_vf38 @ 0x7e1d4 */
+void CommVSLAM_process_laser_ranges(int *self); /* CommVSLAM_process_laser_ranges @ 0x7e1d4 */
 void CommVSLAM_vf39(int self, int param_2); /* CommVSLAM_vf39 @ 0x5d4ec */
-void CommVSLAM_vf40(undefined4 param_1, undefined4 param_2); /* CommVSLAM_vf40 @ 0x6a2c8 */
+void CommVSLAM_send_error(undefined4 param_1, undefined4 param_2); /* CommVSLAM_send_error @ 0x6a2c8 */
 int CommVSLAM_vf41(int self); /* CommVSLAM_vf41 @ 0x5df04 */
 int CommVSLAM_vf42(float param_1,int param_2,int param_3); /* CommVSLAM_vf42 @ 0x5f80c */ /* signature from the definition */
 void CommVSLAM_vf43(int *param_1, int param_2, int param_3, float *param_4); /* CommVSLAM_vf43 @ 0x7e3e4 */
-void CommVSLAM_vf44(void); /* CommVSLAM_vf44 @ 0x6be18 */
+void CommVSLAM_send_rapid_dir_ranges(void); /* CommVSLAM_send_rapid_dir_ranges @ 0x6be18 */
 void CommVSLAM_vf45(int self, uint param_2); /* CommVSLAM_vf45 @ 0x5d118 */
-undefined4 CommVSLAM_vf46(undefined4 param_1,int param_2,undefined4 param_3,void *param_4,int param_5); /* CommVSLAM_vf46 @ 0x5f510 */ /* signature from the definition */
+undefined4 CommVSLAM_send_float_info(undefined4 param_1,int type,undefined4 param_3,void *values,int count); /* CommVSLAM_send_float_info @ 0x5f510 */ /* signature from the definition */
 void CommVSLAM_vf47(int *self); /* CommVSLAM_vf47 @ 0x663b4 */
-void CommVSLAM_vf48(undefined4 param_1, undefined4 param_2); /* CommVSLAM_vf48 @ 0x6a318 */
+void CommVSLAM_set_cleaning_strategy(undefined4 param_1, undefined4 param_2); /* CommVSLAM_set_cleaning_strategy @ 0x6a318 */
 void CommVSLAM_vf49(int self, undefined4 *param_2); /* CommVSLAM_vf49 @ 0x5f1d0 */
 void CommVSLAM_vf50(int self, int param_2); /* CommVSLAM_vf50 @ 0x5d604 */
 void CommVSLAM_vf51(int self, int param_2); /* CommVSLAM_vf51 @ 0x5d680 */
@@ -82,10 +82,10 @@ byte CommVSLAM_vf55(int *self, uint param_2); /* CommVSLAM_vf55 @ 0x5f8bc */
 void CommVSLAM_vf56(int self, int param_2); /* CommVSLAM_vf56 @ 0x5d778 */
 void CommVSLAM_vf57(int self, int param_2); /* CommVSLAM_vf57 @ 0x5ef3c */
 void CommVSLAM_vf58(int self, int param_2); /* CommVSLAM_vf58 @ 0x5d7f4 */
-void CommVSLAM_vf59(undefined4 param_1, undefined4 param_2, int param_3); /* CommVSLAM_vf59 @ 0x62e88 */
-void CommVSLAM_vf60(undefined4 param_1, int param_2); /* CommVSLAM_vf60 @ 0x602f4 */
+void CommVSLAM_send_msg_4090(undefined4 param_1, undefined4 param_2, int param_3); /* CommVSLAM_send_msg_4090 @ 0x62e88 */
+void CommVSLAM_send_msg_4093(undefined4 param_1, int param_2); /* CommVSLAM_send_msg_4093 @ 0x602f4 */
 void CommVSLAM_vf61(int self, int param_2); /* CommVSLAM_vf61 @ 0x5eec0 */
-undefined4 CommVSLAM_vf62(undefined4 param_1, undefined4 param_2, void *param_3, size_t param_4); /* CommVSLAM_vf62 @ 0x6a368 */
+undefined4 CommVSLAM_send_ctrl_command(undefined4 param_1, undefined4 param_2, void *param_3, size_t param_4); /* CommVSLAM_send_ctrl_command @ 0x6a368 */
 void CommVSLAM_vf63(int self, int param_2); /* CommVSLAM_vf63 @ 0x5d870 */
 int CommVSLAM_vf64(undefined4 param_1, float *param_2); /* CommVSLAM_vf64 @ 0x5fa50 */
 void CommVSLAM_vf65(int self); /* CommVSLAM_vf65 @ 0x615cc */
@@ -254,7 +254,7 @@ undefined4 FUN_00026530(undefined4 *param_1, undefined4 *param_2, int param_3); 
 undefined4 FUN_00026570(undefined4 *param_1, undefined4 *param_2, int param_3); /* FUN_00026570 @ 0x26570 */
 undefined4 FUN_000265b8(undefined4 *param_1, undefined4 *param_2, int param_3); /* FUN_000265b8 @ 0x265b8 */
 undefined4 FUN_000265e8(undefined4 *param_1, undefined4 *param_2, int param_3); /* FUN_000265e8 @ 0x265e8 */
-undefined4 hoslam_main_helper_16(undefined4 *param_1, undefined4 *param_2, int param_3); /* hoslam_main_helper_16 @ 0x26614 */
+undefined4 std_function_manager_26614(undefined4 *param_1, undefined4 *param_2, int param_3); /* std_function_manager_26614 @ 0x26614 */
 undefined4 FUN_00026638(undefined4 *param_1, undefined4 *param_2, int param_3); /* FUN_00026638 @ 0x26638 */
 undefined4 hoslam_main_helper_17(undefined4 *param_1, undefined4 *param_2, int param_3); /* hoslam_main_helper_17 @ 0x26664 */
 undefined4 hoslam_main_helper_18(undefined4 *param_1, undefined4 *param_2, int param_3); /* hoslam_main_helper_18 @ 0x26690 */
@@ -405,7 +405,7 @@ int * send_vrep_version_helper(int *param_1); /* send_vrep_version_helper @ 0x2c
 undefined4 * hoslam_main_helper_6(undefined4 *param_1); /* hoslam_main_helper_6 @ 0x2c380 */ /* signature from the definition */
 undefined4 * imu_time_sync_helper(void); /* imu_time_sync_helper @ 0x2c654 */ /* signature from the definition */
 void imu_time_sync(float param_1, uint param_2, int param_3); /* imu_time_sync @ 0x2c9e0 */
-undefined4 Comm_vslam_GetRRTGoal_helper_3(undefined4 param_1, undefined4 param_2, undefined4 param_3, float param_4, uint param_5, int param_6, undefined4 param_7, undefined4 param_8, int param_9); /* Comm_vslam_GetRRTGoal_helper_3 @ 0x2cf5c */
+undefined4 eslam_on_sensor_frame(undefined4 param_1, undefined4 param_2, undefined4 param_3, float param_4, uint param_5, int param_6, undefined4 param_7, undefined4 param_8, int param_9); /* eslam_on_sensor_frame @ 0x2cf5c */
 int * container_dtor_2cfb8(int *param_1); /* container_dtor_2cfb8 @ 0x2cfb8 */ /* signature from the definition */
 void map_builder(void *param_1, void *param_2); /* map_builder @ 0x2cfec */
 undefined4 * hoslam_main_helper_7(undefined4 *param_1,int param_2); /* hoslam_main_helper_7 @ 0x2d28c */ /* signature from the definition */
@@ -470,7 +470,7 @@ int * rb_tree_helper_32670(int *param_1,int param_2,int *param_3,_Rb_tree_node_b
 void vector_realloc_insert_32718(int *param_1, undefined4 *param_2); /* vector_realloc_insert_32718 @ 0x32718 */
 undefined4 pose_history_update(undefined4 *param_1); /* pose_history_update @ 0x327d8 */
 void vector_realloc_insert_3286c(int *param_1, undefined4 *param_2); /* vector_realloc_insert_3286c @ 0x3286c */
-void laser_data_error(undefined4 *param_1, int *param_2); /* laser_data_error @ 0x328f0 */
+void hoslam_on_laser_error(undefined4 *param_1, int *error_code); /* hoslam_on_laser_error @ 0x328f0 */
 int * vector_realloc_insert_33078(int *param_1,int param_2,int *param_3); /* vector_realloc_insert_33078 @ 0x33078 */ /* signature from the definition */
 char * log_floats(char *param_1,float *param_2); /* log_floats @ 0x33134 */ /* signature from the definition */
 void container_helper_33390(undefined4 param_1, void *param_2); /* container_helper_33390 @ 0x33390 */
@@ -588,7 +588,7 @@ undefined4 get_laser_angle_config(void); /* get_laser_angle_config @ 0x4bc94 */
 void getenv_laser_angle(void); /* getenv_laser_angle @ 0x4bd70 */
 uint * get_lidar_model(uint *param_1); /* get_lidar_model @ 0x4bda4 */ /* signature from the definition */
 bool is_debug_enabled(void); /* is_debug_enabled @ 0x4be1c */
-longlong now_ms(void); /* now_ms @ 0x4be44 */
+longlong now_us(void); /* now_us @ 0x4be44 */
 void sleep_ms(int param_1); /* sleep_ms @ 0x4be64 */
 uint * timestamp_string(uint *param_1); /* timestamp_string @ 0x4bec4 */ /* signature from the definition */
 void debug_info_lock(void); /* debug_info_lock @ 0x4bf3c */
@@ -824,10 +824,10 @@ void hoslam_send_saving_map_result_msg(undefined4 param_1); /* hoslam_send_savin
 void send_vw_set_result_info_2(undefined4 param_1, undefined4 param_2); /* send_vw_set_result_info_2 @ 0x62840 */
 void format_mask_string(undefined4 *param_1); /* format_mask_string @ 0x628e0 */
 void calc_rang_min_dist_unignore_dist(float param_1); /* calc_rang_min_dist_unignore_dist @ 0x62978 */
-undefined4 receive_array_handler_helper(undefined4 param_1,byte *param_2,uint param_3); /* receive_array_handler_helper @ 0x629dc */ /* signature from the definition */
-void rpc_shared_helper(undefined4 *param_1); /* rpc_shared_helper @ 0x62b7c */
-undefined4 CommVSLAM_field_accessor_62d2c(undefined4 *param_1); /* CommVSLAM_field_accessor_62d2c @ 0x62d2c */
-undefined4 FUN_00062d44(uint param_1,int param_2,uint param_3); /* FUN_00062d44 @ 0x62d44 */ /* signature from the definition */
+undefined4 rpc_unpack_protobuf_response(undefined4 msg_id,byte *data,uint len); /* rpc_unpack_protobuf_response @ 0x629dc */ /* signature from the definition */
+void rpc_waiter_free(undefined4 *waiter); /* rpc_waiter_free @ 0x62b7c */
+undefined4 rpc_get_seq_counters(undefined4 *out_last_contig_seq); /* rpc_get_seq_counters @ 0x62d2c */
+undefined4 rpc_send_async(uint msg_id,int data,uint len); /* rpc_send_async @ 0x62d44 */ /* signature from the definition */
 int container_dtor_62ed4(int param_1); /* container_dtor_62ed4 @ 0x62ed4 */
 void CommVSLAM_field_accessor_62f48(int self); /* CommVSLAM_field_accessor_62f48 @ 0x62f48 */
 void DWA_shared_helper(undefined4 param_1, int param_2, float param_3, float param_4, float param_5, float param_6, undefined4 param_7, undefined4 param_8, undefined4 param_9, undefined4 param_10); /* DWA_shared_helper @ 0x62f60 */
@@ -845,10 +845,10 @@ void vector_realloc_insert_639d0(int param_1, undefined4 param_2, int *param_3, 
 void world_to_grid_index(float param_1, float param_2, float param_3, float param_4, float param_5, float param_6, int *param_7, undefined4 param_8, int param_9); /* world_to_grid_index @ 0x63a80 */
 int * find_large_and_near_obstacle_helper(float param_1,float param_2,float param_3,float param_4,float param_5, float param_6,int *param_7,undefined4 param_8,int param_9); /* find_large_and_near_obstacle_helper @ 0x63b2c */ /* signature from the definition */
 undefined4 CommVSLAM_update_eslam_pose_helper(int self); /* CommVSLAM_update_eslam_pose_helper @ 0x63c1c */
-void Comm_vslam_GetRRTGoal_helper(int self, undefined4 param_2, undefined1 param_3, undefined1 param_4, undefined1 param_5); /* Comm_vslam_GetRRTGoal_helper @ 0x63d54 */
+void CommVSLAM_call_dynamic_set_extent_cb(int self, undefined4 param_2, undefined1 param_3, undefined1 param_4, undefined1 param_5); /* CommVSLAM_call_dynamic_set_extent_cb @ 0x63d54 */
 void StateControl_command_if_comm_ready(undefined4 param_1, undefined4 *param_2, int param_3); /* StateControl_command_if_comm_ready @ 0x63d90 */
 void CommVSLAM_nop_63ee4(void); /* CommVSLAM_nop_63ee4 @ 0x63ee4 */
-void CommVSLAM_vf38_helper(int self, void *param_2, void *param_3, int param_4, int param_5); /* CommVSLAM_vf38_helper @ 0x63f00 */
+void CommVSLAM_send_laser_scan_stream(int self, void *param_2, void *param_3, int param_4, int param_5); /* CommVSLAM_send_laser_scan_stream @ 0x63f00 */
 void map_filter_ranges(int param_1, float *param_2, undefined4 param_3, byte param_4); /* map_filter_ranges @ 0x641f0 */
 void filter_ranges_with_noise_filter(int param_1, undefined4 *param_2); /* filter_ranges_with_noise_filter @ 0x64484 */
 void filter_ranges_for_evade(int *param_1, float *param_2); /* filter_ranges_for_evade @ 0x64570 */
@@ -943,13 +943,13 @@ void thread_local_get(void); /* thread_local_get @ 0x69b24 */
 undefined4 * container_dtor_69b60(undefined4 *param_1); /* container_dtor_69b60 @ 0x69b60 */ /* signature from the definition */
 void wait_ranges_for_parallel(int param_1); /* wait_ranges_for_parallel @ 0x69b8c */
 void CommVSLAM_locked_accessor_69d08(undefined4 *self); /* CommVSLAM_locked_accessor_69d08 @ 0x69d08 */
-void rpc_shared_helper_2(undefined4 *param_1); /* rpc_shared_helper_2 @ 0x69d38 */
-undefined4 rpc_call_wait_response(uint param_1,int param_2,uint param_3,undefined2 param_4); /* rpc_call_wait_response @ 0x69e00 */ /* signature from the definition */
+void rpc_waiter_wait_50ms(undefined4 *waiter); /* rpc_waiter_wait_50ms @ 0x69d38 */
+undefined4 rpc_send_request(uint msg_id,int data,uint len,undefined2 resp_msg_id); /* rpc_send_request @ 0x69e00 */ /* signature from the definition */
 void SetRoomSegState(undefined4 param_1, undefined4 param_2); /* SetRoomSegState @ 0x6a214 */
 undefined4 SendAppControl(undefined4 *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4); /* SendAppControl @ 0x6a3fc */
 undefined4 SendAppControl_2(undefined4 *self, undefined4 param_2, undefined4 param_3, undefined4 param_4); /* SendAppControl_2 @ 0x6a52c */
 undefined4 SendCtrlCommand(int *param_1, undefined4 param_2, void *param_3, size_t param_4); /* SendCtrlCommand @ 0x6a660 */
-void rpc_call_wait_response_2(undefined4 param_1,uint param_2,int param_3,uint param_4); /* rpc_call_wait_response_2 @ 0x6a740 */ /* signature from the definition */
+void rpc_send_reliable(undefined4 ref,uint msg_id,int data,uint len); /* rpc_send_reliable @ 0x6a740 */ /* signature from the definition */
 int * container_dtor_6aa68(int *param_1); /* container_dtor_6aa68 @ 0x6aa68 */ /* signature from the definition */
 double * pose3d_compose(double *param_1,int param_2,int param_3,int param_4,int param_5); /* pose3d_compose @ 0x6aaa0 */ /* signature from the definition */
 int grid_cell_is_free_radius(float param_1, int param_2, float *param_3, undefined1 *param_4); /* grid_cell_is_free_radius @ 0x6aec8 */
@@ -959,7 +959,7 @@ _Rb_tree_node_base * rb_tree_helper_6b504(int param_1,int *param_2); /* rb_tree_
 undefined4 * vector_realloc_insert_6b54c(undefined4 *param_1,undefined4 *param_2); /* vector_realloc_insert_6b54c @ 0x6b54c */ /* signature from the definition */
 int grid_cell_is_free_radius_2(float param_1, int param_2, float *param_3, byte *param_4); /* grid_cell_is_free_radius_2 @ 0x6b6b4 */
 undefined4 * vector_realloc_insert_6b818(undefined4 *param_1,undefined4 *param_2); /* vector_realloc_insert_6b818 @ 0x6b818 */ /* signature from the definition */
-void CommVSLAM_update_bump_dir(int self); /* CommVSLAM_update_bump_dir @ 0x6b93c */
+void CommVSLAM_calc_send_bump_dir(int self); /* CommVSLAM_calc_send_bump_dir @ 0x6b93c */
 undefined4 run_queue_step_helper_45(float param_1, undefined4 param_2, float param_3, undefined4 param_4, float param_5, undefined4 param_6, int param_7, int param_8); /* run_queue_step_helper_45 @ 0x6bae0 */
 void transform_eslam_pose(float param_1, float param_2, float param_3, int param_4); /* transform_eslam_pose @ 0x6bb3c */
 int get_open_enter_point_helper(float param_1, int param_2, float *param_3, undefined4 *param_4); /* get_open_enter_point_helper @ 0x6c308 */
@@ -969,14 +969,14 @@ int * vector_realloc_insert_6c65c(int *param_1,int *param_2); /* vector_realloc_
 int * room_list_assign(int *param_1,int *param_2); /* room_list_assign @ 0x6c71c */ /* signature from the definition */
 int * vector_realloc_insert_6caac(int *param_1,int *param_2); /* vector_realloc_insert_6caac @ 0x6caac */ /* signature from the definition */
 undefined4 shared_ptr_release_submap(undefined4 *param_1, undefined4 *param_2, undefined4 param_3); /* shared_ptr_release_submap @ 0x6cba4 */
-void receive_array_handler(uint param_1, uint param_2, uint param_3, uint *param_4, size_t param_5, uint param_6); /* receive_array_handler @ 0x6cc2c */
+void rpc_on_message_received(uint seq, uint ref, uint msg_id, uint *data, size_t len, uint ack); /* rpc_on_message_received @ 0x6cc2c */
 void thread_data_dtor(int *param_1); /* thread_data_dtor @ 0x6df00 */
 void thread_start_routine(int param_1, undefined4 *param_2); /* thread_start_routine @ 0x6df58 */
 void vector_realloc_insert_6e0a4(undefined4 *param_1, int *param_2); /* vector_realloc_insert_6e0a4 @ 0x6e0a4 */
 void hoslam_main_helper_2(void); /* hoslam_main_helper_2 @ 0x6e1e4 */
 undefined4 * container_dtor_6e3b0(undefined4 *param_1); /* container_dtor_6e3b0 @ 0x6e3b0 */ /* signature from the definition */
 int send_backup_vw_to_wifi_app(void); /* send_backup_vw_to_wifi_app @ 0x6e61c */
-void send_rooms_from_backup(int param_1); /* send_rooms_from_backup @ 0x6e6c4 */
+void CommVSLAM_send_hoslam_status(int self); /* CommVSLAM_send_hoslam_status @ 0x6e6c4 */
 void relocation_save_dock(int param_1); /* relocation_save_dock @ 0x6e970 */
 void relocation_command_handler_helper(void); /* relocation_command_handler_helper @ 0x6ed74 */
 int relocation_command_handler(int param_1, undefined4 param_2, float *param_3); /* relocation_command_handler @ 0x6ef10 */
@@ -1013,7 +1013,7 @@ void debug_path_from_timestamp(int *param_1, undefined4 *param_2); /* debug_path
 undefined4 FitFirstRect_find(undefined4 param_1, int *param_2, float *param_3, float *param_4, float *param_5, float *param_6, float *param_7); /* FitFirstRect_find @ 0x72468 */
 void grid_cells_in_radius_helper(int *param_1, undefined1 *param_2); /* grid_cells_in_radius_helper @ 0x736f4 */
 int * grid_cells_in_radius(float param_1,float param_2,int *param_3,undefined4 param_4,int *param_5); /* grid_cells_in_radius @ 0x73718 */ /* signature from the definition */
-int * handle_lds_requests_helper(float param_1,float param_2,undefined4 param_3,int *param_4,int param_5, int param_6,int *param_7); /* handle_lds_requests_helper @ 0x73880 */ /* signature from the definition */
+int * CommVSLAM_handle_protobuf_message_helper(float param_1,float param_2,undefined4 param_3,int *param_4,int param_5, int param_6,int *param_7); /* CommVSLAM_handle_protobuf_message_helper @ 0x73880 */ /* signature from the definition */
 void container_copy_73ba4(undefined4 *param_1, uint param_2); /* container_copy_73ba4 @ 0x73ba4 */
 void rpc_service_init(undefined4 param_1, int *param_2, int *param_3); /* rpc_service_init @ 0x73cc0 */
 int * rpc_service_ctor(int *param_1); /* rpc_service_ctor @ 0x73d58 */ /* signature from the definition */
@@ -1038,7 +1038,7 @@ undefined4 GetCleanPoint_log(int *self, int param_2); /* GetCleanPoint_log @ 0x7
 undefined4 FitFirstRect(int *param_1, float *param_2, float *param_3, float *param_4, float *param_5); /* FitFirstRect @ 0x79df0 */
 void vector_realloc_insert_7a0c0(undefined4 *param_1, void *param_2, int param_3); /* vector_realloc_insert_7a0c0 @ 0x7a0c0 */
 void vector_realloc_insert_7a164(undefined4 *param_1, undefined4 *param_2); /* vector_realloc_insert_7a164 @ 0x7a164 */
-void Comm_vslam_GetRRTGoal_helper_2(undefined4 *self, undefined4 *param_2); /* Comm_vslam_GetRRTGoal_helper_2 @ 0x7a2b8 */
+void set_param_vector_emplace_back(undefined4 *param_1, undefined4 *param_2); /* set_param_vector_emplace_back @ 0x7a2b8 */
 void vector_realloc_insert_7a3ec(int *param_1, undefined4 *param_2); /* vector_realloc_insert_7a3ec @ 0x7a3ec */
 void vector_realloc_insert_7a46c(int *param_1, undefined4 *param_2); /* vector_realloc_insert_7a46c @ 0x7a46c */
 void update_cur_pose_history(int param_1, int *param_2); /* update_cur_pose_history @ 0x7a4ec */
@@ -1050,7 +1050,7 @@ int * get_reachable_polygon(float param_1,int *param_2,undefined4 param_3,int *p
 int * get_reachable_polygon_prepare(int *param_1,int *param_2,int param_3); /* get_reachable_polygon_prepare @ 0x7b8c4 */ /* signature from the definition */
 void RangesDataSet(int param_1, undefined4 *param_2, double *param_3); /* RangesDataSet @ 0x7bc84 */
 void check_obstacle_error(int param_1, float *param_2, void *param_3); /* check_obstacle_error @ 0x7c168 */
-void CommVSLAM_vf38_helper_2(int param_1, float *param_2); /* CommVSLAM_vf38_helper_2 @ 0x7c5a0 */
+void CommVSLAM_process_laser_ranges_helper_2(int param_1, float *param_2); /* CommVSLAM_process_laser_ranges_helper_2 @ 0x7c5a0 */
 undefined4 get_open_enter_point(undefined4 param_1, int *param_2, float *param_3, float *param_4, int param_5, float *param_6); /* get_open_enter_point @ 0x7c688 */
 void RunOpenEnterTest(undefined4 param_1); /* RunOpenEnterTest @ 0x7cfb0 */
 undefined4 get_open_enter_point_on_instance(float *param_1, float *param_2, int param_3, float *param_4); /* get_open_enter_point_on_instance @ 0x7d19c */
@@ -1088,14 +1088,14 @@ undefined4 * region_wall_follow_helper_8(int *param_1,float *param_2); /* region
 undefined4 GetUncoveredAreaFromEdge(int param_1, int *param_2, int *param_3); /* GetUncoveredAreaFromEdge @ 0x8866c */
 void static_instance_getter_89010(int *param_1, int *param_2); /* static_instance_getter_89010 @ 0x89010 */
 undefined4 find_near_obstacle(undefined4 param_1, int *param_2, int *param_3, int *param_4, int *param_5); /* find_near_obstacle @ 0x89090 */
-void handle_lds_requests(int *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5); /* handle_lds_requests @ 0x89f0c */
+void CommVSLAM_handle_protobuf_message(int *self, undefined4 seq, undefined4 msg_id, undefined4 data, undefined4 len); /* CommVSLAM_handle_protobuf_message @ 0x89f0c */
 int room_center_free(undefined4 param_1, uint param_2, int *param_3, int *param_4, float *param_5, float *param_6, float *param_7); /* room_center_free @ 0x8b2e0 */
 int get_room_enter_target(int *param_1, float *param_2, int param_3, int *param_4, undefined4 *param_5, undefined4 *param_6); /* get_room_enter_target @ 0x8bf90 */
 void vector_realloc_insert_8c4dc(int *param_1, undefined4 *param_2); /* vector_realloc_insert_8c4dc @ 0x8c4dc */
 undefined4 find_large_and_near_obstacle(undefined4 param_1, int *param_2, int *param_3, int *param_4, int *param_5); /* find_large_and_near_obstacle @ 0x8c5a0 */
 bool near_obstacle(float param_1,float param_2,int *param_3,float *param_4,float *param_5,int param_6 ); /* near_obstacle @ 0x8ea98 */ /* signature from the definition */
-void Comm_vslam_GetRRTGoal(int *self,int param_2,int param_3,undefined4 *param_4); /* Comm_vslam_GetRRTGoal @ 0x8f290 */ /* signature from the definition */
-undefined4 * FUN_00093b68(undefined4 *param_1,undefined4 *param_2); /* FUN_00093b68 @ 0x93b68 */ /* signature from the definition */
+void CommVSLAM_handle_flat_message(int *self,int seq,int msg_id,undefined4 *msg); /* CommVSLAM_handle_flat_message @ 0x8f290 */ /* signature from the definition */
+undefined4 * rpc_run_dispatch_task(undefined4 *param_1,undefined4 *param_2); /* rpc_run_dispatch_task @ 0x93b68 */ /* signature from the definition */
 int plan_path_dijkstra(float *param_1, float *param_2, int *param_3, undefined4 *param_4, int *param_5, int *param_6, int *param_7, byte param_8, char param_9, ushort param_10, ushort param_11); /* plan_path_dijkstra @ 0x93bf8 */
 uint CalcMinWayPoint(undefined4 param_1, int *param_2, pthread_mutex_t *param_3, float *param_4, int *param_5, int param_6); /* CalcMinWayPoint @ 0x94eb4 */
 void static_instance_getter_95660(float *param_1, int *param_2); /* static_instance_getter_95660 @ 0x95660 */
@@ -1138,19 +1138,19 @@ undefined4 * ParallelCalc_ranges_to_points(undefined4 *self,float *param_2); /* 
 void vector_point_push_back_6(int *param_1, undefined4 *param_2); /* vector_point_push_back_6 @ 0x99c20 */
 undefined4 * ParallelCalc_points_near_wall(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined4 *param_5); /* ParallelCalc_points_near_wall @ 0x99cc4 */ /* signature from the definition */
 bool ParallelCalc_calc_left_top(int *self, float *param_2, float *param_3, float *param_4); /* ParallelCalc_calc_left_top @ 0x99e00 */
-void StateControl_finish_pending_pause(int self); /* StateControl_finish_pending_pause @ 0x9b4d8 */
-void StateControl_set_pending(undefined1 *param_1); /* StateControl_set_pending @ 0x9b4ec */
-byte StateControl_is_idle(byte *param_1); /* StateControl_is_idle @ 0x9b4f4 */
+void StateControl_finish_start(int self); /* StateControl_finish_start @ 0x9b4d8 */
+void StateControl_set_done(undefined1 *param_1); /* StateControl_set_done @ 0x9b4ec */
+byte StateControl_is_not_done(byte *param_1); /* StateControl_is_not_done @ 0x9b4f4 */
 void hoslam_reset_modules(void); /* hoslam_reset_modules @ 0x9b4fc */
-void StateControl_set_state(int self, undefined4 param_2); /* StateControl_set_state @ 0x9b510 */
-bool StateControl_state_is_2_or_4(int self); /* StateControl_state_is_2_or_4 @ 0x9b514 */
+void StateControl_set_relocation_status(int self, undefined4 param_2); /* StateControl_set_relocation_status @ 0x9b510 */
+bool StateControl_relocation_finished(int self); /* StateControl_relocation_finished @ 0x9b514 */
 void StateControl_wait_save_map(char *param_1); /* StateControl_wait_save_map @ 0x9b524 */
 void StateControl_wait_relocation(int self); /* StateControl_wait_relocation @ 0x9b5e4 */
-void StateControl_set_laser_power(int self, int param_2); /* StateControl_set_laser_power @ 0x9b74c */
-int StateControl_is_state_1_2_or_4(int self); /* StateControl_is_state_1_2_or_4 @ 0x9bd08 */
+void StateControl_set_laser_power(int self, int on); /* StateControl_set_laser_power @ 0x9b74c */
+int StateControl_is_stopped(int self); /* StateControl_is_stopped @ 0x9bd08 */
 void StateControl_set_cal_state(int self, undefined1 param_2); /* StateControl_set_cal_state @ 0x9bd1c */
 undefined1 StateControl_get_cal_state(int self); /* StateControl_get_cal_state @ 0x9bd88 */
-void StateControl_command(char *self, int param_2); /* StateControl_command @ 0x9bd90 */
+void StateControl_command(char *self, int cmd); /* StateControl_command @ 0x9bd90 */
 float config_partition_get_float(float param_1, int *param_2, char *param_3); /* config_partition_get_float @ 0x9c14c */
 int config_partition_get_int(int *param_1, char *param_2, int param_3); /* config_partition_get_int @ 0x9c23c */
 void config_partition_close(int *param_1); /* config_partition_close @ 0x9c320 */
@@ -1651,13 +1651,13 @@ void comm_log_spi_irq_enter(undefined4 param_1, undefined4 param_2, undefined4 p
 void comm_spi_irq_thread(void); /* comm_spi_irq_thread @ 0xdfcc0 */
 undefined4 comm_open_console_serial(void); /* comm_open_console_serial @ 0xdffa8 */
 undefined1 comm_is_ready(void); /* comm_is_ready @ 0xe0208 */
-uint comm_send_rpc(undefined4 param_1, undefined4 param_2, uint param_3, int param_4, uint param_5, undefined4 param_6); /* comm_send_rpc @ 0xe0214 */
+uint comm_send_message(undefined4 seq, undefined4 ref, uint msg_id, int data, uint len, undefined4 ack); /* comm_send_message @ 0xe0214 */
 void comm_check_sleep_mode(void); /* comm_check_sleep_mode @ 0xe030c */
-bool comm_is_sleeping(void); /* comm_is_sleeping @ 0xe045c */
-void comm_set_spi_off(undefined1 param_1); /* comm_set_spi_off @ 0xe0474 */
-void comm_set_mu_off(byte param_1); /* comm_set_mu_off @ 0xe0520 */
-undefined1 comm_use_mu(void); /* comm_use_mu @ 0xe05e4 */
-void comm_init(undefined4 param_1); /* comm_init @ 0xe05f0 */
+bool comm_uses_mu_transport(void); /* comm_uses_mu_transport @ 0xe045c */
+void comm_set_spi_off(undefined1 off); /* comm_set_spi_off @ 0xe0474 */
+void comm_set_mu_off(byte off); /* comm_set_mu_off @ 0xe0520 */
+undefined1 comm_is_mu_off(void); /* comm_is_mu_off @ 0xe05e4 */
+void comm_init(undefined4 rx_callback); /* comm_init @ 0xe05f0 */
 undefined4 comm_set_console(int param_1); /* comm_set_console @ 0xe0c18 */
 void get_lds_position_from_node_id_request__init(undefined4 *param_1); /* get_lds_position_from_node_id_request__init @ 0xe0d84 */
 void get_lds_position_from_node_id_response__init(undefined4 *param_1); /* get_lds_position_from_node_id_response__init @ 0xe0d98 */
@@ -2168,7 +2168,7 @@ void RoomCleaning_set_first_field_105518(undefined1 *param_1, undefined1 param_2
 undefined1 RoomCleaning_get_first_field_10551c(undefined1 *param_1); /* RoomCleaning_get_first_field_10551c @ 0x10551c */
 void RoomCleaning_set_mode(int self, int param_2); /* RoomCleaning_set_mode @ 0x105520 */
 int RoomCleaning_locked_accessor_10559c(int self); /* RoomCleaning_locked_accessor_10559c @ 0x10559c */
-void now_ms_thunk_1055f8(int param_1); /* now_ms_thunk_1055f8 @ 0x1055f8 */
+void now_us_thunk_1055f8(int param_1); /* now_us_thunk_1055f8 @ 0x1055f8 */
 int DynamicCleaning_get_polygon(int self, int param_2, int param_3, int *param_4, undefined4 *param_5); /* DynamicCleaning_get_polygon @ 0x105620 */
 void RoomCleaning_locked_accessor_1059e4(int self, void *param_2); /* RoomCleaning_locked_accessor_1059e4 @ 0x1059e4 */
 void RoomCleaning_locked_accessor_105a5c(char *self, int param_2); /* RoomCleaning_locked_accessor_105a5c @ 0x105a5c */
@@ -2516,7 +2516,7 @@ undefined4 * LaserAdapter_deleting_dtor(undefined4 *self); /* LaserAdapter_delet
 undefined4 * LaserLD06_ctor(undefined4 *self); /* LaserLD06_ctor @ 0x153d98 */ /* signature from the definition */
 void LaserLD06_push_ranges(int self, undefined4 *param_2, undefined4 *param_3, undefined4 *param_4); /* LaserLD06_push_ranges @ 0x154398 */
 undefined4 * LaserCamsense_ctor(undefined4 *self); /* LaserCamsense_ctor @ 0x155810 */ /* signature from the definition */
-void LaserCamsense_push_ranges(int self, undefined4 *param_2, undefined4 *param_3, undefined4 *param_4); /* LaserCamsense_push_ranges @ 0x155e28 */
+void LaserCamsense_push_ranges(int self, undefined4 *scan, undefined4 *stamp, undefined4 *duration); /* LaserCamsense_push_ranges @ 0x155e28 */
 undefined4 * LaserCamsenseD2AE_ctor(undefined4 *self); /* LaserCamsenseD2AE_ctor @ 0x157324 */ /* signature from the definition */
 void LaserCamsenseD2AE_push_ranges(int self, undefined4 *param_2, undefined4 *param_3, undefined4 *param_4); /* LaserCamsenseD2AE_push_ranges @ 0x157938 */
 undefined4 * LaserCamsenseD2ML_ctor(undefined4 *self); /* LaserCamsenseD2ML_ctor @ 0x158dfc */ /* signature from the definition */
@@ -2890,12 +2890,12 @@ void container_dtor_19aca0(int *param_1, int *param_2, int param_3); /* containe
 void raycast_trace_cells_helper(int param_1, int param_2, uint param_3, int param_4, int param_5); /* raycast_trace_cells_helper @ 0x19ad3c */
 void raycast_trace_cells(int *param_1, int *param_2, int param_3, int param_4); /* raycast_trace_cells @ 0x19ae40 */
 undefined4 raycast_build_map(float param_1, float param_2, float param_3, float param_4, float param_5, float param_6, int param_7, int param_8, int param_9, int param_10, float *param_11, uint param_12, uint param_13, int param_14, int param_15, int *param_16); /* raycast_build_map @ 0x19b0f0 */
-undefined4 comm_spi_irq_thread_helper(int *param_1, undefined4 *param_2, undefined4 *param_3); /* comm_spi_irq_thread_helper @ 0x19d0d0 */
-void pthread_mutex_init_thunk_19d10c(void); /* pthread_mutex_init_thunk_19d10c @ 0x19d10c */
-void * comm_send_rpc_helper(int param_1); /* comm_send_rpc_helper @ 0x19d11c */ /* signature from the definition */
-void comm_send_rpc_helper_2(undefined4 param_1, int param_2); /* comm_send_rpc_helper_2 @ 0x19d308 */
-int comm_reader_thread_helper(undefined4 *param_1); /* comm_reader_thread_helper @ 0x19d340 */
-void sem_post_thunk_19d3ec(int param_1); /* sem_post_thunk_19d3ec @ 0x19d3ec */
+undefined4 spi_tx_ring_get_status(int *out_write_slot, undefined4 *out_write_slot_state, undefined4 *out_read_slot); /* spi_tx_ring_get_status @ 0x19d0d0 */
+void spi_tx_ring_init(void); /* spi_tx_ring_init @ 0x19d10c */
+void * spi_tx_ring_reserve(int frame_size); /* spi_tx_ring_reserve @ 0x19d11c */ /* signature from the definition */
+void spi_tx_ring_commit(undefined4 frame, int frame_size); /* spi_tx_ring_commit @ 0x19d308 */
+int spi_tx_ring_take(undefined4 *out_len); /* spi_tx_ring_take @ 0x19d340 */
+void spi_tx_ring_release(int slot_data); /* spi_tx_ring_release @ 0x19d3ec */
 void PoseFusion_predict_helper(float param_1, float param_2, float param_3, float param_4, float *param_5, float *param_6); /* PoseFusion_predict_helper @ 0x19d470 */
 undefined4 * PosePredictor_reset_helper(undefined4 *self,undefined4 *param_2); /* PosePredictor_reset_helper @ 0x19d730 */ /* signature from the definition */
 void container_copy_19d75c(int *param_1, float *param_2, uint param_3, int param_4); /* container_copy_19d75c @ 0x19d75c */
@@ -3246,7 +3246,7 @@ void FUN_001c9700(void); /* FUN_001c9700 @ 0x1c9700 */
 undefined4 regions_clean_main_helper_8(void); /* regions_clean_main_helper_8 @ 0x1c977c */
 int regions_clean_main_helper_9(void); /* regions_clean_main_helper_9 @ 0x1c978e */
 undefined1 get_dat_004d152f_1c97a0(void); /* get_dat_004d152f_1c97a0 @ 0x1c97a0 */
-undefined1 send_rooms_from_backup_helper(void); /* send_rooms_from_backup_helper @ 0x1c97b8 */
+undefined1 CommVSLAM_send_hoslam_status_helper(void); /* CommVSLAM_send_hoslam_status_helper @ 0x1c97b8 */
 undefined4 tiny_leaf_1c9844(void); /* tiny_leaf_1c9844 @ 0x1c9844 */
 undefined1 tiny_leaf_1c9868(void); /* tiny_leaf_1c9868 @ 0x1c9868 */
 undefined4 tiny_leaf_1c988c(void); /* tiny_leaf_1c988c @ 0x1c988c */
@@ -3258,7 +3258,7 @@ undefined4 get_target_mode(char param_1); /* get_target_mode @ 0x1c9944 */
 undefined4 local_map_reset_helper(void); /* local_map_reset_helper @ 0x1c99dc */
 undefined4 local_map_reset(int param_1); /* local_map_reset @ 0x1c9a00 */
 undefined4 tiny_leaf_1c9a70(undefined4 param_1); /* tiny_leaf_1c9a70 @ 0x1c9a70 */
-undefined4 Comm_vslam_GetRRTGoal_helper_4(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined2 param_5,short param_6); /* Comm_vslam_GetRRTGoal_helper_4 @ 0x1c9a94 */ /* signature from the definition */
+undefined4 eslam_on_msg_4107(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined2 param_5,short param_6); /* eslam_on_msg_4107 @ 0x1c9a94 */ /* signature from the definition */
 void undock_helper(void); /* undock_helper @ 0x1c9b18 */
 undefined4 undock(void); /* undock @ 0x1c9b38 */
 void nop_1c9c7c(void); /* nop_1c9c7c @ 0x1c9c7c */
@@ -3318,7 +3318,7 @@ void FUN_001ce560(int param_1, uint param_2); /* FUN_001ce560 @ 0x1ce560 */
 void FUN_001ce5a6(char param_1); /* FUN_001ce5a6 @ 0x1ce5a6 */
 void region_clean_wall_follow(uint param_1, float *param_2, undefined4 param_3, undefined1 *param_4, byte *param_5, byte param_6); /* region_clean_wall_follow @ 0x1ce604 */
 void pp_go(float param_1, float param_2, undefined4 param_3, int *param_4, float *param_5, undefined4 *param_6, byte *param_7, byte *param_8); /* pp_go @ 0x1ce87c */
-void Comm_vslam_GetRRTGoal_helper_5(void *self, undefined2 param_2, short param_3); /* Comm_vslam_GetRRTGoal_helper_5 @ 0x1cee7c */
+void eslam_store_msg_4107(void *param_1, undefined2 param_2, short param_3); /* eslam_store_msg_4107 @ 0x1cee7c */
 void tiny_leaf_1ceef0(void); /* tiny_leaf_1ceef0 @ 0x1ceef0 */
 undefined4 safe_turn_stop_init(int *param_1); /* safe_turn_stop_init @ 0x1cef0c */ /* signature from the definition */
 void FUN_001cef64(undefined4 param_1); /* FUN_001cef64 @ 0x1cef64 */
@@ -3559,7 +3559,7 @@ void set_dat_004d23bc_1d67d8(undefined4 param_1); /* set_dat_004d23bc_1d67d8 @ 0
 undefined4 get_dat_004d23bc_1d6804(void); /* get_dat_004d23bc_1d6804 @ 0x1d6804 */
 void set_dat_00574914_1d6824(void); /* set_dat_00574914_1d6824 @ 0x1d6824 */
 undefined4 * run_queue_tick(undefined4 param_1); /* run_queue_tick @ 0x1d6848 */ /* signature from the definition */
-void Comm_vslam_GetRRTGoal_helper_6(void *param_1); /* Comm_vslam_GetRRTGoal_helper_6 @ 0x1d6aa8 */
+void eslam_store_sensor_frame(void *param_1); /* eslam_store_sensor_frame @ 0x1d6aa8 */
 void tiny_leaf_1d6bc4(undefined2 *param_1); /* tiny_leaf_1d6bc4 @ 0x1d6bc4 */
 bool tiny_leaf_1d6bfc(void); /* tiny_leaf_1d6bfc @ 0x1d6bfc */
 bool tiny_leaf_1d6c28(void); /* tiny_leaf_1d6c28 @ 0x1d6c28 */
@@ -3574,7 +3574,7 @@ undefined4 tiny_leaf_1d6dbc(void); /* tiny_leaf_1d6dbc @ 0x1d6dbc */
 undefined4 tiny_leaf_1d6de0(void); /* tiny_leaf_1d6de0 @ 0x1d6de0 */
 undefined1 * control_main_tick_helper(void); /* control_main_tick_helper @ 0x1d6e04 */ /* signature from the definition */
 undefined1 FUN_001d6e28(void); /* FUN_001d6e28 @ 0x1d6e28 */
-void Comm_vslam_GetRRTGoal_helper_7(float param_1, float param_2, undefined4 param_3); /* Comm_vslam_GetRRTGoal_helper_7 @ 0x1d6e54 */
+void eslam_set_scale_xy(float param_1, float param_2, undefined4 param_3); /* eslam_set_scale_xy @ 0x1d6e54 */
 undefined4 spot_turn(int *param_1); /* spot_turn @ 0x1d6ec0 */
 undefined4 control_main_tick(void); /* control_main_tick @ 0x1d7504 */
 float virtual_wall_check_demand_dir_helper(undefined4 param_1); /* virtual_wall_check_demand_dir_helper @ 0x1d763c */
@@ -3886,7 +3886,7 @@ undefined1 tiny_leaf_1e78dc(void); /* tiny_leaf_1e78dc @ 0x1e78dc */
 undefined4 return_1_1e78f4(void); /* return_1_1e78f4 @ 0x1e78f4 */
 int FUN_001e7920(pthread_mutex_t *param_1); /* FUN_001e7920 @ 0x1e7920 */
 void FUN_001e7950(pthread_mutex_t *param_1); /* FUN_001e7950 @ 0x1e7950 */
-undefined4 CommVSLAM_vf38_helper_3(undefined4 param_1, undefined4 param_2, undefined1 param_3, void *param_4); /* CommVSLAM_vf38_helper_3 @ 0x1e7968 */
+undefined4 CommVSLAM_process_laser_ranges_helper_3(undefined4 param_1, undefined4 param_2, undefined1 param_3, void *param_4); /* CommVSLAM_process_laser_ranges_helper_3 @ 0x1e7968 */
 bool run_queue_step_helper_34(void); /* run_queue_step_helper_34 @ 0x1e7a44 */
 undefined1 get_dat_004d4cc1_1e7a74(void); /* get_dat_004d4cc1_1e7a74 @ 0x1e7a74 */
 undefined4 run_shared_helper(undefined4 *param_1); /* run_shared_helper @ 0x1e7a8c */
@@ -4800,7 +4800,7 @@ void bump_sensor_offset_point(uint param_1, float *param_2); /* bump_sensor_offs
 void bump_sensor_angle(uint param_1, int param_2); /* bump_sensor_angle @ 0x1f36dc */
 undefined4 trigger_vr_bump_helper_3(float param_1); /* trigger_vr_bump_helper_3 @ 0x1f37e4 */
 void log_laser_fobs_dir(float param_1, byte param_2); /* log_laser_fobs_dir @ 0x1f3894 */
-void CommVSLAM_vf44_helper(void *param_1); /* CommVSLAM_vf44_helper @ 0x1f38f0 */
+void CommVSLAM_send_rapid_dir_ranges_helper(void *param_1); /* CommVSLAM_send_rapid_dir_ranges_helper @ 0x1f38f0 */
 undefined1 bump_contact_side(float *param_1, int param_2, int param_3); /* bump_contact_side @ 0x1f3934 */
 float bump_angle(float param_1, int param_2); /* bump_angle @ 0x1f3a78 */
 undefined1 log_bump_type(float *param_1, int param_2, int param_3); /* log_bump_type @ 0x1f3b08 */
@@ -4825,7 +4825,7 @@ void run_queue_step_helper_24(uint *param_1, undefined4 *param_2); /* run_queue_
 void run_queue_step_helper_10(void); /* run_queue_step_helper_10 @ 0x1f4c44 */
 void tiny_leaf_1f4cdc(undefined2 *param_1, undefined2 *param_2); /* tiny_leaf_1f4cdc @ 0x1f4cdc */
 void tiny_leaf_1f4d14(undefined2 *param_1, undefined2 *param_2); /* tiny_leaf_1f4d14 @ 0x1f4d14 */
-void Comm_vslam_GetRRTGoal_helper_8(short param_1, short param_2); /* Comm_vslam_GetRRTGoal_helper_8 @ 0x1f4d4c */
+void eslam_set_sensor_frame_shorts(short param_1, short param_2); /* eslam_set_sensor_frame_shorts @ 0x1f4d4c */
 void FUN_001f4d90(undefined4 *self); /* FUN_001f4d90 @ 0x1f4d90 */
 void goto_target_helper_3(undefined4 *param_1,undefined4 *param_2); /* goto_target_helper_3 @ 0x1f4dbc */ /* signature from the definition */
 void wall_follow_bad_side_helper(uint param_1, float *param_2); /* wall_follow_bad_side_helper @ 0x1f4dd8 */
@@ -4881,8 +4881,8 @@ bool vine_one_rotate_helper_3(float param_1, int param_2, ushort param_3); /* vi
 void set_dat_004d5e88_dat_004d5eb0_1f5e14(undefined4 param_1, undefined4 param_2); /* set_dat_004d5e88_dat_004d5eb0_1f5e14 @ 0x1f5e14 */
 void tiny_leaf_1f5e48(undefined4 *param_1, undefined4 *param_2); /* tiny_leaf_1f5e48 @ 0x1f5e48 */
 void tiny_leaf_1f5e7c(undefined4 *param_1, undefined4 *param_2); /* tiny_leaf_1f5e7c @ 0x1f5e7c */
-void Comm_vslam_GetRRTGoal_helper_11(undefined2 param_1, undefined2 param_2); /* Comm_vslam_GetRRTGoal_helper_11 @ 0x1f5eb0 */
-void Comm_vslam_GetRRTGoal_helper_12(int self); /* Comm_vslam_GetRRTGoal_helper_12 @ 0x1f5f00 */
+void eslam_set_shorts_and_signs(undefined2 param_1, undefined2 param_2); /* eslam_set_shorts_and_signs @ 0x1f5eb0 */
+void set_sign_flag_from_field_0x12(int param_1); /* set_sign_flag_from_field_0x12 @ 0x1f5f00 */
 float run_queue_step_helper_44(undefined4 param_1); /* run_queue_step_helper_44 @ 0x1f5f38 */
 float run_queue_step_helper_26(undefined4 param_1); /* run_queue_step_helper_26 @ 0x1f5f84 */
 void set_dat_004d5ed8_1f5fb0(void); /* set_dat_004d5ed8_1f5fb0 @ 0x1f5fb0 */
@@ -4985,9 +4985,9 @@ undefined4 tiny_leaf_1f92c8(undefined4 param_1); /* tiny_leaf_1f92c8 @ 0x1f92c8 
 undefined4 tiny_leaf_1f92ec(undefined4 param_1); /* tiny_leaf_1f92ec @ 0x1f92ec */
 undefined4 tiny_leaf_1f9310(undefined4 param_1); /* tiny_leaf_1f9310 @ 0x1f9310 */
 undefined4 tiny_leaf_1f9334(undefined4 param_1); /* tiny_leaf_1f9334 @ 0x1f9334 */
-void Comm_vslam_GetRRTGoal_helper_9(undefined4 param_1); /* Comm_vslam_GetRRTGoal_helper_9 @ 0x1f9358 */
+void eslam_call_sensor_hook_1(undefined4 param_1); /* eslam_call_sensor_hook_1 @ 0x1f9358 */
 undefined4 FUN_001f9388(void); /* FUN_001f9388 @ 0x1f9388 */
-void Comm_vslam_GetRRTGoal_helper_10(undefined1 param_1, undefined4 param_2, undefined1 param_3); /* Comm_vslam_GetRRTGoal_helper_10 @ 0x1f93b0 */
+void eslam_call_sensor_hook_2(undefined1 param_1, undefined4 param_2, undefined1 param_3); /* eslam_call_sensor_hook_2 @ 0x1f93b0 */
 void dock_rect_init_2(void); /* dock_rect_init_2 @ 0x1f93e8 */
 void FUN_001f9418(undefined1 param_1); /* FUN_001f9418 @ 0x1f9418 */
 undefined4 FUN_001f9448(void); /* FUN_001f9448 @ 0x1f9448 */
@@ -5169,7 +5169,7 @@ undefined4 LaserCamsense_X2C_vf05(int self); /* LaserCamsense_X2C_vf05 @ 0x15e7d
 undefined4 * LaserCamsense_vf00(undefined4 *self); /* LaserCamsense_vf00 @ 0x1553ac */ /* signature from the definition */
 undefined4 * LaserCamsense_vf01(undefined4 *self); /* LaserCamsense_vf01 @ 0x1555d8 */ /* signature from the definition */
 void LaserCamsense_vf02(int self); /* LaserCamsense_vf02 @ 0x155390 */
-undefined4 LaserCamsense_vf05(int self); /* LaserCamsense_vf05 @ 0x1561ec */
+undefined4 LaserCamsense_receive_thread(int self); /* LaserCamsense_receive_thread @ 0x1561ec */
 undefined4 * LaserLD06_vf00(undefined4 *self); /* LaserLD06_vf00 @ 0x1534d0 */ /* signature from the definition */
 undefined4 * LaserLD06_vf01(undefined4 *self); /* LaserLD06_vf01 @ 0x1536fc */ /* signature from the definition */
 undefined4 LaserLD06_vf05(int self); /* LaserLD06_vf05 @ 0x154764 */

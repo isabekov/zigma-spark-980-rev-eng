@@ -623,8 +623,8 @@ void FUN_001e7950(pthread_mutex_t *param_1)
   return;
 }
 
-// ---- CommVSLAM_vf38_helper_3 @ 0x1e7968 [unattributed]
-undefined4 CommVSLAM_vf38_helper_3(undefined4 param_1,undefined4 param_2,undefined1 param_3,void *param_4)
+// ---- CommVSLAM_process_laser_ranges_helper_3 @ 0x1e7968 [unattributed]
+undefined4 CommVSLAM_process_laser_ranges_helper_3(undefined4 param_1,undefined4 param_2,undefined1 param_3,void *param_4)
 
 {
   ulonglong uVar1;
@@ -2764,7 +2764,7 @@ ulonglong cxx_template_glue_1e9c92(void)
 {
   ulonglong uVar1;
   
-  uVar1 = now_ms();
+  uVar1 = now_us();
   uVar1 = __aeabi_uldivmod(uVar1,1000);
   return uVar1;
 }

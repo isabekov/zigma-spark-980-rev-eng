@@ -953,12 +953,12 @@ undefined4 region_graph_show_thread(void)
   undefined1 auStack_38 [20];
   
   prctl(0xf,"graph_show",0,0,0);
-  lVar6 = now_ms();
+  lVar6 = now_us();
   do {
     if (DAT_004a4f28 != '\0') {
       return 0;
     }
-    t_start = now_ms();
+    t_start = now_us();
     iVar4 = (int)((ulonglong)(t_start - lVar6) >> 0x20);
     iVar1 = pthread_mutex_lock((pthread_mutex_t *)&DAT_004a4f2c);
     if (iVar1 != 0) {

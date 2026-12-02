@@ -392,7 +392,7 @@ LAB_0016186c:
   }
   std__ostream__put('0');
   std__ostream__flush();
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(self + 0x32d6) = t_start;
   return (undefined4 *)(self);
 }
@@ -426,7 +426,7 @@ void LaserXDR0101_push_ranges(int self,undefined4 *param_2,longlong *param_3)
   uVar5 = *(undefined4 *)((int)param_3 + 4);
   *param_2 = (int)*param_3;
   param_2[1] = uVar5;
-  t_start = now_ms();
+  t_start = now_us();
   lVar10 = *param_3;
   param_2[5] = 0x40c880e0;
   param_2[7] = 0x3da3d70a;
@@ -434,9 +434,9 @@ void LaserXDR0101_push_ranges(int self,undefined4 *param_2,longlong *param_3)
   param_2[6] = 0xbc8efa35;
   *(longlong *)(param_2 + 2) = t_start - lVar10;
   param_2[4] = 0;
-  t_start = now_ms();
+  t_start = now_us();
   lVar10 = *(longlong *)(self + 0xcb58);
-  t_end = now_ms();
+  t_end = now_us();
   *param_3 = t_end;
   lVar10 = (t_start - lVar10) + -100000;
   iVar4 = (int)((ulonglong)lVar10 >> 0x20);
@@ -455,7 +455,7 @@ void LaserXDR0101_push_ranges(int self,undefined4 *param_2,longlong *param_3)
   if (*(int *)(self + 0xcb14) != 0) {
     (**(code **)(self + 0xcb18))(self + 0xcb0c,param_2);
   }
-  now_ms();
+  now_us();
   iVar4 = pthread_mutex_lock((pthread_mutex_t *)(self + 0x7c));
   if (iVar4 == 0) {
     p_Var2 = (__typeof__(p_Var2))(operator_new(0x1c30));
@@ -463,7 +463,7 @@ void LaserXDR0101_push_ranges(int self,undefined4 *param_2,longlong *param_3)
     std____detail___List_node_base___M_hook(p_Var2);
     *(int *)(self + 0x78) = *(int *)(self + 0x78) + 1;
     pthread_mutex_unlock((pthread_mutex_t *)(self + 0x7c));
-    now_ms();
+    now_us();
     iVar4 = pthread_mutex_lock((pthread_mutex_t *)(self + 0xcb3c));
     if (iVar4 == 0) {
       __dest = (__typeof__(__dest))(*(void **)(self + 0xcb34));
@@ -498,14 +498,14 @@ void LaserXDR0101_push_ranges(int self,undefined4 *param_2,longlong *param_3)
         }
       }
       pthread_mutex_unlock((pthread_mutex_t *)(self + 0xcb3c));
-      now_ms();
+      now_us();
       *(int *)(self + 0x68) = *(int *)(self + 0x68) + 1;
       if (*(int *)(self + 100) == 0 && *(int *)(self + 0x60) == 0) {
-        lVar10 = now_ms();
+        lVar10 = now_us();
         *(longlong *)(self + 0x60) = lVar10;
       }
       else {
-        lVar10 = now_ms();
+        lVar10 = now_us();
         lVar10 = lVar10 - *(longlong *)(self + 0x60);
         iVar4 = (int)((ulonglong)lVar10 >> 0x20);
         bVar6 = iVar4 == 0;
@@ -520,14 +520,14 @@ void LaserXDR0101_push_ranges(int self,undefined4 *param_2,longlong *param_3)
           std____ostream_insert_char_std__char_traits_char(poVar1,"laser running with ",0x13);
           dVar7 = BITCAST(double, VCVT_U32_TO_F64
                                     (*(undefined4 *)(self + 0x68),(byte)(in_fpscr >> 0x16) & 3));
-          lVar10 = now_ms();
+          lVar10 = now_us();
           uVar11 = __aeabi_ul2d(lVar10 - *(longlong *)(self + 0x60));
           poVar1 = (__typeof__(poVar1))(std__ostream___M_insert_double
                              ((dVar7 * 1000000.0) /
                               BITCAST(double, ((uVar11 & 0xffffffff00000000) + (uVar11 & 0xffffffff)))));
           std____ostream_insert_char_std__char_traits_char(poVar1,"fps\n",4);
           glog_LogMessage_dtor((undefined4 *)(log_msg));
-          lVar10 = now_ms();
+          lVar10 = now_us();
           *(longlong *)(self + 0x60) = lVar10;
           *(undefined4 *)(self + 0x68) = 0;
         }
@@ -679,7 +679,7 @@ undefined4 LaserXDR0101_vf05(int self)
   std__ostream___M_insert_bool(SUB41(poVar5,0));
   glog_LogMessage_dtor((undefined4 *)(log_msg_3));
   printf("xdr0101filter, sun=%d, grass=%d\n",va0_00,uVar7);
-  lStack_28a0 = now_ms();
+  lStack_28a0 = now_us();
   iVar16 = 0;
   bVar4 = false;
   memset(afStack_1c44,0,0x5a0);

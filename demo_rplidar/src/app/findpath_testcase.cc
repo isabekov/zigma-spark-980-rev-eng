@@ -443,10 +443,10 @@ LAB_000ac1c0:
       memmove(__dest,local_60,local_5c - (int)local_60);
     }
   }
-  t_start = now_ms();
+  t_start = now_us();
   FindPath_dispatch(local_b0,local_ac,(int *)((int *)&local_6c),(int)(1),(float *)(&local_d4),(float *)(&local_cc),(int *)((int *)&local_c4),(uint *)(&local_e4),
                (undefined4)(&uStack_e5),(undefined4 *)(&local_e0),(float *)(local_90),(uint)(local_dc));
-  t_end = now_ms();
+  t_end = now_us();
   printf("map[%s] start[%f,%f] target[%f,%f] path_cost[%d] pp_param[%08x] cost_time[%d]\r\n",
          (char *)*param_3,(double)local_d4,(double)local_d0,(double)local_cc,(double)local_c8,
          local_e0,local_dc,(int)t_end - (int)t_start);

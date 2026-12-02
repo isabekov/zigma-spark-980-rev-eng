@@ -97,7 +97,7 @@ void MapLocalWriter_vf02(int self,int *param_2)
   code *apcStack_b0 [5];
   int iStack_9c;
   
-  t_start = now_ms();
+  t_start = now_us();
   lVar1 = t_start - *(longlong *)(self + 0x20);
   iVar5 = (int)((ulonglong)lVar1 >> 0x20);
   bVar8 = iVar5 == 0;
@@ -441,7 +441,7 @@ LAB_00049aa0:
   }
   iVar3 = (iVar3 - iVar22 >> 2) * -0x55555555;
   uVar13 = (iVar24 + iVar3) * 4 + 4;
-  t_start = now_ms();
+  t_start = now_us();
   new_array = (__typeof__(new_array))(operator_new_array(uVar13));
   memset(new_array,0,uVar13);
   *new_array = iVar3;
@@ -602,7 +602,7 @@ void MapAppserverWriter_vf03(int self,int *param_2)
     local_20 = 0;
     local_28 = 1;
     local_24 = param_2[1] - *param_2;
-    local_20 = now_ms();
+    local_20 = now_us();
     if ((param_2[1] - *param_2 & 0xfffffff8U) + 0x10 < 0x64001) {
       sem_wait_op((int)(*(int *)(self + 0x24)),(int)(0));
       puVar4 = (__typeof__(puVar4))(*(undefined4 **)(self + 0x1c));
@@ -672,7 +672,7 @@ void MapAppserverWriter_vf06(int self,int *param_2)
     local_20 = 0;
     local_28 = 3;
     local_24 = param_2[1] - *param_2;
-    local_20 = now_ms();
+    local_20 = now_us();
     if ((param_2[1] - *param_2 & 0xfffffff8U) + 0x10 < 0x64001) {
       sem_wait_op((int)(*(int *)(self + 0x24)),(int)(0));
       puVar4 = (__typeof__(puVar4))(*(undefined4 **)(self + 0x1c));
@@ -756,7 +756,7 @@ void MapAppserverWriter_vf07
         local_48 = 0;
         local_30 = 0;
         local_38 = 4;
-        local_30 = now_ms();
+        local_30 = now_us();
         local_50 = *param_4;
         local_4c = *param_5;
         local_48 = *param_6;
@@ -976,7 +976,7 @@ void MapAppserverWriter_send_map(int self,int param_2)
     local_58 = 0;
     uVar12 = (*(int *)(param_2 + 0x1c) - *(int *)(param_2 + 0x18)) + 3U >> 2;
     local_5c = uVar12 + 0x24;
-    local_58 = now_ms();
+    local_58 = now_us();
     __s = (__typeof__(__s))(local_4c);
     memset(__s,0,0x24);
     local_4c[0] = *(uint *)(param_2 + 0x34);
@@ -1011,7 +1011,7 @@ void MapAppserverWriter_send_map(int self,int param_2)
         puVar14 = (__typeof__(puVar14))(puVar15);
       } while (puVar23 != local_4c + 8);
       *puVar15 = *__s;
-      t_start = now_ms();
+      t_start = now_us();
       iVar3 = *(int *)(param_2 + 0x18);
       iVar22 = *(int *)(self + 0x1c);
       uVar12 = *(int *)(param_2 + 0x1c) - iVar3;
@@ -1082,7 +1082,7 @@ void MapAppserverWriter_send_map(int self,int param_2)
                    ,(undefined4)(0xf5));
       log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
       std____ostream_insert_char_std__char_traits_char(log_stream,"trans_2bit, ts=",0xf);
-      t_end = now_ms();
+      t_end = now_us();
       uVar26 = __aeabi_uldivmod(t_end - t_start,1000);
       std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar26 >> 0x20),log_stream));
       glog_LogMessage_dtor((undefined4 *)(log_msg));
@@ -1131,7 +1131,7 @@ void MapAppserverWriter_vf02(int self,int param_2)
         local_48 = 0;
         local_40 = 0;
         local_44 = (*(int *)(param_2 + 0x1c) - *(int *)(param_2 + 0x18)) + 0x1c;
-        local_40 = now_ms();
+        local_40 = now_us();
         local_34 = *(undefined4 *)(param_2 + 0x34);
         local_30 = *(undefined4 *)(param_2 + 0x38);
         local_2c = *(undefined4 *)(param_2 + 0x2c);

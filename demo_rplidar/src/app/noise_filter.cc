@@ -1159,7 +1159,7 @@ void NoiseFilter_process(undefined4 *self,float *param_2)
   int *local_20;
   undefined4 local_1c;
   
-  now_ms();
+  now_us();
   if (*(char *)(self + 0xb) != '\0') {
     fVar8 = 0.0;
     fVar9 = 0.4;
@@ -1201,7 +1201,7 @@ void NoiseFilter_process(undefined4 *self,float *param_2)
     *(undefined1 *)(self + 0xb) = 1;
     self[10] = 0x13;
   }
-  now_ms();
+  now_us();
   piVar6 = (__typeof__(piVar6))(local_24);
   if (*(char *)(self + 0xb) != '\0') {
     for (; piVar6 != local_20; piVar6 = (int *)(piVar6 + 3)) {
@@ -1216,10 +1216,10 @@ void NoiseFilter_process(undefined4 *self,float *param_2)
         }
       }
     }
-    now_ms();
+    now_us();
     NoiseFilter_mark_sunlight_points((int)((int)self),(float *)(param_2));
   }
-  now_ms();
+  now_us();
   piVar6 = (__typeof__(piVar6))(local_20);
   piVar5 = (__typeof__(piVar5))(local_24);
   if (local_24 != local_20) {

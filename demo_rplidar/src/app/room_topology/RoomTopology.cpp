@@ -1892,7 +1892,7 @@ bool TopoGraph_clear_obstacles_impl(float param_1,undefined4 param_2,int *param_
   local_cc = (__typeof__(local_cc))((uint *)0x0);
   local_c8 = (__typeof__(local_c8))((uint *)0x0);
   local_c4 = (__typeof__(local_c4))((uint *)0x0);
-  uVar27 = now_ms();
+  uVar27 = now_us();
   uVar5 = local_138;
   local_c0 = __aeabi_uldivmod(uVar27,1000);
   local_138 = uVar5;
@@ -1932,7 +1932,7 @@ bool TopoGraph_clear_obstacles_impl(float param_1,undefined4 param_2,int *param_
   uVar5 = local_138;
   PARTIAL1(local_138,1) = uVar6;
   PARTIAL2(local_138,2) = uVar7;
-  uVar27 = now_ms();
+  uVar27 = now_us();
   uVar5 = local_138;
   uVar27 = __aeabi_uldivmod(uVar27,1000);
   local_138 = uVar5;
@@ -2109,7 +2109,7 @@ LAB_0014bc6e:
   uVar5 = local_138;
   PARTIAL1(local_138,1) = uVar6;
   PARTIAL2(local_138,2) = uVar7;
-  uVar27 = now_ms();
+  uVar27 = now_us();
   uVar5 = local_138;
   uVar27 = __aeabi_uldivmod(uVar27,1000);
   local_138 = uVar5;
@@ -3352,7 +3352,7 @@ undefined4 * TopoGraph_update_impl(float param_1,pthread_mutex_t *param_2,int *p
   local_74 = (__typeof__(local_74))((uint *)0x0);
   local_70 = (__typeof__(local_70))((uint *)0x0);
   local_6c = (__typeof__(local_6c))((uint *)0x0);
-  uVar55 = now_ms();
+  uVar55 = now_us();
   local_68 = __aeabi_uldivmod(uVar55,1000);
   iVar46 = param_3[0xd];
   iVar47 = param_3[0xe];
@@ -3523,7 +3523,7 @@ LAB_0014c946:
       local_54 = (__typeof__(local_54))((int **********)0x1);
       local_70 = (__typeof__(local_70))(local_70 + 6);
     }
-    uVar55 = now_ms();
+    uVar55 = now_us();
     uVar55 = __aeabi_uldivmod(uVar55,1000);
     local_104 = ((int)uVar55 - (int)local_68) - (int)local_60;
     if (local_7c == local_78) {
@@ -3570,7 +3570,7 @@ LAB_0014c946:
       local_70 = (__typeof__(local_70))(local_70 + 6);
       local_58 = (__typeof__(local_58))(&local_50);
     }
-    uVar55 = now_ms();
+    uVar55 = now_us();
     uVar55 = __aeabi_uldivmod(uVar55,1000);
     local_fc = ((int)uVar55 - (int)local_68) - (int)local_60;
     if (local_7c == local_78) {
@@ -3932,7 +3932,7 @@ LAB_0014d57c:
         local_70 = (__typeof__(local_70))(local_70 + 6);
         local_58 = (__typeof__(local_58))(&local_50);
       }
-      uVar55 = now_ms();
+      uVar55 = now_us();
       uVar55 = __aeabi_uldivmod(uVar55,1000);
       local_f4 = ((int)uVar55 - (int)local_68) - (int)local_60;
       if (local_7c == local_78) {

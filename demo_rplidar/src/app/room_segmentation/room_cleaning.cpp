@@ -2532,15 +2532,15 @@ int RoomCleaning_locked_accessor_10559c(int self)
   return (iVar2 - iVar1 >> 2) * -0x3f03f03f;
 }
 
-// ---- now_ms_thunk_1055f8 @ 0x1055f8 [between]
-void now_ms_thunk_1055f8(int param_1)
+// ---- now_us_thunk_1055f8 @ 0x1055f8 [between]
+void now_us_thunk_1055f8(int param_1)
 
 {
   longlong t_start;
   
   *(undefined1 *)(param_1 + 0x14) = 1;
   DAT_004c0bcd = 0;
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(param_1 + 0x18) = t_start;
   return;
 }
@@ -6493,7 +6493,7 @@ int RoomCleaning_calc_voxels(int self,int param_2)
   undefined4 *local_30;
   undefined4 local_2c;
   
-  t_start = now_ms();
+  t_start = now_us();
   iVar3 = *(int *)(param_2 + 8);
   local_50 = (__typeof__(local_50))((void *)0x0);
   local_44 = 0;
@@ -6561,7 +6561,7 @@ int RoomCleaning_calc_voxels(int self,int param_2)
                ,(undefined4)(0x7f8));
   log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)&log_msg)));
   std____ostream_insert_char_std__char_traits_char(log_stream,"RoomCleaning::calc_voxels t=",0x1c);
-  t_end = now_ms();
+  t_end = now_us();
   uVar12 = __aeabi_uldivmod(t_end - t_start,1000);
   std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar12 >> 0x20),log_stream));
   glog_LogMessage_dtor((undefined4 *)(&log_msg));
@@ -6882,7 +6882,7 @@ int DynamicCleaning_calc_voxels_by_region(int self,int param_2,int *param_3)
   undefined4 *local_30;
   undefined4 local_2c;
   
-  t_start = now_ms();
+  t_start = now_us();
   iVar7 = param_3[1];
   iVar2 = *param_3;
   local_50 = (__typeof__(local_50))((void *)0x0);
@@ -6920,7 +6920,7 @@ LAB_00109ee4:
     log_stream = (__typeof__(log_stream))((ostream *)glog_LogMessage_stream((int)((int)log_msg)));
     std____ostream_insert_char_std__char_traits_char
               (log_stream,"DynamicCleaning::calc_voxels_by_region t=",0x29);
-    t_end = now_ms();
+    t_end = now_us();
     uVar11 = __aeabi_uldivmod(t_end - t_start,1000);
     std__ostream___M_insert_unsigned_long_long(CONCAT44((int)(uVar11 >> 0x20),log_stream));
     glog_LogMessage_dtor((undefined4 *)(log_msg));
@@ -27759,7 +27759,7 @@ int DynamicCleaning_dump_dynamic_room(byte *self,undefined4 *param_2,int *param_
   local_354 = local_350[4];
   self[0x14] = 1;
   DAT_004c0bcd = 0;
-  t_start = now_ms();
+  t_start = now_us();
   *(longlong *)(self + 0x18) = t_start;
   local_308 = (__typeof__(local_308))(&LAB_001010dc_1);
   local_30c = (__typeof__(local_30c))(FUN_00101304);
@@ -31414,7 +31414,7 @@ LAB_00124650:
         }
         local_58 = (__typeof__(local_58))(local_58 + 6);
       }
-      uVar25 = now_ms();
+      uVar25 = now_us();
       uVar25 = __aeabi_uldivmod(uVar25,1000);
       local_134 = ((int)uVar25 - local_50) - (int)local_48;
       if (local_64 == local_60) {
