@@ -466,7 +466,7 @@ sequenceDiagram
     participant H as demo_rplidar
     participant M as AM380 MCU
     C->>A: msgq 1, mtype 1 {"ProtocolVersion":"1.0","WaterLevel":"High"}
-    A->>A: log "WaterLevel: High"; map_water_adjust → 1
+    A->>A: log "WaterLevel: High", map_water_adjust → 1
     A->>H: msgq 0xe, mtype 1 {06 00 00 00, AA 03 02 25 01 28}
     H->>M: SPI 0x404f SendAppControl (reliable)
     M-->>H: SPI 0x4050 reply
@@ -474,7 +474,7 @@ sequenceDiagram
     M->>H: SPI 0x4001 AA 3d 06 … (status, water = 1)
     H->>A: msgq 0xf, mtype 3 (same bytes)
     A->>A: g_sysinfo_state changes → log "state:30 … fan:11 water:1 …"
-    opt only once a ygclient process has been seen (latched; can switch on under Zigma Free)
+    opt only once a ygclient process has been seen (latched, can switch on under Zigma Free)
     A->>C: msgq 2, mtype 2 {"WorkStatus":…,"FanStatus":"None" or percent,"WaterLevel":"High",…}
     end
 ```
