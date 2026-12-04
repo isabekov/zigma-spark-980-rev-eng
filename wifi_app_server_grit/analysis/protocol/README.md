@@ -22,6 +22,9 @@ Labels: **[live]** = observed on the robot; **[code]** = read from the decompile
 | `tools/appmsg.c` | sends one JSON command to the app server (msgq `ftok("/",1)`), like the app client does |
 | `tools/decode_app_packet.py` | decodes AA app packets (commands and the MCU status) |
 | `tools/dump_tables.py` | dumps the tables from `original/wifi_app_server_grit` |
+| `tools/msgtap.c` | logs every SysV queue message that chosen threads send or receive (ptrace, nothing consumed) |
+| `tools/msgtap_decode.py` | decodes the `msgtap` stream (and app-server log lines) live |
+| [`captures/`](captures/) | full message capture of a wet clean (live-test log §6) |
 
 ## Contents
 
@@ -67,7 +70,32 @@ hoslam mtype `0x2b` (map editable flag) and write `/root/app_server/version`.
 **Shared state** [code]: `g_sysinfo_state` (100 B @ `0x49c44`, the decoded MCU status, §3.3).
 `robot_config` (68 B @ `0x4ab60`) holds the goto point, zones, walls, forbidden zones,
 selected rooms, room table and pause flag, guarded by `g_robot_config_mutex`. The binary is
-not PIE, so these addresses can be read live from `/proc/<pid>/mem`.
+not PIE, so these addresses can be read live from `/proc/<pid>/mem`. `robot_config+0x10` is a
+write-only accessory flag: `recv_packet` sets 1 when the water byte is 11 (dustbin) and 3
+when the fan byte is 11 (tank). Nothing reads it. **[live]** 1 with the dustbin, 3 with
+the tank.
+
+**Push condition** [code] [live]: after an MCU status change, `recv_packet` pushes the
+status JSON (mtype 2) only if `g_ygclient_running` is 1. The flag is set from
+`sys_is_process_exist("ygclient")`, which runs `ps -ef | grep ygclient | grep -v grep | wc -l`,
+and it **never goes back to 0**. Any process whose command line contains `ygclient` turns
+pushing on until the app server restarts. Under Zigma Free, `ygclient` is stopped, but
+`zigma-mode-backend` runs `pidof ygclient` in its checks. In the wet-clean capture, pushing
+was off at first and switched on at 10:52:47, mid-run (live-test log §6.3). A client must
+therefore not rely on pushes: it receives the status for sure only when it asks (mtype 2
+`Connected:1`, mtype 8), after a rejected command, or after a voice-pack install. The log
+line (§3.3) and `g_sysinfo_state` are updated either way.
+
+**Two control paths under Zigma Free** [live]: start, pause and dock go through `zigmactl`,
+which writes AA packets (§3) straight to hoslam's msgq 0xe as mtype 1. The app server never
+sees them and learns the result from the next MCU status. Area clean, zones and settings go
+through the app server as JSON on msgq 1. `zigmactl clean` sends the fan level, the clean
+mode, then the fan level again about 0.5 s later.
+
+**Wi-Fi driver mode** [code] [live]: `read_wifi_mode_value()` reads `WIFI_DRV=` from
+`/root/etc/init.d/S60wifi`: `ssv6x5x.ko` → 1, `8723ds.ko` → 2 (the test robot). Mode 2
+restarts `bt.sh` for pairing (`BleSupport:true`). It also makes the status JSON report
+`FanStatus` as the fan percent (§5.3).
 
 ## 2. Transport layers
 
@@ -113,15 +141,15 @@ Every captured frame's checksum verifies (`tools/decode_app_packet.py`).
 | 0x02 | 0x20 | `f32 x, f32 y` (LE, 13-byte payload) | go to point (map metres; y negated from the app) | `goto_point`, `PlanningLocation` |
 | 0x02 | 0x21 | dir 0..4 | remote control: Front, Left, Right, Back, Stop. Repeated by a timer (§7.6) | `MoveFront`… |
 | 0x02 | 0x22 | mode | start: 1 Spot, 2 Auto, 3 BackCharging, 4 PlanningRect, 12 ContinueClean; `0x0a` = "fullgo" (`robot_start_fullgo`) | `WorkStatus` |
-| 0x02 | **0x24** | fan 0..2 | suction: 0 Normal, 1 Strong, 2 Quiet. **[live]** `aa 03 02 24 00 26` | `FanStatus` (a name) |
-| 0x02 | **0x25** | water 0..3 | water pump: 2 Low, 0 Default, 1 High, 3 Max. **[live]** `aa 03 02 25 02 29` | `WaterLevel` |
+| 0x02 | **0x24** | fan 0..2 | suction: 0 Normal, 1 Strong, 2 Quiet. **[live]** `aa 03 02 24 00/01/02 26/27/28`. **Ignored by the MCU while the tank is fitted** (fan stays 11) [live] | `FanStatus` (a name) |
+| 0x02 | **0x25** | water 0..3 | water pump: 2 Low, 0 Default, 1 High, 3 Max. **[live]** `aa 03 02 25 02 29` / `00 27` / `01 28` / `03 2a`. With the tank, the MCU applies 2, 0 and 1 and **refuses 3**. With the dustbin, the level does not change. The command also makes the MCU re-detect the accessory (§7.3) | `WaterLevel` |
 | 0x02 | 0x26 | 0 | pause/stop (the app server alone decides whether it shows as Pause or Standby) | `Pause`, `Standby`, (`EdgeClean`, §6.2) |
 | 0x02 | 0x27 | bool | continue cleaning after recharge | `ContinueCleaning` |
 | 0x02 | 0x28 | bool | Y-pattern mopping | `SetYMopMode` |
 | 0x02 | 0x29 | 1 | locate ("find me") | `LocationAlarm` |
 | 0x02 | 0x2a | bool | do-not-disturb | `UndisturbMode` |
 | 0x02 | 0x2c | bool | cross thresholds | `over_ridge` |
-| 0x02 | 0x39 | percent | suction in percent | `FanStatus` (a number string, e.g. `"60"`) |
+| 0x02 | 0x39 | percent | suction in percent; stored by the MCU (status p[62]) even while the tank is fitted. **[live]** `aa 03 02 39 46 81` → `fan_precent` 70 | `FanStatus` (a number string, e.g. `"60"`) |
 | 0x02 | 0x40 | 1 | factory reset | `ResetRobot` |
 | 0x02 | 0x41 | 0/1 | cliff sensors: **0 = enable, 1 = disable** | `cliff_detect` |
 | 0x05 | — | `{b0, b1, b2}` | Wi-Fi state for LED/voice (§7.5) | `report_wifi_state` |
@@ -145,32 +173,32 @@ Every captured frame's checksum verifies (`tools/decode_app_packet.py`).
 
 | AA cmd | Data | Handling in `recv_packet` (`0x184b0`) |
 |---|---|---|
-| **0x06** | 60 B status, below | decode → `g_sysinfo_state`; on change: log line, power-save logic, `report_robot_state` |
+| **0x06** | 60 B status, below; **[live]** about once per second | decode → `g_sysinfo_state`; on change: log line, hoslam 0x2c (get working rooms), power-save logic, and `report_robot_state` only once a `ygclient` process has been seen (§1) |
 | 0x07 | — | start Wi-Fi config (button): send `SoftAPMode` JSON (mtype 1) and Wi-Fi state 2 |
 | 0x09 | item | factory test request |
-| 0x0a | `{id, n[, arg]}` | play voice prompt |
+| 0x0a | `{id, flag, seq}` | play voice prompt. **[live]** `seq` counts up by one per prompt; the MCU also sends a `v_id:id,flag,seq` debug line. Ids seen: 4 start cleaning, 44 cliff error, 26 cleaning finished / back to dock, 31 paused, 1 charging |
 | 0x0c | — | ask for versions → reply cmd 0x0c |
 | 0x21 | — | ask for voice version → reply cmd 0x21 |
 | 0x22 | volume / `ff` | set volume / ask for volume |
 | 0x23 | SSID/password | Wi-Fi connection test (factory) |
 | 0x24 | `{1}` / `{2, item, result}` | factory: report result / store item result |
-| 0x25 | `{1}` | cleaning finished → CleanDone, `NewMap` JSON, hoslam 0x2c |
+| 0x25 | `{1}` | cleaning finished → CleanDone, `NewMap` JSON, hoslam 0x2c. **[live]** `aa 03 25 01 27` at the end of an auto clean and of an area clean, together with state 22 (back to dock) |
 | 0x33 | — | ask for calibration → reply cmd 0x33 |
-| 0xff | text | AM380 debug request |
+| 0xff | `{3, text}` | AM380 debug text, copied to the log as `(AM380) <text>`. **[live]** `new_state:N-change_time:T` (T = MCU uptime in s, sometimes with a stray extra digit), `v_id:id,flag,seq` (voice), `cliffN:value` (cliff sensor N), `k_phy=a,b` (seen before a restart with no SoC command, probably the robot's button), `si:a,b,c` (unknown) |
 
 **Status packet (cmd 0x06)**, offsets from the `AA` byte (`p[0]`). **[live]** capture
 `aa 3d 06 00 00 00 1e 0b 00 01 01 01 … 64 2c 00 30 00 04 05 38 00 00 01 00 00 … 32 66`:
 
-| Offset | Field | `g_sysinfo_state` word | Live (docked, dustbin) |
+| Offset | Field | `g_sysinfo_state` word | Live: dustbin / tank |
 |---|---|---|---|
 | p[1] | length 0x3d (61) | — | 61 |
 | p[3..5] | unknown | — | 0 |
-| p[6] | **work state** (§6.1) | [0] | 30 PileCharging |
-| p[7] | **water level** (§6.4); 11 = no tank | [2] | 11 None |
-| p[8] | **fan level** (§6.3); 11 = no suction (tank) | [1] | 0 Normal |
+| p[6] | **work state** (§6.1) | [0] | 30 PileCharging / 30 |
+| p[7] | **water level** (§6.4); 11 = no tank | [2] | 11 None / 1 High (then 2, 0, 1 as set) |
+| p[8] | **fan level** (§6.3); 11 = no suction (tank) | [1] | 0 Normal / **11 None** |
 | p[9] | power-save level 0..3 (anything else → 0) | [12] | 1 |
 | p[10] | continue-clean setting | [4] | 1 |
-| p[11] | Y-mop mode setting (`YMopMode`) | [5] | 1 |
+| p[11] | Y-mop mode setting (`YMopMode`) | [5] | 1 / 1 (not the accessory) |
 | p[27] | error code (§6.5) | [11] | 0 |
 | p[28] | battery % | [3] | 100 |
 | p[29..30] | clean area, u16 LE (m²) | [9] | 44 |
@@ -180,12 +208,16 @@ Every captured frame's checksum verifies (`tools/decode_app_packet.py`).
 | p[38] | cross thresholds | [7] | 1 |
 | p[39] | cliff: `1` = disabled → app value `p[39] != 1` | [8] | 1 (enabled) |
 | p[40] | relocation running → WorkStatus `Relocation` | [23] | 0 |
-| p[62] | fan percent | [24] | 50 |
+| p[62] | fan percent | [24] | 50 / 50 (70 after `FanStatus:"70"`) |
 | p[63] | checksum | — | 0x66 ✓ |
 
 The log line `state:%d battery:%d area:%d time:%d errno:%d fan:%d water:%d con_clean:%d
 y_type_mop:%d dnd_mode:%d obstacles_cross:%d cliff_detect:%d fan_precent : %d` prints these
 values. It is written only when the 100-byte record changes.
+
+**Accessory from the status bytes** [code] [live]: `fan == 11` → water tank (mopping),
+`water == 11` → dustbin (vacuuming). The fan and water tables both use 11 for `None`. See
+§7.3 for when the MCU updates these bytes.
 
 ## 4. hoslam queues: app server ⇄ demo_rplidar
 
@@ -194,7 +226,7 @@ values. It is written only when the 100-byte record changes.
 | mtype | Payload | Meaning [code; names inferred from the callers] |
 |---|---|---|
 | **1** | `{u32 len, AA packet}` | **MCU app packet** (§3), forwarded as SPI 0x404f |
-| 4 | `{u32 len, u32 n, n × {f32 x0,y0,x1,y1}}` | zone-clean rectangles (`planning_rect_x/y`) |
+| 4 | `{u32 len, u32 n, n × {f32 x0,y0,x1,y1}}` | zone-clean rectangles (`planning_rect_x/y`), **y negated**. [live] JSON x `[-82,-82,-29,-29]`, y `[31,103,103,31]` → `18000000 01000000 (-82,-31) (-29,-103)`. hoslam replies mtype 4 with the result and starts the area clean itself (§8) |
 | 5 | `{n, n × 20 B}` | virtual walls (`laser_wall_line_x/y`) |
 | 6 | `{n, n × 36 B {type, 4 × (x, y)}}` | forbidden zones (type: 0 none, 1 no-mop, 2 no-clean, 3 both) |
 | 8 | — | entering power save |
@@ -223,19 +255,21 @@ values. It is written only when the 100-byte record changes.
 | mtype | Meaning → action |
 |---|---|
 | **3** | AA packet from the MCU (§3.3) |
+| 4 | zone-clean result `{u32 4, u32 result}`; [live] 0 = accepted |
 | 7 | map cleared → drop walls, zones and goto point; send map config; clear the room list |
 | 9 / 0xb | wake up / enter CPU power save |
 | 10 | wall/zone set result → mtype 12 `virtual_wall_and_forbidden_set` |
-| 0x11 | current virtual walls + forbidden zones → cache + shm 3 map config |
+| 0x11 | current virtual walls + forbidden zones → cache + shm 3 map config. [live] `{u32 len, u32 n_walls, u32 n_zones, walls…, n_zones × {u32 type, 4 × (f32 x, f32 y)}}`; sent after relocation succeeds. In Zigma Free's map grid: `x_grid = x + 106`, `y_grid = 82 − y` |
 | 0x13, 0x35 | logs |
-| 0x15, 0x17 | current map id / file → mtype 9 |
+| 0x15, 0x17 | current map id / file → mtype 9. [live] 0x15 `{u32 4, u32 map_id}` → mtype 9 `{"HisMapId":"21"}`, after relocation and when a run ends |
+| 0x1f | `{u32 4, u32 map_id}` [live], right after 0x15; handling not yet identified |
 | 0x19 | set-map result → mtype 9 `SetHistMap` |
 | 0x1b | delete result → mtype 9 `local_map_operation` |
 | 0x1c, 0x45 | map list (0x45 also packs `/tmp/local_map.tar.gz` → mtype 9 `TotalHismapFilePath`) |
 | 0x20, 0x22, 0x24, 0x25, 0x28, 0x2e | room segment / set / split / merge / clear results → zone result on shm 3 |
 | 0x2b | map editable flag → `zone_policy_enable` |
 | 0x2c, 0x2d | working / editing room list → shm 3 `room_zone_info` |
-| 0x2f | current room → per-room strategy, AA cmd 0x25 |
+| 0x2f | current room `{u32 4, u32 room}` → per-room strategy, AA cmd 0x25 (room mode only). [live] sent when the robot enters another room: 2 → 1 → 0 → 3 → 4 |
 | 0x33 | grid-map data type (logged) |
 | 0x40 | selected-room result → mtype 12 `selected_zone_clean` |
 | 0x41, 0x42 | set default / restore result (logged) |
@@ -282,7 +316,7 @@ The full key lists and examples are in [`json_messages.md`](json_messages.md) an
 | mtype | Producer | Keys |
 |---|---|---|
 | 1 | `send_wifi_config_cloud` | `SoftAPMode:"On"`, `BleSupport` |
-| **2** | `send_robot_state` | **`WorkStatus`, `BatteryLevel`, `FanStatus`, `WaterLevel`**, `CleanArea`, `CleanTime`, `ErrorInfo`, `VoicePackVersion`, `VoicePackUuid`, `ContinueCleaning` |
+| **2** | `send_robot_state` | **`WorkStatus`, `BatteryLevel`, `FanStatus`, `WaterLevel`**, `CleanArea`, `CleanTime`, `ErrorInfo`, `VoicePackVersion`, `VoicePackUuid`, `ContinueCleaning`. `FanStatus` = fan name (`None` with the tank), but **the fan percent as a string in Wi-Fi driver mode 2** (`8723ds.ko`, e.g. `"50"`) [live]. `WaterLevel` = water name, `None` with the dustbin. `WorkStatus` can be `ChargeDone` (30/31 at 100 %), which Zigma Free's zigma-core shows as `unknown` [live]. Pushed on status changes only while `ygclient` runs (§1) |
 | 3 | `send_installation_progress` | `InstallationObject`, `InstallationPercentage`, `InstallationFinished` |
 | 4 | `send_robot_state`, `send_voice_config`, `send_voice_pack_flag`, `wifi_app_msg_send_zone_enable` | `YMopMode`, `UndisturbMode`, `over_ridge`, `cliff_detect`, `zone_policy_enable` / `VoiceSwitch`, `Volume` / `SetVoicePack` |
 | 7 | `send_log_file(_typed)` | `LogFilePath`, `LogType` |
@@ -291,8 +325,11 @@ The full key lists and examples are in [`json_messages.md`](json_messages.md) an
 | 10 | `send_factory_test_result` | `FactoryTestMode`, `FactoryTestResult` |
 | 12 | command results | `rsp_cmd` (`virtual_wall_and_forbidden_set`, `selected_zone_clean`), `result_code`, `data` |
 
-`send_robot_state` sends mtype 2 on every status change. It also sends mtype 4 when the
-settings change or after a device-info request. The internal event numbers of the send
+`send_robot_state` sends mtype 2 on a status change only after a process whose command line
+contains `ygclient` has been seen; the flag is latched (§1). Under Zigma Free this can switch
+on at any moment [live]. Without it, mtype 2 is sent only on request: mtype 2
+`Connected:1`, mtype 8, a rejected command, or a voice-pack install [live]. It also sends mtype 4 when the settings
+change or after a device-info request. The internal event numbers of the send
 dispatch table @ `0x2d1f0` (4, 6, 7, 0xb, 0xf, 0x24, 0xf3–0xf8) are **not** the queue mtypes
 (see `tables.txt`).
 
@@ -340,15 +377,21 @@ match, so duplicate values (Standby 1/2, Pause/EdgeClean 0) matter.
 
 ### 6.3 Fan (`FanStatus`, room `noisy`)
 `Normal` 0 · `Strong` 1 · `Quiet` 2 · `Pause` 10 · `None` 11. A `FanStatus` string that is
-not one of these is sent through `atoi` as a **percent** (sub-opcode 0x39).
+not one of these is sent through `atoi` as a **percent** (sub-opcode 0x39). **[live]** With
+the tank fitted, the fan byte is 11 and the MCU ignores the names; it still stores a
+percent.
 
 ### 6.4 Water (`WaterLevel`, room `water_rate`)
 `Low` 2 · `Default` 0 · `High` 1 · `Max` 3 · `Pause` 10 · `None` 11. There is no `Normal`.
+**[live]** (MCU 4.05.56, tank fitted): `Low`, `Default` and `High` are applied; `Max`
+reaches the MCU but is refused. `Normal` is logged and dropped without a packet. The voice
+prompts "low/medium/high" suggest that `Default` is "medium" [inferred]. A UI should offer
+`Low`, `Default` and `High`.
 
 ### 6.5 Errors (`ErrorInfo`)
 1 `LeftWheelSuspend`, 2 `RollingBrushWinded`, 3 `RightWheelSuspend`, 4 `LeftWheelWinded`,
 5 `RightWheelWinded`, 7 `SideBrushWinded`, 9 `AbnormalCollisionSwitch`, 10 `NoDustBox`,
-11 `NoWaterBox`, 12 `AbnormalAntiFallingFunction`, 15 `VacuumMotorTangled`,
+11 `NoWaterBox`, 12 `AbnormalAntiFallingFunction` ([live] cliff error, state 3, voice 44), 15 `VacuumMotorTangled`,
 16 `OperatingCurrentOverrun`, 17 `BottomNotOpenedWhenCharging`, 19 `RobotStuck`,
 20 `RobotBeTrapped`, 21 `LaserHeadCoverStuck`, 22 `AbnormalLaserHead`,
 23 `WallSensorBlocked`, 24 `VirtualWallForbiddenZoneSettingError`, 25 `ChargingError`,
@@ -374,6 +417,27 @@ zone commands are refused while moving.
 
 ### 7.3 Vacuum / mop accessory
 ![Accessory mode](diagrams/accessory_mode.svg)
+
+The MCU detects the accessory and reports it in the status bytes; the app server only
+mirrors them.
+
+- **[live]** After a swap from dustbin to tank, the status still said dustbin, through a
+  1 → 22 → 30 cycle around the swap. The **first `WaterLevel` command while docked**
+  (state 30, no state change) switched it to `fan:11 water:<level>`. The issue reports
+  re-detection at run start too.
+- With the tank: water commands set the level (`Max` is refused), fan names are ignored,
+  and a fan percent is stored.
+- With the dustbin: water commands are accepted and change nothing.
+- Reading the mode: from `g_sysinfo_state` (`[1]` fan, `[2]` water), or from the log line.
+  The status JSON is not suitable here: it is not pushed under Zigma Free (§1), and in
+  driver mode 2 its `FanStatus` is a percent. With the default driver mode, its
+  `WaterLevel:"None"` would mean dustbin.
+- A client that sends its stored water level when it connects also refreshes the detected
+  mode.
+- **[live]** During the wet clean (live-test log §6) the status said tank (`fan:11 water:1`)
+  from start to dock. At 12:19:57, docked, it switched to dustbin (`fan:0 water:11`) at
+  once, together with a state 1 → 30 blip. Whether the tank was removed then was not
+  confirmed.
 
 ### 7.4 Cleaning record
 ![Cleaning record](diagrams/clean_record.svg)
@@ -409,24 +473,52 @@ sequenceDiagram
     Note over M: pump level changes only when the tank is detected
     M->>H: SPI 0x4001 AA 3d 06 … (status, water = 1)
     H->>A: msgq 0xf, mtype 3 (same bytes)
-    A->>A: g_sysinfo_state changes → log "state:… fan:11 water:1 …"
-    A->>C: msgq 2, mtype 2 {"WorkStatus":…,"FanStatus":"None","WaterLevel":"High",…}
+    A->>A: g_sysinfo_state changes → log "state:30 … fan:11 water:1 …"
+    opt only once a ygclient process has been seen (latched; can switch on under Zigma Free)
+    A->>C: msgq 2, mtype 2 {"WorkStatus":…,"FanStatus":"None" or percent,"WaterLevel":"High",…}
+    end
 ```
 
-**Start a zone clean** [code; the two-message order is inferred from the handler logic]
+**Start a zone clean** [code] [live: Zigma Free, 2026-12-04 11:21]
 ```mermaid
 sequenceDiagram
     participant C as client
     participant A as app server
     participant H as hoslam
     participant M as MCU
-    C->>A: mtype 1 {"WorkStatus":"PlanningRect","planning_rect_x":[…],"planning_rect_y":[…]}
-    A->>H: msgq 0xe mtype 4 (rectangles, y negated)
+    C->>A: mtype 1 {"WorkStatus":"PlanningRect","planning_rect_x":[-82,-82,-29,-29],"planning_rect_y":[31,103,103,31]}
+    A->>H: msgq 0xe mtype 4 {0x18, 1, (-82,-31), (-29,-103)} (y negated)
+    H->>A: msgq 0xf mtype 4 {4, 0} (accepted)
     A->>C: shm 3 {"planning_rect_x":…,"planning_rect_y":…}
-    C->>A: mtype 1 {"WorkStatus":"PlanningRect"}
-    A->>M: AA 03 02 22 04 sum (via hoslam)
-    M->>A: status state 13 … then 1
-    A->>C: mtype 2 WorkStatus "PlanningRect" … "Standby"; zone cleared
+    Note over A,M: no AA 02 22 04 from the app server: hoslam starts the run
+    M->>A: AA 0a {4, 1, seq} (voice: start), status state 13 PlanningRect
+    M->>A: AA 25 01 (cleaning finished), status state 22 → 30
+```
+A client can also send the rectangle and the start separately: a second
+`{"WorkStatus":"PlanningRect"}` without coordinates makes the app server send
+`AA 03 02 22 04` [code]. Zigma Free sends one message with both.
+
+**Wet clean started from Zigma Free** [live, 2026-12-04 10:36]
+```mermaid
+sequenceDiagram
+    participant Z as Zigma Free (zigmactl)
+    participant A as app server
+    participant H as hoslam
+    participant M as MCU
+    Z->>H: msgq 0xe mtype 1 AA 03 02 24 00 26 (fan Normal)
+    Z->>H: msgq 0xe mtype 1 AA 03 02 22 02 26 (AutoClean)
+    H->>M: SPI 0x404f (both)
+    M->>A: AA 0a {4,1,33} voice "start", AA ff "new_state:11-…"
+    M->>A: status state 11, fan 11, water 1
+    A->>H: mtype 0x2c get working rooms (on every status change)
+    Z->>H: msgq 0xe mtype 1 AA 03 02 24 00 26 (fan again, ignored with the tank)
+    Note over M: relocation 0 → 1 → 2
+    H->>A: mtype 0x15 map id 21, mtype 0x11 walls + 3 forbidden zones
+    A->>Z: mtype 9 {"HisMapId":"21"}
+    loop each room
+    H->>A: mtype 0x2f current room
+    end
+    M->>A: AA 25 01 cleaning finished, status 22, then 30 docked
 ```
 
 **Client connect** [code]
@@ -444,55 +536,70 @@ sequenceDiagram
 ## 9. Issue #31: verification
 
 Robot: Spark 980, MCU firmware 4.05.56, `wifi_app_server_grit` V3.0.12 (the same app server
-as in the issue, whose robot runs 4.05.58), Zigma Free running, robot docked with the
-**dustbin** installed. Evidence: [`live-2026-12-04.md`](live-2026-12-04.md).
+as in the issue, whose robot runs 4.05.58), Zigma Free running, robot docked. It was tested
+first with the **dustbin** and then with the **water tank** fitted. Evidence:
+[`live-2026-12-04.md`](live-2026-12-04.md).
 
 | Claim in the issue | Verdict | Evidence |
 |---|---|---|
 | The status log line has `fan:`, `water:`, `y_type_mop:` | **correct** | format string in `recv_packet`; fields = status bytes p[8], p[7], p[11] |
 | `11` is the firmware's "None" code | **correct** | fan table and water table both have `None` = 11 |
-| Dustbin: `water:11`, fan follows suction | **correct** [live] | status `water 0x0b`, `fan 0`; `robot_config+0x10 = 1` |
-| Tank: `fan:11`, water = current level | **consistent with code**; not reproduced (no tank fitted) | `recv_packet` sets `robot_config+0x10 = 3` when fan = 11 |
-| Re-detected only at run start / state change | not checkable from this side (MCU behaviour) | the app server only mirrors the status bytes |
+| Dustbin: `water:11`, fan follows suction | **correct** [live] | status `fan:0 water:11`; `robot_config+0x10 = 1` |
+| Tank: `fan:11`, water = current level | **correct** [live] | status `fan:11 water:1`, then 2, 0, 1 as `Low`/`Default`/`High` were sent; `robot_config+0x10 = 3` |
+| Tank: suction changes are ignored | **correct for fan names** [live]; **not for percent** | `Strong`, `Quiet`, `Normal` were sent (`02 24 v`) and the fan stayed 11. `FanStatus:"70"` (`02 39 46`) changed `fan_precent` 50 → 70 |
+| Re-detected only at run start / state change, not when swapped while docked | **incomplete** [live] | Around the swap, the status went 1 → 22 → 30 and still reported `water:11` (it is not known whether the tank was already in). The first `WaterLevel` command while docked (state 30, no state change) switched the status to `fan:11 water:1` at once. A water command also triggers re-detection. |
 | `{"ProtocolVersion":"1.0","WaterLevel":"<name>","cmd_origin":"app"}` on queue type 1 is accepted | **correct** [live] | log `WaterLevel: High`; `cmd_origin` is ignored |
-| Forwarded to the MCU as opcode `0x25`, same path as FanStatus `0x24` | **correct**, more precisely: **sub-opcode 0x25 of AA app-control command 0x02** | [live] SPI 0x404f bodies `aa 03 02 25 02 29` (Low) and `aa 03 02 24 00 26` (fan Normal) |
-| `Low`=2, `Default`=0, `High`=1, `Max`=3, `Pause`=0xa, `None`=0xb | **correct** | table @ `0x2bcf4` |
-| `Normal` is not a water name | **correct** [live] | `WaterLevel: Normal` is logged, but no 0x404f frame and no packet |
-| No tank: command accepted, no effect | **correct** [live] | water stayed 0x0b after `High` and `Low` |
+| Forwarded to the MCU as opcode `0x25`, same path as FanStatus `0x24` | **correct**, more precisely: **sub-opcode 0x25 of AA app-control command 0x02** | [live] SPI 0x404f bodies `aa0302250229` Low, `aa0302250027` Default, `aa0302250128` High, `aa030225032a` Max; fan `aa03022400/01/02…` |
+| `Low`=2, `Default`=0, `High`=1, `Max`=3, `Pause`=0xa, `None`=0xb | **correct** (table @ `0x2bcf4`) | the MCU applied 2, 0 and 1. **`Max` (3) reached the MCU but was not applied**: the water stayed 0 |
+| `Normal` is not a water name | **correct** [live] | `WaterLevel: Normal` is logged, but no 0x404f frame is sent |
+| No tank: command accepted, no effect | **correct** [live] | with the dustbin, water stayed 11 after `High` and `Low` |
 
 **What the issue did not mention, and what helps implement it:**
 
-1. **Fan and water already reach the client as JSON.** Every status change sends an mtype-2
-   message with `"FanStatus"` and `"WaterLevel"` as names. A missing accessory reads `"None"`
-   (`WaterLevel:"None"` = vacuuming, `FanStatus:"None"` = mopping). Exception: in BLE Wi-Fi
-   mode (`read_wifi_mode_value() == 2`), `FanStatus` carries the fan **percent** as a
-   string. Zigma Free's `zigma-core` looks for `FanStatus`/`WaterLevel` only in **mtype 4**
-   (`metadata_message(in, type == 4)`), where the app server never puts them. Reading them
-   from mtype 2 is enough; the log does not need parsing.
-2. **The observer already reads the same values.** `zigma-observe` reads the app server's
-   100-byte status cache (`a[]`, the same as `g_sysinfo_state`). It uses `a[1]` (fan) and
-   `a[24]` (fan percent). **`a[2]` is the water level** (in the layout of the `zigma-issue04`
-   profile; the 88-byte legacy layout is shifted), so
-   `mode = a[1]==11 ? "mopping" : a[2]==11 ? "vacuuming" : "unknown"` and
-   `water_level = a[2]` need no new data source.
-3. **`y_type_mop` is not the accessory.** It is the Y-pattern mopping setting
-   (`SetYMopMode`, reported as `YMopMode` in mtype 4). It was 1 with the dustbin installed.
-4. **Water names for a UI:** `Low` 2, `Default` 0, `High` 1 (and `Max` 3, which may not be
-   supported by this MCU). The voice prompts "low/medium/high" suggest that `Default` is
-   "medium" [inferred].
-5. **Per-room water rate:** room policies (`mop_policy.water_rate` in mtype 11
+1. **Under Zigma Free, the status JSON is not pushed reliably.** `recv_packet` calls
+   `report_robot_state` on a status change only after a process whose command line contains
+   `ygclient` has been seen (latched flag, §1). [live]: zigma-core's mtype-2 counter did not
+   move during the water changes, and a mtype 8 request (device info) produced one. In the
+   later wet-clean capture, pushing switched on mid-run. So the log line or the status memory remains the
+   live source, as the issue proposes.
+2. **`FanStatus` in the JSON cannot show the mode on this robot.** With the Realtek
+   `8723ds.ko` Wi-Fi driver (`/root/etc/init.d/S60wifi`), `read_wifi_mode_value()` returns 2
+   and `FanStatus` is the fan percent (`fan_str = 50` in the log) instead of `"None"`. Only
+   `WaterLevel` (`"None"` = dustbin) works. zigma-core also looks for both keys only in
+   **mtype 4**, where the app server never puts them.
+3. **The observer already reads the values; use those.** `zigma-observe` reads the app
+   server's 100-byte status cache (`a[]` = `g_sysinfo_state`): `a[1]` fan, `a[2]` water,
+   `a[24]` fan percent (in the `zigma-issue04` layout; the 88-byte legacy layout is
+   shifted). Suggested mapping:
+   `mode = a[1]==11 ? "mopping" : a[2]==11 ? "vacuuming" : "unknown"`,
+   `water_level = {2:"low", 0:"medium", 1:"high"}[a[2]]`. Today it reports
+   `fan: {raw: 11, name: "unknown"}` in mop mode [live].
+4. **`y_type_mop` is not the accessory.** It is the Y-pattern mopping setting
+   (`SetYMopMode`, reported as `YMopMode` in mtype 4). It stayed 1 with both the dustbin
+   and the tank.
+5. **Water levels for a UI:** offer `Low` 2, `Default` 0 and `High` 1 only, because this MCU
+   ignores `Max`. The voice prompts "low/medium/high" suggest that `Default` is "medium"
+   [inferred].
+6. **Send a water command after a swap.** The MCU noticed the tank on the first
+   `WaterLevel` command, without a run or a state change. A UI that writes the stored level when it
+   connects therefore also refreshes the mode.
+7. **Per-room water rate:** room policies (`mop_policy.water_rate` in mtype 11
    `save_zone_info`) use the same names. When room mode is on, the server sends them as
    top-level AA cmd 0x25 when the robot enters a room. That is a different byte from the
    sub-opcode 0x25.
-6. **Suction can also be set in percent:** `FanStatus:"60"` → sub-opcode 0x39.
+8. **Fan percent still reaches the MCU in mop mode:** `FanStatus:"60"` → sub-opcode 0x39,
+   and the MCU stores it (`fan_precent` changed) even though the fan byte stays 11.
 
 ## 10. Open points
 
-- The tank-installed case (fan = 11, water updates) was not reproduced: the test robot had
-  the dustbin fitted.
-- MCU-side behaviour (exact state transitions, when the accessory is re-detected, whether
-  `Max` is supported) is not visible from the SoC.
+- MCU-side behaviour is not visible from the SoC: the exact state transitions, all the
+  events that re-detect the accessory, and why `Max` is refused.
+- Whether `Default` (0) is the "medium" flow, and whether the stored fan percent is used
+  when the dustbin is refitted.
 - Status bytes p[3..5], p[12..26], p[36] and p[41..61] are not read by the app server.
+- Which process turned status pushing on at 10:52:47 in the wet-clean capture (§1).
+- How hoslam starts an area clean on the MCU (no AA packet goes through msgq 0xe), what
+  hoslam mtype 0x1f means, and what the MCU debug lines `si:a,b,c` report.
 - The exact layouts of hoslam mtypes 0x24/0x25/0x2e/0x40 payloads are summarized, not fully
   typed.
 - The meanings of the three bytes of AA cmd 0x05 are inferred from the case logic.

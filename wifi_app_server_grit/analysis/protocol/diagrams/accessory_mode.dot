@@ -8,13 +8,13 @@ digraph accessory_mode {
 
   unk  [label="unknown\n(no status yet)", fillcolor="#e2e8f0"];
   vac  [label="VACUUM (dustbin)\nwater = 11 (None)\nfan = 0 Normal / 1 Strong / 2 Quiet\nrobot_config+0x10 = 1\nJSON: WaterLevel \"None\"", fillcolor="#dbeafe", color="#2563eb"];
-  mop  [label="MOP (water tank)\nfan = 11 (None)\nwater = 0 Default / 1 High / 2 Low / 3 Max\nrobot_config+0x10 = 3\nJSON: FanStatus \"None\"", fillcolor="#dcfce7", color="#16a34a"];
+  mop  [label="MOP (water tank)\nfan = 11 (None)\nwater = 0 Default / 1 High / 2 Low\nrobot_config+0x10 = 3\nJSON: FanStatus \"None\"\n(percent string with the 8723ds driver)", fillcolor="#dcfce7", color="#16a34a"];
 
   unk -> vac [label="status: water == 11"];
   unk -> mop [label="status: fan == 11"];
-  vac -> mop [label="MCU re-detects (run start /\nstate change), fan becomes 11"];
+  vac -> mop [label="tank fitted; MCU re-detects on the next\nWaterLevel command [live]\n(also at run start, per issue), fan becomes 11"];
   mop -> vac [label="MCU re-detects,\nwater becomes 11"];
-  vac -> vac [label="WaterLevel cmd 02 25 v:\naccepted, no effect"];
-  mop -> mop [label="WaterLevel cmd 02 25 v:\nwater = v (per issue)\nFanStatus cmd 02 24 v: ignored (per issue)"];
+  vac -> vac [label="WaterLevel cmd 02 25 v:\naccepted, no effect [live]"];
+  mop -> mop [label="WaterLevel 02 25 v: water = v for Low/Default/High;\nMax (3) refused [live]\nFanStatus 02 24 v: ignored [live]\nFanStatus \"70\" (02 39): fan percent stored [live]"];
   vac -> vac [label="FanStatus 02 24 v / 02 39 %:\nfan = v", constraint=false];
 }

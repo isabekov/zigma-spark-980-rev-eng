@@ -20,8 +20,8 @@ Type column: `str` string, `int` JSON number (read as `valueint`), `bool` JSON t
 | Key | Type | Values / format | Effect | Example |
 |---|---|---|---|---|
 | `WorkStatus` | str | `AutoClean`, `SpotClean`, `PlanningRect`, `ContinueClean`, `BackCharging`, `Pause`, `Standby`, `MoveFront/Left/Right/Back/Stop`, `LocationAlarm`, `RoomDetect`, `ClearMap`, `PlanningLocation` (`EdgeClean` acts as Pause) | AA `02 22 v`, `02 26 00`, `02 21 dir`, `02 29 01`, hoslam 0x38 / 0x1b; see the [decision flow](diagrams/work_status_cmd.svg) | `in-01-start-auto-clean`, `in-01-pause`, `in-01-stop`, `in-01-dock`, `in-01-manual-move` … |
-| `FanStatus` | str | `Normal`, `Strong`, `Quiet` (`Pause`, `None`), or a number string = percent | AA `02 24 v`, or `02 39 percent` | `in-01-fan-level`, `in-01-fan-percent` |
-| `WaterLevel` | str | `Low`, `Default`, `High`, `Max` (`Pause`, `None`) | AA `02 25 v`; unknown names are only logged | `in-01-water-level` |
+| `FanStatus` | str | `Normal`, `Strong`, `Quiet` (`Pause`, `None`), or a number string = percent | AA `02 24 v`, or `02 39 percent`. With the tank fitted, the MCU ignores names but stores a percent [live] | `in-01-fan-level`, `in-01-fan-percent` |
+| `WaterLevel` | str | `Low`, `Default`, `High`, `Max` (`Pause`, `None`) | AA `02 25 v`; unknown names (e.g. `Normal`) are only logged. With the tank: `Low`/`Default`/`High` applied, `Max` refused; with the dustbin: no effect. Also makes the MCU re-detect the accessory [live] | `in-01-water-level` |
 | `ContinueCleaning` | int/bool | 0/1 | AA `02 27 v` | `in-01-continue-after-recharge` |
 | `goto_point` | [int] | `[x, y]` in app map units; `[]` clears | AA `02 20 f32 x, f32 −y`; refused while moving | `in-01-goto-point`, `in-01-goto-clear` |
 | `planning_rect_x`, `planning_rect_y` | [int] | 4 corners per rectangle, both arrays the same length; `[]` clears | hoslam mtype 4; echo on shm 3 | `in-01-zone-clean` |
@@ -116,7 +116,7 @@ mtypes 5 and 6 are accepted and ignored; mtype 12 has no handler (dropped).
 | mtype | Keys (type) | When | Example |
 |---|---|---|---|
 | 1 | `SoftAPMode` ("On"), `BleSupport` (bool) | Wi-Fi button on the robot (MCU AA cmd 0x07) | `out-01-wifi-config` |
-| **2** | `WorkStatus` (str, §6.1 of README), `BatteryLevel` (num), **`FanStatus`** (fan name, or the percent string in BLE Wi-Fi mode), **`WaterLevel`** (water name; `None` = no tank), `CleanArea` (num m²), `CleanTime` (num min), `ErrorInfo` (str), `VoicePackVersion`, `VoicePackUuid` (str), `ContinueCleaning` (bool) | every MCU status change, and on request | `out-02-status-dustbin` ([live] values), `out-02-status-tank` |
+| **2** | `WorkStatus` (str, §6.1 of README), `BatteryLevel` (num), **`FanStatus`** (fan name; with the `8723ds.ko` Wi-Fi driver, the fan percent as a string, e.g. `"50"`), **`WaterLevel`** (water name; `None` = no tank), `CleanArea` (num m²), `CleanTime` (num min), `ErrorInfo` (str), `VoicePackVersion`, `VoicePackUuid` (str), `ContinueCleaning` (bool) | on an MCU status change **only after a process whose command line contains `ygclient` has been seen** (a latched `ps -ef | grep` check; under Zigma Free it can turn on at any moment, [live] README §1); always on request (mtype 2 `Connected:1`, mtype 8) | `out-02-status-dustbin`, `out-02-status-tank` (live state with the tank: docked, 100 %, `FanStatus` = percent because of the 8723ds driver, `WaterLevel` High; voice fields illustrative) |
 | 3 | `InstallationObject` (`Firmware`/`YGclient`), `InstallationPercentage` (num), `InstallationFinished` (bool) | upgrade progress | `out-03-installation-progress` |
 | 4 | `YMopMode`, `UndisturbMode`, `over_ridge` (bool), `cliff_detect` (`enable`/`disable`), `zone_policy_enable` (bool) | a setting changed, or a device-info/connect request | `out-04-settings` |
 | 4 | `VoiceSwitch` (`On`/`Off`), `Volume` (num) | after settings / connect | `out-04-voice-config` |
