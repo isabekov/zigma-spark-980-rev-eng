@@ -1,0 +1,8 @@
+{
+  "ProtocolVersion": "1.0",
+  "YMopMode": true,
+  "UndisturbMode": false,
+  "over_ridge": true,
+  "cliff_detect": "enable",
+  "zone_policy_enable": false
+}

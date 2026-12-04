@@ -1,0 +1,19 @@
+{
+  "ProtocolVersion": "1.0",
+  "cmd": "set_clean_policy",
+  "data": {
+    "zone_clean_policy": [
+      {
+        "room_id": 2,
+        "clean_times": 1,
+        "clean_order": 1
+      },
+      {
+        "room_id": 3,
+        "clean_times": 2,
+        "clean_order": 2
+      }
+    ]
+  },
+  "extend": {}
+}

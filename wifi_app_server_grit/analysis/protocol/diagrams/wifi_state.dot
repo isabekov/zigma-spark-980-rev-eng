@@ -1,0 +1,20 @@
+// report_wifi_state (0x18118): Wi-Fi state → MCU packet cmd 0x05 {config, connected, fault}.
+digraph wifi_state {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.8,
+         label="Wi-Fi state reported to the MCU (AA cmd 0x05, 3 bytes {b0,b1,b2}; meaning of each byte inferred) — drives the Wi-Fi LED / voice", labelloc=t, fontsize=15];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=8.5];
+  idle [label="no report", fillcolor="#e2e8f0"];
+  cfg  [label="2 configuring\n05 {1,0,0}\nconfig_in_progress = 1", fillcolor="#fde68a"];
+  pwd  [label="3 password error\n05 {1,1,0} if configuring\nelse 05 {0,0,0}", fillcolor="#fecaca"];
+  dis  [label="4 disconnected\n05 {0,1,0}\n(ignored while configuring)\n30 s fault-check timer", fillcolor="#fecaca"];
+  con  [label="5 connected\n05 {1,1,1} after config\nelse 05 {0,1,1}", fillcolor="#bbf7d0"];
+  flt  [label="6 Wi-Fi fault (no MAC)\n05 {ff,ff,ff}", fillcolor="#fecaca"];
+  idle -> cfg [label="MCU AA cmd 0x07\n(button: start config)\n→ mtype 1 SoftAPMode JSON"];
+  cfg -> con  [label="mtype 2 Connected:1"];
+  cfg -> pwd  [label="mtype 2 WifiPwdError:1"];
+  idle -> dis [label="mtype 2 Connected:0"];
+  dis -> con  [label="Connected:1"];
+  con -> dis  [label="Connected:0"];
+  idle -> flt [label="startup: sys_get_mac fails"];
+}

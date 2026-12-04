@@ -1,0 +1,11 @@
+{
+  "ProtocolVersion": "1.0",
+  "laser_wall_line_x": [
+    10,
+    60
+  ],
+  "laser_wall_line_y": [
+    -15,
+    -15
+  ]
+}

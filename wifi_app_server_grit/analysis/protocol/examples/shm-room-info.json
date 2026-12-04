@@ -1,0 +1,36 @@
+{
+  "ProtocolVersion": "1.0",
+  "cmd": "zone_info_rsp",
+  "extend": {},
+  "result_code": 0,
+  "map_id": "21",
+  "room_zone_info": [
+    {
+      "room_id": 2,
+      "clean_policy": {
+        "times": 1,
+        "noisy": "Normal",
+        "clean_on": true
+      },
+      "mop_policy": {
+        "times": 1,
+        "water_rate": "Low",
+        "ymop_mode": false,
+        "mop_on": true
+      },
+      "ground_policy": {
+        "cliff_enable": true
+      },
+      "clean_order": 1,
+      "room_color": 2,
+      "room_point_x": [
+        40,
+        60
+      ],
+      "room_point_y": [
+        -20,
+        -40
+      ]
+    }
+  ]
+}

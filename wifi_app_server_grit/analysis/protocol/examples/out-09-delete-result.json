@@ -1,0 +1,9 @@
+{
+  "ProtocolVersion": "1.0",
+  "rsp_cmd": "local_map_operation",
+  "result_code": 0,
+  "data": [
+    3,
+    4
+  ]
+}

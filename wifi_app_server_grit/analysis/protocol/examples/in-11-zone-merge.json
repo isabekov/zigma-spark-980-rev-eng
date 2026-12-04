@@ -1,0 +1,13 @@
+{
+  "ProtocolVersion": "1.0",
+  "cmd": "zone_merge",
+  "data": [
+    {
+      "merge_room_ids": [
+        2,
+        3
+      ]
+    }
+  ],
+  "extend": {}
+}

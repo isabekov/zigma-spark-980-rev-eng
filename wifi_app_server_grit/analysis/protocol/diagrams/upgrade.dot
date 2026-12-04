@@ -1,0 +1,18 @@
+// Firmware upgrade control: parse_upgrade, wifi_app_firmware_upgrade, upgrader queues.
+digraph upgrade {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.35,
+         label="Firmware upgrade (mtype 3 JSON → firmware_upgrader on msgq 0x15/0x16)", labelloc=t, fontsize=15];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=8.5];
+  dl  [label="mtype 3 UpgradeStatus\n\"Downloading\" → AA 0b {5}\n\"DownloadFailed\" → AA 0b {6}", fillcolor="#ede9fe"];
+  req [label="mtype 3 {Upgrade:[\"Firmware\"|\"YGclient\"], UpgradeVersion:[…], UpgradeFilePath:[…]}", fillcolor="#ede9fe"];
+  chk [label="wifi_app_firmware_upgrade:\nAA 0b {2}; stop daemon, S51hoslam\nis_allow_to_upgrade: ≥10 MB RAM, flash space,\nbattery > 29 % when idle/charging", fillcolor="#fed7aa"];
+  arf [label="arobot_arf_file_format_parse,\ncopy to /root/firmware/arobot/backup,\nstart /tmp/firmware/firmware_upgrader", fillcolor="#fed7aa"];
+  upg [label="firmware_upgrader\nmsgq 0x16: status {type, code, progress}", fillcolor="#f1f5f9"];
+  fwd [label="event 0xb → send_installation_progress\nmtype 3 {InstallationObject, InstallationPercentage,\nInstallationFinished}", fillcolor="#ede9fe"];
+  ff  [label="type 0xff: code 1 → reply 0x15 mtype 0xff {2, \"/tmp/firmware\"}\ncode 4 → success wait\ncode 5 → AA 0b {4}, hold380, reboot (retry)", fillcolor="#fecaca"];
+  fail [label="failure: mtype 3 progress {0xff, 5, 0}", fillcolor="#fecaca"];
+  req -> chk -> arf -> upg -> fwd;
+  upg -> ff;
+  chk -> fail [label="not allowed"];
+}

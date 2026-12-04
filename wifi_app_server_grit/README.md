@@ -38,6 +38,8 @@ include/ghidra_compat.h  Ghidra types/intrinsics (undefined4, CONCAT*, SUB*, BIT
 include/decomp_*.h     generated prototypes and typed accessors for global data
 original/              the binary as pulled from the robot
 analysis/              REA decompile-all output, Ghidra exports (inputs to the generator)
+                       analysis/protocol/: protocol + architecture document, JSON catalog,
+                       state diagrams, tools (appmsg, decode_app_packet.py)
 re/                    the reproducible pipeline (scripts, prototypes, overrides, patches)
 ```
 

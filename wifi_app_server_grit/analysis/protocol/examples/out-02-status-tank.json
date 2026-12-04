@@ -1,0 +1,13 @@
+{
+  "ProtocolVersion": "1.0",
+  "WorkStatus": "AutoClean",
+  "BatteryLevel": 87,
+  "FanStatus": "None",
+  "WaterLevel": "Low",
+  "CleanArea": 5,
+  "CleanTime": 6,
+  "ErrorInfo": "NoError",
+  "VoicePackVersion": "1.0.0.3",
+  "VoicePackUuid": "001000000003",
+  "ContinueCleaning": true
+}

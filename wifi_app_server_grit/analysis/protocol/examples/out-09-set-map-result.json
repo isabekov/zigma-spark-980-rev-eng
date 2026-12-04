@@ -1,0 +1,7 @@
+{
+  "ProtocolVersion": "1.0",
+  "SetHistMap": true,
+  "extend": {
+    "source": "app"
+  }
+}

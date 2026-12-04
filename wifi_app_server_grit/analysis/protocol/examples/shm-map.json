@@ -1,0 +1,23 @@
+{
+  "ProtocolVersion": "1.0",
+  "map_id": "21",
+  "MapHigh": 332,
+  "MapWidth": 157,
+  "ChargerPoint": [
+    105.6,
+    72.0
+  ],
+  "MapOrigin": [
+    106,
+    82
+  ],
+  "MapResolution": 0.05,
+  "MapData": "<base64 2-bit cells>",
+  "MapSize": 52124,
+  "PointData": "<base64 trajectory>",
+  "PointType": "<base64>",
+  "can_edit_zone_info": true,
+  "can_select_zone_clean": true,
+  "selected_zone": [],
+  "room_zone_info": []
+}

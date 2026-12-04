@@ -1,0 +1,5 @@
+{
+  "ProtocolVersion": "1.0",
+  "FactoryTestMode": true,
+  "FactoryTestResult": "/root/app_server/factory_test_result"
+}

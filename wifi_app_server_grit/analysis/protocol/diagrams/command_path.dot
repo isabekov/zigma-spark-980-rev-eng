@@ -1,0 +1,24 @@
+// One app setting, end to end, with the byte layout at each hop. Verified live 2026-12-04:
+// SPI TX ring of demo_rplidar showed 0x404f body aa 03 02 25 02 29 for WaterLevel "Low".
+digraph command_path {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.25, ranksep=0.35,
+         label="WaterLevel / FanStatus: JSON → AA packet → SysV queue → SPI → MCU, and the status path back", labelloc=t, fontsize=15];
+  node  [shape=record, style="filled", fontname="Courier", fontsize=10, fillcolor="#f8fafc", color="#64748b"];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  j  [label="{client → msgq ftok(\"/\",1), mtype 1|\{\"ProtocolVersion\":\"1.0\",\"WaterLevel\":\"Low\"\}}", fillcolor="#ede9fe", color="#7c3aed"];
+  p  [label="{parse_work_status (0x2140c)|wifi_app_data_map_water_adjust(\"Low\") = 2 (table @0x2bcf4)|unknown name → -1 → nothing sent}", fillcolor="#ffedd5", color="#ea580c"];
+  a  [label="{send_packet(cmd=0x02, \{0x25, 0x02\}, 2)|{AA|len 03|cmd 02|sub 25|val 02|sum 29}|sum = cmd + data bytes (packet_checksum)}", fillcolor="#fed7aa", color="#ea580c"];
+  q  [label="{msgq ftok(\"/\",0xe), mtype 1, 0x1000-byte mtext|{u32 06 00 00 00|AA 03 02 25 02 29}}", fillcolor="#fef3c7", color="#b45309"];
+  h  [label="{demo_rplidar app_ctrl_msg_receive_func (0x76e90)|wake link if asleep (state cmd 8)|rpc_send_request(0x404f, \{u32 0x404f, u32 len, AA…\}, reply 0x4050)}", fillcolor="#dbeafe", color="#2563eb"];
+  s  [label="{SPI frame AA 55 … id=0x404f seq=786 (reliable)|flat id=0x404f body_len=6 body=aa0302250229}", fillcolor="#dbeafe", color="#2563eb"];
+  m  [label="{AM380 MCU|applies water pump level only if the tank is detected|voice: \"Water flow: low/medium/high\"}", fillcolor="#dcfce7", color="#16a34a"];
+
+  st [label="{MCU status: SPI 0x4001 (64 B) → msgq 0xf mtype 3|{AA|3d|06|00 00 00|state 1e|water 0b|fan 00|ps 01|con 01|ymop 01|…|bat 64|…|fan% 32|sum 66}}", fillcolor="#dcfce7", color="#16a34a"];
+  rp [label="{recv_packet case 3, cmd 0x06|decode → g_sysinfo_state; log \"state:30 … fan:0 water:11 … y_type_mop:1 …\"|if changed: report_robot_state()}", fillcolor="#ffedd5", color="#ea580c"];
+  sj [label="{send_robot_state → msgq ftok(\"/\",2), mtype 2|\{\"WorkStatus\":\"PileCharging\",\"BatteryLevel\":100,\"FanStatus\":\"Normal\",\"WaterLevel\":\"None\",…\}}", fillcolor="#ede9fe", color="#7c3aed"];
+
+  j -> p -> a -> q -> h -> s -> m;
+  m -> st [label="periodic / on change"];
+  st -> rp -> sj;
+}

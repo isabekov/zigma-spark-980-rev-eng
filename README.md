@@ -33,6 +33,7 @@ live robot:
 |---|---|---|
 | Lidar ⇄ SoC, UART `/dev/ttyS1` | [demo_rplidar/analysis/lidar_protocol/README.md](demo_rplidar/analysis/lidar_protocol/README.md) | Camsense 36-byte frame format and checksum, receiver state machine, angle/range conversion and scan building, lidar power via GPIO 34, error escalation, a capture taken during a cleaning run |
 | AM380 MCU ⇄ SoC, SPI `/dev/spidev0.1` | [demo_rplidar/analysis/spi_protocol/README.md](demo_rplidar/analysis/spi_protocol/README.md) | SPI framing and CRC-16, TX ring, sequence/ack/retransmit RPC layer, flat (0x4xxx) and protobuf (0x8xxx) message tables, SLAM state machine, link sleep/wake, live traffic |
+| App client ⇄ app server ⇄ MCU (JSON over SysV queues, AA app packets) | [wifi_app_server_grit/analysis/protocol/README.md](wifi_app_server_grit/analysis/protocol/README.md) | JSON message catalog and examples, AA command/status packet formats, hoslam queue types, enums, state machines (work state, accessory, record, Wi-Fi, power save, upgrade), live verification of zigma-spark-980-free issue #31 |
 | protobuf schema | [demo_rplidar/analysis/spi_protocol/hoslam_rpc.proto](demo_rplidar/analysis/spi_protocol/hoslam_rpc.proto) | the 49 message types used by the 0x8xxx messages, extracted from the binary |
 
 Each directory also holds the tools used on the robot (`lidar_peek.py`, `lidar_monitor.sh`,

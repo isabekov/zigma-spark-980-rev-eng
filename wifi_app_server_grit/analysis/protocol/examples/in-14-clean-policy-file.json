@@ -1,0 +1,6 @@
+{
+  "ProtocolVersion": "1.0",
+  "cmd": "set_clean_policy",
+  "policy_file_path": "/tmp/clean_policy.json",
+  "extend": {}
+}

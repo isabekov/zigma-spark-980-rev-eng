@@ -1,0 +1,52 @@
+// Vendor work-state codes (status byte p[6] of MCU packet cmd 0x06) and the commands that
+// move between them. Codes and names: enum table @0x2b9bc. Orange edges: the app server sends
+// this command (code); the MCU decides the transition itself, so transitions are inferred.
+digraph robot_state {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=1.1, compound=true,
+         label="Robot work state (MCU state code → WorkStatus string)\norange: command sent by the app server (AA cmd 02 sub-opcode)  ·  grey dashed: MCU-internal (inferred)", labelloc=t, fontsize=15];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_idle { label="idle"; style="rounded,filled"; fillcolor="#f8fafc"; color="#94a3b8";
+    s1  [label="1 Standby", fillcolor="#e2e8f0"];
+    s2  [label="2 Standby, or Pause\nwhen pause_flag = 1", fillcolor="#e2e8f0"];
+    s4  [label="4 Hibernating", fillcolor="#e2e8f0"];
+    s3  [label="3 Malfunction", fillcolor="#fecaca"];
+    s70 [label="70 CleanDone\n(set by app server after\nMCU AA cmd 0x25 {1})", fillcolor="#e2e8f0"];
+  }
+  subgraph cluster_clean { label="cleaning (is_robot_moving)"; style="rounded,filled"; fillcolor="#f0fdf4"; color="#16a34a";
+    s11 [label="11 AutoClean", fillcolor="#bbf7d0"];
+    s14 [label="14 SpotClean", fillcolor="#bbf7d0"];
+    s13 [label="13 PlanningRect (zones)", fillcolor="#bbf7d0"];
+    s15 [label="15 SelectClean (rooms)", fillcolor="#bbf7d0"];
+    s12 [label="12 RoomDetect", fillcolor="#bbf7d0"];
+    s10 [label="10 EdgeClean", fillcolor="#bbf7d0"];
+  }
+  subgraph cluster_nav { label="navigation (is_robot_moving)"; style="rounded,filled"; fillcolor="#eff6ff"; color="#2563eb";
+    s20 [label="20 PlanningLocation", fillcolor="#bfdbfe"];
+    s21 [label="21 DirectionControl", fillcolor="#bfdbfe"];
+    s50 [label="50 LocationAlarm", fillcolor="#bfdbfe"];
+  }
+  subgraph cluster_dock { label="docking / charging"; style="rounded,filled"; fillcolor="#fffbeb"; color="#d97706";
+    s22 [label="22 BackCharging\n(moving)", fillcolor="#fde68a"];
+    s30 [label="30 PileCharging\n\"ChargeDone\" at 100 %", fillcolor="#fde68a"];
+    s31 [label="31 DirCharging", fillcolor="#fde68a"];
+  }
+
+  edge [color="#ea580c", fontcolor="#c2410c"];
+  s1 -> s11 [label="AutoClean 22 02\nSpotClean 22 01\nPlanningRect 22 04 (+ hoslam 4)\nselected_zone (hoslam 0x40)\nRoomDetect (hoslam 0x38)", lhead=cluster_clean];
+  s1 -> s20 [label="goto_point 20 x y\nMove* 21 dir\nLocationAlarm 29 01", lhead=cluster_nav];
+  s11 -> s2 [label="Pause 26 00", ltail=cluster_clean];
+  s2 -> s11 [label="ContinueClean 22 0c", lhead=cluster_clean];
+  s11 -> s1 [label="Standby 26 00 (stop)", ltail=cluster_clean];
+  s11 -> s22 [label="BackCharging 22 03", ltail=cluster_clean];
+  s30 -> s11 [label="AutoClean 22 02", lhead=cluster_clean, constraint=false];
+
+  edge [color="#64748b", fontcolor="#475569", style=dashed];
+  s11 -> s22 [label="finished / low battery", ltail=cluster_clean];
+  s22 -> s30 [label="docked"];
+  s30 -> s1  [label="taken off dock", constraint=false];
+  s20 -> s1  [label="Reached / UnReachable /\n20 idle ticks", ltail=cluster_nav];
+  s1 -> s4   [label="idle"];
+  s11 -> s3  [label="error (ErrorInfo)", ltail=cluster_clean];
+}

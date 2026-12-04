@@ -1,0 +1,61 @@
+// wifi_app_server_grit: threads, queues and peers. Source: src/decompiled/main.c, shmfifo.c,
+// ipc_msg.c, robot_comm.c, wifi_app_recv.c, wifi_app_send.c; demo_rplidar comm_vslam.cpp.
+digraph architecture {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.55, compound=true, newrank=true,
+         label="wifi_app_server_grit (V3.0.12): threads, queues and peers", labelloc=t, fontsize=16];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, margin="0.12,0.06"];
+  edge  [fontname="Helvetica", fontsize=8.5, color="#555555"];
+
+  subgraph cluster_client { label="App client (ygclient, or zigma-core in Zigma Free)"; style="rounded,dashed"; color="#7c3aed"; fontcolor="#7c3aed";
+    client [label="cloud / local client\nJSON, \"ProtocolVersion\":\"1.0\"", fillcolor="#ede9fe", color="#7c3aed"];
+  }
+
+  subgraph cluster_app { label="wifi_app_server_grit"; style=rounded; color="#ea580c"; fontcolor="#ea580c";
+    t_wifi  [label="thread_recv_wifi_msg\nmsgrcv(ftok 1)\n→ recv_wifi_msg\n→ wifi_app_msg_parse", fillcolor="#ffedd5", color="#ea580c"];
+    disp_in [label="recv dispatch @0x2c1ac\nmtype → parse_*()\n(13 handlers)", shape=box3d, fillcolor="#fff7ed", color="#ea580c"];
+    t_hmsg  [label="thread_recv_hoslam_msg\nmsgrcv(ftok 0xf)\n→ recv_packet(mtype)", fillcolor="#ffedd5", color="#ea580c"];
+    t_hmap  [label="thread_recv_hoslam_map\nshm 0xb + sem 0xc\nframe type 0..4 → recv_data", fillcolor="#ffedd5", color="#ea580c"];
+    t_upg   [label="thread_recv_upgrade_msg\nmsgrcv(ftok 0x16)", fillcolor="#ffedd5", color="#ea580c"];
+    t_voice [label="wifi_app_voice_mgr\nplayer queue\nmadplay / tinyplay", fillcolor="#ffedd5", color="#ea580c"];
+    t_fwbk  [label="firmware backup check\n(detached, once)", fillcolor="#ffedd5", color="#ea580c"];
+    t_main  [label="main loop (10 s)\ncpu_busy_check, USB log probe", fillcolor="#ffedd5", color="#ea580c"];
+    timers  [label="sys_timer threads\nremote control tick, working-rooms 8 s,\nwifi fault 30 s, cpu wakeup 30 s", fillcolor="#ffedd5", color="#ea580c"];
+    state   [label="g_sysinfo_state (100 B @0x49c44)\nrobot_config (68 B @0x4ab60)\nroom table, map JSON cache", shape=cylinder, fillcolor="#fef3c7", color="#b45309"];
+    disp_out [label="send dispatch @0x2d1f0\nevent → send_*()\n(12 handlers)", shape=box3d, fillcolor="#fff7ed", color="#ea580c"];
+    sendpkt [label="send_packet(cmd, data)\nAA len cmd data sum\n→ msgq 0xe mtype 1", fillcolor="#fed7aa", color="#ea580c", penwidth=2];
+  }
+
+  subgraph cluster_nav { label="demo_rplidar (hoslam)"; style=rounded; color="#2563eb"; fontcolor="#2563eb";
+    appctl [label="app_ctrl_msg_receive_func\nmsgrcv(ftok 0xe)", fillcolor="#dbeafe", color="#2563eb"];
+    rpc    [label="CommVSLAM RPC\nSPI frames AA 55 + CRC-16", fillcolor="#dbeafe", color="#2563eb"];
+    navcore[label="SLAM, map, rooms,\nzones, path", fillcolor="#dbeafe", color="#2563eb"];
+  }
+  mcu [label="AM380 MCU\nmotion, fan, pump,\nbattery, sensors", fillcolor="#dcfce7", color="#16a34a"];
+  upg [label="firmware_upgrader", fillcolor="#f1f5f9", color="#64748b"];
+  spk [label="speaker", fillcolor="#dcfce7", color="#16a34a"];
+
+  client -> t_wifi  [label="msgq 1 (mtype 1..14)"];
+  t_wifi -> disp_in;
+  disp_in -> sendpkt [label="settings / commands"];
+  disp_in -> appctl  [label="msgq 0xe mtype 4,5,6,0x10..0x48\n(zones, walls, maps, rooms)"];
+  sendpkt -> appctl  [label="msgq 0xe mtype 1\n{u32 len, AA packet}", color="#ea580c", fontcolor="#ea580c", penwidth=1.6];
+  appctl -> rpc      [label="SendAppControl 0x404f\n(reply 0x4050)", color="#ea580c", fontcolor="#ea580c", penwidth=1.6];
+  rpc -> mcu         [label="SPI /dev/spidev0.1", dir=both];
+  rpc -> t_hmsg      [label="SPI 0x4001 → msgq 0xf mtype 3\n(AA packet from MCU)", color="#16a34a", fontcolor="#16a34a", penwidth=1.6];
+  navcore -> t_hmsg  [label="msgq 0xf mtype 7..0x50\n(map/room/zone results)"];
+  navcore -> t_hmap  [label="shm 0xb: map, pose, path"];
+  t_hmsg -> state;
+  t_hmsg -> disp_out [label="event 6 (status), 0x24 …"];
+  t_hmap -> disp_out [label="recv_data: 0→0xf, 3→0xf3, 4→0xf7"];
+  disp_in -> state   [style=dashed];
+  state -> disp_out  [style=dashed];
+  disp_out -> client [label="msgq 2 (mtype 1..12)\n+ shm 3/sem 4 (maps, records)"];
+  t_upg -> disp_out  [label="event 0xb (progress)"];
+  upg -> t_upg       [label="msgq 0x16"];
+  disp_in -> upg     [label="msgq 0x15 (via upgrade)", style=dashed];
+  t_hmsg -> t_voice  [label="AA cmd 0x0a play"];
+  t_voice -> spk;
+  timers -> sendpkt  [label="0x21 remote ctl"];
+  {rank=same; t_wifi; t_hmsg; t_hmap; t_upg; t_fwbk; t_main}
+  {rank=same; rpc; mcu}
+}

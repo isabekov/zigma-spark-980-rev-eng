@@ -1,0 +1,32 @@
+// parse_work_status (0x2140c): how the "WorkStatus" string of an mtype-1 message is handled.
+digraph work_status_cmd {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.25, ranksep=0.35,
+         label="mtype 1 \"WorkStatus\" decision flow (parse_work_status); the other keys of the message are handled after it", labelloc=t, fontsize=15];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#f8fafc"];
+  edge  [fontname="Helvetica", fontsize=8.5];
+
+  start [label="WorkStatus string", shape=oval, fillcolor="#ede9fe"];
+  mc  [label="manual_control table?\nMoveFront 0, MoveLeft 1, MoveRight 2,\nMoveBack 3, MoveStop 4", shape=diamond, fillcolor="#fff7ed"];
+  mc_ok [label="moving and state ≠ 21?\n→ ignore\nelse robot_start_remote_control(dir)\ntimer sends 02 21 dir", fillcolor="#fed7aa"];
+  cm  [label="clean_mode table?\nEdgeClean 0, SpotClean 1, AutoClean 2,\nBackCharging 3, PlanningRect 4,\nPause 0, ContinueClean 12", shape=diamond, fillcolor="#fff7ed"];
+  v2  [label="2 AutoClean:\nignore if moving (unless state 22)\nor repeated within 3 s\nelse 02 22 02", fillcolor="#fed7aa"];
+  v3  [label="3 BackCharging:\nignore in 22/30/31 or repeated < 3 s\nelse 02 22 03", fillcolor="#fed7aa"];
+  v0  [label="0 Pause (and EdgeClean!):\npause_flag = 1\n02 26 00", fillcolor="#fecaca"];
+  v4  [label="4 PlanningRect:\nwith planning_rect_x/y in msg → no packet\n(zone list sent below, hoslam mtype 4)\nelse needs stored zone → 02 22 04", fillcolor="#fed7aa"];
+  vx  [label="1 SpotClean, 12 ContinueClean:\n02 22 value", fillcolor="#fed7aa"];
+  sp  [label="start_pause table?\nStandby 0", shape=diamond, fillcolor="#fff7ed"];
+  sp_ok [label="not moving → ignore\nelse pause_flag = 0, clear selected rooms,\ngoto point and zone; 02 26 00", fillcolor="#fed7aa"];
+  oth [label="LocationAlarm → 02 29 01\nRoomDetect → hoslam mtype 0x38\nClearMap → hoslam 0x1b {4, map_id}\n   (refused while moving / repeated < 4 s)\nPlanningLocation → 02 20 + stored point\nanything else → only saved", fillcolor="#fed7aa"];
+  save [label="save as g_last_work_cmd + uptime\n(for the 3–4 s repeat filters)", fillcolor="#e2e8f0"];
+  rest [label="then, in the same message:\nFanStatus → 02 24 v | 02 39 percent\nWaterLevel → 02 25 v\nContinueCleaning → 02 27 b\ngoto_point → 02 20 x y\nplanning_rect_x/y → hoslam 4\nforbidden_* / laser_wall_* → hoslam 6 / 5, then 0x10\nselected_zone → hoslam 0x40", shape=note, fillcolor="#ede9fe"];
+
+  start -> mc;
+  mc -> mc_ok [label="yes"];
+  mc -> cm [label="no"];
+  cm -> v2 [label="2"]; cm -> v3 [label="3"]; cm -> v0 [label="0"]; cm -> v4 [label="4"]; cm -> vx [label="1, 12"];
+  cm -> sp [label="no"];
+  sp -> sp_ok [label="yes"];
+  sp -> oth [label="no"];
+  {v2 v3 v0 v4 vx sp_ok oth mc_ok} -> save [color="#94a3b8"];
+  save -> rest;
+}

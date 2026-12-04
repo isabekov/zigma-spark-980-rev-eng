@@ -1,0 +1,8 @@
+{
+  "ProtocolVersion": "1.0",
+  "cmd": "del_local_map",
+  "DelHismapIds": [
+    "3",
+    "4"
+  ]
+}

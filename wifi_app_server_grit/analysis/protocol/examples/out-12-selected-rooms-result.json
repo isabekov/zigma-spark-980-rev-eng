@@ -1,0 +1,12 @@
+{
+  "ProtocolVersion": "1.0",
+  "rsp_cmd": "selected_zone_clean",
+  "result_code": 0,
+  "data": {
+    "selected_zone": [
+      {
+        "room_id": 3
+      }
+    ]
+  }
+}

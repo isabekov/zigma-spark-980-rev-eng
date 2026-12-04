@@ -1,0 +1,5 @@
+{
+  "ProtocolVersion": "1.0",
+  "cmd": "req_zone_info",
+  "extend": {}
+}

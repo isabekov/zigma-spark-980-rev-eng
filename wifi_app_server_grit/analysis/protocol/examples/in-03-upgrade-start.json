@@ -1,0 +1,12 @@
+{
+  "ProtocolVersion": "1.0",
+  "Upgrade": [
+    "Firmware"
+  ],
+  "UpgradeVersion": [
+    "4.05.58"
+  ],
+  "UpgradeFilePath": [
+    "/tmp/firmware.arf"
+  ]
+}

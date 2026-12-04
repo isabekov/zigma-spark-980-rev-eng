@@ -1,0 +1,5 @@
+{
+  "ProtocolVersion": "1.0",
+  "SoftAPMode": "On",
+  "BleSupport": false
+}

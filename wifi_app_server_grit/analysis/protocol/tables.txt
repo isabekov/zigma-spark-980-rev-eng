@@ -1,0 +1,160 @@
+## robot_status (WorkStatus report) @ 0x2b9bc (17 entries)
+  0x000a   10  EdgeClean
+  0x000e   14  SpotClean
+  0x000c   12  RoomDetect
+  0x000b   11  AutoClean
+  0x0001    1  Standby
+  0x0002    2  Standby
+  0x0016   22  BackCharging
+  0x0004    4  Hibernating
+  0x001e   30  PileCharging
+  0x001f   31  DirCharging
+  0x0003    3  Malfunction
+  0x0015   21  DirectionControl
+  0x0014   20  PlanningLocation
+  0x000d   13  PlanningRect
+  0x0032   50  LocationAlarm
+  0x000f   15  SelectClean
+  0x0046   70  CleanDone
+
+## robot_pause_status @ 0x2ba44 (17 entries)
+  0x000a   10  EdgeClean
+  0x000e   14  SpotClean
+  0x000c   12  RoomDetect
+  0x000b   11  AutoClean
+  0x0001    1  Pause
+  0x0002    2  Pause
+  0x0016   22  BackCharging
+  0x0004    4  Hibernating
+  0x001e   30  PileCharging
+  0x001f   31  DirCharging
+  0x0003    3  Malfunction
+  0x0015   21  DirectionControl
+  0x0014   20  PlanningLocation
+  0x000d   13  PlanningRect
+  0x0032   50  LocationAlarm
+  0x000f   15  SelectClean
+  0x0046   70  CleanDone
+
+## error_info @ 0x2bacc (21 entries)
+  0x0001    1  LeftWheelSuspend
+  0x0003    3  RightWheelSuspend
+  0x0004    4  LeftWheelWinded
+  0x0005    5  RightWheelWinded
+  0x0002    2  RollingBrushWinded
+  0x0007    7  SideBrushWinded
+  0x0009    9  AbnormalCollisionSwitch
+  0x000c   12  AbnormalAntiFallingFunction
+  0x000a   10  NoDustBox
+  0x000f   15  VacuumMotorTangled
+  0x0010   16  OperatingCurrentOverrun
+  0x0011   17  BottomNotOpenedWhenCharging
+  0x0013   19  RobotStuck
+  0x0014   20  RobotBeTrapped
+  0x0015   21  LaserHeadCoverStuck
+  0x0016   22  AbnormalLaserHead
+  0x0017   23  WallSensorBlocked
+  0x0018   24  VirtualWallForbiddenZoneSettingError
+  0x0019   25  ChargingError
+  0x000b   11  NoWaterBox
+  0x001a   26  WheelSuspendInMidair
+
+## factory_test_item @ 0x2bb74 (27 entries)
+  0x0001    1  VoltageCalibration
+  0x0002    2  GroundInspection_Left
+  0x0003    3  GroundInspection_Front
+  0x0004    4  GroundInspection_Right
+  0x0005    5  WallInspection_Left
+  0x0006    6  WallInspection_LeftMiddle
+  0x0007    7  WallInspection_Front
+  0x0008    8  WallInspection_RightMiddle
+  0x0009    9  WallInspection_Right
+  0x000a   10  TOF
+  0x000b   11  LeftWheel_Corotation
+  0x000c   12  LeftWheel_Reversal
+  0x000d   13  RightWheel_Corotation
+  0x000e   14  RightWheel_Reversal
+  0x000f   15  SideBrush
+  0x0010   16  Main_SideBrush
+  0x0011   17  Infrared_Receiver
+  0x0012   18  CollisionBar
+  0x0013   19  DirCharge
+  0x0014   20  PileCharge
+  0x0015   21  LaserHead
+  0x0016   22  CoverBump
+  0x0017   23  Fan
+  0x0018   24  DustBox
+  0x0019   25  WaterTank
+  0x001a   26  Geomagnetism
+  0x001b   27  LightFlow
+
+## factory_test_result @ 0x2bc4c (3 entries)
+  0x0000    0  NO
+  0x0001    1  OK
+  0x0002    2  NG
+
+## manual_control (WorkStatus cmd) @ 0x2bc64 (5 entries)
+  0x0000    0  MoveFront
+  0x0001    1  MoveLeft
+  0x0002    2  MoveRight
+  0x0003    3  MoveBack
+  0x0004    4  MoveStop
+
+## clean_mode (WorkStatus cmd) @ 0x2bc8c (7 entries)
+  0x0000    0  EdgeClean
+  0x0001    1  SpotClean
+  0x0002    2  AutoClean
+  0x0003    3  BackCharging
+  0x0004    4  PlanningRect
+  0x0000    0  Pause
+  0x000c   12  ContinueClean
+
+## start_pause (WorkStatus cmd) @ 0x2bcc4 (1 entries)
+  0x0000    0  Standby
+
+## fan (FanStatus) @ 0x2bccc (5 entries)
+  0x0000    0  Normal
+  0x0001    1  Strong
+  0x0002    2  Quiet
+  0x000a   10  Pause
+  0x000b   11  None
+
+## water (WaterLevel) @ 0x2bcf4 (6 entries)
+  0x0002    2  Low
+  0x0000    0  Default
+  0x0001    1  High
+  0x0003    3  Max
+  0x000a   10  Pause
+  0x000b   11  None
+
+## recv dispatch (wifi app -> server, wifi_app_msg_parse) @ 0x2c1ac
+  type 0x0001 (  1) -> 0x2140c parse_work_status
+  type 0x0002 (  2) -> 0x21354 parse_wifi_status
+  type 0x0003 (  3) -> 0x21f40 parse_upgrade
+  type 0x0005 (  5) -> 0x220bc parse_msg5_ignored
+  type 0x0006 (  6) -> 0x1ec54 parse_msg6_ignored
+  type 0x0007 (  7) -> 0x1ec58 parse_log_request
+  type 0x0008 (  8) -> 0x21ef8 parse_device_info_request
+  type 0x0004 (  4) -> 0x21074 parse_settings
+  type 0x0009 (  9) -> 0x20dec parse_map_cmd
+  type 0x000a ( 10) -> 0x20d54 parse_factory_test
+  type 0x000b ( 11) -> 0x20458 parse_zone_cmd
+  type 0x000d ( 13) -> 0x20368 parse_debug_cmd
+  type 0x000e ( 14) -> 0x201c4 parse_clean_policy
+
+## map-frame type -> send type (recv_data table @ 0x28621): [15, 3, 241, 243, 247]
+
+## send dispatch (server -> wifi app, wifi_app_msg_send) @ 0x2d1f0
+  type 0x0004 (  4) -> 0x22c80 send_device_info
+  type 0x0007 (  7) -> 0x22be0 send_wifi_config
+  type 0x0006 (  6) -> 0x230a4 send_robot_state
+  type 0x00f7 (247) -> 0x23ff8 send_trajectory_path
+  type 0x000f ( 15) -> 0x22750 send_map_data
+  type 0x00f3 (243) -> 0x22574 send_save_path
+  type 0x000b ( 11) -> 0x224e0 send_installation_progress
+  type 0x00f4 (244) -> 0x22448 send_voice_config
+  type 0x00f5 (245) -> 0x22388 send_voice_pack_flag
+  type 0x00f6 (246) -> 0x22e50 send_log_file
+  type 0x0024 ( 36) -> 0x223d8 send_factory_test_result
+  type 0x00f8 (248) -> 0x226bc send_log_file_typed
+

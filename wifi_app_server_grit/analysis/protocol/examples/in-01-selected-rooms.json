@@ -1,0 +1,13 @@
+{
+  "ProtocolVersion": "1.0",
+  "selected_zone": [
+    {
+      "room_id": 3,
+      "times": 1
+    },
+    {
+      "room_id": 5,
+      "times": 2
+    }
+  ]
+}

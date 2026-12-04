@@ -1,0 +1,18 @@
+{
+  "ProtocolVersion": "1.0",
+  "cmd": "zone_split",
+  "data": [
+    {
+      "room_id": 2,
+      "split_line_x": [
+        40,
+        40
+      ],
+      "split_line_y": [
+        -10,
+        -60
+      ]
+    }
+  ],
+  "extend": {}
+}

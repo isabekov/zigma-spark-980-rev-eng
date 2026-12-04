@@ -1,0 +1,16 @@
+// robot_start_remote_control / robot_remote_control_tick (hand-fixed override).
+digraph remote_control {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.4, ranksep=0.9,
+         label="Remote control (WorkStatus Move*): a timer repeats AA 02 21 dir", labelloc=t, fontsize=15];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=8.5];
+  off [label="inactive\ntimer = NULL", fillcolor="#e2e8f0"];
+  on  [label="active\nsend 02 21 dir each tick", fillcolor="#bbf7d0"];
+  rep [label="no new command\nrepeat last dir,\nidle_ticks++", fillcolor="#fde68a"];
+  off -> on  [label="Move{Front,Left,Right,Back}\n(not moving, or state 21)"];
+  on -> rep  [label="tick, no new cmd"];
+  rep -> on  [label="new Move*"];
+  rep -> rep [label="tick (≤ 20)"];
+  rep -> off [label="> 20 idle ticks\n\"remote control timeout\""];
+  on -> off  [label="MoveStop (dir 4)\n\"remote control stop\""];
+}

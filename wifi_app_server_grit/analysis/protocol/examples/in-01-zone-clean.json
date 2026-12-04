@@ -1,0 +1,16 @@
+{
+  "ProtocolVersion": "1.0",
+  "WorkStatus": "PlanningRect",
+  "planning_rect_x": [
+    10,
+    40,
+    40,
+    10
+  ],
+  "planning_rect_y": [
+    -20,
+    -20,
+    -50,
+    -50
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "ProtocolVersion": "1.0",
+  "VoiceSwitch": "On",
+  "Volume": 60,
+  "SetYMopMode": true,
+  "UndisturbMode": false,
+  "over_ridge": true,
+  "cliff_detect": "enable",
+  "zone_policy_enable": false
+}

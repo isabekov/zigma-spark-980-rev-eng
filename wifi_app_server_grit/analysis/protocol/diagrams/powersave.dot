@@ -1,0 +1,16 @@
+// Power save, driven by the powersave byte (p[9]) of MCU status cmd 0x06 and state 4.
+digraph powersave {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.4, ranksep=0.9,
+         label="Power save (recv_packet, cmd 0x06): MCU powersave level 0..3 while state = 4 Hibernating", labelloc=t, fontsize=15];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=8.5];
+  p0 [label="0 awake", fillcolor="#bbf7d0"];
+  p2 [label="2 light sleep\nS00voice stopped\nCPU power-save", fillcolor="#fde68a"];
+  p3 [label="3 deep sleep\nvoice, daemon, ygclient,\nwpa_supplicant, udhcpc, hostapd,\nnetwork, wifi stopped; CPU power-save", fillcolor="#fecaca"];
+  p0 -> p2 [label="state 4, ps 2\nhoslam mtype 8"];
+  p0 -> p3 [label="state 4, ps 3\nhoslam mtype 8"];
+  p2 -> p3 [label="ps 3"];
+  p2 -> p0 [label="state ≠ 4\ncpu_power_save_exit, S00voice start"];
+  p3 -> p0 [label="state ≠ 4\nrestart voice, wifi, network,\nygclient, daemon"];
+  w [label="msgq 1 message while CPU in power-save:\nexit power-save, 30 s wakeup timer\nhoslam mtype 9 (wakeup) → reply 9\nhoslam mtype 0xb → enter power-save", shape=note, fillcolor="#ede9fe"];
+}
