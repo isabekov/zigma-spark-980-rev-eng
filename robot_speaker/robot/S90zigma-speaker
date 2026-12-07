@@ -1,0 +1,25 @@
+#!/bin/sh
+# zigma-speakerd: play PCM streamed from a PC over UDP port 5061 on the speaker.
+# Started by /etc/init.d/S70user at boot. Installed by robot_speaker/install.sh.
+DAEMON=/root/bin/zigma-speakerd
+OPTS=""
+LOG=/tmp/zigma-speakerd.log
+
+case "$1" in
+  start)
+    [ -x "$DAEMON" ] || exit 0
+    killall -0 zigma-speakerd 2>/dev/null && exit 0
+    "$DAEMON" -d $OPTS >>"$LOG" 2>&1
+    ;;
+  stop)
+    killall zigma-speakerd 2>/dev/null
+    ;;
+  restart|reload)
+    "$0" stop
+    sleep 1
+    "$0" start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 2
+esac

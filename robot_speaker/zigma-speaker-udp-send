@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Send raw S16LE 48 kHz stereo PCM from stdin to zigma-speakerd over UDP.
+
+usage: parec ... --raw | zigma-speaker-udp-send HOST [PORT] [FRAMES_PER_PACKET]
+
+Each packet is "ZSP1", a little-endian u32 sequence number, a u32 0, and the
+samples. 240 frames (5 ms, 972 bytes) keep a packet inside one Ethernet frame.
+More than 100 ms arriving at once is a backlog and is skipped.
+"""
+import socket
+import struct
+import sys
+
+host = sys.argv[1]
+port = int(sys.argv[2]) if len(sys.argv) > 2 else 5061
+frames = int(sys.argv[3]) if len(sys.argv) > 3 else 240
+chunk = frames * 4
+
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.setsockopt(socket.IPPROTO_IP, socket.IP_TOS, 0xB8)   # DSCP EF: Wi-Fi voice queue
+dest = (socket.gethostbyname(host), port)
+src = sys.stdin.buffer
+seq = 0
+buf = b""
+while True:
+    data = src.read1(65536)
+    if not data:
+        break
+    buf += data
+    # parec delivers one PipeWire cycle (5-43 ms) at a time. Over 100 ms at once
+    # is a backlog (stream start, a stall on this host): skip it, keeping the
+    # newest 2 packets, rather than making the robot play it late.
+    if len(buf) > 20 * chunk:
+        buf = buf[len(buf) - len(buf) % chunk - 2 * chunk:]
+    while len(buf) >= chunk:
+        try:
+            sock.sendto(struct.pack("<4sII", b"ZSP1", seq, 0) + buf[:chunk], dest)
+        except OSError:
+            pass                    # network down: drop, the stream keeps its pace
+        buf = buf[chunk:]
+        seq = (seq + 1) & 0xFFFFFFFF

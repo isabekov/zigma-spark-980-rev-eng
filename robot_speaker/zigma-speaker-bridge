@@ -2,9 +2,14 @@
 # zigma-speaker-bridge: play the "Zigma Spark 980" PipeWire sink on the robot.
 #
 # While at least one uncorked stream plays into the sink, its monitor is
-# captured as raw 48 kHz S16_LE stereo and piped over SSH into tinyplay on the
-# robot (card 0, the AM580 codec). After IDLE_SECS without such a stream the
-# connection is dropped, which frees the robot's PCM for its own voice prompts.
+# captured as raw 48 kHz S16_LE stereo and sent to the robot (card 0, the AM580
+# codec) by one of two transports:
+#   udp (default): 5 ms UDP packets to zigma-speakerd on the robot (port 5061),
+#                  which keeps the delay near 60 ms;
+#   ssh:           piped over SSH into tinyplay; needs nothing on the robot,
+#                  but the delay is about 1 s.
+# After IDLE_SECS without such a stream the sending stops, which frees the
+# robot's PCM for its own voice prompts.
 #
 # Settings come from ~/.config/zigma-speaker/robot.env (see robot.env.example).
 
@@ -17,7 +22,10 @@ ROBOT_HOST=${ROBOT_HOST:?set ROBOT_HOST in $conf}
 ROBOT_KEY=${ROBOT_KEY:-$HOME/.ssh/zigma}
 SINK=${SINK:-zigma_spark_980}
 IDLE_SECS=${IDLE_SECS:-3}
-# Robot ALSA buffer: PERIOD_COUNT x PERIOD_SIZE frames (8 x 1024 = 170 ms).
+TRANSPORT=${TRANSPORT:-udp}
+UDP_PORT=${UDP_PORT:-5061}
+sender=$(dirname "$(readlink -f "$0")")/zigma-speaker-udp-send
+# ssh transport only. Robot ALSA buffer: PERIOD_COUNT x PERIOD_SIZE frames (8 x 1024 = 170 ms).
 PERIOD_SIZE=${PERIOD_SIZE:-1024}
 PERIOD_COUNT=${PERIOD_COUNT:-8}
 # Audio amplifier enable GPIO, pulsed like wifi_app_server_grit's voice_audio_enable.
@@ -71,14 +79,22 @@ sink_active() {
 stream_pid=""
 
 start_stream() {
-    log "streaming $SINK to $ROBOT_HOST"
+    log "streaming $SINK to $ROBOT_HOST over $TRANSPORT"
     # setsid: the pipeline gets its own process group, so stop_stream can end
-    # parec and ssh together.
-    setsid bash -c '
-        parec -d "$1.monitor" --raw --format=s16le --rate=48000 --channels=2 \
-              --latency-msec=20 --client-name="Zigma Spark 980 bridge" \
-          | ssh "${@:3}" root@"$2" "$0"
-    ' "$remote_cmd" "$SINK" "$ROBOT_HOST" "${ssh_opts[@]}" &
+    # parec and the sender together.
+    if [[ $TRANSPORT == udp ]]; then
+        setsid bash -c '
+            parec -d "$0.monitor" --raw --format=s16le --rate=48000 --channels=2 \
+                  --latency-msec=10 --client-name="Zigma Spark 980 bridge" \
+              | "$1" "$2" "$3"
+        ' "$SINK" "$sender" "$ROBOT_HOST" "$UDP_PORT" &
+    else
+        setsid bash -c '
+            parec -d "$1.monitor" --raw --format=s16le --rate=48000 --channels=2 \
+                  --latency-msec=20 --client-name="Zigma Spark 980 bridge" \
+              | ssh "${@:3}" root@"$2" "$0"
+        ' "$remote_cmd" "$SINK" "$ROBOT_HOST" "${ssh_opts[@]}" &
+    fi
     stream_pid=$!
 }
 
@@ -90,7 +106,7 @@ stop_stream() {
     stream_pid=""
 }
 
-trap 'stop_stream; ssh "${ssh_opts[@]}" -O exit root@"$ROBOT_HOST" 2>/dev/null; exit 0' INT TERM
+trap 'stop_stream; [[ $TRANSPORT == ssh ]] && ssh "${ssh_opts[@]}" -O exit root@"$ROBOT_HOST" 2>/dev/null; exit 0' INT TERM
 
 idle_since=0
 while :; do
