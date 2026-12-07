@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# zigma-speaker-bridge: play the "Zigma Spark 980" PipeWire sink on the robot.
+#
+# While at least one uncorked stream plays into the sink, its monitor is
+# captured as raw 48 kHz S16_LE stereo and piped over SSH into tinyplay on the
+# robot (card 0, the AM580 codec). After IDLE_SECS without such a stream the
+# connection is dropped, which frees the robot's PCM for its own voice prompts.
+#
+# Settings come from ~/.config/zigma-speaker/robot.env (see robot.env.example).
+
+set -u
+
+conf=${XDG_CONFIG_HOME:-$HOME/.config}/zigma-speaker/robot.env
+[[ -r $conf ]] && . "$conf"
+
+ROBOT_HOST=${ROBOT_HOST:?set ROBOT_HOST in $conf}
+ROBOT_KEY=${ROBOT_KEY:-$HOME/.ssh/zigma}
+SINK=${SINK:-zigma_spark_980}
+IDLE_SECS=${IDLE_SECS:-3}
+# Robot ALSA buffer: PERIOD_COUNT x PERIOD_SIZE frames (8 x 1024 = 170 ms).
+PERIOD_SIZE=${PERIOD_SIZE:-1024}
+PERIOD_COUNT=${PERIOD_COUNT:-8}
+# Audio amplifier enable GPIO, pulsed like wifi_app_server_grit's voice_audio_enable.
+PA_GPIO=${PA_GPIO:-35}
+
+log() { printf '%s\n' "$*" >&2; }
+
+ssh_opts=(
+    -i "$ROBOT_KEY" -o BatchMode=yes -o ConnectTimeout=5
+    -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o IPQoS=lowdelay
+    -o ControlMaster=auto -o ControlPersist=10m
+    -o "ControlPath=${XDG_RUNTIME_DIR:-/tmp}/zigma-speaker-%C"
+)
+
+# Runs on the robot (BusyBox sh). Replaces any stale stream left by an earlier
+# connection, switches the amplifier and the headphone output on, then plays
+# raw PCM from stdin until the host closes the connection.
+remote_cmd=$(cat <<EOF
+pidf=/tmp/zigma-speaker.pid
+if [ -f \$pidf ]; then
+    old=\$(cat \$pidf)
+    if grep -q tinyplay /proc/\$old/cmdline 2>/dev/null; then
+        kill \$old
+        n=0; while [ -d /proc/\$old ] && [ \$n -lt 20 ]; do usleep 100000; n=\$((n+1)); done
+    fi
+fi
+echo \$\$ > \$pidf
+if [ -e /sys/class/gpio/gpio$PA_GPIO/value ]; then
+    echo 1 > /sys/class/gpio/gpio$PA_GPIO/value; usleep 20000
+    echo 0 > /sys/class/gpio/gpio$PA_GPIO/value
+fi
+tinymix set 2 1 >/dev/null
+exec tinyplay /proc/self/fd/0 -i raw -r 48000 -c 2 --period-size $PERIOD_SIZE --period-count $PERIOD_COUNT
+EOF
+)
+
+sink_index() { pactl list short sinks | awk -v n="$SINK" '$2 == n { print $1; exit }'; }
+
+# True if any stream that is not paused (corked) plays into the sink.
+sink_active() {
+    local idx
+    idx=$(sink_index) || return 1
+    [[ -n $idx ]] || return 1
+    LC_ALL=C pactl list sink-inputs | awk -v idx="$idx" '
+        /^Sink Input #/ { sink = ""; corked = "" }
+        $1 == "Sink:"   { sink = $2 }
+        $1 == "Corked:" { corked = $2; if (sink == idx && corked == "no") found = 1 }
+        END { exit !found }'
+}
+
+stream_pid=""
+
+start_stream() {
+    log "streaming $SINK to $ROBOT_HOST"
+    # setsid: the pipeline gets its own process group, so stop_stream can end
+    # parec and ssh together.
+    setsid bash -c '
+        parec -d "$1.monitor" --raw --format=s16le --rate=48000 --channels=2 \
+              --latency-msec=20 --client-name="Zigma Spark 980 bridge" \
+          | ssh "${@:3}" root@"$2" "$0"
+    ' "$remote_cmd" "$SINK" "$ROBOT_HOST" "${ssh_opts[@]}" &
+    stream_pid=$!
+}
+
+stop_stream() {
+    [[ -n $stream_pid ]] || return 0
+    log "stopping stream"
+    kill -TERM -- "-$stream_pid" 2>/dev/null
+    wait "$stream_pid" 2>/dev/null
+    stream_pid=""
+}
+
+trap 'stop_stream; ssh "${ssh_opts[@]}" -O exit root@"$ROBOT_HOST" 2>/dev/null; exit 0' INT TERM
+
+idle_since=0
+while :; do
+    now=$SECONDS
+    if sink_active; then
+        idle_since=$now
+        if [[ -n $stream_pid ]] && ! kill -0 "$stream_pid" 2>/dev/null; then
+            wait "$stream_pid" 2>/dev/null
+            log "stream ended unexpectedly (exit $?), retrying"
+            stream_pid=""
+            sleep 2
+        fi
+        [[ -z $stream_pid ]] && start_stream
+    elif [[ -n $stream_pid ]] && (( now - idle_since >= IDLE_SECS )); then
+        stop_stream
+    fi
+    sleep 0.5
+done

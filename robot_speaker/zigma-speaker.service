@@ -1,0 +1,12 @@
+[Unit]
+Description=Stream the "Zigma Spark 980" PipeWire sink to the robot's speaker
+After=pipewire.service pipewire-pulse.service wireplumber.service
+Wants=pipewire-pulse.service
+
+[Service]
+ExecStart=%h/.local/bin/zigma-speaker-bridge
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
