@@ -2,12 +2,9 @@
 # zigma-speaker-bridge: play the "Zigma Spark 980" PipeWire sink on the robot.
 #
 # While at least one uncorked stream plays into the sink, its monitor is
-# captured as raw 48 kHz S16_LE stereo and sent to the robot (card 0, the AM580
-# codec) by one of two transports:
-#   udp (default): 5 ms UDP packets to zigma-speakerd on the robot (port 5061),
-#                  which keeps the delay near 60 ms;
-#   ssh:           piped over SSH into tinyplay; needs nothing on the robot,
-#                  but the delay is about 1 s.
+# captured as raw 48 kHz S16_LE stereo and sent in 5 ms UDP packets to
+# zigma-speakerd on the robot (port 5061), which plays it on card 0 (the AM580
+# codec) and keeps the delay near 60 ms.
 # After IDLE_SECS without such a stream the sending stops, which frees the
 # robot's PCM for its own voice prompts.
 #
@@ -19,48 +16,12 @@ conf=${XDG_CONFIG_HOME:-$HOME/.config}/zigma-speaker/robot.env
 [[ -r $conf ]] && . "$conf"
 
 ROBOT_HOST=${ROBOT_HOST:?set ROBOT_HOST in $conf}
-ROBOT_KEY=${ROBOT_KEY:-$HOME/.ssh/zigma}
 SINK=${SINK:-zigma_spark_980}
 IDLE_SECS=${IDLE_SECS:-3}
-TRANSPORT=${TRANSPORT:-udp}
 UDP_PORT=${UDP_PORT:-5061}
 sender=$(dirname "$(readlink -f "$0")")/zigma-speaker-udp-send
-# ssh transport only. Robot ALSA buffer: PERIOD_COUNT x PERIOD_SIZE frames (8 x 1024 = 170 ms).
-PERIOD_SIZE=${PERIOD_SIZE:-1024}
-PERIOD_COUNT=${PERIOD_COUNT:-8}
-# Audio amplifier enable GPIO, pulsed like wifi_app_server_grit's voice_audio_enable.
-PA_GPIO=${PA_GPIO:-35}
 
 log() { printf '%s\n' "$*" >&2; }
-
-ssh_opts=(
-    -i "$ROBOT_KEY" -o BatchMode=yes -o ConnectTimeout=5
-    -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o IPQoS=lowdelay
-    -o ControlMaster=auto -o ControlPersist=10m
-    -o "ControlPath=${XDG_RUNTIME_DIR:-/tmp}/zigma-speaker-%C"
-)
-
-# Runs on the robot (BusyBox sh). Replaces any stale stream left by an earlier
-# connection, switches the amplifier and the headphone output on, then plays
-# raw PCM from stdin until the host closes the connection.
-remote_cmd=$(cat <<EOF
-pidf=/tmp/zigma-speaker.pid
-if [ -f \$pidf ]; then
-    old=\$(cat \$pidf)
-    if grep -q tinyplay /proc/\$old/cmdline 2>/dev/null; then
-        kill \$old
-        n=0; while [ -d /proc/\$old ] && [ \$n -lt 20 ]; do usleep 100000; n=\$((n+1)); done
-    fi
-fi
-echo \$\$ > \$pidf
-if [ -e /sys/class/gpio/gpio$PA_GPIO/value ]; then
-    echo 1 > /sys/class/gpio/gpio$PA_GPIO/value; usleep 20000
-    echo 0 > /sys/class/gpio/gpio$PA_GPIO/value
-fi
-tinymix set 2 1 >/dev/null
-exec tinyplay /proc/self/fd/0 -i raw -r 48000 -c 2 --period-size $PERIOD_SIZE --period-count $PERIOD_COUNT
-EOF
-)
 
 sink_index() { pactl list short sinks | awk -v n="$SINK" '$2 == n { print $1; exit }'; }
 
@@ -79,22 +40,14 @@ sink_active() {
 stream_pid=""
 
 start_stream() {
-    log "streaming $SINK to $ROBOT_HOST over $TRANSPORT"
+    log "streaming $SINK to $ROBOT_HOST over udp/$UDP_PORT"
     # setsid: the pipeline gets its own process group, so stop_stream can end
     # parec and the sender together.
-    if [[ $TRANSPORT == udp ]]; then
-        setsid bash -c '
-            parec -d "$0.monitor" --raw --format=s16le --rate=48000 --channels=2 \
-                  --latency-msec=10 --client-name="Zigma Spark 980 bridge" \
-              | "$1" "$2" "$3"
-        ' "$SINK" "$sender" "$ROBOT_HOST" "$UDP_PORT" &
-    else
-        setsid bash -c '
-            parec -d "$1.monitor" --raw --format=s16le --rate=48000 --channels=2 \
-                  --latency-msec=20 --client-name="Zigma Spark 980 bridge" \
-              | ssh "${@:3}" root@"$2" "$0"
-        ' "$remote_cmd" "$SINK" "$ROBOT_HOST" "${ssh_opts[@]}" &
-    fi
+    setsid bash -c '
+        parec -d "$0.monitor" --raw --format=s16le --rate=48000 --channels=2 \
+              --latency-msec=10 --client-name="Zigma Spark 980 bridge" \
+          | "$1" "$2" "$3"
+    ' "$SINK" "$sender" "$ROBOT_HOST" "$UDP_PORT" &
     stream_pid=$!
 }
 
@@ -106,7 +59,7 @@ stop_stream() {
     stream_pid=""
 }
 
-trap 'stop_stream; [[ $TRANSPORT == ssh ]] && ssh "${ssh_opts[@]}" -O exit root@"$ROBOT_HOST" 2>/dev/null; exit 0' INT TERM
+trap 'stop_stream; exit 0' INT TERM
 
 idle_since=0
 while :; do

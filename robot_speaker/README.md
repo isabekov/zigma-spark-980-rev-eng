@@ -9,10 +9,11 @@ app ──▶ PipeWire null sink "zigma_spark_980" ──monitor──▶ parec 
     ──▶ /dev/snd/pcmC0D0p, card 0 "AM580 Audio Codec" ──▶ speaker
 ```
 
-There are two transports. **UDP** (the default) uses a small daemon on the robot and plays
-about **0.1 s** after the application. **SSH** pipes the audio into `tinyplay` over SSH and
-needs nothing on the robot, but plays about **0.95 s** late (measured with the laptop
-microphone, see [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md#10-udp-transport)).
+Audio goes over **UDP** only, to a small daemon on the robot, and plays about **0.1 s** after
+the application (measured with the laptop microphone, see
+[IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md#10-udp-transport)). An earlier SSH transport
+(`tinyplay` over SSH, about 0.95 s late) has been removed. SSH is only used by `install.sh` to
+put the daemon on the robot.
 
 | File | Installed to | Purpose |
 |---|---|---|
@@ -20,19 +21,18 @@ microphone, see [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md#10-udp-transpo
 | `zigma-speaker-bridge` | `~/.local/bin/` | sends the sink to the robot while something plays |
 | `zigma-speaker-udp-send` | `~/.local/bin/` | packs raw PCM from stdin into UDP packets |
 | `zigma-speaker.service` | `~/.config/systemd/user/` | runs the bridge at login |
-| `robot.env.example` | `~/.config/zigma-speaker/robot.env` | robot address, SSH key, transport |
+| `robot.env.example` | `~/.config/zigma-speaker/robot.env` | robot address (optional: UDP port, idle time) |
 | `robot/zigma-speakerd.c`, `robot/Makefile` | built to `robot/zigma-speakerd` → robot `/root/bin/` | the UDP player daemon (static ARM binary, 65 KB) |
 | `robot/S90zigma-speaker` | robot `/root/etc/init.d/` | starts the daemon at boot |
 
 ## Install
 
-Requires Zigma Free's SSH access to the robot. Building the daemon needs the Zigma Free musl
+Requires Zigma Free's SSH access to the robot (for installing the daemon only). Building the daemon needs the Zigma Free musl
 toolchain (`make -C robot`, see `robot/Makefile`). `install.sh` runs it if the binary is
 missing.
 
 ```sh
-./install.sh 192.168.0.79 ~/Zigma/<install-folder>/zigma_key          # UDP (default)
-./install.sh 192.168.0.79 ~/Zigma/<install-folder>/zigma_key ssh      # SSH only, nothing on the robot
+./install.sh 192.168.0.79 ~/Zigma/<install-folder>/zigma_key
 ./install.sh --uninstall [192.168.0.79 KEY]   # with the robot: also remove the daemon there
 ```
 
@@ -46,7 +46,7 @@ robot.
 - **On demand.** The bridge polls `pactl` twice a second. It starts sending when an unpaused
   stream plays into the sink, and stops 3 s (`IDLE_SECS`) after the last one stops or is
   paused.
-- **zigma-speakerd** (UDP) opens the codec when packets arrive and closes it 1 s after they
+- **zigma-speakerd** opens the codec when packets arrive and closes it 1 s after they
   stop. It writes to the ALSA kernel interface itself and reads how much audio is queued:
   - it keeps a 40 ms safety margin at the worst moment of each second, and drops the excess;
   - it widens the margin by 10 ms after each underrun;

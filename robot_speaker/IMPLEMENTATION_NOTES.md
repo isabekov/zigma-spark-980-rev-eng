@@ -5,8 +5,9 @@ what was examined on the robot, the tests run, the design decisions, what was in
 computer, and how the result was verified. The user-facing summary is in
 [README.md](README.md).
 
-Sections 1–9 describe the first version, which streams over SSH into `tinyplay`. It is still
-available as `TRANSPORT=ssh`. Section 10 describes the UDP transport that replaced it as the
+Sections 1–9 describe the first version, which streamed over SSH into `tinyplay`. That
+transport has since been removed (section 11); the bridge now sends over UDP only, and SSH is
+used only by `install.sh`. Section 10 describes the UDP transport that replaced it as the
 default: how the ~1 s delay of the SSH version was measured with the laptop microphone, where
 the delay came from, and the `zigma-speakerd` daemon on the robot.
 
@@ -46,8 +47,8 @@ first, SSH-based version.
   - It starts at boot from `/root/etc/init.d/S90zigma-speaker`.
 - **On the computer:**
   - the PipeWire null sink, now running in **5 ms** cycles (`node.force-quantum = 256`);
-  - a bridge service that starts and stops the stream with playback (`TRANSPORT=udp`, or `ssh`
-    for the original version);
+  - a bridge service that starts and stops the stream with playback (UDP only; the original
+    SSH transport was removed, section 11);
   - `zigma-speaker-udp-send`, which cuts the audio into **5 ms** UDP packets.
 
 **Remaining issues** (sections 8 and 10.8):
@@ -192,13 +193,13 @@ All in `robot_speaker/` of this repository:
 | File | Installed to | Content |
 |---|---|---|
 | `50-zigma-spark-980-sink.conf` | `~/.config/pipewire/pipewire.conf.d/` | `context.objects` entry: `adapter` with `support.null-audio-sink`, `node.name = zigma_spark_980`, `node.description = "Zigma Spark 980 (robot speaker)"`, `media.class = Audio/Sink`, `audio.rate = 48000`, `audio.position = [FL FR]`, `node.force-quantum = 256` (added for UDP, section 10.5), `monitor.channel-volumes = true`, `object.linger = true` |
-| `zigma-speaker-bridge` | `~/.local/bin/` (0755) | bash: loads `robot.env`, polls `pactl`, starts and stops the `parec \| zigma-speaker-udp-send` (UDP) or `parec \| ssh \| tinyplay` (SSH, section 4) pipeline |
+| `zigma-speaker-bridge` | `~/.local/bin/` (0755) | bash: loads `robot.env`, polls `pactl`, starts and stops the `parec \| zigma-speaker-udp-send` pipeline |
 | `zigma-speaker-udp-send` | `~/.local/bin/` (0755) | Python: packs raw PCM from stdin into UDP packets (section 10.3) and skips backlogs of more than 100 ms |
 | `zigma-speaker.service` | `~/.config/systemd/user/` | `ExecStart=%h/.local/bin/zigma-speaker-bridge`, `Restart=on-failure`, `RestartSec=5`, ordered after `pipewire`, `pipewire-pulse` and `wireplumber`, `WantedBy=default.target` |
-| `robot.env.example` | template for `~/.config/zigma-speaker/robot.env` | `ROBOT_HOST`, `ROBOT_KEY`, `TRANSPORT`, optional `UDP_PORT`, `IDLE_SECS`, `PERIOD_SIZE`, `PERIOD_COUNT` (and `SINK`, `PA_GPIO`, read by the bridge) |
+| `robot.env.example` | template for `~/.config/zigma-speaker/robot.env` | `ROBOT_HOST`, optional `UDP_PORT`, `IDLE_SECS` (and `SINK`, read by the bridge) |
 | `robot/zigma-speakerd.c`, `robot/Makefile` | built to `robot/zigma-speakerd` (ignored by git) → robot `/root/bin/zigma-speakerd` | the UDP player daemon (section 10.4) |
 | `robot/S90zigma-speaker` | robot `/root/etc/init.d/` | starts the daemon at boot, logging to `/tmp/zigma-speakerd.log` |
-| `install.sh` | — | `./install.sh ROBOT_IP KEY [udp\|ssh]` checks over SSH that `tinyplay` exists. For `udp` (default) it builds the daemon if needed, installs it and the boot script on the robot, and starts it. It then installs the host files, writes `robot.env`, restarts PipeWire, and enables and starts the service. `./install.sh --uninstall [ROBOT_IP KEY]` disables the service, removes the host files and restarts PipeWire (it keeps `robot.env`); with the robot address and key it also removes the daemon from the robot. |
+| `install.sh` | — | `./install.sh ROBOT_IP KEY` checks over SSH that `tinymix` exists, builds the daemon if needed, installs it and the boot script on the robot, and starts it. It then installs the host files, writes `robot.env`, restarts PipeWire, and enables and starts the service. `./install.sh --uninstall [ROBOT_IP KEY]` disables the service, removes the host files and restarts PipeWire (it keeps `robot.env`); with the robot address and key it also removes the daemon from the robot. |
 | `README.md` | — | usage and behaviour |
 | `IMPLEMENTATION_NOTES.md` | — | this file |
 
@@ -207,14 +208,9 @@ Bridge settings (`robot.env` or environment):
 | Variable | Default | Meaning |
 |---|---|---|
 | `ROBOT_HOST` | required | robot IP or hostname |
-| `ROBOT_KEY` | `~/.ssh/zigma` | SSH private key for `root@robot` |
-| `TRANSPORT` | `udp` | `udp` (zigma-speakerd) or `ssh` (tinyplay over SSH) |
 | `UDP_PORT` | `5061` | zigma-speakerd's port |
 | `SINK` | `zigma_spark_980` | PipeWire node name to forward |
 | `IDLE_SECS` | `3` | stop sending this long after the last active stream |
-| `PERIOD_SIZE` | `1024` | SSH only: robot ALSA period, in frames |
-| `PERIOD_COUNT` | `8` | SSH only: robot ALSA periods. Raise it if the sound stutters. |
-| `PA_GPIO` | `35` | SSH only: amplifier enable GPIO (zigma-speakerd has `-g`) |
 
 ## 6. Installation performed on this computer
 
@@ -285,7 +281,7 @@ pactl set-default-sink zigma_spark_980          # make the robot the default out
 paplay -d zigma_spark_980 file.wav              # one-off test
 journalctl --user -u zigma-speaker -f           # bridge log
 systemctl --user restart zigma-speaker          # after editing robot.env
-ssh -i KEY root@ROBOT 'ps | grep [t]inyplay; cat /proc/asound/card0/pcm0p/sub0/status'   # ssh transport
+ssh -i KEY root@ROBOT 'cat /proc/asound/card0/pcm0p/sub0/status'   # codec state while playing
 ssh -i KEY root@ROBOT 'cat /tmp/zigma-speakerd.log'                  # udp: daemon log
 ssh -i KEY root@ROBOT '/root/etc/init.d/S90zigma-speaker restart'    # udp: restart the daemon
 ssh -i KEY root@ROBOT '/root/etc/init.d/S90zigma-speaker stop; /root/bin/zigma-speakerd -v'   # udp: statistics every 10 s
@@ -295,9 +291,6 @@ ssh -i KEY root@ROBOT '/root/etc/init.d/S90zigma-speaker stop; /root/bin/zigma-s
 
 - **No sound, but the journal shows "streaming":** check `tinymix` controls 1 and 2 on the
   robot, and that the robot volume is not 0 in the app (`S00voice` `VOLUME`).
-- **Stutter:** set `PERIOD_COUNT=16` (340 ms) in `robot.env` and restart the service.
-- **"stream ended unexpectedly" repeating:** the SSH key or address is wrong, or the robot is
-  unreachable. Run the `ssh … true` command by hand to see the error.
 - **UDP: no sound, and the daemon log shows no "stream from":** check `ROBOT_HOST` in
   `robot.env`, that `zigma-speakerd` runs (`ps | grep zigma-speakerd`), and that
   `netstat -lnu` on the robot lists port 5061.
@@ -436,7 +429,7 @@ On the robot:
 - **`zigma-speaker-udp-send`** (Python, standard library only) reads `parec` output, cuts it
   into 240-frame packets, adds the header and sends them. If more than 100 ms arrives at once
   (a backlog: a stall on the computer, or a stream start), it keeps only the newest 10 ms.
-- **`zigma-speaker-bridge`** has `TRANSPORT=udp|ssh` and `UDP_PORT`. For UDP it runs
+- **`zigma-speaker-bridge`** has `UDP_PORT`. It runs
   `parec … --latency-msec=10 | zigma-speaker-udp-send HOST PORT` in its own process group.
 - **The sink config** now has `node.force-quantum = 256`. While it was missing, `parec`
   delivered about 40 ms every 42.7 ms (measured: median read 40 ms, interval 42.6 ms), whatever
@@ -486,7 +479,7 @@ Checked afterwards:
 
 - `ps` on the robot shows `/root/bin/zigma-speakerd -d`.
 - `netstat -lnu` shows `0.0.0.0:5061`.
-- The service journal shows `streaming zigma_spark_980 to 192.168.0.79 over udp` /
+- The service journal shows `streaming zigma_spark_980 to 192.168.0.79 over udp` (now `over udp/5061`) /
   `stopping stream` for each test.
 
 ### 10.8 Limitations of the UDP transport
@@ -511,3 +504,15 @@ Checked afterwards:
 - **Voice prompts.** The codec has one playback stream, so firmware prompts that come during
   playback are lost or delayed (section 8). The firmware's `killall -9 madplay tinyplay` no
   longer interrupts the stream.
+
+## 11. SSH transport removed
+
+On 2026-12-08 the SSH transport (sections 1–4: `parec | ssh | tinyplay`) was removed at the
+user's request; the robot speaker sink now uses only UDP to `zigma-speakerd`.
+
+- `zigma-speaker-bridge` lost `TRANSPORT`, `ROBOT_KEY`, the SSH options and control socket, the
+  remote `tinyplay` command, and its settings `PERIOD_SIZE`, `PERIOD_COUNT` and `PA_GPIO`
+  (the daemon pulses the amplifier itself, `-g`). It never opens an SSH connection.
+- `install.sh` takes no transport argument and always installs the daemon. It still uses SSH to
+  copy the daemon to the robot, and checks for `tinymix` (which the daemon runs) instead of
+  `tinyplay`. `robot.env` now holds only `ROBOT_HOST`; the key is passed on the command line.
