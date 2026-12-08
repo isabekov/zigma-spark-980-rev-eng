@@ -1,129 +1,257 @@
 # The robot as a Bluetooth (A2DP) speaker
 
-How hard is it to make the Zigma Spark 980 a Bluetooth speaker that phones and computers can
-connect to with A2DP? Short answer: **moderate. Expect about 1–3 days, mostly cross-building
-and putting the pieces together. The radio, the kernel and the speaker path already work; the
-missing part is the user-space Bluetooth stack.**
+Makes the Zigma Spark 980 show up as a Bluetooth speaker named **Zigma Spark 980**. Phones and
+computers pair with it without a PIN and play through the robot's speaker.
 
-This is a plan, not a tested setup. It is based on
-[../bluetooth/README.md](../bluetooth/README.md) (Bluetooth bring-up, discoverability),
-[../robot_speaker/README.md](../robot_speaker/README.md) and
-[../robot_speaker/IMPLEMENTATION_NOTES.md](../robot_speaker/IMPLEMENTATION_NOTES.md) (the
-speaker, `zigma-speakerd`), and [../spi_flash/README.md](../spi_flash/README.md) (flash
-layout). Points that are still guesses are marked as such.
+```
+phone ──A2DP (SBC)──▶ RTL8723DS (hci0) ──▶ bluetoothd + zigma-bt-agent (pairing)
+    ──▶ bluealsa (A2DP sink, decodes SBC) ──▶ bluealsa-cli open | zigma-bt-bridge
+    ──▶ 44.1 → 48 kHz, UDP 127.0.0.1:5061 (ZSP1) ──▶ zigma-speakerd ──▶ speaker
+```
 
-## What's already there
+**Status:** works. Installed on the robot on 2026-12-08; an Android phone paired without a PIN
+and played music through the robot's speaker (see [Tests done](#tests-done)). The design and
+the reasons behind it are in [PLAN.md](PLAN.md); everything that was done, measured and ran into
+trouble is in [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md).
 
-| Part | State |
+## What it is made of
+
+| Part | Where it comes from | What it does |
+|---|---|---|
+| `dbus-daemon` | Buildroot `dbus` 1.16.2 | the system bus BlueZ and bluez-alsa talk over |
+| `bluetoothd`, `bluetoothctl` | Buildroot `bluez5_utils` 5.86 | Bluetooth host stack: pairing, SDP, AVDTP |
+| `bluealsa`, `bluealsa-cli` | Buildroot `bluez-alsa` 4.3.1, with `sbc` 2.1 | A2DP sink endpoint, SBC decoder |
+| `zigma-bt-agent` | [src/zigma-bt-agent.c](src/zigma-bt-agent.c) | pairing agent for a device with no screen or keys |
+| `zigma-bt-bridge` | [src/zigma-bt-bridge.c](src/zigma-bt-bridge.c) | resamples to 48 kHz and sends to `zigma-speakerd` |
+| `bt-speaker.sh` | [robot/bt-speaker.sh](robot/bt-speaker.sh) | starts everything in order and keeps it running |
+| `S95bluetooth-speaker` | [robot/S95bluetooth-speaker](robot/S95bluetooth-speaker) | starts `bt-speaker.sh` at boot |
+| `main.conf`, `system.conf` | [robot/](robot/) | `bluetoothd` and D-Bus settings |
+
+**Size:** 8.9 MB unpacked (`bt/lib` 6.8 MB, mostly glib/gio and alsa-lib, which `bluealsa`
+links), 3.7 MB as `zigma-bt.tar.gz`. JFFS2 compresses about as well as gzip, so expect about
+4 MB of the 9.5 MB free on the `firmware` partition. `bluetoothctl` with readline and ncurses
+is about 1 MB of it; it can be left out if space gets short.
+
+The robot has no `bluetoothd`, D-Bus or alsa-lib, only the kernel's Bluetooth layer, so the
+stack comes with its own libraries and its own copy of musl's loader. Everything lives in one
+folder on the `firmware` partition, `/root/firmware/arobot/bt/`:
+
+```
+bt/bin/    programs and bt-speaker.sh
+bt/lib/    ld-musl-arm.so.1 and the shared libraries (glib, dbus, sbc, ...)
+bt/etc/    main.conf, system.conf, bt-speaker.conf (optional)
+bt/var/lib/bluetooth/   pairing keys, kept across reboots and updates
+```
+
+The programs' ELF interpreter and library path point into `bt/lib` (rewritten with `patchelf`
+when packaging), so they use nothing from the robot's `/lib` and don't affect the vendor
+software. `rm -rf /root/firmware/arobot/bt` removes all of it.
+
+### How the pieces fit
+
+- **Pairing.** `zigma-bt-agent` registers with `bluetoothd` as the default agent with the
+  capability `NoInputNoOutput`. Phones then pair with Secure Simple Pairing "just works": no PIN
+  to type, at most a "Pair?" question on the phone. Phones from before Bluetooth 2.1 are asked for
+  a PIN, which is `0000`. The agent lets paired devices use the audio services only (A2DP,
+  AVRCP) and marks them trusted, so they reconnect without asking.
+- **Keys survive a reboot.** `/var/lib/bluetooth` on the robot links to `/tmp`. `bt-speaker.sh`
+  sets `STATE_DIRECTORY`, which BlueZ 5.86 uses in place of `/var/lib/bluetooth`, to
+  `bt/var/lib/bluetooth` on flash. Keys are written only when a device pairs.
+- **Audio.** `bluealsa -p a2dp-sink` offers the A2DP sink (SBC) and decodes it. For each phone
+  that connects, `bt-speaker.sh` runs `bluealsa-cli open PCM | zigma-bt-bridge`. The bridge
+  converts the phone's 44.1 kHz to the 48 kHz that `zigma-speakerd` plays (cubic interpolation,
+  fixed point) and sends 5 ms `ZSP1` packets to `127.0.0.1:5061`. So `zigma-speakerd` stays the
+  only owner of the codec: it switches the amplifier on, keeps the delay short, and frees the
+  codec 1 s after the music stops, so the robot's voice prompts can play between songs.
+- **Wi-Fi setup restarts Bluetooth.** The vendor's `wifi_app_server_grit` runs `bt.sh stop` and
+  `bt.sh start` when the app sets up Wi-Fi. `bluetoothd` notices the adapter leave and come
+  back, and the agent makes it discoverable again. If `hci0` stays down for 30 s, the supervisor
+  in `bt-speaker.sh` runs `bt.sh stop` and `bt.sh start` itself. It also restarts any daemon that
+  exits.
+- **Bluetooth LE** is left on (`bluetoothd` in dual mode), so the vendor's Bluetooth LE Wi-Fi
+  setup should keep working. Not tested.
+
+## Build
+
+On a Debian or Ubuntu computer. Needs the Zigma Free toolchain
+(`armv5-eabi--musl--stable-2026.08-1`, the one [../robot_speaker/robot/Makefile](../robot_speaker/robot/Makefile)
+uses), about 5 GB of disk and 20–40 minutes the first time.
+
+```sh
+scripts/install-build-deps.sh   # apt packages Buildroot needs; checks the toolchain
+scripts/build.sh                # Buildroot, the two programs, out/zigma-bt.tar.gz
+```
+
+| Script | What it does |
 |---|---|
-| Radio | RTL8723DS, Bluetooth on `ttyS0` (H5 at 1500000 baud), enable pin GPIO 161. `bt.sh start` brings up `hci0`; classic (BR/EDR) inquiry finds devices; `hciconfig hci0 piscan` makes the robot discoverable. A2DP runs over classic Bluetooth. |
-| Kernel | `bluetooth.ko` (the core, including L2CAP) and Realtek's `hci_uart.ko`, built for the running 4.14.14 kernel. `hci_uart.ko` includes `rtk_btcoex`, which watches for A2DP links and tells the Wi-Fi driver (`rtw_btcoex_enable=2`) to share the radio. |
-| Speaker | `zigma-speakerd` plays raw 48 kHz S16LE stereo PCM from UDP port 5061 to `/dev/snd/pcmC0D0p`, handles the amplifier GPIO 35 and mixer control 2, and keeps the queued audio short. |
-| CPU, RAM | One Cortex-A7 core, 64 MB RAM, about 30 MB free while the robot runs. SBC decoding needs a few percent of the CPU. |
-| Storage | The `firmware` partition (`/dev/mtdblock5`, 20 MB JFFS2, mounted at `/root/firmware/arobot`) has about 9.5 MB free. |
+| [scripts/install-build-deps.sh](scripts/install-build-deps.sh) | installs the missing host packages with `apt-get` and checks the toolchain path |
+| [scripts/build.sh](scripts/build.sh) | downloads Buildroot 2026.08.2 to `build/` and checks its SHA-256, builds the [br2-external/configs/zigma_bt_defconfig](br2-external/configs/zigma_bt_defconfig) packages, compiles [src/](src/), then copies what the robot needs to `out/bt`, rewrites the ELF interpreter and library path, and packs `out/zigma-bt.tar.gz` |
+| [scripts/build.env](scripts/build.env) | versions and paths; `TOOLCHAIN=/elsewhere scripts/build.sh` overrides the toolchain |
+| [tests/test-bridge.sh](tests/test-bridge.sh) | tests `zigma-bt-bridge` on the computer: a 1 kHz tone in, checks the 48 kHz packets out (`tests/test-bridge.sh 44100`) |
 
-## What's missing
+`scripts/build.sh package` redoes only the last two steps (after a change in `src/` or
+`robot/`); `scripts/build.sh clean` deletes `build/` and `out/`.
 
-There is no `bluetoothd`, `dbus-daemon`, `bluetoothctl`, `btmgmt` or alsa-lib on the robot, only
-the kernel HCI layer and the old BlueZ command-line tools (`hciconfig`, `hcitool`, `hcidump`).
-So:
+## Install
 
-- **Pairing fails:** nothing answers the controller's PIN or link-key requests.
-- **No SDP record:** a phone looks for the Audio Sink service (UUID `0x110B`) before it connects.
-- **No A2DP:** nothing handles the AVDTP signalling (L2CAP PSM 25) or decodes SBC.
+Requires Zigma Free's SSH access and **`zigma-speakerd` from [../robot_speaker](../robot_speaker/README.md)
+on the robot** (`../robot_speaker/install.sh` installs it). Then:
 
-## Option 1 (recommended): BlueZ + bluez-alsa, built with Buildroot
+```sh
+./install.sh 192.168.0.79 ~/Zigma/<install-folder>/zigma_key
+./install.sh --uninstall 192.168.0.79 ~/Zigma/<install-folder>/zigma_key
+```
 
-Build with the Zigma Free Buildroot toolchain (`armv5-eabi--musl--stable-2026.08-1`, the one
-`robot_speaker/robot/Makefile` uses) and enable:
+Helpers, all `SCRIPT ROBOT_IP KEY`:
 
-- `dbus`
-- `bluez5_utils` (`bluetoothd`, `bluetoothctl`)
-- `bluez-alsa` with the A2DP sink, and `sbc`
-- optional: `fdk-aac` for AAC, `libopenaptx` for aptX
+| Script | What it does |
+|---|---|
+| [scripts/robot-check.sh](scripts/robot-check.sh) | read-only check before installing: tools, `zigma-speakerd`, free flash and memory, Bluetooth |
+| [scripts/robot-diag.sh](scripts/robot-diag.sh) | status, both logs, memory and CPU of the daemons |
+| [scripts/robot-update-script.sh](scripts/robot-update-script.sh) | replace only `bt-speaker.sh` (`--restart` to restart the stack) |
 
-These pull in glib, expat and alsa-lib.
+`install.sh` builds the tarball if `out/` is empty, checks the free space on the `firmware`
+partition, streams the files over SSH (Dropbear has no `scp`), keeps existing pairings, installs
+`/root/etc/init.d/S95bluetooth-speaker`, starts it and prints its status. At boot the firmware's
+`S70user` runs every `/root/etc/init.d/S??*` in name order, so it starts after
+`S90zigma-speaker`.
 
-### Where to install
+### Settings
 
-- **Programs and libraries:** in a folder of their own on the `firmware` partition, for example
-  `/root/firmware/arobot/bt/`, started through a wrapper that sets `LD_LIBRARY_PATH`. That way
-  they don't mix with the vendor's `arobot` files or Zigma Free and can be removed in one go.
-- **Size (estimate):** about 4–6 MB uncompressed for a shared build. JFFS2 compresses as it
-  stores, usually to about half for ARM binaries, so roughly 2.5–3.5 MB on flash out of 9.5 MB
-  free. `fdk-aac` adds about 1 MB.
-- **Boot script and config:** on the 4 MB `/` overlay (`data` partition), like
-  `S90zigma-speaker`: `/root/etc/init.d/S9xbluetooth-speaker` and `/etc/bluetooth/main.conf`
-  (`/etc/bluetooth` already links to `/root/etc/bluetooth/`).
-- **Vendor updates:** not checked whether a vendor firmware update rewrites the `firmware`
-  partition. Keep the build in this repository so it can be reinstalled.
+Optional, in `/root/firmware/arobot/bt/etc/bt-speaker.conf` on the robot (a shell file), then
+`/root/etc/init.d/S95bluetooth-speaker restart`:
 
-### What has to be wired up
+```sh
+PIN=0000          # PIN for phones from before Bluetooth 2.1
+DISCOVERABLE=0    # 1 (default): anyone nearby can see and pair with it.
+                  # 0: hidden; already paired devices can still connect.
+```
 
-1. **Pairing keys survive a reboot.** `/var/lib/bluetooth` links to `/tmp`, so pairings would be
-   lost at every reboot. Point it at a folder on the `firmware` partition. Keys are only written
-   when a device pairs, so flash wear is not a concern.
-2. **A pairing agent.** BlueZ refuses to pair without one. The robot has no screen or keypad, so
-   use a `NoInputNoOutput` (just-works) agent: `bluetoothctl` with `agent NoInputNoOutput` and
-   `default-agent`, or a small agent of about 50 lines. Optionally accept new pairings only for a
-   while after a button press or an app command.
-3. **Boot order:** `bt.sh start` → `hciconfig` name and class (Audio, e.g. `0x240414`, Loudspeaker)
-   → `dbus-daemon --system` → `bluetoothd` → agent → `bluealsa -p a2dp-sink` → player. Make the
-   robot discoverable and connectable (`piscan`, or `discoverable on` in `bluetoothctl`).
-4. **The Wi-Fi setup restarts Bluetooth.** `wifi_app_server_grit` runs `bt.sh stop` then
-   `bt.sh start` when the app sets up Wi-Fi, and `kill_app.sh` runs `bt.sh stop`. Both tear the
-   stack down underneath `bluetoothd`. The boot script should notice (`hci0` gone or reset) and
-   restart the stack afterwards.
-5. **One owner for the codec.** The codec has one playback stream. If `bluealsa-aplay` opened
-   it, it would fight with `zigma-speakerd` and the firmware's voice prompts. Better: take the
-   decoded PCM from bluez-alsa and send it to `zigma-speakerd` on `127.0.0.1:5061` in its
-   `ZSP1` packet format. That reuses the amplifier handling, the delay control and the release of
-   the codec after 1 s of silence, so voice prompts can play between songs.
-6. **Sample rate.** Phones usually send 44.1 kHz; `zigma-speakerd` assumes 48 kHz. Either
-   resample to 48 kHz before sending, or use the packet header's reserved field to carry the
-   rate and open the codec at 44.1 kHz, *if* the AM580 codec accepts it (not checked yet).
-7. **Pitfalls from [../bluetooth/README.md](../bluetooth/README.md#pitfalls):** set PATH to
-   include `/sbin` and `/usr/sbin` in scripts, and never run `bt.sh start` twice without a
-   `stop` in between.
+The name and the class are in `bt/etc/main.conf` (`Name = Zigma Spark 980`).
 
-### Startup speed
+**Security:** with the defaults, anyone within Bluetooth range can pair and play audio, like
+most cheap speakers. Pair your devices, then set `DISCOVERABLE=0` if that matters to you.
 
-Programs on JFFS2 over 25 MHz SPI flash load slowly; that is also why `zigma-speakerd`'s first
-codec open takes about 0.7 s after a restart. Expect the Bluetooth stack to take a few seconds to
-come up at boot.
+## Test it
 
-## Option 2 (not recommended): write it from scratch on raw sockets
+### 1. On the robot
 
-A static program on raw HCI and L2CAP sockets: an SDP server (L2CAP PSM 1) with an Audio Sink
-record, AVDTP signalling and media (PSM 25), SBC decoding, and pairing handling. Probably around
-2000 lines of C. It saves a few MB and D-Bus, but getting it to work with many different phones
-would take weeks.
+```sh
+/root/etc/init.d/S95bluetooth-speaker status
+```
 
-## How good can it sound?
+Expected: `supervisor`, `dbus`, `bluetoothd`, `agent`, `bluealsa` and `pcmwatch` running,
+`hci0` `UP RUNNING PSCAN ISCAN`, `Name: Zigma Spark 980`, `Powered: yes`,
+`Discoverable: yes`, `Pairable: yes`. The log is `/tmp/bt-speaker.log`;
+`tail -f /tmp/bt-speaker.log` there while you pair is the quickest way to see what happens.
 
-- **Codecs.** SBC at bitpool 53 (about 328 kbit/s) is close to transparent; AAC is also fine.
-  aptX (352 kbit/s) fits. **LDAC (up to 990 kbit/s) does not:** the Bluetooth chip talks to the
-  CPU over a UART at 1.5 Mbaud with H5 framing, about 1 Mbit/s usable, shared with control
-  traffic.
-- **Shared radio.** Wi-Fi and Bluetooth share one radio and antenna. A2DP plus heavy Wi-Fi
-  traffic from the robot (cloud, maps) can cause stutter; `rtk_btcoex` reduces it but doesn't
-  remove it.
-- **The speaker is the real limit.** A small speaker behind the codec's headphone amplifier; the
-  difference between SBC and anything better won't be audible.
-- **Delay.** A2DP adds about 150–250 ms. Phones and computers correct for it in video players,
-  since A2DP reports its delay.
-- **The Wi-Fi path is already better.** The current UDP path
-  ([../robot_speaker/README.md](../robot_speaker/README.md)) sends uncompressed 48 kHz 16-bit
-  audio with about 0.1 s delay. What Bluetooth adds is convenience: a phone can connect
-  directly, without a computer running the PipeWire bridge.
+### 2. From a phone
 
-## Suggested order
+1. Android: Settings → Connected devices → Pair new device. iPhone: Settings → Bluetooth.
+2. Tap **Zigma Spark 980**. If the phone asks "Pair?", confirm. No PIN is needed.
+3. The phone should show it as connected, for media audio. Play any music or video.
+4. On the robot, `/tmp/bt-speaker.log` shows the agent accepting the pairing, then
+   `audio from /org/bluealsa/hci0/dev_…/a2dpsnk/source: SBC, 44100 Hz, 2 channel(s)`, and
+   `/tmp/zigma-speakerd.log` shows `stream from 127.0.0.1…`.
+5. The phone's volume buttons set the volume (AVRCP absolute volume, applied by bluealsa).
+6. Pause: the speaker stops; after 1 s `zigma-speakerd` closes the codec. Disconnect and
+   reconnect from the phone: no pairing again.
+7. Reboot the robot and reconnect from the phone: the pairing should still be there.
 
-1. Build `dbus-daemon` and `bluetoothd`, run them by hand, and get a phone to pair with a
-   `NoInputNoOutput` agent and keep the pairing across a reboot. This is needed by every option
-   and is where surprises would show up.
-2. Add bluez-alsa with SBC only, connect from a phone, and check that audio arrives
-   (`bluealsa-cli list-pcms`).
-3. Send the PCM to `zigma-speakerd` and settle the 44.1/48 kHz question.
-4. Write the boot script, including recovery after the Wi-Fi setup restarts Bluetooth.
-5. Optionally add AAC.
+### 3. From a Linux laptop
+
+```sh
+bluetoothctl
+[bluetooth]# scan on                   # wait for "Zigma Spark 980" (D4:8A:3B:8C:E5:BE)
+[bluetooth]# pair D4:8A:3B:8C:E5:BE
+[bluetooth]# trust D4:8A:3B:8C:E5:BE
+[bluetooth]# connect D4:8A:3B:8C:E5:BE
+[bluetooth]# quit
+```
+
+Or use a graphical tool. Blueman's device list shows the robot as a loudspeaker:
+
+![Blueman listing "Zigma Spark 980", Loudspeaker, D4:8A:3B:8C:E5:BE](zigma_bluetooth_sink.png)
+
+A sound output "Zigma Spark 980" appears (PipeWire/PulseAudio). Then
+`pactl list short sinks | grep bluez` and
+`paplay -d bluez_output.D4_8A_3B_8C_E5_BE.1 /usr/share/sounds/alsa/Front_Center.wav`, or pick it
+in the sound settings. On macOS and Windows, pair it from the Bluetooth settings like any
+speaker.
+
+### 4. If something doesn't work
+
+| Symptom | Look at |
+|---|---|
+| The phone doesn't find it | `status`: `hci0` must show `PSCAN ISCAN` and `Discoverable: yes`. Is `DISCOVERABLE=0` set? |
+| Pairing fails | `/tmp/bt-speaker.log`: does `zigma-bt-agent` say `agent registered`? On the phone, "forget" the device and pair again. |
+| Connected, but no sound | `bt-speaker.sh cli list-pcms` should list `…/a2dpsnk/source`. Is `zigma-speakerd` running (`killall -0 zigma-speakerd`)? Its log is `/tmp/zigma-speakerd.log`. |
+| Sound stutters | Wi-Fi and Bluetooth share one radio; heavy Wi-Fi traffic (cloud, map uploads) can cause dropouts. `zigma-speakerd -v` logs underruns. |
+| It stopped after the app set up Wi-Fi | Wait 30 s; the supervisor restarts `hci0`. Otherwise `S95bluetooth-speaker restart`. |
+
+Handy commands on the robot (`bt-speaker.sh` sets PATH and the D-Bus address):
+
+```sh
+B=/root/firmware/arobot/bt/bin/bt-speaker.sh
+$B status                   # daemons, adapter, paired devices, streams
+$B ctl show                 # adapter state
+$B ctl devices Paired       # paired devices
+$B ctl remove AA:BB:...     # forget a device
+$B cli list-pcms            # audio streams from connected devices
+$B cli info /org/bluealsa/hci0/dev_AA_BB_.../a2dpsnk/source
+```
+
+## Tests done
+
+### On the robot, 2026-12-08
+
+- `install.sh` installed the stack (9030 KB unpacked; the `firmware` partition had 9704 KB
+  free before). All daemons started within 5 s. `hciconfig` shows `UP RUNNING PSCAN ISCAN`,
+  `Name: 'Zigma Spark 980'`, class `0x040414` (Audio/Video, Loudspeaker; service class
+  Rendering); `bluetoothctl show` lists `Audio Sink` and the AVRCP UUIDs, `Discoverable: yes`,
+  `Pairable: yes`.
+- A Redmi Note 11 (Android) found and paired with it, no PIN. Log:
+  ```
+  zigma-bt-agent: /org/bluez/hci0/dev_03_1D_3C_9E_63_71: service 0000110d-… authorized, device trusted
+  bt-speaker: audio from /org/bluealsa/hci0/dev_03_1D_3C_9E_63_71/a2dpsnk/source: SBC, 44100 Hz, 2 channel(s)
+  zigma-bt-bridge: 44100 Hz 2 ch -> 127.0.0.1:5061, 48000 Hz stereo
+  zigma-speakerd: stream from 127.0.0.1:38354 (147 packets skipped while opening)
+  ```
+  Music played well.
+- **While playing**, with the vendor software running: resident memory `bluealsa` 4.2 MB,
+  `bluetoothd` 3.4 MB, `dbus-daemon` 1.5 MB, `bluealsa-cli open` 0.7 MB, `zigma-bt-agent`
+  0.6 MB, `zigma-bt-bridge` 0.5 MB, about 11 MB in all. CPU (one `top` sample): `bluealsa-cli
+  open` 12 %, `bluealsa` 6 %, `zigma-bt-bridge` 6 %.
+- `bluetoothd` logs `AVRCP: failed to create uinput … No such file or directory`: the kernel has
+  no `uinput`, so the phone's play/pause buttons are not turned into key events. Harmless for
+  playback; absolute volume still works.
+- `bluetoothctl CMD` prints nothing without a terminal; `bt-speaker.sh ctl CMD` and `status`
+  feed it the command on stdin instead.
+
+### On the build computer
+
+- `tests/test-bridge.sh`: the bridge, compiled for the PC, turned 1 s of a 1 kHz sine into
+  200 contiguous packets of 48 kHz audio (48000 frames) at input rates 44100, 48000, 32000 and
+  16000 Hz; largest error against an ideal sine 3.8, 1.0, 3.1 and 16 LSB; mono copied to both
+  channels.
+- The build (Buildroot 2026.08.2, the Zigma Free toolchain) completes. All seven programs are
+  ARM EABI5 PIE executables with interpreter `/root/firmware/arobot/bt/lib/ld-musl-arm.so.1`
+  and RUNPATH `/root/firmware/arobot/bt/lib`, and every library they need is in `bt/lib`.
+  There is no ARM emulator on the build computer; they were first run on the robot.
+
+Not tested yet: reconnecting after a reboot, recovery after the Wi-Fi setup restarts
+Bluetooth, a Linux laptop, an iPhone, and that the vendor's Bluetooth LE Wi-Fi setup still works
+while `bluetoothd` runs.
+
+## Limits
+
+- **SBC only.** AAC would need `fdk-aac` (about 1 MB more); add `BR2_PACKAGE_FDK_AAC=y` to the
+  defconfig. iPhones and Android phones play SBC fine.
+- **One phone at a time is heard.** Two can connect; `zigma-speakerd` plays the first stream
+  and ignores the other until it stops.
+- **Delay** about 150–250 ms for A2DP plus about 0.1 s in `zigma-speakerd`. Video players on
+  phones and computers correct for it.
+- **Robot voice prompts** can't play while music plays (the codec has one stream), as with the
+  Wi-Fi speaker.
+- **Memory:** about 11 MB resident while playing (measured above), out of about 26 MB free
+  (including cache) before.

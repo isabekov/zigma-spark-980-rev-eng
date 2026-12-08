@@ -1,0 +1,9 @@
+#!/bin/sh
+# Bluetooth A2DP speaker: phones and computers pair with "Zigma Spark 980" and play
+# through zigma-speakerd (S90zigma-speaker). Installed by bluetooth_speaker/install.sh.
+SCRIPT=/root/firmware/arobot/bt/bin/bt-speaker.sh
+[ -x "$SCRIPT" ] || exit 0
+case "$1" in
+  start|stop|restart|status) exec "$SCRIPT" "$1" ;;
+  *) echo "Usage: $0 {start|stop|restart|status}"; exit 2 ;;
+esac
