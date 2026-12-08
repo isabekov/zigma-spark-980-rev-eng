@@ -29,7 +29,7 @@ the board itself yet.
 |---|---|
 | Lidar | Camsense, probably an X1 *(inferred)*. `ttyS1` at 115200, one-way. Power through GPIO 34. About 300 rpm, about 400 samples per revolution, range 0.12 m to about 9 m. See [LIDAR_SPECS.md](demo_rplidar/analysis/lidar_protocol/LIDAR_SPECS.md) |
 | IMU (gyro + accelerometer) | Calibrated through `gyro_kgtg` and `acc_offset`. Feeds the 0x400f sensor frames *(inferred)* |
-| ToF sensor | `HOSLAM_TOF_OFFSET` and `tof_xtalk` calibration *(inferred)* |
+| ToF sensor | `HOSLAM_TOF_OFFSET` and `tof_xtalk` calibration *(inferred)*. See [infrared_sensor](infrared_sensor/README.md) for all IR sensors and how to read them |
 | Cliff sensors | Error 12, seen on the live robot. Can be switched off with `cliff_detect` |
 | Bumper | Error 9 `AbnormalCollisionSwitch` |
 | Wall sensor | Error 23 `WallSensorBlocked` |
@@ -59,6 +59,7 @@ the board itself yet.
 [camera](camera/README.md), [spi_flash](spi_flash/README.md),
 [usb_storage](usb_storage/README.md), [bluetooth](bluetooth/README.md),
 [robot_speaker](robot_speaker/README.md),
+[infrared_sensor](infrared_sensor/README.md),
 [architecture](docs/architecture/oem-overview.md),
 [lidar](demo_rplidar/analysis/lidar_protocol/README.md),
 [SPI protocol](demo_rplidar/analysis/spi_protocol/README.md),
