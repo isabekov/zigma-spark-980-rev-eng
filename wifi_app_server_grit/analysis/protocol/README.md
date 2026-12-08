@@ -176,7 +176,7 @@ Every captured frame's checksum verifies (`tools/decode_app_packet.py`).
 | **0x06** | 60 B status, below; **[live]** about once per second | decode → `g_sysinfo_state`; on change: log line, hoslam 0x2c (get working rooms), power-save logic, and `report_robot_state` only once a `ygclient` process has been seen (§1) |
 | 0x07 | — | start Wi-Fi config (button): send `SoftAPMode` JSON (mtype 1) and Wi-Fi state 2 |
 | 0x09 | item | factory test request |
-| 0x0a | `{id, flag, seq}` | play voice prompt. **[live]** `seq` counts up by one per prompt; the MCU also sends a `v_id:id,flag,seq` debug line. Ids seen: 4 start cleaning, 44 cliff error, 26 cleaning finished / back to dock, 31 paused, 1 charging |
+| 0x0a | `{id, flag, seq}` | play voice prompt. **[live]** `seq` counts up by one per prompt; the MCU also sends a `v_id:id,flag,seq` debug line. Ids seen: 4 start cleaning, 44 cliff error, 26 cleaning finished / back to dock, 31 paused, 1 charging, 12 button reject (remote HOME pressed while docked, 2026-12-08; this one arrived over SPI as message 0x4046) |
 | 0x0c | — | ask for versions → reply cmd 0x0c |
 | 0x21 | — | ask for voice version → reply cmd 0x21 |
 | 0x22 | volume / `ff` | set volume / ask for volume |

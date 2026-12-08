@@ -107,7 +107,94 @@ routine messages that had stayed steady while it was learning.
 did not reach Linux. There were no new message IDs and no changed app packets. The only changes
 were in 0x400f: body bytes 2/46/126 (timestamp, step every 65.5 s), 82/94 (a counter, about
 every 65 s) and 18 (a slowly drifting value). Either the MCU drops codes from other remotes,
-or it does not forward remote presses at all. A press on the robot's own remote was not tested.
+or it does not forward remote presses at all.
+
+**Result with the robot's own remote, 2026-12-08:** HOME was pressed 5 times while the robot
+was on the dock, in a third session of 4 minutes. Each press produced the same two new MCU→SoC
+messages within 10 ms:
+
+```
+0x4001 len 20  aa 11 ff 03 "v_id:12,1,67\r\n" 00 4e   MCU debug text (app cmd 0xff, type 3)
+0x4046 len 7   aa 04 0a 0c 01 43 5a                    app packet: play voice prompt
+               │  │  │  │  │  │  └ checksum = (0a+0c+01+43) & 0xff
+               │  │  │  │  │  └ seq: 67, 68, 69, 70, 71 (one per press)
+               │  │  │  │  └ flag 1
+               │  │  │  └ voice id 12 = 12_UI_VOICE_BUTTON_REJECT.mp3
+               │  │  └ cmd 0x0a (play voice prompt)
+               │  └ length (cmd + 3 data bytes)
+               └ start byte
+```
+
+Presses were seen at 14.4, 15.6, 27.7, 37.2 and 46.1 s. Only the seq byte and the checksum
+changed between presses.
+
+What this shows:
+
+- **The MCU decodes the remote itself and does not forward the IR code.** Linux only sees what
+  the MCU does as a result: here it refused the HOME command (voice 12, *button reject*),
+  probably because the robot was already docked. The NEC/RC5 address and command bytes never
+  cross the SPI link.
+- This explains why the lamp remote showed nothing: the MCU does not recognise its codes, so it
+  reacts to nothing.
+- HOME pressed off the dock should give a different prompt, probably 27 `GOING_HOME` or
+  29 `GOING_DOCK`, and the robot should start moving. Not tested.
+- The 0x400f bytes 48–50 (`f8 ff 12` ↔ `0e 00 1c`, about every 1.3 s) and 122–123 changed
+  before the first press too, so they are not remote events. Their meaning is unknown.
+- Getting the raw codes of any remote needs a hardware tap on the IR receiver's output (see
+  §4 above).
+
+**More buttons of the robot's own remote, 2026-12-08** (robot on the dock, `-l 8`):
+
+*Slow fan:* pressed 10 times between 22.5 s and 43.8 s, about 45 s into the run. Every press
+produced exactly the same pair of messages as HOME:
+
+```
+0x4001 len 20  aa 11 ff 03 "v_id:12,1,91\r\n" 00 4b   MCU debug text
+0x4046 len 7   aa 04 0a 0c 01 5b 72                    play voice 12 (BUTTON_REJECT)
+```
+
+The seq went from 91 to 100 (`0x5b` to `0x64`), one per press, with no gaps. At seq 100 the
+debug text became one byte longer (`len 21`, `"v_id:12,1,100\r\n"`). Presses were seen at 22.5,
+23.9, 26.1, 31.4, 33.9, 36.1, 38.4, 40.4, 42.4 and 43.8 s. At 47.0 s, after the last press,
+bytes 128–130 of 0x400f changed (`04 5d c6` → `64 4b c7`). These bytes had not changed in any
+earlier session. Their meaning is unknown.
+
+*Fast fan:* pressed 10 times in a 1-minute session, between 15.0 s and 33.4 s (15.0, 17.2,
+19.5, 21.5, 23.6, 25.6, 27.7, 29.6, 31.5, 33.4). The result was the same as for slow fan and
+HOME: one `"v_id:12,1,N\r\n"` debug text (len 21) and one 0x4046 `aa 04 0a 0c 01 <seq> <sum>`
+per press. The seq went from 101 to 110 (`0x65` to `0x6e`), directly after slow fan's last
+value of 100. At 39.8 s, 6.4 s after the last press, bytes 128–130 of 0x400f changed again
+(`c4 39 c8` → `24 28 c9`). The cmd 0x06 app packet changed only once (byte 28 `63→64`, at
+12.9 s) and then stayed constant.
+
+*Left:* pressed several times during a 3-minute session. No voice prompt (no 0x4046 and no
+`v_id` text) and no new message IDs. Two changes did not match a known timer, but the press
+times were not recorded, so neither is tied to a press:
+
+- 58.5–58.9 s: 0x400f byte 22 toggled `c7`↔`c8` five times in 0.4 s. It had not changed in
+  any earlier session.
+- From 151 s to the end of the run (180 s): the 0x4001 app packet with cmd 0x06 (len 64)
+  started counting. Byte 28 went `61→62→63→64`, every 5 s, and byte 63 changed with it,
+  probably as the checksum. It had been constant for the first 150 s.
+
+What this shows:
+
+- **Linux cannot tell which button was pressed.** On the dock, HOME, slow fan and fast fan give
+  byte-identical messages (voice 12, flag 1). Only the seq byte changes. The MCU reports its
+  reaction (a rejected command), not the button.
+- Left gets no reject prompt. The MCU either handles it silently or ignores it.
+- Between the HOME session (last seq 71) and the slow fan session (first seq 91), 19 voice
+  prompts were played while no listener was running. The Left session saw none. Between slow fan
+  and fast fan the seq did not skip any values, so the robot does not play prompts on its own
+  while idle. The 19 were a one-off, probably presses made while no listener was running.
+- 0x400f bytes 128–130 changed a few seconds after the last press in both the slow fan and the
+  fast fan sessions, and in no other session. Byte 130 steps together with the timestamp bytes
+  2/46/126 (`c6→c7`, `c8→c9`), so 128–130 may be the timestamp of an event, perhaps the end of the
+  rejected command. *(inferred)*
+- The cmd 0x06 packet's byte 28 is not a steady 5-second counter. It was 64 at the end of the Left
+  session, 63 at the start of fast fan, and changed only once in that session.
+- Next step: repeat off the dock, where the fan buttons and the arrow buttons should give
+  button-specific actions and prompts. Record press times so changes can be matched to presses.
 
 Bytes the listener could not see: polling every 1 ms catches about 98 of the 111 transfers per
 second. A press that sends a single frame could still be missed.
@@ -115,7 +202,8 @@ second. A press that sends a single frame could still be missed.
 ## Open points
 
 - Part numbers of the ToF, cliff, wall and IR receiver modules.
-- Whether the robot's own remote shows up in `zigma-irwatch`.
+- What the remote buttons produce off the dock (HOME, fan speed, arrows). On the dock, HOME, slow fan and fast fan give the same reject prompt, and Left gives none.
+- Where the IR receiver output can be tapped on the board.
 - Field layout of the 0x400f sensor frame.
 - Whether the MCU sends raw IR readings to Linux at all.
 

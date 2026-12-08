@@ -328,7 +328,7 @@ The handler checks `body_len` exactly. Names come from the `FLAT_MESSAGE_ID_*` a
 | 0x403c | SendFindpathRectRequest | 16 | 0x403d | |
 | 0x403e | SetParamRequest | var | 0x403f | `{type, value}` → `set param type=%d, param=%f` (ToF, xtalk, acc, gyro, laser) |
 | 0x4040 | RegionSetRegionResultRequest | 8 | 0x4041 | |
-| 0x4046 | (unnamed) | var | 0x4047 | |
+| 0x4046 | (unnamed) | var | 0x4047 | **[live]** 2026-12-08: carries a 7-byte MCU app packet, e.g. `aa 04 0a 0c 01 43 5a` (cmd 0x0a, play voice 12), sent when the robot's remote HOME button was rejected. See [infrared_sensor](../../../infrared_sensor/README.md) |
 | 0x404c | LaserFactoryRequest | var | 0x404d | |
 | 0x4052 | FindPathRequest | 24 | 0x4053 | |
 | 0x4054 | GetCleanPointRequest | var | 0x4055 | |
@@ -370,7 +370,7 @@ The handler checks `body_len` exactly. Names come from the `FLAT_MESSAGE_ID_*` a
 
 | ID | Name | body | Meaning |
 |---|---|---|---|
-| **0x4001** | app packet | 64 | Forwarded unchanged to SysV queue `ftok("/",0xf)` as `mtype=3`, read by `wifi_app_server_grit` (`shmfifo.c` → `recv_packet(3, …)`). The body is the MCU's app-protocol packet `AA <len> <cmd> … <checksum>`. [live] `aa 3d 06 …` |
+| **0x4001** | app packet | 64 (also 20: an `AA 11 ff 03` debug text line [live]) | Forwarded unchanged to SysV queue `ftok("/",0xf)` as `mtype=3`, read by `wifi_app_server_grit` (`shmfifo.c` → `recv_packet(3, …)`). The body is the MCU's app-protocol packet `AA <len> <cmd> … <checksum>`. [live] `aa 3d 06 …` |
 | **0x4002** | heartbeat / status poll | 4 | Sets "MCU alive" (`+0x1094` of the comm object) and replies with async **0x4009** (status). [live] 2% of RX samples. |
 | 0x4003 | robot flags + pose | 20 | `{u32 flags, f32, i32, f32, i32}`, both floats stored negated. When bit 2 of `flags` goes 0→1 → `CommVSLAM_calc_send_bump_dir` (`0x6b93c`) → async **0x400b** |
 | 0x400e | motion state | 16 | `{u16, i32, i32, u8, u8, bool}` → local planner / pose callback |
