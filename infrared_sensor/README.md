@@ -85,10 +85,37 @@ Put a logic analyser on the cable between a sensor board and the AM380:
   oscilloscope over dark and light surfaces.
 - **IR remote receiver:** a 38 kHz demodulated signal. Decode it with an NEC/RC5 decoder.
 
+## IR remote listener (`robot/zigma-irwatch`)
+
+[`robot/zigma-irwatch.c`](robot/zigma-irwatch.c) runs on the robot and prints what the MCU
+sends to Linux, to look for IR remote events. It reads demo_rplidar's raw 512-byte SPI RX
+buffer through `/proc/<pid>/mem`. That buffer is on the `comm_reader` thread's stack and holds
+every frame of a transfer. It was at `0xab8fec30` on 2026-12-08. The tool finds it at startup
+by scanning for a CRC-valid MCU→SoC frame. It only reads and never opens `/dev/spidev0.1`.
+
+```sh
+make -C robot        # static ARM binary, same musl toolchain as robot_speaker
+scp -O -i KEY robot/zigma-irwatch root@192.168.0.79:/tmp/
+ssh -i KEY root@192.168.0.79 /tmp/zigma-irwatch -l 8   # learn 8 s, then press buttons
+```
+
+During the first 8 seconds it records which message IDs are routine and which bytes change on
+their own. After that it prints new message IDs, changed 0x4001 app packets, and bytes of
+routine messages that had stayed steady while it was learning.
+
+**Result, 2026-12-08:** in two sessions (3 and about 4 minutes), IR codes from a lamp remote
+did not reach Linux. There were no new message IDs and no changed app packets. The only changes
+were in 0x400f: body bytes 2/46/126 (timestamp, step every 65.5 s), 82/94 (a counter, about
+every 65 s) and 18 (a slowly drifting value). Either the MCU drops codes from other remotes,
+or it does not forward remote presses at all. A press on the robot's own remote was not tested.
+
+Bytes the listener could not see: polling every 1 ms catches about 98 of the 111 transfers per
+second. A press that sends a single frame could still be missed.
+
 ## Open points
 
 - Part numbers of the ToF, cliff, wall and IR receiver modules.
-- RX buffer address in `demo_rplidar`.
+- Whether the robot's own remote shows up in `zigma-irwatch`.
 - Field layout of the 0x400f sensor frame.
 - Whether the MCU sends raw IR readings to Linux at all.
 
