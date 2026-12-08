@@ -17,6 +17,9 @@ The robot has two processors:
 `demo_rplidar` talks to the MCU over SPI and receives scans from the lidar over UART.
 `wifi_app_server_grit` connects the Wi-Fi/cloud app to hoslam and the firmware upgrader.
 
+[HARDWARE.md](HARDWARE.md) lists all the hardware found so far: the SoC, flash, radios, audio,
+the MCU, sensors and actuators.
+
 
 The factory system without Zigma Free, with the IPC keys and device paths recovered from the
 two binaries analyzed here ([source](docs/architecture/oem-overview.dot)):
