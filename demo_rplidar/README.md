@@ -53,6 +53,8 @@ Each directory also holds the tools used on the robot (`lidar_peek.py`, `lidar_m
 globals and locals these documents identify carry their names in `src/` (see
 [RENAMING.md](RENAMING.md#names-from-the-protocol-analyses)).
 
+To watch the Lidar live from an SSH session, see [lidar_stream/](lidar_stream/README.md).
+
 ## Layout
 
 ```
@@ -75,6 +77,8 @@ analysis/attrib, rtti/       per-function evidence, recovered classes and vtable
 analysis/attribution.tsv     function -> source file, with the evidence used
 analysis/lidar_protocol/     Lidar UART protocol: analysis, frame decoder, captured frames
 analysis/spi_protocol/       MCU SPI protocol: analysis, frame decoder, protobuf schema
+lidar_stream/                live Lidar stream over SSH: how-to, decoder (lidar_stream.py) and
+                             on-robot reader of demo_rplidar's buffer (robot/zigma-lidarwatch.c)
 re/                          the reproducible pipeline
 ```
 
