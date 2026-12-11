@@ -50,7 +50,7 @@ the board itself yet.
 
 ## Supported by the firmware but not fitted
 
-- Other lidars: YDLidar S2N/S3K (motor on GPIO 163), LDROBOT, XDR and others.
+- Other Lidars: YDLidar S2N/S3K (motor on GPIO 163), LDROBOT, XDR and others.
 - The `ssv6x5x` Wi-Fi chip.
 - GPIO 147, which the voice code reads as a board check. What it does is unknown.
 
@@ -61,6 +61,6 @@ the board itself yet.
 [robot_speaker](robot_speaker/README.md),
 [infrared_sensor](infrared_sensor/README.md),
 [architecture](docs/architecture/oem-overview.md),
-[lidar](demo_rplidar/analysis/lidar_protocol/README.md),
+[Lidar](demo_rplidar/analysis/lidar_protocol/README.md),
 [SPI protocol](demo_rplidar/analysis/spi_protocol/README.md),
 [app protocol](wifi_app_server_grit/analysis/protocol/README.md).

@@ -14,7 +14,7 @@ The robot has two processors:
   process (`demo_rplidar`, "hoslam").
 - **AM380 MCU:** controls motion and the chassis.
 
-`demo_rplidar` talks to the MCU over SPI and receives scans from the lidar over UART.
+`demo_rplidar` talks to the MCU over SPI and receives scans from the Lidar over UART.
 `wifi_app_server_grit` connects the Wi-Fi/cloud app to hoslam and the firmware upgrader.
 
 [HARDWARE.md](HARDWARE.md) lists all the hardware found so far: the SoC, flash, radios, audio,
@@ -34,13 +34,13 @@ live robot:
 
 | Link | Document | Contents |
 |---|---|---|
-| Lidar ⇄ SoC, UART `/dev/ttyS1` | [demo_rplidar/analysis/lidar_protocol/README.md](demo_rplidar/analysis/lidar_protocol/README.md) | Camsense 36-byte frame format and checksum, receiver state machine, angle/range conversion and scan building, lidar power via GPIO 34, error escalation, a capture taken during a cleaning run |
+| Lidar ⇄ SoC, UART `/dev/ttyS1` | [demo_rplidar/analysis/lidar_protocol/README.md](demo_rplidar/analysis/lidar_protocol/README.md) | Camsense 36-byte frame format and checksum, receiver state machine, angle/range conversion and scan building, Lidar power via GPIO 34, error escalation, a capture taken during a cleaning run |
 | AM380 MCU ⇄ SoC, SPI `/dev/spidev0.1` | [demo_rplidar/analysis/spi_protocol/README.md](demo_rplidar/analysis/spi_protocol/README.md) | SPI framing and CRC-16, TX ring, sequence/ack/retransmit RPC layer, flat (0x4xxx) and protobuf (0x8xxx) message tables, SLAM state machine, link sleep/wake, live traffic |
 | App client ⇄ app server ⇄ MCU (JSON over SysV queues, AA app packets) | [wifi_app_server_grit/analysis/protocol/README.md](wifi_app_server_grit/analysis/protocol/README.md) | JSON message catalog and examples, AA command/status packet formats, hoslam queue types, enums, state machines (work state, accessory, record, Wi-Fi, power save, upgrade), live verification of zigma-spark-980-free issue #31 |
 | protobuf schema | [demo_rplidar/analysis/spi_protocol/hoslam_rpc.proto](demo_rplidar/analysis/spi_protocol/hoslam_rpc.proto) | the 49 message types used by the 0x8xxx messages, extracted from the binary |
 
 Each directory also holds the tools used on the robot (`lidar_peek.py`, `lidar_monitor.sh`,
-`spi_peek.py`) and, for the lidar, the captured frames. The code these documents describe
+`spi_peek.py`) and, for the Lidar, the captured frames. The code these documents describe
 carries matching names in `demo_rplidar/src/` (see
 [demo_rplidar/RENAMING.md](demo_rplidar/RENAMING.md#names-from-the-protocol-analyses)).
 
@@ -75,7 +75,7 @@ done and the decisions taken).
 
 ### demo_rplidar
 - **Decompiled vendor code:** 5,548 functions in 79 translation units, mirroring the
-  original `hoslam/cartographer/src/1.0/app/` source tree. Examples: lidar drivers, docking,
+  original `hoslam/cartographer/src/1.0/app/` source tree. Examples: Lidar drivers, docking,
   room segmentation, region cleaning, DWA/RRT/GVD planning, relocation, map files, RPC,
   `mini_eslam`.
 - **Readable names:** 4,528 of the 4,989 unnamed (`FUN_`) functions (91%) have names
@@ -102,7 +102,7 @@ done and the decisions taken).
   - **Tool:** `spi_peek.py` decodes frames from memory dumps.
 - **[Lidar UART protocol](demo_rplidar/analysis/lidar_protocol/README.md)**, verified on the
   robot, including a cleaning run:
-  - **Link:** Camsense lidar on `/dev/ttyS1`, 115200 8N1. The stream is one-way; the lidar
+  - **Link:** Camsense Lidar on `/dev/ttyS1`, 115200 8N1. The stream is one-way; the Lidar
     is controlled only by power, through GPIO34, following the SLAM state.
   - **Frames:** 36 bytes, `55 AA 03 08`, speed, start/end angle, 8 samples, and a checksum.
     The checksum was verified on 135 captured frames.
@@ -117,6 +117,6 @@ done and the decisions taken).
 - **Toolchain:** Buildroot musl ARM, from `zigma-spark-980-free/src/robot/build/toolchain/`.
 - **Live checks on the robot over SSH (`root@ROBOT_IP`):**
   - read-only `/proc/<pid>/mem` snapshots, thread and fd listings, `stty`;
-  - with the user's approval, lidar power toggling and `zigmactl` clean/pause/dock commands.
+  - with the user's approval, Lidar power toggling and `zigmactl` clean/pause/dock commands.
 - **Not done:** the robot's firmware was never modified, and the rebuilt binaries have not
   been run on the robot.

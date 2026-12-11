@@ -4,7 +4,7 @@ A summary of the details in [README.md](README.md).
 
 ## Model
 
-- **Camsense lidar, Camsense X1 protocol.** The firmware never names the exact part, so
+- **Camsense Lidar, Camsense X1 protocol.** The firmware never names the exact part, so
   "X1" is inferred from the frame format.
 - `HOSLAM_LIDAR_MODEL=camsense` selects `amicro::LaserCamsense`, which is also the fallback
   for any unknown model name.
@@ -25,6 +25,6 @@ A summary of the details in [README.md](README.md).
 | Rotation | ≈312–320 rpm standing still, 299–323 rpm while cleaning, ≈5 scans/s; below 240 rpm the software reports "unstable speed" |
 | Frame rate | ≈261 frames/s |
 | Missed returns | ≈13 % of samples are "no return" (`00 80 00`) |
-| Link | UART `/dev/ttyS1`, 115200 8N1, one-way (nothing is written to the lidar) |
+| Link | UART `/dev/ttyS1`, 115200 8N1, one-way (nothing is written to the Lidar) |
 | Power | switched through GPIO 34 |
 | Mounting offset | `HOSLAM_LASER_ANGLE` = −3.24° |

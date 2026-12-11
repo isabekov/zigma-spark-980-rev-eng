@@ -1,6 +1,6 @@
-# demo_rplidar ⇄ lidar protocol over `/dev/ttyS1`
+# demo_rplidar ⇄ Lidar protocol over `/dev/ttyS1`
 
-How the SLAM process (`demo_rplidar`, "hoslam") receives laser scans from the spinning lidar
+How the SLAM process (`demo_rplidar`, "hoslam") receives laser scans from the spinning Lidar
 over UART. Recovered from the decompiled binary and checked on a live robot.
 
 | Evidence | Where |
@@ -20,16 +20,16 @@ decompiled code; **[inferred]** = meaning guessed from names, strings or field u
 
 ## Summary
 
-**Task.** Document the protocol between `demo_rplidar` and the lidar over UART: commands,
+**Task.** Document the protocol between `demo_rplidar` and the Lidar over UART: commands,
 responses, message format and states. The running robot was available over SSH.
 
 **Results**
-- **Lidar and port:** a Camsense lidar on `/dev/ttyS1`, 115200 8N1, raw mode, read in
+- **Lidar and port:** a Camsense Lidar on `/dev/ttyS1`, 115200 8N1, raw mode, read in
   36-byte chunks.
 - **No commands, no responses:**
-  - The lidar streams frames on its own; demo_rplidar sends nothing back.
+  - The Lidar streams frames on its own; demo_rplidar sends nothing back.
   - The only byte written to the port is a single `0x00` at start-up. Its purpose is unknown.
-  - The lidar is controlled only by power, through GPIO 34. The SLAM state machine switches
+  - The Lidar is controlled only by power, through GPIO 34. The SLAM state machine switches
     it on for resume/start (SPI commands 2/3) and off for pause/reset (commands 0/1).
 - **Frame (36 bytes):**
   - header `55 AA 03 08`
@@ -57,20 +57,20 @@ responses, message format and states. The running robot was available over SSH.
     else was read-only: memory, thread stacks, `stty`, environment.
 - **Cleaning run (§8).**
   - **Task:** send a cleaning command to the robot (running a slightly older
-    zigma-spark-980-free build) and observe the lidar communication.
+    zigma-spark-980-free build) and observe the Lidar communication.
   - **Method:**
     - Started `lidar_monitor.sh` on the robot for 420 s (2,122 samples). It reads GPIO34, the
       SLAM state, the driver's scan counters and the receive buffer, all read-only.
     - Sent `zigmactl clean 1`, then `pause` after ~95 s, then `dock` 20 s later.
-    - The robot ended back at the dock with the lidar off (GPIO34=0, state 2). Charging was
+    - The robot ended back at the dock with the Lidar off (GPIO34=0, state 2). Charging was
       not checked.
-  - **Power follows SLAM state:** the lidar is powered exactly while SLAM is starting or
+  - **Power follows SLAM state:** the Lidar is powered exactly while SLAM is starting or
     running (states 5/3).
-    - Clean: lidar on ~4 s after the command, state 3 (running) 1.4 s later.
-    - Pause: lidar off within ~0.5 s.
-    - Dock: lidar on again for the drive back.
-    - Arriving at the dock: lidar off.
-    - This matches `set_laser`. Only lidar frames ever appeared on the UART.
+    - Clean: Lidar on ~4 s after the command, state 3 (running) 1.4 s later.
+    - Pause: Lidar off within ~0.5 s.
+    - Dock: Lidar on again for the drive back.
+    - Arriving at the dock: Lidar off.
+    - This matches `set_laser`. Only Lidar frames ever appeared on the UART.
   - **Spin-up:** the first frame after power-on reports speed 0 and is dropped. The motor
     overshoots to ~353 rpm and settles at ~312 rpm within ~2 s. Valid frames start within
     ~0.3 s.
@@ -87,20 +87,20 @@ responses, message format and states. The running robot was available over SSH.
 - `lidar_peek.py`: finds frames in a raw capture or memory dump (or reads hex lines), checks
   the checksum and decodes them, including the angle mapping demo_rplidar applies.
 - `captured_frames.txt`: 135 distinct frames captured on the robot. All pass the checksum.
-- `lidar_monitor.sh`: on-robot, read-only sampler of lidar power, SLAM state, scan counters
+- `lidar_monitor.sh`: on-robot, read-only sampler of Lidar power, SLAM state, scan counters
   and the receive buffer (used for §8).
 
-**What the lidar is.** The binary contains 15 lidar drivers (YDLIDAR, Camsense, LDROBOT, XDR,
+**What the Lidar is.** The binary contains 15 Lidar drivers (YDLIDAR, Camsense, LDROBOT, XDR,
 V-REP). `HOSLAM_LIDAR_MODEL=camsense` selects `amicro::LaserCamsense`, which is also the
 fallback for any unknown model name **[live]**. Its frame format is the Camsense X1 format:
 fixed 36-byte frames of 8 samples. **[live]**: the robot has a thread named `camsense`, and a
 return address in that thread's stack (`0x1564db`) lies inside `LaserCamsense_receive_thread`.
 
 **How the link works.**
-- **One-way stream.** The lidar sends frames continuously while it has power. demo_rplidar
+- **One-way stream.** The Lidar sends frames continuously while it has power. demo_rplidar
   sends no commands to it. The only byte the program ever writes to `/dev/ttyS1` is a single
   `0x00` at start-up (§2.3).
-- **Control is by power only.** GPIO 34 switches the lidar on and off. The SLAM state machine
+- **Control is by power only.** GPIO 34 switches the Lidar on and off. The SLAM state machine
   switches it on for resume/start and off for pause/reset (§6).
 - **UART settings:** 115200 baud, 8N1, no flow control, raw mode. The port is read in 36-byte
   chunks (`VMIN`=36, `VTIME`=0.4 s) **[live]**.
@@ -115,7 +115,7 @@ return address in that thread's stack (`0x1564db`) lies inside `LaserCamsense_re
 ## 1. Layers
 
 ```
- lidar (Camsense, 36-byte frames, one-way)
+ Lidar (Camsense, 36-byte frames, one-way)
    │  UART /dev/ttyS1  115200 8N1          power: GPIO34 (/sys/class/gpio/gpio34/value)
    ▼
  serial::Serial (VMIN=36, VTIME=4, read timeout 400 ms)
@@ -166,7 +166,7 @@ thread's stack):
 4. It writes `"1"` (on) or `"0"` (off) to `value`.
 
 [live] `/sys/class/gpio/gpio34`: direction `out`, value `0` while the robot was idle. Writing
-`1` started the lidar, and frames appeared in the receive buffer within 3 s.
+`1` started the Lidar, and frames appeared in the receive buffer within 3 s.
 
 ### 2.3 The single start-up write **[code]**
 
@@ -178,12 +178,12 @@ In `hoslam_main` (`0x40540`), before the driver is created:
 
 The same open/write-one-byte/close sequence runs on `DEV_HOSLAM_380_LOG` (default `/dev/ttyS0`)
 when `HOSLAM_SAVE_ESLAM_LOG` is set (it is `0` on this robot). It looks like a port
-initialisation or line poke rather than a lidar command [inferred]. Camsense lidars of this
+initialisation or line poke rather than a Lidar command [inferred]. Camsense Lidars of this
 family have no documented command set, and demo_rplidar never writes to the port again.
 
 ## 3. Frame format
 
-Every frame is 36 bytes, little-endian, and comes from the lidar:
+Every frame is 36 bytes, little-endian, and comes from the Lidar:
 
 | Offset | Size | Field | Notes |
 |---|---|---|---|
@@ -359,16 +359,16 @@ full scan.
 
 ### 6.1 Lidar power, driven by the SLAM state machine (`StateControl_command` (`0x9bd90`))
 
-| SLAM command (SPI 0x402e) | Effect on the lidar |
+| SLAM command (SPI 0x402e) | Effect on the Lidar |
 |---|---|
 | 0 reset, 1 pause | `set_laser(off)` → GPIO34 = 0 |
 | 2 resume, 3 reset async | `set_laser(on)` → GPIO34 = 1 |
 
-[live] §8 confirms this on the robot: clean and dock both switch the lidar on (state 5 → 3),
+[live] §8 confirms this on the robot: clean and dock both switch the Lidar on (state 5 → 3),
 and pause or arriving at the dock switches it off (state 2).
 
 `../spi_protocol/README.md` §8 covers the full state machine and the sleep/wake commands.
-While the lidar is off, the `camsense` thread stays blocked in `read()` and wakes every 400 ms
+While the Lidar is off, the `camsense` thread stays blocked in `read()` and wakes every 400 ms
 on the read timeout. No error is raised.
 
 ### 6.2 Driver receive states
@@ -435,7 +435,7 @@ sampled the following every 0.2–0.5 s, read-only through `/proc/186/mem` and s
 - the `LaserCamsense` object's scan counters
 - the 36-byte receive buffer
 
-The monitor ran for 420 s and took 2,122 samples. Sampling slowed while the lidar was on,
+The monitor ran for 420 s and took 2,122 samples. Sampling slowed while the Lidar was on,
 because the SoC is busy with SLAM.
 
 ### 8.1 Timeline
@@ -444,19 +444,19 @@ because the SoC is busy with SLAM.
 |---|---|---|---|
 | 14892 | monitor start, robot idle on the dock | 0 | 2 (paused) |
 | 14894 | `zigmactl clean 1` (queue command `aa 03 02 24 02 28`) | | |
-| 14898.3 | lidar powered | **1** | 5 (starting) |
+| 14898.3 | Lidar powered | **1** | 5 (starting) |
 | 14899.7 | SLAM running | 1 | **3** |
-| 14918.4–14918.7 | brief restart (5 → 3) during cleaning; the lidar stays on | 1 | 5 → 3 |
+| 14918.4–14918.7 | brief restart (5 → 3) during cleaning; the Lidar stays on | 1 | 5 → 3 |
 | 14994.1 | `zigmactl pause` (`aa 03 02 26 00 28`) | | |
-| 14994.6 | lidar off | **0** | 2 (paused) |
+| 14994.6 | Lidar off | **0** | 2 (paused) |
 | 15014.2 | `zigmactl dock` (`aa 03 02 22 03 27`) | | |
-| 15014.8 | lidar powered again for the return to the dock | **1** | 5 → 3 (15015.9) |
+| 15014.8 | Lidar powered again for the return to the dock | **1** | 5 → 3 (15015.9) |
 | 15051.1 | docked: SLAM paused | 1 | 2 |
-| 15051.5 | lidar off | **0** | 2 |
+| 15051.5 | Lidar off | **0** | 2 |
 
 What this shows:
-- The lidar is powered only while SLAM is starting or running (states 5 and 3), and is cut
-  within ~0.5 s of a pause. Returning to the dock also uses the lidar.
+- The Lidar is powered only while SLAM is starting or running (states 5 and 3), and is cut
+  within ~0.5 s of a pause. Returning to the dock also uses the Lidar.
 - Power is switched by demo_rplidar's `set_laser` on SLAM commands from the MCU (§6.1). There
   was no other UART traffic: the receive buffer held only Camsense frames.
 - After power-off, the buffer keeps the last (often torn) frame. Only 3 distinct buffer
@@ -487,13 +487,13 @@ slightly lower and noisier than the ~320 rpm measured with the robot standing st
   ≈5 scans/s, one per revolution as expected.
 - The first window after each power-on was low (2 and 15), because the first revolution is
   always dropped (§5.2).
-- The SLAM queue (object +0x78) was always 0 or 1: SLAM keeps up with the lidar.
+- The SLAM queue (object +0x78) was always 0 or 1: SLAM keeps up with the Lidar.
 - `/tmp/demo_rplidar.log` gained no lines (glog/ulog are disabled on this robot,
   `HOSLAM_SHOW_GLOG=0`, `HOSLAM_ENABLE_ULOG=0`). The driver's log messages (`wasted`,
   `checksum fail`, `push ranges`, …) are therefore not visible without changing the robot's
   environment.
 
-## 9. Other lidar drivers in the binary
+## 9. Other Lidar drivers in the binary
 
 `HOSLAM_LIDAR_MODEL` (default `camsense`) is compared against `ydlidar`, `ydlidar_s3k`,
 `ydlidar_tx8`, `ydlidar_s4`, `ydlidar_s2pro`, `xdr0101`, `camsense_x2a`, `camsense_x1y`,
@@ -506,7 +506,7 @@ correction. They are not used on this robot and are not documented here.
 
 ## 10. Open points
 
-- **The single `0x00` byte at start-up.** Its purpose is not known. The lidar's RX line may not
+- **The single `0x00` byte at start-up.** Its purpose is not known. The Lidar's RX line may not
   even be connected.
 - **Flag bit 14 (`dist_hi & 0x40`)** was never seen set. Bit 15 marks "no return".
 - **Sources of driver error codes 2 and 3** (no data / data error) were not found.

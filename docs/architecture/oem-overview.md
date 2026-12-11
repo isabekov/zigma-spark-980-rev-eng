@@ -17,7 +17,7 @@ Diagram source: [oem-overview.dot](oem-overview.dot). To render it:
 | `daemon` | `S99daemon` | supervisor of the other vendor programs |
 | `ygclient` | `S70yg` | client for the vendor cloud and phone app; Wi-Fi setup (`wpa_supplicant`, `udhcpc`, `hostapd`) |
 | `wifi_app_server_grit` (analyzed here) | — | the "app server": cleaning state machine, settings, voice, records, map catalog, factory test, upgrade control |
-| `demo_rplidar` (analyzed here) | `S51hoslam` | hoslam: lidar driver, SLAM, pose, path planning, zones, MCU RPC |
+| `demo_rplidar` (analyzed here) | `S51hoslam` | hoslam: Lidar driver, SLAM, pose, path planning, zones, MCU RPC |
 | `firmware_upgrader` | — | installs firmware; started from `/tmp/firmware/firmware_upgrader` |
 
 The init scripts are the ones the app server stops and starts in `factory_test.c` and
@@ -47,7 +47,7 @@ In local mode, Zigma Free's `zigma-core-arm` replaces `ygclient` on keys 1, 2 an
 
 | Program | Device | Peer | Details |
 |---|---|---|---|
-| `demo_rplidar` | UART `/dev/ttyS1` | Camsense lidar | 36-byte frames; power through GPIO 34 (`/sys/class/gpio`). See [lidar_protocol](../../demo_rplidar/analysis/lidar_protocol/README.md). |
+| `demo_rplidar` | UART `/dev/ttyS1` | Camsense Lidar | 36-byte frames; power through GPIO 34 (`/sys/class/gpio`). See [lidar_protocol](../../demo_rplidar/analysis/lidar_protocol/README.md). |
 | `demo_rplidar` | SPI `/dev/spidev0.1` + `/dev/spi_irq` | AM380 MCU | CRC-16 framing, sequence/ack RPC, flat (0x4xxx) and protobuf (0x8xxx) messages; MCU wake line through the `spi_slave_irq` module. See [spi_protocol](../../demo_rplidar/analysis/spi_protocol/README.md). |
 | `wifi_app_server_grit` | UART `/dev/ttyS0` (115200 8N1) | AM380 MCU | factory test only (`factory_test.c`) |
 | `wifi_app_server_grit` | `madplay` / `tinyplay` | speaker | voice prompts (`voice.c`); reads `/sys/class/gpio/gpio147/value` when `BOARD_MODEL` is not set |
@@ -55,8 +55,8 @@ In local mode, Zigma Free's `zigma-core-arm` replaces `ygclient` on keys 1, 2 an
 | `ygclient` | Wi-Fi tools | Wi-Fi chip | `wpa_supplicant`, `udhcpc`, `hostapd` |
 | — | infrared | AM380 MCU | the IR remote goes straight to the MCU |
 
-`demo_rplidar` also holds code for YDLidar S2N/S3K lidars, which drive a motor through GPIO 163.
-The Camsense lidar in this robot does not use that code.
+`demo_rplidar` also holds code for YDLidar S2N/S3K Lidars, which drive a motor through GPIO 163.
+The Camsense Lidar in this robot does not use that code.
 
 ## Not yet confirmed
 
