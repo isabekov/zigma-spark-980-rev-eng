@@ -48,6 +48,7 @@ How `demo_rplidar` talks to the hardware, recovered from this code and checked o
 | AM380 MCU ⇄ SoC, SPI `/dev/spidev0.1` | [analysis/spi_protocol/README.md](analysis/spi_protocol/README.md) | SPI framing and CRC-16, TX ring, sequence/ack/retransmit RPC layer, flat (0x4xxx) and protobuf (0x8xxx) message tables, SLAM state machine, link sleep/wake, live traffic |
 | protobuf schema | [analysis/spi_protocol/hoslam_rpc.proto](analysis/spi_protocol/hoslam_rpc.proto) | the 49 message types used by the 0x8xxx messages, extracted from the binary |
 | room segmentation | [analysis/room_segmentation/README.md](analysis/room_segmentation/README.md) | where the code is, room records, the phone/app-server/hoslam/MCU messages, the split-room call chain and geometry, result codes, debug files |
+| virtual walls and forbidden zones | [analysis/virtual_wall/README.md](analysis/virtual_wall/README.md) | phone JSON and app-server packet, hoslam messages 5/6/10/0x11, the `VirtualWall` class, saving with the map, where planning and motion check the walls, MCU messages |
 
 Each directory also holds the tools used on the robot (`lidar_peek.py`, `lidar_monitor.sh`,
 `spi_peek.py`) and, for the Lidar, the captured frames (`captured_frames.txt`). The functions,
@@ -79,6 +80,7 @@ analysis/attribution.tsv     function -> source file, with the evidence used
 analysis/lidar_protocol/     Lidar UART protocol: analysis, frame decoder, captured frames
 analysis/spi_protocol/       MCU SPI protocol: analysis, frame decoder, protobuf schema
 analysis/room_segmentation/  room segmentation: messages, split-room trace
+analysis/virtual_wall/       virtual walls and forbidden zones
 lidar_stream/                live Lidar stream over SSH: how-to, decoder (lidar_stream.py) and
                              on-robot reader of demo_rplidar's buffer (robot/zigma-lidarwatch.c)
 re/                          the reproducible pipeline
