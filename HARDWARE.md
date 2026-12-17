@@ -23,6 +23,40 @@ the board itself yet.
 |---|---|
 | AM380 MCU | Runs motion and the chassis. Link to the SoC: SPI0 CS1 (`/dev/spidev0.1`, mode 3, 4 MHz, a 512-byte transfer every 9 ms), CS1 on GPIO PB6, wake/IRQ line `/dev/spi_irq`. The factory test uses a UART. `hold380`/`reset380` hold and reset it for upgrades |
 
+How firmware gets onto the MCU:
+
+- [`firmware_upgrade.c`](wifi_app_server_grit/src/decompiled/firmware_upgrade.c) stops the SLAM
+  service and calls `/root/bin/hold380` and `/root/bin/reset380`.
+- It unpacks an `.arf` package (`arobot_arf_file_format_parse`, line 406). The v1 header has
+  `hash`/`key`/`path`/`startup` fields.
+- It keeps backups at `/root/firmware/arobot/backup/firmware.bak` and `/root/firmware.bak`, and
+  runs `/root/firmware/arobot/.../firmware_upgrader`.
+- [`docs/architecture/oem-overview.md`](docs/architecture/oem-overview.md) already marks two
+  things as unconfirmed: which program actually flashes the MCU, and whether the `.arf` contains
+  an AM380 image.
+
+How `upgrade380` works (`/root/firmware/arobot/bin/upgrade380`, copied to
+[`am380_mcu/original/upgrade380`](am380_mcu/original/upgrade380); read from its symbols and
+strings, not yet decompiled):
+
+- **Usage:** `upgrade380 [--full/--app/--config] xxx.afw`. The `.afw` package is decrypted with
+  XXTEA (`xxtea_decrypt_main`, `DecryAFW`, `ParseAFWFile`). The string `amicro` sits next to the
+  XXTEA error messages, so the MCU is probably an Amicro part and `amicro` may be the key
+  *(unconfirmed)*.
+- **MCU control:** the same GPIOs as `hold380`/`reset380`: GPIO 165 (PF5) switches the MCU's
+  power and GPIO 148 (PE20) is its reset line. `devmem 0x01c20898 32 0x04471117` restores the
+  pin setting afterwards. It stops `S51hoslam` first, because SLAM uses the MCU link.
+- **Link:** UART `/dev/ttyS0`, with byte escaping, Manchester decoding and CRC-16
+  (`BuildCRC16TableFor8813`), driven by the `CDownloaderEx` class.
+- **Steps:** "Connecting to Bootloader", "Erasing Flash", "Downloading", "Data Verify",
+  "Upgrade Complete".
+- **Bootloader replies it handles:** `code_update_ack`, `erase_flash_ack`,
+  `erase_flash_status_ack`, `data_packet_ack`/`nak`, `code_update_done_ack`, and a date-tag
+  (firmware date) request.
+- **Write-only:** no command reads MCU flash back. No MCU image or `.afw` is stored on the
+  robot (the backup folder holds only `.empty`), so the firmware can only be obtained from an
+  update package or through the MCU's debug port.
+
 ## Sensors
 
 | Component | Details |
