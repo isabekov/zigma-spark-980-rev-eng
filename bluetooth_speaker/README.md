@@ -160,12 +160,15 @@ Expected: `supervisor`, `dbus`, `bluetoothd`, `agent`, `bluealsa` and `pcmwatch`
 
 ### 3. From a Linux laptop
 
+Use the address shown for **Zigma Spark 980** by `scan on`. The Bluetooth address is
+specific to each robot; the address in the screenshot below belongs to one test robot.
+
 ```sh
 bluetoothctl
-[bluetooth]# scan on                   # wait for "Zigma Spark 980" (D4:8A:3B:8C:E5:BE)
-[bluetooth]# pair D4:8A:3B:8C:E5:BE
-[bluetooth]# trust D4:8A:3B:8C:E5:BE
-[bluetooth]# connect D4:8A:3B:8C:E5:BE
+[bluetooth]# scan on                   # wait for "Zigma Spark 980" and note its address
+[bluetooth]# pair <robot-address>
+[bluetooth]# trust <robot-address>
+[bluetooth]# connect <robot-address>
 [bluetooth]# quit
 ```
 
@@ -174,10 +177,9 @@ Or use a graphical tool. Blueman's device list shows the robot as a loudspeaker:
 ![Blueman listing "Zigma Spark 980", Loudspeaker, D4:8A:3B:8C:E5:BE](zigma_bluetooth_sink.png)
 
 A sound output "Zigma Spark 980" appears (PipeWire/PulseAudio). Then
-`pactl list short sinks | grep bluez` and
-`paplay -d bluez_output.D4_8A_3B_8C_E5_BE.1 /usr/share/sounds/alsa/Front_Center.wav`, or pick it
-in the sound settings. On macOS and Windows, pair it from the Bluetooth settings like any
-speaker.
+`pactl list short sinks | grep bluez` shows its sink name. Pass that name to
+`paplay -d <sink-name> /usr/share/sounds/alsa/Front_Center.wav`, or pick it in the
+sound settings. On macOS and Windows, pair it from the Bluetooth settings like any speaker.
 
 ### 4. If something doesn't work
 
